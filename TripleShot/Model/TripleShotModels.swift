@@ -1,11 +1,14 @@
 import Foundation
 
-// Port of model/TripleShotModels.kt (TripleShotGame 6c38131). Spec 01.
+// Port of model/TripleShotModels.kt (TripleShotGame 69f01a4: cfa656a renamed MATRICULATION_MATH's labels to Bagrut and
+// added the PSYCHOMETRIC and SAT subjects at the end). Spec 01.
 // Firebase wire codecs for the online records live in TripleShotModelsFirebase.swift.
 
 /**
- * Question topics shown in the topic picker.
+ * Question subjects, in picker order. Each subject has one or more [QuestionTopic]s (see [QuestionTopicCatalog]);
+ * questions, stats, bots, leaderboards and online rooms still carry the subject.
  *
+ * The names are stored in saved settings, old online rooms and Firebase stats: never rename one.
  * `label` is kept as the Hebrew label for compatibility with older code.
  * New UI should prefer [labelFor] so English-device UI can display English labels.
  * Case order is the Kotlin ordinal order (load-bearing: seeds, argument order, pickers).
@@ -21,12 +24,16 @@ enum QuestionCategory: String, KotlinEnum {
     case ENGLISH
     case KIDS_ARITHMETIC
     case MATH
+    /** Bagrut. The name is from when it was only matriculation maths; its maths topic keeps that bank. */
     case MATRICULATION_MATH
+    // The exam subjects follow Bagrut. New subjects go at the end, so the order numbers of the others stay the same.
+    case PSYCHOMETRIC
+    case SAT
 
     var label: String {
         switch self {
         case .GENERAL_KNOWLEDGE: return "ידע כללי"
-        case .PROGRAMMING: return "ראיון תכנות"
+        case .PROGRAMMING: return "תכנות"
         case .SCIENCE: return "מדע"
         case .ASTRONOMY: return "אסטרונומיה"
         case .PARADOX: return "פרדוקסים במדע ומחשבה"
@@ -35,14 +42,16 @@ enum QuestionCategory: String, KotlinEnum {
         case .ENGLISH: return "לימוד אנגלית"
         case .KIDS_ARITHMETIC: return "חשבון לילדים"
         case .MATH: return "מתמטיקה"
-        case .MATRICULATION_MATH: return "מתמטיקה לבגרות - תרגול"
+        case .MATRICULATION_MATH: return "בגרויות"
+        case .PSYCHOMETRIC: return "פסיכומטרי"
+        case .SAT: return "SAT"
         }
     }
 
     private var englishLabel: String {
         switch self {
         case .GENERAL_KNOWLEDGE: return "General knowledge"
-        case .PROGRAMMING: return "Programming interview"
+        case .PROGRAMMING: return "Programming"
         case .SCIENCE: return "Science"
         case .ASTRONOMY: return "Astronomy"
         case .PARADOX: return "Science & thought paradoxes"
@@ -51,7 +60,9 @@ enum QuestionCategory: String, KotlinEnum {
         case .ENGLISH: return "Learn English"
         case .KIDS_ARITHMETIC: return "Kids arithmetic"
         case .MATH: return "Mathematics"
-        case .MATRICULATION_MATH: return "Matriculation math practice"
+        case .MATRICULATION_MATH: return "Bagrut (Israeli matriculation)"
+        case .PSYCHOMETRIC: return "Psychometric exam"
+        case .SAT: return "SAT"
         }
     }
 
@@ -69,6 +80,14 @@ enum QuestionCategory: String, KotlinEnum {
     /// Positional form (Kotlin `labelFor(code)`).
     func labelFor(_ languageCode: String) -> String {
         return labelFor(languageCode: languageCode)
+    }
+
+    /** False for old subjects whose questions now live in Science topics; kept for saved data. */
+    var inPicker: Bool {
+        switch self {
+        case .ASTRONOMY, .PARADOX: return false
+        default: return true
+        }
     }
 }
 
@@ -129,6 +148,8 @@ struct TripleShotGameConfig: Hashable {
     var gameType: GameType
     var limitMode: GameLimitMode
     var selectedCategories: KLinkedSet<QuestionCategory>
+    /** [QuestionTopic.key]s chosen in the picker. Empty means every topic of [selectedCategories]. */
+    var selectedTopicKeys: KLinkedSet<String>
     var roomId: String?
     /** Firebase server timestamp used to keep Live countdowns aligned across devices. */
     var roomStartedAtMs: Int64
@@ -157,12 +178,15 @@ struct TripleShotGameConfig: Hashable {
     var opponentTeamName: String
     var teamColor: Int
     var opponentTeamColor: Int
+    /** How tightly the computer's defenders guard the human in 1v1 / 2v2 / 3v3. */
+    var defenseLevel: DefenseLevel
 
     init(
         playerName: String,
         gameType: GameType = .SHOOTING_CHALLENGE,
         limitMode: GameLimitMode = .TIME_ONLY,
         selectedCategories: KLinkedSet<QuestionCategory> = KLinkedSet(QuestionCategory.allCases),
+        selectedTopicKeys: KLinkedSet<String> = KLinkedSet(),
         roomId: String? = nil,
         roomStartedAtMs: Int64 = 0,
         botMatch: Bool = false,
@@ -181,12 +205,14 @@ struct TripleShotGameConfig: Hashable {
         teamName: String = "",
         opponentTeamName: String = "",
         teamColor: Int = Int(Int32(bitPattern: 0xff76d8ff)),
-        opponentTeamColor: Int = Int(Int32(bitPattern: 0xffffb779))
+        opponentTeamColor: Int = Int(Int32(bitPattern: 0xffffb779)),
+        defenseLevel: DefenseLevel = DefenseLevel.DEFAULT
     ) {
         self.playerName = playerName
         self.gameType = gameType
         self.limitMode = limitMode
         self.selectedCategories = selectedCategories
+        self.selectedTopicKeys = selectedTopicKeys
         self.roomId = roomId
         self.roomStartedAtMs = roomStartedAtMs
         self.botMatch = botMatch
@@ -206,6 +232,7 @@ struct TripleShotGameConfig: Hashable {
         self.opponentTeamName = opponentTeamName
         self.teamColor = teamColor
         self.opponentTeamColor = opponentTeamColor
+        self.defenseLevel = defenseLevel
     }
 
     /** Same as the main initialiser, for producers that hold the topics in an array or another sequence. */
@@ -214,6 +241,7 @@ struct TripleShotGameConfig: Hashable {
         gameType: GameType = .SHOOTING_CHALLENGE,
         limitMode: GameLimitMode = .TIME_ONLY,
         selectedCategories: S,
+        selectedTopicKeys: KLinkedSet<String> = KLinkedSet(),
         roomId: String? = nil,
         roomStartedAtMs: Int64 = 0,
         botMatch: Bool = false,
@@ -232,13 +260,15 @@ struct TripleShotGameConfig: Hashable {
         teamName: String = "",
         opponentTeamName: String = "",
         teamColor: Int = Int(Int32(bitPattern: 0xff76d8ff)),
-        opponentTeamColor: Int = Int(Int32(bitPattern: 0xffffb779))
+        opponentTeamColor: Int = Int(Int32(bitPattern: 0xffffb779)),
+        defenseLevel: DefenseLevel = DefenseLevel.DEFAULT
     ) where S.Element == QuestionCategory {
         self.init(
             playerName: playerName,
             gameType: gameType,
             limitMode: limitMode,
             selectedCategories: KLinkedSet(selectedCategories),
+            selectedTopicKeys: selectedTopicKeys,
             roomId: roomId,
             roomStartedAtMs: roomStartedAtMs,
             botMatch: botMatch,
@@ -257,12 +287,19 @@ struct TripleShotGameConfig: Hashable {
             teamName: teamName,
             opponentTeamName: opponentTeamName,
             teamColor: teamColor,
-            opponentTeamColor: opponentTeamColor
+            opponentTeamColor: opponentTeamColor,
+            defenseLevel: defenseLevel
         )
     }
 
     var isMultiplayer: Bool {
         return roomId != nil && roomId!.length > 0
+    }
+
+    /** The topics this match asks from (none when [selectedCategories] is empty: a match without questions). */
+    var selectedTopics: [QuestionTopic] {
+        return selectedCategories.isEmpty ? []
+            : QuestionTopicCatalog.resolve(selectedTopicKeys, selectedCategories)
     }
 
     var isPractice: Bool {
@@ -303,6 +340,7 @@ struct TripleShotGameConfig: Hashable {
         gameType: GameType? = nil,
         limitMode: GameLimitMode? = nil,
         selectedCategories: KLinkedSet<QuestionCategory>? = nil,
+        selectedTopicKeys: KLinkedSet<String>? = nil,
         roomId: String? = TripleShotGameConfig.COPY_KEEP_ROOM_ID,
         roomStartedAtMs: Int64? = nil,
         botMatch: Bool? = nil,
@@ -321,13 +359,15 @@ struct TripleShotGameConfig: Hashable {
         teamName: String? = nil,
         opponentTeamName: String? = nil,
         teamColor: Int? = nil,
-        opponentTeamColor: Int? = nil
+        opponentTeamColor: Int? = nil,
+        defenseLevel: DefenseLevel? = nil
     ) -> TripleShotGameConfig {
         var c = self
         if let v = playerName { c.playerName = v }
         if let v = gameType { c.gameType = v }
         if let v = limitMode { c.limitMode = v }
         if let v = selectedCategories { c.selectedCategories = v }
+        if let v = selectedTopicKeys { c.selectedTopicKeys = v }
         if roomId != TripleShotGameConfig.COPY_KEEP_ROOM_ID { c.roomId = roomId }
         if let v = roomStartedAtMs { c.roomStartedAtMs = v }
         if let v = botMatch { c.botMatch = v }
@@ -347,6 +387,7 @@ struct TripleShotGameConfig: Hashable {
         if let v = opponentTeamName { c.opponentTeamName = v }
         if let v = teamColor { c.teamColor = v }
         if let v = opponentTeamColor { c.opponentTeamColor = v }
+        if let v = defenseLevel { c.defenseLevel = v }
         return c
     }
 }
@@ -423,7 +464,10 @@ struct RoomMeta: Hashable {
     var createdAt: Int64 = 0
     var startedAt: Int64 = 0
     var gameType: String = GameType.SHOOTING_CHALLENGE.name
+    /** Parent subjects of the room's topics; the only list older clients read. */
     var categories: [String] = []
+    /** [QuestionTopic.key]s; newer clients prefer these over [categories]. Absent in older rooms. */
+    var topics: [String] = []
     var timeLimitSeconds: Int = 60
     var maxPlayers: Int = 4
 }

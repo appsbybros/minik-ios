@@ -1,7 +1,27 @@
 import UIKit
 
-/// Port of `ui/TripleShotHomeFragment.kt` (Android 6c38131), statement by statement (spec 18 §3.3, §4.3-§4.11,
+/// Port of `ui/TripleShotHomeFragment.kt` (Android b0a04a9), statement by statement (spec 18 §3.3, §4.3-§4.11,
 /// spec 22 §4.5 for the menu sections).
+///
+/// Android b0a04a9 (741624a, 2951792, 0b49e58, d0459c5, f971eaa): each section's title and + / − are centred on the
+/// section's face (MenuInk.centreHeading) and the "More below" arrow on its words (MenuInk.centreMoreBelow);
+/// Information, sources & privacy is a button like Settings beside it (no FamilyMenu.link, not bold); the name and room
+/// code fields draw their own hint (layout: no floating label, no box; FieldInk centres it). `keepHomeAboveSystemBars`:
+/// the menu (with its "More below" strip) ends above the system navigation and the open keyboard
+/// (SafeBottom.menu), the players and the resting ball stand above the navigation (SafeBottom.decorations,
+/// `homeBottomInset`) and the title keeps 34 dp from the top or goes 10 dp below a taller status bar or cutout
+/// (SafeTop.heading). On iOS AViewRoot gives those insets from the safe area (status bar = its top, navigation = the
+/// home indicator's band) and the keyboard's overlap (ime), AInsets.swift.
+///
+/// Android 6b21d6b (cbbbcf9, 832ae1e): the room's player names are isolated (model/PlayerNameText), and the
+/// Information window's buttons are not in capitals.
+///
+/// Android 8720cf8: a quick double tap opens each window or screen only once (8bb700d): Information & privacy through
+/// `openInformation` (oneOpenDialog()), the daily journey and its settings page through `startScreenOnce`, which starts
+/// a screen only while no screen it started is still opening or open (until Home's next onResume). Failed room actions
+/// show OnlineProblemText's short message instead of Firebase's text (f18906f), and joining a room says "No internet
+/// connection" at once when offline and gives up waiting after OnlineProblem.ANSWER_TIMEOUT_MS (3c4608f; a late answer
+/// still opens the room, a late failure is not shown).
 ///
 /// The main menu: private player name, topic selection, launches of every mode (free practice, play vs bot, Live rooms,
 /// league), the joiner's Live waiting lobby, information/privacy, entries to the daily journey and its settings page,
@@ -20,17 +40,24 @@ import UIKit
 ///
 /// Additions for the parity tests (no behaviour change): the arithmetic of the ball loop is `TripleShotHomeBallMotion`
 /// (the Kotlin locals and frame body, same statements and order), the arithmetic of `placeCharacters()` is
-/// `mayaFrame` / `guestFrame`, and the topic button text is `topicButtonText(selectedCategories:language:)`.
+/// `mayaFrame` / `guestFrame`, and the topic button text is `topicButtonText(names:playableCount:)`.
 ///
-/// iOS-only additions. (1) DESIGN 2.8 / 12.3, spec 18 §4.2.6 / §10.1: a guest waiting in a joined Live lobby leaves it on
+/// Topics (Android f5bc7f9): the picker saves QuestionTopic keys ("selected_topics"); on the first run after the update
+/// they are made from the old "selected_categories" subject names (QuestionTopicCatalog.savedSelection), and the subject
+/// names are still written for an older app version installed over this one. Android 22118f6: "every topic" is saved as
+/// its own setting ("selected_topics_all"), so topics added by later versions are chosen too; a choice saved by an older
+/// version is saved again once with it. The home title is two lines since a4b022c (layout: centred, 30sp, 0.92 spacing).
+///
+/// iOS-only addition (DESIGN 2.8 / 12.3, spec 18 §4.2.6 / §10.1): a guest waiting in a joined Live lobby leaves it on
 /// Android only with the system Back key (`waitingRoomBackCallback`), which iOS does not have. The room panel therefore
 /// gets one extra control, `IOS_LEAVE_ROOM_BUTTON_ID` ("Leave room" / "יציאה מהחדר", 48 dp, below the players line),
-/// which runs that callback exactly as Back would while it is enabled. (2) Spec 18 §4.4.3 / §10.4 and §4.4.9: the header
-/// and the scroll column (with its "More below" row) keep out of the taller iOS status bar and the home indicator
-/// (`TripleShotHomeLayout.applySafeArea`); the scenery and the decorations still cover the whole screen, as on Android.
+/// which runs that callback exactly as Back would while it is enabled. (The iOS-only safe-area listener of the layout,
+/// `applySafeArea`, is gone since Android b0a04a9: Android's own `keepHomeAboveSystemBars` keeps the header and the menu
+/// out of the system bars now, and the port runs it.)
 ///
-/// Skipped: the debug-only paths (none in this file besides the shell's), Cloud practice's activity (unreachable: its
-/// button stays in the removed card and `TripleShotDelivery.enabled` is false in release builds; spec 18 §4.5 / §8.11),
+/// Skipped: the debug-only paths (none in this file besides the shell's), Cloud practice's activity and so its
+/// `startScreenOnce` listener (unreachable: its button stays in the removed card and `TripleShotDelivery.enabled` is
+/// false in release builds; spec 18 §4.5 / §8.11),
 /// and the unused private functions `moveDisclaimerBelowInfoLink`, `directChildUnderRoot`, `chooseBotCharacter` and
 /// `chooseLocalMatchCharacters` (no caller, spec 18 §8.11).
 final class TripleShotHomeFragment: AFragment {
@@ -66,12 +93,16 @@ final class TripleShotHomeFragment: AFragment {
     private var homeMayaView: AImageView? = nil
     private var homeGuestCharacterView: AImageView? = nil
     private var homeBallFrame: ARunnable? = nil
+    /** Pixels kept free under the players and the resting ball: the system navigation (SafeBottom.decorations). */
+    private var homeBottomInset = 0
+    private var homePlaceCharacters: (() -> Void)? = nil
 
     private var prefs: ASharedPreferences!
 
-    /// Kotlin `MutableSet<QuestionCategory>` (`mutableSetOf()` / `toMutableSet()`: a LinkedHashSet).
-    private var selectedCategories:
-        KLinkedSet<QuestionCategory> = KLinkedSet()
+    /** Saved picker choice ([QuestionTopic.key]s), including topics whose banks are not packaged yet. */
+    /// (Kotlin `MutableSet<String>`: `mutableSetOf()` / `toMutableSet()`, a LinkedHashSet.)
+    private var selectedTopicKeys:
+        KLinkedSet<String> = KLinkedSet()
 
     /// View id of the iOS-only "Leave room" control of the room panel (no Android counterpart; see the type comment).
     static let IOS_LEAVE_ROOM_BUTTON_ID = "tripleShotHomeIosLeaveRoomButton"
@@ -146,8 +177,8 @@ final class TripleShotHomeFragment: AFragment {
             prefs.getString(TripleShotHomeFragment.KEY_PLAYER_NAME, "")
         )
 
-        selectedCategories =
-            loadSelectedCategories()
+        selectedTopicKeys =
+            loadSelectedTopicKeys()
 
         updateTopicButton()
 
@@ -265,7 +296,7 @@ final class TripleShotHomeFragment: AFragment {
         daily.minHeight = (Float(56) * daily.resources.displayMetrics.density).toInt()
         daily.setOnClickListener { [weak self] _ in
             guard let self else { return }
-            try! self.startActivity(AIntent(self.requireContext(), BasketballJourneyActivity.self))
+            self.startScreenOnce(intent: AIntent(self.requireContext(), BasketballJourneyActivity.self))
         }
         homeRequireView(view, R.id.practiceButton, AView.self).parentGroup!.addView(daily, 0)
         let settings = TripleShotButton()
@@ -274,7 +305,7 @@ final class TripleShotHomeFragment: AFragment {
         settings.minHeight = (Float(52) * settings.resources.displayMetrics.density).toInt()
         settings.setOnClickListener { [weak self] _ in
             guard let self else { return }
-            try! self.startActivity(AIntent(self.requireContext(), BasketballJourneyActivity.self).putExtra("page", "settings"))
+            self.startScreenOnce(intent: AIntent(self.requireContext(), BasketballJourneyActivity.self).putExtra("page", "settings"))
         }
         homeRequireView(view, R.id.homeContent, AViewGroup.self).addView(settings)
         let league = TripleShotButton()
@@ -295,6 +326,8 @@ final class TripleShotHomeFragment: AFragment {
             let body = FamilyMenu.section(parent: home, title: he ? heb : en, expanded: expanded, color: color)
             (body.parentGroup!.background as? FamilySkyDrawable)?
                 .setFaceGradient([argbInt(0xffd4e7f1), argbInt(0xffe5e8e5), argbInt(0xffdce5ef)])
+            // Title and + / − centred on the section's face, measured on the letters (owner, 2026-12-04).
+            if let heading = body.parentGroup!.getChildAt(0) as? ALinearLayout { MenuInk.centreHeading(heading) }
             return body
         }
         let oldActionCard = homeRequireView(view, R.id.practiceButton, AView.self).parentGroup!.parentGroup!
@@ -339,13 +372,67 @@ final class TripleShotHomeFragment: AFragment {
         let saved = section(en: "Results & standings", heb: "תוצאות ודירוגים", expanded: false, color: argbInt(0xffe91e63))
         move(v: homeRequireView(view, R.id.leaderboardButton, AView.self), to: saved, color: argbInt(0xffff5b67))
         let leaderboardButton = homeRequireView(view, R.id.leaderboardButton, TripleShotButton.self)
-        leaderboardButton.inkOverride = AColor.BLACK; leaderboardButton.labelOffsetDp = Float(-0.5)
+        leaderboardButton.inkOverride = AColor.BLACK
         homeRequireView(view, R.id.statsButton, AButton.self).text = he ? "ההתקדמות שלי" : "My progress"
         let advanced = section(en: "Advanced", heb: "מתקדם", expanded: false, color: FamilyMenu.ADVANCED)
         move(v: settings, to: advanced, color: FamilyMenu.ADVANCED)
         let info = homeRequireView(view, R.id.infoPrivacyButton, ATextView.self)
-        move(v: info, to: advanced, color: FamilyMenu.ADVANCED); FamilyMenu.link(t: info)
+        // A button like Settings beside it, not a text link (owner, 2026-12-04, of the results window's Home: "kinda
+        // strange that the 'Home' is not a button but a link").
+        move(v: info, to: advanced, color: FamilyMenu.ADVANCED)
+        info.paint.isFakeBoldText = false // the old footer link's bold (strengthenHomeFooter); Settings is not bold
         oldActionCard.parentGroup?.removeView(oldActionCard)
+        // FamilyMenu wraps the menu's scroll view in its "More below" strip on a post; this runs after it.
+        home.post { [weak view] in
+            if let frame = (view?.findViewById(R.id.homeScroll) as AView?)?.parentGroup as? FamilyMoreFrame {
+                MenuInk.centreMoreBelow(frame)
+            }
+        }
+        keepHomeAboveSystemBars(root: view)
+    }
+
+    /**
+     * The menu (with its "More below" strip) ends above the system navigation, 3-button bar or gesture handle, and
+     * above the keyboard while it is open, so a tapped field scrolls into sight; the players and the resting ball
+     * stand above the navigation (lead, 2026-12-04). The court picture still fills the whole screen. The title sits
+     * below the real status bar or camera cutout (SafeTop).
+     */
+    private func keepHomeAboveSystemBars(root: AView) {
+        TripleShotHomeFragment.keepAboveSystemBars(root: root, density: resources.displayMetrics.density) { [weak self] decorations in
+            guard let self = self else { return }
+            if decorations != self.homeBottomInset { self.homeBottomInset = decorations; self.homePlaceCharacters?() }
+        }
+    }
+
+    /// The body of `keepHomeAboveSystemBars` (Kotlin L316-339 at b0a04a9), statement by statement, with the fragment's
+    /// `dp()` at `density` and its `homeBottomInset` / `homePlaceCharacters` step as `decorations` (called with
+    /// `SafeBottom.decorations(navigation, cutout)` where Kotlin compares and stores it), so the parity tests can run it
+    /// on the built layout (no behaviour change). The listener reaches the root through its own argument (the same view
+    /// it is set on), so the root does not retain itself.
+    static func keepAboveSystemBars(root: AView, density: Float, decorations: @escaping (Int) -> Void) {
+        func dp(_ value: Int) -> Int { return (Float(value) * density + Float(0.5)).toInt() }
+        AViewCompat.setOnApplyWindowInsetsListener(root) { root, insets in
+            let navigation = insets.getInsets(AWindowInsetsCompat.navigationBars()).bottom
+            let cutout = insets.getInsets(AWindowInsetsCompat.displayCutout()).bottom
+            let keyboard = insets.getInsets(AWindowInsetsCompat.ime()).bottom
+            // FamilyMenu moves the scroll view into its "More below" frame with these same layout params.
+            let scroll: AView? = root.findViewById(R.id.homeScroll)
+            let frame: AView? = scroll?.parentGroup as? FamilyMoreFrame
+            let menu: AView? = frame ?? scroll
+            if let menu = menu, let params = menu.layoutParams as? AViewGroup.MarginLayoutParams {
+                let bottom = SafeBottom.menu(navigation, cutout, keyboard)
+                if params.bottomMargin != bottom { params.bottomMargin = bottom; menu.layoutParams = params }
+            }
+            decorations(SafeBottom.decorations(navigation, cutout))
+            // The title keeps its designed 34 dp from the top and goes 10 dp below a taller status bar or camera cutout.
+            if let header: AView = root.findViewById(R.id.homeFixedHeader) {
+                let top = SafeTop.heading(dp(34), insets.getInsets(AWindowInsetsCompat.statusBars()).top,
+                                          insets.getInsets(AWindowInsetsCompat.displayCutout()).top, dp(10))
+                if header.paddingTop != top { header.setPadding(header.paddingLeft, top, header.paddingRight, header.paddingBottom) }
+            }
+            return insets
+        }
+        AViewCompat.requestApplyInsets(root)
     }
 
     /**
@@ -424,7 +511,8 @@ final class TripleShotHomeFragment: AFragment {
             let density = self.resources.displayMetrics.density
 
             let mayaPlacement = TripleShotHomeFragment.mayaFrame(
-                rootWidth: root.width, rootHeight: root.height, drawable: maya.drawable, density: density
+                rootWidth: root.width, rootHeight: root.height, drawable: maya.drawable, density: density,
+                bottomInset: self.homeBottomInset
             )
             let mayaParams = maya.layoutParams!
             mayaParams.width = mayaPlacement.width
@@ -436,7 +524,8 @@ final class TripleShotHomeFragment: AFragment {
             // Smaller mascot on the opposite side. Its lower body deliberately sits behind the
             // ball's usual resting area, so the ball can partially obscure it as requested.
             let guestPlacement = TripleShotHomeFragment.guestFrame(
-                rootWidth: root.width, rootHeight: root.height, drawable: guest.drawable, density: density
+                rootWidth: root.width, rootHeight: root.height, drawable: guest.drawable, density: density,
+                bottomInset: self.homeBottomInset
             )
             let guestParams = guest.layoutParams!
             guestParams.width = guestPlacement.width
@@ -445,6 +534,7 @@ final class TripleShotHomeFragment: AFragment {
             guest.x = guestPlacement.x
             guest.y = guestPlacement.y
         }
+        homePlaceCharacters = { placeCharacters() }
         root.post { placeCharacters() }
         root.addOnLayoutChangeListener(AOnLayoutChangeListener { _, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom in
             if right - left != oldRight - oldLeft || bottom - top != oldBottom - oldTop { placeCharacters() }
@@ -473,7 +563,8 @@ final class TripleShotHomeFragment: AFragment {
         homeBallView = ball
 
         let density = resources.displayMetrics.density
-        // floorY, maxX, x, y, vx, vy, bounceCount, lastNs = System.nanoTime(), startedNs = lastNs (Kotlin L410-419).
+        // floorY, maxX, x, y, vx, vy, bounceCount, lastNs = System.nanoTime(), startedNs = lastNs, playedSec = 0f
+        // (Kotlin L414-428).
         var motion = TripleShotHomeBallMotion(
             rootWidth: root.width, rootHeight: root.height, size: size, density: density, nowNs: ASystem.nanoTime()
         )
@@ -488,6 +579,8 @@ final class TripleShotHomeFragment: AFragment {
             if !self.isAdded || ball.parentGroup !== root { return }
 
             let now = ASystem.nanoTime()
+            // The floor is above the system navigation, read every frame: the insets can arrive after the ball starts.
+            motion.bottomInset = self.homeBottomInset
             let step = motion.frame(now: now)
 
             ball.x = step.x
@@ -601,7 +694,7 @@ final class TripleShotHomeFragment: AFragment {
             validatedName()
         else { return }
 
-        if selectedCategories.isEmpty {
+        if playableTopics().isEmpty {
             AToast.makeText(
                 requireContext(),
                 res: R.string.minik_swish_choose_at_least_one_topic,
@@ -623,8 +716,8 @@ final class TripleShotHomeFragment: AFragment {
                         playerName: name,
                         gameType: gameType,
                         limitMode: limitMode,
-                        selectedCategories:
-                            self.selectedCategories,
+                        selectedCategories: self.playableCategories(),
+                        selectedTopicKeys: self.playableTopicKeys(),
                         playerCharacterId: playerCharacterId,
                         seed: ASystem.currentTimeMillis(),
                         ballLimit: Int(Int32.max),
@@ -655,9 +748,10 @@ final class TripleShotHomeFragment: AFragment {
             // Keep the real-art guard for future roster additions; all current characters have packs.
             canSelectHuman: { TripleShotCharacterVisualCatalog.hasVisuals(characterId: $0.id) },
             canSelectBot: { TripleShotCharacterVisualCatalog.hasVisuals(characterId: $0.id) },
+            initialDefenseLevel: TripleShotDefenseLevelStore.load(requireContext()),
             onStart: { selection in
                 let gameType = selection.gameType
-                if gameType != GameType.ONE_ON_ONE && gameType != GameType.TEAM_MATCH && self.selectedCategories.isEmpty {
+                if gameType != GameType.ONE_ON_ONE && gameType != GameType.TEAM_MATCH && self.playableTopics().isEmpty {
                     AToast.makeText(
                         self.requireContext(),
                         res: R.string.minik_swish_choose_at_least_one_topic,
@@ -680,6 +774,8 @@ final class TripleShotHomeFragment: AFragment {
 
                 self.savePlayerCharacterId(id: resolvedHumanId)
                 self.saveBotCharacterId(id: resolvedBotId)
+                // Remembered for the next setup, the league and the daily journey.
+                TripleShotDefenseLevelStore.save(self.requireContext(), selection.defenseLevel)
 
                 (self.parentFragment as? TripleShotHostFragment)?
                     .startGame(
@@ -690,7 +786,8 @@ final class TripleShotHomeFragment: AFragment {
                                 gameType == GameType.HORSE || gameType == GameType.ONE_ON_ONE || gameType == GameType.TEAM_MATCH
                                 ? GameLimitMode.BALLS_ONLY
                                 : GameLimitMode.TIME_ONLY,
-                            selectedCategories: self.selectedCategories,
+                            selectedCategories: self.playableCategories(),
+                            selectedTopicKeys: self.playableTopicKeys(),
                             botMatch: true,
                             playerCharacterId: resolvedHumanId,
                             botCharacterId: resolvedBotId,
@@ -703,7 +800,8 @@ final class TripleShotHomeFragment: AFragment {
                             ballLimit: Int(Int32.max),
                             timeLimitSeconds:
                                 gameType == GameType.HORSE || gameType == GameType.ONE_ON_ONE || gameType == GameType.TEAM_MATCH ? 0
-                                : TripleShotHomeFragment.SHOOTING_CHALLENGE_SECONDS
+                                : TripleShotHomeFragment.SHOOTING_CHALLENGE_SECONDS,
+                            defenseLevel: selection.defenseLevel
                         )
                     )
             }
@@ -776,82 +874,110 @@ final class TripleShotHomeFragment: AFragment {
     }
 
     private func showTopicPicker() {
-        TripleShotTopicsDialog.show(c: requireContext(), title: getString(R.string.minik_swish_choose_topics), selected: selectedCategories) { pending in
-            self.selectedCategories = pending; self.saveSelectedCategories(); self.updateTopicButton()
+        // `selectedTopicKeys + playableTopicKeys()`: the saved order, then the played topics not in it.
+        var opening = selectedTopicKeys
+        opening.addAll(playableTopicKeys())
+        TripleShotTopicsDialog.show(
+            c: requireContext(),
+            title: getString(R.string.minik_swish_choose_topics),
+            // A saved choice whose topics are not packaged yet opens with what the match would really ask.
+            selected: opening,
+            available: availableTopics()
+        ) { pending in
+            self.selectedTopicKeys = pending
+            self.saveSelectedTopics()
+            self.updateTopicButton()
         }
     }
 
+    /** Topics whose banks are packaged, in display order. */
+    private func availableTopics() -> [QuestionTopic] {
+        return TripleShotQuestionRepository.availableTopics(context: requireContext())
+    }
+
+    /** What a match asks now: the selected topics that are packaged (see [QuestionTopicCatalog.playable]). */
+    private func playableTopics() -> [QuestionTopic] {
+        let packaged = Set(availableTopics())
+        return QuestionTopicCatalog.playable(
+            QuestionTopicCatalog.resolve(selectedTopicKeys, [QuestionCategory]())
+        ) { packaged.contains($0) }
+    }
+
+    private func playableTopicKeys() -> KLinkedSet<String> {
+        return KLinkedSet(playableTopics().map { $0.key })
+    }
+
+    /** Parent subjects of the played topics: stats, bots, HORSE and old online clients use these. */
+    private func playableCategories() -> KLinkedSet<QuestionCategory> {
+        return QuestionTopicCatalog.subjectsOf(playableTopics())
+    }
+
+    /** "Topics: all", "Topics: Java • Python", "Java, Python +3"... kept short enough for the button. */
     private func updateTopicButton() {
-        let language =
-            currentLanguageCode()
+        let names =
+            QuestionTopicCatalog.summaryNames(playableTopicKeys(), availableTopics(), currentLanguageCode())
 
         topicButton.text =
-            TripleShotHomeFragment.topicButtonText(
-                selectedCategories: selectedCategories,
-                language: language
-            )
+            TripleShotHomeFragment.topicButtonText(names: names, playableCount: playableTopicKeys().count)
     }
 
-    /// The `when` of updateTopicButton (Kotlin L939-963) for a selection and a language code: all topics ->
-    /// "Topics: all"; one or two -> the prefix, a space and their labels in ordinal order joined by " • "; more -> the
-    /// `minik_swish_topics_count` plural. (`getString` / `resources.getQuantityString` of the fragment are the app's
-    /// string tables.)
-    static func topicButtonText(selectedCategories: KLinkedSet<QuestionCategory>, language: String) -> String {
-        let all =
-            KLinkedSet(QuestionCategory.allCases)
-
-        if selectedCategories == all {
-            return AResources.getString(
-                R.string.minik_swish_topics_all
-            )
-        } else if selectedCategories.count <= 2 {
-            return AResources.getString(
-                R.string.minik_swish_topics_prefix
-            ) +
-                " " +
-                selectedCategories.elements
-                    .kSortedBy { $0.ordinal }
-                    .map {
-                        $0.labelFor(languageCode: language)
-                    }
-                    .joined(separator: " \u{2022} ")
-        } else {
-            return AContextResources.shared.getQuantityString(
-                R.plurals.minik_swish_topics_count,
-                selectedCategories.count,
-                selectedCategories.count
-            )
+    /// The text of updateTopicButton (Kotlin L938-957) for the summary names (nil = every available topic) and the
+    /// number of played topics: the first candidate of at most TOPIC_BUTTON_MAX_CHARS UTF-16 units among "<prefix>
+    /// <names joined by " • ">" (two names or fewer), "<a>, <b> +<n>" (more than two), "<a> +<n>" (more than one) and
+    /// the single name, else the `minik_swish_topics_count` plural. (The fragment's `getString` /
+    /// `resources.getQuantityString` are the app's string tables.)
+    static func topicButtonText(names: [String]?, playableCount: Int) -> String {
+        guard let names = names else {
+            return AResources.getString(R.string.minik_swish_topics_all)
         }
+        let prefix = AResources.getString(R.string.minik_swish_topics_prefix)
+        // Kotlin `listOfNotNull(...)`, in this order.
+        var candidates: [String] = []
+        if names.count <= 2 { candidates.append("\(prefix) " + names.joined(separator: " \u{2022} ")) }
+        if names.count > 2 {
+            candidates.append(AResources.getString(R.string.minik_swish_topics_two_more, names[0], names[1], names.count - 2))
+        }
+        if names.count > 1 {
+            candidates.append(AResources.getString(R.string.minik_swish_topics_one_more, names[0], names.count - 1))
+        }
+        if names.count == 1 { candidates.append(names[0]) }
+        if let fitting = candidates.first(where: { $0.length <= TripleShotHomeFragment.TOPIC_BUTTON_MAX_CHARS }) {
+            return fitting
+        }
+        return AContextResources.shared.getQuantityString(R.plurals.minik_swish_topics_count, playableCount, playableCount)
     }
 
-    private func loadSelectedCategories() ->
-        KLinkedSet<QuestionCategory> {
-
-        let saved =
-            prefs.getStringSet(
-                TripleShotHomeFragment.KEY_SELECTED_CATEGORIES,
-                nil
-            )
-
-        guard let saved, !saved.isEmpty else {
-            return KLinkedSet(QuestionCategory.allCases)
+    /**
+     * Reads "selected_topics" and "selected_topics_all" (every topic, also those added later). A choice saved by an
+     * older version is saved again once, with "selected_topics_all"; before "selected_topics" existed it is made
+     * from "selected_categories".
+     */
+    private func loadSelectedTopicKeys() -> KLinkedSet<String> {
+        // `if (prefs.contains(key)) prefs.getStringSet(key, null)?.toSet() else null`
+        func saved(_ key: String) -> [String]? {
+            return prefs.contains(key) ? prefs.getStringSet(key, nil) : nil
         }
 
-        // `runCatching { QuestionCategory.valueOf(name) }.getOrNull()`: unknown names are dropped.
-        let parsed =
-            KLinkedSet(saved.compactMap { name in
-                QuestionCategory.named(name)
-            })
-
-        return parsed.isEmpty ? KLinkedSet(QuestionCategory.allCases) : parsed
+        let savedTopics = saved(TripleShotHomeFragment.KEY_SELECTED_TOPICS)
+        let savedAll: Bool? = prefs.contains(TripleShotHomeFragment.KEY_ALL_TOPICS)
+            ? prefs.getBoolean(TripleShotHomeFragment.KEY_ALL_TOPICS, false) : nil
+        let keys = QuestionTopicCatalog.savedSelection(savedTopics, saved(TripleShotHomeFragment.KEY_SELECTED_CATEGORIES), savedAll)
+        if savedTopics == nil || savedAll == nil {
+            selectedTopicKeys = keys
+            saveSelectedTopics()
+        }
+        return keys
     }
 
-    private func saveSelectedCategories() {
+    private func saveSelectedTopics() {
+        let topics = QuestionTopicCatalog.resolve(selectedTopicKeys, [QuestionCategory]())
         prefs.edit()
+            .putStringSet(TripleShotHomeFragment.KEY_SELECTED_TOPICS, selectedTopicKeys.elements)
+            .putBoolean(TripleShotHomeFragment.KEY_ALL_TOPICS, QuestionTopicCatalog.choosesAll(selectedTopicKeys, availableTopics()))
+            // Still written so that an older app version installed over this one keeps the choice.
             .putStringSet(
                 TripleShotHomeFragment.KEY_SELECTED_CATEGORIES,
-                selectedCategories
-                    .map { $0.name }
+                QuestionTopicCatalog.subjectsOf(topics).map { $0.name }
             )
             .apply()
     }
@@ -865,7 +991,7 @@ final class TripleShotHomeFragment: AFragment {
     }
     private func openLiveSetupWithNickname(name: String) {
 
-        if selectedCategories.isEmpty {
+        if playableTopics().isEmpty {
             AToast.makeText(
                 requireContext(),
                 res: R.string.minik_swish_choose_at_least_one_topic,
@@ -877,7 +1003,8 @@ final class TripleShotHomeFragment: AFragment {
 
         (parentFragment as? TripleShotHostFragment)?.showLiveSetup(
             playerName: name,
-            selectedCategories: selectedCategories,
+            selectedCategories: playableCategories(),
+            selectedTopicKeys: playableTopicKeys(),
             playerCharacterId: loadPlayerCharacterId()
         )
     }
@@ -902,12 +1029,33 @@ final class TripleShotHomeFragment: AFragment {
         }
 
         TripleShotOnlineIdentity.choose(c: requireContext()) { name in
+        // Offline, Firebase would wait without answering: say so at once ([OnlineProblemText]).
+        if let it = OnlineProblemText.offline(self.requireContext()) {
+            AToast.makeText(self.requireContext(), it, AToast.LENGTH_LONG).show()
+            return
+        }
         button.isEnabled = false
+        var answered = false
+        let noAnswer = ARunnable {
+            if !answered && self.isAdded {
+                answered = true
+                button.isEnabled = true
+                AToast.makeText(
+                    self.requireContext(),
+                    OnlineProblemText.noAnswer(self.requireContext(), "Join room"),
+                    AToast.LENGTH_LONG
+                ).show()
+            }
+        }
+        button.postDelayed(noAnswer, OnlineProblem.ANSWER_TIMEOUT_MS)
 
         self.firebase.joinRoom(
             codeRaw: code,
             playerName: name
         ) { result in
+            button.removeCallbacks(noAnswer)
+            let late = answered
+            answered = true
             if !self.isAdded { return }
 
             button.isEnabled = true
@@ -922,7 +1070,7 @@ final class TripleShotHomeFragment: AFragment {
                 self.showRoomPanel(code: code)
                 self.listenToRoom(code: code)
             case .failure(let error):
-                self.showError(throwable: error)
+                if !late { self.showError(throwable: error) }
             }
         }
         }
@@ -1003,13 +1151,7 @@ final class TripleShotHomeFragment: AFragment {
                         self.validatedName()
                             ?? self.getString(R.string.triple_shot_live_setup_player_fallback)
 
-                    let parsedCategories =
-                        KLinkedSet(
-                            meta.categories
-                                .compactMap { categoryName in
-                                    QuestionCategory.named(categoryName)
-                                }
-                        )
+                    let roomTopics = QuestionTopicCatalog.selectionOf(meta.topics, meta.categories)
 
                     (self.parentFragment as? TripleShotHostFragment)?
                         .startGame(
@@ -1023,8 +1165,8 @@ final class TripleShotHomeFragment: AFragment {
                                         ?? GameType.SHOOTING_CHALLENGE) == GameType.HORSE
                                     ? GameLimitMode.BALLS_ONLY
                                     : GameLimitMode.TIME_ONLY,
-                                selectedCategories:
-                                    parsedCategories.isEmpty ? KLinkedSet(QuestionCategory.allCases) : parsedCategories,
+                                selectedCategories: roomTopics.categories,
+                                selectedTopicKeys: roomTopics.keys,
                                 roomId: code,
                                 roomStartedAtMs: meta.startedAt,
                                 playerCharacterId: self.loadPlayerCharacterId(),
@@ -1161,7 +1303,7 @@ final class TripleShotHomeFragment: AFragment {
             : players
                 .prefix(4)
                 .map {
-                    $0.name.kotlinIsBlank ? getString(R.string.triple_shot_live_setup_player_fallback) : $0.name
+                    PlayerNameText.isolate(name: $0.name.kotlinIsBlank ? getString(R.string.triple_shot_live_setup_player_fallback) : $0.name)
                 }
                 .joined(separator: "  \u{2022}  ")
 
@@ -1188,9 +1330,14 @@ final class TripleShotHomeFragment: AFragment {
      * but the Play Console itself will also require a public URL.
      */
     private func showInformationAndPrivacy() {
+        // A quick second tap must not open a second copy under the first ([oneOpenDialog]).
+        if !openInformation.mayOpen() { return }
+        // PORT (iOS only): the App Store build opens the iOS policy page (miniklearn.com .../privacy-ios.html, which
+        // names Apple's motion sensors and the App Store instead of Google Play); Android reads
+        // minik_swish_privacy_policy_url. Both strings are synced from Android (values = Hebrew, values-en = English).
         let url =
             getString(
-                R.string.minik_swish_privacy_policy_url
+                R.string.minik_swish_privacy_policy_url_ios
             ).ktrim()
 
         let builder =
@@ -1227,7 +1374,10 @@ final class TripleShotHomeFragment: AFragment {
             }
         }
 
-        builder.show()
+        let dialog = builder.show()
+        // The app's normal button text, not CLOSE / OPEN PRIVACY POLICY.
+        for which in [AAlertDialog.BUTTON_POSITIVE, AAlertDialog.BUTTON_NEGATIVE] { dialog.getButton(which)?.isAllCaps = false }
+        openInformation.opened(dialog)
     }
 
     private func currentLanguageCode() -> String {
@@ -1235,15 +1385,13 @@ final class TripleShotHomeFragment: AFragment {
             .language
     }
 
+    /** A short message for the player ([OnlineProblemText]); the technical one goes to the log only. */
     private func showError(
         throwable: Error
     ) {
         AToast.makeText(
             requireContext(),
-            homeThrowableMessage(throwable)
-                ?? getString(
-                    R.string.minik_swish_firebase_error
-                ),
+            OnlineProblemText.message(requireContext(), throwable, "Home room action"),
             AToast.LENGTH_LONG
         ).show()
     }
@@ -1270,6 +1418,36 @@ final class TripleShotHomeFragment: AFragment {
             false
     }
 
+    /** Information & privacy on screen. */
+    private let openInformation = oneOpenDialog()
+
+    /** A screen that Home opened in its own activity: open until Home is in front again. */
+    private final class OpenedScreen {
+        var open = true
+    }
+
+    private let openedScreens = OneOpenWindow<OpenedScreen> { $0.open }
+    private var openedScreen: OpenedScreen? = nil
+
+    /**
+     * Starts [intent] unless a screen started from Home is still opening or open (owner's report of 2026-12-02 and the
+     * Home check that followed: a quick double tap opened Daily court journey and Settings twice, so Back seemed to
+     * do nothing).
+     */
+    private func startScreenOnce(intent: AIntent) {
+        if !openedScreens.mayOpen() { return }
+        let screen = OpenedScreen()
+        openedScreen = screen
+        openedScreens.opened(screen)
+        try! startActivity(intent)
+    }
+
+    override func onResume() {
+        super.onResume()
+        openedScreen?.open = false
+        openedScreen = nil
+    }
+
     override func onDestroyView() {
         // androidx saves the view hierarchy state just before the view is torn down (see homeSavedViewState).
         homeSavedViewState = homeSaveViewState()
@@ -1277,6 +1455,7 @@ final class TripleShotHomeFragment: AFragment {
         homeBallView = nil
         homeMayaView = nil
         homeGuestCharacterView = nil
+        homePlaceCharacters = nil
         stopRoomListeners()
         waitingRoomBackCallback = nil
         super.onDestroyView()
@@ -1368,6 +1547,17 @@ final class TripleShotHomeFragment: AFragment {
     private static let KEY_SELECTED_CATEGORIES =
         "selected_categories"
 
+    private static let KEY_SELECTED_TOPICS =
+        "selected_topics"
+
+    /** True when the player chose every topic, so topics added by later versions are chosen too. */
+    private static let KEY_ALL_TOPICS =
+        "selected_topics_all"
+
+    /** About two lines of the 14sp topic button on a narrow phone. */
+    static let TOPIC_BUTTON_MAX_CHARS =
+        34
+
     private static let KEY_PLAYER_CHARACTER =
         "player_character"
 
@@ -1388,10 +1578,12 @@ final class TripleShotHomeFragment: AFragment {
         var y: Float
     }
 
-    /// Maya (`triple_shot_home_maya`), Kotlin L337-356: height `clamp(0.225·H, dp(135), dp(180))`, the drawable's
-    /// intrinsic aspect (0.58 without one), width `max(trunc(h·aspect), dp(96))`, 30 % of her width off the right
-    /// edge, 1 dp above the bottom. `dp` is the fragment's rounded `dp()` at `density`.
-    static func mayaFrame(rootWidth: Int, rootHeight: Int, drawable: ADrawable?, density: Float) -> CharacterFrame {
+    /// Maya (`triple_shot_home_maya`), Kotlin L414-433 at b0a04a9 (L337-356 at 6b21d6b): height
+    /// `clamp(0.225·H, dp(135), dp(180))`, the drawable's intrinsic aspect (0.58 without one), width `max(trunc(h·aspect), dp(96))`, 30 % of her width off the right
+    /// edge, 1 dp above the bottom, which is `bottomInset` (Android b0a04a9: `homeBottomInset`, the system navigation)
+    /// above the root's bottom. `dp` is the fragment's rounded `dp()` at `density`.
+    static func mayaFrame(rootWidth: Int, rootHeight: Int, drawable: ADrawable?, density: Float,
+                          bottomInset: Int = 0) -> CharacterFrame {
         func dp(_ value: Int) -> Int { return (Float(value) * density + Float(0.5)).toInt() }
         let mayaHeight = (Float(rootHeight) * Float(0.225))
             .coerceIn(Float(dp(135)), Float(dp(180)))
@@ -1408,14 +1600,15 @@ final class TripleShotHomeFragment: AFragment {
         let width = mayaWidth.toInt().coerceAtLeast(dp(96))
         let height = mayaHeight.toInt()
         let x = (Float(rootWidth) - Float(width) * Float(0.70)).coerceAtLeast(0)
-        let y = (Float(rootHeight) - mayaHeight - Float(dp(1))).coerceAtLeast(0)
+        let y = (Float(rootHeight - bottomInset) - mayaHeight - Float(dp(1))).coerceAtLeast(0)
         return CharacterFrame(width: width, height: height, x: x, y: y)
     }
 
-    /// The guest (`triple_shot_home_unicorn32`), Kotlin L360-379: height `clamp(0.155·H, dp(92), dp(125))`, aspect
-    /// (0.82 without a drawable), width `max(trunc(h·aspect), dp(70))`, x `max(-0.22·h·aspect, -dp(24))`, 1 dp above
-    /// the bottom.
-    static func guestFrame(rootWidth: Int, rootHeight: Int, drawable: ADrawable?, density: Float) -> CharacterFrame {
+    /// The guest (`triple_shot_home_unicorn32`), Kotlin L437-456 at b0a04a9 (L360-379 at 6b21d6b): height
+    /// `clamp(0.155·H, dp(92), dp(125))`, aspect (0.82 without a drawable), width `max(trunc(h·aspect), dp(70))`, x `max(-0.22·h·aspect, -dp(24))`, 1 dp above
+    /// the bottom (`bottomInset` above the root's bottom).
+    static func guestFrame(rootWidth: Int, rootHeight: Int, drawable: ADrawable?, density: Float,
+                           bottomInset: Int = 0) -> CharacterFrame {
         func dp(_ value: Int) -> Int { return (Float(value) * density + Float(0.5)).toInt() }
         let guestHeight = (Float(rootHeight) * Float(0.155))
             .coerceIn(Float(dp(92)), Float(dp(125)))
@@ -1432,7 +1625,7 @@ final class TripleShotHomeFragment: AFragment {
         let width = guestWidth.toInt().coerceAtLeast(dp(70))
         let height = guestHeight.toInt()
         let x = (-guestWidth * Float(0.22)).coerceAtLeast(-Float(dp(24)))
-        let y = (Float(rootHeight) - guestHeight - Float(dp(1))).coerceAtLeast(0)
+        let y = (Float(rootHeight - bottomInset) - guestHeight - Float(dp(1))).coerceAtLeast(0)
         return CharacterFrame(width: width, height: height, x: x, y: y)
     }
 }
@@ -1440,13 +1633,21 @@ final class TripleShotHomeFragment: AFragment {
 // MARK: - The one-shot home ball (Kotlin L409-475)
 
 /// The state of installAndStartHomeBall: the Kotlin locals (`floorY`, `maxX`, `x`, `y`, `vx`, `vy`, `bounceCount`,
-/// `lastNs`, `startedNs`, L410-419) and the body of its frame Runnable (L428-475), with the same Float statements in the
-/// same order, as a value type so the parity tests can drive it with a fixed clock (JVM golden vectors in HomeTests;
-/// spec 18 §4.4.10). Units are Android px: the speeds and thresholds are multiplied by the density as on Android.
+/// `lastNs`, `startedNs`, `playedSec`, L414-428) and the body of its frame Runnable (L437-520), with the same Float
+/// statements in the same order, as a value type so the parity tests can drive it with a fixed clock (golden vectors in
+/// HomeTests; spec 18 §4.4.10). Units are Android px: the speeds and thresholds are multiplied by the density as on
+/// Android. Android f5bc7f9: the bounce runs on its own clock (`playedSec`, the sum of the clamped frame steps), so a
+/// slow phone sees the whole bounce, only slower; the old 7 s wall-clock stop froze the ball mid-air there.
 struct TripleShotHomeBallMotion {
     let size: Int
     let density: Float
-    let floorY: Float
+    let rootHeight: Int
+    /// Android b0a04a9 (2951792): `homeBottomInset`, the system navigation's room under the ball; the fragment sets it
+    /// before every frame (Kotlin reads it in `floorY()` each time).
+    var bottomInset: Int
+    /// Kotlin `fun floorY() = (root.height - homeBottomInset - size).coerceAtLeast(0).toFloat()`: read every frame,
+    /// since the insets can arrive after the ball starts.
+    var floorY: Float { return (rootHeight - bottomInset - size).coerceAtLeast(0).toFloat() }
     let maxX: Float
     var x: Float
     var y: Float
@@ -1455,6 +1656,8 @@ struct TripleShotHomeBallMotion {
     var bounceCount: Int
     var lastNs: Int64
     let startedNs: Int64
+    /// Kotlin `var playedSec = 0f`: the sum of the frame steps.
+    var playedSec: Float
 
     /// What one frame writes to the views (Kotlin L463-475).
     struct Step: Equatable {
@@ -1463,20 +1666,23 @@ struct TripleShotHomeBallMotion {
         var y: Float
         /// `ball.rotation += (vx * dt / size) * 105f` (degrees), nil when `size <= 0` (Kotlin `if (size > 0)`).
         var rotationDelta: Float?
-        /// `homeMayaView?.alpha = 1f - .75f * (elapsedSec / 5f).coerceIn(0f, 1f)`.
+        /// `homeMayaView?.alpha = 1f - .75f * (playedSec / 5f).coerceIn(0f, 1f)`; .25f when the loop ends with the
+        /// ball in the air.
         var mayaAlpha: Float
-        /// `(!settled || elapsedSec < 5f) && elapsedSec < 7.0f`: `root.postOnAnimation(this)`.
+        /// `(!settled || playedSec < 5f) && playedSec < 9f && wallSec < 20f`: `root.postOnAnimation(this)`. Otherwise a
+        /// ball still above the floor is put on it (`y = floorY; ball.y = y; homeMayaView?.alpha = .25f`): `y` is then
+        /// the floor.
         var postAgain: Bool
     }
 
     /// Kotlin L410-419 for a root of `rootWidth` x `rootHeight` px, a ball of `size` px and `nowNs` =
     /// `System.nanoTime()` at install (taken before the 180 ms delay).
-    init(rootWidth: Int, rootHeight: Int, size: Int, density: Float, nowNs: Int64) {
+    init(rootWidth: Int, rootHeight: Int, size: Int, density: Float, nowNs: Int64, bottomInset: Int = 0) {
         self.size = size
         self.density = density
-        let floorY = (rootHeight - size).coerceAtLeast(0).toFloat()
+        self.rootHeight = rootHeight
+        self.bottomInset = bottomInset
         let maxX = (rootWidth - size).coerceAtLeast(0).toFloat()
-        self.floorY = floorY
         self.maxX = maxX
 
         x = (Float(rootWidth) * Float(0.76) - Float(size) * Float(0.5)).coerceIn(0, maxX)
@@ -1486,6 +1692,7 @@ struct TripleShotHomeBallMotion {
         bounceCount = 0
         lastNs = nowNs
         startedNs = nowNs
+        playedSec = 0
     }
 
     /// The frame Runnable's body after its `isAdded` / parent guard (Kotlin L429-475).
@@ -1493,6 +1700,7 @@ struct TripleShotHomeBallMotion {
         let dt = ((now - lastNs).toFloat() / Float(1_000_000_000))
             .coerceIn(0.001, 0.032)
         lastNs = now
+        playedSec += dt
 
         // Approximate real-world gravity in screen space. The restitution slowly drops,
         // so each bounce is visibly lower than the previous one.
@@ -1525,16 +1733,23 @@ struct TripleShotHomeBallMotion {
 
         let rotationDelta: Float? = size > 0 ? (vx * dt / Float(size)) * Float(105) : nil
 
-        let elapsedSec = (now - startedNs).toFloat() / Float(1_000_000_000)
-        let mayaAlpha = Float(1) - Float(0.75) * (elapsedSec / Float(5)).coerceIn(0, 1)
+        var mayaAlpha = Float(1) - Float(0.75) * (playedSec / Float(5)).coerceIn(0, 1)
         let settled = y >= floorY - Float(0.5) && vy == 0 && abs(vx) < Float(18) * density
+        let wallSec = (now - startedNs).toFloat() / Float(1_000_000_000)
+
+        let postAgain = (!settled || playedSec < 5) && playedSec < 9 && wallSec < 20
+        if !postAgain && y < floorY {
+            // A very slow device ran out of time: the ball ends resting on the floor, never in the air.
+            y = floorY
+            mayaAlpha = 0.25
+        }
 
         return Step(
             x: x,
             y: y,
             rotationDelta: rotationDelta,
             mayaAlpha: mayaAlpha,
-            postAgain: (!settled || elapsedSec < 5) && elapsedSec < Float(7.0)
+            postAgain: postAgain
         )
     }
 }
@@ -1575,12 +1790,6 @@ private func homeSetBackgroundTintList(_ view: AView, _ tint: AColorStateList?) 
     }
 }
 
-/// `Throwable.message` of a repository / Firebase failure (nil when the exception has no message).
-private func homeThrowableMessage(_ error: Error) -> String? {
-    if let exception = error as? AFirebaseException { return exception.message }
-    return (error as? LocalizedError)?.errorDescription
-}
-
 // MARK: - res/layout/fragment_triple_shot_home.xml
 
 /// `res/layout/fragment_triple_shot_home.xml` built in code, in XML order, with the same ids, attributes and layout
@@ -1589,8 +1798,8 @@ private func homeThrowableMessage(_ error: Error) -> String? {
 /// inflater (`rInflateChildren` before `parent.addView`). `TripleShotHomeFragment.onViewCreated` then re-organizes the
 /// tree exactly like Android.
 ///
-/// iOS-only additions: the "Leave room" control in the room panel (`TripleShotHomeFragment.IOS_LEAVE_ROOM_BUTTON_ID`) and
-/// the safe-area listener of the root (`applySafeArea`).
+/// iOS-only addition: the "Leave room" control in the room panel (`TripleShotHomeFragment.IOS_LEAVE_ROOM_BUTTON_ID`).
+/// Android b0a04a9 (f971eaa): the name and room code fields have their own hint, no floating label and no box.
 enum TripleShotHomeLayout {
 
     /// `getDimensionPixelSize` of an XML `Ndp`.
@@ -1642,12 +1851,15 @@ enum TripleShotHomeLayout {
         header.setPaddingRelative(px(20), px(34), px(20), px(8))
 
         //   <com.appsbybros.minik.swish.ui.OutlinedTitleView @+id/homeTitle wrap x wrap @string/triple_shot_title
-        //    textColor @color/triple_shot_ink 32sp bold>
+        //    gravity center lineSpacingMultiplier 0.92 textColor @color/triple_shot_ink 30sp bold>
+        //   (Android a4b022c: the two-line title "BASKETBALL / SHOOT & LEARN", centred, 32sp -> 30sp.)
         let title = OutlinedTitleView()
         title.viewId = R.id.homeTitle
         title.setText(res: R.string.triple_shot_title)
+        title.gravity = AGravity.CENTER
+        title.setLineSpacing(0, 0.92)
         title.setTextColor(R.color.triple_shot_ink)
-        title.applyXmlTextSize(32)
+        title.applyXmlTextSize(30)
         bold(title)
         header.addView(title, ALinearLayout.LayoutParams(WRAP, WRAP))
 
@@ -1742,42 +1954,10 @@ enum TripleShotHomeLayout {
         scrollParams.topToBottom = R.id.homeFixedHeader
         root.addView(scroll, scrollParams)
 
-        applySafeArea(root: root, header: header, scrollParams: scrollParams)
+        // (Until Android b0a04a9 an iOS-only safe-area listener went here; the fragment's keepHomeAboveSystemBars, ported
+        // from Android, keeps the header and the menu out of the system bars now.)
 
         return root
-    }
-
-    /// iOS-only (spec 18 §4.4.3 / §10.4 and §4.4.9; the other screens of the port keep the safe area the same way).
-    /// Android 15+ draws this Home edge-to-edge and handles no insets: the title box starts 34 dp below the physical top,
-    /// just under a 24-32 dp status bar, and the "More below" row ends at the physical bottom. An iPhone's status bar is
-    /// 44-62 pt tall around the notch or the Dynamic Island (which would cover the top of the centred title) and its home
-    /// indicator takes 34 pt, so the root's insets listener sets the header's top padding to
-    /// `max(34 dp, status bar + 8 dp)` (Android's 34 dp wherever the status bar is at most 26 dp: iPhone SE, iPads) and
-    /// ends the column above the home indicator: the bottom margin goes into the scroll view's ConstraintLayout params,
-    /// which the FamilyMoreFrame that `FamilyMenu.section` wraps around the scroll view takes over (the same params
-    /// object), so it applies before and after the wrap. The side insets (zero in the portrait Home) are kept clear on
-    /// both sides. Unchanged, as on Android: the scenery, the decorations and the ball (the whole screen) and the
-    /// keyboard, which is not avoided (Android 15+ edge-to-edge does not resize the Home for the IME either).
-    private static func applySafeArea(root: AConstraintLayout, header: ALinearLayout,
-                                      scrollParams: AConstraintLayout.LayoutParams) {
-        let headerSide = px(20)
-        let headerTop = px(34)
-        let headerBottom = px(8)
-        let statusGap = px(8)
-        AViewCompat.setOnApplyWindowInsetsListener(root) { [weak header] v, insets in
-            let safe = insets.getInsets(AWindowInsetsCompat.systemBars() | AWindowInsetsCompat.displayCutout())
-            let side = max(safe.left, safe.right)
-            header?.setPaddingRelative(headerSide + side, max(headerTop, safe.top + statusGap), headerSide + side,
-                                       headerBottom)
-            if scrollParams.leftMargin != side || scrollParams.rightMargin != side
-                || scrollParams.bottomMargin != safe.bottom {
-                scrollParams.leftMargin = side
-                scrollParams.rightMargin = side
-                scrollParams.bottomMargin = safe.bottom
-                v.requestLayout()
-            }
-            return insets
-        }
     }
 
     /// The old main card (removed by onViewCreated after its controls moved into the sections).
@@ -1799,12 +1979,18 @@ enum TripleShotHomeLayout {
         body.orientation = ALinearLayout.VERTICAL
         body.setPadding(px(16), px(16), px(16), px(16))
 
-        //     <TextInputLayout match x wrap hint @string/triple_shot_name_hint>
-        //       <TextInputEditText @+id/playerNameInput match x wrap imeOptions actionDone maxLength 18 singleLine>
+        //     <TextInputLayout match x wrap boxBackgroundMode none hintEnabled false>
+        //       <TextInputEditText @+id/playerNameInput match x wrap hint @string/triple_shot_name_hint
+        //        imeOptions actionDone maxLength 18 singleLine>
+        // Android b0a04a9 (f971eaa): the field draws its own hint, in the middle of the field (FieldInk); the floating
+        // label sat the hint above the middle. "Name:" above the field names it. No box of the layout's own: it would
+        // replace the game's white field face.
         let nameLayout = ATextInputLayout()
-        nameLayout.setHint(res: R.string.triple_shot_name_hint)
+        nameLayout.setBoxBackgroundMode(ATextInputLayout.BOX_BACKGROUND_NONE)
+        nameLayout.setHintEnabled(false)
         let nameInput = ATextInputEditText()
         nameInput.viewId = R.id.playerNameInput
+        nameInput.setHint(res: R.string.triple_shot_name_hint)
         nameInput.setImeOptions(AEditorInfo.IME_ACTION_DONE)
         nameInput.applyXmlSingleLine(true)
         nameInput.setFilters([ALengthFilter(18)])
@@ -1911,12 +2097,16 @@ enum TripleShotHomeLayout {
         joinRow.gravity = AGravity.CENTER_VERTICAL
         joinRow.orientation = ALinearLayout.HORIZONTAL
 
-        //       <TextInputLayout 0dp x wrap weight 1 hint @string/triple_shot_room_code_hint>
-        //         <TextInputEditText @+id/roomCodeInput match x wrap inputType textCapCharacters maxLength 6 singleLine>
+        //       <TextInputLayout 0dp x wrap weight 1 boxBackgroundMode none hintEnabled false>
+        //         <TextInputEditText @+id/roomCodeInput match x wrap hint @string/triple_shot_room_code_hint
+        //          inputType textCapCharacters maxLength 6 singleLine>
+        // Android b0a04a9 (f971eaa): its own hint, in the middle of the field (FieldInk).
         let codeLayout = ATextInputLayout()
-        codeLayout.setHint(res: R.string.triple_shot_room_code_hint)
+        codeLayout.setBoxBackgroundMode(ATextInputLayout.BOX_BACKGROUND_NONE)
+        codeLayout.setHintEnabled(false)
         let codeInput = ATextInputEditText()
         codeInput.viewId = R.id.roomCodeInput
+        codeInput.setHint(res: R.string.triple_shot_room_code_hint)
         codeInput.setInputType(AInputType.TYPE_CLASS_TEXT | AInputType.TYPE_TEXT_FLAG_CAP_CHARACTERS)
         codeInput.applyXmlSingleLine(true)
         codeInput.setFilters([ALengthFilter(6)])

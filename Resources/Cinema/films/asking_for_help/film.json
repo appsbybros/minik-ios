@@ -1,0 +1,100 @@
+{
+  "id": "asking_for_help",
+  "order": 4,
+  "name": {
+    "he": "מיניק מבקש עזרה",
+    "en": "Minik Asks for Help"
+  },
+  "poster": "poster.webp",
+  "video": "video.mp4",
+  "narration": [
+    {
+      "atMs": 200,
+      "text": {
+        "he": "מיניק רצה למחוק טעות,",
+        "en": "Minik made a mistake,",
+        "voice": { "he": "מיניק רָצָא למחוק טעות," }
+      }
+    },
+    {
+      "atMs": 1300,
+      "text": {
+        "he": "אבל לא מצא את המחק שלו.",
+        "en": "but he couldn't find his eraser.",
+        "voice": { "he": "אבל לא מצא את הַמַּחַק שלו." }
+      }
+    },
+    {
+      "atMs": 2600,
+      "text": {
+        "he": "הוא היה מודאג,",
+        "en": "He was worried,"
+      }
+    },
+    {
+      "atMs": 3300,
+      "text": {
+        "he": "אז הוא הרים את היד וביקש עזרה.",
+        "en": "so he raised his hand and asked for help."
+      }
+    },
+    {
+      "atMs": 5300,
+      "text": {
+        "he": "המורה נתנה לו מחק,",
+        "en": "His teacher gave him an eraser,",
+        "voice": { "he": "הַמּוֹרָה נתנה לו מַחַק," }
+      }
+    },
+    {
+      "atMs": 7300,
+      "text": {
+        "he": "ומיניק נרגע.",
+        "en": "and Minik felt calm."
+      }
+    }
+  ],
+  "pictures": ["story_1.webp", "story_2.webp", "story_3.webp", "story_4.webp", "story_5.webp"],
+  "questions": [
+    {
+      "question": {
+        "he": "איך מיניק הרגיש כשלא מצא את המחק שלו?",
+        "en": "How did Minik feel when he couldn't find his eraser?",
+        "voice": { "he": "איך מיניק הרגיש כשלא מצא את הַמַּחַק שלו?" }
+      },
+      "options": [
+        { "emotion": "worried", "name": { "he": "מודאג", "en": "Worried" }, "picture": "feeling_worried.webp" },
+        { "emotion": "calm", "name": { "he": "רגוע", "en": "Calm" }, "picture": "feeling_calm.webp" },
+        { "emotion": "angry", "name": { "he": "כועס", "en": "Angry" }, "picture": "feeling_angry.webp" }
+      ],
+      "answer": "worried",
+      "feedback": {
+        "he": "נכון! מיניק היה מודאג כשלא מצא את המחק שלו.",
+        "en": "That's right! Minik was worried when he couldn't find his eraser.",
+        "voice": { "he": "נכון! מיניק היה מודאג כשלא מצא את הַמַּחַק שלו." }
+      }
+    },
+    {
+      "question": {
+        "he": "איך מיניק הרגיש אחרי שקיבל מחק?",
+        "en": "How did Minik feel after his teacher gave him an eraser?",
+        "voice": { "he": "איך מיניק הרגיש אחרי שקיבל מַחַק?" }
+      },
+      "options": [
+        { "emotion": "worried", "name": { "he": "מודאג", "en": "Worried" }, "picture": "feeling_worried.webp" },
+        { "emotion": "calm", "name": { "he": "רגוע", "en": "Calm" }, "picture": "feeling_calm.webp" },
+        { "emotion": "angry", "name": { "he": "כועס", "en": "Angry" }, "picture": "feeling_angry.webp" }
+      ],
+      "answer": "calm",
+      "feedback": {
+        "he": "נכון! מיניק נרגע אחרי שהמורה עזרה לו.",
+        "en": "That's right! Minik felt calm after his teacher helped him.",
+        "voice": { "he": "נכון! מיניק נרגע אחרי שֶׁהַמּוֹרָה עָזְרָה לו." }
+      }
+    }
+  ],
+  "closing": {
+    "he": "לפעמים אנחנו צריכים עזרה, וזה בסדר! גם אם קצת מתביישים, אפשר להרים את היד ולבקש עזרה מהמורה. לא חייבים להסתדר עם הכול לבד.",
+    "en": "Sometimes we need help, and that's okay! Even if you feel a little shy, you can raise your hand and ask your teacher for help. You don't have to do everything on your own."
+  }
+}

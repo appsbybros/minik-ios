@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_vue_001" level="1">
+    <prompt lang="he">מה זה Vue?</prompt>
+    <answer correct="false">מסד נתונים לאפליקציות אינטרנט</answer>
+    <answer correct="false">פריימוורק CSS לפריסת דפים</answer>
+    <answer correct="true">פריימוורק JavaScript לבניית ממשקי משתמש</answer>
+    <answer correct="false">שפת צד שרת כמו PHP</answer>
+    <explanation lang="he">Vue הוא פריימוורק JavaScript לבניית ממשקי משתמש מקומפוננטות שאפשר להשתמש בהן שוב ושוב.</explanation>
+  </question>
+  <question id="prog_vue_002" level="1">
+    <prompt lang="he">מי יצר את Vue?</prompt>
+    <answer correct="true">Evan You</answer>
+    <answer correct="false">Dan Abramov</answer>
+    <answer correct="false">Rich Harris</answer>
+    <answer correct="false">Brendan Eich</answer>
+    <explanation lang="he">Evan You יצר את Vue ופרסם את הגרסה הראשונה שלו ב-2014.</explanation>
+  </question>
+  <question id="prog_vue_003" level="1">
+    <prompt lang="he">באיזו סיומת משתמשים קובצי Single-File Component של Vue?</prompt>
+    <answer correct="true">.vue</answer>
+    <answer correct="false">.vjs</answer>
+    <answer correct="false">.comp</answer>
+    <answer correct="false">.html</answer>
+    <explanation lang="he">קומפוננטת קובץ יחיד (SFC) מחזיקה את ה-template, הלוגיקה והעיצוב של קומפוננטה בקובץ .vue אחד.</explanation>
+  </question>
+  <question id="prog_vue_004" level="1">
+    <prompt lang="he">אילו שלושה בלוקים יש בדרך כלל בקובץ .vue?</prompt>
+    <answer correct="false">&lt;head&gt;, &lt;body&gt; ו-&lt;footer&gt;</answer>
+    <answer correct="false">&lt;html&gt;, &lt;js&gt; ו-&lt;css&gt;</answer>
+    <answer correct="false">&lt;view&gt;, &lt;model&gt; ו-&lt;controller&gt;</answer>
+    <answer correct="true">&lt;template&gt;, &lt;script&gt; ו-&lt;style&gt;</answer>
+    <explanation lang="he">ב-SFC יש בלוק &lt;template&gt; ל-markup, בלוק &lt;script&gt; ללוגיקה ובלוק &lt;style&gt; ל-CSS.</explanation>
+  </question>
+  <question id="prog_vue_005" level="1">
+    <prompt lang="he">איזה תחביר מציג את הערך של message כטקסט ב-template של Vue?</prompt>
+    <answer correct="false">&lt;%= message %&gt;</answer>
+    <answer correct="false">${message}</answer>
+    <answer correct="true">{{ message }}</answer>
+    <answer correct="false">[[ message ]]</answer>
+    <explanation lang="he">סוגריים מסולסלים כפולים (תחביר ה-"mustache") מכניסים ערך כטקסט רגיל ומעדכנים אותו כשהערך משתנה.</explanation>
+  </question>
+  <question id="prog_vue_006" level="1">
+    <prompt lang="he">איזו פונקציה יוצרת אפליקציה חדשה ב-Vue 3?</prompt>
+    <answer correct="true">createApp</answer>
+    <answer correct="false">new Vue</answer>
+    <answer correct="false">Vue.start</answer>
+    <answer correct="false">mountApp</answer>
+    <explanation lang="he">אפליקציית Vue 3 מתחילה ב-createApp(App), שמקבלת את קומפוננטת השורש. new Vue() הייתה הדרך ב-Vue 2.</explanation>
+  </question>
+  <question id="prog_vue_007" level="1">
+    <prompt lang="he">מה עושה app.mount('#app')?</prompt>
+    <answer correct="true">מרנדר את האפליקציה בתוך האלמנט #app</answer>
+    <answer correct="false">מוריד את האפליקציה משרת</answer>
+    <answer correct="false">יוצר קובץ app.html חדש בתיקיית הפרויקט</answer>
+    <answer correct="false">מפעיל את שרת הפיתוח של Vite</answer>
+    <explanation lang="he">mount מקבל סלקטור CSS או אלמנט DOM ומרנדר בתוכו את קומפוננטת השורש.</explanation>
+  </question>
+  <question id="prog_vue_008" level="1">
+    <prompt lang="he">איזו פקודה מתחילה פרויקט Vue חדש עם כלי ההקמה הרשמי?</prompt>
+    <answer correct="false">npm install vue-starter</answer>
+    <answer correct="false">vue new project</answer>
+    <answer correct="true">npm create vue@latest</answer>
+    <answer correct="false">npx make-vue-app</answer>
+    <explanation lang="he">npm create vue@latest מריץ את create-vue, ששואל על אפשרויות כמו TypeScript, Router ו-Pinia ומקים פרויקט Vite.</explanation>
+  </question>
+  <question id="prog_vue_009" level="1">
+    <prompt lang="he">איזה כלי build מוגדר בפרויקט ש-create-vue יוצר?</prompt>
+    <answer correct="false">webpack</answer>
+    <answer correct="false">Parcel</answer>
+    <answer correct="false">Gulp</answer>
+    <answer correct="true">Vite</answer>
+    <explanation lang="he">create-vue יוצר פרויקט שמבוסס על Vite, עם שרת פיתוח מהיר ו-hot module replacement.</explanation>
+  </question>
+  <question id="prog_vue_010" level="1">
+    <prompt lang="he">איזו דירקטיבה מרנדרת אלמנט רק כשתנאי מתקיים?</prompt>
+    <answer correct="false">v-for</answer>
+    <answer correct="true">v-if</answer>
+    <answer correct="false">v-bind</answer>
+    <answer correct="false">v-model</answer>
+    <explanation lang="he">v-if="isLoggedIn" מרנדר את האלמנט רק כל עוד ערך הביטוי truthy.</explanation>
+  </question>
+  <question id="prog_vue_011" level="1">
+    <prompt lang="he">איזו דירקטיבה מרנדרת רשימה של פריטים?</prompt>
+    <answer correct="false">v-if</answer>
+    <answer correct="false">v-show</answer>
+    <answer correct="false">v-list</answer>
+    <answer correct="true">v-for</answer>
+    <explanation lang="he">v-for="item in items" מרנדר את האלמנט פעם אחת לכל פריט במערך.</explanation>
+  </question>
+  <question id="prog_vue_012" level="1">
+    <prompt lang="he">איזו דירקטיבה יוצרת קישור דו-כיווני בין שדה קלט ל-state?</prompt>
+    <answer correct="false">v-bind</answer>
+    <answer correct="true">v-model</answer>
+    <answer correct="false">v-on</answer>
+    <answer correct="false">v-sync</answer>
+    <explanation lang="he">v-model שומר על השדה והמשתנה מסונכרנים: הקלדה מעדכנת את המשתנה, ושינוי המשתנה מעדכן את השדה.</explanation>
+  </question>
+  <question id="prog_vue_013" level="1">
+    <prompt lang="he">מה הקיצור של v-bind:href?</prompt>
+    <answer correct="true">:href</answer>
+    <answer correct="false">@href</answer>
+    <answer correct="false">#href</answer>
+    <answer correct="false">&amp;href</answer>
+    <explanation lang="he">v-bind מקשר מאפיין לביטוי. בקיצור משמיטים את v-bind, כך ש-:href="url" שווה ל-v-bind:href="url".</explanation>
+  </question>
+  <question id="prog_vue_014" level="1">
+    <prompt lang="he">מה הקיצור של v-on:click?</prompt>
+    <answer correct="true">@click</answer>
+    <answer correct="false">:click</answer>
+    <answer correct="false">#click</answer>
+    <answer correct="false">on-click</answer>
+    <explanation lang="he">v-on מאזין לאירועי DOM. הכתיב @click="save" זהה ל-v-on:click="save".</explanation>
+  </question>
+  <question id="prog_vue_015" level="1">
+    <prompt lang="he">מה עושה &lt;button @click="count++"&gt; בכל לחיצה?</prompt>
+    <answer correct="true">מוסיף 1 ל-count</answer>
+    <answer correct="false">מציג את count בהתראה</answer>
+    <answer correct="false">מאפס את count ל-0</answer>
+    <answer correct="false">כלום, @click צריך שם של פונקציה</answer>
+    <explanation lang="he">v-on מקבל גם קוד JavaScript קצר בתוך השורה ולא רק שם של מתודה, ולכן count++ רץ בכל לחיצה.</explanation>
+  </question>
+  <question id="prog_vue_016" level="1">
+    <prompt lang="he">מה מחזיר ref(0)?</prompt>
+    <answer correct="true">אובייקט ref שה-.value שלו הוא 0</answer>
+    <answer correct="false">את המספר 0</answer>
+    <answer correct="false">אלמנט DOM</answer>
+    <answer correct="false">Promise שמתממש למספר 0 באופן אסינכרוני</answer>
+    <explanation lang="he">ref עוטף ערך באובייקט עם מאפיין .value, ו-Vue עוקב אחרי קריאה וכתיבה של .value.</explanation>
+  </question>
+  <question id="prog_vue_017" level="1">
+    <prompt lang="he">ב-&lt;script setup&gt;, איך מגדילים באחד את const count = ref(0)?</prompt>
+    <answer correct="true">count.value++</answer>
+    <answer correct="false">count++</answer>
+    <answer correct="false">count.set(count + 1)</answer>
+    <answer correct="false">this.count++</answer>
+    <explanation lang="he">ב-JavaScript הערך של ref נמצא ב-.value, ולכן כותבים count.value++. רק ה-template פותח refs אוטומטית.</explanation>
+  </question>
+  <question id="prog_vue_018" level="1">
+    <prompt lang="he">איך מציגים ב-template את const count = ref(0)?</prompt>
+    <answer correct="false">{{ count.value() }}</answer>
+    <answer correct="true">{{ count }}</answer>
+    <answer correct="false">{{ ref(count) }}</answer>
+    <answer correct="false">{{ $count }}</answer>
+    <explanation lang="he">refs ברמה העליונה נפתחים אוטומטית ב-template, ולכן {{ count }} מציג את המספר בלי .value.</explanation>
+  </question>
+  <question id="prog_vue_019" level="1">
+    <prompt lang="he">מה זה &lt;script setup&gt; בקובץ .vue?</prompt>
+    <answer correct="true">תחביר מקוצר ל-Composition API בתוך SFC</answer>
+    <answer correct="false">סקריפט שרץ רק בשרת</answer>
+    <answer correct="false">קובץ שמגדיר את Vite</answer>
+    <answer correct="false">בלוק לבדיקות יחידה</answer>
+    <explanation lang="he">משתנים, פונקציות ו-imports ברמה העליונה של &lt;script setup&gt; זמינים ישירות ב-template.</explanation>
+  </question>
+  <question id="prog_vue_020" level="1">
+    <prompt lang="he">מה עושה scoped ב-&lt;style scoped&gt;?</prompt>
+    <answer correct="false">טוען את ה-CSS רק במובייל</answer>
+    <answer correct="false">גורם ל-CSS לחול באופן גלובלי על כל האפליקציה</answer>
+    <answer correct="false">מכווץ את ה-CSS ב-production</answer>
+    <answer correct="true">מגביל את ה-CSS לאלמנטים של הקומפוננטה</answer>
+    <explanation lang="he">Vue מוסיף מאפיין data-v ייחודי לאלמנטים של הקומפוננטה ולסלקטורים שלה, כך שהכללים לא דולפים החוצה.</explanation>
+  </question>
+  <question id="prog_vue_021" level="1">
+    <prompt lang="he">מה זה virtual DOM?</prompt>
+    <answer correct="false">עותק נסתר של הדף בשרת</answer>
+    <answer correct="true">תיאור של ה-UI ב-JS ש-Vue משווה</answer>
+    <answer correct="false">DOM מהיר יותר שמובנה בדפדפנים</answer>
+    <answer correct="false">שכבת CSS שמצוירת מעל הדף</answer>
+    <explanation lang="he">Vue מרנדר קומפוננטות ל-virtual nodes, משווה את העץ החדש לישן ומעדכן ב-DOM רק את מה שהשתנה.</explanation>
+  </question>
+  <question id="prog_vue_022" level="1">
+    <prompt lang="he">מה זה Vue Router?</prompt>
+    <answer correct="true">הנתב הרשמי של אפליקציות Vue</answer>
+    <answer correct="false">נתב רשת לשרתי Vue</answer>
+    <answer correct="false">כלי שאורז קובצי .vue</answer>
+    <answer correct="false">תוסף Vue לבקשות HTTP</answer>
+    <explanation lang="he">Vue Router ממפה כתובות URL לקומפוננטות, כך שאפליקציית עמוד יחיד מציגה דפים שונים בלי טעינה מחדש.</explanation>
+  </question>
+  <question id="prog_vue_023" level="1">
+    <prompt lang="he">איזו ספרייה היא הפתרון הרשמי לניהול state ב-Vue?</prompt>
+    <answer correct="false">Redux</answer>
+    <answer correct="false">MobX</answer>
+    <answer correct="true">Pinia</answer>
+    <answer correct="false">Zustand</answer>
+    <explanation lang="he">Pinia היא ספריית ה-store הרשמית של Vue, והיא החליפה את Vuex כבחירה המומלצת.</explanation>
+  </question>
+  <question id="prog_vue_024" level="1">
+    <prompt lang="he">מה זה Nuxt?</prompt>
+    <answer correct="false">ספריית CSS ל-Vue</answer>
+    <answer correct="true">פריימוורק מבוסס Vue עם SSR וניתוב</answer>
+    <answer correct="false">ספריית בדיקות ל-Vue</answer>
+    <answer correct="false">תוסף דפדפן ל-Vue</answer>
+    <explanation lang="he">Nuxt מוסיף על Vue רינדור בצד השרת, ניתוב לפי קבצים ושליפת נתונים.</explanation>
+  </question>
+  <question id="prog_vue_025" level="1">
+    <prompt lang="he">איך קומפוננטת הורה מעבירה נתונים לקומפוננטת ילד?</prompt>
+    <answer correct="false">דרך משתנה גלובלי</answer>
+    <answer correct="false">דרך ה-emits של הילד</answer>
+    <answer correct="true">דרך props</answer>
+    <answer correct="false">דרך ה-&lt;style&gt; של הילד</answer>
+    <explanation lang="he">ההורה כותב props כמאפיינים, למשל &lt;UserCard :user="u" /&gt;, והילד מצהיר עליהם עם defineProps.</explanation>
+  </question>
+  <question id="prog_vue_026" level="1">
+    <prompt lang="he">איך קומפוננטת ילד מודיעה להורה שמשהו קרה?</prompt>
+    <answer correct="false">משנה את ה-props של ההורה</answer>
+    <answer correct="false">עורכת את ה-DOM של ההורה</answer>
+    <answer correct="true">שולחת אירוע עם emit</answer>
+    <answer correct="false">טוענת מחדש את הדף</answer>
+    <explanation lang="he">הילד קורא ל-emit('saved'), וההורה מאזין עם @saved="onSaved".</explanation>
+  </question>
+  <question id="prog_vue_027" level="1">
+    <prompt lang="he">היכן חייב להופיע אלמנט עם v-else?</prompt>
+    <answer correct="false">בכל מקום בתוך ה-template של אותה קומפוננטה</answer>
+    <answer correct="false">בתוך האלמנט עם v-if</answer>
+    <answer correct="false">לפני האלמנט עם v-if</answer>
+    <answer correct="true">מיד אחרי אלמנט עם v-if או v-else-if</answer>
+    <explanation lang="he">ל-v-else אין תנאי משלו. הוא חייב לבוא מיד אחרי אח עם v-if או v-else-if, אחרת Vue לא יזהה אותו.</explanation>
+  </question>
+  <question id="prog_vue_028" level="1">
+    <prompt lang="he">באילו שני סגנונות API אפשר לכתוב קומפוננטות Vue?</prompt>
+    <answer correct="false">Hooks API ו-Class API</answer>
+    <answer correct="true">Options API ו-Composition API</answer>
+    <answer correct="false">Template API ו-JSX API</answer>
+    <answer correct="false">Sync API ו-Async API</answer>
+    <explanation lang="he">ב-Options API משתמשים באפשרויות כמו data ו-methods, וב-Composition API בפונקציות כמו ref ו-computed.</explanation>
+  </question>
+  <question id="prog_vue_029" level="1">
+    <prompt lang="he">מה זה computed?</prompt>
+    <answer correct="false">פונקציה שרצה רק פעם אחת, בעליית האפליקציה</answer>
+    <answer correct="false">ערך שנשמר ב-localStorage</answer>
+    <answer correct="true">ערך שנגזר מ-state ומתעדכן לבד</answer>
+    <answer correct="false">prop עם ערך ברירת מחדל</answer>
+    <explanation lang="he">computed(() =&gt; price.value * qty.value) מחושב מחדש אוטומטית בכל פעם ש-price או qty משתנים.</explanation>
+  </question>
+  <question id="prog_vue_030" level="1">
+    <prompt lang="he">איך מקשרים את ה-src של img למשתנה imageUrl?</prompt>
+    <answer correct="false">&lt;img src="{{ imageUrl }}"&gt;</answer>
+    <answer correct="false">&lt;img src="imageUrl"&gt;</answer>
+    <answer correct="true">&lt;img :src="imageUrl"&gt;</answer>
+    <answer correct="false">&lt;img @src="imageUrl"&gt;</answer>
+    <explanation lang="he">סוגריים מסולסלים לא עובדים בתוך מאפיינים. משתמשים ב-v-bind, בקיצור :src, כדי לקשר מאפיין לביטוי.</explanation>
+  </question>
+  <question id="prog_vue_031" level="1">
+    <prompt lang="he">למה כדאי לתת :key לכל פריט ב-v-for?</prompt>
+    <answer correct="false">כדי למיין את הרשימה</answer>
+    <answer correct="true">כדי ש-Vue יזהה כל פריט לאורך זמן</answer>
+    <answer correct="false">כדי שהרשימה תהיה לקריאה בלבד למשתמשים</answer>
+    <answer correct="false">כי CSS צריך אותו לעיצוב</answer>
+    <explanation lang="he">מפתח ייחודי כמו item.id מאפשר ל-Vue לשמר ולסדר מחדש את האלמנטים הנכונים כשהרשימה משתנה.</explanation>
+  </question>
+  <question id="prog_vue_032" level="1">
+    <prompt lang="he">מה זה Vue DevTools?</prompt>
+    <answer correct="false">פקודה שבונה את האפליקציה</answer>
+    <answer correct="true">כלי לבדיקת קומפוננטות וה-state שלהן</answer>
+    <answer correct="false">ערכת צבעים ל-VS Code לקובצי .vue</answer>
+    <answer correct="false">ספרייה של רכיבי UI מוכנים לאפליקציות Vue</answer>
+    <explanation lang="he">Vue DevTools מציג באפליקציה רצה את עץ הקומפוננטות, את ה-props וה-state, את ה-stores של Pinia ואת מצב ה-router.</explanation>
+  </question>
+  <question id="prog_vue_033" level="1">
+    <prompt lang="he">מה המשמעות של כך ש-Vue הוא פריימוורק "progressive"?</prompt>
+    <answer correct="false">הוא מעדכן את עצמו אוטומטית</answer>
+    <answer correct="false">הוא עובד רק בדפדפנים חדשים</answer>
+    <answer correct="false">הוא מרנדר דפים בהדרגה מלמעלה למטה</answer>
+    <answer correct="true">אפשר לאמץ אותו בהדרגה, צעד אחר צעד</answer>
+    <explanation lang="he">אפשר להשתמש ב-Vue לווידג'ט אחד בדף קיים או לאפליקציה מלאה עם ניתוב, כלי build ו-SSR.</explanation>
+  </question>
+  <question id="prog_vue_034" level="1">
+    <prompt lang="he">אפשר להשתמש ב-Vue בלי שלב build?</prompt>
+    <answer correct="false">לא, Vue תמיד צריך את Vite</answer>
+    <answer correct="false">לא, רק דרך Nuxt</answer>
+    <answer correct="true">כן, בטעינה מ-CDN</answer>
+    <answer correct="false">כן, אבל רק ב-Node.js</answer>
+    <explanation lang="he">אפשר לטעון את Vue בתגית &lt;script&gt; מ-CDN ולהשתמש בו ישירות בדף HTML.</explanation>
+  </question>
+  <question id="prog_vue_035" level="1">
+    <prompt lang="he">מתי רצה הפונקציה שמעבירים ל-onMounted?</prompt>
+    <answer correct="false">לפני שהקומפוננטה נוצרת</answer>
+    <answer correct="false">בכל פעם שה-state משתנה</answer>
+    <answer correct="true">אחרי שהקומפוננטה נכנסה ל-DOM</answer>
+    <answer correct="false">כשהקומפוננטה מוסרת</answer>
+    <explanation lang="he">onMounted רץ אחרי שה-DOM של הקומפוננטה קיים, ולכן זה מקום טוב לגשת לאלמנטים או להפעיל טיימרים.</explanation>
+  </question>
+  <question id="prog_vue_036" level="1">
+    <prompt lang="he">מאיפה מייבאים את ref ואת computed?</prompt>
+    <answer correct="true">'vue'</answer>
+    <answer correct="false">'vue-core'</answer>
+    <answer correct="false">'vue-router'</answer>
+    <answer correct="false">'vue/hooks'</answer>
+    <explanation lang="he">ה-API המרכזי מגיע מהחבילה vue, למשל import { ref, computed } from 'vue'.</explanation>
+  </question>
+  <question id="prog_vue_037" level="1">
+    <prompt lang="he">אפשר להשתמש ב-Vue בחינם בפרויקטים מסחריים?</prompt>
+    <answer correct="false">לא, צריך רישיון בתשלום</answer>
+    <answer correct="false">רק בחברות קטנות שיש בהן פחות מ-10 אנשים</answer>
+    <answer correct="false">רק באפליקציות לא מסחריות</answer>
+    <answer correct="true">כן, הוא קוד פתוח ברישיון MIT</answer>
+    <explanation lang="he">Vue מופץ ברישיון MIT, ולכן כל אחד יכול להשתמש בו בחינם, גם במוצרים מסחריים.</explanation>
+  </question>
+  <question id="prog_vue_038" level="1">
+    <prompt lang="he">מה מהבאים תקין בתוך {{ }}?</prompt>
+    <answer correct="false">if (ok) { yes }</answer>
+    <answer correct="false">let x = 1</answer>
+    <answer correct="false">for (const i of list) {}</answer>
+    <answer correct="true">ok ? 'Yes' : 'No'</answer>
+    <explanation lang="he">אינטרפולציה מקבלת ביטוי JavaScript אחד. פקודות כמו if או let אסורות, ולכן משתמשים באופרטור טרנרי.</explanation>
+  </question>
+  <question id="prog_vue_039" level="1">
+    <prompt lang="he">איך מונעים מטופס לטעון מחדש את הדף בשליחה?</prompt>
+    <answer correct="false">&lt;form @submit.stop&gt;</answer>
+    <answer correct="false">&lt;form :submit="false"&gt;</answer>
+    <answer correct="true">&lt;form @submit.prevent="save"&gt;</answer>
+    <answer correct="false">&lt;form v-no-reload&gt;</answer>
+    <explanation lang="he">@submit.prevent קורא בשבילנו ל-event.preventDefault(), ולכן הדפדפן לא שולח את הטופס ולא טוען מחדש את הדף.</explanation>
+  </question>
+  <question id="prog_vue_040" level="1">
+    <prompt lang="he">איך כותבים בדרך כלל ב-template של SFC קומפוננטה מיובאת בשם MyButton?</prompt>
+    <answer correct="false">&lt;my_button&gt;</answer>
+    <answer correct="false">&lt;mybutton&gt;</answer>
+    <answer correct="false">{{ MyButton }}</answer>
+    <answer correct="true">&lt;MyButton /&gt;</answer>
+    <explanation lang="he">ב-SFC מומלץ לכתוב תגיות PascalCase כמו &lt;MyButton /&gt;, כך שקל להבדיל ביניהן לבין אלמנטים רגילים של HTML.</explanation>
+  </question>
+  <question id="prog_vue_041" level="2">
+    <prompt lang="he">מה ההבדל העיקרי בין v-if ל-v-show?</prompt>
+    <answer correct="true">v-if מסיר את האלמנט, v-show מסתיר אותו</answer>
+    <answer correct="false">v-show מסיר את האלמנט, v-if מסתיר אותו</answer>
+    <answer correct="false">v-show עובד רק על קומפוננטות</answer>
+    <answer correct="false">אין ביניהם הבדל</answer>
+    <explanation lang="he">v-if הורס ויוצר מחדש את האלמנט והקומפוננטות שבו. v-show משאיר אותו ב-DOM ומשנה רק את ה-display.</explanation>
+  </question>
+  <question id="prog_vue_042" level="2">
+    <prompt lang="he">מתי v-show עדיף בדרך כלל על v-if?</prompt>
+    <answer correct="false">כשהתנאי אף פעם לא משתנה</answer>
+    <answer correct="false">כשהאלמנט לא אמור להיות ב-DOM</answer>
+    <answer correct="false">כשצריך v-else</answer>
+    <answer correct="true">כשמחליפים את מצב האלמנט לעיתים קרובות</answer>
+    <explanation lang="he">ל-v-if עלות גבוהה בכל החלפה, ול-v-show עלות גבוהה ברינדור הראשון, ולכן v-show עדיף כשמחליפים הרבה.</explanation>
+  </question>
+  <question id="prog_vue_043" level="2">
+    <prompt lang="he">מה עושה v-model.trim?</prompt>
+    <answer correct="false">מגביל את אורך הקלט</answer>
+    <answer correct="true">מסיר רווחים מתחילת הקלט ומסופו</answer>
+    <answer correct="false">מסיר את כל הרווחים</answer>
+    <answer correct="false">ממיר את כל הטקסט בקלט לאותיות קטנות</answer>
+    <explanation lang="he">עם trim, הקלדה של "  hi  " שומרת במשתנה את "hi".</explanation>
+  </question>
+  <question id="prog_vue_044" level="2">
+    <prompt lang="he">מה עושה v-model.number?</prompt>
+    <answer correct="false">מאפשר להקליד רק ספרות</answer>
+    <answer correct="false">מעצב את המספר עם פסיקים</answer>
+    <answer correct="false">מעגל את הערך למספר השלם הקרוב ביותר</answer>
+    <answer correct="true">ממיר את הקלט למספר עם parseFloat</answer>
+    <explanation lang="he">ערכים משדות קלט הם מחרוזות. עם number הם מומרים למספר, ואם ההמרה נכשלת נשמרת המחרוזת המקורית.</explanation>
+  </question>
+  <question id="prog_vue_045" level="2">
+    <prompt lang="he">מה משנה v-model.lazy?</prompt>
+    <answer correct="false">טוען את השדה רק כשהוא נראה</answer>
+    <answer correct="false">מעכב כל עדכון בשנייה</answer>
+    <answer correct="false">מדלג על עדכונים כשהשדה ריק</answer>
+    <answer correct="true">מסנכרן באירוע change במקום input</answer>
+    <explanation lang="he">כברירת מחדל v-model מתעדכן בכל אירוע input. עם lazy הוא מתעדכן ב-change, למשל כשהשדה מאבד פוקוס.</explanation>
+  </question>
+  <question id="prog_vue_046" level="2">
+    <prompt lang="he">איך מקבלים את האינדקס ב-v-for?</prompt>
+    <answer correct="false">v-for="item in items" :index="i"</answer>
+    <answer correct="true">v-for="(item, index) in items"</answer>
+    <answer correct="false">v-for="items as (item, index)"</answer>
+    <answer correct="false">v-for="index in item"</answer>
+    <explanation lang="he">הכינוי השני הוא המיקום, כך ש-index מקבל 0, 1, 2 וכן הלאה.</explanation>
+  </question>
+  <question id="prog_vue_047" level="2">
+    <prompt lang="he">ב-v-for="(value, key, index) in obj", מה זה key?</prompt>
+    <answer correct="true">שם המאפיין</answer>
+    <answer correct="false">ערך המאפיין</answer>
+    <answer correct="false">מספר המיקום</answer>
+    <answer correct="false">האובייקט עצמו</answer>
+    <explanation lang="he">בלולאה על אובייקט הכינויים הם הערך, שם המאפיין ואז האינדקס, לפי הסדר של Object.values().</explanation>
+  </question>
+  <question id="prog_vue_048" level="2">
+    <prompt lang="he">מה מרנדר &lt;span v-for="n in 3"&gt;{{ n }}&lt;/span&gt;?</prompt>
+    <answer correct="false">0 1 2</answer>
+    <answer correct="false">3 3 3</answer>
+    <answer correct="true">1 2 3</answer>
+    <answer correct="false">כלום, 3 הוא לא מערך</answer>
+    <explanation lang="he">v-for עם מספר חוזר על ה-template כמספר הזה, ו-n מתחיל ב-1 ולא ב-0.</explanation>
+  </question>
+  <question id="prog_vue_049" level="2">
+    <prompt lang="he">למה v-html מסוכן?</prompt>
+    <answer correct="false">הוא איטי יותר מ-{{ }}</answer>
+    <answer correct="true">HTML לא מהימן עלול לגרום להתקפות XSS</answer>
+    <answer correct="false">הוא לא עובד עם קומפוננטות</answer>
+    <answer correct="false">הוא שובר scoped styles בכל האפליקציה</answer>
+    <explanation lang="he">v-html מכניס HTML גולמי. משתמשים בו רק עם תוכן מהימן ואף פעם לא עם קלט של משתמשים.</explanation>
+  </question>
+  <question id="prog_vue_050" level="2">
+    <prompt lang="he">message הוא '&lt;b&gt;Hi&lt;/b&gt;'. מה {{ message }} מציג?</prompt>
+    <answer correct="false">Hi בכתב מודגש</answer>
+    <answer correct="true">את הטקסט &lt;b&gt;Hi&lt;/b&gt; כולל התגיות</answer>
+    <answer correct="false">כלום, כי Vue מסיר את כל תגיות ה-HTML</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">סוגריים מסולסלים מבצעים escape ל-HTML ומציגים אותו כטקסט רגיל. רק v-html היה מרנדר את התגית.</explanation>
+  </question>
+  <question id="prog_vue_051" level="2">
+    <prompt lang="he">מה עושה defineProps ב-&lt;script setup&gt;?</prompt>
+    <answer correct="true">מצהיר על ה-props שהקומפוננטה מקבלת</answer>
+    <answer correct="false">יוצר משתנים גלובליים שזמינים בכל האפליקציה</answer>
+    <answer correct="false">שולח נתונים להורה</answer>
+    <answer correct="false">מגדיר משתני CSS</answer>
+    <explanation lang="he">defineProps(['title']) או גרסה עם טיפוסים מצהירים על props ומחזירים אובייקט שמתוכו קוראים אותם.</explanation>
+  </question>
+  <question id="prog_vue_052" level="2">
+    <prompt lang="he">צריך לייבא את defineProps ואת defineEmits?</prompt>
+    <answer correct="false">כן, מ-'vue'</answer>
+    <answer correct="false">כן, מ-'vue/macros'</answer>
+    <answer correct="true">לא, אלה מאקרו של הקומפיילר</answer>
+    <answer correct="false">לא, אלה גלובליים של הדפדפן</answer>
+    <explanation lang="he">הקומפיילר מטפל בהם בזמן הקומפילציה בתוך &lt;script setup&gt;, ולכן הם זמינים בלי import.</explanation>
+  </question>
+  <question id="prog_vue_053" level="2">
+    <prompt lang="he">מה מאפשר const emit = defineEmits(['save']) לקומפוננטה?</prompt>
+    <answer correct="false">לקבל prop בשם save</answer>
+    <answer correct="false">לקרוא למתודה save של ההורה</answer>
+    <answer correct="false">להאזין לאירוע DOM בשם save</answer>
+    <answer correct="true">לקרוא ל-emit('save') כדי להודיע להורה</answer>
+    <explanation lang="he">defineEmits מצהיר על האירועים ומחזיר פונקציית emit, וההורה מאזין עם @save.</explanation>
+  </question>
+  <question id="prog_vue_054" level="2">
+    <prompt lang="he">אילו סוגי ערכים reactive() יכול להחזיק?</prompt>
+    <answer correct="false">רק ערכים פרימיטיביים כמו מספרים</answer>
+    <answer correct="true">רק אובייקטים, מערכים, Map ו-Set</answer>
+    <answer correct="false">רק מחרוזות</answer>
+    <answer correct="false">כל ערך, כולל מספרים ומחרוזות</answer>
+    <explanation lang="he">reactive עובד עם Proxy ולכן צריך אובייקט. לערכים פרימיטיביים משתמשים ב-ref.</explanation>
+  </question>
+  <question id="prog_vue_055" level="2">
+    <prompt lang="he">באיזה API מסמכי Vue ממליצים כדרך העיקרית להצהרה על state ריאקטיבי?</prompt>
+    <answer correct="false">reactive()</answer>
+    <answer correct="false">shallowReactive()</answer>
+    <answer correct="false">data()</answer>
+    <answer correct="true">ref()</answer>
+    <explanation lang="he">ל-reactive יש מגבלות: בלי ערכים פרימיטיביים, בלי החלפת האובייקט ובלי פירוק. ref נמנע מהן, ולכן הוא המומלץ.</explanation>
+  </question>
+  <question id="prog_vue_056" level="2">
+    <prompt lang="he">ב-Vue 3.5 ומעלה, איך מקבלים את &lt;input ref="box"&gt; בתוך &lt;script setup&gt;?</prompt>
+    <answer correct="false">document.ref('box')</answer>
+    <answer correct="false">this.$refs.box</answer>
+    <answer correct="true">useTemplateRef('box')</answer>
+    <answer correct="false">defineRef('box')</answer>
+    <explanation lang="he">useTemplateRef('box') מחזיר ref שמחזיק את האלמנט אחרי ה-mount, ו-null לפני כן.</explanation>
+  </question>
+  <question id="prog_vue_057" level="2">
+    <prompt lang="he">היכן צריך לנקות setInterval שהופעל ב-onMounted?</prompt>
+    <answer correct="false">ב-onBeforeMount</answer>
+    <answer correct="false">ב-onUpdated</answer>
+    <answer correct="true">ב-onUnmounted</answer>
+    <answer correct="false">בשום מקום, Vue מנקה אותו</answer>
+    <explanation lang="he">Vue לא יודע על טיימרים שיצרנו. מנקים אותם ב-onUnmounted כדי שלא ימשיכו לרוץ אחרי שהקומפוננטה מוסרת.</explanation>
+  </question>
+  <question id="prog_vue_058" level="2">
+    <prompt lang="he">מה עושה @click.stop?</prompt>
+    <answer correct="true">קורא ל-event.stopPropagation()</answer>
+    <answer correct="false">קורא ל-event.preventDefault()</answer>
+    <answer correct="false">מריץ את ה-handler רק פעם אחת</answer>
+    <answer correct="false">משבית את הכפתור</answer>
+    <explanation lang="he">הסיומת stop עוצרת את הבעבוע של הלחיצה לאלמנטים ההורים.</explanation>
+  </question>
+  <question id="prog_vue_059" level="2">
+    <prompt lang="he">מה עושה @keyup.enter="send"?</prompt>
+    <answer correct="false">קורא ל-send בכל מקש</answer>
+    <answer correct="false">קורא ל-send ברגע שלוחצים על Enter כלפי מטה</answer>
+    <answer correct="true">קורא ל-send רק כשמשחררים את Enter</answer>
+    <answer correct="false">קורא ל-send כשהשדה מאבד פוקוס</answer>
+    <explanation lang="he">סיומות מקשים מסננות אירועי מקלדת. keyup נורה בשחרור המקש, ו-enter מגביל אותו למקש Enter.</explanation>
+  </question>
+  <question id="prog_vue_060" level="2">
+    <prompt lang="he">מה עושה :class="{ active: isActive }"?</prompt>
+    <answer correct="false">קובע את ה-class לטקסט isActive</answer>
+    <answer correct="false">תמיד מוסיף את ה-class בשם active</answer>
+    <answer correct="false">יוצר כלל CSS בשם active</answer>
+    <answer correct="true">מוסיף את active כל עוד isActive הוא truthy</answer>
+    <explanation lang="he">בתחביר האובייקט כל מפתח הוא שם של class, והוא נוסף כשהערך שלו truthy.</explanation>
+  </question>
+  <question id="prog_vue_061" level="2">
+    <prompt lang="he">ב-Options API, איך מתודה קוראת את count שהוגדר ב-data()?</prompt>
+    <answer correct="true">this.count</answer>
+    <answer correct="false">data.count</answer>
+    <answer correct="false">count.value</answer>
+    <answer correct="false">useData().count</answer>
+    <explanation lang="he">ב-Options API מתודות רצות עם this שמצביע על מופע הקומפוננטה, וכך הן ניגשות ל-data, ל-props ול-computed.</explanation>
+  </question>
+  <question id="prog_vue_062" level="2">
+    <prompt lang="he">מה מסמן &lt;slot /&gt; ב-template של קומפוננטת ילד?</prompt>
+    <answer correct="true">איפה התוכן מההורה מרונדר</answer>
+    <answer correct="false">איפה מוצהרים ה-props</answer>
+    <answer correct="false">איפה מוזרק העיצוב</answer>
+    <answer correct="false">איפה קומפוננטות ילד נטענות בעצלות</answer>
+    <explanation lang="he">תוכן שההורה שם בין &lt;Child&gt; ל-&lt;/Child&gt; מופיע במקום שבו הילד שם את &lt;slot /&gt;.</explanation>
+  </question>
+  <question id="prog_vue_063" level="2">
+    <prompt lang="he">איך ממלאים מההורה slot בשם header?</prompt>
+    <answer correct="false">&lt;header-slot&gt;...&lt;/header-slot&gt;</answer>
+    <answer correct="true">&lt;template #header&gt;...&lt;/template&gt;</answer>
+    <answer correct="false">&lt;slot name="header"&gt;...&lt;/slot&gt;</answer>
+    <answer correct="false">&lt;template :header&gt;...&lt;/template&gt;</answer>
+    <explanation lang="he">הכתיב #header הוא קיצור של v-slot:header, והילד מגדיר את המקום עם &lt;slot name="header"&gt;.</explanation>
+  </question>
+  <question id="prog_vue_064" level="2">
+    <prompt lang="he">בילד: &lt;button&gt;&lt;slot&gt;Submit&lt;/slot&gt;&lt;/button&gt;. ההורה כותב &lt;SubmitBtn /&gt;. מה מוצג?</prompt>
+    <answer correct="false">כפתור ריק</answer>
+    <answer correct="true">כפתור עם Submit</answer>
+    <answer correct="false">שגיאה, חובה להעביר תוכן ל-slot</answer>
+    <answer correct="false">המילה slot</answer>
+    <explanation lang="he">תוכן בתוך &lt;slot&gt; הוא ברירת מחדל, והוא מוצג כשההורה לא מעביר תוכן.</explanation>
+  </question>
+  <question id="prog_vue_065" level="2">
+    <prompt lang="he">למה להשתמש ב-&lt;router-link to="/about"&gt; ולא ב-&lt;a href="/about"&gt;?</prompt>
+    <answer correct="false">הוא תמיד פותח את הקישור בלשונית חדשה בדפדפן</answer>
+    <answer correct="false">הוא עובד בלי Vue Router</answer>
+    <answer correct="false">הוא טוען מראש כל דף</answer>
+    <answer correct="true">הוא מנווט בלי טעינה מלאה של הדף</answer>
+    <explanation lang="he">router-link מרנדר תגית &lt;a&gt;, אבל תופס את הלחיצה ונותן ל-Vue Router להחליף את התצוגה במקום.</explanation>
+  </question>
+  <question id="prog_vue_066" level="2">
+    <prompt lang="he">מה עושה &lt;router-view /&gt;?</prompt>
+    <answer correct="false">מציג רשימה של כל ה-routes</answer>
+    <answer correct="false">מציג את כתובת ה-URL הנוכחית</answer>
+    <answer correct="false">יוצר route חדש</answer>
+    <answer correct="true">מרנדר את הקומפוננטה של ה-route הנוכחי</answer>
+    <explanation lang="he">router-view הוא המקום שבו מופיעה הקומפוננטה של ה-route התואם. ל-routes מקוננים יש router-view מקונן.</explanation>
+  </question>
+  <question id="prog_vue_067" level="2">
+    <prompt lang="he">עם route בנתיב '/users/:id', איך קוראים את id ב-&lt;script setup&gt;?</prompt>
+    <answer correct="false">useRouter().id</answer>
+    <answer correct="false">window.location.id</answer>
+    <answer correct="true">useRoute().params.id</answer>
+    <answer correct="false">useRoute().query.id</answer>
+    <explanation lang="he">useRoute() מחזיר את ה-route הנוכחי, וקטעים דינמיים כמו :id נמצאים ב-route.params.</explanation>
+  </question>
+  <question id="prog_vue_068" level="2">
+    <prompt lang="he">איך מנווטים ל-/about מתוך קוד ב-&lt;script setup&gt;?</prompt>
+    <answer correct="false">useRoute().go('/about')</answer>
+    <answer correct="true">useRouter().push('/about')</answer>
+    <answer correct="false">window.navigate('/about')</answer>
+    <answer correct="false">routerLink('/about')</answer>
+    <explanation lang="he">useRouter() מחזיר את מופע ה-router, ו-push מוסיף רשומה להיסטוריה ומחליף את ה-route.</explanation>
+  </question>
+  <question id="prog_vue_069" level="2">
+    <prompt lang="he">איזו פונקציה יוצרת store ב-Pinia?</prompt>
+    <answer correct="false">createStore</answer>
+    <answer correct="true">defineStore</answer>
+    <answer correct="false">useStore</answer>
+    <answer correct="false">new Pinia.Store</answer>
+    <explanation lang="he">defineStore('cart', {...}) מחזיר פונקציה כמו useCartStore, שקומפוננטות קוראות לה כדי לקבל את ה-store.</explanation>
+  </question>
+  <question id="prog_vue_070" level="2">
+    <prompt lang="he">מהם שלושת החלקים העיקריים של options store ב-Pinia?</prompt>
+    <answer correct="true">state, getters ו-actions</answer>
+    <answer correct="false">data, methods ו-watch</answer>
+    <answer correct="false">props, emits ו-slots</answer>
+    <answer correct="false">state, mutations ו-modules</answer>
+    <explanation lang="he">state מחזיק נתונים, getters דומים ל-computed ו-actions הם מתודות. בניגוד ל-Vuex, אין mutations.</explanation>
+  </question>
+  <question id="prog_vue_071" level="2">
+    <prompt lang="he">מתי משתמשים ב-watch ולא ב-computed?</prompt>
+    <answer correct="false">כדי לעצב ערך לתצוגה</answer>
+    <answer correct="false">כדי לחבר שני refs לערך אחד שנגזר משניהם</answer>
+    <answer correct="true">כדי להריץ תופעת לוואי כשנתונים משתנים</answer>
+    <answer correct="false">כדי לשמור במטמון חישוב כבד</answer>
+    <explanation lang="he">computed גוזר ערכים. watch מריץ תופעות לוואי, כמו קריאת API או שמירה ב-storage, כשמקור משתנה.</explanation>
+  </question>
+  <question id="prog_vue_072" level="2">
+    <prompt lang="he">במה computed שונה ממתודה שנקראת מה-template?</prompt>
+    <answer correct="false">מתודות נשמרות במטמון, וערכי computed אינם</answer>
+    <answer correct="false">computed יכול לקבל ארגומנטים</answer>
+    <answer correct="true">computed נשמר במטמון עד שהקלט שלו משתנה</answer>
+    <answer correct="false">אין הבדל</answer>
+    <explanation lang="he">מתודה רצה בכל רינדור מחדש. ערך computed נשמר ומשמש שוב עד שתלות ריאקטיבית שלו משתנה.</explanation>
+  </question>
+  <question id="prog_vue_073" level="2">
+    <prompt lang="he">בזמן פיתוח, מה Vue עושה כשקומפוננטת ילד מריצה props.title = 'New'?</prompt>
+    <answer correct="false">מעדכן גם את הערך אצל ההורה</answer>
+    <answer correct="false">יוצר את הקומפוננטה מחדש</answer>
+    <answer correct="true">מזהיר ש-props הם לקריאה בלבד</answer>
+    <answer correct="false">שומר את השינוי ב-localStorage</answer>
+    <explanation lang="he">props זורמים בכיוון אחד, מההורה לילד. כדי לשנות prop, הילד שולח אירוע וההורה מעדכן אותו.</explanation>
+  </question>
+  <question id="prog_vue_074" level="2">
+    <prompt lang="he">הילד מצהיר על prop בשם greetingMessage. איך כותבים אותו בדרך כלל ב-template של ההורה?</prompt>
+    <answer correct="true">greeting-message="hi"</answer>
+    <answer correct="false">greeting_message="hi"</answer>
+    <answer correct="false">GREETINGMESSAGE="hi"</answer>
+    <answer correct="false">props.greetingMessage="hi"</answer>
+    <explanation lang="he">מצהירים על props ב-camelCase, וב-template המוסכמה היא kebab-case, בדומה למאפייני HTML.</explanation>
+  </question>
+  <question id="prog_vue_075" level="2">
+    <prompt lang="he">מה ההבדל בין likes="42" ל-:likes="42"?</prompt>
+    <answer correct="false">אין הבדל</answer>
+    <answer correct="false">likes="42" מעביר מספר</answer>
+    <answer correct="false">:likes="42" מעביר מחרוזת</answer>
+    <answer correct="true">:likes מעביר את המספר 42, ו-likes מחרוזת</answer>
+    <explanation lang="he">בלי v-bind הערך הוא מחרוזת קבועה. הנקודתיים גורמות ל-Vue להעריך את 42 כביטוי JavaScript.</explanation>
+  </question>
+  <question id="prog_vue_076" level="2">
+    <prompt lang="he">ל-prop בשם disabled יש type: Boolean. מה ערכו ב-&lt;MyButton disabled /&gt;?</prompt>
+    <answer correct="false">"" (מחרוזת ריקה)</answer>
+    <answer correct="true">true</answer>
+    <answer correct="false">"disabled"</answer>
+    <answer correct="false">undefined</answer>
+    <explanation lang="he">ב-props מסוג Boolean, מאפיין בלי ערך פירושו true, כמו ב-HTML.</explanation>
+  </question>
+  <question id="prog_vue_077" level="2">
+    <prompt lang="he">איך רושמים קומפוננטה גלובלית לכל האפליקציה?</prompt>
+    <answer correct="false">מייבאים אותה ב-index.html</answer>
+    <answer correct="false">defineComponent('MyButton')</answer>
+    <answer correct="true">app.component('MyButton', MyButton)</answer>
+    <answer correct="false">Vue.global(MyButton)</answer>
+    <explanation lang="he">app.component מאפשר להשתמש בקומפוננטה בכל template באפליקציה בלי לייבא אותה.</explanation>
+  </question>
+  <question id="prog_vue_078" level="2">
+    <prompt lang="he">מה &lt;template v-if="ok"&gt; מרנדר סביב הילדים שלו?</prompt>
+    <answer correct="false">&lt;div&gt;</answer>
+    <answer correct="false">&lt;span&gt;</answer>
+    <answer correct="false">אלמנט &lt;template&gt; אמיתי ב-DOM</answer>
+    <answer correct="true">כלום, אין אלמנט עוטף</answer>
+    <explanation lang="he">עטיפת &lt;template&gt; מקבצת כמה אלמנטים תחת v-if אחד בלי להוסיף אלמנט נוסף ל-DOM.</explanation>
+  </question>
+  <question id="prog_vue_079" level="2">
+    <prompt lang="he">איך מרנדרים קומפוננטה שנבחרת בזמן ריצה לפי המשתנה current?</prompt>
+    <answer correct="true">&lt;component :is="current" /&gt;</answer>
+    <answer correct="false">&lt;current /&gt;</answer>
+    <answer correct="false">&lt;dynamic :name="current" /&gt;</answer>
+    <answer correct="false">&lt;slot :is="current" /&gt;</answer>
+    <explanation lang="he">הרכיב המובנה &lt;component&gt; מרנדר את הקומפוננטה או התגית שנמצאת ב-:is.</explanation>
+  </question>
+  <question id="prog_vue_080" level="2">
+    <prompt lang="he">מה זה Vitest?</prompt>
+    <answer correct="false">כלי לבדיקת CSS</answer>
+    <answer correct="false">דפדפן לבדיקות Vue</answer>
+    <answer correct="false">לוח הבדיקות של Vue DevTools</answer>
+    <answer correct="true">פריימוורק בדיקות יחידה שבנוי על Vite</answer>
+    <explanation lang="he">Vitest משתמש בהגדרות ובטרנספורמציות של Vite, ולכן קובצי .vue עובדים בבדיקות. create-vue יכול להגדיר אותו.</explanation>
+  </question>
+  <question id="prog_vue_081" level="3">
+    <prompt lang="he">const now = computed(() =&gt; Date.now()). כל כמה זמן now מתעדכן?</prompt>
+    <answer correct="false">כל שנייה</answer>
+    <answer correct="true">אף פעם, Date.now() לא ריאקטיבי</answer>
+    <answer correct="false">בכל רינדור מחדש</answer>
+    <answer correct="false">בכל פעם שקוראים אותו מתוך ה-template</answer>
+    <explanation lang="he">computed מחושב מחדש רק כשתלות ריאקטיבית משתנה. Date.now() אינו כזה, ולכן הערך נשאר שמור.</explanation>
+  </question>
+  <question id="prog_vue_082" level="3">
+    <prompt lang="he">איך הופכים computed לניתן לכתיבה?</prompt>
+    <answer correct="false">משתמשים ב-writableComputed()</answer>
+    <answer correct="true">מעבירים אובייקט עם get ו-set</answer>
+    <answer correct="false">מוסיפים { writable: true }</answer>
+    <answer correct="false">כותבים אליו בקריאה למתודה .set() שלו</answer>
+    <explanation lang="he">computed({ get() {...}, set(v) {...} }) מריץ את ה-setter בהשמה, ובדרך כלל הוא מעדכן את ה-refs שמהם הערך נגזר.</explanation>
+  </question>
+  <question id="prog_vue_083" level="3">
+    <prompt lang="he">במה watchEffect שונה מ-watch?</prompt>
+    <answer correct="false">הוא אף פעם לא רץ מיד</answer>
+    <answer correct="false">הוא צריך רשימה מפורשת של מקורות למעקב</answer>
+    <answer correct="false">הוא עובד רק עם אובייקטים ריאקטיביים</answer>
+    <answer correct="true">הוא עוקב אחרי התלויות שלו אוטומטית</answer>
+    <explanation lang="he">watchEffect רץ מיד ושוב בכל פעם שערך ריאקטיבי שהוא קרא משתנה. watch צריך מקור מפורש.</explanation>
+  </question>
+  <question id="prog_vue_084" level="3">
+    <prompt lang="he">איך גורמים ל-callback של watch לרוץ פעם אחת מיד, ולא רק בשינוי?</prompt>
+    <answer correct="false">מעבירים { once: true }</answer>
+    <answer correct="false">מעבירים { lazy: false }</answer>
+    <answer correct="true">מעבירים { immediate: true }</answer>
+    <answer correct="false">מעבירים { eager: true }</answer>
+    <explanation lang="he">עם immediate: true ה-callback רץ כבר ביצירה, כש-oldValue הוא undefined, ואחר כך בכל שינוי.</explanation>
+  </question>
+  <question id="prog_vue_085" level="3">
+    <prompt lang="he">state = reactive({ user: { name: 'A' } }); watch(state, cb). האם state.user.name = 'B' יפעיל את cb?</prompt>
+    <answer correct="false">לא, נספרים רק שינויים ברמה העליונה</answer>
+    <answer correct="false">לא, watch מפספס שינויים באובייקט ריאקטיבי</answer>
+    <answer correct="true">כן, watch על אובייקט ריאקטיבי הוא עמוק</answer>
+    <answer correct="false">רק עם { deep: true }</answer>
+    <explanation lang="he">העברה ישירה של אובייקט ריאקטיבי ל-watch יוצרת watcher עמוק במובלע, שנורה גם בשינויים מקוננים.</explanation>
+  </question>
+  <question id="prog_vue_086" level="3">
+    <prompt lang="he">למה watch(obj.count, cb) לא עובד כש-obj ריאקטיבי?</prompt>
+    <answer correct="false">count חייב להיות מוגדר קודם עם ref()</answer>
+    <answer correct="false">watch צריך מערך</answer>
+    <answer correct="true">הוא מעביר מספר רגיל ולא מקור למעקב</answer>
+    <answer correct="false">obj חייב להיות readonly</answer>
+    <explanation lang="he">obj.count נקרא פעם אחת ומחזיר מספר. כותבים getter במקום, watch(() =&gt; obj.count, cb), כדי ש-Vue יוכל לעקוב.</explanation>
+  </question>
+  <question id="prog_vue_087" level="3">
+    <prompt lang="he">const state = reactive({ count: 0 }); let { count } = state; count++. מה ערכו של state.count?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">NaN</answer>
+    <explanation lang="he">פירוק מעתיק את המספר מחוץ ל-Proxy. המשתנה המקומי count מנותק, ולכן state.count נשאר 0.</explanation>
+  </question>
+  <question id="prog_vue_088" level="3">
+    <prompt lang="he">איזו פונקציה מאפשרת לפרק אובייקט ריאקטיבי ולשמור על הריאקטיביות?</prompt>
+    <answer correct="false">toRaw</answer>
+    <answer correct="false">markRaw</answer>
+    <answer correct="false">readonly</answer>
+    <answer correct="true">toRefs</answer>
+    <explanation lang="he">toRefs הופך כל מאפיין ל-ref שמקושר למקור, ולכן const { count } = toRefs(state) נשאר מעודכן.</explanation>
+  </question>
+  <question id="prog_vue_089" level="3">
+    <prompt lang="he">מה משתבש אחרי let state = reactive({ n: 0 }); state = reactive({ n: 1 })?</prompt>
+    <answer correct="false">Vue זורק שגיאה</answer>
+    <answer correct="false">שני האובייקטים מתמזגים</answer>
+    <answer correct="false">כלום, זו הדרך הרגילה</answer>
+    <answer correct="true">הקשר הריאקטיבי הולך לאיבוד</answer>
+    <explanation lang="he">Vue עוקב אחרי גישה למאפיינים של אובייקט אחד. השמה מחדש של המשתנה לא נעקבת, ולכן הקשר אובד. עדיף ref.</explanation>
+  </question>
+  <question id="prog_vue_090" level="3">
+    <prompt lang="he">מה קורה כשמשנים מאפיין של readonly(state)?</prompt>
+    <answer correct="false">השינוי עדיין חל על אובייקט ה-state המקורי</answer>
+    <answer correct="false">נזרקת TypeError</answer>
+    <answer correct="true">הכתיבה נחסמת, עם אזהרה בזמן פיתוח</answer>
+    <answer correct="false">נוצר עותק חדש</answer>
+    <explanation lang="he">readonly מחזיר Proxy לקריאה בלבד. כתיבה נכשלת עם אזהרה בפיתוח, אבל שינויים במקור עדיין נראים דרכו.</explanation>
+  </question>
+  <question id="prog_vue_091" level="3">
+    <prompt lang="he">s = shallowRef({ n: 1 }). איזה שינוי מפעיל עדכון?</prompt>
+    <answer correct="false">s.value.n = 2</answer>
+    <answer correct="true">s.value = { n: 2 }</answer>
+    <answer correct="false">s.value.n++</answer>
+    <answer correct="false">delete s.value.n</answer>
+    <explanation lang="he">ב-shallowRef רק הגישה ל-.value ריאקטיבית, ולכן שינויים פנימיים לא נעקבים. מחליפים את הערך כולו.</explanation>
+  </question>
+  <question id="prog_vue_092" level="3">
+    <prompt lang="he">const count = ref(0); const state = reactive({ count }); state.count = 1. מה ערכו של count.value?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">אובייקט ref</answer>
+    <explanation lang="he">ref בתוך אובייקט ריאקטיבי נפתח אוטומטית, ולכן state.count קורא וכותב את count.value.</explanation>
+  </question>
+  <question id="prog_vue_093" level="3">
+    <prompt lang="he">books = reactive([ref('Vue')]). איך קוראים את הכותרת?</prompt>
+    <answer correct="true">books[0].value</answer>
+    <answer correct="false">books[0]</answer>
+    <answer correct="false">books.value[0]</answer>
+    <answer correct="false">books[0]()</answer>
+    <explanation lang="he">refs לא נפתחים כשהם איברים במערך ריאקטיבי או ב-Map, ולכן שם עדיין צריך .value.</explanation>
+  </question>
+  <question id="prog_vue_094" level="3">
+    <prompt lang="he">const raw = {}; const p = reactive(raw). מה התוצאה של p === raw?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">נזרקת שגיאה</answer>
+    <answer correct="true">false</answer>
+    <explanation lang="he">reactive מחזיר Proxy ולא את האובייקט המקורי. רק ה-Proxy ריאקטיבי, ולכן תמיד עובדים עם p.</explanation>
+  </question>
+  <question id="prog_vue_095" level="3">
+    <prompt lang="he">ב-Vue 3.5 ומעלה, איך נותנים ל-prop ערך ברירת מחדל בזמן פירוק של defineProps?</prompt>
+    <answer correct="false">defineProps({ default: { msg: 'hi' } })</answer>
+    <answer correct="false">props.msg ||= 'hi'</answer>
+    <answer correct="true">const { msg = 'hi' } = defineProps(['msg'])</answer>
+    <answer correct="false">defineDefaults({ msg: 'hi' })</answer>
+    <explanation lang="he">מאז 3.5, props מפורקים נשארים ריאקטיביים, וערכי ברירת מחדל של JavaScript הופכים לברירות המחדל של ה-props.</explanation>
+  </question>
+  <question id="prog_vue_096" level="3">
+    <prompt lang="he">מה מחזיר const model = defineModel() בקומפוננטת ילד?</prompt>
+    <answer correct="true">ref שמסונכרן עם ה-v-model של ההורה</answer>
+    <answer correct="false">את מופע הקומפוננטה של ההורה</answer>
+    <answer correct="false">פונקציה ששולחת input</answer>
+    <answer correct="false">עותק לקריאה בלבד של ה-prop בשם modelValue</answer>
+    <explanation lang="he">קריאה של model.value נותנת את הערך מההורה, והשמה אליו שולחת update:modelValue שמעדכן את ההורה.</explanation>
+  </question>
+  <question id="prog_vue_097" level="3">
+    <prompt lang="he">הכתיב &lt;Child v-model="text" /&gt; הוא קיצור של מה?</prompt>
+    <answer correct="false">prop בשם value ואירוע input</answer>
+    <answer correct="false">prop בשם model ואירוע change</answer>
+    <answer correct="false">prop בשם text ואירוע update:text</answer>
+    <answer correct="true">prop בשם modelValue ואירוע update:modelValue</answer>
+    <explanation lang="he">על קומפוננטה, v-model מעביר :modelValue ומאזין ל-@update:modelValue. ב-Vue 2 אלה היו value ו-input.</explanation>
+  </question>
+  <question id="prog_vue_098" level="3">
+    <prompt lang="he">ההורה כותב &lt;BookForm v-model:title="t" /&gt;. מה כותבים בילד?</prompt>
+    <answer correct="true">const title = defineModel('title')</answer>
+    <answer correct="false">defineProps(['v-model:title'])</answer>
+    <answer correct="false">defineEmits(['title'])</answer>
+    <answer correct="false">useModel('v-title')</answer>
+    <explanation lang="he">ארגומנט של v-model הופך למודל בעל שם: defineModel('title') משתמש ב-prop בשם title ובאירוע update:title.</explanation>
+  </question>
+  <question id="prog_vue_099" level="3">
+    <prompt lang="he">איך קומפוננטת ילד נותנת לתוכן של slot גישה לנתוני item שלה?</prompt>
+    <answer correct="false">שולחת אירוע עם item</answer>
+    <answer correct="false">מספקת את item עם provide()</answer>
+    <answer correct="true">מקשרת אותו על ה-slot: &lt;slot :item="item" /&gt;</answer>
+    <answer correct="false">מוסיפה את item ל-defineExpose</answer>
+    <explanation lang="he">זה scoped slot. ההורה מקבל את הנתונים עם v-slot="{ item }" ויכול להשתמש ב-item בתוכן שלו.</explanation>
+  </question>
+  <question id="prog_vue_100" level="3">
+    <prompt lang="he">איזו בעיה provide ו-inject פותרים?</prompt>
+    <answer correct="false">שיתוף CSS בין קומפוננטות</answer>
+    <answer correct="true">העברת נתונים לעומק בלי prop drilling</answer>
+    <answer correct="false">טעינה עצלה של קומפוננטות</answer>
+    <answer correct="false">שליחת אירועים מקומפוננטת ילד להורה שלה</answer>
+    <explanation lang="he">קומפוננטת אב מספקת ערך פעם אחת, וכל צאצא יכול לקבל אותו בלי שכל קומפוננטה באמצע תעביר props.</explanation>
+  </question>
+  <question id="prog_vue_101" level="3">
+    <prompt lang="he">איך גורמים ל-inject('theme') להחזיר 'light' כשאף אב לא מספק את המפתח?</prompt>
+    <answer correct="false">inject.default('theme', 'light')</answer>
+    <answer correct="false">provide('theme', 'light', true)</answer>
+    <answer correct="false">injectDefault('theme', 'light')</answer>
+    <answer correct="true">inject('theme', 'light')</answer>
+    <explanation lang="he">הארגומנט השני של inject הוא ערך ברירת מחדל. הוא משמש כשהמפתח לא סופק, והוא גם מונע את האזהרה.</explanation>
+  </question>
+  <question id="prog_vue_102" level="3">
+    <prompt lang="he">מה זה composable ב-Vue?</prompt>
+    <answer correct="true">פונקציה שמשתפת לוגיקה עם state</answer>
+    <answer correct="false">קומפוננטה בלי template</answer>
+    <answer correct="false">קובץ CSS משותף לקומפוננטות</answer>
+    <answer correct="false">תוסף שמותקן באופן גלובלי עם app.use</answer>
+    <explanation lang="he">composables כמו useMouse() משתמשים בתוכם ב-ref, ב-watch וב-lifecycle hooks. לפי המוסכמה שמם מתחיל ב-use.</explanation>
+  </question>
+  <question id="prog_vue_103" level="3">
+    <prompt lang="he">למה composable צריך להחזיר אובייקט רגיל של refs ולא אובייקט reactive?</prompt>
+    <answer correct="false">refs צורכים פחות זיכרון</answer>
+    <answer correct="true">כדי שפירוק ישמור על הריאקטיביות</answer>
+    <answer correct="false">אי אפשר להחזיר reactive</answer>
+    <answer correct="false">template לא יכול לקרוא אובייקט reactive</answer>
+    <explanation lang="he">const { x, y } = useMouse() משאיר את x ו-y מקושרים כ-refs. פירוק של אובייקט reactive היה מנתק את הקשר.</explanation>
+  </question>
+  <question id="prog_vue_104" level="3">
+    <prompt lang="he">מה עושה &lt;KeepAlive&gt; סביב &lt;component :is="tab" /&gt;?</prompt>
+    <answer correct="false">מונע רינדור מחדש של הלשונית</answer>
+    <answer correct="false">שומר את חיבור הרשת פתוח</answer>
+    <answer correct="true">שומר מופעי לשוניות כך שה-state נשמר</answer>
+    <answer correct="false">טוען את כל הלשוניות מראש</answer>
+    <explanation lang="he">בלי KeepAlive, מעבר מסיר את הקומפוננטה הקודמת וה-state שלה אובד. KeepAlive מכניס אותה למטמון במקום.</explanation>
+  </question>
+  <question id="prog_vue_105" level="3">
+    <prompt lang="he">אילו hooks רצים כשקומפוננטה שמורה ב-KeepAlive מוצגת או מוסתרת?</prompt>
+    <answer correct="false">onMounted ו-onUnmounted</answer>
+    <answer correct="true">onActivated ו-onDeactivated</answer>
+    <answer correct="false">onShow ו-onHide</answer>
+    <answer correct="false">onResume ו-onPause</answer>
+    <explanation lang="he">קומפוננטה במטמון לא עוברת unmount: onDeactivated רץ כשהיא נכנסת למטמון, ו-onActivated כשהיא חוזרת.</explanation>
+  </question>
+  <question id="prog_vue_106" level="3">
+    <prompt lang="he">למה משתמשים בדרך כלל ב-&lt;Teleport to="body"&gt;?</prompt>
+    <answer correct="false">להעביר קומפוננטה לתוך אפליקציית Vue אחרת</answer>
+    <answer correct="false">לטעון קומפוננטה משרת</answer>
+    <answer correct="false">לשלוח נתונים לתגית body</answer>
+    <answer correct="true">לרנדר חלון modal מחוץ ל-DOM של ההורה</answer>
+    <explanation lang="he">Teleport מרנדר את התוכן שלו בצומת DOM אחר, כך ש-modal לא נחתך בגלל overflow או z-index של ההורים.</explanation>
+  </question>
+  <question id="prog_vue_107" level="3">
+    <prompt lang="he">עם &lt;Transition name="fade"&gt;, איזה class מחזיק את מצב ההתחלה של הכניסה?</prompt>
+    <answer correct="true">fade-enter-from</answer>
+    <answer correct="false">fade-enter-start</answer>
+    <answer correct="false">v-enter-from</answer>
+    <answer correct="false">fade-in</answer>
+    <explanation lang="he">transition עם שם מחליף את הקידומת v בשם שלו, ולכן ה-classes הם למשל fade-enter-from ו-fade-leave-to.</explanation>
+  </question>
+  <question id="prog_vue_108" level="3">
+    <prompt lang="he">מה עושה mode="out-in" על &lt;Transition&gt;?</prompt>
+    <answer correct="true">הישן יוצא, ורק אז החדש נכנס</answer>
+    <answer correct="false">שני האלמנטים מונפשים יחד</answer>
+    <answer correct="false">החדש נכנס, ורק אז הישן יוצא</answer>
+    <answer correct="false">רק אנימציית היציאה רצה</answer>
+    <explanation lang="he">כברירת מחדל כניסה ויציאה רצות יחד. out-in מחכה שהיציאה תסתיים לפני שהוא מכניס את האלמנט החדש.</explanation>
+  </question>
+  <question id="prog_vue_109" level="3">
+    <prompt lang="he">מה עושה defineAsyncComponent(() =&gt; import('./Chart.vue'))?</prompt>
+    <answer correct="false">מרנדר את Chart רק בשרת</answer>
+    <answer correct="false">הופך את פונקציית ה-setup של Chart ל-async</answer>
+    <answer correct="true">טוען את הקוד של Chart רק כשהוא מרונדר</answer>
+    <answer correct="false">מייבא את Chart בזמן ה-build</answer>
+    <explanation lang="he">ה-loader רץ בפעם הראשונה שהקומפוננטה מרונדרת, ולכן הקוד של Chart מפוצל לקובץ נפרד (chunk).</explanation>
+  </question>
+  <question id="prog_vue_110" level="3">
+    <prompt lang="he">איך טוענים בעצלות את הקומפוננטה של route ב-Vue Router?</prompt>
+    <answer correct="false">lazy: true בהגדרת ה-route</answer>
+    <answer correct="false">component: defineAsyncComponent(About)</answer>
+    <answer correct="false">component: 'About.vue'</answer>
+    <answer correct="true">component: () =&gt; import('./About.vue')</answer>
+    <explanation lang="he">פונקציה שמחזירה import דינמי נטענת רק בביקור הראשון ב-route הזה.</explanation>
+  </question>
+  <question id="prog_vue_111" level="3">
+    <prompt lang="he">guard גלובלי router.beforeEach מחזיר false. מה קורה?</prompt>
+    <answer correct="false">ה-guard מדולג</answer>
+    <answer correct="true">הניווט מבוטל</answer>
+    <answer correct="false">האפליקציה נטענת מחדש</answer>
+    <answer correct="false">המשתמשים מועברים לדף הבית</answer>
+    <explanation lang="he">החזרת false מבטלת את הניווט. החזרת מיקום route מפנה אליו, ובלי ערך החזרה הניווט ממשיך.</explanation>
+  </question>
+  <question id="prog_vue_112" level="3">
+    <prompt lang="he">למה משתמשים ב-storeToRefs כשמפרקים store של Pinia?</prompt>
+    <answer correct="false">כדי שה-state של ה-store יהיה לקריאה בלבד</answer>
+    <answer correct="false">כדי להעתיק את ה-store לבדיקות</answer>
+    <answer correct="false">כדי לאפס את ה-store</answer>
+    <answer correct="true">כדי ש-state ו-getters יישארו ריאקטיביים</answer>
+    <explanation lang="he">פירוק רגיל מעתיק ערכים ומאבד ריאקטיביות. storeToRefs מחזיר refs ל-state ול-getters, ומדלג על actions.</explanation>
+  </question>
+  <question id="prog_vue_113" level="3">
+    <prompt lang="he">האם אירועי emit של קומפוננטה מבעבעים מעבר להורה הישיר?</prompt>
+    <answer correct="false">כן, כמו אירועי DOM</answer>
+    <answer correct="false">כן, אם הם מוצהרים באפשרות emits של הקומפוננטה</answer>
+    <answer correct="true">לא, רק ההורה הישיר יכול להאזין</answer>
+    <answer correct="false">רק עם modifier בשם bubble</answer>
+    <explanation lang="he">אירועים של קומפוננטות לא מבעבעים. לתקשורת בין קומפוננטות רחוקות משתמשים ב-store גלובלי כמו Pinia או ב-event bus.</explanation>
+  </question>
+  <question id="prog_vue_114" level="3">
+    <prompt lang="he">ב-Options API, למה כותבים את data כפונקציה?</prompt>
+    <answer correct="false">כדי שהיא תהיה async</answer>
+    <answer correct="false">כדי שתרוץ רק בצד השרת, בזמן רינדור SSR</answer>
+    <answer correct="true">כדי שלכל מופע יהיה state משלו</answer>
+    <answer correct="false">כדי ש-Vue ישמור אותה במטמון</answer>
+    <explanation lang="he">data() מחזירה אובייקט חדש לכל מופע של הקומפוננטה. Vue 3 לא מקבל אובייקט רגיל ב-data.</explanation>
+  </question>
+  <question id="prog_vue_115" level="3">
+    <prompt lang="he">ב-Options API, למה להימנע מפונקציות חץ ב-methods?</prompt>
+    <answer correct="false">הן איטיות יותר</answer>
+    <answer correct="true">Vue לא יכול לקשור אליהן את ה-this הנכון</answer>
+    <answer correct="false">הן לא יכולות להחזיר ערך</answer>
+    <answer correct="false">הן שוברות את computed</answer>
+    <explanation lang="he">פונקציית חץ לוקחת את this מהסביבה החיצונית, ולכן this.count לא יצביע על מופע הקומפוננטה.</explanation>
+  </question>
+  <question id="prog_vue_116" level="3">
+    <prompt lang="he">למה לא כדאי לשנות state בתוך onUpdated?</prompt>
+    <answer correct="true">זה עלול ליצור לולאת עדכונים אינסופית</answer>
+    <answer correct="false">onUpdated רץ רק בשרת</answer>
+    <answer correct="false">ה-state שם לקריאה בלבד</answer>
+    <answer correct="false">השינוי לא נשמר</answer>
+    <explanation lang="he">onUpdated רץ אחרי רינדור מחדש. שינוי state שם מתזמן רינדור נוסף, וזה עלול לחזור על עצמו בלי סוף.</explanation>
+  </question>
+  <question id="prog_vue_117" level="3">
+    <prompt lang="he">מה יתרון מרכזי של Composition API על פני Options API?</prompt>
+    <answer correct="false">אין צורך ב-template</answer>
+    <answer correct="false">כל קומפוננטה יכולה לדלג על ה-virtual DOM</answer>
+    <answer correct="false">הוא עובד רק בלי TypeScript</answer>
+    <answer correct="true">אפשר לקבץ לוגיקה לפי נושא ולשתף אותה</answer>
+    <explanation lang="he">ב-Options נושא אחד מתפצל בין data, methods ו-watch. ב-Composition הוא נשאר יחד ואפשר להוציא אותו ל-composable.</explanation>
+  </question>
+  <question id="prog_vue_118" level="3">
+    <prompt lang="he">ב-scoped CSS, איך גורמים ל-.a .b להתאים גם ל-.b בתוך קומפוננטות ילד?</prompt>
+    <answer correct="false">.a .b:scoped</answer>
+    <answer correct="false">.a .b !important</answer>
+    <answer correct="true">.a :deep(.b)</answer>
+    <answer correct="false">.a :child(.b)</answer>
+    <explanation lang="he">הפסאודו-class בשם deep מעביר את מאפיין ה-scope ל-.a, ולכן .a :deep(.b) הופך ל-.a[data-v-xxx] .b ומגיע לילדים.</explanation>
+  </question>
+  <question id="prog_vue_119" level="3">
+    <prompt lang="he">אחרי count.value++ קוראים מיד את ה-DOM ורואים את המספר הישן. למה?</prompt>
+    <answer correct="false">ערכי refs תמיד מתעדכנים באופן אסינכרוני</answer>
+    <answer correct="false">ה-DOM לקריאה בלבד</answer>
+    <answer correct="true">Vue מאגד עדכוני DOM עד ה-tick הבא</answer>
+    <answer correct="false">count צריך reactive()</answer>
+    <explanation lang="he">Vue אוסף עדכוני DOM ומבצע אותם יחד. כדי לקרוא את ה-DOM המעודכן, כותבים await nextTick() אחרי השינוי.</explanation>
+  </question>
+  <question id="prog_vue_120" level="3">
+    <prompt lang="he">count.value++ רץ שלוש פעמים באותה פונקציה. כמה פעמים הקומפוננטה מתרנדרת מחדש?</prompt>
+    <answer correct="false">שלוש פעמים</answer>
+    <answer correct="false">אפס פעמים</answer>
+    <answer correct="true">פעם אחת</answer>
+    <answer correct="false">פעמיים</answer>
+    <explanation lang="he">ה-scheduler של Vue מכניס את עדכון הקומפוננטה לתור ומריץ אותו פעם אחת בכל tick, לא משנה כמה שינויים היו.</explanation>
+  </question>
+  <question id="prog_vue_121" level="4">
+    <prompt lang="he">איך מכריחים effects לרוץ אחרי שינוי פנימי בתוך shallowRef?</prompt>
+    <answer correct="false">קוראים ל-nextTick()</answer>
+    <answer correct="false">קוראים ל-markRaw()</answer>
+    <answer correct="false">קוראים ל-toRaw()</answer>
+    <answer correct="true">קוראים ל-triggerRef()</answer>
+    <explanation lang="he">triggerRef(s) מכריח effects שתלויים ב-shallow ref לרוץ, בדרך כלל אחרי שינוי עמוק בערך שלו.</explanation>
+  </question>
+  <question id="prog_vue_122" level="4">
+    <prompt lang="he">מה עושה markRaw(obj)?</prompt>
+    <answer correct="false">הופך את obj לקריאה בלבד</answer>
+    <answer correct="true">מונע מ-obj להפוך ל-Proxy אי פעם</answer>
+    <answer correct="false">מחזיר את האובייקט המקורי שמאחורי Proxy</answer>
+    <answer correct="false">מעתיק את obj לעומק</answer>
+    <explanation lang="he">שימושי למופעי מחלקות או לאובייקטים של ספריות חיצוניות. גם בתוך state ריאקטיבי, אובייקט מסומן לא נעטף ב-Proxy.</explanation>
+  </question>
+  <question id="prog_vue_123" level="4">
+    <prompt lang="he">מה מחזיר toRaw(proxy)?</prompt>
+    <answer correct="false">עותק עמוק של הנתונים הנוכחיים ב-Proxy</answer>
+    <answer correct="false">גרסה לקריאה בלבד</answer>
+    <answer correct="false">ref ל-Proxy</answer>
+    <answer correct="true">את האובייקט המקורי שמאחורי ה-Proxy</answer>
+    <explanation lang="he">toRaw מחזיר את האובייקט ש-Proxy של reactive או readonly עוטף. שינויים בו לא נעקבים, ולכן משתמשים בו בזהירות.</explanation>
+  </question>
+  <question id="prog_vue_124" level="4">
+    <prompt lang="he">לשם מה משתמשים בדרך כלל ב-customRef?</prompt>
+    <answer correct="false">כדי לתת טיפוס TypeScript ל-template refs</answer>
+    <answer correct="false">כדי לשתף refs בין אפליקציות</answer>
+    <answer correct="true">ref עם תזמון מותאם, כמו debounce</answer>
+    <answer correct="false">כדי להפוך ref ל-computed</answer>
+    <explanation lang="he">customRef מקבל את הפונקציות track ו-trigger, וכך מחליטים מתי קריאה נעקבת ומתי שינוי מודיע ל-effects.</explanation>
+  </question>
+  <question id="prog_vue_125" level="4">
+    <prompt lang="he">מה effectScope() מאפשר לעשות?</prompt>
+    <answer correct="false">להגביל CSS לקומפוננטה אחת</answer>
+    <answer correct="true">לאסוף effects ולעצור את כולם יחד</answer>
+    <answer correct="false">להריץ effects ב-thread נפרד של Web Worker</answer>
+    <answer correct="false">לדחות effects עד ה-mount</answer>
+    <explanation lang="he">computed ו-watchers שנוצרים בתוך scope.run() נעצרים כולם יחד עם scope.stop().</explanation>
+  </question>
+  <question id="prog_vue_126" level="4">
+    <prompt lang="he">watcher צריך לקרוא את ה-DOM אחרי ש-Vue עדכן אותו. איזו אפשרות מתאימה?</prompt>
+    <answer correct="false">{ immediate: true }</answer>
+    <answer correct="true">{ flush: 'post' }</answer>
+    <answer correct="false">{ deep: true }</answer>
+    <answer correct="false">{ flush: 'pre' }</answer>
+    <explanation lang="he">כברירת מחדל watchers רצים לפני עדכון ה-DOM של הקומפוננטה. עם flush: 'post' (או watchPostEffect) הם רצים אחריו.</explanation>
+  </question>
+  <question id="prog_vue_127" level="4">
+    <prompt lang="he">watch(c, cb, { flush: 'sync' }), ואז c.value++ רץ 3 פעמים. כמה פעמים cb רץ?</prompt>
+    <answer correct="false">פעם אחת</answer>
+    <answer correct="false">אפס</answer>
+    <answer correct="true">שלוש</answer>
+    <answer correct="false">פעמיים</answer>
+    <explanation lang="he">watchers סינכרוניים לא מאוגדים. הם נורים בכל שינוי, ולכן כדאי להשתמש בהם במשורה.</explanation>
+  </question>
+  <question id="prog_vue_128" level="4">
+    <prompt lang="he">מאז Vue 3.5, מה עוד יכול להיות באפשרות deep של watch חוץ מ-true?</prompt>
+    <answer correct="true">מספר שמגביל את העומק</answer>
+    <answer correct="false">רשימת נתיבים למעקב</answer>
+    <answer correct="false">פונקציה שמשווה ערכים</answer>
+    <answer correct="false">המחרוזת 'auto'</answer>
+    <explanation lang="he">deep: 2 עובר רק על שתי רמות של מאפיינים מקוננים, וזה יכול לחסוך עבודה באובייקטים גדולים.</explanation>
+  </question>
+  <question id="prog_vue_129" level="4">
+    <prompt lang="he">מה עושה { once: true } ב-watch (Vue 3.4 ומעלה)?</prompt>
+    <answer correct="false">מריץ את ה-callback פעם אחת מיד</answer>
+    <answer correct="false">עוקב לעומק רק ברמה הראשונה</answer>
+    <answer correct="false">נעצר אחרי השגיאה הראשונה</answer>
+    <answer correct="true">מריץ את ה-callback רק בשינוי הראשון</answer>
+    <explanation lang="he">אחרי שה-callback רץ פעם אחת, ה-watcher נעצר מעצמו.</explanation>
+  </question>
+  <question id="prog_vue_130" level="4">
+    <prompt lang="he">ב-Vue 3.5 ומעלה, מה מציע ה-handle שמוחזר מ-watch חוץ מעצירה?</prompt>
+    <answer correct="false">reset() ו-restart()</answer>
+    <answer correct="false">then() כמו Promise</answer>
+    <answer correct="true">pause() ו-resume()</answer>
+    <answer correct="false">flush() ו-clear()</answer>
+    <explanation lang="he">מאז 3.5 אפשר לקרוא ל-handle כדי לעצור את ה-watcher, ויש לו גם את המתודות pause, resume ו-stop.</explanation>
+  </question>
+  <question id="prog_vue_131" level="4">
+    <prompt lang="he">watcher נוצר בתוך setTimeout ב-setup. מה צריך לעשות?</prompt>
+    <answer correct="true">לעצור אותו ידנית כדי למנוע דליפה</answer>
+    <answer correct="false">כלום, Vue עוצר אותו ב-unmount</answer>
+    <answer correct="false">לעטוף אותו ב-nextTick</answer>
+    <answer correct="false">לסמן אותו עם markRaw</answer>
+    <explanation lang="he">רק watchers שנוצרים באופן סינכרוני ב-setup קשורים לקומפוננטה. כאלה שנוצרו אסינכרונית עוצרים דרך ה-handle.</explanation>
+  </question>
+  <question id="prog_vue_132" level="4">
+    <prompt lang="he">ב-Vue 3.4 ומעלה, איך getter של computed מקבל את הערך הקודם שלו?</prompt>
+    <answer correct="false">דרך this.previous</answer>
+    <answer correct="true">כארגומנט הראשון של ה-getter</answer>
+    <answer correct="false">עם usePrevious()</answer>
+    <answer correct="false">מתוך המאפיין computed.oldValue</answer>
+    <explanation lang="he">computed((prev) =&gt; ...) מקבל את הערך שהחזיר בפעם הקודמת, וכך אפשר לשמור עליו בתנאים מסוימים.</explanation>
+  </question>
+  <question id="prog_vue_133" level="4">
+    <prompt lang="he">isEven = computed(() =&gt; n.value % 2 === 0). אם n עובר מ-1 ל-3, האם effects שקוראים את isEven ירוצו?</prompt>
+    <answer correct="true">לא, מאז 3.4 הערך לא השתנה</answer>
+    <answer correct="false">כן, n השתנה</answer>
+    <answer correct="false">כן, computed תמיד מפעיל אותם</answer>
+    <answer correct="false">רק עם deep: true</answer>
+    <explanation lang="he">מאז Vue 3.4, computed מפעיל effects רק כשהתוצאה שלו משתנה. הערך נשאר false, ולכן שום דבר לא רץ שוב.</explanation>
+  </question>
+  <question id="prog_vue_134" level="4">
+    <prompt lang="he">איך הקומפוננטה שמספקת ref מונעת מהצאצאים לשנות אותו?</prompt>
+    <answer correct="false">מספקת אותו עם מפתח Symbol</answer>
+    <answer correct="false">משתמשת ב-shallowRef</answer>
+    <answer correct="false">הצאצאים עושים inject עם { readonly: true }</answer>
+    <answer correct="true">עוטפת אותו ב-readonly() לפני provide</answer>
+    <explanation lang="he">provide('count', readonly(count)) מאפשר לצאצאים לקרוא את הערך אבל לא לשנות אותו, והשינויים נשארים אצל המספק.</explanation>
+  </question>
+  <question id="prog_vue_135" level="4">
+    <prompt lang="he">למה להשתמש במפתחות Symbol ל-provide ו-inject באפליקציות גדולות?</prompt>
+    <answer correct="false">Symbols מהירים יותר</answer>
+    <answer correct="false">מחרוזות אסורות</answer>
+    <answer correct="true">כדי למנוע התנגשויות בין מפתחות</answer>
+    <answer correct="false">Symbols הופכים ערכים לריאקטיביים</answer>
+    <explanation lang="he">שתי ספריות עלולות להשתמש באותה מחרוזת. Symbol הוא ייחודי, ו-InjectionKey&lt;T&gt; מוסיף גם טיפוסים של TypeScript.</explanation>
+  </question>
+  <question id="prog_vue_136" level="4">
+    <prompt lang="he">מה נותן useId() (Vue 3.5 ומעלה)?</prompt>
+    <answer correct="true">מזהה ייחודי שזהה בשרת ובלקוח</answer>
+    <answer correct="false">UUID אקראי חדש בכל רינדור</answer>
+    <answer correct="false">את ה-id של ה-route הנוכחי</answer>
+    <answer correct="false">את ה-id של אלמנט השורש ב-DOM</answer>
+    <explanation lang="he">useId() יוצר מזהים למאפיינים כמו for או aria שנשארים זהים בין SSR ל-hydration, וכך נמנעת אי-התאמה.</explanation>
+  </question>
+  <question id="prog_vue_137" level="4">
+    <prompt lang="he">בקומפוננטה עם &lt;script setup&gt; יש await ברמה העליונה. במה היא חייבת להיות עטופה בעץ ההורים?</prompt>
+    <answer correct="false">&lt;KeepAlive&gt;</answer>
+    <answer correct="false">&lt;Teleport&gt;</answer>
+    <answer correct="false">&lt;Transition&gt;</answer>
+    <answer correct="true">&lt;Suspense&gt;</answer>
+    <explanation lang="he">await ברמה העליונה הופך את ה-setup לאסינכרוני. קומפוננטה כזו מתרנדרת רק בתוך גבול &lt;Suspense&gt;, שעדיין ניסיוני.</explanation>
+  </question>
+  <question id="prog_vue_138" level="4">
+    <prompt lang="he">להורה יש template ref לילד שכתוב ב-&lt;script setup&gt;. למה ההורה יכול לגשת?</prompt>
+    <answer correct="false">לכל מה שב-setup של הילד</answer>
+    <answer correct="true">למה שהילד חושף עם defineExpose</answer>
+    <answer correct="false">רק ל-emits של הילד</answer>
+    <answer correct="false">למשתנים מקומיים, אבל לא לפונקציות</answer>
+    <explanation lang="he">קומפוננטות &lt;script setup&gt; סגורות כברירת מחדל. defineExpose({ open }) חושף את open דרך ה-ref של ההורה.</explanation>
+  </question>
+  <question id="prog_vue_139" level="4">
+    <prompt lang="he">מאז 3.3, איך קובעים inheritAttrs: false בתוך &lt;script setup&gt;?</prompt>
+    <answer correct="false">export const inheritAttrs = false</answer>
+    <answer correct="false">defineProps({ inheritAttrs: false })</answer>
+    <answer correct="false">&lt;script setup inherit-attrs="false"&gt;</answer>
+    <answer correct="true">defineOptions({ inheritAttrs: false })</answer>
+    <explanation lang="he">defineOptions מצהיר על אפשרויות קומפוננטה כמו name ו-inheritAttrs ישירות בתוך &lt;script setup&gt;.</explanation>
+  </question>
+  <question id="prog_vue_140" level="4">
+    <prompt lang="he">ב-Vue 3.5 ומעלה, איזה API רושם ניקוי שרץ לפני שה-watcher רץ שוב?</prompt>
+    <answer correct="false">onUnmounted</answer>
+    <answer correct="true">onWatcherCleanup</answer>
+    <answer correct="false">onScopeDispose</answer>
+    <answer correct="false">onBeforeUpdate</answer>
+    <explanation lang="he">onWatcherCleanup(() =&gt; controller.abort()) רץ לפני הריצה הבאה של ה-watcher וכשהוא נעצר, וכך בקשות ישנות מבוטלות.</explanation>
+  </question>
+  <question id="prog_vue_141" level="4">
+    <prompt lang="he">מה עושה defer על &lt;Teleport&gt; (Vue 3.5 ומעלה)?</prompt>
+    <answer correct="false">מעכב את הצגת התוכן שלו בערך ב-200 ms</answer>
+    <answer correct="false">מעביר את התוכן רק בצד הלקוח</answer>
+    <answer correct="true">מאתר את היעד אחרי שהאפליקציה עולה</answer>
+    <answer correct="false">טוען את התוכן בעצלות</answer>
+    <explanation lang="he">defer מאפשר ל-Teleport לכוון לאלמנט ש-Vue מרנדר מאוחר יותר באותו tick, למשל div בהמשך ה-template.</explanation>
+  </question>
+  <question id="prog_vue_142" level="4">
+    <prompt lang="he">למה &lt;li v-for="i in items" v-if="i.done"&gt; נכשל ב-Vue 3?</prompt>
+    <answer correct="false">אסור לשים v-for על &lt;li&gt;</answer>
+    <answer correct="false">v-if חייב להיכתב לפני v-for בתוך התגית</answer>
+    <answer correct="true">v-if רץ קודם, ולכן i עוד לא מוגדר</answer>
+    <answer correct="false">v-for צריך key כדי לסנן</answer>
+    <explanation lang="he">ב-Vue 3 ל-v-if יש עדיפות על v-for באותו אלמנט. מעבירים את v-for ל-&lt;template&gt; עוטף או מסננים ב-computed.</explanation>
+  </question>
+  <question id="prog_vue_143" level="4">
+    <prompt lang="he">לקומפוננטה יש שני אלמנטי שורש, וההורה מעביר class="x". מה קורה?</prompt>
+    <answer correct="false">שני השורשים מקבלים את ה-class</answer>
+    <answer correct="true">Vue מזהיר, אלא אם $attrs מקושר במפורש</answer>
+    <answer correct="false">רק השורש הראשון מקבל אותו</answer>
+    <answer correct="false">ה-class נעלם משני השורשים בלי שום הודעה</answer>
+    <explanation lang="he">בקומפוננטה עם כמה שורשים אין העברה אוטומטית. מקשרים v-bind="$attrs" לשורש שאמור לקבל את המאפיינים.</explanation>
+  </question>
+  <question id="prog_vue_144" level="4">
+    <prompt lang="he">מה &lt;Transition&gt; דורש כתוכן ה-slot שלו?</prompt>
+    <answer correct="false">כל מספר של אלמנטים אחים בבת אחת</answer>
+    <answer correct="false">עטיפת &lt;template&gt;</answer>
+    <answer correct="false">רשימת v-for</answer>
+    <answer correct="true">אלמנט או קומפוננטה יחידים</answer>
+    <explanation lang="he">Transition מנפיש אלמנט אחד. לרשימות משתמשים ב-&lt;TransitionGroup&gt;, וקומפוננטה בפנים צריכה גם היא שורש יחיד.</explanation>
+  </question>
+  <question id="prog_vue_145" level="4">
+    <prompt lang="he">guard מסוג beforeEach מחזיר '/login'. מה קורה?</prompt>
+    <answer correct="false">ה-guard זורק שגיאה</answer>
+    <answer correct="true">הניווט מופנה ל-/login</answer>
+    <answer correct="false">/login נפתח בלשונית חדשה</answer>
+    <answer correct="false">ה-route הנוכחי נטען מחדש</answer>
+    <explanation lang="he">החזרת מיקום route מ-guard מבטלת את הניווט הנוכחי ומתחילה ניווט חדש למיקום הזה.</explanation>
+  </question>
+  <question id="prog_vue_146" level="4">
+    <prompt lang="he">ב-Vue Test Utils, איך בודקים שקומפוננטה שלחה את האירוע submit?</prompt>
+    <answer correct="true">wrapper.emitted('submit')</answer>
+    <answer correct="false">wrapper.events('submit')</answer>
+    <answer correct="false">wrapper.find('submit').exists()</answer>
+    <answer correct="false">wrapper.vm.$emit('submit')</answer>
+    <explanation lang="he">emitted('submit') מחזיר מערך של קריאות, וכל אחת מכילה את הארגומנטים של האירוע. אם הוא לא נשלח, מתקבל undefined.</explanation>
+  </question>
+  <question id="prog_vue_147" level="4">
+    <prompt lang="he">האם guard מסוג beforeEnter של route רץ כשרק ה-params שלו משתנים?</prompt>
+    <answer correct="false">כן, בכל שינוי</answer>
+    <answer correct="false">רק כשמחרוזת ה-query משתנה</answer>
+    <answer correct="false">רק עם props: true</answer>
+    <answer correct="true">לא, רק בכניסה ל-route</answer>
+    <explanation lang="he">beforeEnter רץ רק בכניסה ל-route, ולא כשמשתנים params, query או hash. לשם כך יש onBeforeRouteUpdate.</explanation>
+  </question>
+  <question id="prog_vue_148" level="4">
+    <prompt lang="he">איך מסמנים routes שדורשים התחברות כדי ש-guard גלובלי אחד יבדוק אותם?</prompt>
+    <answer correct="false">נותנים לכל אחד מהם שם עם הקידומת auth</answer>
+    <answer correct="true">מוסיפים meta: { requiresAuth: true }</answer>
+    <answer correct="false">שמים אותם במערך secure: []</answer>
+    <answer correct="false">משתמשים ב-router-link עם auth</answer>
+    <explanation lang="he">שדות meta של route הם נתונים חופשיים. guard מסוג beforeEach יכול לקרוא את to.meta.requiresAuth ולהפנות.</explanation>
+  </question>
+  <question id="prog_vue_149" level="4">
+    <prompt lang="he">מה עושה props: true בהגדרת route?</prompt>
+    <answer correct="true">מעביר את ה-params לקומפוננטה כ-props</answer>
+    <answer correct="false">הופך את כל ה-props לחובה</answer>
+    <answer correct="false">מאמת את כתובת ה-URL</answer>
+    <answer correct="false">מעתיק פרמטרי query ל-state</answer>
+    <explanation lang="he">עם props: true הקומפוננטה מצהירה defineProps(['id']) במקום לקרוא ל-useRoute(), וכך קל יותר לבדוק אותה ולהשתמש בה שוב.</explanation>
+  </question>
+  <question id="prog_vue_150" level="4">
+    <prompt lang="he">ב-setup store של Pinia, מה חייבים לעשות עם כל ref של state?</prompt>
+    <answer correct="false">לעטוף אותו ב-readonly()</answer>
+    <answer correct="false">לרשום אותו בקריאה ל-defineState()</answer>
+    <answer correct="true">להחזיר אותו מפונקציית ה-setup</answer>
+    <answer correct="false">להוסיף לו קידומת $</answer>
+    <explanation lang="he">Pinia מתייחס כ-state רק ל-refs שמוחזרים. state שלא מוחזר או readonly שובר SSR, את ה-devtools ותוספים.</explanation>
+  </question>
+  <question id="prog_vue_151" level="4">
+    <prompt lang="he">קוראים ל-store.$reset() ב-setup store של Pinia שלא מגדיר $reset. מה קורה?</prompt>
+    <answer correct="false">ה-state חוזר לערכים ההתחלתיים</answer>
+    <answer correct="true">Pinia זורק שגיאה</answer>
+    <answer correct="false">לא קורה כלום</answer>
+    <answer correct="false">ה-store נמחק</answer>
+    <explanation lang="he">רק ל-options stores יש $reset מובנה. ב-setup store מגדירים לבד action בשם $reset.</explanation>
+  </question>
+  <question id="prog_vue_152" level="4">
+    <prompt lang="he">ב-Vue Test Utils, למה כותבים await wrapper.find('button').trigger('click')?</prompt>
+    <answer correct="false">trigger מחזיר את האלמנט שנלחץ</answer>
+    <answer correct="false">לחיצות הן אסינכרוניות ב-jsdom</answer>
+    <answer correct="false">כדי שהבדיקה תרוץ במקביל</answer>
+    <answer correct="true">כדי שה-DOM יתעדכן לפני הבדיקה</answer>
+    <explanation lang="he">Vue מעדכן את ה-DOM באופן אסינכרוני. trigger מחזיר את nextTick, ולכן await מחכה לסיום הרינדור מחדש.</explanation>
+  </question>
+  <question id="prog_vue_153" level="4">
+    <prompt lang="he">מה זה hydration mismatch?</prompt>
+    <answer correct="true">הרינדור בלקוח שונה מה-HTML מהשרת</answer>
+    <answer correct="false">שני stores של Pinia שנרשמו עם אותו id</answer>
+    <answer correct="false">בדיקת טיפוס של prop נכשלת</answer>
+    <answer correct="false">ל-route אין קומפוננטה</answer>
+    <explanation lang="he">בזמן hydration, Vue מצפה שהרינדור בלקוח יתאים ל-HTML מהשרת. ערכים אקראיים או אזורי זמן שונים שוברים את זה לעיתים קרובות.</explanation>
+  </question>
+  <question id="prog_vue_154" level="4">
+    <prompt lang="he">איזה מה-hooks האלה רץ בזמן SSR?</prompt>
+    <answer correct="false">onMounted</answer>
+    <answer correct="true">created</answer>
+    <answer correct="false">onUpdated</answer>
+    <answer correct="false">onBeforeMount</answer>
+    <explanation lang="he">בשרת אין DOM, ולכן hooks של mount ושל עדכון רצים רק בלקוח. לעומתם setup, beforeCreate ו-created כן רצים.</explanation>
+  </question>
+  <question id="prog_vue_155" level="4">
+    <prompt lang="he">ב-SSR, למה לא כדאי להחזיק state ב-singleton ברמת המודול?</prompt>
+    <answer correct="false">זה מגדיל את ה-bundle</answer>
+    <answer correct="false">מודולים לא יכולים להחזיק refs בזמן SSR</answer>
+    <answer correct="true">נתונים עלולים לדלוף בין בקשות שונות</answer>
+    <answer correct="false">זה מבטל את ה-hydration</answer>
+    <explanation lang="he">בשרת מודולים משותפים לכל הבקשות. יוצרים אפליקציה, router ו-store חדשים לכל בקשה כדי למנוע זיהום בין בקשות.</explanation>
+  </question>
+  <question id="prog_vue_156" level="4">
+    <prompt lang="he">מה createSSRApp עושה אחרת מ-createApp בצד הלקוח?</prompt>
+    <answer correct="true">מבצע hydration ל-HTML שהגיע מהשרת</answer>
+    <answer correct="false">מרנדר את ה-HTML של האפליקציה למחרוזת</answer>
+    <answer correct="false">מבטל את הריאקטיביות</answer>
+    <answer correct="false">רץ רק ב-Node.js</answer>
+    <explanation lang="he">mount של אפליקציית SSR משתמש ב-DOM שכבר רונדר ומחבר אליו מאזינים, במקום ליצור צמתים חדשים.</explanation>
+  </question>
+  <question id="prog_vue_157" level="4">
+    <prompt lang="he">ב-Nuxt 3 ומעלה, איזה שם קובץ בתיקיית pages יוצר route עם פרמטר דינמי id?</prompt>
+    <answer correct="false">_id.vue</answer>
+    <answer correct="true">[id].vue</answer>
+    <answer correct="false">:id.vue</answer>
+    <answer correct="false">{id}.vue</answer>
+    <explanation lang="he">Nuxt בונה routes מתיקיית pages. סוגריים מרובעים מסמנים קטע דינמי, שקוראים עם useRoute().params.id.</explanation>
+  </question>
+  <question id="prog_vue_158" level="4">
+    <prompt lang="he">למה עדיף useFetch על $fetch רגיל ב-setup של דף Nuxt?</prompt>
+    <answer correct="true">הוא מונע שליפה כפולה בשרת ובלקוח</answer>
+    <answer correct="false">הוא עובד בלי רשת</answer>
+    <answer correct="false">הוא שומר במטמון לתמיד ב-localStorage</answer>
+    <answer correct="false">הוא רץ רק בלקוח</answer>
+    <explanation lang="he">useFetch מעביר את התוצאה מהשרת ללקוח ב-payload, ולכן ה-hydration לא שולח את הבקשה שוב.</explanation>
+  </question>
+  <question id="prog_vue_159" level="4">
+    <prompt lang="he">ב-Nuxt, למה אפשר להשתמש ב-ref וב-composables שלנו בלי שורות import?</prompt>
+    <answer correct="true">Nuxt מייבא אותם אוטומטית</answer>
+    <answer correct="false">הם מוצמדים ל-window</answer>
+    <answer correct="false">הם מוגדרים ב-nuxt.config</answer>
+    <answer correct="false">Vue הופך את כל ה-API שלו לגלובלי</answer>
+    <explanation lang="he">Nuxt מייבא אוטומטית את ה-API של Vue, את ה-composables שלו ואת הקבצים בתיקיות composables ו-utils.</explanation>
+  </question>
+  <question id="prog_vue_160" level="4">
+    <prompt lang="he">במה shallowMount שונה מ-mount ב-Vue Test Utils?</prompt>
+    <answer correct="false">הוא מדלג על ה-template</answer>
+    <answer correct="false">הוא מרנדר למחרוזת</answer>
+    <answer correct="false">הוא מבצע mount לקומפוננטה בלי שום props</answer>
+    <answer correct="true">הוא מחליף קומפוננטות ילד ב-stubs</answer>
+    <explanation lang="he">shallowMount מחליף כל קומפוננטת ילד ב-stub, כך שהבדיקה מתמקדת בקומפוננטה אחת. mount מרנדר את כל העץ.</explanation>
+  </question>
+  <question id="prog_vue_161" level="5">
+    <prompt lang="he">object = { id: ref(1) } חשוף ל-template. מה מרנדר {{ object.id + 1 }}?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="true">[object Object]1</answer>
+    <answer correct="false">11</answer>
+    <answer correct="false">NaN</answer>
+    <explanation lang="he">רק refs ברמה העליונה נפתחים. object.id נשאר אובייקט ref, ולכן + 1 משרשר את הייצוג שלו כמחרוזת.</explanation>
+  </question>
+  <question id="prog_vue_162" level="5">
+    <prompt lang="he">עם object = { id: ref(1) }, מה מרנדר {{ object.id }} לבדו?</prompt>
+    <answer correct="false">[object Object]</answer>
+    <answer correct="false">{ "value": 1 }</answer>
+    <answer correct="false">כלום</answer>
+    <answer correct="true">1</answer>
+    <explanation lang="he">אינטרפולציה של טקסט פותחת ref כשהוא הערך הסופי, ולכן {{ object.id }} מציג 1, בניגוד ל-object.id + 1.</explanation>
+  </question>
+  <question id="prog_vue_163" level="5">
+    <prompt lang="he">c = ref(5); s = reactive({ c }); s.c = ref(9). מה ערכו של c.value?</prompt>
+    <answer correct="false">9</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="true">5</answer>
+    <answer correct="false">אובייקט ref</answer>
+    <explanation lang="he">השמה של ref חדש למאפיין מחליפה את ה-ref הישן במקום לכתוב לתוכו, ולכן c נשאר 5.</explanation>
+  </question>
+  <question id="prog_vue_164" level="5">
+    <prompt lang="he">runs = 0; c = computed(() =&gt; { runs++; return a.value }). a משתנה 3 פעמים ו-c לא נקרא. מה ערך runs?</prompt>
+    <answer correct="true">0</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">4</answer>
+    <explanation lang="he">computed הוא עצל. ה-getter רץ רק כשקוראים את .value, ולכן computed שאף אחד לא קורא לא עולה כלום.</explanation>
+  </question>
+  <question id="prog_vue_165" level="5">
+    <prompt lang="he">c = ref(0); watch(c, (n, o) =&gt; log(n, o)); ואז c.value++ רץ 3 פעמים ברצף. מה יודפס?</prompt>
+    <answer correct="false">1 0, 2 1, 3 2</answer>
+    <answer correct="true">3 0 פעם אחת</answer>
+    <answer correct="false">3 2 פעם אחת</answer>
+    <answer correct="false">כלום</answer>
+    <explanation lang="he">watchers עם flush ברירת המחדל מאוגדים. ה-callback רץ פעם אחת ב-tick, עם הערך הסופי והערך המקורי.</explanation>
+  </question>
+  <question id="prog_vue_166" level="5">
+    <prompt lang="he">c = ref(5); watch(c, cb, { immediate: true }). מה ערכו של oldValue בקריאה הראשונה?</prompt>
+    <answer correct="true">undefined</answer>
+    <answer correct="false">5</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="he">בריצה הראשונה המיידית עוד אין ערך קודם, ולכן oldValue הוא undefined.</explanation>
+  </question>
+  <question id="prog_vue_167" level="5">
+    <prompt lang="he">watchEffect(async () =&gt; { a.value; await load(); b.value }). שינוי של מה יריץ אותו שוב?</prompt>
+    <answer correct="false">גם a וגם b</answer>
+    <answer correct="false">רק b</answer>
+    <answer correct="true">רק a</answer>
+    <answer correct="false">אף אחד מהם</answer>
+    <explanation lang="he">watchEffect עוקב רק בזמן הריצה הסינכרונית, ולכן קריאות אחרי ה-await הראשון, כמו b, לא נעקבות.</explanation>
+  </question>
+  <question id="prog_vue_168" level="5">
+    <prompt lang="he">watch(() =&gt; state.user, cb). האם state.user.name = 'B' יפעיל את cb?</prompt>
+    <answer correct="true">לא, רק החלפה של state.user</answer>
+    <answer correct="false">כן, מקורות getter תמיד עמוקים</answer>
+    <answer correct="false">כן, אבל רק פעם אחת</answer>
+    <answer correct="false">רק עם flush: 'sync'</answer>
+    <explanation lang="he">getter שמחזיר אובייקט נורה רק כשהוא מחזיר אובייקט אחר. מוסיפים deep: true כדי לעקוב אחרי שינויים פנימיים.</explanation>
+  </question>
+  <question id="prog_vue_169" level="5">
+    <prompt lang="he">o = ref({ n: 1 }); watch(o, cb). האם o.value.n++ יפעיל את cb?</prompt>
+    <answer correct="false">כן, refs שמחזיקים אובייקטים נצפים לעומק</answer>
+    <answer correct="false">כן, אחרי nextTick</answer>
+    <answer correct="false">רק אם n הוא ref</answer>
+    <answer correct="true">לא, בלי deep נספרת רק החלפה של .value</answer>
+    <explanation lang="he">watch על ref עוקב רק אחרי החלפת .value. בניגוד לאובייקט reactive, שינויים פנימיים דורשים { deep: true }.</explanation>
+  </question>
+  <question id="prog_vue_170" level="5">
+    <prompt lang="he">מה מחזיר reactive(1)?</prompt>
+    <answer correct="false">ref של 1</answer>
+    <answer correct="false">Proxy של 1</answer>
+    <answer correct="true">את 1, עם אזהרה בפיתוח</answer>
+    <answer correct="false">זורק TypeError</answer>
+    <explanation lang="he">reactive לא יכול לעטוף ערכים פרימיטיביים ב-Proxy. הוא מזהיר שאי אפשר להפוך את הערך לריאקטיבי ומחזיר אותו כמו שהוא.</explanation>
+  </question>
+  <question id="prog_vue_171" level="5">
+    <prompt lang="he">o = { a: 1 }; r = ref(o). מה התוצאה של r.value === o?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">נזרקת שגיאה</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="true">false</answer>
+    <explanation lang="he">ref ממיר ערכים שהם אובייקטים עם reactive(), ולכן r.value הוא Proxy של o ולא o עצמו.</explanation>
+  </question>
+  <question id="prog_vue_172" level="5">
+    <prompt lang="he">ב-Vue 3.5: const { foo } = defineProps(['foo']); watch(foo, cb). מה קורה?</prompt>
+    <answer correct="false">זה עובד כמו watch(() =&gt; foo)</answer>
+    <answer correct="false">הוא עוקב פעם אחת ונעצר</answer>
+    <answer correct="true">הקומפיילר מדווח על שגיאה</answer>
+    <answer correct="false">cb רץ בכל רינדור</answer>
+    <explanation lang="he">foo מתקמפל ל-props.foo, שהוא ערך רגיל. קומפיילר ה-SFC דוחה את זה ומבקש getter, כלומר watch(() =&gt; foo, cb).</explanation>
+  </question>
+  <question id="prog_vue_173" level="5">
+    <prompt lang="he">ל-prop יש type: [String, Boolean]. מה ערכו ב-&lt;C flag /&gt;?</prompt>
+    <answer correct="true">"" (מחרוזת ריקה)</answer>
+    <answer correct="false">true</answer>
+    <answer correct="false">"flag"</answer>
+    <answer correct="false">false</answer>
+    <explanation lang="he">ההמרה לבוליאני חלה רק אם Boolean מופיע לפני String. כש-String ראשון, מאפיין בלי ערך הוא מחרוזת ריקה.</explanation>
+  </question>
+  <question id="prog_vue_174" level="5">
+    <prompt lang="he">Btn מצהיר emits: ['click'] ומרנדר &lt;button&gt;. עם &lt;Btn @click="on" /&gt;, האם לחיצה רגילה מפעילה את on?</prompt>
+    <answer correct="false">כן, תמיד</answer>
+    <answer correct="false">כן, פעמיים</answer>
+    <answer correct="false">רק אם מוסיפים modifier בשם native</answer>
+    <answer correct="true">לא, רק emit('click') מפעיל אותו</answer>
+    <explanation lang="he">אירועים מוצהרים לא עוברים כ-fallthrough, ולכן המאזין מחכה ל-emit('click') ומתעלם מלחיצות רגילות.</explanation>
+  </question>
+  <question id="prog_vue_175" level="5">
+    <prompt lang="he">גם להורה וגם לילד יש onMounted. מה רץ קודם ב-mount הראשון?</prompt>
+    <answer correct="false">של ההורה</answer>
+    <answer correct="true">של הילד</answer>
+    <answer correct="false">שניהם רצים יחד</answer>
+    <answer correct="false">תלוי בסדר ב-template</answer>
+    <explanation lang="he">קומפוננטה נחשבת mounted רק אחרי שהילדים הסינכרוניים שלה עברו mount, ולכן ה-onMounted של הילד רץ קודם.</explanation>
+  </question>
+  <question id="prog_vue_176" level="5">
+    <prompt lang="he">ב-Vue 3.5 ומעלה, איך משתיקים hydration mismatch בלתי נמנע, כמו חותמת זמן?</prompt>
+    <answer correct="false">v-ssr-ignore</answer>
+    <answer correct="true">data-allow-mismatch</answer>
+    <answer correct="false">suppressHydrationWarning</answer>
+    <answer correct="false">v-client-only</answer>
+    <explanation lang="he">data-allow-mismatch על אלמנט משתיק את אזהרות אי-ההתאמה שלו. אפשר להגביל אותו לסוג אחד, כמו text או class.</explanation>
+  </question>
+  <question id="prog_vue_177" level="5">
+    <prompt lang="he">מה עושה hydrate: hydrateOnVisible() ב-defineAsyncComponent (Vue 3.5 ומעלה)?</prompt>
+    <answer correct="false">טוען את הקומפוננטה רק בצד הלקוח</answer>
+    <answer correct="false">מרנדר אותה רק כשהיא נראית, בלי SSR</answer>
+    <answer correct="true">מבצע לה hydration רק כשהיא נכנסת לתצוגה</answer>
+    <answer correct="false">מציג אותה אחרי השהיה של 200 ms</answer>
+    <explanation lang="he">hydration עצל משאיר את ה-HTML מהשרת, אבל מחבר את ה-JavaScript רק כש-IntersectionObserver מזהה שהיא נראית.</explanation>
+  </question>
+  <question id="prog_vue_178" level="5">
+    <prompt lang="he">למה הריאקטיביות כבויה כברירת מחדל בזמן SSR?</prompt>
+    <answer correct="true">בשרת אין עדכוני DOM</answer>
+    <answer correct="false">ב-Node.js אין Proxy</answer>
+    <answer correct="false">היא הייתה מדליפה נתונים פרטיים ללקוח</answer>
+    <answer correct="false">אי אפשר לבצע serialization ל-refs</answer>
+    <explanation lang="he">כל בקשה מרנדרת תמונת מצב אחת בלי אינטראקציה, ולכן Vue מוותר על מעקב לטובת ביצועים.</explanation>
+  </question>
+  <question id="prog_vue_179" level="5">
+    <prompt lang="he">מה עושה onServerPrefetch?</prompt>
+    <answer correct="false">טוען routes מראש בדפדפן</answer>
+    <answer correct="false">טוען תמונות מראש במעבר עכבר</answer>
+    <answer correct="true">גורם ל-SSR לחכות לנתונים לפני הרינדור</answer>
+    <answer correct="false">רץ אחרי ה-hydration</answer>
+    <explanation lang="he">אם ה-callback מחזיר Promise, הרינדור בשרת מחכה לו, ולכן ה-HTML כבר כולל את הנתונים.</explanation>
+  </question>
+  <question id="prog_vue_180" level="5">
+    <prompt lang="he">&lt;Suspense&gt; שכבר הסתיים מקבל קומפוננטה אסינכרונית חדשה עמוק בעץ. האם ה-fallback מוצג שוב?</prompt>
+    <answer correct="false">כן, תמיד</answer>
+    <answer correct="false">כן, אחרי timeout אלפיות שנייה</answer>
+    <answer correct="false">רק בזמן פיתוח</answer>
+    <answer correct="true">לא, רק החלפת השורש של #default</answer>
+    <explanation lang="he">אחרי שהסתיים, Suspense חוזר למצב pending רק אם צומת השורש של ה-slot הראשי מוחלף.</explanation>
+  </question>
+  <question id="prog_vue_181" level="5">
+    <prompt lang="he">defineModel({ default: 1 }) וההורה לא מעביר v-model. מה הסיכון?</prompt>
+    <answer correct="false">שגיאה בזמן ריצה</answer>
+    <answer correct="false">לולאה אינסופית</answer>
+    <answer correct="false">ברירת המחדל לא נלקחת בחשבון בקומפוננטת הילד</answer>
+    <answer correct="true">הערכים בהורה ובילד לא מסונכרנים</answer>
+    <explanation lang="he">ה-model של הילד מציג 1, בזמן שהערך אצל ההורה הוא undefined, כך ששני הצדדים לא מסכימים.</explanation>
+  </question>
+  <question id="prog_vue_182" level="5">
+    <prompt lang="he">איך ילד קורא modifiers של v-model, כמו v-model.capitalize, עם defineModel?</prompt>
+    <answer correct="true">const [model, modifiers] = defineModel()</answer>
+    <answer correct="false">defineModel().modifiers</answer>
+    <answer correct="false">useModifiers('modelValue')</answer>
+    <answer correct="false">defineProps(['capitalize'])</answer>
+    <explanation lang="he">פירוק של defineModel נותן את ה-ref ואובייקט modifiers, למשל modifiers.capitalize, שמשמש לרוב באפשרות set.</explanation>
+  </question>
+  <question id="prog_vue_183" level="5">
+    <prompt lang="he">ref="items" על &lt;li&gt; עם v-for. מה מחזיק useTemplateRef('items') אחרי ה-mount?</prompt>
+    <answer correct="false">רק את אלמנט ה-&lt;li&gt; האחרון ברשימה</answer>
+    <answer correct="true">מערך של אלמנטי ה-&lt;li&gt;</answer>
+    <answer correct="false">את ה-&lt;ul&gt; ההורה</answer>
+    <answer correct="false">null</answer>
+    <explanation lang="he">בתוך v-for ה-ref מחזיק מערך של אלמנטים, והסדר שלו לא מובטח להיות זהה למערך המקור.</explanation>
+  </question>
+  <question id="prog_vue_184" level="5">
+    <prompt lang="he">למה p { color: red } ב-style scoped איטי יותר מ-.note { color: red }?</prompt>
+    <answer correct="false">ב-scoped styles מתעלמים מסלקטורים של תגיות</answer>
+    <answer correct="true">תגית יחד עם סלקטור מאפיין איטית להתאמה</answer>
+    <answer correct="false">scoped CSS נטען מאוחר יותר</answer>
+    <answer correct="false">הוא לא איטי יותר</answer>
+    <explanation lang="he">scoped CSS מוסיף סלקטור מאפיין. בשילוב עם תגית בלבד זה איטי פי כמה, ולכן עדיף להשתמש ב-classes או ב-ids.</explanation>
+  </question>
+  <question id="prog_vue_185" level="5">
+    <prompt lang="he">HTML שהוכנס עם v-html בקומפוננטה עם scoped styles. האם הכללים ה-scoped מעצבים אותו?</prompt>
+    <answer correct="false">כן, כמו כל אלמנט ב-template</answer>
+    <answer correct="true">לא, אבל :deep() מגיע אליו</answer>
+    <answer correct="false">רק עם v-once</answer>
+    <answer correct="false">רק כללים של classes</answer>
+    <explanation lang="he">תוכן של v-html לא מקבל את מאפיין data-v, ולכן כללי scoped רגילים לא תופסים אותו. סלקטורים עמוקים עדיין עובדים.</explanation>
+  </question>
+  <question id="prog_vue_186" level="5">
+    <prompt lang="he">איזה helper של Vue Test Utils נותן לכל ה-Promises הממתינים להתממש, למשל קריאות API מדומות?</prompt>
+    <answer correct="false">nextTick</answer>
+    <answer correct="false">settle</answer>
+    <answer correct="false">waitFor</answer>
+    <answer correct="true">flushPromises</answer>
+    <explanation lang="he">await flushPromises() נותן ל-Promises פתוחים להתממש. Vue לא עוקב אחרי Promises שהוא לא יצר, ולכן nextTick לא תמיד מספיק.</explanation>
+  </question>
+  <question id="prog_vue_187" level="5">
+    <prompt lang="he">ניווט מ-/users/1 ל-/users/2 מרנדר את אותה קומפוננטה. מה קורה לה?</prompt>
+    <answer correct="true">משתמשים בה שוב, ו-onMounted לא רץ שוב</answer>
+    <answer correct="false">היא נהרסת ונוצרת מחדש</answer>
+    <answer correct="false">הדף נטען מחדש במלואו</answer>
+    <answer correct="false">הניווט נחסם ככפול</answer>
+    <explanation lang="he">Vue Router משתמש שוב באותו מופע. כדי להגיב לשינוי, עוקבים אחרי route.params או משתמשים ב-onBeforeRouteUpdate.</explanation>
+  </question>
+  <question id="prog_vue_188" level="5">
+    <prompt lang="he">איזה guard גלובלי רץ אחרון, ממש לפני שהניווט מאושר?</prompt>
+    <answer correct="false">beforeEach</answer>
+    <answer correct="false">afterEach</answer>
+    <answer correct="true">beforeResolve</answer>
+    <answer correct="false">beforeEnter</answer>
+    <explanation lang="he">beforeResolve רץ אחרי ה-guards שבקומפוננטות ואחרי שקומפוננטות route אסינכרוניות נטענו, ולכן מתאים לבדיקות אחרונות.</explanation>
+  </question>
+  <question id="prog_vue_189" level="5">
+    <prompt lang="he">איך עובד color: v-bind(color) בתוך &lt;style&gt; של SFC?</prompt>
+    <answer correct="true">הוא הופך ל-CSS custom property עם hash</answer>
+    <answer correct="false">הערך מוטמע בזמן ה-build</answer>
+    <answer correct="false">ה-CSS נכתב מחדש בכל שינוי</answer>
+    <answer correct="false">זה עובד רק ב-scoped styles</answer>
+    <explanation lang="he">הערך נקבע כמשתנה CSS על אלמנט השורש של הקומפוננטה ומתעדכן באופן ריאקטיבי, כך שה-CSS עצמו נשאר סטטי.</explanation>
+  </question>
+  <question id="prog_vue_190" level="5">
+    <prompt lang="he">עבור הכתובת /users/42 וה-route '/users/:id', מה התוצאה של typeof route.params.id?</prompt>
+    <answer correct="false">'number'</answer>
+    <answer correct="true">'string'</answer>
+    <answer correct="false">'object'</answer>
+    <answer correct="false">'undefined'</answer>
+    <explanation lang="he">params של route מגיעים מה-URL, ולכן הם מחרוזות. ממירים עם Number(route.params.id) כשצריך.</explanation>
+  </question>
+  <question id="prog_vue_191" level="5">
+    <prompt lang="he">הנתיב '/:pathMatch(.*)*' תואם ל-/a/b/c. מה ערכו של route.params.pathMatch?</prompt>
+    <answer correct="false">'/a/b/c'</answer>
+    <answer correct="false">'a/b/c'</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="true">['a', 'b', 'c']</answer>
+    <explanation lang="he">ה-* בסוף הופך את הפרמטר לחוזר, ולכן הנתיב מפוצל למערך של קטעים.</explanation>
+  </question>
+  <question id="prog_vue_192" level="5">
+    <prompt lang="he">ב-&lt;script setup&gt;, אפשר לקרוא ל-composable אחרי await?</prompt>
+    <answer correct="true">כן, הקומפיילר משחזר את המופע הפעיל</answer>
+    <answer correct="false">לא, אף פעם אחרי await</answer>
+    <answer correct="false">רק בתוך onMounted</answer>
+    <answer correct="false">רק אם ה-composable לא יוצר watchers</answer>
+    <explanation lang="he">ב-&lt;script setup&gt; הקומפיילר משחזר את המופע הפעיל אחרי await. בפונקציית setup() רגילה זה היה נכשל.</explanation>
+  </question>
+  <question id="prog_vue_193" level="5">
+    <prompt lang="he">במה composable יכול להשתמש במקום onUnmounted כדי שיעבוד גם מחוץ לקומפוננטות?</prompt>
+    <answer correct="false">onDeactivated</answer>
+    <answer correct="false">onBeforeUnmount</answer>
+    <answer correct="true">onScopeDispose</answer>
+    <answer correct="false">onWatcherCleanup</answer>
+    <explanation lang="he">onScopeDispose רץ כשה-effect scope הנוכחי נעצר. ה-setup של כל קומפוננטה רץ בתוך scope, ולכן הוא מכסה את שני המקרים.</explanation>
+  </question>
+  <question id="prog_vue_194" level="5">
+    <prompt lang="he">רשימה מעבירה :active-id="activeId" לכל פריט. למה :active="item.id === activeId" מהיר יותר?</prompt>
+    <answer correct="false">props בוליאניים זולים יותר להעברה מ-ids</answer>
+    <answer correct="true">רק פריטים שהתוצאה שלהם השתנתה מתרנדרים</answer>
+    <answer correct="false">זה מדלג על ה-virtual DOM</answer>
+    <answer correct="false">זה מכבה את הריאקטיביות</answer>
+    <explanation lang="he">עם activeId כל פריט מקבל prop חדש ומתעדכן. עם ערך בוליאני רק הפריט הפעיל הקודם והחדש משתנים.</explanation>
+  </question>
+  <question id="prog_vue_195" level="5">
+    <prompt lang="he">computed(() =&gt; ({ isEven: n.value % 2 === 0 })) יוצר אובייקט חדש בכל פעם. מה הולך לאיבוד?</prompt>
+    <answer correct="false">השמירה במטמון בין קריאות</answer>
+    <answer correct="false">הריאקטיביות שלו, כך ש-effects לא ירוצו שוב</answer>
+    <answer correct="false">הסקת הטיפוס שלו</answer>
+    <answer correct="true">דילוג על effects כשהתוצאה זהה</answer>
+    <explanation lang="he">אובייקט חדש אף פעם לא שווה לישן, ולכן effects תמיד רצים שוב. מחזירים את oldValue כשלא היה שינוי.</explanation>
+  </question>
+  <question id="prog_vue_196" level="5">
+    <prompt lang="he">בקוד המקומפל קריאה ליצירת vnode מסתיימת ב-2 /* CLASS */. מה המספר הזה?</prompt>
+    <answer correct="true">patch flag: רק ה-class דינמי</answer>
+    <answer correct="false">העומק של ה-vnode</answer>
+    <answer correct="false">מספר הילדים</answer>
+    <answer correct="false">מזהה של static hoisting עבור ה-vnode</answer>
+    <explanation lang="he">patch flags אומרים ל-runtime אילו חלקים יכולים להשתנות, והוא בודק אותם בבדיקות ביטים מהירות ומדלג על השאר.</explanation>
+  </question>
+  <question id="prog_vue_197" level="5">
+    <prompt lang="he">ב-Vue 3.5 ומעלה, מתי callback של watch רשאי לקרוא ל-onWatcherCleanup()?</prompt>
+    <answer correct="false">בכל מקום בקומפוננטה</answer>
+    <answer correct="false">רק בתוך onUnmounted</answer>
+    <answer correct="false">רק אחרי ה-await הראשון ב-callback</answer>
+    <answer correct="true">בחלק הסינכרוני, לפני כל await</answer>
+    <explanation lang="he">הקריאה חייבת להיות בחלק הסינכרוני של ה-callback. אחרי await משתמשים בארגומנט onCleanup, שקשור ל-watcher עצמו.</explanation>
+  </question>
+  <question id="prog_vue_198" level="5">
+    <prompt lang="he">מה זה tree flattening ברנדרר של Vue?</prompt>
+    <answer correct="true">block עוקב רק אחרי הצאצאים הדינמיים שלו</answer>
+    <answer correct="false">איחוד של קומפוננטות מקוננות לקומפוננטה אחת</answer>
+    <answer correct="false">הסרת CSS שלא בשימוש</answer>
+    <answer correct="false">שיטוח props למאפיינים</answer>
+    <explanation lang="he">בעדכון Vue עובר על מערך שטוח של צמתים דינמיים בכל block ומדלג על החלקים הסטטיים ב-template.</explanation>
+  </question>
+  <question id="prog_vue_199" level="5">
+    <prompt lang="he">מה עושה v-memo="[item.id === selected]" על פריט ב-v-for?</prompt>
+    <answer correct="true">מדלג על עדכונים אלא אם הערך הזה משתנה</answer>
+    <answer correct="false">שומר את הפריט ב-localStorage</answer>
+    <answer correct="false">מרנדר את הפריט פעם אחת בלבד</answer>
+    <answer correct="false">שומר במטמון את כל ערכי ה-computed של הפריט</answer>
+    <explanation lang="he">v-memo מדלג על עדכון תת-העץ כל עוד כל ערכי המערך זהים לרינדור הקודם. זה עוזר ברשימות גדולות מאוד.</explanation>
+  </question>
+  <question id="prog_vue_200" level="5">
+    <prompt lang="he">למה Vue 3 עבר מ-Object.defineProperty ל-Proxy בריאקטיביות?</prompt>
+    <answer correct="false">Proxy עובד ב-Internet Explorer</answer>
+    <answer correct="true">Proxy מזהה גם מאפיינים שנוספו</answer>
+    <answer correct="false">defineProperty הוסר מ-JavaScript</answer>
+    <answer correct="false">אפשר לבצע serialization לאובייקטי Proxy</answer>
+    <explanation lang="he">Vue 2 לא ראה מאפיינים חדשים או כתיבה לאינדקס במערך בלי Vue.set. לעומת זאת Proxy תופס כל get ו-set.</explanation>
+  </question>
+</question-bank>

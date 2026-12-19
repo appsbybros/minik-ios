@@ -1,6 +1,19 @@
 import Foundation
 
-// Port of ui/TripleShotBotMatchSetupDialog.kt (TripleShotGame dd722e5), spec 19 sections 4.1, 4.5, 4.6.1, 7 and 8.
+// Port of ui/TripleShotBotMatchSetupDialog.kt (TripleShotGame 6b21d6b), spec 19 sections 4.1, 4.5, 4.6.1, 7 and 8.
+// Android 6b21d6b (d01feaf, 93514e5): a team slot's picker is the same character window as Choose player / Choose
+// opponent (TripleShotCharacterPickerDialog, every quality and the height, titled by the slot), not the old strip of
+// tiles; the Player / Opponent sections show the real height under the name (CharacterHeightText), and their physical
+// line names Jumping where it named Height (speed, strength, jumping, weight).
+// Android fea74ed (77106e2): in a team game the court buttons are TripleShotCourtCatalog.teamCourtIds (the four magical
+// courts too), and an unplayable court falls back to TripleShotCourtCatalog.TEAM_DEFAULT_ID.
+// Android 8720cf8 (8bb700d): a quick second tap on "Play a bot" no longer opens a second setup window under the first
+// (`openSetup`, a OneOpenWindow from oneOpenDialog()).
+// Android 2ba5512: the "missing court art" hint under the court buttons is gone (every court has its art); the
+// character tiles of the team pickers show the whole name (WholeText 10sp, down to 8.5sp; two lines fit: tiles 104dp
+// tall in a 112dp row).
+// Android f5bc7f9 adds the "Defender" card (Easy / Normal / Tough) under "How many per side?", shown only for a Game;
+// its Kotlin local `var selectedDefenseLevel` lives in SetupState like the other local vars.
 //
 // The single "Play vs bot" surface: one fixed-size custom ADialog (width = FamilyReadingPanel.contentWidth of 94 % of
 // the window width, height = 91 % of the window height, transparent window background, dim 0.58, no window animation,
@@ -14,7 +27,8 @@ import Foundation
 // isAuthoredReady, teamSelectionPool, assignUniqueRoster, randomizeTeams, ensureSlots and selectedIdsExcept (Kotlin
 // names), plus five pieces cut out of view code so the parity tests can run them: the `onOrientationChanged` body of
 // the OrientationEventListener object, the court rules of refreshPresentation (`normalizeCourt`,
-// `courtButtonVisibility`), the choice list of showProfilePicker (`profilePickerChoices`) and the checks + result of
+// `courtButtonVisibility`), the choice list of showProfilePicker (`profilePickerChoices`: its `required`, `used` and
+// `selectable` statements) and the checks + result of
 // the Start listener (`startSelection`).
 // Every call happens at the Kotlin statement position; view building stays in `show` in Kotlin order.
 //
@@ -22,8 +36,8 @@ import Foundation
 // Game mode, 8.1); 2 x 2 / 3 x 3 re-randomise every slot including your own (8.2); the same character on both sides is
 // allowed in Shooting / HORSE (8.3); BOB can fill your own Game slot (8.4); the court survives mode changes and
 // normalises to Sunset Pulse (8.5); the physical orientation comes from the raw accelerometer through
-// AOrientationEventListener, never from UIDevice.orientation (8.6); the "Choose player" strip is forced LTR and
-// scrolled to x = 0 (8.7); names clip without ellipsis (8.9); the dialog height is fixed (8.11).
+// AOrientationEventListener, never from UIDevice.orientation (8.6); names clip without ellipsis (8.9); the dialog
+// height is fixed (8.11).
 //
 // iOS: Android's Back key cancels this dialog and its "Choose player" popup; both have a Cancel button and close on a
 // tap outside (as on Android), so no extra on-screen control is added. `pool.shuffled()` (Kotlin: unseeded
@@ -43,13 +57,16 @@ enum TripleShotBotMatchSetupDialog {
         var opponents: [TripleShotCharacterProfile]
         var gameOrientation: TripleShotGameOrientation
         var courtId: String
+        /** How tightly the computer's defenders play in 1v1 / 2v2 / 3v3. */
+        var defenseLevel: DefenseLevel
     }
 
     /// The local `var`s of Kotlin `show` (lines 105-127 and 328-330) and the local functions that only read and write
     /// them (332-394), in one reference object shared by the dialog's listeners like Kotlin's captured Ref boxes.
     final class SetupState {
-        /// Team mode exposes only genuine 1672x941 two-basket courts (refreshPresentation, 232-233).
-        static let fullCourtIds: Set<String> = ["sunset_pulse", "sunset_cove", "neon_tide", "neon_falls"]
+        /// Team mode exposes only genuine 1672x941 two-basket courts (refreshPresentation, 279-280; fea74ed: the
+        /// catalog's teamCourtIds, the four magical courts included).
+        static var fullCourtIds: KLinkedSet<String> { return TripleShotCourtCatalog.teamCourtIds }
         static let teamOnlyFullCourtIds: Set<String> = ["sunset_cove", "neon_tide", "neon_falls"]
 
         let canSelectHuman: (TripleShotCharacterProfile) -> Bool
@@ -65,6 +82,8 @@ enum TripleShotBotMatchSetupDialog {
         var selectedPrimaryBot: TripleShotCharacterProfile
         var selectedTeammates: [TripleShotCharacterProfile] = []
         var selectedOpponents: [TripleShotCharacterProfile]
+        /// Kotlin `var selectedDefenseLevel = initialDefenseLevel` (declared with the Defender card, line 165).
+        var selectedDefenseLevel: DefenseLevel
 
         let allTeamProfiles: [TripleShotCharacterProfile]
 
@@ -77,8 +96,10 @@ enum TripleShotBotMatchSetupDialog {
             canSelectHuman: @escaping (TripleShotCharacterProfile) -> Bool,
             canSelectBot: @escaping (TripleShotCharacterProfile) -> Bool,
             physicalGameOrientation: TripleShotGameOrientation,
+            initialDefenseLevel: DefenseLevel = DefenseLevel.DEFAULT,
             random: KotlinRandom = KotlinRandom.Default
         ) {
+            self.selectedDefenseLevel = initialDefenseLevel
             self.canSelectHuman = canSelectHuman
             self.canSelectBot = canSelectBot
             self.random = random
@@ -173,8 +194,12 @@ enum TripleShotBotMatchSetupDialog {
         /// instead of forcing Sunset every refresh.
         func normalizeCourt() {
             let isTeamFullCourt = selectedMode == GameType.TEAM_MATCH
-            if isTeamFullCourt && !SetupState.fullCourtIds.contains(selectedCourtId) { selectedCourtId = "sunset_pulse" }
-            if !isTeamFullCourt && SetupState.teamOnlyFullCourtIds.contains(selectedCourtId) { selectedCourtId = "sunset_pulse" }
+            if isTeamFullCourt && !SetupState.fullCourtIds.contains(selectedCourtId) {
+                selectedCourtId = TripleShotCourtCatalog.TEAM_DEFAULT_ID
+            }
+            if !isTeamFullCourt && SetupState.teamOnlyFullCourtIds.contains(selectedCourtId) {
+                selectedCourtId = TripleShotCourtCatalog.TEAM_DEFAULT_ID
+            }
         }
 
         /// The `when` of a court button's visibility in refreshPresentation (238-243): team mode shows only the full
@@ -219,7 +244,8 @@ enum TripleShotBotMatchSetupDialog {
                 teammates: selectedMode == GameType.TEAM_MATCH ? selectedTeammates : [],
                 opponents: selectedMode == GameType.TEAM_MATCH ? selectedOpponents : [selectedPrimaryBot],
                 gameOrientation: physicalGameOrientation,
-                courtId: selectedCourtId
+                courtId: selectedCourtId,
+                defenseLevel: selectedDefenseLevel
             )
         }
     }
@@ -232,9 +258,12 @@ enum TripleShotBotMatchSetupDialog {
         currentBotId: String,
         canSelectHuman: @escaping (TripleShotCharacterProfile) -> Bool,
         canSelectBot: @escaping (TripleShotCharacterProfile) -> Bool,
+        initialDefenseLevel: DefenseLevel = DefenseLevel.DEFAULT,
         onStart: @escaping (Selection) -> Void
     ) {
         if !fragment.isAdded || humanProfiles.isEmpty || botProfiles.isEmpty { return }
+        // A quick second tap on "Play a bot" must not open a second copy under it.
+        if !openSetup.mayOpen() { return }
 
         let context = fragment.requireContext()
         let density = context.resources.displayMetrics.density
@@ -294,7 +323,8 @@ enum TripleShotBotMatchSetupDialog {
             physicalGameOrientation:
                 context.resources.configuration.orientation == AConfiguration.ORIENTATION_LANDSCAPE
                     ? TripleShotGameOrientation.LANDSCAPE
-                    : TripleShotGameOrientation.PORTRAIT
+                    : TripleShotGameOrientation.PORTRAIT,
+            initialDefenseLevel: initialDefenseLevel
         )
         let physicalOrientationListener = AOrientationEventListener(context) { orientation in
             state.onOrientationChanged(orientation: orientation)
@@ -362,6 +392,75 @@ enum TripleShotBotMatchSetupDialog {
         teamOptionsParams.bottomMargin = dp(v: 10)
         content.addView(teamOptions, teamOptionsParams)
 
+        // Defender level: same card and buttons as "How many per side?", shown only for a Game.
+        // (`var selectedDefenseLevel = initialDefenseLevel` is `state.selectedDefenseLevel`.)
+        let defenseOptions = SkyMaterialCardView()
+        defenseOptions.radius = dp(v: 18).toFloat()
+        defenseOptions.cardElevation = 0
+        defenseOptions.setCardBackgroundColor(AColor.parseColor("#F8F5FC"))
+        defenseOptions.strokeColor = AColor.parseColor("#33176AC0")
+        defenseOptions.strokeWidth = dp(v: 1)
+        defenseOptions.visibility = AView.GONE
+        let defenseOptionsBody = ALinearLayout()
+        defenseOptionsBody.orientation = ALinearLayout.VERTICAL
+        defenseOptionsBody.setPadding(dp(v: 10), dp(v: 9), dp(v: 10), dp(v: 9))
+        defenseOptions.addView(defenseOptionsBody)
+        let defenseTitle = ATextView()
+        defenseTitle.text = fragment.getString(R.string.minik_swish_defense_level_title)
+        defenseTitle.textSize = 12
+        defenseTitle.setTypeface(defenseTitle.typeface, ATypeface.BOLD)
+        defenseTitle.setTextColor(AColor.parseColor("#4B3A64"))
+        defenseTitle.gravity = AGravity.CENTER
+        defenseOptionsBody.addView(defenseTitle)
+        let defenseRow = ALinearLayout()
+        defenseRow.orientation = ALinearLayout.HORIZONTAL
+        defenseRow.gravity = AGravity.CENTER
+        defenseRow.setPadding(0, dp(v: 6), 0, 0)
+        defenseOptionsBody.addView(defenseRow)
+        // `listOf(EASY to ..., NORMAL to ..., TOUGH to ...).associate { ... }`: a LinkedHashMap in level order.
+        var defenseButtons = KLinkedMap<DefenseLevel, TripleShotButton>()
+        let defenseLabels: [(DefenseLevel, AStringRes)] = [
+            (DefenseLevel.EASY, R.string.minik_swish_defense_level_easy),
+            (DefenseLevel.NORMAL, R.string.minik_swish_defense_level_normal),
+            (DefenseLevel.TOUGH, R.string.minik_swish_defense_level_tough)
+        ]
+        for (level, labelRes) in defenseLabels {
+            let button = TripleShotButton()
+            button.text = fragment.getString(labelRes)
+            button.isAllCaps = false
+            button.cornerRadius = dp(v: 14)
+            button.textSize = 16
+            let levelParams = ALinearLayout.LayoutParams(0, dp(v: 42), 1)
+            levelParams.marginStart = dp(v: 3)
+            levelParams.marginEnd = dp(v: 3)
+            defenseRow.addView(button, levelParams)
+            defenseButtons[level] = button
+        }
+        let defenseHint = ATextView()
+        defenseHint.text = fragment.getString(R.string.minik_swish_defense_level_hint)
+        defenseHint.textSize = 10.5
+        defenseHint.setTextColor(AColor.parseColor("#67777D"))
+        defenseHint.gravity = AGravity.CENTER
+        defenseHint.setPadding(0, dp(v: 6), 0, 0)
+        defenseOptionsBody.addView(defenseHint)
+        let defenseOptionsParams = ALinearLayout.LayoutParams(AViewGroup.LayoutParams.MATCH_PARENT, AViewGroup.LayoutParams.WRAP_CONTENT)
+        defenseOptionsParams.bottomMargin = dp(v: 10)
+        content.addView(defenseOptions, defenseOptionsParams)
+        func refreshDefenseButtons() {
+            for (level, button) in defenseButtons {
+                let selected = level == state.selectedDefenseLevel
+                button.backgroundTintList = AColorStateList.valueOf(AColor.parseColor(selected ? "#176AC0" : "#E5F1FF"))
+                button.setTextColor(AColor.parseColor(selected ? "#FFFFFF" : "#463A53"))
+            }
+        }
+        for (level, button) in defenseButtons {
+            button.setOnClickListener { _ in
+                state.selectedDefenseLevel = level
+                refreshDefenseButtons()
+            }
+        }
+        refreshDefenseButtons()
+
         // Basketball presentation choices live in the same Play-vs-Bot setup. They are hidden for
         // Shooting Challenge / HORSE so those mature portrait modes stay untouched.
         let presentationCard = SkyMaterialCardView()
@@ -414,12 +513,6 @@ enum TripleShotBotMatchSetupDialog {
             courtParams.marginEnd = dp(v: 3)
             courtRow.addView(button, courtParams)
         }
-        let courtHint = ATextView()
-        courtHint.text = fragment.getString(R.string.minik_swish_court_missing_art_hint)
-        courtHint.textSize = 9.5
-        courtHint.setTextColor(AColor.parseColor("#68777C"))
-        courtHint.setPadding(0, dp(v: 4), 0, 0)
-        presentationBody.addView(courtHint)
         let presentationParams = ALinearLayout.LayoutParams(AViewGroup.LayoutParams.MATCH_PARENT, AViewGroup.LayoutParams.WRAP_CONTENT)
         presentationParams.bottomMargin = dp(v: 10)
         content.addView(presentationCard, presentationParams)
@@ -577,6 +670,11 @@ enum TripleShotBotMatchSetupDialog {
             return card
         }
 
+        /**
+         * The picker for one team slot: the same character window as Choose player / Choose opponent, with every
+         * quality and the height (owner 2026-12-03: "The person's own character picker should show all the
+         * qualities"). Characters already in the match are left out.
+         */
         func showProfilePicker(
             title: String,
             current: TripleShotCharacterProfile,
@@ -584,71 +682,15 @@ enum TripleShotBotMatchSetupDialog {
         ) {
             let selectable = state.profilePickerChoices(current: current)
             if selectable.isEmpty { return }
-
-            // The popup is often opened on a narrow portrait phone and Hebrew makes a
-            // HorizontalScrollView start from the RTL edge. In the previous picker that combination
-            // left the first/last card visibly clipped. Keep the card strip LTR (names still use the
-            // locale), add real edge padding, and use a slightly more compact card only inside this
-            // popup. The selected team cards themselves keep their larger size.
-            let pickerChoiceWidthDp: Int
-            if pickerScreenWidthDp < 350 {
-                pickerChoiceWidthDp = 68
-            } else if pickerScreenWidthDp < 410 {
-                pickerChoiceWidthDp = 74
-            } else {
-                pickerChoiceWidthDp = 82
-            }
-            let pickerChoiceHeightDp = pickerChoiceWidthDp <= 68 ? 106 : 114
-            let pickerScroll = AHorizontalScrollView()
-            pickerScroll.isHorizontalScrollBarEnabled = false
-            pickerScroll.overScrollMode = AView.OVER_SCROLL_NEVER
-            pickerScroll.clipToPadding = false
-            pickerScroll.isFillViewport = false
-            pickerScroll.layoutDirection = AView.LAYOUT_DIRECTION_LTR
-            pickerScroll.setPadding(dp(v: 16), dp(v: 2), dp(v: 16), dp(v: 2))
-            let pickerRow = ALinearLayout()
-            pickerRow.orientation = ALinearLayout.HORIZONTAL
-            pickerRow.gravity = AGravity.CENTER_VERTICAL
-            pickerRow.layoutDirection = AView.LAYOUT_DIRECTION_LTR
-            pickerRow.setPadding(dp(v: 2), dp(v: 6), dp(v: 2), dp(v: 6))
-            pickerScroll.addView(
-                pickerRow,
-                AViewGroup.LayoutParams(AViewGroup.LayoutParams.WRAP_CONTENT, AViewGroup.LayoutParams.WRAP_CONTENT)
+            TripleShotCharacterPickerDialog.show(
+                fragment: fragment,
+                mode: TripleShotCharacterPickerDialog.Mode.HUMAN,
+                profiles: selectable,
+                currentId: current.id,
+                canSelect: { _ in true },
+                title: title,
+                onSelected: onPick
             )
-
-            let picker =
-                AMaterialAlertDialogBuilder(context)
-                    .setTitle(title)
-                    .setView(pickerScroll)
-                    .setNegativeButton(res: android.R.string.cancel, nil)
-                    .create()
-
-            for profile in selectable {
-                let choice = playerSlot(
-                    profile: profile,
-                    accent: AColor.parseColor("#7A5AB5"),
-                    slotWidthDp: pickerChoiceWidthDp,
-                    slotHeightDp: pickerChoiceHeightDp,
-                    onClick: { [weak picker] in
-                        onPick(profile)
-                        picker?.dismiss()
-                    }
-                )
-                let choiceParams = ALinearLayout.LayoutParams(dp(v: pickerChoiceWidthDp), dp(v: pickerChoiceHeightDp))
-                choiceParams.marginStart = dp(v: 4)
-                choiceParams.marginEnd = dp(v: 4)
-                pickerRow.addView(choice, choiceParams)
-            }
-            picker.show()
-            let pickerWindow: AWindow? = picker.window
-            if let window = pickerWindow {
-                let maxWidth = dp(v: 520)
-                let desired = (context.resources.displayMetrics.widthPixels.toFloat() * Float(0.98)).toInt()
-                window.setLayout(min(desired, maxWidth), AViewGroup.LayoutParams.WRAP_CONTENT)
-            }
-            // Explicitly start at a clean card boundary instead of the RTL end-position Android may
-            // restore for a newly created HorizontalScrollView.
-            pickerScroll.post { pickerScroll.scrollTo(0, 0) }
         }
 
         func addTeamRoster(
@@ -759,6 +801,7 @@ enum TripleShotBotMatchSetupDialog {
             horseMode.setSelected(selected: state.selectedMode == GameType.HORSE)
             gameMode.setSelected(selected: state.selectedMode == GameType.ONE_ON_ONE || state.selectedMode == GameType.TEAM_MATCH)
             teamOptions.visibility = gameMode.card.isSelected ? AView.VISIBLE : AView.GONE
+            defenseOptions.visibility = teamOptions.visibility
             for (size, button) in sizeButtons {
                 let selected = size == state.selectedTeamSize
                 button.backgroundTintList = AColorStateList.valueOf(AColor.parseColor(selected ? "#176AC0" : "#E5F1FF"))
@@ -860,7 +903,11 @@ enum TripleShotBotMatchSetupDialog {
             }
         }
         dialog.show()
+        openSetup.opened(dialog)
     }
+
+    /** The setup window on screen ([oneOpenDialog]). */
+    private static let openSetup = oneOpenDialog()
 
     /// Kotlin `object : DefaultLifecycleObserver { override fun onDestroy(owner) { dialog.dismiss() } }` (713-715):
     /// the Home view going away closes the dialog. The dialog is held weakly (its activity holds it while shown).
@@ -954,6 +1001,8 @@ enum TripleShotBotMatchSetupDialog {
         private var selected: TripleShotCharacterProfile
         private let heroImage = AImageView()
         private let nameText = ATextView()
+        /** The real height, under the name (owner 2026-12-03). */
+        private let heightText = ATextView()
         private let archetypeText = ATextView()
         private let availabilityText = ATextView()
         private let statsOne = ATextView()
@@ -1010,6 +1059,10 @@ enum TripleShotBotMatchSetupDialog {
             nameText.textSize = 19
             nameText.setTypeface(nameText.typeface, ATypeface.BOLD)
             nameText.setTextColor(AColor.parseColor("#162932"))
+            heightText.textSize = 12
+            heightText.setTypeface(heightText.typeface, ATypeface.BOLD)
+            heightText.setTextColor(AColor.parseColor("#34464F"))
+            heightText.setPadding(0, dp(v: 1), 0, 0)
             archetypeText.textSize = 12
             archetypeText.setTextColor(AColor.parseColor("#56666F"))
             archetypeText.setPadding(0, dp(v: 2), 0, dp(v: 4))
@@ -1022,6 +1075,7 @@ enum TripleShotBotMatchSetupDialog {
             }
             nameText.textAlignment = AView.TEXT_ALIGNMENT_VIEW_START
             textColumn.addView(nameText)
+            textColumn.addView(heightText)
             textColumn.addView(archetypeText)
             textColumn.addView(availabilityText)
             textColumn.addView(statsOne)
@@ -1036,7 +1090,7 @@ enum TripleShotBotMatchSetupDialog {
             rosterRow.orientation = ALinearLayout.HORIZONTAL
             rosterRow.setPadding(0, dp(v: 8), 0, 0)
             rosterScroll.addView(rosterRow)
-            body.addView(rosterScroll, ALinearLayout.LayoutParams(AViewGroup.LayoutParams.MATCH_PARENT, dp(v: 100)))
+            body.addView(rosterScroll, ALinearLayout.LayoutParams(AViewGroup.LayoutParams.MATCH_PARENT, dp(v: 112)))
             for profile in profiles {
                 let enabled = canSelect(profile)
                 let card = SkyMaterialCardView()
@@ -1057,15 +1111,15 @@ enum TripleShotBotMatchSetupDialog {
                 portrait.scaleType = AImageView.ScaleType.CENTER_INSIDE
                 if let res = TripleShotCharacterVisualCatalog.previewResId(characterId: profile.id) { portrait.setImageResource(res) }
                 item.addView(portrait, ALinearLayout.LayoutParams(dp(v: 64), dp(v: 68)))
+                // The whole name: "Mia Essence Skies" takes two lines, so every tile has room for two.
                 let name = ATextView()
-                name.text = profile.displayName
-                name.textSize = 10
                 name.gravity = AGravity.CENTER
-                name.maxLines = 1
+                name.includeFontPadding = false
                 name.setTypeface(name.typeface, ATypeface.BOLD)
                 name.setTextColor(AColor.parseColor("#24353D"))
-                item.addView(name)
-                let cardParams = ALinearLayout.LayoutParams(dp(v: 78), dp(v: 92))
+                WholeText.show(name, profile.displayName, 10, 8.5)
+                item.addView(name, ALinearLayout.LayoutParams(AViewGroup.LayoutParams.MATCH_PARENT, AViewGroup.LayoutParams.WRAP_CONTENT))
+                let cardParams = ALinearLayout.LayoutParams(dp(v: 78), dp(v: 104))
                 cardParams.marginEnd = dp(v: 6)
                 rosterRow.addView(card, cardParams)
                 card.setOnClickListener { [weak self] _ in
@@ -1081,13 +1135,15 @@ enum TripleShotBotMatchSetupDialog {
         private func refresh(fragment: AFragment, accent: Int) {
             if let res = TripleShotCharacterVisualCatalog.previewResId(characterId: selected.id) { heroImage.setImageResource(res) }
             nameText.text = selected.displayName
+            heightText.text = CharacterHeightText.label(context: fragment.requireContext(), heightM: selected.ratings.heightM)
             archetypeText.text = TripleShotBotMatchSetupDialog.archetypeLabel(fragment: fragment, archetype: selected.archetype)
             let selectable = canSelect(selected)
             availabilityText.text = fragment.getString(selectable ? R.string.minik_swish_character_ready : R.string.minik_swish_character_art_pending)
             availabilityText.setTextColor(AColor.parseColor(selectable ? "#0B7B68" : "#9B5C12"))
             let r = selected.ratings
             statsOne.text = fragment.getString(R.string.minik_swish_character_stats_compact_shooting, r.inside, r.midRange, r.threePoint)
-            statsTwo.text = fragment.getString(R.string.minik_swish_character_stats_v207_physical, r.speed, r.strength, r.height, r.weight, r.jumping)
+            // Jumping takes Height's old place (the height is under the name).
+            statsTwo.text = fragment.getString(R.string.minik_swish_character_stats_v207_physical, r.speed, r.strength, r.jumping, r.weight)
             statsThree.text = fragment.getString(R.string.minik_swish_character_stats_v207_creation, r.ballHandling, r.offense, r.agility)
             statsFour.text = fragment.getString(R.string.minik_swish_character_stats_v207_defense, r.defense, r.stealing, r.blocking)
             for (id, card) in rosterCards {

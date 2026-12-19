@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_vue_001" level="1">
+    <prompt lang="en">What is Vue?</prompt>
+    <answer correct="false">A database for web apps</answer>
+    <answer correct="false">A CSS framework for page layout</answer>
+    <answer correct="true">A JavaScript framework for building UIs</answer>
+    <answer correct="false">A server-side language like PHP</answer>
+    <explanation lang="en">Vue is a JavaScript framework for building user interfaces out of reusable components.</explanation>
+  </question>
+  <question id="prog_vue_002" level="1">
+    <prompt lang="en">Who created Vue?</prompt>
+    <answer correct="true">Evan You</answer>
+    <answer correct="false">Dan Abramov</answer>
+    <answer correct="false">Rich Harris</answer>
+    <answer correct="false">Brendan Eich</answer>
+    <explanation lang="en">Evan You created Vue and released its first version in 2014.</explanation>
+  </question>
+  <question id="prog_vue_003" level="1">
+    <prompt lang="en">Which file extension do Vue single-file components use?</prompt>
+    <answer correct="true">.vue</answer>
+    <answer correct="false">.vjs</answer>
+    <answer correct="false">.comp</answer>
+    <answer correct="false">.html</answer>
+    <explanation lang="en">A single-file component (SFC) keeps a component's template, logic and styles together in one .vue file.</explanation>
+  </question>
+  <question id="prog_vue_004" level="1">
+    <prompt lang="en">Which three blocks does a typical .vue file contain?</prompt>
+    <answer correct="false">&lt;head&gt;, &lt;body&gt; and &lt;footer&gt;</answer>
+    <answer correct="false">&lt;html&gt;, &lt;js&gt; and &lt;css&gt;</answer>
+    <answer correct="false">&lt;view&gt;, &lt;model&gt; and &lt;controller&gt;</answer>
+    <answer correct="true">&lt;template&gt;, &lt;script&gt; and &lt;style&gt;</answer>
+    <explanation lang="en">An SFC has a &lt;template&gt; block for markup, a &lt;script&gt; block for logic and a &lt;style&gt; block for CSS.</explanation>
+  </question>
+  <question id="prog_vue_005" level="1">
+    <prompt lang="en">Which syntax shows the value of message as text in a Vue template?</prompt>
+    <answer correct="false">&lt;%= message %&gt;</answer>
+    <answer correct="false">${message}</answer>
+    <answer correct="true">{{ message }}</answer>
+    <answer correct="false">[[ message ]]</answer>
+    <explanation lang="en">Double curly braces (the "mustache" syntax) insert a value as plain text and update it when the value changes.</explanation>
+  </question>
+  <question id="prog_vue_006" level="1">
+    <prompt lang="en">Which function creates a new application in Vue 3?</prompt>
+    <answer correct="true">createApp</answer>
+    <answer correct="false">new Vue</answer>
+    <answer correct="false">Vue.start</answer>
+    <answer correct="false">mountApp</answer>
+    <explanation lang="en">A Vue 3 app starts with createApp(App), which takes the root component. new Vue() was the Vue 2 way.</explanation>
+  </question>
+  <question id="prog_vue_007" level="1">
+    <prompt lang="en">What does app.mount('#app') do?</prompt>
+    <answer correct="true">Renders the app inside the #app element</answer>
+    <answer correct="false">Downloads the app from a server</answer>
+    <answer correct="false">Creates a new app.html file in the project</answer>
+    <answer correct="false">Starts the Vite dev server</answer>
+    <explanation lang="en">mount takes a CSS selector or a DOM element and renders the root component inside it.</explanation>
+  </question>
+  <question id="prog_vue_008" level="1">
+    <prompt lang="en">Which command starts a new Vue project with the official scaffolding tool?</prompt>
+    <answer correct="false">npm install vue-starter</answer>
+    <answer correct="false">vue new project</answer>
+    <answer correct="true">npm create vue@latest</answer>
+    <answer correct="false">npx make-vue-app</answer>
+    <explanation lang="en">npm create vue@latest runs create-vue, which asks about options like TypeScript, Router and Pinia and sets up a Vite project.</explanation>
+  </question>
+  <question id="prog_vue_009" level="1">
+    <prompt lang="en">Which build tool does a project made by create-vue use?</prompt>
+    <answer correct="false">webpack</answer>
+    <answer correct="false">Parcel</answer>
+    <answer correct="false">Gulp</answer>
+    <answer correct="true">Vite</answer>
+    <explanation lang="en">create-vue generates a project powered by Vite, which gives a fast dev server with hot module replacement.</explanation>
+  </question>
+  <question id="prog_vue_010" level="1">
+    <prompt lang="en">Which directive renders an element only when a condition is true?</prompt>
+    <answer correct="false">v-for</answer>
+    <answer correct="true">v-if</answer>
+    <answer correct="false">v-bind</answer>
+    <answer correct="false">v-model</answer>
+    <explanation lang="en">v-if="isLoggedIn" renders the element only while the expression is truthy.</explanation>
+  </question>
+  <question id="prog_vue_011" level="1">
+    <prompt lang="en">Which directive renders a list of items?</prompt>
+    <answer correct="false">v-if</answer>
+    <answer correct="false">v-show</answer>
+    <answer correct="false">v-list</answer>
+    <answer correct="true">v-for</answer>
+    <explanation lang="en">v-for="item in items" renders the element once for each item in the array.</explanation>
+  </question>
+  <question id="prog_vue_012" level="1">
+    <prompt lang="en">Which directive creates two-way binding between an input and state?</prompt>
+    <answer correct="false">v-bind</answer>
+    <answer correct="true">v-model</answer>
+    <answer correct="false">v-on</answer>
+    <answer correct="false">v-sync</answer>
+    <explanation lang="en">v-model keeps an input and a variable in sync: typing updates the variable, and changing the variable updates the input.</explanation>
+  </question>
+  <question id="prog_vue_013" level="1">
+    <prompt lang="en">What is the shorthand for v-bind:href?</prompt>
+    <answer correct="true">:href</answer>
+    <answer correct="false">@href</answer>
+    <answer correct="false">#href</answer>
+    <answer correct="false">&amp;href</answer>
+    <explanation lang="en">v-bind binds an attribute to an expression. The shorthand drops v-bind, so :href="url" equals v-bind:href="url".</explanation>
+  </question>
+  <question id="prog_vue_014" level="1">
+    <prompt lang="en">What is the shorthand for v-on:click?</prompt>
+    <answer correct="true">@click</answer>
+    <answer correct="false">:click</answer>
+    <answer correct="false">#click</answer>
+    <answer correct="false">on-click</answer>
+    <explanation lang="en">v-on listens to DOM events. @click="save" is the same as v-on:click="save".</explanation>
+  </question>
+  <question id="prog_vue_015" level="1">
+    <prompt lang="en">What does &lt;button @click="count++"&gt; do on each click?</prompt>
+    <answer correct="true">Adds 1 to count</answer>
+    <answer correct="false">Shows count in an alert</answer>
+    <answer correct="false">Resets count to 0</answer>
+    <answer correct="false">Nothing, @click needs a function name</answer>
+    <explanation lang="en">v-on accepts short inline JavaScript as well as method names, so count++ runs on every click.</explanation>
+  </question>
+  <question id="prog_vue_016" level="1">
+    <prompt lang="en">What does ref(0) return?</prompt>
+    <answer correct="true">A ref object whose .value is 0</answer>
+    <answer correct="false">The number 0</answer>
+    <answer correct="false">A DOM element</answer>
+    <answer correct="false">A Promise that resolves to 0 asynchronously</answer>
+    <explanation lang="en">ref wraps a value in an object with a .value property, and Vue tracks reads and writes of .value.</explanation>
+  </question>
+  <question id="prog_vue_017" level="1">
+    <prompt lang="en">In &lt;script setup&gt;, how do you add 1 to const count = ref(0)?</prompt>
+    <answer correct="true">count.value++</answer>
+    <answer correct="false">count++</answer>
+    <answer correct="false">count.set(count + 1)</answer>
+    <answer correct="false">this.count++</answer>
+    <explanation lang="en">In JavaScript a ref's value lives in .value, so you write count.value++. Only templates unwrap refs automatically.</explanation>
+  </question>
+  <question id="prog_vue_018" level="1">
+    <prompt lang="en">How do you show const count = ref(0) in the template?</prompt>
+    <answer correct="false">{{ count.value() }}</answer>
+    <answer correct="true">{{ count }}</answer>
+    <answer correct="false">{{ ref(count) }}</answer>
+    <answer correct="false">{{ $count }}</answer>
+    <explanation lang="en">Top-level refs are unwrapped in templates, so {{ count }} shows the number without .value.</explanation>
+  </question>
+  <question id="prog_vue_019" level="1">
+    <prompt lang="en">What is &lt;script setup&gt; in a .vue file?</prompt>
+    <answer correct="true">A shorter Composition API syntax for SFCs</answer>
+    <answer correct="false">A script that runs only on the server</answer>
+    <answer correct="false">A file that configures Vite</answer>
+    <answer correct="false">A block for unit tests</answer>
+    <explanation lang="en">Top-level variables, functions and imports in &lt;script setup&gt; can be used directly in the template.</explanation>
+  </question>
+  <question id="prog_vue_020" level="1">
+    <prompt lang="en">What does scoped do in &lt;style scoped&gt;?</prompt>
+    <answer correct="false">Loads the CSS only on mobile</answer>
+    <answer correct="false">Makes the CSS apply globally to the whole app</answer>
+    <answer correct="false">Minifies the CSS in production</answer>
+    <answer correct="true">Limits the CSS to this component's elements</answer>
+    <explanation lang="en">Vue adds a unique data-v attribute to the component's elements and its selectors, so the rules do not leak out.</explanation>
+  </question>
+  <question id="prog_vue_021" level="1">
+    <prompt lang="en">What is the virtual DOM?</prompt>
+    <answer correct="false">A hidden copy of the page on the server</answer>
+    <answer correct="true">A JS description of the UI that Vue diffs</answer>
+    <answer correct="false">A faster DOM built into browsers</answer>
+    <answer correct="false">A CSS layer drawn over the page</answer>
+    <explanation lang="en">Vue renders components into virtual nodes, compares the new tree with the old one and patches only the changes.</explanation>
+  </question>
+  <question id="prog_vue_022" level="1">
+    <prompt lang="en">What is Vue Router?</prompt>
+    <answer correct="true">The official router for Vue apps</answer>
+    <answer correct="false">A network router for Vue servers</answer>
+    <answer correct="false">A tool that bundles .vue files</answer>
+    <answer correct="false">A Vue plugin for HTTP requests</answer>
+    <explanation lang="en">Vue Router maps URLs to components, so a single-page app can show different pages without reloading.</explanation>
+  </question>
+  <question id="prog_vue_023" level="1">
+    <prompt lang="en">Which library is the official state management solution for Vue?</prompt>
+    <answer correct="false">Redux</answer>
+    <answer correct="false">MobX</answer>
+    <answer correct="true">Pinia</answer>
+    <answer correct="false">Zustand</answer>
+    <explanation lang="en">Pinia is the official store library for Vue. It replaced Vuex as the recommended choice.</explanation>
+  </question>
+  <question id="prog_vue_024" level="1">
+    <prompt lang="en">What is Nuxt?</prompt>
+    <answer correct="false">A CSS library for Vue</answer>
+    <answer correct="true">A framework built on Vue with SSR and routing</answer>
+    <answer correct="false">A Vue testing library</answer>
+    <answer correct="false">A browser extension for Vue</answer>
+    <explanation lang="en">Nuxt adds server-side rendering, file-based routing and data fetching on top of Vue.</explanation>
+  </question>
+  <question id="prog_vue_025" level="1">
+    <prompt lang="en">How does a parent component pass data down to a child component?</prompt>
+    <answer correct="false">Through a global variable</answer>
+    <answer correct="false">Through the child's emits</answer>
+    <answer correct="true">Through props</answer>
+    <answer correct="false">Through the child's &lt;style&gt;</answer>
+    <explanation lang="en">The parent writes props as attributes, like &lt;UserCard :user="u" /&gt;, and the child declares them with defineProps.</explanation>
+  </question>
+  <question id="prog_vue_026" level="1">
+    <prompt lang="en">How does a child component tell its parent that something happened?</prompt>
+    <answer correct="false">By changing the parent's props</answer>
+    <answer correct="false">By editing the parent's DOM</answer>
+    <answer correct="true">By emitting an event</answer>
+    <answer correct="false">By reloading the page</answer>
+    <explanation lang="en">The child calls emit('saved'), and the parent listens with @saved="onSaved".</explanation>
+  </question>
+  <question id="prog_vue_027" level="1">
+    <prompt lang="en">Where must an element with v-else be placed?</prompt>
+    <answer correct="false">Anywhere inside the same component's template</answer>
+    <answer correct="false">Inside the v-if element</answer>
+    <answer correct="false">Before the v-if element</answer>
+    <answer correct="true">Right after a v-if or v-else-if element</answer>
+    <explanation lang="en">v-else has no condition of its own. It must directly follow a v-if or v-else-if sibling, or Vue will not recognize it.</explanation>
+  </question>
+  <question id="prog_vue_028" level="1">
+    <prompt lang="en">Which two API styles can you use to write Vue components?</prompt>
+    <answer correct="false">Hooks API and Class API</answer>
+    <answer correct="true">Options API and Composition API</answer>
+    <answer correct="false">Template API and JSX API</answer>
+    <answer correct="false">Sync API and Async API</answer>
+    <explanation lang="en">The Options API uses options like data and methods. The Composition API uses functions like ref and computed.</explanation>
+  </question>
+  <question id="prog_vue_029" level="1">
+    <prompt lang="en">What is a computed property?</prompt>
+    <answer correct="false">A function that runs just once, at app start</answer>
+    <answer correct="false">A value stored in localStorage</answer>
+    <answer correct="true">A value derived from state, kept up to date</answer>
+    <answer correct="false">A prop with a default value</answer>
+    <explanation lang="en">computed(() =&gt; price.value * qty.value) recalculates automatically whenever price or qty changes.</explanation>
+  </question>
+  <question id="prog_vue_030" level="1">
+    <prompt lang="en">How do you bind an img's src to the variable imageUrl?</prompt>
+    <answer correct="false">&lt;img src="{{ imageUrl }}"&gt;</answer>
+    <answer correct="false">&lt;img src="imageUrl"&gt;</answer>
+    <answer correct="true">&lt;img :src="imageUrl"&gt;</answer>
+    <answer correct="false">&lt;img @src="imageUrl"&gt;</answer>
+    <explanation lang="en">Mustaches do not work inside attributes. Use v-bind, written as :src, to bind an attribute to an expression.</explanation>
+  </question>
+  <question id="prog_vue_031" level="1">
+    <prompt lang="en">Why should each item in v-for get a :key?</prompt>
+    <answer correct="false">It sorts the list</answer>
+    <answer correct="true">So Vue can track each item's identity</answer>
+    <answer correct="false">It makes the list read-only for the user</answer>
+    <answer correct="false">CSS needs it for styling</answer>
+    <explanation lang="en">A unique key like item.id lets Vue keep and reorder the right elements when the list changes.</explanation>
+  </question>
+  <question id="prog_vue_032" level="1">
+    <prompt lang="en">What is Vue DevTools?</prompt>
+    <answer correct="false">A command that builds the app</answer>
+    <answer correct="true">A tool to inspect components and their state</answer>
+    <answer correct="false">A VS Code theme for .vue files</answer>
+    <answer correct="false">A library of ready-made UI parts for Vue apps</answer>
+    <explanation lang="en">Vue DevTools shows a running app's component tree, props, state, Pinia stores and router info.</explanation>
+  </question>
+  <question id="prog_vue_033" level="1">
+    <prompt lang="en">What does it mean that Vue is a "progressive" framework?</prompt>
+    <answer correct="false">It updates itself automatically</answer>
+    <answer correct="false">It only works in new browsers</answer>
+    <answer correct="false">It renders pages progressively, top to bottom</answer>
+    <answer correct="true">It can be adopted step by step</answer>
+    <explanation lang="en">You can use Vue for one widget on an existing page or for a full app with routing, build tools and SSR.</explanation>
+  </question>
+  <question id="prog_vue_034" level="1">
+    <prompt lang="en">Can you use Vue without a build step?</prompt>
+    <answer correct="false">No, Vue always needs Vite</answer>
+    <answer correct="false">No, only through Nuxt</answer>
+    <answer correct="true">Yes, by loading it from a CDN</answer>
+    <answer correct="false">Yes, but only on Node.js</answer>
+    <explanation lang="en">Vue can be loaded with a &lt;script&gt; tag from a CDN and used directly in an HTML page.</explanation>
+  </question>
+  <question id="prog_vue_035" level="1">
+    <prompt lang="en">When does the function passed to onMounted run?</prompt>
+    <answer correct="false">Before the component is created</answer>
+    <answer correct="false">Every time state changes</answer>
+    <answer correct="true">After the component is inserted into the DOM</answer>
+    <answer correct="false">When the component is removed</answer>
+    <explanation lang="en">onMounted runs once the component's DOM exists, so it is a good place to read elements or start timers.</explanation>
+  </question>
+  <question id="prog_vue_036" level="1">
+    <prompt lang="en">Where do you import ref and computed from?</prompt>
+    <answer correct="true">'vue'</answer>
+    <answer correct="false">'vue-core'</answer>
+    <answer correct="false">'vue-router'</answer>
+    <answer correct="false">'vue/hooks'</answer>
+    <explanation lang="en">Core APIs come from the vue package, for example import { ref, computed } from 'vue'.</explanation>
+  </question>
+  <question id="prog_vue_037" level="1">
+    <prompt lang="en">Is Vue free to use in commercial projects?</prompt>
+    <answer correct="false">No, it needs a paid license</answer>
+    <answer correct="false">Only for small companies with under 10 people</answer>
+    <answer correct="false">Only for non-commercial apps</answer>
+    <answer correct="true">Yes, it is open source under the MIT license</answer>
+    <explanation lang="en">Vue is released under the MIT license, so anyone can use it for free, including in commercial products.</explanation>
+  </question>
+  <question id="prog_vue_038" level="1">
+    <prompt lang="en">Which of these is valid inside {{ }}?</prompt>
+    <answer correct="false">if (ok) { yes }</answer>
+    <answer correct="false">let x = 1</answer>
+    <answer correct="false">for (const i of list) {}</answer>
+    <answer correct="true">ok ? 'Yes' : 'No'</answer>
+    <explanation lang="en">Interpolation accepts one JavaScript expression. Statements like if or let are not allowed, so use a ternary.</explanation>
+  </question>
+  <question id="prog_vue_039" level="1">
+    <prompt lang="en">How do you stop a form from reloading the page on submit?</prompt>
+    <answer correct="false">&lt;form @submit.stop&gt;</answer>
+    <answer correct="false">&lt;form :submit="false"&gt;</answer>
+    <answer correct="true">&lt;form @submit.prevent="save"&gt;</answer>
+    <answer correct="false">&lt;form v-no-reload&gt;</answer>
+    <explanation lang="en">The .prevent modifier calls event.preventDefault() for you, so the browser does not submit the form and reload.</explanation>
+  </question>
+  <question id="prog_vue_040" level="1">
+    <prompt lang="en">How do you usually write an imported component MyButton in an SFC template?</prompt>
+    <answer correct="false">&lt;my_button&gt;</answer>
+    <answer correct="false">&lt;mybutton&gt;</answer>
+    <answer correct="false">{{ MyButton }}</answer>
+    <answer correct="true">&lt;MyButton /&gt;</answer>
+    <explanation lang="en">In SFCs, PascalCase tags like &lt;MyButton /&gt; are recommended because they are easy to tell apart from native HTML elements.</explanation>
+  </question>
+  <question id="prog_vue_041" level="2">
+    <prompt lang="en">What is the main difference between v-if and v-show?</prompt>
+    <answer correct="true">v-if removes the element, v-show hides it</answer>
+    <answer correct="false">v-show removes the element, v-if hides it</answer>
+    <answer correct="false">v-show works only on components</answer>
+    <answer correct="false">There is no difference</answer>
+    <explanation lang="en">v-if destroys and recreates the element and its components. v-show keeps it in the DOM and only toggles display.</explanation>
+  </question>
+  <question id="prog_vue_042" level="2">
+    <prompt lang="en">When is v-show usually a better choice than v-if?</prompt>
+    <answer correct="false">When the condition never changes</answer>
+    <answer correct="false">When the element must not be in the DOM</answer>
+    <answer correct="false">When you need v-else</answer>
+    <answer correct="true">When the element is toggled very often</answer>
+    <explanation lang="en">v-if has higher toggle costs and v-show has higher initial render costs, so v-show wins for frequent toggling.</explanation>
+  </question>
+  <question id="prog_vue_043" level="2">
+    <prompt lang="en">What does v-model.trim do?</prompt>
+    <answer correct="false">Limits the input length</answer>
+    <answer correct="true">Removes whitespace at both ends of the input</answer>
+    <answer correct="false">Removes all spaces</answer>
+    <answer correct="false">Converts the whole input to lowercase letters</answer>
+    <explanation lang="en">With .trim, typing "  hi  " stores "hi" in the bound variable.</explanation>
+  </question>
+  <question id="prog_vue_044" level="2">
+    <prompt lang="en">What does v-model.number do?</prompt>
+    <answer correct="false">Allows only digits to be typed</answer>
+    <answer correct="false">Formats the number with commas</answer>
+    <answer correct="false">Rounds the value to the nearest whole integer</answer>
+    <answer correct="true">Casts the input to a number with parseFloat</answer>
+    <explanation lang="en">Input values are strings. .number converts them, and if parsing fails the original string is kept.</explanation>
+  </question>
+  <question id="prog_vue_045" level="2">
+    <prompt lang="en">What does v-model.lazy change?</prompt>
+    <answer correct="false">It loads the input only when visible</answer>
+    <answer correct="false">It delays every update by one second</answer>
+    <answer correct="false">It skips updates for empty input</answer>
+    <answer correct="true">It syncs on change instead of on input</answer>
+    <explanation lang="en">By default v-model updates on every input event. With .lazy it updates on change, for example when the field loses focus.</explanation>
+  </question>
+  <question id="prog_vue_046" level="2">
+    <prompt lang="en">How do you get the index in v-for?</prompt>
+    <answer correct="false">v-for="item in items" :index="i"</answer>
+    <answer correct="true">v-for="(item, index) in items"</answer>
+    <answer correct="false">v-for="items as (item, index)"</answer>
+    <answer correct="false">v-for="index in item"</answer>
+    <explanation lang="en">The second alias is the position, so index gets 0, 1, 2 and so on.</explanation>
+  </question>
+  <question id="prog_vue_047" level="2">
+    <prompt lang="en">In v-for="(value, key, index) in obj", what is key?</prompt>
+    <answer correct="true">The property name</answer>
+    <answer correct="false">The property value</answer>
+    <answer correct="false">The position number</answer>
+    <answer correct="false">The object itself</answer>
+    <explanation lang="en">When looping over an object, the aliases are the value, the property name and then the index, in Object.values() order.</explanation>
+  </question>
+  <question id="prog_vue_048" level="2">
+    <prompt lang="en">What does &lt;span v-for="n in 3"&gt;{{ n }}&lt;/span&gt; render?</prompt>
+    <answer correct="false">0 1 2</answer>
+    <answer correct="false">3 3 3</answer>
+    <answer correct="true">1 2 3</answer>
+    <answer correct="false">Nothing, 3 is not an array</answer>
+    <explanation lang="en">v-for with a number repeats the template that many times, and n counts from 1, not 0.</explanation>
+  </question>
+  <question id="prog_vue_049" level="2">
+    <prompt lang="en">Why is v-html risky?</prompt>
+    <answer correct="false">It is slower than {{ }}</answer>
+    <answer correct="true">Untrusted HTML can lead to XSS attacks</answer>
+    <answer correct="false">It does not work with components</answer>
+    <answer correct="false">It breaks scoped styles in the whole app</answer>
+    <explanation lang="en">v-html inserts raw HTML. Use it only with trusted content, never with user input.</explanation>
+  </question>
+  <question id="prog_vue_050" level="2">
+    <prompt lang="en">message is '&lt;b&gt;Hi&lt;/b&gt;'. What does {{ message }} show?</prompt>
+    <answer correct="false">Hi in bold</answer>
+    <answer correct="true">The text &lt;b&gt;Hi&lt;/b&gt;, tags included</answer>
+    <answer correct="false">Nothing, since Vue strips all the HTML tags</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">Mustaches escape HTML and show it as plain text. Only v-html would render the bold tag.</explanation>
+  </question>
+  <question id="prog_vue_051" level="2">
+    <prompt lang="en">What does defineProps do in &lt;script setup&gt;?</prompt>
+    <answer correct="true">Declares the props the component accepts</answer>
+    <answer correct="false">Creates global variables available app-wide</answer>
+    <answer correct="false">Sends data to the parent</answer>
+    <answer correct="false">Defines CSS variables</answer>
+    <explanation lang="en">defineProps(['title']) or a typed version declares props and returns an object to read them from.</explanation>
+  </question>
+  <question id="prog_vue_052" level="2">
+    <prompt lang="en">Do you need to import defineProps and defineEmits?</prompt>
+    <answer correct="false">Yes, from 'vue'</answer>
+    <answer correct="false">Yes, from 'vue/macros'</answer>
+    <answer correct="true">No, they are compiler macros</answer>
+    <answer correct="false">No, they are browser globals</answer>
+    <explanation lang="en">They are processed at compile time inside &lt;script setup&gt;, so they are available without an import.</explanation>
+  </question>
+  <question id="prog_vue_053" level="2">
+    <prompt lang="en">What does const emit = defineEmits(['save']) let a component do?</prompt>
+    <answer correct="false">Receive a save prop</answer>
+    <answer correct="false">Call a save method on the parent</answer>
+    <answer correct="false">Listen to a save DOM event</answer>
+    <answer correct="true">Call emit('save') to notify the parent</answer>
+    <explanation lang="en">defineEmits declares the events and returns an emit function. The parent listens with @save.</explanation>
+  </question>
+  <question id="prog_vue_054" level="2">
+    <prompt lang="en">Which value types can reactive() hold?</prompt>
+    <answer correct="false">Only primitives like numbers</answer>
+    <answer correct="true">Only objects, arrays, Maps and Sets</answer>
+    <answer correct="false">Only strings</answer>
+    <answer correct="false">Any value, including numbers and strings</answer>
+    <explanation lang="en">reactive works through a Proxy, so it needs an object type. For primitives, use ref.</explanation>
+  </question>
+  <question id="prog_vue_055" level="2">
+    <prompt lang="en">Which API do the Vue docs recommend as the main way to declare reactive state?</prompt>
+    <answer correct="false">reactive()</answer>
+    <answer correct="false">shallowReactive()</answer>
+    <answer correct="false">data()</answer>
+    <answer correct="true">ref()</answer>
+    <explanation lang="en">reactive has limits: no primitives, no replacing the object, no destructuring. ref avoids them, so the docs recommend it.</explanation>
+  </question>
+  <question id="prog_vue_056" level="2">
+    <prompt lang="en">In Vue 3.5+, how do you get &lt;input ref="box"&gt; in &lt;script setup&gt;?</prompt>
+    <answer correct="false">document.ref('box')</answer>
+    <answer correct="false">this.$refs.box</answer>
+    <answer correct="true">useTemplateRef('box')</answer>
+    <answer correct="false">defineRef('box')</answer>
+    <explanation lang="en">useTemplateRef('box') returns a ref that holds the element after mount, and null before it.</explanation>
+  </question>
+  <question id="prog_vue_057" level="2">
+    <prompt lang="en">Where should you clear a setInterval started in onMounted?</prompt>
+    <answer correct="false">In onBeforeMount</answer>
+    <answer correct="false">In onUpdated</answer>
+    <answer correct="true">In onUnmounted</answer>
+    <answer correct="false">Nowhere, Vue clears it</answer>
+    <explanation lang="en">Vue does not know about timers you create. Clear them in onUnmounted so they stop when the component is removed.</explanation>
+  </question>
+  <question id="prog_vue_058" level="2">
+    <prompt lang="en">What does @click.stop do?</prompt>
+    <answer correct="true">Calls event.stopPropagation()</answer>
+    <answer correct="false">Calls event.preventDefault()</answer>
+    <answer correct="false">Runs the handler only once</answer>
+    <answer correct="false">Disables the button</answer>
+    <explanation lang="en">The .stop modifier stops the click from bubbling up to parent elements.</explanation>
+  </question>
+  <question id="prog_vue_059" level="2">
+    <prompt lang="en">What does @keyup.enter="send" do?</prompt>
+    <answer correct="false">Calls send on every key</answer>
+    <answer correct="false">Calls send as soon as Enter is pressed down</answer>
+    <answer correct="true">Calls send only when Enter is released</answer>
+    <answer correct="false">Calls send when the input loses focus</answer>
+    <explanation lang="en">Key modifiers filter keyboard events. keyup fires when a key is released, and .enter limits it to the Enter key.</explanation>
+  </question>
+  <question id="prog_vue_060" level="2">
+    <prompt lang="en">What does :class="{ active: isActive }" do?</prompt>
+    <answer correct="false">Sets the class to the text isActive</answer>
+    <answer correct="false">Always adds the class active</answer>
+    <answer correct="false">Creates a CSS rule named active</answer>
+    <answer correct="true">Adds active while isActive is truthy</answer>
+    <explanation lang="en">In the object syntax, each key is a class name that is added when its value is truthy.</explanation>
+  </question>
+  <question id="prog_vue_061" level="2">
+    <prompt lang="en">In the Options API, how does a method read count declared in data()?</prompt>
+    <answer correct="true">this.count</answer>
+    <answer correct="false">data.count</answer>
+    <answer correct="false">count.value</answer>
+    <answer correct="false">useData().count</answer>
+    <explanation lang="en">Options API methods run with this bound to the component instance, which exposes data, props and computed.</explanation>
+  </question>
+  <question id="prog_vue_062" level="2">
+    <prompt lang="en">What does &lt;slot /&gt; mark in a child component's template?</prompt>
+    <answer correct="true">Where the parent's content is rendered</answer>
+    <answer correct="false">Where props are declared</answer>
+    <answer correct="false">Where styles are injected</answer>
+    <answer correct="false">Where child components are loaded lazily</answer>
+    <explanation lang="en">Content the parent puts between &lt;Child&gt; and &lt;/Child&gt; appears where the child places &lt;slot /&gt;.</explanation>
+  </question>
+  <question id="prog_vue_063" level="2">
+    <prompt lang="en">How does the parent fill a slot named header?</prompt>
+    <answer correct="false">&lt;header-slot&gt;...&lt;/header-slot&gt;</answer>
+    <answer correct="true">&lt;template #header&gt;...&lt;/template&gt;</answer>
+    <answer correct="false">&lt;slot name="header"&gt;...&lt;/slot&gt;</answer>
+    <answer correct="false">&lt;template :header&gt;...&lt;/template&gt;</answer>
+    <explanation lang="en">#header is short for v-slot:header. The child defines the outlet with &lt;slot name="header"&gt;.</explanation>
+  </question>
+  <question id="prog_vue_064" level="2">
+    <prompt lang="en">Child: &lt;button&gt;&lt;slot&gt;Submit&lt;/slot&gt;&lt;/button&gt;. The parent writes &lt;SubmitBtn /&gt;. What shows?</prompt>
+    <answer correct="false">An empty button</answer>
+    <answer correct="true">A button with Submit</answer>
+    <answer correct="false">An error, slot content is required</answer>
+    <answer correct="false">The word slot</answer>
+    <explanation lang="en">Content inside &lt;slot&gt; is fallback content. It shows when the parent passes nothing.</explanation>
+  </question>
+  <question id="prog_vue_065" level="2">
+    <prompt lang="en">Why use &lt;router-link to="/about"&gt; instead of &lt;a href="/about"&gt;?</prompt>
+    <answer correct="false">It always opens the link in a new browser tab</answer>
+    <answer correct="false">It works without Vue Router</answer>
+    <answer correct="false">It preloads every page</answer>
+    <answer correct="true">It navigates without a full page reload</answer>
+    <explanation lang="en">router-link renders an &lt;a&gt; but intercepts the click and lets Vue Router change the view in place.</explanation>
+  </question>
+  <question id="prog_vue_066" level="2">
+    <prompt lang="en">What does &lt;router-view /&gt; do?</prompt>
+    <answer correct="false">Lists all routes</answer>
+    <answer correct="false">Shows the current URL</answer>
+    <answer correct="false">Creates a new route</answer>
+    <answer correct="true">Renders the component for the current route</answer>
+    <explanation lang="en">router-view is the outlet where the matched route's component appears. Nested routes use nested router-views.</explanation>
+  </question>
+  <question id="prog_vue_067" level="2">
+    <prompt lang="en">With the route path '/users/:id', how do you read id in &lt;script setup&gt;?</prompt>
+    <answer correct="false">useRouter().id</answer>
+    <answer correct="false">window.location.id</answer>
+    <answer correct="true">useRoute().params.id</answer>
+    <answer correct="false">useRoute().query.id</answer>
+    <explanation lang="en">useRoute() returns the current route. Dynamic segments like :id are in route.params.</explanation>
+  </question>
+  <question id="prog_vue_068" level="2">
+    <prompt lang="en">How do you navigate to /about from code in &lt;script setup&gt;?</prompt>
+    <answer correct="false">useRoute().go('/about')</answer>
+    <answer correct="true">useRouter().push('/about')</answer>
+    <answer correct="false">window.navigate('/about')</answer>
+    <answer correct="false">routerLink('/about')</answer>
+    <explanation lang="en">useRouter() returns the router instance. push adds a history entry and changes the route.</explanation>
+  </question>
+  <question id="prog_vue_069" level="2">
+    <prompt lang="en">Which function creates a Pinia store?</prompt>
+    <answer correct="false">createStore</answer>
+    <answer correct="true">defineStore</answer>
+    <answer correct="false">useStore</answer>
+    <answer correct="false">new Pinia.Store</answer>
+    <explanation lang="en">defineStore('cart', {...}) returns a function like useCartStore that components call to get the store.</explanation>
+  </question>
+  <question id="prog_vue_070" level="2">
+    <prompt lang="en">What are the three main parts of a Pinia options store?</prompt>
+    <answer correct="true">state, getters and actions</answer>
+    <answer correct="false">data, methods and watch</answer>
+    <answer correct="false">props, emits and slots</answer>
+    <answer correct="false">state, mutations and modules</answer>
+    <explanation lang="en">state holds data, getters are like computed, and actions are methods. Unlike Vuex, there are no mutations.</explanation>
+  </question>
+  <question id="prog_vue_071" level="2">
+    <prompt lang="en">When should you use watch instead of computed?</prompt>
+    <answer correct="false">To format a value for display</answer>
+    <answer correct="false">To combine two refs into one derived value</answer>
+    <answer correct="true">To run a side effect when data changes</answer>
+    <answer correct="false">To cache an expensive calculation</answer>
+    <explanation lang="en">computed derives values. watch runs side effects, such as an API call or saving to storage, when a source changes.</explanation>
+  </question>
+  <question id="prog_vue_072" level="2">
+    <prompt lang="en">How is a computed property different from a method called in the template?</prompt>
+    <answer correct="false">Methods are cached, computed values are not</answer>
+    <answer correct="false">Computed can take arguments</answer>
+    <answer correct="true">Computed is cached until its inputs change</answer>
+    <answer correct="false">There is no difference</answer>
+    <explanation lang="en">A method runs on every re-render. A computed value is reused until one of its reactive dependencies changes.</explanation>
+  </question>
+  <question id="prog_vue_073" level="2">
+    <prompt lang="en">In development, what does Vue do when a child runs props.title = 'New'?</prompt>
+    <answer correct="false">Updates the parent's value too</answer>
+    <answer correct="false">Re-creates the component</answer>
+    <answer correct="true">Warns that props are read-only</answer>
+    <answer correct="false">Saves the change in localStorage</answer>
+    <explanation lang="en">Props flow one way, from parent to child. To change one, the child emits an event and the parent updates it.</explanation>
+  </question>
+  <question id="prog_vue_074" level="2">
+    <prompt lang="en">A child declares the prop greetingMessage. How is it usually written in the parent's template?</prompt>
+    <answer correct="true">greeting-message="hi"</answer>
+    <answer correct="false">greeting_message="hi"</answer>
+    <answer correct="false">GREETINGMESSAGE="hi"</answer>
+    <answer correct="false">props.greetingMessage="hi"</answer>
+    <explanation lang="en">Props are declared in camelCase, and the template convention is kebab-case, matching HTML attributes.</explanation>
+  </question>
+  <question id="prog_vue_075" level="2">
+    <prompt lang="en">What is the difference between likes="42" and :likes="42"?</prompt>
+    <answer correct="false">No difference</answer>
+    <answer correct="false">likes="42" passes a number</answer>
+    <answer correct="false">:likes="42" passes a string</answer>
+    <answer correct="true">:likes passes the number 42, likes a string</answer>
+    <explanation lang="en">Without v-bind the value is a static string. The colon makes Vue evaluate 42 as a JavaScript expression.</explanation>
+  </question>
+  <question id="prog_vue_076" level="2">
+    <prompt lang="en">The prop disabled has type Boolean. What is its value in &lt;MyButton disabled /&gt;?</prompt>
+    <answer correct="false">"" (empty string)</answer>
+    <answer correct="true">true</answer>
+    <answer correct="false">"disabled"</answer>
+    <answer correct="false">undefined</answer>
+    <explanation lang="en">For props declared as Boolean, an attribute without a value means true, like in HTML.</explanation>
+  </question>
+  <question id="prog_vue_077" level="2">
+    <prompt lang="en">How do you register a component globally for the whole app?</prompt>
+    <answer correct="false">Import it in index.html</answer>
+    <answer correct="false">defineComponent('MyButton')</answer>
+    <answer correct="true">app.component('MyButton', MyButton)</answer>
+    <answer correct="false">Vue.global(MyButton)</answer>
+    <explanation lang="en">app.component makes a component usable in every template of the app without importing it.</explanation>
+  </question>
+  <question id="prog_vue_078" level="2">
+    <prompt lang="en">What does &lt;template v-if="ok"&gt; render around its children?</prompt>
+    <answer correct="false">A &lt;div&gt;</answer>
+    <answer correct="false">A &lt;span&gt;</answer>
+    <answer correct="false">A real &lt;template&gt; element in the DOM</answer>
+    <answer correct="true">Nothing, it adds no wrapper</answer>
+    <explanation lang="en">A &lt;template&gt; wrapper groups several elements under one v-if without adding an extra element to the DOM.</explanation>
+  </question>
+  <question id="prog_vue_079" level="2">
+    <prompt lang="en">How do you render a component chosen at runtime by the variable current?</prompt>
+    <answer correct="true">&lt;component :is="current" /&gt;</answer>
+    <answer correct="false">&lt;current /&gt;</answer>
+    <answer correct="false">&lt;dynamic :name="current" /&gt;</answer>
+    <answer correct="false">&lt;slot :is="current" /&gt;</answer>
+    <explanation lang="en">The built-in &lt;component&gt; renders whatever component or tag name the :is binding holds.</explanation>
+  </question>
+  <question id="prog_vue_080" level="2">
+    <prompt lang="en">What is Vitest?</prompt>
+    <answer correct="false">A CSS testing tool</answer>
+    <answer correct="false">A browser for testing Vue</answer>
+    <answer correct="false">The Vue DevTools test panel</answer>
+    <answer correct="true">A Vite-native unit test framework</answer>
+    <explanation lang="en">Vitest reuses the Vite config and transforms, so .vue files work in tests. create-vue can set it up for you.</explanation>
+  </question>
+  <question id="prog_vue_081" level="3">
+    <prompt lang="en">const now = computed(() =&gt; Date.now()). How often does now update?</prompt>
+    <answer correct="false">Every second</answer>
+    <answer correct="true">Never, Date.now() is not reactive</answer>
+    <answer correct="false">On every re-render</answer>
+    <answer correct="false">Every time it is read from the template</answer>
+    <explanation lang="en">A computed re-evaluates only when a reactive dependency changes. Date.now() is not one, so the value stays cached.</explanation>
+  </question>
+  <question id="prog_vue_082" level="3">
+    <prompt lang="en">How do you make a computed property writable?</prompt>
+    <answer correct="false">Use writableComputed()</answer>
+    <answer correct="true">Pass an object with get and set</answer>
+    <answer correct="false">Add { writable: true }</answer>
+    <answer correct="false">Write to it by calling its .set() method</answer>
+    <explanation lang="en">computed({ get() {...}, set(v) {...} }) runs the setter on assignment, which usually updates the source refs.</explanation>
+  </question>
+  <question id="prog_vue_083" level="3">
+    <prompt lang="en">How does watchEffect differ from watch?</prompt>
+    <answer correct="false">It never runs immediately</answer>
+    <answer correct="false">It needs an explicit list of watched sources</answer>
+    <answer correct="false">It only works with reactive objects</answer>
+    <answer correct="true">It tracks its dependencies automatically</answer>
+    <explanation lang="en">watchEffect runs right away and re-runs when any reactive value it read changes. watch needs an explicit source.</explanation>
+  </question>
+  <question id="prog_vue_084" level="3">
+    <prompt lang="en">How do you make a watch callback run once right away, not only on change?</prompt>
+    <answer correct="false">Pass { once: true }</answer>
+    <answer correct="false">Pass { lazy: false }</answer>
+    <answer correct="true">Pass { immediate: true }</answer>
+    <answer correct="false">Pass { eager: true }</answer>
+    <explanation lang="en">With immediate: true the callback runs at creation, with oldValue undefined, and then again on each change.</explanation>
+  </question>
+  <question id="prog_vue_085" level="3">
+    <prompt lang="en">state = reactive({ user: { name: 'A' } }); watch(state, cb). Does state.user.name = 'B' call cb?</prompt>
+    <answer correct="false">No, only top-level changes count</answer>
+    <answer correct="false">No, watch misses changes in reactive objects</answer>
+    <answer correct="true">Yes, watching a reactive object is deep</answer>
+    <answer correct="false">Only with { deep: true }</answer>
+    <explanation lang="en">Passing a reactive object directly to watch creates an implicit deep watcher that fires on nested changes.</explanation>
+  </question>
+  <question id="prog_vue_086" level="3">
+    <prompt lang="en">Why does watch(obj.count, cb) not work when obj is reactive?</prompt>
+    <answer correct="false">count must be declared with ref() first</answer>
+    <answer correct="false">watch needs an array</answer>
+    <answer correct="true">It passes a plain number, not a source</answer>
+    <answer correct="false">obj must be readonly</answer>
+    <explanation lang="en">obj.count is read once and gives a number. Use a getter, watch(() =&gt; obj.count, cb), so Vue can track it.</explanation>
+  </question>
+  <question id="prog_vue_087" level="3">
+    <prompt lang="en">const state = reactive({ count: 0 }); let { count } = state; count++. What is state.count?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">NaN</answer>
+    <explanation lang="en">Destructuring copies the number out of the proxy. The local count is disconnected, so state.count stays 0.</explanation>
+  </question>
+  <question id="prog_vue_088" level="3">
+    <prompt lang="en">Which function lets you destructure a reactive object and keep reactivity?</prompt>
+    <answer correct="false">toRaw</answer>
+    <answer correct="false">markRaw</answer>
+    <answer correct="false">readonly</answer>
+    <answer correct="true">toRefs</answer>
+    <explanation lang="en">toRefs turns each property into a ref linked to the source, so const { count } = toRefs(state) stays live.</explanation>
+  </question>
+  <question id="prog_vue_089" level="3">
+    <prompt lang="en">What goes wrong after let state = reactive({ n: 0 }); state = reactive({ n: 1 })?</prompt>
+    <answer correct="false">Vue throws an error</answer>
+    <answer correct="false">Both objects are merged</answer>
+    <answer correct="false">Nothing, this is the normal way</answer>
+    <answer correct="true">The reactivity connection is lost</answer>
+    <explanation lang="en">Vue tracks property access on one object. Reassigning the variable is not tracked, so the connection is lost. Use ref instead.</explanation>
+  </question>
+  <question id="prog_vue_090" level="3">
+    <prompt lang="en">What happens when you assign to a property of readonly(state)?</prompt>
+    <answer correct="false">The change still applies to the source state</answer>
+    <answer correct="false">It throws a TypeError</answer>
+    <answer correct="true">The write is ignored, with a dev warning</answer>
+    <answer correct="false">A new copy is created</answer>
+    <explanation lang="en">readonly returns a read-only proxy. Writes fail with a dev warning, but changes made to the original still show through it.</explanation>
+  </question>
+  <question id="prog_vue_091" level="3">
+    <prompt lang="en">s = shallowRef({ n: 1 }). Which change triggers an update?</prompt>
+    <answer correct="false">s.value.n = 2</answer>
+    <answer correct="true">s.value = { n: 2 }</answer>
+    <answer correct="false">s.value.n++</answer>
+    <answer correct="false">delete s.value.n</answer>
+    <explanation lang="en">Only .value access is reactive in a shallowRef, so nested changes are not tracked. Replace the whole value instead.</explanation>
+  </question>
+  <question id="prog_vue_092" level="3">
+    <prompt lang="en">const count = ref(0); const state = reactive({ count }); state.count = 1. What is count.value?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">A ref object</answer>
+    <explanation lang="en">A ref inside a reactive object is unwrapped, so state.count reads and writes count.value.</explanation>
+  </question>
+  <question id="prog_vue_093" level="3">
+    <prompt lang="en">books = reactive([ref('Vue')]). How do you read the title?</prompt>
+    <answer correct="true">books[0].value</answer>
+    <answer correct="false">books[0]</answer>
+    <answer correct="false">books.value[0]</answer>
+    <answer correct="false">books[0]()</answer>
+    <explanation lang="en">Refs are not unwrapped as elements of reactive arrays or Maps, so you still need .value there.</explanation>
+  </question>
+  <question id="prog_vue_094" level="3">
+    <prompt lang="en">const raw = {}; const p = reactive(raw). What is p === raw?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">It throws an error</answer>
+    <answer correct="true">false</answer>
+    <explanation lang="en">reactive returns a Proxy, not the original. Only the proxy is reactive, so always work with p.</explanation>
+  </question>
+  <question id="prog_vue_095" level="3">
+    <prompt lang="en">In Vue 3.5+, how do you give a prop a default while destructuring defineProps?</prompt>
+    <answer correct="false">defineProps({ default: { msg: 'hi' } })</answer>
+    <answer correct="false">props.msg ||= 'hi'</answer>
+    <answer correct="true">const { msg = 'hi' } = defineProps(['msg'])</answer>
+    <answer correct="false">defineDefaults({ msg: 'hi' })</answer>
+    <explanation lang="en">Since 3.5, destructured props stay reactive, and native JavaScript default values become the props' defaults.</explanation>
+  </question>
+  <question id="prog_vue_096" level="3">
+    <prompt lang="en">What does const model = defineModel() return in a child component?</prompt>
+    <answer correct="true">A ref synced with the parent's v-model</answer>
+    <answer correct="false">The parent's component instance</answer>
+    <answer correct="false">A function that emits input</answer>
+    <answer correct="false">A read-only copy of the modelValue prop</answer>
+    <explanation lang="en">Reading model.value gives the parent's value, and assigning to it emits update:modelValue to update the parent.</explanation>
+  </question>
+  <question id="prog_vue_097" level="3">
+    <prompt lang="en">What is &lt;Child v-model="text" /&gt; shorthand for?</prompt>
+    <answer correct="false">A value prop and an input event</answer>
+    <answer correct="false">A model prop and a change event</answer>
+    <answer correct="false">A text prop and an update:text event</answer>
+    <answer correct="true">A modelValue prop and update:modelValue event</answer>
+    <explanation lang="en">On a component, v-model passes :modelValue and listens to @update:modelValue. In Vue 2 these were value and input.</explanation>
+  </question>
+  <question id="prog_vue_098" level="3">
+    <prompt lang="en">The parent writes &lt;BookForm v-model:title="t" /&gt;. What does the child write?</prompt>
+    <answer correct="true">const title = defineModel('title')</answer>
+    <answer correct="false">defineProps(['v-model:title'])</answer>
+    <answer correct="false">defineEmits(['title'])</answer>
+    <answer correct="false">useModel('v-title')</answer>
+    <explanation lang="en">A v-model argument becomes a named model: defineModel('title') uses a title prop and an update:title event.</explanation>
+  </question>
+  <question id="prog_vue_099" level="3">
+    <prompt lang="en">How does a child give slot content access to its item data?</prompt>
+    <answer correct="false">Emit an event with item</answer>
+    <answer correct="false">Provide item with provide()</answer>
+    <answer correct="true">Bind it on the slot: &lt;slot :item="item" /&gt;</answer>
+    <answer correct="false">Add item to defineExpose</answer>
+    <explanation lang="en">This is a scoped slot. The parent receives the data with v-slot="{ item }" and can use item in its content.</explanation>
+  </question>
+  <question id="prog_vue_100" level="3">
+    <prompt lang="en">What problem do provide and inject solve?</prompt>
+    <answer correct="false">Sharing CSS between components</answer>
+    <answer correct="true">Passing data deep without prop drilling</answer>
+    <answer correct="false">Lazy loading components</answer>
+    <answer correct="false">Sending events from a child to its parent</answer>
+    <explanation lang="en">An ancestor provides a value once, and any descendant can inject it without every middle component passing props.</explanation>
+  </question>
+  <question id="prog_vue_101" level="3">
+    <prompt lang="en">How do you make inject('theme') return 'light' when no ancestor provides it?</prompt>
+    <answer correct="false">inject.default('theme', 'light')</answer>
+    <answer correct="false">provide('theme', 'light', true)</answer>
+    <answer correct="false">injectDefault('theme', 'light')</answer>
+    <answer correct="true">inject('theme', 'light')</answer>
+    <explanation lang="en">The second argument of inject is a default value. It is used when the key is not provided, and it avoids the warning.</explanation>
+  </question>
+  <question id="prog_vue_102" level="3">
+    <prompt lang="en">What is a composable in Vue?</prompt>
+    <answer correct="true">A function that reuses stateful logic</answer>
+    <answer correct="false">A component with no template</answer>
+    <answer correct="false">A CSS file shared by components</answer>
+    <answer correct="false">A plugin installed globally with app.use</answer>
+    <explanation lang="en">Composables like useMouse() use ref, watch and lifecycle hooks inside. By convention their names start with use.</explanation>
+  </question>
+  <question id="prog_vue_103" level="3">
+    <prompt lang="en">Why should a composable return a plain object of refs, not a reactive object?</prompt>
+    <answer correct="false">Refs use less memory</answer>
+    <answer correct="true">So destructuring keeps reactivity</answer>
+    <answer correct="false">reactive cannot be returned</answer>
+    <answer correct="false">Templates cannot read reactive objects</answer>
+    <explanation lang="en">const { x, y } = useMouse() keeps x and y linked as refs. Destructuring a reactive object would lose the connection.</explanation>
+  </question>
+  <question id="prog_vue_104" level="3">
+    <prompt lang="en">What does &lt;KeepAlive&gt; around &lt;component :is="tab" /&gt; do?</prompt>
+    <answer correct="false">Prevents the tab from re-rendering</answer>
+    <answer correct="false">Keeps the network connection open</answer>
+    <answer correct="true">Caches tab instances so their state survives</answer>
+    <answer correct="false">Preloads all tabs at startup</answer>
+    <explanation lang="en">Without KeepAlive, switching unmounts the old component and loses its state. KeepAlive caches it instead.</explanation>
+  </question>
+  <question id="prog_vue_105" level="3">
+    <prompt lang="en">Which hooks run when a component cached by KeepAlive is shown or hidden?</prompt>
+    <answer correct="false">onMounted and onUnmounted</answer>
+    <answer correct="true">onActivated and onDeactivated</answer>
+    <answer correct="false">onShow and onHide</answer>
+    <answer correct="false">onResume and onPause</answer>
+    <explanation lang="en">A cached component is not unmounted. onDeactivated runs when it goes into the cache, and onActivated when it returns.</explanation>
+  </question>
+  <question id="prog_vue_106" level="3">
+    <prompt lang="en">What is &lt;Teleport to="body"&gt; commonly used for?</prompt>
+    <answer correct="false">Moving a component into a different Vue app</answer>
+    <answer correct="false">Loading a component from a server</answer>
+    <answer correct="false">Sending data to the body tag</answer>
+    <answer correct="true">Rendering a modal outside its parent's DOM</answer>
+    <explanation lang="en">Teleport renders its content in another DOM node, so a modal escapes the parents' overflow and z-index issues.</explanation>
+  </question>
+  <question id="prog_vue_107" level="3">
+    <prompt lang="en">With &lt;Transition name="fade"&gt;, which class holds the starting state of the enter?</prompt>
+    <answer correct="true">fade-enter-from</answer>
+    <answer correct="false">fade-enter-start</answer>
+    <answer correct="false">v-enter-from</answer>
+    <answer correct="false">fade-in</answer>
+    <explanation lang="en">A named transition replaces the v prefix with its name, so the classes become fade-enter-from, fade-leave-to and so on.</explanation>
+  </question>
+  <question id="prog_vue_108" level="3">
+    <prompt lang="en">What does mode="out-in" on &lt;Transition&gt; do?</prompt>
+    <answer correct="true">Old element leaves, then the new one enters</answer>
+    <answer correct="false">Both elements animate at the same time</answer>
+    <answer correct="false">New element enters, then the old one leaves</answer>
+    <answer correct="false">Only the leave animation runs</answer>
+    <explanation lang="en">By default enter and leave run together. out-in waits for the leave to finish before inserting the new element.</explanation>
+  </question>
+  <question id="prog_vue_109" level="3">
+    <prompt lang="en">What does defineAsyncComponent(() =&gt; import('./Chart.vue')) do?</prompt>
+    <answer correct="false">Renders Chart on the server only</answer>
+    <answer correct="false">Makes Chart's setup function run as async</answer>
+    <answer correct="true">Loads Chart's code only when it renders</answer>
+    <answer correct="false">Imports Chart at build time</answer>
+    <explanation lang="en">The loader runs the first time the component renders, so Chart's code is split into its own chunk.</explanation>
+  </question>
+  <question id="prog_vue_110" level="3">
+    <prompt lang="en">How do you lazy load a route's component in Vue Router?</prompt>
+    <answer correct="false">lazy: true in the route</answer>
+    <answer correct="false">component: defineAsyncComponent(About)</answer>
+    <answer correct="false">component: 'About.vue'</answer>
+    <answer correct="true">component: () =&gt; import('./About.vue')</answer>
+    <explanation lang="en">A function that returns a dynamic import is loaded only on the first visit to that route.</explanation>
+  </question>
+  <question id="prog_vue_111" level="3">
+    <prompt lang="en">A global router.beforeEach guard returns false. What happens?</prompt>
+    <answer correct="false">The guard is skipped</answer>
+    <answer correct="true">The navigation is cancelled</answer>
+    <answer correct="false">The app reloads</answer>
+    <answer correct="false">The user goes to the home page</answer>
+    <explanation lang="en">Returning false cancels the navigation. Returning a route location redirects, and returning nothing lets it continue.</explanation>
+  </question>
+  <question id="prog_vue_112" level="3">
+    <prompt lang="en">Why use storeToRefs when destructuring a Pinia store?</prompt>
+    <answer correct="false">To make the store's state read-only</answer>
+    <answer correct="false">To copy the store for tests</answer>
+    <answer correct="false">To reset the store</answer>
+    <answer correct="true">To keep state and getters reactive</answer>
+    <explanation lang="en">Plain destructuring copies values and loses reactivity. storeToRefs returns refs for state and getters and skips actions.</explanation>
+  </question>
+  <question id="prog_vue_113" level="3">
+    <prompt lang="en">Do events emitted by a component bubble past its direct parent?</prompt>
+    <answer correct="false">Yes, like DOM events</answer>
+    <answer correct="false">Yes, if declared in the component's emits</answer>
+    <answer correct="true">No, only the direct parent can listen</answer>
+    <answer correct="false">Only with the .bubble modifier</answer>
+    <explanation lang="en">Component events do not bubble. For distant components, use a global store such as Pinia or an event bus.</explanation>
+  </question>
+  <question id="prog_vue_114" level="3">
+    <prompt lang="en">In the Options API, why is data written as a function?</prompt>
+    <answer correct="false">So it can be async</answer>
+    <answer correct="false">So it runs only on the server during SSR</answer>
+    <answer correct="true">So each instance gets its own state</answer>
+    <answer correct="false">So Vue can cache it</answer>
+    <explanation lang="en">data() returns a fresh object for each component instance. Vue 3 no longer accepts a plain object for data.</explanation>
+  </question>
+  <question id="prog_vue_115" level="3">
+    <prompt lang="en">In the Options API, why avoid arrow functions in methods?</prompt>
+    <answer correct="false">They are slower</answer>
+    <answer correct="true">Vue cannot bind the right this to them</answer>
+    <answer correct="false">They cannot return values</answer>
+    <answer correct="false">They break computed</answer>
+    <explanation lang="en">Arrow functions take this from the outer scope, so this.count would not point to the component instance.</explanation>
+  </question>
+  <question id="prog_vue_116" level="3">
+    <prompt lang="en">Why should you not change state inside onUpdated?</prompt>
+    <answer correct="true">It can cause an infinite update loop</answer>
+    <answer correct="false">onUpdated runs only on the server</answer>
+    <answer correct="false">State is read-only there</answer>
+    <answer correct="false">The change is not saved</answer>
+    <explanation lang="en">onUpdated runs after a re-render. Changing state there schedules another render, which can repeat forever.</explanation>
+  </question>
+  <question id="prog_vue_117" level="3">
+    <prompt lang="en">What is a key benefit of the Composition API over the Options API?</prompt>
+    <answer correct="false">It removes the need for templates</answer>
+    <answer correct="false">It lets every component skip the virtual DOM</answer>
+    <answer correct="false">It only works without TypeScript</answer>
+    <answer correct="true">Logic can be grouped by feature and reused</answer>
+    <explanation lang="en">Options split one feature across data, methods and watch. Composition keeps it together and can move it to a composable.</explanation>
+  </question>
+  <question id="prog_vue_118" level="3">
+    <prompt lang="en">In scoped CSS, how do you make .a .b also match .b inside child components?</prompt>
+    <answer correct="false">.a .b:scoped</answer>
+    <answer correct="false">.a .b !important</answer>
+    <answer correct="true">.a :deep(.b)</answer>
+    <answer correct="false">.a :child(.b)</answer>
+    <explanation lang="en">:deep() moves the scope attribute to .a, so .a :deep(.b) compiles to .a[data-v-xxx] .b and reaches children.</explanation>
+  </question>
+  <question id="prog_vue_119" level="3">
+    <prompt lang="en">After count.value++, reading the DOM right away shows the old number. Why?</prompt>
+    <answer correct="false">Refs always update their value asynchronously</answer>
+    <answer correct="false">The DOM is read-only</answer>
+    <answer correct="true">Vue batches DOM updates until the next tick</answer>
+    <answer correct="false">count needs reactive()</answer>
+    <explanation lang="en">Vue buffers DOM updates and applies them together. await nextTick() after the change to read the updated DOM.</explanation>
+  </question>
+  <question id="prog_vue_120" level="3">
+    <prompt lang="en">count.value++ runs three times in one function. How many times does the component re-render?</prompt>
+    <answer correct="false">Three times</answer>
+    <answer correct="false">Zero times</answer>
+    <answer correct="true">Once</answer>
+    <answer correct="false">Twice</answer>
+    <explanation lang="en">Vue's scheduler queues the component update and runs it once per tick, no matter how many changes were made.</explanation>
+  </question>
+  <question id="prog_vue_121" level="4">
+    <prompt lang="en">How do you force effects to run after changing the inside of a shallowRef?</prompt>
+    <answer correct="false">Call nextTick()</answer>
+    <answer correct="false">Call markRaw()</answer>
+    <answer correct="false">Call toRaw()</answer>
+    <answer correct="true">Call triggerRef()</answer>
+    <explanation lang="en">triggerRef(s) forces effects that depend on a shallow ref to run, typically after a deep change to its value.</explanation>
+  </question>
+  <question id="prog_vue_122" level="4">
+    <prompt lang="en">What does markRaw(obj) do?</prompt>
+    <answer correct="false">Makes obj read-only</answer>
+    <answer correct="true">Stops obj from ever becoming a proxy</answer>
+    <answer correct="false">Returns the original object behind a proxy</answer>
+    <answer correct="false">Deep-clones obj</answer>
+    <explanation lang="en">Useful for class instances or third-party objects. Even inside reactive state, a marked object is not proxied.</explanation>
+  </question>
+  <question id="prog_vue_123" level="4">
+    <prompt lang="en">What does toRaw(proxy) return?</prompt>
+    <answer correct="false">A deep copy of the proxy's current data</answer>
+    <answer correct="false">A read-only version</answer>
+    <answer correct="false">A ref to the proxy</answer>
+    <answer correct="true">The original object behind the proxy</answer>
+    <explanation lang="en">toRaw returns the object that a reactive or readonly proxy wraps. Changes to it are not tracked, so use it with care.</explanation>
+  </question>
+  <question id="prog_vue_124" level="4">
+    <prompt lang="en">What is customRef typically used for?</prompt>
+    <answer correct="false">Giving template refs their TypeScript types</answer>
+    <answer correct="false">Sharing refs between apps</answer>
+    <answer correct="true">A ref with custom timing, like a debounce</answer>
+    <answer correct="false">Turning a ref into a computed</answer>
+    <explanation lang="en">customRef gets track and trigger functions, so you decide when reads are tracked and when changes notify effects.</explanation>
+  </question>
+  <question id="prog_vue_125" level="4">
+    <prompt lang="en">What does effectScope() let you do?</prompt>
+    <answer correct="false">Limit CSS to one component</answer>
+    <answer correct="true">Collect effects and stop them all at once</answer>
+    <answer correct="false">Run effects in a separate Web Worker thread</answer>
+    <answer correct="false">Delay effects until mount</answer>
+    <explanation lang="en">Computeds and watchers created inside scope.run() are all disposed together by scope.stop().</explanation>
+  </question>
+  <question id="prog_vue_126" level="4">
+    <prompt lang="en">A watcher must read the DOM after Vue has updated it. Which option fits?</prompt>
+    <answer correct="false">{ immediate: true }</answer>
+    <answer correct="true">{ flush: 'post' }</answer>
+    <answer correct="false">{ deep: true }</answer>
+    <answer correct="false">{ flush: 'pre' }</answer>
+    <explanation lang="en">By default watchers run before the owner's DOM updates. With flush: 'post' (or watchPostEffect) they run after it.</explanation>
+  </question>
+  <question id="prog_vue_127" level="4">
+    <prompt lang="en">watch(c, cb, { flush: 'sync' }), then c.value++ runs 3 times. How many times does cb run?</prompt>
+    <answer correct="false">Once</answer>
+    <answer correct="false">Zero</answer>
+    <answer correct="true">Three</answer>
+    <answer correct="false">Twice</answer>
+    <explanation lang="en">Sync watchers are not batched. They fire on every change, so use them sparingly.</explanation>
+  </question>
+  <question id="prog_vue_128" level="4">
+    <prompt lang="en">Since Vue 3.5, what else can the deep option of watch be besides true?</prompt>
+    <answer correct="true">A number for the max depth</answer>
+    <answer correct="false">A list of paths to watch</answer>
+    <answer correct="false">A function that compares values</answer>
+    <answer correct="false">The string 'auto'</answer>
+    <explanation lang="en">deep: 2 traverses only two levels of nested properties, which can save work on big objects.</explanation>
+  </question>
+  <question id="prog_vue_129" level="4">
+    <prompt lang="en">What does { once: true } do in watch (Vue 3.4+)?</prompt>
+    <answer correct="false">Runs the callback once immediately</answer>
+    <answer correct="false">Deep-watches only the first level</answer>
+    <answer correct="false">Stops after the first error</answer>
+    <answer correct="true">Fires the callback only on the first change</answer>
+    <explanation lang="en">After the callback has run once, the watcher stops by itself.</explanation>
+  </question>
+  <question id="prog_vue_130" level="4">
+    <prompt lang="en">In Vue 3.5+, what does the handle returned by watch offer besides stopping?</prompt>
+    <answer correct="false">reset() and restart()</answer>
+    <answer correct="false">then() like a Promise</answer>
+    <answer correct="true">pause() and resume()</answer>
+    <answer correct="false">flush() and clear()</answer>
+    <explanation lang="en">Since 3.5 the handle can be called to stop the watcher, and it also has pause, resume and stop methods.</explanation>
+  </question>
+  <question id="prog_vue_131" level="4">
+    <prompt lang="en">A watcher is created inside setTimeout in setup. What must you do?</prompt>
+    <answer correct="true">Stop it manually to avoid a leak</answer>
+    <answer correct="false">Nothing, Vue stops it on unmount</answer>
+    <answer correct="false">Wrap it in nextTick</answer>
+    <answer correct="false">Mark it with markRaw</answer>
+    <explanation lang="en">Only watchers created synchronously in setup are bound to the component. Async-created ones must be stopped via their handle.</explanation>
+  </question>
+  <question id="prog_vue_132" level="4">
+    <prompt lang="en">In Vue 3.4+, how does a computed getter receive its previous value?</prompt>
+    <answer correct="false">Through this.previous</answer>
+    <answer correct="true">As the getter's first argument</answer>
+    <answer correct="false">With usePrevious()</answer>
+    <answer correct="false">From the computed.oldValue property</answer>
+    <explanation lang="en">computed((prev) =&gt; ...) receives the value it returned last time, which lets you keep it under some condition.</explanation>
+  </question>
+  <question id="prog_vue_133" level="4">
+    <prompt lang="en">isEven = computed(() =&gt; n.value % 2 === 0). n goes from 1 to 3. Do effects using isEven re-run?</prompt>
+    <answer correct="true">No, since 3.4 the value did not change</answer>
+    <answer correct="false">Yes, n changed</answer>
+    <answer correct="false">Yes, a computed always triggers them</answer>
+    <answer correct="false">Only with deep: true</answer>
+    <explanation lang="en">Since Vue 3.4 a computed triggers effects only when its result changes. It stayed false, so nothing re-runs.</explanation>
+  </question>
+  <question id="prog_vue_134" level="4">
+    <prompt lang="en">How can a provider stop descendants from changing a ref it provides?</prompt>
+    <answer correct="false">Provide it with a Symbol key</answer>
+    <answer correct="false">Use shallowRef</answer>
+    <answer correct="false">Inject it with { readonly: true }</answer>
+    <answer correct="true">Wrap it in readonly() before providing</answer>
+    <explanation lang="en">provide('count', readonly(count)) lets descendants read the value but not change it, so mutations stay in the provider.</explanation>
+  </question>
+  <question id="prog_vue_135" level="4">
+    <prompt lang="en">Why use Symbol injection keys for provide and inject in large apps?</prompt>
+    <answer correct="false">Symbols are faster</answer>
+    <answer correct="false">Strings are not allowed</answer>
+    <answer correct="true">To avoid key collisions</answer>
+    <answer correct="false">Symbols make values reactive</answer>
+    <explanation lang="en">Two libraries may use the same string key. A Symbol is unique, and InjectionKey&lt;T&gt; also adds TypeScript types.</explanation>
+  </question>
+  <question id="prog_vue_136" level="4">
+    <prompt lang="en">What does useId() (Vue 3.5+) give you?</prompt>
+    <answer correct="true">A unique id that matches on server and client</answer>
+    <answer correct="false">A new random UUID on every render</answer>
+    <answer correct="false">The id of the current route</answer>
+    <answer correct="false">The DOM id of the root element</answer>
+    <explanation lang="en">useId() makes ids for attributes like for or aria that stay the same between SSR and hydration, avoiding mismatches.</explanation>
+  </question>
+  <question id="prog_vue_137" level="4">
+    <prompt lang="en">A &lt;script setup&gt; component has a top-level await. What must wrap it in the parent tree?</prompt>
+    <answer correct="false">&lt;KeepAlive&gt;</answer>
+    <answer correct="false">&lt;Teleport&gt;</answer>
+    <answer correct="false">&lt;Transition&gt;</answer>
+    <answer correct="true">&lt;Suspense&gt;</answer>
+    <explanation lang="en">Top-level await makes setup async. Such a component renders only inside a &lt;Suspense&gt; boundary, which is still experimental.</explanation>
+  </question>
+  <question id="prog_vue_138" level="4">
+    <prompt lang="en">A parent has a template ref to a &lt;script setup&gt; child. What can it access?</prompt>
+    <answer correct="false">Everything in the child's setup</answer>
+    <answer correct="true">What the child exposes with defineExpose</answer>
+    <answer correct="false">Only the child's emits</answer>
+    <answer correct="false">Its local variables, but not functions</answer>
+    <explanation lang="en">&lt;script setup&gt; components are closed by default. defineExpose({ open }) makes open available on the parent's ref.</explanation>
+  </question>
+  <question id="prog_vue_139" level="4">
+    <prompt lang="en">Since 3.3, how do you set inheritAttrs: false inside &lt;script setup&gt;?</prompt>
+    <answer correct="false">export const inheritAttrs = false</answer>
+    <answer correct="false">defineProps({ inheritAttrs: false })</answer>
+    <answer correct="false">&lt;script setup inherit-attrs="false"&gt;</answer>
+    <answer correct="true">defineOptions({ inheritAttrs: false })</answer>
+    <explanation lang="en">defineOptions declares component options like name and inheritAttrs directly inside &lt;script setup&gt;.</explanation>
+  </question>
+  <question id="prog_vue_140" level="4">
+    <prompt lang="en">In Vue 3.5+, which API registers a cleanup to run before a watcher re-runs?</prompt>
+    <answer correct="false">onUnmounted</answer>
+    <answer correct="true">onWatcherCleanup</answer>
+    <answer correct="false">onScopeDispose</answer>
+    <answer correct="false">onBeforeUpdate</answer>
+    <explanation lang="en">onWatcherCleanup(() =&gt; controller.abort()) runs before the watcher's next run and when it stops, so stale requests are cancelled.</explanation>
+  </question>
+  <question id="prog_vue_141" level="4">
+    <prompt lang="en">What does defer on &lt;Teleport&gt; do (Vue 3.5+)?</prompt>
+    <answer correct="false">Delays showing its content by about 200 ms</answer>
+    <answer correct="false">Teleports only on the client</answer>
+    <answer correct="true">Resolves the target after the app mounts</answer>
+    <answer correct="false">Loads the content lazily</answer>
+    <explanation lang="en">defer lets a Teleport target an element that Vue renders later in the same tick, such as a div further down the template.</explanation>
+  </question>
+  <question id="prog_vue_142" level="4">
+    <prompt lang="en">Why does &lt;li v-for="i in items" v-if="i.done"&gt; fail in Vue 3?</prompt>
+    <answer correct="false">v-for cannot be on &lt;li&gt;</answer>
+    <answer correct="false">v-if must be written before v-for in the tag</answer>
+    <answer correct="true">v-if runs first, so i is not defined yet</answer>
+    <answer correct="false">v-for needs a key to filter</answer>
+    <explanation lang="en">In Vue 3, v-if has priority over v-for on the same element. Move v-for to a wrapping &lt;template&gt; or filter in a computed.</explanation>
+  </question>
+  <question id="prog_vue_143" level="4">
+    <prompt lang="en">A component has two root elements and the parent passes class="x". What happens?</prompt>
+    <answer correct="false">Both roots get the class</answer>
+    <answer correct="true">Vue warns unless $attrs is bound</answer>
+    <answer correct="false">Only the first root gets it</answer>
+    <answer correct="false">The class is silently dropped from both roots</answer>
+    <explanation lang="en">Multi-root components have no automatic fallthrough. Bind v-bind="$attrs" on the root that should receive them.</explanation>
+  </question>
+  <question id="prog_vue_144" level="4">
+    <prompt lang="en">What does &lt;Transition&gt; require as its slot content?</prompt>
+    <answer correct="false">Any number of sibling elements at once</answer>
+    <answer correct="false">A &lt;template&gt; wrapper</answer>
+    <answer correct="false">A v-for list</answer>
+    <answer correct="true">A single element or component</answer>
+    <explanation lang="en">Transition animates one element. For lists use &lt;TransitionGroup&gt;, and a component inside needs a single root too.</explanation>
+  </question>
+  <question id="prog_vue_145" level="4">
+    <prompt lang="en">A beforeEach guard returns '/login'. What happens?</prompt>
+    <answer correct="false">The guard throws</answer>
+    <answer correct="true">The navigation is redirected to /login</answer>
+    <answer correct="false">/login opens in a new tab</answer>
+    <answer correct="false">The current route reloads</answer>
+    <explanation lang="en">Returning a route location from a guard cancels the current navigation and starts a new one to that location.</explanation>
+  </question>
+  <question id="prog_vue_146" level="4">
+    <prompt lang="en">In Vue Test Utils, how do you check that a component emitted submit?</prompt>
+    <answer correct="true">wrapper.emitted('submit')</answer>
+    <answer correct="false">wrapper.events('submit')</answer>
+    <answer correct="false">wrapper.find('submit').exists()</answer>
+    <answer correct="false">wrapper.vm.$emit('submit')</answer>
+    <explanation lang="en">emitted('submit') returns an array of calls, each holding the event's arguments, or undefined if it never fired.</explanation>
+  </question>
+  <question id="prog_vue_147" level="4">
+    <prompt lang="en">Does a route's beforeEnter guard run when only its params change?</prompt>
+    <answer correct="false">Yes, on every change</answer>
+    <answer correct="false">Only when the query string changes</answer>
+    <answer correct="false">Only if props: true</answer>
+    <answer correct="true">No, only when entering the route</answer>
+    <explanation lang="en">beforeEnter runs only when entering the route, not when params, query or hash change. Use onBeforeRouteUpdate for that.</explanation>
+  </question>
+  <question id="prog_vue_148" level="4">
+    <prompt lang="en">How do you mark routes that need login so one global guard can check them?</prompt>
+    <answer correct="false">Give each one a name with an auth prefix</answer>
+    <answer correct="true">Add meta: { requiresAuth: true }</answer>
+    <answer correct="false">Put them in a secure: [] array</answer>
+    <answer correct="false">Use router-link with auth</answer>
+    <explanation lang="en">Route meta fields hold free-form data. A beforeEach guard can read to.meta.requiresAuth and redirect.</explanation>
+  </question>
+  <question id="prog_vue_149" level="4">
+    <prompt lang="en">What does props: true do in a route definition?</prompt>
+    <answer correct="true">Passes route params to the component as props</answer>
+    <answer correct="false">Makes all props required</answer>
+    <answer correct="false">Validates the URL</answer>
+    <answer correct="false">Copies query params to state</answer>
+    <explanation lang="en">With props: true the component declares defineProps(['id']) instead of calling useRoute(), so it is easier to test and reuse.</explanation>
+  </question>
+  <question id="prog_vue_150" level="4">
+    <prompt lang="en">In a Pinia setup store, what must you do with every state ref?</prompt>
+    <answer correct="false">Wrap it in readonly()</answer>
+    <answer correct="false">Register it with a defineState() call</answer>
+    <answer correct="true">Return it from the setup function</answer>
+    <answer correct="false">Prefix it with $</answer>
+    <explanation lang="en">Pinia treats only returned refs as state. State that is not returned, or is readonly, breaks SSR, devtools and plugins.</explanation>
+  </question>
+  <question id="prog_vue_151" level="4">
+    <prompt lang="en">You call store.$reset() on a Pinia setup store that defines no $reset. What happens?</prompt>
+    <answer correct="false">The state resets to its initial values</answer>
+    <answer correct="true">Pinia throws an error</answer>
+    <answer correct="false">Nothing happens</answer>
+    <answer correct="false">The store is deleted</answer>
+    <explanation lang="en">Only option stores get a built-in $reset. In a setup store you write your own $reset action.</explanation>
+  </question>
+  <question id="prog_vue_152" level="4">
+    <prompt lang="en">In Vue Test Utils, why write await wrapper.find('button').trigger('click')?</prompt>
+    <answer correct="false">trigger returns the clicked element</answer>
+    <answer correct="false">Clicks are async in jsdom</answer>
+    <answer correct="false">To make the test run in parallel</answer>
+    <answer correct="true">So the DOM updates before the assertion</answer>
+    <explanation lang="en">Vue updates the DOM asynchronously. trigger returns nextTick, so awaiting it lets the re-render finish.</explanation>
+  </question>
+  <question id="prog_vue_153" level="4">
+    <prompt lang="en">What is a hydration mismatch?</prompt>
+    <answer correct="true">Client render differs from the server HTML</answer>
+    <answer correct="false">Two Pinia stores are registered with one id</answer>
+    <answer correct="false">A prop type check fails</answer>
+    <answer correct="false">A route has no component</answer>
+    <explanation lang="en">During hydration Vue expects the client render to match the server HTML. Random values or time zones often break this.</explanation>
+  </question>
+  <question id="prog_vue_154" level="4">
+    <prompt lang="en">Which of these hooks runs during SSR?</prompt>
+    <answer correct="false">onMounted</answer>
+    <answer correct="true">created</answer>
+    <answer correct="false">onUpdated</answer>
+    <answer correct="false">onBeforeMount</answer>
+    <explanation lang="en">There is no DOM on the server, so mount and update hooks run only on the client. setup, beforeCreate and created do run.</explanation>
+  </question>
+  <question id="prog_vue_155" level="4">
+    <prompt lang="en">In SSR, why should state not live in a module-level singleton?</prompt>
+    <answer correct="false">It makes the bundle bigger</answer>
+    <answer correct="false">Modules are unable to hold refs during SSR</answer>
+    <answer correct="true">Data can leak between users' requests</answer>
+    <answer correct="false">It disables hydration</answer>
+    <explanation lang="en">Server modules are reused across requests. Create a fresh app, router and store per request to avoid cross-request pollution.</explanation>
+  </question>
+  <question id="prog_vue_156" level="4">
+    <prompt lang="en">On the client, what does createSSRApp do differently from createApp?</prompt>
+    <answer correct="true">It hydrates existing server HTML</answer>
+    <answer correct="false">It renders the app's HTML to a string</answer>
+    <answer correct="false">It disables reactivity</answer>
+    <answer correct="false">It runs only in Node.js</answer>
+    <explanation lang="en">Mounting an SSR app reuses the pre-rendered DOM and attaches listeners instead of creating new nodes.</explanation>
+  </question>
+  <question id="prog_vue_157" level="4">
+    <prompt lang="en">In Nuxt 3+, which file name in pages creates a route with a dynamic id param?</prompt>
+    <answer correct="false">_id.vue</answer>
+    <answer correct="true">[id].vue</answer>
+    <answer correct="false">:id.vue</answer>
+    <answer correct="false">{id}.vue</answer>
+    <explanation lang="en">Nuxt builds routes from the pages folder. Square brackets mark a dynamic segment, read with useRoute().params.id.</explanation>
+  </question>
+  <question id="prog_vue_158" level="4">
+    <prompt lang="en">Why prefer useFetch over plain $fetch in a Nuxt page's setup?</prompt>
+    <answer correct="true">It avoids fetching twice on server and client</answer>
+    <answer correct="false">It works without a network</answer>
+    <answer correct="false">It caches forever in localStorage</answer>
+    <answer correct="false">It runs only on the client</answer>
+    <explanation lang="en">useFetch sends the server's result to the client in the payload, so hydration does not repeat the request.</explanation>
+  </question>
+  <question id="prog_vue_159" level="4">
+    <prompt lang="en">In Nuxt, why can you use ref and your own composables without import lines?</prompt>
+    <answer correct="true">Nuxt auto-imports them</answer>
+    <answer correct="false">They are attached to window</answer>
+    <answer correct="false">They are defined in nuxt.config</answer>
+    <answer correct="false">Vue makes all its APIs global</answer>
+    <explanation lang="en">Nuxt auto-imports Vue APIs, its own composables and the files in the composables and utils folders.</explanation>
+  </question>
+  <question id="prog_vue_160" level="4">
+    <prompt lang="en">How does shallowMount differ from mount in Vue Test Utils?</prompt>
+    <answer correct="false">It skips the template</answer>
+    <answer correct="false">It renders to a string</answer>
+    <answer correct="false">It mounts the component without any props</answer>
+    <answer correct="true">It replaces child components with stubs</answer>
+    <explanation lang="en">shallowMount stubs every child component, so the test focuses on one component. mount renders the full tree.</explanation>
+  </question>
+  <question id="prog_vue_161" level="5">
+    <prompt lang="en">object = { id: ref(1) } is exposed to the template. What does {{ object.id + 1 }} render?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="true">[object Object]1</answer>
+    <answer correct="false">11</answer>
+    <answer correct="false">NaN</answer>
+    <explanation lang="en">Only top-level refs are unwrapped. object.id stays a ref object, so + 1 concatenates its string form.</explanation>
+  </question>
+  <question id="prog_vue_162" level="5">
+    <prompt lang="en">With object = { id: ref(1) }, what does {{ object.id }} alone render?</prompt>
+    <answer correct="false">[object Object]</answer>
+    <answer correct="false">{ "value": 1 }</answer>
+    <answer correct="false">Nothing</answer>
+    <answer correct="true">1</answer>
+    <explanation lang="en">Text interpolation unwraps a ref when it is the final value, so {{ object.id }} shows 1, unlike object.id + 1.</explanation>
+  </question>
+  <question id="prog_vue_163" level="5">
+    <prompt lang="en">c = ref(5); s = reactive({ c }); s.c = ref(9). What is c.value?</prompt>
+    <answer correct="false">9</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="true">5</answer>
+    <answer correct="false">A ref object</answer>
+    <explanation lang="en">Assigning a new ref to that property replaces the old ref instead of writing into it, so c keeps 5.</explanation>
+  </question>
+  <question id="prog_vue_164" level="5">
+    <prompt lang="en">runs = 0; c = computed(() =&gt; { runs++; return a.value }). a changes 3 times; c is never read. runs?</prompt>
+    <answer correct="true">0</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">4</answer>
+    <explanation lang="en">Computed is lazy. Its getter runs only when .value is read, so a computed nobody reads costs nothing.</explanation>
+  </question>
+  <question id="prog_vue_165" level="5">
+    <prompt lang="en">c = ref(0); watch(c, (n, o) =&gt; log(n, o)); then c.value++ runs 3 times in a row. What is logged?</prompt>
+    <answer correct="false">1 0, 2 1, 3 2</answer>
+    <answer correct="true">3 0 once</answer>
+    <answer correct="false">3 2 once</answer>
+    <answer correct="false">Nothing</answer>
+    <explanation lang="en">Watchers with the default flush are batched. The callback runs once per tick with the final and the original value.</explanation>
+  </question>
+  <question id="prog_vue_166" level="5">
+    <prompt lang="en">c = ref(5); watch(c, cb, { immediate: true }). What is oldValue in the first call?</prompt>
+    <answer correct="true">undefined</answer>
+    <answer correct="false">5</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="en">On the immediate first run there is no previous value yet, so oldValue is undefined.</explanation>
+  </question>
+  <question id="prog_vue_167" level="5">
+    <prompt lang="en">watchEffect(async () =&gt; { a.value; await load(); b.value }). Which changes re-run it?</prompt>
+    <answer correct="false">Both a and b</answer>
+    <answer correct="false">Only b</answer>
+    <answer correct="true">Only a</answer>
+    <answer correct="false">Neither</answer>
+    <explanation lang="en">watchEffect tracks only during its synchronous run, so reads after the first await, like b, are not tracked.</explanation>
+  </question>
+  <question id="prog_vue_168" level="5">
+    <prompt lang="en">watch(() =&gt; state.user, cb). Does state.user.name = 'B' call cb?</prompt>
+    <answer correct="true">No, only replacing state.user does</answer>
+    <answer correct="false">Yes, getter sources are always deep</answer>
+    <answer correct="false">Yes, but only once</answer>
+    <answer correct="false">Only with flush: 'sync'</answer>
+    <explanation lang="en">A getter that returns an object fires only when it returns a different object. Add deep: true to track nested changes.</explanation>
+  </question>
+  <question id="prog_vue_169" level="5">
+    <prompt lang="en">o = ref({ n: 1 }); watch(o, cb). Does o.value.n++ call cb?</prompt>
+    <answer correct="false">Yes, refs holding objects are watched deeply</answer>
+    <answer correct="false">Yes, after nextTick</answer>
+    <answer correct="false">Only if n is a ref</answer>
+    <answer correct="true">No, without deep it watches only .value</answer>
+    <explanation lang="en">Watching a ref tracks only .value replacement. Unlike a reactive object, nested changes need { deep: true }.</explanation>
+  </question>
+  <question id="prog_vue_170" level="5">
+    <prompt lang="en">What does reactive(1) return?</prompt>
+    <answer correct="false">A ref of 1</answer>
+    <answer correct="false">A Proxy of 1</answer>
+    <answer correct="true">1, with a dev warning</answer>
+    <answer correct="false">It throws a TypeError</answer>
+    <explanation lang="en">reactive cannot proxy primitives. It warns that the value cannot be made reactive and returns it unchanged.</explanation>
+  </question>
+  <question id="prog_vue_171" level="5">
+    <prompt lang="en">o = { a: 1 }; r = ref(o). What is r.value === o?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">It throws</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="true">false</answer>
+    <explanation lang="en">ref converts object values with reactive(), so r.value is a Proxy of o, not o itself.</explanation>
+  </question>
+  <question id="prog_vue_172" level="5">
+    <prompt lang="en">In Vue 3.5: const { foo } = defineProps(['foo']); watch(foo, cb). What happens?</prompt>
+    <answer correct="false">It works like watch(() =&gt; foo)</answer>
+    <answer correct="false">It watches once, then stops</answer>
+    <answer correct="true">The compiler reports an error</answer>
+    <answer correct="false">cb runs on every render</answer>
+    <explanation lang="en">foo compiles to props.foo, a plain value. The SFC compiler rejects it and asks for a getter: watch(() =&gt; foo, cb).</explanation>
+  </question>
+  <question id="prog_vue_173" level="5">
+    <prompt lang="en">The prop flag has type [String, Boolean]. What is its value in &lt;C flag /&gt;?</prompt>
+    <answer correct="true">"" (empty string)</answer>
+    <answer correct="false">true</answer>
+    <answer correct="false">"flag"</answer>
+    <answer correct="false">false</answer>
+    <explanation lang="en">Boolean casting applies only if Boolean comes before String. With String first, a bare attribute is an empty string.</explanation>
+  </question>
+  <question id="prog_vue_174" level="5">
+    <prompt lang="en">Btn has emits: ['click'] and a &lt;button&gt; root. In &lt;Btn @click="on" /&gt;, does a native click call on?</prompt>
+    <answer correct="false">Yes, always</answer>
+    <answer correct="false">Yes, twice</answer>
+    <answer correct="false">Only if you add the .native modifier</answer>
+    <answer correct="true">No, only emit('click') calls it</answer>
+    <explanation lang="en">Declared events are removed from fallthrough attrs, so the listener waits for emit('click') and ignores native clicks.</explanation>
+  </question>
+  <question id="prog_vue_175" level="5">
+    <prompt lang="en">A parent and its child both use onMounted. Which runs first on the initial mount?</prompt>
+    <answer correct="false">The parent's</answer>
+    <answer correct="true">The child's</answer>
+    <answer correct="false">They run at the same time</answer>
+    <answer correct="false">It depends on template order</answer>
+    <explanation lang="en">A component counts as mounted only after its synchronous children have mounted, so the child's onMounted runs first.</explanation>
+  </question>
+  <question id="prog_vue_176" level="5">
+    <prompt lang="en">In Vue 3.5+, how do you silence an unavoidable hydration mismatch, like a timestamp?</prompt>
+    <answer correct="false">v-ssr-ignore</answer>
+    <answer correct="true">data-allow-mismatch</answer>
+    <answer correct="false">suppressHydrationWarning</answer>
+    <answer correct="false">v-client-only</answer>
+    <explanation lang="en">data-allow-mismatch on an element suppresses its mismatch warnings. You can limit it to one kind, such as text or class.</explanation>
+  </question>
+  <question id="prog_vue_177" level="5">
+    <prompt lang="en">What does hydrate: hydrateOnVisible() do in defineAsyncComponent (Vue 3.5+)?</prompt>
+    <answer correct="false">Loads the component on the client only</answer>
+    <answer correct="false">Renders it only when visible, skipping SSR</answer>
+    <answer correct="true">Hydrates it only when it enters the viewport</answer>
+    <answer correct="false">Shows it after a 200 ms delay</answer>
+    <explanation lang="en">Lazy hydration keeps the server HTML but attaches the JavaScript only when an IntersectionObserver sees it.</explanation>
+  </question>
+  <question id="prog_vue_178" level="5">
+    <prompt lang="en">Why is reactivity disabled by default during SSR?</prompt>
+    <answer correct="true">No DOM updates happen on the server</answer>
+    <answer correct="false">Proxies do not exist in Node.js</answer>
+    <answer correct="false">It would leak private data to the client</answer>
+    <answer correct="false">Refs cannot be serialized</answer>
+    <explanation lang="en">Each request renders one snapshot with no user interaction, so Vue skips tracking for better performance.</explanation>
+  </question>
+  <question id="prog_vue_179" level="5">
+    <prompt lang="en">What does onServerPrefetch do?</prompt>
+    <answer correct="false">Prefetches routes in the browser</answer>
+    <answer correct="false">Preloads images on hover</answer>
+    <answer correct="true">Makes SSR wait for data before rendering</answer>
+    <answer correct="false">Runs after hydration</answer>
+    <explanation lang="en">If its callback returns a Promise, the server renderer waits for it, so the HTML already includes the data.</explanation>
+  </question>
+  <question id="prog_vue_180" level="5">
+    <prompt lang="en">A resolved &lt;Suspense&gt; gets a new async component deep in its tree. Does the fallback show again?</prompt>
+    <answer correct="false">Yes, always</answer>
+    <answer correct="false">Yes, after timeout ms</answer>
+    <answer correct="false">Only in development</answer>
+    <answer correct="true">No, only replacing the #default root does</answer>
+    <explanation lang="en">Once resolved, Suspense goes back to pending only if the root node of its default slot is replaced.</explanation>
+  </question>
+  <question id="prog_vue_181" level="5">
+    <prompt lang="en">defineModel({ default: 1 }) is used and the parent passes no v-model. What is the risk?</prompt>
+    <answer correct="false">A runtime error</answer>
+    <answer correct="false">An infinite loop</answer>
+    <answer correct="false">The default value is ignored by the child</answer>
+    <answer correct="true">Parent and child values fall out of sync</answer>
+    <explanation lang="en">The child's model shows 1 while the parent's value is undefined, so the two sides disagree.</explanation>
+  </question>
+  <question id="prog_vue_182" level="5">
+    <prompt lang="en">How does a child read v-model modifiers, like v-model.capitalize, with defineModel?</prompt>
+    <answer correct="true">const [model, modifiers] = defineModel()</answer>
+    <answer correct="false">defineModel().modifiers</answer>
+    <answer correct="false">useModifiers('modelValue')</answer>
+    <answer correct="false">defineProps(['capitalize'])</answer>
+    <explanation lang="en">Destructuring defineModel gives the ref and a modifiers object, such as modifiers.capitalize, often used in a set option.</explanation>
+  </question>
+  <question id="prog_vue_183" level="5">
+    <prompt lang="en">ref="items" is on a v-for &lt;li&gt;. What does useTemplateRef('items') hold after mount?</prompt>
+    <answer correct="false">Only the last &lt;li&gt; element in the list</answer>
+    <answer correct="true">An array of the &lt;li&gt; elements</answer>
+    <answer correct="false">The parent &lt;ul&gt;</answer>
+    <answer correct="false">null</answer>
+    <explanation lang="en">Inside v-for the ref holds an array of elements, and its order is not guaranteed to match the source array.</explanation>
+  </question>
+  <question id="prog_vue_184" level="5">
+    <prompt lang="en">Why is p { color: red } in a scoped style slower than .note { color: red }?</prompt>
+    <answer correct="false">Tag selectors are ignored in scoped styles</answer>
+    <answer correct="true">Tag plus attribute selectors match slowly</answer>
+    <answer correct="false">Scoped CSS loads later</answer>
+    <answer correct="false">It is not slower</answer>
+    <explanation lang="en">Scoped CSS adds an attribute selector. Combined with a bare tag it is many times slower, so prefer classes or ids.</explanation>
+  </question>
+  <question id="prog_vue_185" level="5">
+    <prompt lang="en">A component with scoped styles inserts HTML with v-html. Do its scoped rules style that HTML?</prompt>
+    <answer correct="false">Yes, like any element in the template</answer>
+    <answer correct="true">No, but :deep() can reach it</answer>
+    <answer correct="false">Only with v-once</answer>
+    <answer correct="false">Only class rules apply</answer>
+    <explanation lang="en">v-html content does not get the data-v attribute, so plain scoped rules miss it. Deep selectors still work.</explanation>
+  </question>
+  <question id="prog_vue_186" level="5">
+    <prompt lang="en">Which Vue Test Utils helper lets all pending promises resolve, e.g. mocked API calls?</prompt>
+    <answer correct="false">nextTick</answer>
+    <answer correct="false">settle</answer>
+    <answer correct="false">waitFor</answer>
+    <answer correct="true">flushPromises</answer>
+    <explanation lang="en">await flushPromises() lets outstanding promises resolve. Vue does not track promises it did not create, so nextTick may not be enough.</explanation>
+  </question>
+  <question id="prog_vue_187" level="5">
+    <prompt lang="en">Navigating from /users/1 to /users/2 renders the same component. What happens to it?</prompt>
+    <answer correct="true">It is reused and onMounted does not run again</answer>
+    <answer correct="false">It is destroyed and created again</answer>
+    <answer correct="false">The page fully reloads</answer>
+    <answer correct="false">The navigation is blocked as a duplicate</answer>
+    <explanation lang="en">Vue Router reuses the same instance. To react to the change, watch route.params or use onBeforeRouteUpdate.</explanation>
+  </question>
+  <question id="prog_vue_188" level="5">
+    <prompt lang="en">Which global guard runs last, right before the navigation is confirmed?</prompt>
+    <answer correct="false">beforeEach</answer>
+    <answer correct="false">afterEach</answer>
+    <answer correct="true">beforeResolve</answer>
+    <answer correct="false">beforeEnter</answer>
+    <explanation lang="en">beforeResolve runs after in-component guards and async route components resolve, so it suits final checks.</explanation>
+  </question>
+  <question id="prog_vue_189" level="5">
+    <prompt lang="en">How does color: v-bind(color) inside an SFC &lt;style&gt; work?</prompt>
+    <answer correct="true">It becomes a hashed CSS custom property</answer>
+    <answer correct="false">Its value is inlined at build time</answer>
+    <answer correct="false">It rewrites the CSS on every change</answer>
+    <answer correct="false">It only works in scoped styles</answer>
+    <explanation lang="en">The value is set as a CSS variable on the component's root element and updated reactively, so the CSS itself stays static.</explanation>
+  </question>
+  <question id="prog_vue_190" level="5">
+    <prompt lang="en">For the URL /users/42 and the route '/users/:id', what is typeof route.params.id?</prompt>
+    <answer correct="false">'number'</answer>
+    <answer correct="true">'string'</answer>
+    <answer correct="false">'object'</answer>
+    <answer correct="false">'undefined'</answer>
+    <explanation lang="en">Route params come from the URL, so they are strings. Convert with Number(route.params.id) when needed.</explanation>
+  </question>
+  <question id="prog_vue_191" level="5">
+    <prompt lang="en">The path '/:pathMatch(.*)*' matches /a/b/c. What is route.params.pathMatch?</prompt>
+    <answer correct="false">'/a/b/c'</answer>
+    <answer correct="false">'a/b/c'</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="true">['a', 'b', 'c']</answer>
+    <explanation lang="en">The trailing * makes the param repeatable, so the path is split into an array of segments.</explanation>
+  </question>
+  <question id="prog_vue_192" level="5">
+    <prompt lang="en">In &lt;script setup&gt;, can you call a composable after an await?</prompt>
+    <answer correct="true">Yes, the compiler restores the instance</answer>
+    <answer correct="false">No, never after await</answer>
+    <answer correct="false">Only inside onMounted</answer>
+    <answer correct="false">Only if the composable creates no watchers</answer>
+    <explanation lang="en">In &lt;script setup&gt; the compiler restores the active instance after await. In a plain setup() function this would fail.</explanation>
+  </question>
+  <question id="prog_vue_193" level="5">
+    <prompt lang="en">What can a composable use instead of onUnmounted so it also works outside components?</prompt>
+    <answer correct="false">onDeactivated</answer>
+    <answer correct="false">onBeforeUnmount</answer>
+    <answer correct="true">onScopeDispose</answer>
+    <answer correct="false">onWatcherCleanup</answer>
+    <explanation lang="en">onScopeDispose runs when the current effect scope stops. Each component's setup runs in a scope, so it covers both cases.</explanation>
+  </question>
+  <question id="prog_vue_194" level="5">
+    <prompt lang="en">A list passes :active-id="activeId" to each item. Why is :active="item.id === activeId" faster?</prompt>
+    <answer correct="false">Boolean props are cheaper to pass than ids</answer>
+    <answer correct="true">Only items whose result changed re-render</answer>
+    <answer correct="false">It skips the virtual DOM</answer>
+    <answer correct="false">It turns off reactivity</answer>
+    <explanation lang="en">With activeId, every item gets a new prop and updates. With a boolean, only the old and new active items change.</explanation>
+  </question>
+  <question id="prog_vue_195" level="5">
+    <prompt lang="en">computed(() =&gt; ({ isEven: n.value % 2 === 0 })) makes a new object each time. What is lost?</prompt>
+    <answer correct="false">Caching between reads</answer>
+    <answer correct="false">Its reactivity, so effects never run again</answer>
+    <answer correct="false">Its type inference</answer>
+    <answer correct="true">Skipping effects when the result is equal</answer>
+    <explanation lang="en">A new object never equals the old one, so effects always re-run. Return oldValue when nothing changed to keep it stable.</explanation>
+  </question>
+  <question id="prog_vue_196" level="5">
+    <prompt lang="en">Compiled code ends a vnode creation call with 2 /* CLASS */. What is that number?</prompt>
+    <answer correct="true">A patch flag: only class is dynamic</answer>
+    <answer correct="false">The vnode's depth</answer>
+    <answer correct="false">The number of children</answer>
+    <answer correct="false">An id for static hoisting of the vnode</answer>
+    <explanation lang="en">Patch flags tell the runtime which parts can change, so it checks them with fast bitwise tests and skips the rest.</explanation>
+  </question>
+  <question id="prog_vue_197" level="5">
+    <prompt lang="en">In Vue 3.5+, when may a watch callback call onWatcherCleanup()?</prompt>
+    <answer correct="false">Anywhere in the component</answer>
+    <answer correct="false">Only inside onUnmounted</answer>
+    <answer correct="false">Only after the first await in the callback</answer>
+    <answer correct="true">During the sync run, before any await</answer>
+    <explanation lang="en">It must run during the callback's synchronous part. After an await, use the onCleanup argument, which is bound to the watcher.</explanation>
+  </question>
+  <question id="prog_vue_198" level="5">
+    <prompt lang="en">What is tree flattening in Vue's renderer?</prompt>
+    <answer correct="true">A block tracks only its dynamic descendants</answer>
+    <answer correct="false">Merging nested components into one component</answer>
+    <answer correct="false">Removing unused CSS</answer>
+    <answer correct="false">Flattening props into attributes</answer>
+    <explanation lang="en">On update, Vue walks a flat array of dynamic nodes in each block and skips the static parts of the template.</explanation>
+  </question>
+  <question id="prog_vue_199" level="5">
+    <prompt lang="en">What does v-memo="[item.id === selected]" do on a v-for item?</prompt>
+    <answer correct="true">Skips updates unless that value changes</answer>
+    <answer correct="false">Saves the item in localStorage</answer>
+    <answer correct="false">Renders the item only once ever</answer>
+    <answer correct="false">Memoizes all of the item's computed values</answer>
+    <explanation lang="en">v-memo skips the sub-tree's update while every value in its array equals the last render. It helps very large lists.</explanation>
+  </question>
+  <question id="prog_vue_200" level="5">
+    <prompt lang="en">Why did Vue 3 switch from Object.defineProperty to Proxy for reactivity?</prompt>
+    <answer correct="false">Proxy works in Internet Explorer</answer>
+    <answer correct="true">Proxy also detects added properties</answer>
+    <answer correct="false">defineProperty was removed from JavaScript</answer>
+    <answer correct="false">Proxy objects are serializable</answer>
+    <explanation lang="en">Vue 2 could not see new properties or array index writes without Vue.set. Proxies trap every get and set.</explanation>
+  </question>
+</question-bank>

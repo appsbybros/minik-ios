@@ -9,6 +9,8 @@ import XCTest
 //    harness work/t-physics/harness/PhysicsGolden.kt; every A.3/A.4 value printed in the spec is reproduced.
 //    Regenerated for Android 6c38131 with the same harness compiled against the 6c38131 Kotlin (1ddda77 changed
 //    TripleShotPhysics.step to exact constant-acceleration travel; 938db79 DribbleGesture needs two reversals).
+//    A.9 regenerated for Android fea74ed (bad1ea6: BasketballVisualMotion turns through SpriteFacingTurner) by a JVM
+//    harness over the fea74ed Kotlin (the 8720cf8 Kotlin reproduced the previous rows).
 //    The spec's printed A.3/A.4 values are dd722e5 values and no longer apply to the trajectories.
 // The golden cases that need TripleShotCourtView helpers (backgroundTransform, buildPhysicsGeometry, the
 // frame loop and the 1v1 hooks) use GoldenCourt below: a faithful test-only copy of those helpers
@@ -76,36 +78,104 @@ final class BasketballMovementTest: XCTestCase {
     }
 }
 
-// MARK: - BasketballVisualMotionTest.kt
+// MARK: - BasketballVisualMotionTest.kt (Android 6b21d6b: facing ints are the renderer's Facing ordinals; 7a66b3d /
+// 527f7de: eight views with diagonals = true. Kotlin's named `diagonals = true` / `aimAngleDeg = x` are the positional
+// form with the Kotlin default NaN for the aim.)
 
+/** Facing ordinals as the renderer's Facing enum: BACK = 0, SIDE = 1, FRONT = 2. */
 final class BasketballVisualMotionTest: XCTestCase {
+    private let back = 0; private let side = 1; private let front = 2
+
     func testFrontAndBackNeverMirrorWithSteeringCorrections() {
         let v = BasketballVisualMotion()
-        for i in 0...80 { v.update(Int64(i) * 32, Float(i) * 2, 0, 0, 2, i % 2 == 0, false); XCTAssertFalse(v.mirror) }
+        for i in 0...80 { v.update(Int64(i) * 32, Float(i) * 2, 0, back, side, i % 2 == 0, false); XCTAssertFalse(v.mirror) }
     }
 
     func testTinyCorrectionsDoNotWalkOrFlipFacing() {
-        let v = BasketballVisualMotion(); v.update(0, 0, 0, 0, 2, false, false)
-        for i in 1...100 { v.update(Int64(i) * 32, i % 2 == 0 ? 0.1 : 0, 0, i % 2, 2, false, false) }
-        XCTAssertEqual(0, v.facing); XCTAssertFalse(v.moving); XCTAssertEqual(0, v.frameIndex)
+        let v = BasketballVisualMotion(); v.update(0, 0, 0, back, side, false, false)
+        for i in 1...100 { v.update(Int64(i) * 32, i % 2 == 0 ? 0.1 : 0, 0, i % 2 == 0 ? back : front, side, false, false) }
+        XCTAssertEqual(back, v.facing); XCTAssertFalse(v.moving); XCTAssertEqual(0, v.frameIndex)
     }
 
     func testWalkingFollowsDistanceAndStopsWhenMovementStops() {
-        let v = BasketballVisualMotion(); v.update(0, 0, 0, 0, 2, false, false)
+        let v = BasketballVisualMotion(); v.update(0, 0, 0, back, side, false, false)
         var changes = 0; var previous = 0
         for i in 1...30 {
-            v.update(Int64(i) * 32, Float(i) * 2, 0, 0, 2, false, false)
+            v.update(Int64(i) * 32, Float(i) * 2, 0, back, side, false, false)
             if previous != v.frameIndex { changes += 1 }
             previous = v.frameIndex
         }
         XCTAssertTrue(v.moving); XCTAssertTrue((1...5).contains(changes))
-        v.update(1400, 60, 0, 0, 2, false, false); XCTAssertFalse(v.moving)
+        v.update(1400, 60, 0, back, side, false, false); XCTAssertFalse(v.moving)
     }
 
-    func testRealTurnSettlesAndActionPoseIsImmediate() {
-        let v = BasketballVisualMotion(); v.update(0, 0, 0, 0, 2, false, false)
-        v.update(100, 0, 0, 1, 2, false, false); v.update(350, 0, 0, 1, 2, false, false); XCTAssertEqual(1, v.facing)
-        v.update(351, 0, 0, 2, 2, true, true); XCTAssertEqual(2, v.facing); XCTAssertTrue(v.mirror)
+    func testAQuarterTurnSettlesAndAnActionPoseIsImmediate() {
+        let v = BasketballVisualMotion(); v.update(0, 0, 0, back, side, false, false)
+        v.update(300, 0, 0, side, side, false, false); v.update(500, 0, 0, side, side, false, false)
+        XCTAssertEqual(side, v.facing); XCTAssertFalse(v.mirror)
+        v.update(501, 0, 0, side, side, true, true); XCTAssertEqual(side, v.facing); XCTAssertTrue(v.mirror)
+        v.update(502, 0, 0, front, side, false, true); XCTAssertEqual(front, v.facing)
+    }
+
+    func testLeftToRightTurnsThroughTheFrontOrTheBackNotStraightAcross() {
+        let v = BasketballVisualMotion(); v.update(0, 0, 0, side, side, true, false)
+        XCTAssertTrue(v.mirror)
+        // Running right and slightly toward the camera (source y grows toward the camera).
+        var seen: [(Int, Bool)] = []
+        for i in 1...40 {
+            v.update(Int64(i) * 20, Float(i) * 3, Float(i) * 1, side, side, false, false)
+            if seen.last.map({ $0.0 != v.facing || $0.1 != v.mirror }) ?? true { seen.append((v.facing, v.mirror)) }
+        }
+        XCTAssertEqual(seen.map { $0.0 }, [side, front, side])
+        XCTAssertEqual(seen.map { $0.1 }, [true, false, false])
+    }
+
+    func testWithThreeQuarterPicturesADiagonalRunShowsTheDiagonalAndKeepsTheFourViewPicture() {
+        let v = BasketballVisualMotion(); v.update(0, 0, 0, side, side, false, false, Float.nan, true)
+        // Running right and toward the camera at the same speed (metres): 135 degrees as the camera sees it.
+        for i in 1...40 { v.update(Int64(i) * 20, Float(i) * 3.4, Float(i) * 1.4, side, side, false, false, Float.nan, true) }
+        XCTAssertEqual(SpriteFacing.View8.TOWARD_RIGHT, v.view8)
+        XCTAssertEqual(side, v.facing); XCTAssertFalse(v.mirror)
+    }
+
+    func testAShotAimFacesTheBasketAtTheNearestEighthAtOnce() {
+        let v = BasketballVisualMotion(); v.update(0, 0, 0, back, side, false, false, Float.nan, true)
+        v.update(16, 0, 0, back, side, false, true, 320, true)
+        XCTAssertEqual(SpriteFacing.View8.AWAY_LEFT, v.view8); XCTAssertEqual(back, v.facing)
+    }
+
+    func testWithoutThreeQuarterPicturesNothingChanges() {
+        let v = BasketballVisualMotion(); v.update(0, 0, 0, side, side, false, false)
+        for i in 1...40 { v.update(Int64(i) * 20, Float(i) * 3.4, Float(i) * 1.4, side, side, false, false, 135) }
+        XCTAssertEqual(SpriteFacing.View8.RIGHT, v.view8); XCTAssertEqual(side, v.facing)
+    }
+
+    func testADefenderSlidingSidewaysWhileFacingTheBallKeepsFacingIt() {
+        // Facing the camera (the game turned the defender to the ball) while sliding along the court: 123 degrees on screen.
+        let v = BasketballVisualMotion(cameraRightX: 0.8351647, cameraRightZ: -0.55)
+        v.update(0, 0, 0, front, side, false, false, Float.nan, true)
+        for i in 1...40 {
+            v.update(Int64(i) * 20, Float(i) * 3, 0, front, side, false, false, Float.nan, true)
+            XCTAssertEqual(SpriteFacing.View8.TOWARD, v.view8, "\(i)")
+        }
+    }
+
+    func testAShortStopKeepsTheDiagonal() {
+        let v = BasketballVisualMotion(); v.update(0, 0, 0, side, side, false, false, Float.nan, true)
+        for i in 1...40 { v.update(Int64(i) * 20, Float(i) * 3.4, Float(i) * 1.4, side, side, false, false, Float.nan, true) }
+        XCTAssertEqual(SpriteFacing.View8.TOWARD_RIGHT, v.view8)
+        // Kotlin `40*3.4f`: an Int times a Float.
+        for i in 41...50 { v.update(Int64(i) * 20, 40 * Float(3.4), 40 * Float(1.4), side, side, false, false, Float.nan, true) }
+        XCTAssertEqual(SpriteFacing.View8.TOWARD_RIGHT, v.view8)
+    }
+
+    func testTheCameraTurnIsAppliedToTheRun() {
+        // A camera turned like the game's (right = 0.835, -0.55): a run straight along source x is not straight right.
+        let v = BasketballVisualMotion(cameraRightX: 0.8351647, cameraRightZ: -0.55)
+        v.update(0, 0, 0, side, side, false, false, Float.nan, true)
+        for i in 1...40 { v.update(Int64(i) * 20, Float(i) * 3, 0, side, side, false, false, Float.nan, true) }
+        // dx along the floor -> toward = 0.55 * dx: about 123 degrees, the front three-quarter view.
+        XCTAssertEqual(SpriteFacing.View8.TOWARD_RIGHT, v.view8)
     }
 }
 
@@ -1734,19 +1804,19 @@ private enum PhysicsGolden {
         (0, false, false, 0), (0, false, true, 0), (0, false, true, 0), (0, false, true, 0),
         (0, false, true, 0), (0, false, true, 0), (0, false, true, 0), (0, false, true, 0),
         (0, false, true, 0), (0, false, true, 0), (0, false, true, 0), (0, false, true, 0),
-        (0, false, true, 0), (0, false, true, 1), (0, false, true, 1), (0, false, true, 1),
-        (0, false, true, 1), (1, false, true, 1), (1, false, true, 1), (1, false, true, 1),
+        (0, false, true, 0), (0, false, true, 1), (0, false, true, 1), (1, false, true, 1),
         (1, false, true, 1), (1, false, true, 1), (1, false, true, 1), (1, false, true, 1),
-        (1, false, true, 1), (1, false, true, 1), (1, true, true, 0), (1, true, true, 0),
-        (1, true, true, 0), (1, true, true, 0), (1, true, true, 0), (1, true, true, 0),
+        (1, false, true, 1), (1, false, true, 1), (1, false, true, 1), (1, false, true, 1),
+        (1, false, true, 1), (2, false, true, 1), (2, false, true, 0), (2, false, true, 0),
+        (2, false, true, 0), (1, true, true, 0), (1, true, true, 0), (1, true, true, 0),
         (1, true, true, 0), (1, true, true, 0), (1, true, true, 0), (1, true, true, 0),
         (1, true, true, 0), (1, true, true, 0), (1, true, true, 0), (1, true, true, 1),
         (1, true, true, 1), (1, true, false, 1), (2, false, false, 1), (2, false, false, 1),
     ]
     static let visualTurn: [(Int, Bool, Bool, Int)] = [
-        (0, false, false, 0), (0, false, false, 0), (0, false, false, 0), (1, false, false, 0),
-        (1, false, false, 0), (1, false, false, 0), (2, false, false, 0), (2, false, false, 0),
-        (2, true, false, 0), (2, true, false, 0), (2, true, false, 0), (2, false, false, 0),
+        (0, false, false, 0), (0, false, false, 0), (2, false, false, 0), (2, false, false, 0),
+        (2, false, false, 0), (2, false, false, 0), (2, false, false, 0), (2, false, false, 0),
+        (2, false, false, 0), (2, false, false, 0), (2, false, false, 0), (2, false, false, 0),
         (0, false, false, 0), (2, true, false, 0),
     ]
 

@@ -115,6 +115,17 @@ extension MinikPretty {
         static let iconAlefBet = "minik_pretty_menu_icon_alef_bet"
         static let iconBook = "minik_pretty_menu_icon_book"
         static let iconGames = "minik_pretty_menu_icon_games"
+        /// The Plus menu's new categories (Android dfa827a): menu_icon_magic (Learning to Read, English
+        /// learners), menu_icon_magic_he (Hebrew learners), menu_icon_123 (Math), menu_icon_thinking.
+        static let iconMagic = "minik_pretty_menu_icon_magic"
+        static let iconMagicHebrew = "minik_pretty_menu_icon_magic_he"
+        static let iconNumbers = "minik_pretty_menu_icon_123"
+        static let iconThinking = "minik_pretty_menu_icon_thinking"
+        /// The picture games' cards (Android 4241394): menu_rhymes_en / _he, menu_opposites, menu_odd_one_out.
+        static let rhymesEnglish = "minik_pretty_menu_rhymes_en"
+        static let rhymesHebrew = "minik_pretty_menu_rhymes_he"
+        static let opposites = "minik_pretty_menu_opposites"
+        static let oddOneOut = "minik_pretty_menu_odd_one_out"
     }
 }
 
@@ -308,6 +319,40 @@ extension MinikPretty {
             horizontal: true
         )
 
+        /// bg_section_pill_reading (#13B5B1 to #5FD8C9), darkened as the three above are, so the
+        /// white title keeps its contrast (3.4:1 to 3.0:1, as the Words pill).
+        static let bannerTeal = PillLook(
+            top: MinikPretty.color(0x0E9C99),
+            bottom: MinikPretty.color(0x26A595),
+            lip: MinikPretty.shadowInk.opacity(0.18),
+            rim: Color.clear,
+            ink: Color.white,
+            inkShadow: MinikPretty.textShadow,
+            horizontal: true
+        )
+
+        /// bg_section_pill_math (#2FBF71 to #7FDB8A), darkened likewise (3.3:1 to 3.0:1).
+        static let bannerGreen = PillLook(
+            top: MinikPretty.color(0x1FA25D),
+            bottom: MinikPretty.color(0x37A94F),
+            lip: MinikPretty.shadowInk.opacity(0.18),
+            rim: Color.clear,
+            ink: Color.white,
+            inkShadow: MinikPretty.textShadow,
+            horizontal: true
+        )
+
+        /// bg_section_pill_thinking (#D946A8 to #F07CC8), darkened likewise (5.0:1 to 3.4:1).
+        static let bannerMagenta = PillLook(
+            top: MinikPretty.color(0xC4338F),
+            bottom: MinikPretty.color(0xDE5CB0),
+            lip: MinikPretty.shadowInk.opacity(0.18),
+            rim: Color.clear,
+            ink: Color.white,
+            inkShadow: MinikPretty.textShadow,
+            horizontal: true
+        )
+
         /// bg_section_pill_games.
         static let bannerWarm = PillLook(
             top: MinikPretty.color(0xEC4F86),
@@ -481,9 +526,53 @@ extension MinikPretty {
         guard !ink.isNull, !ink.isEmpty, ink.midY.isFinite else { return 0 }
         // Both measured upwards from the baseline; the descender is negative.
         let lineBoxCenter = (font.ascender + font.descender) / 2
-        let offset = ink.midY - lineBoxCenter
+        // Android 6562fb4 (LetterBody): a label that starts with Hebrew letters is centred on the letters' body,
+        // from the line to the top of ordinary letters (the height of ה). A ל's tall stroke pulled "לתרגול" low,
+        // and a ק, ך or niqqud below the line pulls a word up. The other scripts keep their ink centring.
+        let center = startsWithHebrewLetter(text) ? (hebrewBodyHeight(font) ?? ink.midY * 2) / 2 : ink.midY
+        let offset = center - lineBoxCenter
         let limit = fontSize * 0.2
         return (min(limit, max(-limit, offset)) * 2).rounded() / 2
+    }
+
+    /// How far to move a Fredoka Bold title up so Hebrew letters sit in the middle like Latin ones.
+    /// Titles are centred on the Latin capitals, and Hebrew letters are shorter, so Hebrew titles sat
+    /// about 2 points low in the menu's section pills and 1 point low in its card names (ui-rules rule 1:
+    /// centre the letters' body; ל and the final letters must not move it). 0 without Hebrew letters.
+    /// Negative moves up.
+    static func hebrewBodyOffset(_ text: String, fontSize: CGFloat) -> CGFloat {
+        guard fontSize > 0,
+              text.unicodeScalars.contains(where: { (0x05D0...0x05EA).contains($0.value) }) else { return 0 }
+        let font = UIFont(name: "Fredoka-Bold", size: fontSize)
+            ?? UIFont.systemFont(ofSize: fontSize, weight: .bold)
+        // Letters without a part above or below the line.
+        let line = CTLineCreateWithAttributedString(
+            NSAttributedString(string: "\u{05D0}\u{05D1}\u{05D2}\u{05D3}\u{05D4}\u{05D7}\u{05DE}\u{05E1}\u{05E9}\u{05EA}",
+                               attributes: [.font: font])
+        )
+        let ink = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
+        guard !ink.isNull, !ink.isEmpty, ink.maxY.isFinite, ink.maxY > 0, font.capHeight > 0 else { return 0 }
+        let offset = (min(ink.maxY, font.capHeight) - font.capHeight) / 2
+        return (max(-fontSize * 0.2, offset) * 2).rounded() / 2
+    }
+
+    /// The first letter (or digit) of `text` is a Hebrew letter (Android LetterBody.isHebrew).
+    static func startsWithHebrewLetter(_ text: String) -> Bool {
+        for scalar in text.unicodeScalars {
+            if CharacterSet.decimalDigits.contains(scalar) { return false }
+            if CharacterSet.letters.contains(scalar) {
+                return (0x05D0...0x05EA).contains(scalar.value) || (0xFB1D...0xFB4F).contains(scalar.value)
+            }
+        }
+        return false
+    }
+
+    /// The height of ordinary Hebrew letters above the line in `font` (the ink top of ה).
+    private static func hebrewBodyHeight(_ font: UIFont) -> CGFloat? {
+        let line = CTLineCreateWithAttributedString(NSAttributedString(string: "ה", attributes: [.font: font]))
+        let bounds = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
+        guard !bounds.isNull, bounds.maxY.isFinite, bounds.maxY > 0 else { return nil }
+        return bounds.maxY
     }
 }
 
@@ -691,6 +780,7 @@ extension MinikPretty {
                     .shadow(color: look.inkShadow, radius: 1.5, x: 0, y: 1)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
+                    .offset(y: MinikPretty.hebrewBodyOffset(title, fontSize: value(23, 30)))
                     .padding(.leading, textStart)
                 Spacer(minLength: value(8, 12))
                 stars

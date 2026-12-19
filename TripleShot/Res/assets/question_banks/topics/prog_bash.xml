@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_bash_001" level="1">
+    <prompt lang="he">מה זה shell, כמו Bash?</prompt>
+    <answer correct="true">תוכנה שקוראת פקודות ומריצה אותן</answer>
+    <answer correct="false">עורך טקסט שנועד לכתיבת סקריפטים</answer>
+    <answer correct="false">הליבה (kernel) של מערכת ההפעלה</answer>
+    <answer correct="false">תוכנה שמציירת את חלונות שולחן העבודה</answer>
+    <explanation lang="he">ה-shell קורא פקודות שמקלידים בשורת הפקודה או בסקריפט, מריץ תוכנות ומציג את התוצאות שלהן.</explanation>
+  </question>
+  <question id="prog_bash_002" level="1">
+    <prompt lang="he">מה מדפיסה הפקודה pwd?</prompt>
+    <answer correct="true">את הנתיב המלא של התיקייה הנוכחית</answer>
+    <answer correct="false">את רשימת כל הקבצים שבתיקייה הזאת</answer>
+    <answer correct="false">את שם המשתמש שמחובר כרגע</answer>
+    <answer correct="false">את הנתיב המלא של התיקייה הקודמת</answer>
+    <explanation lang="he">pwd הוא קיצור של print working directory: הפקודה מדפיסה את הנתיב המוחלט של התיקייה שבה ה-shell נמצא.</explanation>
+  </question>
+  <question id="prog_bash_003" level="1">
+    <prompt lang="he">מה עושה הפקודה cd כשמריצים אותה בלי ארגומנטים?</prompt>
+    <answer correct="false">עוברת לתיקיית האב</answer>
+    <answer correct="false">עוברת לתיקיית השורש /</answer>
+    <answer correct="true">עוברת לתיקיית הבית</answer>
+    <answer correct="false">מדפיסה את התיקייה הנוכחית</answer>
+    <explanation lang="he">cd בלי ארגומנט שקולה ל-cd ~ ועוברת לתיקייה ששמורה ב-$HOME.</explanation>
+  </question>
+  <question id="prog_bash_004" level="1">
+    <prompt lang="he">בנתיב כמו ~/notes.txt, מה מייצג ה-~?</prompt>
+    <answer correct="false">את תיקיית השורש /</answer>
+    <answer correct="true">את תיקיית הבית של המשתמש</answer>
+    <answer correct="false">את התיקייה הנוכחית</answer>
+    <answer correct="false">את תיקיית הקבצים הזמניים</answer>
+    <explanation lang="he">ה-shell מחליף ~ בתחילת נתיב בערך של $HOME, למשל /home/dana ב-Linux או /Users/dana ב-macOS.</explanation>
+  </question>
+  <question id="prog_bash_005" level="1">
+    <prompt lang="he">למה מתייחס .. בפקודה cd .. ?</prompt>
+    <answer correct="true">לתיקיית האב</answer>
+    <answer correct="false">לתיקייה הנוכחית</answer>
+    <answer correct="false">לתיקיית הבית</answer>
+    <answer correct="false">לתיקייה הקודמת</answer>
+    <explanation lang="he">בכל תיקייה יש רשומה בשם .. שמצביעה רמה אחת למעלה, אל התיקייה שמכילה אותה.</explanation>
+  </question>
+  <question id="prog_bash_006" level="1">
+    <prompt lang="he">בפקודה cp /etc/hosts . מה פירוש הנקודה בסוף?</prompt>
+    <answer correct="false">תיקיית האב</answer>
+    <answer correct="true">התיקייה הנוכחית</answer>
+    <answer correct="false">תיקיית הבית</answer>
+    <answer correct="false">לשמור על אותו שם קובץ</answer>
+    <explanation lang="he">נקודה אחת מייצגת את התיקייה הנוכחית, ולכן הפקודה מעתיקה את hosts לתיקייה שבה ה-shell נמצא.</explanation>
+  </question>
+  <question id="prog_bash_007" level="1">
+    <prompt lang="he">איזה מהנתיבים הבאים הוא נתיב מוחלט?</prompt>
+    <answer correct="false">home/dana/docs/notes.txt</answer>
+    <answer correct="false">./dana/notes.txt</answer>
+    <answer correct="false">../home/notes.txt</answer>
+    <answer correct="true">/home/dana/notes.txt</answer>
+    <explanation lang="he">נתיב מוחלט מתחיל ב-/, בשורש של מערכת הקבצים. האחרים יחסיים לתיקייה הנוכחית.</explanation>
+  </question>
+  <question id="prog_bash_008" level="1">
+    <prompt lang="he">מה מציגה ls -a ש-ls בלי אפשרויות לא מציגה?</prompt>
+    <answer correct="false">את הגודל והתאריך של כל קובץ</answer>
+    <answer correct="false">גם קבצים שבתוך כל תתי-התיקיות</answer>
+    <answer correct="true">קבצים מוסתרים, שמתחילים בנקודה</answer>
+    <answer correct="false">את הבעלים והקבוצה של כל קובץ</answer>
+    <explanation lang="he">שמות שמתחילים בנקודה, כמו .bashrc, מוסתרים כברירת מחדל. ls -a מציגה גם אותם, כולל . ו-..</explanation>
+  </question>
+  <question id="prog_bash_009" level="1">
+    <prompt lang="he">איזו פקודה יוצרת תיקייה חדשה?</prompt>
+    <answer correct="false">touch</answer>
+    <answer correct="false">newdir</answer>
+    <answer correct="false">rmdir</answer>
+    <answer correct="true">mkdir</answer>
+    <explanation lang="he">mkdir (קיצור של make directory) יוצרת את התיקיות שמועברות לה כארגומנטים. touch יוצרת קבצים ריקים.</explanation>
+  </question>
+  <question id="prog_bash_010" level="1">
+    <prompt lang="he">הקובץ notes.txt עוד לא קיים. מה עושה touch notes.txt?</prompt>
+    <answer correct="false">מדפיסה שגיאה: הקובץ לא קיים</answer>
+    <answer correct="false">פותחת את notes.txt בעורך טקסט</answer>
+    <answer correct="true">יוצרת קובץ ריק בשם notes.txt</answer>
+    <answer correct="false">יוצרת תיקייה בשם notes.txt</answer>
+    <explanation lang="he">touch מעדכנת את חותמות הזמן של קובץ, ואם הקובץ לא קיים היא יוצרת אותו ריק.</explanation>
+  </question>
+  <question id="prog_bash_011" level="1">
+    <prompt lang="he">בתוך אותה תיקייה, מה עושה mv old.txt new.txt?</prompt>
+    <answer correct="false">מעתיקה את old.txt ל-new.txt</answer>
+    <answer correct="true">משנה את השם של old.txt ל-new.txt</answer>
+    <answer correct="false">משווה בין שני הקבצים</answer>
+    <answer correct="false">מחברת את שני הקבצים לקובץ אחד</answer>
+    <explanation lang="he">mv מעבירה קבצים, והעברת קובץ לשם חדש באותה תיקייה היא הדרך לשנות שם של קובץ.</explanation>
+  </question>
+  <question id="prog_bash_012" level="1">
+    <prompt lang="he">איזו פקודה מעתיקה קובץ?</prompt>
+    <answer correct="false">mv</answer>
+    <answer correct="false">ln</answer>
+    <answer correct="true">cp</answer>
+    <answer correct="false">rm</answer>
+    <explanation lang="he">cp source target מעתיקה את הקובץ. mv מעבירה או משנה שם, ln יוצרת קישור ו-rm מוחקת.</explanation>
+  </question>
+  <question id="prog_bash_013" level="1">
+    <prompt lang="he">מה קורה לקובץ שנמחק עם rm?</prompt>
+    <answer correct="false">הוא עובר לסל המחזור</answer>
+    <answer correct="true">הוא נמחק, ואין סל מחזור</answer>
+    <answer correct="false">הוא הופך לקובץ מוסתר</answer>
+    <answer correct="false">הוא נשאר עד ההפעלה מחדש</answer>
+    <explanation lang="he">rm מוחקת את הקובץ מיד. אין סל מחזור, ולכן אי אפשר לבטל את המחיקה.</explanation>
+  </question>
+  <question id="prog_bash_014" level="1">
+    <prompt lang="he">איזו פקודה מדפיסה את כל התוכן של קובץ בבת אחת?</prompt>
+    <answer correct="false">wc</answer>
+    <answer correct="false">pwd</answer>
+    <answer correct="true">cat</answer>
+    <answer correct="false">touch</answer>
+    <explanation lang="he">cat (קיצור של concatenate) כותבת לפלט את הקבצים שהיא מקבלת, אחד אחרי השני.</explanation>
+  </question>
+  <question id="prog_bash_015" level="1">
+    <prompt lang="he">מה מדפיסה cat a.txt b.txt?</prompt>
+    <answer correct="false">רק את השורות ששני הקבצים חולקים</answer>
+    <answer correct="false">רק את b.txt, כי הוא האחרון</answer>
+    <answer correct="false">שגיאה: cat מקבלת קובץ אחד בלבד</answer>
+    <answer correct="true">את התוכן של a.txt ואחריו של b.txt</answer>
+    <explanation lang="he">cat מחברת את הקבצים לפי הסדר: היא מדפיסה את כל a.txt ואחריו את כל b.txt.</explanation>
+  </question>
+  <question id="prog_bash_016" level="1">
+    <prompt lang="he">מה מדפיסה head -n 5 log.txt?</prompt>
+    <answer correct="false">את 5 השורות האחרונות בקובץ</answer>
+    <answer correct="false">רק את השורה החמישית בקובץ</answer>
+    <answer correct="true">את 5 השורות הראשונות בקובץ</answer>
+    <answer correct="false">כל שורה חמישית בקובץ</answer>
+    <explanation lang="he">head מדפיסה את תחילת הקובץ, 10 שורות כברירת מחדל, והאפשרות -n קובעת כמה שורות להדפיס.</explanation>
+  </question>
+  <question id="prog_bash_017" level="1">
+    <prompt lang="he">בלי אפשרויות, מה מדפיסה tail log.txt?</prompt>
+    <answer correct="false">רק את השורה האחרונה</answer>
+    <answer correct="false">את 10 השורות הראשונות</answer>
+    <answer correct="true">את 10 השורות האחרונות</answer>
+    <answer correct="false">את כל הקובץ מהסוף להתחלה</answer>
+    <explanation lang="he">tail מדפיסה את סוף הקובץ, 10 השורות האחרונות כברירת מחדל. האפשרות -n משנה את המספר.</explanation>
+  </question>
+  <question id="prog_bash_018" level="1">
+    <prompt lang="he">קובץ פתוח ב-less. איזה מקש יוצא מ-less?</prompt>
+    <answer correct="true">q</answer>
+    <answer correct="false">x</answer>
+    <answer correct="false">Esc</answer>
+    <answer correct="false">Enter</answer>
+    <explanation lang="he">ב-less המקש q יוצא. רווח מתקדם עמוד, b חוזר עמוד ו-/ מחפש טקסט.</explanation>
+  </question>
+  <question id="prog_bash_019" level="1">
+    <prompt lang="he">מה עושה man ls?</prompt>
+    <answer correct="false">מריצה את ls כמשתמש מנהל</answer>
+    <answer correct="true">מציגה את דף העזרה (manual) של ls</answer>
+    <answer correct="false">מציגה קבצים עם כל הפרטים</answer>
+    <answer correct="false">מציגה כמה פעמים השתמשו ב-ls</answer>
+    <explanation lang="he">man פותחת את דף העזרה של פקודה, עם האפשרויות והדוגמאות שלה. יוצאים ממנו עם q.</explanation>
+  </question>
+  <question id="prog_bash_020" level="1">
+    <prompt lang="he">מה עושה echo Hello?</prompt>
+    <answer correct="true">מדפיסה Hello</answer>
+    <answer correct="false">מריצה תוכנה בשם Hello</answer>
+    <answer correct="false">שומרת את Hello בקובץ</answer>
+    <answer correct="false">יוצרת משתנה בשם Hello</answer>
+    <explanation lang="he">echo מדפיסה את הארגומנטים שלה לפלט הסטנדרטי, ואחריהם ירידת שורה.</explanation>
+  </question>
+  <question id="prog_bash_021" level="1">
+    <prompt lang="he">באילו מקשים עוצרים פקודה שרצה כרגע בטרמינל?</prompt>
+    <answer correct="false">Ctrl+Z</answer>
+    <answer correct="false">Ctrl+D</answer>
+    <answer correct="true">Ctrl+C</answer>
+    <answer correct="false">Ctrl+X</answer>
+    <explanation lang="he">Ctrl+C שולח את הסיגנל SIGINT, שבדרך כלל מסיים את התוכנה. Ctrl+Z רק משהה אותה.</explanation>
+  </question>
+  <question id="prog_bash_022" level="1">
+    <prompt lang="he">מה קורה כשלוחצים Tab באמצע הקלדה של שם קובץ?</prompt>
+    <answer correct="false">הפקודה רצה מיד</answer>
+    <answer correct="false">נוספים ארבעה רווחים</answer>
+    <answer correct="false">כל השורה נמחקת</answer>
+    <answer correct="true">השם מושלם אוטומטית</answer>
+    <explanation lang="he">Bash משלימה שמות של פקודות וקבצים עם Tab. אם יש כמה התאמות, לחיצה שנייה מציגה את כולן.</explanation>
+  </question>
+  <question id="prog_bash_023" level="1">
+    <prompt lang="he">מה עושה מקש החץ למעלה בשורת הפקודה של Bash?</prompt>
+    <answer correct="true">מציג את הפקודה הקודמת</answer>
+    <answer correct="false">גולל את הפלט למעלה</answer>
+    <answer correct="false">עובר לתיקיית האב</answer>
+    <answer correct="false">מציג שוב את הפלט האחרון</answer>
+    <explanation lang="he">החצים למעלה ולמטה עוברים על היסטוריית הפקודות, כך שאפשר לערוך פקודה קודמת ולהריץ אותה שוב.</explanation>
+  </question>
+  <question id="prog_bash_024" level="1">
+    <prompt lang="he">הקובץ notes.txt כבר קיים. מה עושה echo hi &gt; notes.txt?</prompt>
+    <answer correct="false">מוסיפה hi בסוף הקובץ</answer>
+    <answer correct="false">נכשלת, כי הקובץ כבר קיים</answer>
+    <answer correct="true">דורסת את הקובץ ושומרת בו hi</answer>
+    <answer correct="false">יוצרת קובץ notes.txt.1 עם hi</answer>
+    <explanation lang="he">ההפניה &gt; מרוקנת את הקובץ קודם ואז כותבת אליו. ההפניה &gt;&gt; הייתה מוסיפה לסוף הקובץ במקום זה.</explanation>
+  </question>
+  <question id="prog_bash_025" level="1">
+    <prompt lang="he">איזה אופרטור מוסיף את הפלט של פקודה לסוף של קובץ?</prompt>
+    <answer correct="false">&gt;</answer>
+    <answer correct="false">&lt;</answer>
+    <answer correct="false">|</answer>
+    <answer correct="true">&gt;&gt;</answer>
+    <explanation lang="he">ההפניה &gt;&gt; פותחת את הקובץ להוספה, והתוכן הקודם נשמר. &gt; דורסת, &lt; קוראת קלט ו-| מעביר לפקודה הבאה.</explanation>
+  </question>
+  <question id="prog_bash_026" level="1">
+    <prompt lang="he">ב-ls | wc -l, מה עושה ה-|?</prompt>
+    <answer correct="false">מריץ את wc רק אם ls הצליחה</answer>
+    <answer correct="false">שומר את הפלט של ls בקובץ</answer>
+    <answer correct="true">מעביר את הפלט של ls כקלט ל-wc</answer>
+    <answer correct="false">מריץ את ls ואז את wc, בלי קשר</answer>
+    <explanation lang="he">pipe מחבר את הפלט של הפקודה השמאלית לקלט של הימנית, ולכן wc -l סופרת את השורות ש-ls מדפיסה.</explanation>
+  </question>
+  <question id="prog_bash_027" level="1">
+    <prompt lang="he">בשורת פקודה (prompt) טיפוסית של Bash, מה בדרך כלל מסמן # בסוף?</prompt>
+    <answer correct="true">שה-shell רץ כמשתמש root</answer>
+    <answer correct="false">שהפקודה האחרונה נכשלה</answer>
+    <answer correct="false">שמקלידים עכשיו הערה</answer>
+    <answer correct="false">שסקריפט מחכה לקלט</answer>
+    <explanation lang="he">לפי המוסכמה, ה-prompt מסתיים ב-$ אצל משתמש רגיל וב-# אצל root, כאזהרה שלכל פקודה יש הרשאות מלאות.</explanation>
+  </question>
+  <question id="prog_bash_028" level="1">
+    <prompt lang="he">מה עושה sudo לפני פקודה?</prompt>
+    <answer correct="false">מריצה אותה ברקע</answer>
+    <answer correct="true">מריצה אותה כ-root (מנהל המערכת)</answer>
+    <answer correct="false">מריצה אותה לאט, צעד אחר צעד</answer>
+    <answer correct="false">מריצה אותה ושומרת קובץ לוג</answer>
+    <explanation lang="he">sudo מריצה פקודה אחת עם ההרשאות של משתמש אחר, root כברירת מחדל, אחרי בדיקה שלמשתמש מותר לעשות זאת.</explanation>
+  </question>
+  <question id="prog_bash_029" level="1">
+    <prompt lang="he">ב-Linux וב-macOS, מה גורם לקובץ להיות מוסתר מ-ls רגילה?</prompt>
+    <answer correct="false">יש לו ביט הרשאה h</answer>
+    <answer correct="false">השם שלו מסתיים ב-.hidden</answer>
+    <answer correct="false">הוא שמור בתיקייה /hidden</answer>
+    <answer correct="true">השם שלו מתחיל בנקודה</answer>
+    <explanation lang="he">ls מדלגת על שמות שמתחילים בנקודה, כמו .bashrc, אלא אם מוסיפים לה -a.</explanation>
+  </question>
+  <question id="prog_bash_030" level="1">
+    <prompt lang="he">במערכת קבצים טיפוסית של Linux, האם Notes.txt ו-notes.txt הם אותו קובץ?</prompt>
+    <answer correct="false">כן, אין הבדל בין אותיות גדולות לקטנות</answer>
+    <answer correct="false">רק בתוך תיקיית הבית</answer>
+    <answer correct="false">כן, אבל רק בקובצי .txt</answer>
+    <answer correct="true">לא, יש הבחנה בין אותיות גדולות לקטנות</answer>
+    <explanation lang="he">מערכות קבצים של Linux, כמו ext4, מבחינות בין אותיות גדולות לקטנות, ולכן אלה שני קבצים נפרדים.</explanation>
+  </question>
+  <question id="prog_bash_031" level="1">
+    <prompt lang="he">מהי התיקייה / לבדה?</prompt>
+    <answer correct="true">השורש של מערכת הקבצים</answer>
+    <answer correct="false">תיקיית הבית של המשתמש root</answer>
+    <answer correct="false">התיקייה הנוכחית</answer>
+    <answer correct="false">התיקייה האחרונה שהייתה בשימוש</answer>
+    <explanation lang="he">/ היא הראש של עץ התיקיות היחיד. כל נתיב מוחלט, כמו /etc/hosts, מתחיל ממנה.</explanation>
+  </question>
+  <question id="prog_bash_032" level="1">
+    <prompt lang="he">מה סופרת wc -l notes.txt?</prompt>
+    <answer correct="false">מילים</answer>
+    <answer correct="false">תווים</answer>
+    <answer correct="false">פסקאות</answer>
+    <answer correct="true">שורות</answer>
+    <explanation lang="he">wc סופרת שורות, מילים ובתים. עם -l היא סופרת רק שורות, ועם -w רק מילים.</explanation>
+  </question>
+  <question id="prog_bash_033" level="1">
+    <prompt lang="he">מה ידפיס הקוד? name=Dana; echo $name</prompt>
+    <answer correct="false">$name</answer>
+    <answer correct="false">name</answer>
+    <answer correct="false">name=Dana</answer>
+    <answer correct="true">Dana</answer>
+    <explanation lang="he">הביטוי $name מוחלף בערך של המשתנה לפני ש-echo רצה, ולכן echo מקבלת Dana.</explanation>
+  </question>
+  <question id="prog_bash_034" level="1">
+    <prompt lang="he">איזו פקודה מדפיסה את הערך של המשתנה HOME?</prompt>
+    <answer correct="false">echo HOME</answer>
+    <answer correct="true">echo $HOME</answer>
+    <answer correct="false">echo %HOME%</answer>
+    <answer correct="false">echo (HOME)</answer>
+    <explanation lang="he">$ לפני שם מרחיב את המשתנה. בלעדיו echo מדפיסה את המילה HOME. התחביר %HOME% שייך ל-cmd של Windows.</explanation>
+  </question>
+  <question id="prog_bash_035" level="1">
+    <prompt lang="he">מה מציגה ls *.txt?</prompt>
+    <answer correct="true">את הקבצים כאן ששמם מסתיים ב-.txt</answer>
+    <answer correct="false">רק קובץ שנקרא ממש *.txt</answer>
+    <answer correct="false">קובצי .txt בכל תתי-התיקיות</answer>
+    <answer correct="false">רק את קובץ ה-.txt הראשון</answer>
+    <explanation lang="he">ה-shell מרחיב את *.txt לכל השמות המתאימים בתיקייה הנוכחית עוד לפני ש-ls רצה. * מתאים לכל טקסט.</explanation>
+  </question>
+  <question id="prog_bash_036" level="1">
+    <prompt lang="he">מה מציגה הפקודה history?</prompt>
+    <answer correct="false">שגיאות מערכת אחרונות</answer>
+    <answer correct="false">קבצים ששונו לאחרונה</answer>
+    <answer correct="false">תיקיות שהיו בשימוש לאחרונה</answer>
+    <answer correct="true">פקודות שהורצו לאחרונה</answer>
+    <explanation lang="he">history מציגה את הפקודות שנשמרו למשתמש, עם מספרים. הפקודה !42 מריצה שוב את פקודה מספר 42.</explanation>
+  </question>
+  <question id="prog_bash_037" level="1">
+    <prompt lang="he">איזה תו מתחיל הערה בסקריפט Bash?</prompt>
+    <answer correct="false">//</answer>
+    <answer correct="false">;</answer>
+    <answer correct="false">--</answer>
+    <answer correct="true">#</answer>
+    <explanation lang="he">Bash מתעלמת מכל מה שמ-# בתחילת מילה ועד סוף השורה.</explanation>
+  </question>
+  <question id="prog_bash_038" level="1">
+    <prompt lang="he">איזו פקודה מדפיסה את שם המשתמש הנוכחי?</prompt>
+    <answer correct="false">pwd</answer>
+    <answer correct="true">whoami</answer>
+    <answer correct="false">hostname</answer>
+    <answer correct="false">uname</answer>
+    <explanation lang="he">whoami מדפיסה את שם המשתמש שה-shell רץ בשמו. hostname מדפיסה את שם המחשב, ו-uname את שם המערכת.</explanation>
+  </question>
+  <question id="prog_bash_039" level="1">
+    <prompt lang="he">מה עושה הפקודה exit ב-shell אינטראקטיבי?</prompt>
+    <answer correct="true">סוגרת את ה-shell הנוכחי</answer>
+    <answer correct="false">מוחקת את הפקודה האחרונה</answer>
+    <answer correct="false">עוצרת את כל התוכנות ברקע</answer>
+    <answer correct="false">מנתקת מכל השרתים</answer>
+    <explanation lang="he">exit מסיימת את ה-shell. אם זה ה-shell היחיד בטרמינל, גם החלון או חיבור ה-SSH נסגרים.</explanation>
+  </question>
+  <question id="prog_bash_040" level="1">
+    <prompt lang="he">מה מדפיסה grep error log.txt?</prompt>
+    <answer correct="false">כמה פעמים המילה error מופיעה</answer>
+    <answer correct="true">את השורות שמכילות error</answer>
+    <answer correct="false">את log.txt בלי השורות עם error</answer>
+    <answer correct="false">רק את המילה error, פעם בכל שורה</answer>
+    <explanation lang="he">grep מדפיסה כל שורה בקובץ שמתאימה לתבנית. עם -c היא הייתה סופרת אותן, ועם -v מציגה את השאר.</explanation>
+  </question>
+  <question id="prog_bash_041" level="2">
+    <prompt lang="he">מה עושה cd - ?</prompt>
+    <answer correct="true">חוזרת לתיקייה הקודמת</answer>
+    <answer correct="false">עולה לתיקיית האב</answer>
+    <answer correct="false">עוברת לתיקיית הבית</answer>
+    <answer correct="false">עוברת לתיקיית השורש /</answer>
+    <explanation lang="he">cd - עוברת לתיקייה ששמורה ב-$OLDPWD ומדפיסה אותה, כך שקל לקפוץ הלוך ושוב בין שני מקומות.</explanation>
+  </question>
+  <question id="prog_bash_042" level="2">
+    <prompt lang="he">מה מוסיפה האפשרות -p ב-mkdir -p app/src/utils?</prompt>
+    <answer correct="false">מדפיסה כל תיקייה שנוצרת</answer>
+    <answer correct="true">יוצרת גם תיקיות אב חסרות</answer>
+    <answer correct="false">מגינה על התיקיות החדשות</answer>
+    <answer correct="false">הופכת את התיקיות לפרטיות</answer>
+    <explanation lang="he">עם -p נוצרות גם app ו-app/src לפי הצורך, ואין שגיאה כשתיקייה כבר קיימת.</explanation>
+  </question>
+  <question id="prog_bash_043" level="2">
+    <prompt lang="he">מה עושה rm -r old_project?</prompt>
+    <answer correct="false">מוחקת את התיקייה רק אם היא ריקה</answer>
+    <answer correct="true">מוחקת את התיקייה ואת כל מה שבתוכה</answer>
+    <answer correct="false">מעבירה את התיקייה לסל המחזור</answer>
+    <answer correct="false">משנה את שם התיקייה ל-old_project.bak</answer>
+    <explanation lang="he">האפשרות -r (רקורסיבית) מוחקת את התיקייה עם כל הקבצים ותתי-התיקיות שבה. אין דרך לבטל.</explanation>
+  </question>
+  <question id="prog_bash_044" level="2">
+    <prompt lang="he">מה יוצרת הפקודה ln -s /var/log/app logs?</prompt>
+    <answer correct="false">עותק של /var/log/app בשם logs</answer>
+    <answer correct="false">תיקייה ריקה חדשה בשם logs</answer>
+    <answer correct="false">ארכיון zip של /var/log/app</answer>
+    <answer correct="true">קישור בשם logs אל /var/log/app</answer>
+    <explanation lang="he">ln -s יוצרת קישור סימבולי: קובץ קטן שמצביע לנתיב היעד. פתיחה של logs פותחת את /var/log/app.</explanation>
+  </question>
+  <question id="prog_bash_045" level="2">
+    <prompt lang="he">מה עושה tail -f app.log?</prompt>
+    <answer correct="true">ממשיכה להציג שורות חדשות כשהן נכתבות</answer>
+    <answer correct="false">מדפיסה את כל הקובץ פעם אחת ונעצרת</answer>
+    <answer correct="false">מדפיסה את הקובץ עם מספרי שורות</answer>
+    <answer correct="false">מחפשת שורות שמכילות fail</answer>
+    <explanation lang="he">האפשרות -f (follow) מציגה את השורות האחרונות, ואז ממתינה ומציגה כל שורה חדשה שנכתבת לקובץ. Ctrl+C עוצר.</explanation>
+  </question>
+  <question id="prog_bash_046" level="2">
+    <prompt lang="he">בפלט של ls -l, מה פירוש האות d בתחילת drwxr-xr-x?</prompt>
+    <answer correct="true">זו תיקייה</answer>
+    <answer correct="false">זה קובץ נתונים</answer>
+    <answer correct="false">זה התקן חומרה</answer>
+    <answer correct="false">זה קובץ שהורד</answer>
+    <explanation lang="he">התו הראשון הוא סוג הקובץ: - לקובץ רגיל, d לתיקייה ו-l לקישור סימבולי.</explanation>
+  </question>
+  <question id="prog_bash_047" level="2">
+    <prompt lang="he">במחרוזת הרשאות כמו rwx, מה מייצגות שלוש האותיות?</prompt>
+    <answer correct="false">rename, write, exit</answer>
+    <answer correct="false">read, wipe, execute</answer>
+    <answer correct="true">read, write, execute</answer>
+    <answer correct="false">remove, wipe, exit</answer>
+    <explanation lang="he">r מאפשרת קריאה, w מאפשרת שינוי ו-x מאפשרת הרצה של הקובץ כתוכנה, או כניסה לתיקייה.</explanation>
+  </question>
+  <question id="prog_bash_048" level="2">
+    <prompt lang="he">מה עושה chmod +x deploy.sh?</prompt>
+    <answer correct="false">מוחקת את הקובץ בבטחה</answer>
+    <answer correct="false">הופכת אותו לקריאה בלבד</answer>
+    <answer correct="false">מסתירה אותו מ-ls</answer>
+    <answer correct="true">הופכת אותו לניתן להרצה</answer>
+    <explanation lang="he">האפשרות +x מוסיפה הרשאת הרצה, ולכן אפשר להריץ את הסקריפט ישירות עם ./deploy.sh.</explanation>
+  </question>
+  <question id="prog_bash_049" level="2">
+    <prompt lang="he">אילו הרשאות קובעת chmod 755 file?</prompt>
+    <answer correct="false">rw-r--r--</answer>
+    <answer correct="false">rwxrwxrwx</answer>
+    <answer correct="false">rwx------</answer>
+    <answer correct="true">rwxr-xr-x</answer>
+    <explanation lang="he">כל ספרה היא סכום של קריאה 4, כתיבה 2 והרצה 1. הספרה 7 היא rwx לבעלים, ו-5 היא r-x לקבוצה ולשאר.</explanation>
+  </question>
+  <question id="prog_bash_050" level="2">
+    <prompt lang="he">קובץ צריך להיות קריא לכולם וניתן לכתיבה רק לבעלים. איזה מצב מתאים?</prompt>
+    <answer correct="true">644</answer>
+    <answer correct="false">755</answer>
+    <answer correct="false">600</answer>
+    <answer correct="false">666</answer>
+    <explanation lang="he">הספרה 6 נותנת rw- לבעלים, ו-4 נותנת r-- לקבוצה ולשאר. עם 600 אחרים לא היו יכולים לקרוא.</explanation>
+  </question>
+  <question id="prog_bash_051" level="2">
+    <prompt lang="he">למה מריצים סקריפט מהתיקייה הנוכחית כ-./backup.sh ולא פשוט backup.sh?</prompt>
+    <answer correct="false">הקידומת ./ נותנת לסקריפט הרשאות root</answer>
+    <answer correct="false">הקידומת ./ מאיצה את הקריאה שלו</answer>
+    <answer correct="true">התיקייה הנוכחית לא נמצאת ב-$PATH</answer>
+    <answer correct="false">בלי ./ הסקריפט נפתח בעורך</answer>
+    <explanation lang="he">שם בלי נתיב מחופש רק בתיקיות שב-$PATH. הקידומת ./ נותנת נתיב מפורש לקובץ שבתיקייה הנוכחית.</explanation>
+  </question>
+  <question id="prog_bash_052" level="2">
+    <prompt lang="he">איזו פקודה מציגה את התהליכים שרצים?</prompt>
+    <answer correct="false">ls</answer>
+    <answer correct="true">ps</answer>
+    <answer correct="false">df</answer>
+    <answer correct="false">du</answer>
+    <explanation lang="he">ps מציגה תהליכים עם ה-PID שלהם. ls מציגה קבצים, df את המקום הפנוי בדיסק ו-du את המקום שתפוס.</explanation>
+  </question>
+  <question id="prog_bash_053" level="2">
+    <prompt lang="he">איזה סיגנל שולחת kill 1234 כשלא מציינים סיגנל?</prompt>
+    <answer correct="false">SIGKILL (9)</answer>
+    <answer correct="false">SIGINT (2)</answer>
+    <answer correct="true">SIGTERM (15)</answer>
+    <answer correct="false">SIGHUP (1)</answer>
+    <explanation lang="he">כברירת מחדל kill שולחת SIGTERM, בקשה מנומסת שהתוכנה יכולה לטפל בה כדי לסדר דברים לפני שהיא יוצאת.</explanation>
+  </question>
+  <question id="prog_bash_054" level="2">
+    <prompt lang="he">מה עושה ה-&amp; בסוף sleep 60 &amp; ?</prompt>
+    <answer correct="true">מריץ את הפקודה ברקע</answer>
+    <answer correct="false">מריץ אותה שוב כשהיא מסתיימת</answer>
+    <answer correct="false">מריץ אותה רק אם הקודמת הצליחה</answer>
+    <answer correct="false">שולח את הפלט שלה לקובץ</answer>
+    <explanation lang="he">עם &amp; ה-shell מפעיל את הפקודה ומחזיר את ה-prompt מיד, והפקודה ממשיכה לרוץ.</explanation>
+  </question>
+  <question id="prog_bash_055" level="2">
+    <prompt lang="he">מה עושה Ctrl+Z לפקודה שרצה בחזית (foreground)?</prompt>
+    <answer correct="false">מסיים אותה ומשחרר את הזיכרון שלה</answer>
+    <answer correct="true">משהה אותה כ-job עצור</answer>
+    <answer correct="false">מבטל את השינוי האחרון שלה</answer>
+    <answer correct="false">מפעיל אותה מחדש מההתחלה</answer>
+    <explanation lang="he">Ctrl+Z שולח SIGTSTP ועוצר את ה-job בלי לסיים אותו. fg ממשיכה אותו בחזית, ו-bg ממשיכה אותו ברקע.</explanation>
+  </question>
+  <question id="prog_bash_056" level="2">
+    <prompt lang="he">איזו פקודה מחזירה job שרץ ברקע או עצור אל החזית?</prompt>
+    <answer correct="false">bg</answer>
+    <answer correct="false">jobs</answer>
+    <answer correct="false">wait</answer>
+    <answer correct="true">fg</answer>
+    <explanation lang="he">fg ממשיכה בחזית את ה-job האחרון. הפקודה fg %2 בוחרת את job מספר 2 מהרשימה של jobs.</explanation>
+  </question>
+  <question id="prog_bash_057" level="2">
+    <prompt lang="he">מה עושה 2&gt; errors.txt אחרי פקודה?</prompt>
+    <answer correct="true">שולח את השגיאות ל-errors.txt</answer>
+    <answer correct="false">שולח את הפלט הרגיל ל-errors.txt</answer>
+    <answer correct="false">מריץ את הפקודה פעמיים</answer>
+    <answer correct="false">שומר רק 2 שורות של שגיאות</answer>
+    <explanation lang="he">מתאר קובץ 2 הוא stderr, פלט השגיאות. ההפניה 2&gt; שולחת אותו לקובץ, והפלט הרגיל עדיין מגיע למסך.</explanation>
+  </question>
+  <question id="prog_bash_058" level="2">
+    <prompt lang="he">מה קורה לפלט שנשלח ל-/dev/null?</prompt>
+    <answer correct="false">הוא נשמר בקובץ לוג</answer>
+    <answer correct="true">הוא נזרק</answer>
+    <answer correct="false">הוא מודפס פעמיים</answer>
+    <answer correct="false">הוא נשלח למנהל המערכת</answer>
+    <explanation lang="he">הקובץ המיוחד /dev/null זורק כל מה שנכתב אליו, ולכן &gt; /dev/null מסתיר את הפלט של פקודה.</explanation>
+  </question>
+  <question id="prog_bash_059" level="2">
+    <prompt lang="he">מה משנה האפשרות -i ב-grep -i error app.log?</prompt>
+    <answer correct="false">מוסיפה מספר שורה לכל שורה</answer>
+    <answer correct="false">מציגה רק את שמות הקבצים שמתאימים</answer>
+    <answer correct="true">לא מבחינה בין אותיות גדולות לקטנות</answer>
+    <answer correct="false">מחפשת גם בכל תתי-התיקיות שמתחת לה</answer>
+    <explanation lang="he">עם -i ההתאמה לא תלויה בגודל האותיות, ולכן Error, ERROR ו-error יתאימו כולן.</explanation>
+  </question>
+  <question id="prog_bash_060" level="2">
+    <prompt lang="he">מה מדפיסה grep -v '^#' config.txt?</prompt>
+    <answer correct="false">רק את השורות שמתחילות ב-#</answer>
+    <answer correct="true">את השורות שלא מתחילות ב-#</answer>
+    <answer correct="false">את תווי ה-# שבקובץ</answer>
+    <answer correct="false">את הקובץ בסדר הפוך</answer>
+    <explanation lang="he">האפשרות -v הופכת את ההתאמה ומדפיסה את השורות שלא מתאימות, ו-^# פירושו # בתחילת שורה.</explanation>
+  </question>
+  <question id="prog_bash_061" level="2">
+    <prompt lang="he">פקודה הצליחה הרגע. מה ידפיס echo $?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">true</answer>
+    <answer correct="false">OK</answer>
+    <explanation lang="he">המשתנה $? שומר את קוד היציאה של הפקודה האחרונה: 0 פירושו הצלחה, וכל מספר אחר פירושו שגיאה.</explanation>
+  </question>
+  <question id="prog_bash_062" level="2">
+    <prompt lang="he">בשורה make &amp;&amp; ./app, מתי מורץ ./app?</prompt>
+    <answer correct="false">תמיד, אחרי ש-make מסתיימת</answer>
+    <answer correct="false">רק אם make נכשלת</answer>
+    <answer correct="false">במקביל ל-make</answer>
+    <answer correct="true">רק אם make מצליחה</answer>
+    <explanation lang="he">&amp;&amp; מריץ את הפקודה הבאה רק כשהקודמת יוצאת עם קוד 0.</explanation>
+  </question>
+  <question id="prog_bash_063" level="2">
+    <prompt lang="he">בשורה cd /data || exit 1, מתי רצה exit 1?</prompt>
+    <answer correct="false">תמיד, אחרי cd</answer>
+    <answer correct="false">רק אם cd מצליחה</answer>
+    <answer correct="true">רק אם cd נכשלת</answer>
+    <answer correct="false">אף פעם, זו הערה</answer>
+    <explanation lang="he">|| מריץ את הפקודה הבאה רק כשהקודמת נכשלת. זו דרך נפוצה לעצור סקריפט כשיש שגיאה.</explanation>
+  </question>
+  <question id="prog_bash_064" level="2">
+    <prompt lang="he">מה עושה export ב-export API_KEY=abc?</prompt>
+    <answer correct="true">מעבירה את המשתנה לתהליכי-בן</answer>
+    <answer correct="false">שומרת אותו בדיסק לכניסות הבאות</answer>
+    <answer correct="false">הופכת אותו לקריאה בלבד</answer>
+    <answer correct="false">משתפת אותו עם טרמינלים פתוחים אחרים</answer>
+    <explanation lang="he">משתנה שעבר export מועתק לסביבה של כל תוכנה שה-shell מפעיל. הוא לא נשמר בשום מקום.</explanation>
+  </question>
+  <question id="prog_bash_065" level="2">
+    <prompt lang="he">מה שמור במשתנה PATH?</prompt>
+    <answer correct="false">התיקייה הנוכחית</answer>
+    <answer correct="false">תיקיית הבית של המשתמש</answer>
+    <answer correct="true">התיקיות שבהן מחפשים פקודות</answer>
+    <answer correct="false">הנתיב המלא של הקובץ האחרון שנפתח</answer>
+    <explanation lang="he">PATH היא רשימת תיקיות שמופרדות בנקודתיים. כדי להריץ ls, ה-shell מחפש קובץ בשם ls בכל אחת מהן לפי הסדר.</explanation>
+  </question>
+  <question id="prog_bash_066" level="2">
+    <prompt lang="he">למה name = Dana נכשלת ב-Bash?</prompt>
+    <answer correct="true">Bash מריצה את name כפקודה</answer>
+    <answer correct="false">שמות משתנים חייבים להיות באותיות גדולות</answer>
+    <answer correct="false">מחרוזות צריכות מירכאות כפולות</answer>
+    <answer correct="false">צריך לכתוב == במקום =</answer>
+    <explanation lang="he">בהשמה אסור רווח סביב =. עם רווחים, Bash מריצה פקודה בשם name עם הארגומנטים = ו-Dana.</explanation>
+  </question>
+  <question id="prog_bash_067" level="2">
+    <prompt lang="he">מה מדפיסה echo '$HOME'?</prompt>
+    <answer correct="false">את הנתיב של תיקיית הבית</answer>
+    <answer correct="false">שורה ריקה</answer>
+    <answer correct="false">הודעת שגיאה</answer>
+    <answer correct="true">$HOME</answer>
+    <explanation lang="he">בתוך מירכאות בודדות שום דבר לא מורחב, והטקסט מודפס בדיוק כפי שנכתב. מירכאות כפולות היו מרחיבות אותו.</explanation>
+  </question>
+  <question id="prog_bash_068" level="2">
+    <prompt lang="he">מה עושה $(...) ב-echo "Today: $(date +%A)"?</prompt>
+    <answer correct="false">פותחת subshell שלא מדפיס כלום</answer>
+    <answer correct="false">מגדירה משתנה חדש בשם date</answer>
+    <answer correct="true">מריצה את date ומכניסה את הפלט</answer>
+    <answer correct="false">מבטלת את המשמעות של הטקסט שבתוכה</answer>
+    <explanation lang="he">החלפת פקודה (command substitution) מריצה את הפקודה ומחליפה את $(...) בפלט שלה, בלי ירידת השורה שבסוף.</explanation>
+  </question>
+  <question id="prog_bash_069" level="2">
+    <prompt lang="he">מה מדפיסה echo $((2 + 3 * 4))?</prompt>
+    <answer correct="false">20</answer>
+    <answer correct="true">14</answer>
+    <answer correct="false">2 + 3 * 4</answer>
+    <answer correct="false">234</answer>
+    <explanation lang="he">הביטוי $((...)) מחשב חשבון של מספרים שלמים עם סדר הפעולות הרגיל, ולכן 3 * 4 קודם: 2 + 12 = 14.</explanation>
+  </question>
+  <question id="prog_bash_070" level="2">
+    <prompt lang="he">מה עושה find . -name "*.log"?</prompt>
+    <answer correct="true">מוצאת קובצי .log כאן ומתחת</answer>
+    <answer correct="false">מוצאת קובצי .log רק בתיקייה הזאת</answer>
+    <answer correct="false">מוחקת כל קובץ .log שהיא מוצאת</answer>
+    <answer correct="false">מחפשת את הטקסט .log בתוך קבצים</answer>
+    <explanation lang="he">find עוברת על עץ התיקיות מ-. ומטה ומדפיסה כל נתיב ששמו מתאים לתבנית. המירכאות מונעות מה-shell להרחיב אותה.</explanation>
+  </question>
+  <question id="prog_bash_071" level="2">
+    <prompt lang="he">מה עושה tar czf site.tar.gz site/?</prompt>
+    <answer correct="false">פורסת את site.tar.gz לתוך site/</answer>
+    <answer correct="true">אורזת את site/ לארכיון gzip</answer>
+    <answer correct="false">מציגה את הקבצים שב-site.tar.gz</answer>
+    <answer correct="false">בודקת אם יש שגיאות ב-site.tar.gz</answer>
+    <explanation lang="he">c יוצרת ארכיון, z דוחסת אותו עם gzip ו-f נותנת את שם הקובץ. עם x במקום c הארכיון היה נפרס.</explanation>
+  </question>
+  <question id="prog_bash_072" level="2">
+    <prompt lang="he">מה עושה ssh dana@server.example.com?</prompt>
+    <answer correct="false">מעתיקה את הקבצים של dana לשרת</answer>
+    <answer correct="false">שולחת דואר אלקטרוני ל-dana</answer>
+    <answer correct="true">מתחברת לשרת כמשתמש dana</answer>
+    <answer correct="false">בודקת אם השרת פעיל</answer>
+    <explanation lang="he">ssh פותחת חיבור מוצפן ומריצה shell במחשב המרוחק בשם המשתמש שצוין.</explanation>
+  </question>
+  <question id="prog_bash_073" level="2">
+    <prompt lang="he">ב-Ubuntu, איזו פקודה מתקינה את הכלי jq?</prompt>
+    <answer correct="true">sudo apt install jq</answer>
+    <answer correct="false">sudo apt get jq</answer>
+    <answer correct="false">sudo apt add jq</answer>
+    <answer correct="false">sudo apt new jq</answer>
+    <explanation lang="he">apt הוא מנהל החבילות של Debian ו-Ubuntu. הפקודה install מורידה את החבילה עם התלויות שלה, וצריך sudo כי נדרש root.</explanation>
+  </question>
+  <question id="prog_bash_074" level="2">
+    <prompt lang="he">מה עושה alias ll='ls -la'?</prompt>
+    <answer correct="false">משנה את השם של התוכנה ls ל-ll</answer>
+    <answer correct="false">יוצרת קובץ סקריפט בשם ll</answer>
+    <answer correct="false">מריצה ls -la פעם אחת ושומרת</answer>
+    <answer correct="true">הופכת את ll לקיצור של ls -la</answer>
+    <explanation lang="he">alias מחליף את המילה הראשונה בפקודה. הוא תקף רק ב-shell הנוכחי, אלא אם מוסיפים אותו ל-~/.bashrc.</explanation>
+  </question>
+  <question id="prog_bash_075" level="2">
+    <prompt lang="he">ב-Bash אינטראקטיבי, מה מייצג !!?</prompt>
+    <answer correct="false">NOT לוגי של התוצאה האחרונה</answer>
+    <answer correct="false">את קוד היציאה של הפקודה האחרונה</answer>
+    <answer correct="true">את שורת הפקודה הקודמת</answer>
+    <answer correct="false">הערה עד סוף השורה</answer>
+    <explanation lang="he">הצירוף !! הוא הרחבת היסטוריה של הפקודה האחרונה, ולכן sudo !! מריצה אותה שוב עם sudo לפניה.</explanation>
+  </question>
+  <question id="prog_bash_076" level="2">
+    <prompt lang="he">בסקריפט שהורץ כ-./greet.sh Dana Lee, מה הערך של $1?</prompt>
+    <answer correct="false">./greet.sh</answer>
+    <answer correct="false">Dana Lee</answer>
+    <answer correct="false">2</answer>
+    <answer correct="true">Dana</answer>
+    <explanation lang="he">הפרמטר $1 הוא הארגומנט הראשון אחרי שם הסקריפט. ה-shell פיצל את Dana Lee לשתי מילים, ולכן $2 הוא Lee.</explanation>
+  </question>
+  <question id="prog_bash_077" level="2">
+    <prompt lang="he">בשביל מה השורה #!/bin/bash בתחילת סקריפט?</prompt>
+    <answer correct="false">זו הערה שהמערכת מתעלמת ממנה</answer>
+    <answer correct="false">היא טוענת קודם את .bashrc של המשתמש</answer>
+    <answer correct="true">היא קובעת שהסקריפט ירוץ עם Bash</answer>
+    <answer correct="false">היא מסמנת את הקובץ כניתן להרצה</answer>
+    <explanation lang="he">שורת ה-shebang קובעת את המפרש. כשמריצים את הקובץ כתוכנה, ה-kernel מפעיל את /bin/bash עם הסקריפט.</explanation>
+  </question>
+  <question id="prog_bash_078" level="2">
+    <prompt lang="he">למה cd My Documents נכשלת, ואיך מתקנים?</prompt>
+    <answer correct="false">צריך -s כדי לאפשר רווחים</answer>
+    <answer correct="false">אסור רווח בשמות, צריך לשנות שם</answer>
+    <answer correct="false">צריך לתת ל-cd נתיב מלא</answer>
+    <answer correct="true">היא מקבלת 2 ארגומנטים; צריך מירכאות</answer>
+    <explanation lang="he">ה-shell מפצל מילים ברווחים, ולכן cd מקבלת My ו-Documents. עם cd "My Documents" עובר ארגומנט אחד.</explanation>
+  </question>
+  <question id="prog_bash_079" level="2">
+    <prompt lang="he">איזו מילת מפתח פותחת ענף else-if במשפט if של Bash?</prompt>
+    <answer correct="false">elseif</answer>
+    <answer correct="true">elif</answer>
+    <answer correct="false">elsif</answer>
+    <answer correct="false">orif</answer>
+    <explanation lang="he">ב-Bash הצורה היא if ... then, אחריה elif ... then ו-else, וסוגרים את הכול ב-fi.</explanation>
+  </question>
+  <question id="prog_bash_080" level="2">
+    <prompt lang="he">מה ידפיס הקוד? for i in 1 2 3; do printf '%s-' "$i"; done</prompt>
+    <answer correct="false">1 2 3</answer>
+    <answer correct="false">123</answer>
+    <answer correct="false">i-i-i-</answer>
+    <answer correct="true">1-2-3-</answer>
+    <explanation lang="he">הלולאה רצה פעם אחת לכל מילה ברשימה, ו-printf מוסיפה מקף אחרי כל ערך בלי ירידת שורה.</explanation>
+  </question>
+  <question id="prog_bash_081" level="3">
+    <prompt lang="he">מה עושה chmod g-w report.txt?</prompt>
+    <answer correct="false">נותנת לקבוצה הרשאת כתיבה</answer>
+    <answer correct="true">מסירה מהקבוצה את הרשאת הכתיבה</answer>
+    <answer correct="false">מסירה מכולם את הרשאת הכתיבה</answer>
+    <answer correct="false">משנה את הקבוצה של הקובץ ל-w</answer>
+    <explanation lang="he">מצב סימבולי כולל למי (u, g, o, a), פעולה (+, -, =) והרשאות. g-w מסירה את הכתיבה מהקבוצה.</explanation>
+  </question>
+  <question id="prog_bash_082" level="3">
+    <prompt lang="he">איזה מצב מספרי זהה ל-rwxr-x---?</prompt>
+    <answer correct="true">750</answer>
+    <answer correct="false">755</answer>
+    <answer correct="false">570</answer>
+    <answer correct="false">740</answer>
+    <explanation lang="he">לבעלים rwx הוא 4+2+1 = 7, לקבוצה r-x הוא 4+1 = 5, ולשאר --- הוא 0.</explanation>
+  </question>
+  <question id="prog_bash_083" level="3">
+    <prompt lang="he">מה עושה sudo chown dana:staff notes.txt?</prompt>
+    <answer correct="false">נותנת ל-dana ול-staff הרשאת כתיבה</answer>
+    <answer correct="false">מעתיקה את הקובץ לתיקיית הבית של dana</answer>
+    <answer correct="true">קובעת בעלים dana וקבוצה staff</answer>
+    <answer correct="false">משנה את שם הקובץ ל-dana:staff</answer>
+    <explanation lang="he">chown משנה את הבעלים של קובץ, בצורה user:group. רק root יכול להעביר קובץ למשתמש אחר, ולכן sudo.</explanation>
+  </question>
+  <question id="prog_bash_084" level="3">
+    <prompt lang="he">עם umask 022, אילו הרשאות יקבל קובץ חדש שנוצר עם touch?</prompt>
+    <answer correct="true">rw-r--r-- (644)</answer>
+    <answer correct="false">rwxr-xr-x (755)</answer>
+    <answer correct="false">rw-rw-rw- (666)</answer>
+    <answer correct="false">rw------- (600)</answer>
+    <explanation lang="he">קבצים חדשים מתחילים מ-666 והביטים של ה-umask מוסרים: 666 פחות 022 נותן 644. תיקיות מתחילות מ-777.</explanation>
+  </question>
+  <question id="prog_bash_085" level="3">
+    <prompt lang="he">מה מיוחד ב-kill -9 (SIGKILL)?</prompt>
+    <answer correct="false">הוא נותן לתוכנה לשמור קודם את העבודה</answer>
+    <answer correct="true">התוכנה לא יכולה לתפוס או לחסום אותו</answer>
+    <answer correct="false">הוא רק משהה את התוכנה</answer>
+    <answer correct="false">הוא מפעיל את התוכנה מחדש</answer>
+    <explanation lang="he">SIGKILL מסיים את התהליך מיד, בלי הזדמנות לנקות. כדאי לנסות קודם SIGTERM, ולהשתמש ב-9 רק כמוצא אחרון.</explanation>
+  </question>
+  <question id="prog_bash_086" level="3">
+    <prompt lang="he">למה מפעילים משימה ארוכה עם nohup ./train.sh &amp; ?</prompt>
+    <answer correct="false">כדי שתרוץ בעדיפות גבוהה יותר</answer>
+    <answer correct="false">כדי להסתיר את כל הפלט שלה מהמסך</answer>
+    <answer correct="false">כדי למנוע ממנה גישה לרשת</answer>
+    <answer correct="true">כדי שתמשיך לרוץ אחרי התנתקות</answer>
+    <explanation lang="he">nohup גורמת לפקודה להתעלם מ-SIGHUP, הסיגנל שנשלח כשהטרמינל נסגר, ושומרת את הפלט ב-nohup.out.</explanation>
+  </question>
+  <question id="prog_bash_087" level="3">
+    <prompt lang="he">אחרי server.sh &amp; , איזה פרמטר מיוחד שומר את ה-PID של ה-job הזה?</prompt>
+    <answer correct="true">$!</answer>
+    <answer correct="false">$$</answer>
+    <answer correct="false">$?</answer>
+    <answer correct="false">$#</answer>
+    <explanation lang="he">הפרמטר $! הוא מזהה התהליך של הפקודה האחרונה שהופעלה ברקע, ומשתמשים בו אחר כך עם kill או wait.</explanation>
+  </question>
+  <question id="prog_bash_088" level="3">
+    <prompt lang="he">בסקריפט, מה שמור ב-$$?</prompt>
+    <answer correct="false">מספר הארגומנטים</answer>
+    <answer correct="false">קוד היציאה של הפקודה האחרונה</answer>
+    <answer correct="false">ה-PID של ה-job האחרון ברקע</answer>
+    <answer correct="true">ה-PID של ה-shell שמריץ אותו</answer>
+    <explanation lang="he">הפרמטר $$ הוא מזהה התהליך של ה-shell עצמו. משתמשים בו לפעמים לשמות זמניים ייחודיים, אבל mktemp בטוחה יותר.</explanation>
+  </question>
+  <question id="prog_bash_089" level="3">
+    <prompt lang="he">מה פירוש 2&gt;&amp;1 ב-cmd &gt; out.log 2&gt;&amp;1?</prompt>
+    <answer correct="true">לשלוח את stderr לאן ש-stdout הולך</answer>
+    <answer correct="false">לשלוח את stdout לאן ש-stderr הולך</answer>
+    <answer correct="false">להריץ את cmd פעמיים ואז פעם אחת</answer>
+    <answer correct="false">לשמור רק את השורה השנייה</answer>
+    <explanation lang="he">ההפניה 2&gt;&amp;1 הופכת את מתאר 2 (stderr) לעותק של 1 (stdout). כיוון ש-stdout הוא out.log, שניהם נכתבים לקובץ.</explanation>
+  </question>
+  <question id="prog_bash_090" level="3">
+    <prompt lang="he">מה עושה tee ב-make | tee build.log?</prompt>
+    <answer correct="false">שולחת את הפלט רק ל-build.log</answer>
+    <answer correct="false">דוחסת את הפלט לתוך build.log</answer>
+    <answer correct="false">מפצלת את הפלט לשני חצאים</answer>
+    <answer correct="true">מציגה את הפלט וגם שומרת עותק</answer>
+    <explanation lang="he">tee מעתיקה את הקלט שלה גם לפלט הסטנדרטי וגם לכל קובץ שהיא מקבלת. עם -a היא מוסיפה במקום לדרוס.</explanation>
+  </question>
+  <question id="prog_bash_091" level="3">
+    <prompt lang="he">מה עושה xargs ב-find . -name '*.tmp' | xargs rm?</prompt>
+    <answer correct="false">מריצה rm לאט, פעם לכל שורה</answer>
+    <answer correct="false">מבקשת אישור לפני כל מחיקה</answer>
+    <answer correct="false">מסננת החוצה שמות עם רווחים</answer>
+    <answer correct="true">הופכת את שורות הקלט לארגומנטים של rm</answer>
+    <explanation lang="he">rm לא קוראת שמות מהקלט הסטנדרטי. xargs קוראת את המילים מהקלט שלה ומריצה את rm איתן כארגומנטים.</explanation>
+  </question>
+  <question id="prog_bash_092" level="3">
+    <prompt lang="he">מה פירוש ה-* בתבנית ה-glob *.txt לעומת ה-regex a*?</prompt>
+    <answer correct="false">בשניהם: כל רצף של תווים</answer>
+    <answer correct="true">ב-glob כל טקסט; ב-regex אפס או יותר a</answer>
+    <answer correct="false">ב-glob תו אחד בדיוק; ב-regex כל טקסט</answer>
+    <answer correct="false">ב-glob קבצים מוסתרים; ב-regex a אחד</answer>
+    <explanation lang="he">ב-glob, * מתאים לכל מחרוזת. ב-regex, * חוזר על הפריט שלפניו, ולכן a* פירושו אפס או יותר a.</explanation>
+  </question>
+  <question id="prog_bash_093" level="3">
+    <prompt lang="he">קיימים הקבצים a1, a22 ו-b1. מה מדפיסה echo a?</prompt>
+    <answer correct="false">a1 a22</answer>
+    <answer correct="false">a?</answer>
+    <answer correct="true">a1</answer>
+    <answer correct="false">a1 a22 b1</answer>
+    <explanation lang="he">ב-glob, ? מתאים לתו אחד בדיוק, ולכן a? מתאים ל-a1 אבל לא ל-a22.</explanation>
+  </question>
+  <question id="prog_bash_094" level="3">
+    <prompt lang="he">איזו בדיקה נכונה רק כש-path היא תיקייה קיימת?</prompt>
+    <answer correct="false">[ -f "$path" ]</answer>
+    <answer correct="false">[ -e "$path" ]</answer>
+    <answer correct="true">[ -d "$path" ]</answer>
+    <answer correct="false">[ -s "$path" ]</answer>
+    <explanation lang="he">הבדיקה -d מזהה תיקייה. לעומתה, -f מזהה קובץ רגיל, -e כל דבר שקיים, והבדיקה -s קובץ לא ריק.</explanation>
+  </question>
+  <question id="prog_bash_095" level="3">
+    <prompt lang="he">מתי [ -z "$name" ] מחזירה אמת?</prompt>
+    <answer correct="true">כש-$name ריק</answer>
+    <answer correct="false">כש-$name שווה 0</answer>
+    <answer correct="false">כש-$name הוא קובץ</answer>
+    <answer correct="false">כש-$name מכיל רווחים</answer>
+    <explanation lang="he">הבדיקה -z נכונה למחרוזת באורך אפס, והבדיקה -n הפוכה לה: נכונה כשהמחרוזת לא ריקה.</explanation>
+  </question>
+  <question id="prog_bash_096" level="3">
+    <prompt lang="he">איזו בדיקה משווה בין $a ל-$b כמספרים?</prompt>
+    <answer correct="false">[ "$a" = "$b" ]</answer>
+    <answer correct="false">[ "$a" == "$b" ]</answer>
+    <answer correct="false">[ "$a" -is "$b" ]</answer>
+    <answer correct="true">[ "$a" -eq "$b" ]</answer>
+    <explanation lang="he">ב-[ ], האופרטור -eq משווה מספרים שלמים ו-= משווה מחרוזות. לכן [ 010 -eq 10 ] נכונה, אבל [ 010 = 10 ] לא.</explanation>
+  </question>
+  <question id="prog_bash_097" level="3">
+    <prompt lang="he">במשפט case של Bash, מה מסיים כל ענף?</prompt>
+    <answer correct="false">break</answer>
+    <answer correct="true">;;</answer>
+    <answer correct="false">esac</answer>
+    <answer correct="false">done</answer>
+    <explanation lang="he">כל ענף מהצורה pattern) מסתיים ב-;; וכל המשפט מסתיים ב-esac, שהיא case הפוך.</explanation>
+  </question>
+  <question id="prog_bash_098" level="3">
+    <prompt lang="he">איזו לולאה קוראת את urls.txt שורה אחרי שורה?</prompt>
+    <answer correct="true">while read -r l; do ...; done &lt; urls.txt</answer>
+    <answer correct="false">for l in urls.txt; do ...; done</answer>
+    <answer correct="false">for l in $(cat urls.txt); do ...; done</answer>
+    <answer correct="false">until read -r l; do ...; done &gt; urls.txt</answer>
+    <explanation lang="he">read קוראת שורה אחת בכל קריאה, והלולאה נעצרת בסוף הקובץ. for על $(cat ...) הייתה מפצלת בכל רווח.</explanation>
+  </question>
+  <question id="prog_bash_099" level="3">
+    <prompt lang="he">מתי לולאת until נעצרת?</prompt>
+    <answer correct="false">כשהתנאי שלה נהיה שקר</answer>
+    <answer correct="false">אחרי סיבוב אחד בדיוק</answer>
+    <answer correct="false">כשקובץ מסוים נוצר</answer>
+    <answer correct="true">כשהתנאי שלה נהיה אמת</answer>
+    <explanation lang="he">until היא ההפך של while: היא חוזרת על הגוף כל עוד התנאי נכשל, ונעצרת ברגע שהוא מצליח.</explanation>
+  </question>
+  <question id="prog_bash_100" level="3">
+    <prompt lang="he">מה עושה local בפונקציה של Bash, כמו ב-local count=0?</prompt>
+    <answer correct="false">הופכת את count לקבוע</answer>
+    <answer correct="false">שומרת את הערך של count בין קריאות</answer>
+    <answer correct="true">מגבילה את count לקריאה הזאת של הפונקציה</answer>
+    <answer correct="false">מעבירה את count בסביבה לתוכנות-בן</answer>
+    <explanation lang="he">בלי local, משתנה שמוגדר בפונקציה הוא גלובלי ומשנה משתנה באותו שם אצל מי שקרא לה.</explanation>
+  </question>
+  <question id="prog_bash_101" level="3">
+    <prompt lang="he">מה עושה set -e בראש סקריפט?</prompt>
+    <answer correct="false">מדפיסה כל פקודה לפני שהיא רצה</answer>
+    <answer correct="false">מבצעת export לכל משתנה</answer>
+    <answer correct="false">מתעלמת מכל השגיאות</answer>
+    <answer correct="true">יוצאת כשפקודה נכשלת</answer>
+    <explanation lang="he">עם set -e (האפשרות errexit) הסקריפט נעצר ברגע שפקודה פשוטה מחזירה קוד שונה מ-0, עם כמה חריגים.</explanation>
+  </question>
+  <question id="prog_bash_102" level="3">
+    <prompt lang="he">מה עושה cat &lt;&lt;EOF ... EOF בסקריפט?</prompt>
+    <answer correct="true">מעבירה את השורות הבאות כקלט ל-cat</answer>
+    <answer correct="false">קוראת קובץ בשם EOF</answer>
+    <answer correct="false">מסיימת את הסקריפט בנקודה הזאת</answer>
+    <answer correct="false">כותבת את השורות לקובץ בשם EOF</answer>
+    <explanation lang="he">here-document מעביר את השורות הבאות, עד שורה שבה כתוב רק EOF, כקלט סטנדרטי. משתנים בתוכו מורחבים.</explanation>
+  </question>
+  <question id="prog_bash_103" level="3">
+    <prompt lang="he">setenv.sh מגדיר את FOO. למה FOO קיים אחרי source setenv.sh ולא אחרי ./setenv.sh?</prompt>
+    <answer correct="false">הרצה עם ./ מדלגת על הגדרות משתנים</answer>
+    <answer correct="false">source עושה export לכל משתנה</answer>
+    <answer correct="true">source מריצה אותו ב-shell הנוכחי</answer>
+    <answer correct="false">הרצה עם ./ מוחקת משתנים ביציאה</answer>
+    <explanation lang="he">הרצה כ-./setenv.sh היא בתהליך-בן, והמשתנים שלו נעלמים כשהוא יוצא. source (או .) מריצה את הקובץ ב-shell הנוכחי.</explanation>
+  </question>
+  <question id="prog_bash_104" level="3">
+    <prompt lang="he">ל-deploy.sh אין הרשאת הרצה. איזו פקודה בכל זאת תריץ אותו?</prompt>
+    <answer correct="false">./deploy.sh</answer>
+    <answer correct="true">bash deploy.sh</answer>
+    <answer correct="false">exec deploy.sh</answer>
+    <answer correct="false">run deploy.sh</answer>
+    <explanation lang="he">bash deploy.sh מפעילה את Bash ונותנת לה לקרוא את הקובץ, ולכן מספיקה הרשאת קריאה, בעוד ש-./deploy.sh צריכה x.</explanation>
+  </question>
+  <question id="prog_bash_105" level="3">
+    <prompt lang="he">מה מדפיסה echo banana | sed 's/a/o/'?</prompt>
+    <answer correct="false">bonono</answer>
+    <answer correct="false">banana</answer>
+    <answer correct="false">banano</answer>
+    <answer correct="true">bonana</answer>
+    <explanation lang="he">בלי הדגל g, הפקודה s/// מחליפה רק את ההתאמה הראשונה בכל שורה. עם s/a/o/g היה מודפס bonono.</explanation>
+  </question>
+  <question id="prog_bash_106" level="3">
+    <prompt lang="he">מה מדפיסה echo "red green blue" | awk '{print $2}'?</prompt>
+    <answer correct="false">red</answer>
+    <answer correct="false">red green blue</answer>
+    <answer correct="true">green</answer>
+    <answer correct="false">blue</answer>
+    <explanation lang="he">awk מפצלת כל שורה לשדות לפי רווחים: $1 הוא השדה הראשון, $2 השני ו-$0 כל השורה.</explanation>
+  </question>
+  <question id="prog_bash_107" level="3">
+    <prompt lang="he">מה מדפיסה echo "x,y,z" | cut -d, -f2?</prompt>
+    <answer correct="false">x,y</answer>
+    <answer correct="false">x</answer>
+    <answer correct="false">y,z</answer>
+    <answer correct="true">y</answer>
+    <explanation lang="he">האפשרות -d, קובעת פסיק כמפריד בין שדות, והאפשרות -f2 בוחרת את השדה השני.</explanation>
+  </question>
+  <question id="prog_bash_108" level="3">
+    <prompt lang="he">מה מציגה sort names.txt | uniq -c?</prompt>
+    <answer correct="false">רק את השמות שמופיעים פעם אחת בלבד</answer>
+    <answer correct="true">כל שם שונה עם מספר ההופעות שלו</answer>
+    <answer correct="false">את מספר השמות השונים</answer>
+    <answer correct="false">את השמות בסדר אקראי</answer>
+    <explanation lang="he">uniq מאחדת רק שורות כפולות שצמודות זו לזו, ולכן sort מקבצת אותן קודם, והאפשרות -c מוסיפה ספירה לפני כל שורה.</explanation>
+  </question>
+  <question id="prog_bash_109" level="3">
+    <prompt lang="he">מה מדפיסה echo hello | tr 'a-z' 'A-Z'?</prompt>
+    <answer correct="false">hello</answer>
+    <answer correct="false">Hello</answer>
+    <answer correct="true">HELLO</answer>
+    <answer correct="false">A-Z</answer>
+    <explanation lang="he">tr מחליפה כל תו מהקבוצה הראשונה בתו המקביל בשנייה, ולכן אותיות קטנות הופכות לגדולות.</explanation>
+  </question>
+  <question id="prog_bash_110" level="3">
+    <prompt lang="he">איזו פקודה מציגה רק את התיקיות שמתחת לתיקייה הנוכחית?</prompt>
+    <answer correct="true">find . -type d</answer>
+    <answer correct="false">find . -type f</answer>
+    <answer correct="false">find . -name d</answer>
+    <answer correct="false">find . -dir</answer>
+    <explanation lang="he">המסנן -type d מתאים לתיקיות, והמסנן -type f לקבצים רגילים. המסנן -name בודק שמות, ולכן -name d מוצא פריטים בשם d.</explanation>
+  </question>
+  <question id="prog_bash_111" level="3">
+    <prompt lang="he">מה מדפיסה echo {1..5}?</prompt>
+    <answer correct="false">{1..5}</answer>
+    <answer correct="false">1..5</answer>
+    <answer correct="true">1 2 3 4 5</answer>
+    <answer correct="false">12345</answer>
+    <explanation lang="he">הרחבת סוגריים מסולסלים הופכת את {1..5} למילים 1 עד 5 לפני ש-echo רצה. זה עובד גם עם אותיות, כמו {a..e}.</explanation>
+  </question>
+  <question id="prog_bash_112" level="3">
+    <prompt lang="he">המשתנה user לא מוגדר. מה מדפיסה echo "${user:-guest}"?</prompt>
+    <answer correct="false">שורה ריקה</answer>
+    <answer correct="false">user</answer>
+    <answer correct="false">הודעת שגיאה</answer>
+    <answer correct="true">guest</answer>
+    <explanation lang="he">הביטוי ${var:-word} נותן את word כש-var לא מוגדר או ריק, בלי לשנות את var. עם := הערך גם היה נשמר בו.</explanation>
+  </question>
+  <question id="prog_bash_113" level="3">
+    <prompt lang="he">s=hello. מה מדפיסה echo ${#s}?</prompt>
+    <answer correct="true">5</answer>
+    <answer correct="false">hello</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">#hello</answer>
+    <explanation lang="he">הביטוי ${#var} מתרחב לאורך של ערך המשתנה, בתווים.</explanation>
+  </question>
+  <question id="prog_bash_114" level="3">
+    <prompt lang="he">מתי רצה משימת cron עם התזמון 0 3 * * *?</prompt>
+    <answer correct="false">כל 3 דקות</answer>
+    <answer correct="true">כל יום בשעה 3:00</answer>
+    <answer correct="false">ב-3 בכל חודש</answer>
+    <answer correct="false">כל 3 שעות</answer>
+    <explanation lang="he">חמשת השדות הם דקה, שעה, יום בחודש, חודש ויום בשבוע. כלומר דקה 0 של שעה 3, בכל יום.</explanation>
+  </question>
+  <question id="prog_bash_115" level="3">
+    <prompt lang="he">איזו פקודה מחפשת TODO בכל הקבצים שמתחת ל-src/?</prompt>
+    <answer correct="false">grep TODO src/</answer>
+    <answer correct="true">grep -r TODO src/</answer>
+    <answer correct="false">grep -l src/ TODO</answer>
+    <answer correct="false">grep -v TODO src/</answer>
+    <explanation lang="he">האפשרות -r גורמת ל-grep לחפש רקורסיבית בתוך התיקייה. בלעדיה, grep לא נכנסת לתוך התיקייה.</explanation>
+  </question>
+  <question id="prog_bash_116" level="3">
+    <prompt lang="he">מה מדפיסה echo $# בסקריפט שהורץ כ-./s.sh a "b c" d?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">2</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">a b c d</answer>
+    <explanation lang="he">הפרמטר $# הוא מספר הארגומנטים. המירכאות שומרות את b c כארגומנט אחד, ולכן יש 3.</explanation>
+  </question>
+  <question id="prog_bash_117" level="3">
+    <prompt lang="he">השורות 10, 9 ו-100 עוברות ב-pipe ל-sort רגילה. באיזה סדר הן יוצאות?</prompt>
+    <answer correct="false">9, 10, 100</answer>
+    <answer correct="true">10, 100, 9</answer>
+    <answer correct="false">100, 10, 9</answer>
+    <answer correct="false">10, 9, 100</answer>
+    <explanation lang="he">בלי -n, הפקודה sort משווה טקסט תו אחרי תו, והתו 1 בא לפני 9. עם sort -n הסדר היה 9, 10, 100.</explanation>
+  </question>
+  <question id="prog_bash_118" level="3">
+    <prompt lang="he">מהם המספרים של מתארי הקבצים stdin, stdout ו-stderr?</prompt>
+    <answer correct="true">0, 1 ו-2</answer>
+    <answer correct="false">1, 2 ו-3</answer>
+    <answer correct="false">0, 2 ו-1</answer>
+    <answer correct="false">1, 0 ו-2</answer>
+    <explanation lang="he">כל תהליך מתחיל עם 0 לקלט הסטנדרטי, 1 לפלט הסטנדרטי ו-2 לפלט השגיאות.</explanation>
+  </question>
+  <question id="prog_bash_119" level="3">
+    <prompt lang="he">job נעצר עם Ctrl+Z. איזו פקודה תגרום לו להמשיך לרוץ ברקע?</prompt>
+    <answer correct="false">fg</answer>
+    <answer correct="true">bg</answer>
+    <answer correct="false">jobs</answer>
+    <answer correct="false">nohup</answer>
+    <explanation lang="he">bg ממשיכה job עצור ברקע. jobs מציגה את ה-jobs של ה-shell, ו-fg מחזירה אחד מהם לחזית.</explanation>
+  </question>
+  <question id="prog_bash_120" level="3">
+    <prompt lang="he">אחרי ssh-keygen -t ed25519, איזה קובץ מעתיקים לשרת?</prompt>
+    <answer correct="false">~/.ssh/id_ed25519</answer>
+    <answer correct="false">~/.ssh/known_hosts</answer>
+    <answer correct="true">~/.ssh/id_ed25519.pub</answer>
+    <answer correct="false">~/.ssh/id_ed25519.pem</answer>
+    <explanation lang="he">קובץ ה-.pub הוא המפתח הציבורי, והוא נכנס ל-~/.ssh/authorized_keys בשרת. המפתח הפרטי לא יוצא מהמחשב.</explanation>
+  </question>
+  <question id="prog_bash_121" level="4">
+    <prompt lang="he">ב-Bash, מה עושה cmd &amp;&gt; all.log?</prompt>
+    <answer correct="true">שולחת את stdout ואת stderr ל-all.log</answer>
+    <answer correct="false">שולחת רק את הודעות השגיאה ל-all.log</answer>
+    <answer correct="false">מריצה את cmd ברקע</answer>
+    <answer correct="false">מוסיפה את stdout לסוף all.log</answer>
+    <explanation lang="he">&amp;&gt; הוא קיצור של Bash ל-&gt; all.log 2&gt;&amp;1, ולכן גם הפלט הרגיל וגם השגיאות נכתבים לקובץ.</explanation>
+  </question>
+  <question id="prog_bash_122" level="4">
+    <prompt lang="he">לאן מגיעות הודעות השגיאה ב-cmd 2&gt;&amp;1 &gt; out.log?</prompt>
+    <answer correct="false">לתוך out.log</answer>
+    <answer correct="false">לשום מקום, הן אובדות</answer>
+    <answer correct="true">לטרמינל</answer>
+    <answer correct="false">לקובץ בשם 1</answer>
+    <explanation lang="he">ההפניות מתבצעות משמאל לימין: 2&gt;&amp;1 מעתיק את stdout כשהוא עדיין הטרמינל, ורק אחר כך stdout עובר ל-out.log.</explanation>
+  </question>
+  <question id="prog_bash_123" level="4">
+    <prompt lang="he">איזו טענה נכונה לגבי [[ ]] לעומת [ ]?</prompt>
+    <answer correct="false">הוא עובד בכל shell לפי POSIX</answer>
+    <answer correct="false">הוא משווה מספרים עם &lt;</answer>
+    <answer correct="false">הוא תוכנה חיצונית</answer>
+    <answer correct="true">הוא לא מפצל משתנים למילים</answer>
+    <explanation lang="he">התחביר [[ ]] שייך ל-Bash, ולכן $var בלי מירכאות בתוכו לא מפוצל ולא עובר glob. הוא גם מוסיף &amp;&amp;, || ו-=~.</explanation>
+  </question>
+  <question id="prog_bash_124" level="4">
+    <prompt lang="he">מה מדפיס הקוד [[ 10 &lt; 9 ]] &amp;&amp; echo yes || echo no?</prompt>
+    <answer correct="false">no</answer>
+    <answer correct="true">yes</answer>
+    <answer correct="false">שגיאה</answer>
+    <answer correct="false">כלום</answer>
+    <explanation lang="he">בתוך [[ ]], האופרטור &lt; משווה מחרוזות לפי סדר מילוני, ו-"1" בא לפני "9". למספרים יש להשתמש ב-(( 10 &lt; 9 )) או באופרטור -lt.</explanation>
+  </question>
+  <question id="prog_bash_125" level="4">
+    <prompt lang="he">x ריק. למה [ $x = yes ] נותנת "unary operator expected"?</prompt>
+    <answer correct="false">מחרוזות משווים רק עם ==</answer>
+    <answer correct="true">המשתנה נעלם ונשאר [ = yes ]</answer>
+    <answer correct="false">הפקודה [ לא משווה מחרוזות</answer>
+    <answer correct="false">צריך להצהיר קודם על x</answer>
+    <explanation lang="he">משתנה ריק בלי מירכאות נעלם, ולכן [ רואה רק = ו-yes. עם מירכאות, "$x" נשאר ארגומנט ריק.</explanation>
+  </question>
+  <question id="prog_bash_126" level="4">
+    <prompt lang="he">איזו צורה מעבירה הלאה את הארגומנטים של סקריפט בלי שינוי, גם כשיש בהם רווחים?</prompt>
+    <answer correct="true">"$@"</answer>
+    <answer correct="false">$*</answer>
+    <answer correct="false">$@</answer>
+    <answer correct="false">"$*"</answer>
+    <explanation lang="he">הצורה "$@" מתרחבת לכל ארגומנט כמילה נפרדת, ואילו "$*" מחברת את כולם למילה אחת. הצורות בלי מירכאות מתפצלות ברווחים.</explanation>
+  </question>
+  <question id="prog_bash_127" level="4">
+    <prompt lang="he">var="a    b" (ארבעה רווחים). מה מדפיסה echo $var?</prompt>
+    <answer correct="false">a    b</answer>
+    <answer correct="false">a</answer>
+    <answer correct="true">a b</answer>
+    <answer correct="false">ab</answer>
+    <explanation lang="he">בלי מירכאות, $var מפוצל למילים a ו-b, ו-echo מחברת ארגומנטים ברווח אחד. עם echo "$var" נשמרים כל הרווחים.</explanation>
+  </question>
+  <question id="prog_bash_128" level="4">
+    <prompt lang="he">איך פונקציה ב-Bash בדרך כלל מחזירה מחרוזת למי שקרא לה?</prompt>
+    <answer correct="true">מדפיסה אותה, והקורא משתמש ב-$(f)</answer>
+    <answer correct="false">כותבת return "text" ומחזירה אותה</answer>
+    <answer correct="false">שומרת את המחרוזת ב-$? להמשך</answer>
+    <answer correct="false">כותבת אותה לתוך $0</answer>
+    <explanation lang="he">return קובעת רק קוד יציאה בין 0 ל-255. כדי להחזיר נתונים, הפונקציה מדפיסה אותם והקורא לוכד אותם עם $(...).</explanation>
+  </question>
+  <question id="prog_bash_129" level="4">
+    <prompt lang="he">מה בדרך כלל ההבדל בין ~/.bash_profile ל-~/.bashrc?</prompt>
+    <answer correct="false">הקובץ .bashrc רץ רק אצל root</answer>
+    <answer correct="false">הקובץ .bash_profile רץ בכל prompt</answer>
+    <answer correct="false">אלה שני שמות לאותו קובץ</answer>
+    <answer correct="true">shell של התחברות קורא את .bash_profile</answer>
+    <explanation lang="he">shell של התחברות (login) קורא את ~/.bash_profile, ו-shell אינטראקטיבי אחר קורא את ~/.bashrc. לכן ה-profile מריץ לרוב source ל-.bashrc.</explanation>
+  </question>
+  <question id="prog_bash_130" level="4">
+    <prompt lang="he">מה ההבדל בין find -exec cmd {} + לבין find -exec cmd {} \; ?</prompt>
+    <answer correct="false">עם + הפקודה רצה רק על הקובץ הראשון</answer>
+    <answer correct="false">עם + הפקודה רצה ברקע</answer>
+    <answer correct="false">עם \; כל הקבצים עוברים בקריאה אחת</answer>
+    <answer correct="true">עם + קבצים רבים עוברים בכל קריאה</answer>
+    <explanation lang="he">עם \; הפקודה רצה פעם אחת לכל קובץ. עם + נאספים נתיבים רבים לכל שורת פקודה, כמו ב-xargs, וזה מהיר בהרבה.</explanation>
+  </question>
+  <question id="prog_bash_131" level="4">
+    <prompt lang="he">למה להשתמש ב-find . -print0 | xargs -0 rm במקום find . | xargs rm?</prompt>
+    <answer correct="true">כדי לטפל בבטחה בשמות עם רווחים</answer>
+    <answer correct="false">כדי להריץ את rm עם הרשאות root</answer>
+    <answer correct="false">כדי לדלג על קבצים מוסתרים</answer>
+    <answer correct="false">כדי לבקש אישור לפני כל מחיקה</answer>
+    <explanation lang="he">xargs מפצלת את הקלט ברווחים ובירידות שורה. עם -print0 ועם xargs -0 השמות מופרדים בבית null, ששום שם לא יכול להכיל.</explanation>
+  </question>
+  <question id="prog_bash_132" level="4">
+    <prompt lang="he">curl מדפיסה דף קצר של "Moved" במקום הקובץ. איזו אפשרות מתקנת את זה?</prompt>
+    <answer correct="false">-O</answer>
+    <answer correct="false">-s</answer>
+    <answer correct="true">-L</answer>
+    <answer correct="false">-I</answer>
+    <explanation lang="he">האפשרות -L גורמת ל-curl לעקוב אחרי הפניות HTTP (redirects) לכתובת החדשה. האחרות שומרות לקובץ, משתיקות או מביאות רק כותרות.</explanation>
+  </question>
+  <question id="prog_bash_133" level="4">
+    <prompt lang="he">איזו פקודה פורסת את app.tar.gz לתוך /opt/app?</prompt>
+    <answer correct="false">tar czf app.tar.gz /opt/app</answer>
+    <answer correct="false">tar xzf /opt/app app.tar.gz</answer>
+    <answer correct="false">tar tzf app.tar.gz -C /opt/app</answer>
+    <answer correct="true">tar xzf app.tar.gz -C /opt/app</answer>
+    <explanation lang="he">x פורסת, z מטפלת ב-gzip ו-f נותנת את שם הארכיון, והאפשרות -C עוברת קודם לתיקיית היעד. c יוצרת ארכיון ו-t מציגה את התוכן.</explanation>
+  </question>
+  <question id="prog_bash_134" level="4">
+    <prompt lang="he">SSH מאזין בפורט 2222. איזו פקודת scp מעתיקה אליו קובץ?</prompt>
+    <answer correct="false">scp -p 2222 f.txt host:</answer>
+    <answer correct="true">scp -P 2222 f.txt host:</answer>
+    <answer correct="false">scp f.txt host:2222</answer>
+    <answer correct="false">scp --port=2222 f.txt host:</answer>
+    <explanation lang="he">ב-scp הפורט נכתב כ-P גדולה, כי p קטנה שומרת את זמני הקובץ. ב-ssh עצמה משתמשים ב-p קטנה.</explanation>
+  </question>
+  <question id="prog_bash_135" level="4">
+    <prompt lang="he">איזה קוד יציאה מחזירה diff a.txt b.txt כשהקבצים שונים?</prompt>
+    <answer correct="true">1</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">127</answer>
+    <explanation lang="he">diff מחזירה 0 כשהקבצים זהים, 1 כשהם שונים ו-2 כשיש תקלה, ולכן אפשר לבדוק אותה עם if.</explanation>
+  </question>
+  <question id="prog_bash_136" level="4">
+    <prompt lang="he">מה ההבדל בין name= לבין unset name?</prompt>
+    <answer correct="true">אחרי name= הוא מוגדר אבל ריק</answer>
+    <answer correct="false">אין ביניהן שום הבדל</answer>
+    <answer correct="false">unset רק מרוקנת את הערך</answer>
+    <answer correct="false">name= מוחקת את המשתנה</answer>
+    <explanation lang="he">אחרי name= המשתנה קיים עם ערך ריק. unset מוחקת אותו לגמרי, ובדיקה כמו [[ -v name ]] מבחינה בהבדל.</explanation>
+  </question>
+  <question id="prog_bash_137" level="4">
+    <prompt lang="he">arr=(red green blue). מה מדפיסה echo ${arr[1]} ${#arr[@]}?</prompt>
+    <answer correct="false">red 3</answer>
+    <answer correct="false">green 2</answer>
+    <answer correct="true">green 3</answer>
+    <answer correct="false">red green blue 3</answer>
+    <explanation lang="he">מערכים ב-Bash מתחילים מאינדקס 0, ולכן ${arr[1]} הוא green, ו-${#arr[@]} הוא מספר האיברים, 3.</explanation>
+  </question>
+  <question id="prog_bash_138" level="4">
+    <prompt lang="he">מה עושה trap 'rm -f "$tmp"' EXIT בסקריפט?</prompt>
+    <answer correct="false">מוחקת את $tmp מיד</answer>
+    <answer correct="false">חוסמת את היציאה עד ש-$tmp נמחק</answer>
+    <answer correct="true">מוחקת את $tmp כשהסקריפט יוצא</answer>
+    <answer correct="false">יוצאת מיד אם $tmp חסר</answer>
+    <explanation lang="he">trap מריצה את הפקודה כשה-shell מקבל את הסיגנל שצוין. EXIT מופעל בכל סיום של הסקריפט, גם אחרי שגיאה.</explanation>
+  </question>
+  <question id="prog_bash_139" level="4">
+    <prompt lang="he">f=archive.tar.gz. מה מדפיסה echo ${f%.*}?</prompt>
+    <answer correct="false">archive</answer>
+    <answer correct="true">archive.tar</answer>
+    <answer correct="false">gz</answer>
+    <answer correct="false">tar.gz</answer>
+    <explanation lang="he">% מסיר מהסוף את ההתאמה הקצרה ביותר של .*, כלומר .gz. עם %% הייתה מוסרת הארוכה ביותר ונשאר archive.</explanation>
+  </question>
+  <question id="prog_bash_140" level="4">
+    <prompt lang="he">p=/home/dana/notes.txt. מה מדפיסה echo ${p##*/}?</prompt>
+    <answer correct="false">/home/dana</answer>
+    <answer correct="false">home/dana/notes.txt</answer>
+    <answer correct="false">dana/notes.txt</answer>
+    <answer correct="true">notes.txt</answer>
+    <explanation lang="he">## מסיר מההתחלה את ההתאמה הארוכה ביותר של */, עד הלוכסן האחרון, ולכן נשאר רק שם הקובץ.</explanation>
+  </question>
+  <question id="prog_bash_141" level="4">
+    <prompt lang="he">מה קוד היציאה של false | true עם set -o pipefail ובלעדיו?</prompt>
+    <answer correct="false">0 עם pipefail, ו-1 בלעדיו</answer>
+    <answer correct="true">1 עם pipefail, ו-0 בלעדיו</answer>
+    <answer correct="false">1 בשני המקרים</answer>
+    <answer correct="false">0 בשני המקרים</answer>
+    <explanation lang="he">pipeline מחזיר בדרך כלל את הקוד של הפקודה האחרונה שבו. עם pipefail הוא מחזיר את הקוד האחרון שאינו 0.</explanation>
+  </question>
+  <question id="prog_bash_142" level="4">
+    <prompt lang="he">מה גורמת set -u ל-Bash לעשות?</prompt>
+    <answer correct="false">להריץ כל פקודה כמשתמש הנוכחי</answer>
+    <answer correct="false">להפוך את כל המשתנים לאותיות גדולות</answer>
+    <answer correct="false">לבטל את הפקודה האחרונה כשיש שגיאה</answer>
+    <answer correct="true">להיכשל בשימוש במשתנה לא מוגדר</answer>
+    <explanation lang="he">עם set -u (האפשרות nounset), שימוש במשתנה שמעולם לא הוגדר הוא שגיאה, וכך נתפסות טעויות הקלדה בשמות.</explanation>
+  </question>
+  <question id="prog_bash_143" level="4">
+    <prompt lang="he">למה sort data.txt &gt; data.txt משאירה את data.txt ריק?</prompt>
+    <answer correct="false">sort תמיד מוחקת את הקבצים שהיא קוראת</answer>
+    <answer correct="false">אי אפשר להפנות &gt; לקובץ קלט</answer>
+    <answer correct="true">ה-shell מרוקן אותו לפני ש-sort קוראת</answer>
+    <answer correct="false">sort כותבת רק למסך</answer>
+    <explanation lang="he">ה-shell מכין את ההפניה &gt; קודם ומרוקן את הקובץ, ורק אז sort רצה על קובץ ריק. אפשר להשתמש ב-sort -o data.txt data.txt.</explanation>
+  </question>
+  <question id="prog_bash_144" level="4">
+    <prompt lang="he">למה sudo echo x &gt; /etc/app.conf נכשלת עם Permission denied?</prompt>
+    <answer correct="false">אסור להריץ את echo תחת sudo</answer>
+    <answer correct="true">ה-shell פותח את הקובץ, ולא root</answer>
+    <answer correct="false">אי אפשר לכתוב לעולם לקבצים ב-/etc</answer>
+    <answer correct="false">sudo צריכה כאן את האפשרות -w</answer>
+    <explanation lang="he">את ההפניה מבצע ה-shell של המשתמש, לפני ש-sudo מתחילה. הפתרון: echo x | sudo tee /etc/app.conf, שכותבת כ-root.</explanation>
+  </question>
+  <question id="prog_bash_145" level="4">
+    <prompt lang="he">מה פירוש ההרשאה x על תיקייה?</prompt>
+    <answer correct="true">אפשר להיכנס אליה ולעבור דרכה</answer>
+    <answer correct="false">אפשר להריץ כל קובץ שבתוכה</answer>
+    <answer correct="false">אפשר למחוק אותה יחד עם הקבצים שבה</answer>
+    <answer correct="false">אפשר להציג את שמות הקבצים שבה</answer>
+    <explanation lang="he">על תיקייה, r מאפשרת להציג שמות, w להוסיף ולמחוק רשומות, ו-x להיכנס אליה עם cd ולהשתמש בנתיבים שעוברים דרכה.</explanation>
+  </question>
+  <question id="prog_bash_146" level="4">
+    <prompt lang="he">ל-notes.txt יש קישור סימבולי s וקישור קשיח h. מוחקים את notes.txt. מה קורה?</prompt>
+    <answer correct="false">גם s וגם h מפסיקים לעבוד מיד</answer>
+    <answer correct="false">h שבור, ו-s עדיין עובד</answer>
+    <answer correct="false">שניהם עדיין מציגים את הנתונים</answer>
+    <answer correct="true">s שבור, ו-h עדיין מכיל את הנתונים</answer>
+    <explanation lang="he">קישור סימבולי שומר נתיב, ועכשיו הנתיב לא מוביל לשום מקום. קישור קשיח הוא עוד שם לאותם נתונים, והם נשמרים כל עוד נשאר שם.</explanation>
+  </question>
+  <question id="prog_bash_147" level="4">
+    <prompt lang="he">למה zip site.zip site משאירה את הקבצים שבתוך site/ מחוץ לארכיון?</prompt>
+    <answer correct="false">zip יכולה לקבל רק קובץ אחד בכל פעם</answer>
+    <answer correct="false">zip מדלגת על קבצים מעל 1 MB</answer>
+    <answer correct="true">צריך -r כדי להיכנס לתוך התיקייה</answer>
+    <answer correct="false">צריך לארוז את התיקייה ב-tar קודם</answer>
+    <explanation lang="he">בלי -r, הפקודה zip מוסיפה רק את הרשומה של התיקייה עצמה, ואילו zip -r site.zip site מוסיפה את כל מה שבתוכה.</explanation>
+  </question>
+  <question id="prog_bash_148" level="4">
+    <prompt lang="he">ב-macOS עם Homebrew, איך מתקינים כלי כמו wget?</prompt>
+    <answer correct="false">sudo brew install wget</answer>
+    <answer correct="false">brew get wget</answer>
+    <answer correct="true">brew install wget</answer>
+    <answer correct="false">sudo apt install wget</answer>
+    <explanation lang="he">Homebrew מתקין לתיקייה שבבעלות המשתמש ומסרב לרוץ כ-root, ולכן מריצים brew install בלי sudo.</explanation>
+  </question>
+  <question id="prog_bash_149" level="4">
+    <prompt lang="he">איזו פקודה מדפיסה את השורות שמכילות cat או dog?</prompt>
+    <answer correct="false">grep 'cat|dog' file</answer>
+    <answer correct="false">grep -v 'cat|dog' file</answer>
+    <answer correct="false">grep 'cat' 'dog' file</answer>
+    <answer correct="true">grep -E 'cat|dog' file</answer>
+    <explanation lang="he">ב-regex בסיסי, | הוא תו רגיל. האפשרות -E מפעילה regex מורחב, שבו | פירושו "או".</explanation>
+  </question>
+  <question id="prog_bash_150" level="4">
+    <prompt lang="he">מה מדפיס printf '3\n4\n5\n' | awk '{s += $1} END {print s}'?</prompt>
+    <answer correct="false">345</answer>
+    <answer correct="true">12</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">5</answer>
+    <explanation lang="he">הבלוק הראשי מוסיף את השדה הראשון של כל שורה ל-s, ובלוק ה-END רץ פעם אחת אחרי השורה האחרונה ומדפיס את הסכום.</explanation>
+  </question>
+  <question id="prog_bash_151" level="4">
+    <prompt lang="he">איזו פקודה נותנת את אותן שורות כמו sort names.txt | uniq?</prompt>
+    <answer correct="false">uniq names.txt</answer>
+    <answer correct="false">sort -r names.txt</answer>
+    <answer correct="true">sort -u names.txt</answer>
+    <answer correct="false">sort -n names.txt</answer>
+    <explanation lang="he">sort -u ממיינת ומשאירה עותק אחד מכל שורה שחוזרת, בשלב אחד. uniq לבדה מסירה רק כפילויות שצמודות זו לזו.</explanation>
+  </question>
+  <question id="prog_bash_152" level="4">
+    <prompt lang="he">למה wc -l &lt; notes.txt מדפיסה רק מספר, ו-wc -l notes.txt מוסיפה את השם?</prompt>
+    <answer correct="true">wc קוראת מ-stdin ולא מקבלת שם</answer>
+    <answer correct="false">ההפניה &lt; מסירה שמות קבצים מהפלט</answer>
+    <answer correct="false">ההפניה &lt; סופרת רק את השורה הראשונה</answer>
+    <answer correct="false">wc משמיטה שמות של קבצים קטנים</answer>
+    <explanation lang="he">עם &lt;, ה-shell פותח את הקובץ ומחבר אותו לקלט הסטנדרטי של wc, ולכן wc לא מקבלת בכלל שם קובץ.</explanation>
+  </question>
+  <question id="prog_bash_153" level="4">
+    <prompt lang="he">במה cat &lt;&lt;'EOF' שונה מ-cat &lt;&lt;EOF?</prompt>
+    <answer correct="true">שום דבר בתוכו לא מורחב</answer>
+    <answer correct="false">הטקסט מודפס פעמיים</answer>
+    <answer correct="false">השורה המסיימת חייבת להיות 'EOF'</answer>
+    <answer correct="false">טאבים בתחילת שורות נמחקים</answer>
+    <explanation lang="he">מירכאות סביב המילה המסיימת מבטלות את הטיפול ב-$var, ב-$(...) וב-\, והשורות עוברות בדיוק כפי שנכתבו.</explanation>
+  </question>
+  <question id="prog_bash_154" level="4">
+    <prompt lang="he">מה מציגה top?</prompt>
+    <answer correct="false">את הקבצים הגדולים ביותר בדיסק</answer>
+    <answer correct="true">תהליכים ושימוש ה-CPU שלהם, בזמן אמת</answer>
+    <answer correct="false">את השורות הראשונות של קובץ</answer>
+    <answer correct="false">את המשתמשים שמחוברים הכי הרבה זמן</answer>
+    <explanation lang="he">top מציגה רשימה מתרעננת של תהליכים, עם השימוש שלהם ב-CPU ובזיכרון. יוצאים ממנה עם q.</explanation>
+  </question>
+  <question id="prog_bash_155" level="4">
+    <prompt lang="he">מה עושה LANG=C sort names.txt למשתנה LANG?</prompt>
+    <answer correct="false">קובעת אותו לשאר ה-session</answer>
+    <answer correct="true">קובעת אותו רק לפקודת ה-sort הזאת</answer>
+    <answer correct="false">מבצעת לו export לכל הפקודות הבאות</answer>
+    <answer correct="false">שומרת אותו ב-~/.bashrc</answer>
+    <explanation lang="he">קידומת VAR=value מכניסה את המשתנה לסביבה של הפקודה הזאת בלבד. ה-LANG של ה-shell עצמו לא משתנה.</explanation>
+  </question>
+  <question id="prog_bash_156" level="4">
+    <prompt lang="he">סקריפט הורץ כ-./tools/build.sh. מה ידפיס echo $0 בתוכו?</prompt>
+    <answer correct="true">./tools/build.sh</answer>
+    <answer correct="false">build.sh</answer>
+    <answer correct="false">/usr/bin/bash</answer>
+    <answer correct="false">/home/dana/tools/build.sh</answer>
+    <explanation lang="he">הפרמטר $0 שומר את השם שבו הסקריפט הופעל, בדיוק כפי שהוקלד. עם basename "$0" מקבלים build.sh.</explanation>
+  </question>
+  <question id="prog_bash_157" level="4">
+    <prompt lang="he">עם GNU sed ב-Linux, מה עושה sed -i 's/http:/https:/g' links.txt?</prompt>
+    <answer correct="false">מדפיסה את השינויים ולא נוגעת בקובץ</answer>
+    <answer correct="false">מבקשת אישור לפני כל החלפה</answer>
+    <answer correct="true">עורכת את links.txt במקום</answer>
+    <answer correct="false">יוצרת links.txt.bak ונעצרת</answer>
+    <explanation lang="he">האפשרות -i כותבת את התוצאה חזרה לקובץ במקום להדפיס אותה. ב-sed של BSD ב-macOS צריך ארגומנט: sed -i '' ...</explanation>
+  </question>
+  <question id="prog_bash_158" level="4">
+    <prompt lang="he">מה קורה ל-big.log אחרי gzip big.log?</prompt>
+    <answer correct="false">הוא נשאר, ונוסף לצדו עותק big.log.gz</answer>
+    <answer correct="false">הוא מפוצל לכמה חלקים</answer>
+    <answer correct="false">הוא נארז לתוך big.tar.gz</answer>
+    <answer correct="true">הוא מוחלף בקובץ big.log.gz</answer>
+    <explanation lang="he">gzip דוחסת קובץ אחד ומחליפה אותו בגרסת ה-.gz, ו-gunzip big.log.gz מחזירה את המקור.</explanation>
+  </question>
+  <question id="prog_bash_159" level="4">
+    <prompt lang="he">כברירת מחדל, מה ההבדל בין wget URL לבין curl URL?</prompt>
+    <answer correct="false">curl שומרת לקובץ, ו-wget מדפיסה</answer>
+    <answer correct="true">wget שומרת לקובץ, ו-curl מדפיסה</answer>
+    <answer correct="false">רק curl תומכת ב-HTTPS</answer>
+    <answer correct="false">wget צריכה root, ו-curl לא</answer>
+    <explanation lang="he">wget שומרת את ההורדה לקובץ בשם שלקוח מה-URL. curl כותבת את התוכן ל-stdout, אלא אם מוסיפים -o או -O.</explanation>
+  </question>
+  <question id="prog_bash_160" level="4">
+    <prompt lang="he">מה עושה ping -c 3 example.com?</prompt>
+    <answer correct="false">שולחת ping ל-3 שרתים שונים בבת אחת</answer>
+    <answer correct="false">ממתינה 3 שניות בין ping ל-ping</answer>
+    <answer correct="false">שולחת ping פעם ב-3 דקות</answer>
+    <answer correct="true">שולחת 3 בקשות echo ואז נעצרת</answer>
+    <explanation lang="he">האפשרות -c קובעת כמה בקשות ICMP echo לשלוח. בלעדיה, ping ב-Linux וב-macOS ממשיכה עד Ctrl+C.</explanation>
+  </question>
+  <question id="prog_bash_161" level="5">
+    <prompt lang="he">ב-Bash עם אפשרויות ברירת המחדל, מה ידפיס echo hi | read v; echo "[$v]"?</prompt>
+    <answer correct="false">[hi]</answer>
+    <answer correct="true">[]</answer>
+    <answer correct="false">[v]</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">כל חלק ב-pipeline רץ ב-subshell, ולכן v מוגדר בתהליך-בן שיוצא. הפתרונות: shopt -s lastpipe או read v &lt;&lt;&lt; hi.</explanation>
+  </question>
+  <question id="prog_bash_162" level="5">
+    <prompt lang="he">תחת set -e, למה i=0; (( i++ )) מסיימת את הסקריפט?</prompt>
+    <answer correct="false">i++ אינו תחביר חוקי בתוך (( ))</answer>
+    <answer correct="true">הביטוי (( )) מחזיר 1 כשהערך הוא 0</answer>
+    <answer correct="false">set -e אוסרת לשנות משתנים</answer>
+    <answer correct="false">i נהיה שלילי והפקודה נכשלת</answer>
+    <explanation lang="he">i++ מחזיר את הערך הישן, 0, ו-(( )) יוצא עם קוד 1 כשהתוצאה היא 0, ו-set -e מתייחסת לזה ככישלון.</explanation>
+  </question>
+  <question id="prog_bash_163" level="5">
+    <prompt lang="he">f() { local v=$(false); echo $?; }; f מדפיסה 0. למה לא 1?</prompt>
+    <answer correct="true">הקוד ב-$? הוא של local עצמה</answer>
+    <answer correct="false">false מחזירה 0 כשהיא בתוך $(...)</answer>
+    <answer correct="false">פונקציות תמיד מאפסות את $? ל-0</answer>
+    <answer correct="false">echo רצה לפני ש-false מסתיימת</answer>
+    <explanation lang="he">local היא פקודה שמצליחה, והיא מסתירה את הקוד של ההחלפה. עדיף להצהיר ואז להציב: local v; v=$(false).</explanation>
+  </question>
+  <question id="prog_bash_164" level="5">
+    <prompt lang="he">עם set -e, איזו פקודה שנכשלת לא עוצרת את הסקריפט?</prompt>
+    <answer correct="false">false בשורה נפרדת</answer>
+    <answer correct="true">false &amp;&amp; echo ok</answer>
+    <answer correct="false">cp missing.txt /tmp</answer>
+    <answer correct="false">ls /no/such/dir</answer>
+    <explanation lang="he">set -e מתעלמת מכישלון בתנאי של if או while, ובכל חלק של רשימת &amp;&amp; או || חוץ מהפקודה האחרונה.</explanation>
+  </question>
+  <question id="prog_bash_165" level="5">
+    <prompt lang="he">מה באמת עושה [ "$a" &gt; "$b" ]?</prompt>
+    <answer correct="false">משווה בין $a ל-$b כמספרים שלמים</answer>
+    <answer correct="false">משווה בין $a ל-$b לפי סדר מילוני</answer>
+    <answer correct="true">בודקת את $a וכותבת לקובץ בשם $b</answer>
+    <answer correct="false">נכשלת עם שגיאת תחביר</answer>
+    <explanation lang="he">בתוך [ ], הסימן &gt; הוא הפניה: הוא יוצר קובץ ששמו $b, והבדיקה רק בודקת ש-$a לא ריק. משתמשים ב-\&gt; או ב-[[ ]].</explanation>
+  </question>
+  <question id="prog_bash_166" level="5">
+    <prompt lang="he">מה מדפיסה echo $((010 + 1))?</prompt>
+    <answer correct="false">11</answer>
+    <answer correct="false">0101</answer>
+    <answer correct="false">שגיאה</answer>
+    <answer correct="true">9</answer>
+    <explanation lang="he">בחשבון של Bash, 0 מוביל פירושו בסיס 8, ולכן 010 הוא 8. הצורה 10#010 מכריחה בסיס 10, ו-08 נחשב לשגיאה.</explanation>
+  </question>
+  <question id="prog_bash_167" level="5">
+    <prompt lang="he">מה מדפיס bash -c 'exit 300'; echo $?</prompt>
+    <answer correct="false">300</answer>
+    <answer correct="true">44</answer>
+    <answer correct="false">255</answer>
+    <answer correct="false">1</answer>
+    <explanation lang="he">קוד יציאה הוא בית אחד, מ-0 עד 255, ולכן הערך נלקח מודולו 256, ו-300 פחות 256 הוא 44.</explanation>
+  </question>
+  <question id="prog_bash_168" level="5">
+    <prompt lang="he">בתיקייה יש a.txt ו-b.txt. מה מדפיס v='*'; echo $v?</prompt>
+    <answer correct="false">*</answer>
+    <answer correct="false">$v</answer>
+    <answer correct="false">שורה ריקה</answer>
+    <answer correct="true">a.txt b.txt</answer>
+    <explanation lang="he">אחרי ש-$v בלי מירכאות מתרחב ל-*, ה-shell מפעיל glob גם על התוצאה. עם echo "$v" היה מודפס *.</explanation>
+  </question>
+  <question id="prog_bash_169" level="5">
+    <prompt lang="he">ב-while IFS= read -r line, מה התפקיד של IFS= ושל -r?</prompt>
+    <answer correct="false">מפצלים כל שורה לפי פסיקים</answer>
+    <answer correct="true">שומרים רווחים בקצוות ותווי \</answer>
+    <answer correct="false">מדלגים על שורות ריקות ועל הערות</answer>
+    <answer correct="false">קוראים את הקובץ מהסוף להתחלה</answer>
+    <explanation lang="he">IFS= מונע מ-read לקצץ רווחים בתחילת השורה ובסופה, והאפשרות -r מונעת ממנה לפרש \ כתו מילוט (escape).</explanation>
+  </question>
+  <question id="prog_bash_170" level="5">
+    <prompt lang="he">למה while read -r line; do ...; done &lt; f עלולה לפספס את השורה האחרונה של f?</prompt>
+    <answer correct="false">read נעצרת בשורה הריקה הראשונה</answer>
+    <answer correct="false">הלולאה תמיד מדלגת על שורה 1</answer>
+    <answer correct="true">בסוף השורה האחרונה אין ירידת שורה</answer>
+    <answer correct="false">הקובץ נקרא בבלוקים של 4 KB</answer>
+    <explanation lang="he">read מחזירה קוד שונה מ-0 כשהיא מגיעה לסוף הקובץ לפני ירידת שורה, למרות שמילאה את line. הפתרון: || [[ -n $line ]].</explanation>
+  </question>
+  <question id="prog_bash_171" level="5">
+    <prompt lang="he">לולאת while read על hosts.txt מריצה ssh ונעצרת אחרי השרת הראשון. למה?</prompt>
+    <answer correct="true">ssh קוראת את שאר הקלט של הלולאה</answer>
+    <answer correct="false">ssh סוגרת את ה-shell אחרי קריאה אחת</answer>
+    <answer correct="false">read לא יכולה לרוץ בלולאה עם ssh</answer>
+    <answer correct="false">ssh נועלת את hosts.txt</answer>
+    <explanation lang="he">ssh מעבירה את הקלט הסטנדרטי שלה לפקודה המרוחקת ובולעת את שאר השורות. אפשר למנוע את זה עם ssh -n או &lt; /dev/null.</explanation>
+  </question>
+  <question id="prog_bash_172" level="5">
+    <prompt lang="he">מה עושה kill -0 "$pid"?</prompt>
+    <answer correct="false">שולחת את הסיגנל החזק ביותר שיש</answer>
+    <answer correct="true">רק בודקת שהתהליך קיים</answer>
+    <answer correct="false">הורגת את התהליך ואת כל ילדיו</answer>
+    <answer correct="false">משהה אותו עד שיקבל SIGCONT</answer>
+    <explanation lang="he">סיגנל 0 אף פעם לא נשלח בפועל, אבל kill עדיין בודקת את ה-PID ואת ההרשאות, ולכן קוד היציאה מראה אם התהליך קיים.</explanation>
+  </question>
+  <question id="prog_bash_173" level="5">
+    <prompt lang="he">job כבר רץ ברקע. מה disown עושה לו?</prompt>
+    <answer correct="false">הורגת אותו ואת כל ילדיו</answer>
+    <answer correct="false">מעבירה אותו לחזית</answer>
+    <answer correct="true">מוציאה אותו מרשימת ה-jobs</answer>
+    <answer correct="false">מעבירה אותו למשתמש root</answer>
+    <explanation lang="he">job שעבר disown כבר לא במעקב של ה-shell, ולכן ה-shell לא מעביר לו SIGHUP כשהטרמינל נסגר.</explanation>
+  </question>
+  <question id="prog_bash_174" level="5">
+    <prompt lang="he">מהו תהליך zombie?</prompt>
+    <answer correct="false">תהליך שתקוע על 100% CPU לתמיד</answer>
+    <answer correct="false">תהליך שנשאר בלי טרמינל</answer>
+    <answer correct="true">תהליך-בן שסיים ועוד לא נאסף</answer>
+    <answer correct="false">תהליך שרץ כמשתמש root</answer>
+    <explanation lang="he">תהליך-בן שיצא נשאר בטבלת התהליכים עד שתהליך האב קורא ל-wait() כדי לקבל את הקוד שלו. הוא לא צורך CPU.</explanation>
+  </question>
+  <question id="prog_bash_175" level="5">
+    <prompt lang="he">מה עושה exec python3 app.py בשורה האחרונה של סקריפט עוטף?</prompt>
+    <answer correct="false">מריצה את python3 ב-subshell</answer>
+    <answer correct="false">מריצה אותה ברקע</answer>
+    <answer correct="false">מריצה אותה, ואז הסקריפט ממשיך</answer>
+    <answer correct="true">מחליפה את ה-shell ב-python3</answer>
+    <explanation lang="he">exec מחליפה את תהליך ה-shell בתוכנה ושומרת על ה-PID, ולכן סיגנלים מגיעים ישר ל-python3 ושום דבר לא רץ אחריה.</explanation>
+  </question>
+  <question id="prog_bash_176" level="5">
+    <prompt lang="he">בתוך subshell, כמו ( ... ), מה ההבדל בין $$ ל-$BASHPID?</prompt>
+    <answer correct="false">שניהם נותנים את ה-PID של ה-subshell</answer>
+    <answer correct="false">המשתנה $$ נותן את ה-PID של ה-subshell</answer>
+    <answer correct="true">המשתנה $$ שומר את ה-PID של ה-shell האב</answer>
+    <answer correct="false">שניהם נותנים את ה-PID של האב</answer>
+    <explanation lang="he">הערך של $$ נקבע פעם אחת כשה-shell הראשי עולה ולא מתעדכן ב-subshells, ואילו $BASHPID הוא ה-PID האמיתי של התהליך הנוכחי.</explanation>
+  </question>
+  <question id="prog_bash_177" level="5">
+    <prompt lang="he">למה cd חייבת להיות פקודה מובנית של ה-shell ולא תוכנה נפרדת?</prompt>
+    <answer correct="false">תוכנות לא יכולות לקרוא תיקיות</answer>
+    <answer correct="false">פקודות מובנות רצות מהר יותר</answer>
+    <answer correct="false">רק פקודות מובנות משתמשות ב-PATH</answer>
+    <answer correct="true">תהליך-בן לא יכול לשנות את התיקייה של האב</answer>
+    <explanation lang="he">תיקיית העבודה שייכת לכל תהליך בנפרד. תוכנת cd נפרדת הייתה משנה רק את התיקייה שלה עצמה ואז יוצאת.</explanation>
+  </question>
+  <question id="prog_bash_178" level="5">
+    <prompt lang="he">arr=(apple banana cherry). מה מדפיסה echo ${#arr} ${#arr[@]}?</prompt>
+    <answer correct="true">5 3</answer>
+    <answer correct="false">3 3</answer>
+    <answer correct="false">1 3</answer>
+    <answer correct="false">17 3</answer>
+    <explanation lang="he">בלי אינדקס, arr פירושו arr[0], ולכן ${#arr} הוא האורך של apple, כלומר 5, ואילו ${#arr[@]} סופר את האיברים.</explanation>
+  </question>
+  <question id="prog_bash_179" level="5">
+    <prompt lang="he">arr=(a b c); unset 'arr[1]'. מה מדפיסה echo ${!arr[@]}?</prompt>
+    <answer correct="false">0 1</answer>
+    <answer correct="false">a c</answer>
+    <answer correct="false">1 2</answer>
+    <answer correct="true">0 2</answer>
+    <explanation lang="he">מערכים ב-Bash דלילים: unset מוחקת את אינדקס 1 בלי להזיז את השאר, ו-${!arr[@]} מציג את האינדקסים שנשארו.</explanation>
+  </question>
+  <question id="prog_bash_180" level="5">
+    <prompt lang="he">סקריפט שמשתמש ב-declare -A נכשל תחת /bin/bash המקורי של macOS. למה?</prompt>
+    <answer correct="false">macOS מכבה מערכים בכל הסקריפטים</answer>
+    <answer correct="false">האפשרות -A דורשת sudo ב-macOS</answer>
+    <answer correct="false">ה-bash של macOS צריך declare -a</answer>
+    <answer correct="true">זו גרסה 3.2, ישנה מ-Bash 4</answer>
+    <explanation lang="he">Apple עדיין מספקת את Bash 3.2 בגלל רישוי. מערכים אסוציאטיביים נוספו ב-Bash 4, ולכן צריך bash חדש יותר, למשל מ-Homebrew.</explanation>
+  </question>
+  <question id="prog_bash_181" level="5">
+    <prompt lang="he">v מוגדר אבל ריק. מה מדפיס echo "[${v-x}] [${v:-x}]"?</prompt>
+    <answer correct="false">[x] [x]</answer>
+    <answer correct="true">[] [x]</answer>
+    <answer correct="false">[x] []</answer>
+    <answer correct="false">[] []</answer>
+    <explanation lang="he">בלי הנקודתיים, - משתמש ב-x רק כש-v לא מוגדר. עם :- משתמשים ב-x גם כש-v מוגדר אבל ריק.</explanation>
+  </question>
+  <question id="prog_bash_182" level="5">
+    <prompt lang="he">s=abcdef. מה מדפיסה echo ${s: -2} ${s:-2}?</prompt>
+    <answer correct="false">ef ef</answer>
+    <answer correct="true">ef abcdef</answer>
+    <answer correct="false">cdef abcdef</answer>
+    <answer correct="false">ab -2</answer>
+    <explanation lang="he">עם רווח, ${s: -2} לוקח את שני התווים האחרונים. בלי הרווח, :- הוא אופרטור ברירת המחדל, ו-s מוגדר.</explanation>
+  </question>
+  <question id="prog_bash_183" level="5">
+    <prompt lang="he">מה מחזירות [[ abc == a* ]] ו-[[ abc == "a*" ]]?</prompt>
+    <answer correct="true">אמת, ואז שקר</answer>
+    <answer correct="false">אמת, ואז אמת</answer>
+    <answer correct="false">שקר, ואז אמת</answer>
+    <answer correct="false">שקר, ואז שקר</answer>
+    <explanation lang="he">מימין ל-== בתוך [[ ]], תבנית בלי מירכאות היא glob, ותבנית במירכאות מושווית כטקסט המילולי a*.</explanation>
+  </question>
+  <question id="prog_bash_184" level="5">
+    <prompt lang="he">מה &lt;&lt;-EOF עושה אחרת מ-&lt;&lt;EOF?</prompt>
+    <answer correct="false">מבטלת הרחבה של משתנים</answer>
+    <answer correct="false">נעצרת בשורה הריקה הראשונה שהיא מוצאת</answer>
+    <answer correct="true">מסירה טאבים מתחילת השורות</answer>
+    <answer correct="false">מוסיפה לסוף של קובץ קיים</answer>
+    <explanation lang="he">הצורה &lt;&lt;- מסירה תווי טאב, לא רווחים, מתחילת כל שורה ומשורת ה-EOF, וכך אפשר להזיח here-doc בתוך הקוד.</explanation>
+  </question>
+  <question id="prog_bash_185" level="5">
+    <prompt lang="he">מה עושה exec &gt; run.log 2&gt;&amp;1 בתחילת סקריפט?</prompt>
+    <answer correct="true">שולחת את כל הפלט מכאן והלאה ל-run.log</answer>
+    <answer correct="false">מחליפה את הסקריפט ב-run.log</answer>
+    <answer correct="false">מריצה את הסקריפט שוב לתוך run.log</answer>
+    <answer correct="false">רושמת רק את שורת ה-exec עצמה</answer>
+    <explanation lang="he">exec עם הפניות בלבד משנה את מתארי הקבצים של ה-shell עצמו, ולכן כל פקודה שבאה אחריה כותבת ל-run.log.</explanation>
+  </question>
+  <question id="prog_bash_186" level="5">
+    <prompt lang="he">אחרי false | true | (exit 3), מה מדפיסה echo ${PIPESTATUS[@]}?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">0 0 3</answer>
+    <answer correct="true">1 0 3</answer>
+    <explanation lang="he">PIPESTATUS הוא מערך עם קוד היציאה של כל פקודה ב-pipeline האחרון, לפי הסדר.</explanation>
+  </question>
+  <question id="prog_bash_187" level="5">
+    <prompt lang="he">איזו הרשאה נדרשת כדי למחוק קובץ שנמצא בתיקייה?</prompt>
+    <answer correct="true">כתיבה על התיקייה</answer>
+    <answer correct="false">כתיבה על הקובץ</answer>
+    <answer correct="false">הרצה על הקובץ</answer>
+    <answer correct="false">קריאה על הקובץ</answer>
+    <explanation lang="he">מחיקה מסירה רשומה מהתיקייה, ולכן צריך w ו-x על התיקייה, גם כשהקובץ עצמו לקריאה בלבד.</explanation>
+  </question>
+  <question id="prog_bash_188" level="5">
+    <prompt lang="he">ב-Linux, מה פירוש האות s בהרשאות -rwsr-xr-x של /usr/bin/passwd?</prompt>
+    <answer correct="true">התוכנה רצה עם ההרשאות של הבעלים</answer>
+    <answer correct="false">רק הבעלים רשאי להריץ אותה</answer>
+    <answer correct="false">זה קישור סימבולי</answer>
+    <answer correct="false">היא נשמרת בזיכרון swap</answer>
+    <explanation lang="he">ביט ה-setuid גורם לתוכנה לרוץ בשם הבעלים של הקובץ, כאן root, ולכן passwd יכולה לעדכן את /etc/shadow.</explanation>
+  </question>
+  <question id="prog_bash_189" level="5">
+    <prompt lang="he">ב-/home/dana מריצים ln -s data/a.txt /tmp/link. לאן מצביע /tmp/link?</prompt>
+    <answer correct="false">/data/a.txt</answer>
+    <answer correct="false">/home/dana/tmp/data/a.txt</answer>
+    <answer correct="true">/tmp/data/a.txt</answer>
+    <answer correct="false">/home/dana/data/a.txt</answer>
+    <explanation lang="he">יעד יחסי של קישור סימבולי נשמר כטקסט ומפוענח מהתיקייה של הקישור עצמו (/tmp), ולא מהמקום שבו ln רצה.</explanation>
+  </question>
+  <question id="prog_bash_190" level="5">
+    <prompt lang="he">מתי רץ התזמון 0 9 1 * 1 ב-cron?</prompt>
+    <answer correct="false">רק ב-1 לחודש שחל ביום שני</answer>
+    <answer correct="true">ב-1 לחודש וגם בכל יום שני</answer>
+    <answer correct="false">בכל יום שני בינואר</answer>
+    <answer correct="false">בכל דקה של ה-1 לחודש</answer>
+    <explanation lang="he">כששני השדות, יום בחודש ויום בשבוע, מוגבלים, cron רץ כשאחד מהם מתאים. כאן ב-9:00 ב-1 לחודש ובכל יום שני.</explanation>
+  </question>
+  <question id="prog_bash_191" level="5">
+    <prompt lang="he">מה עושה ssh -L 8080:localhost:5432 user@db?</prompt>
+    <answer correct="false">פותחת לכולם את פורט 8080 בשרת db</answer>
+    <answer correct="false">מעתיקה את מסד הנתונים לפורט 8080 המקומי</answer>
+    <answer correct="true">מעבירה את 8080 המקומי לפורט 5432 ב-db</answer>
+    <answer correct="false">מגבילה את החיבור ל-8080 שניות</answer>
+    <explanation lang="he">האפשרות -L מעבירה (forward) פורט מקומי דרך חיבור ה-SSH, וחיבור ל-localhost:8080 מגיע לפורט 5432 כפי שהוא נראה מ-db.</explanation>
+  </question>
+  <question id="prog_bash_192" level="5">
+    <prompt lang="he">מה מדפיסה echo "a,b,c" | cut -d, -f3,1?</prompt>
+    <answer correct="false">c,a</answer>
+    <answer correct="false">c</answer>
+    <answer correct="true">a,c</answer>
+    <answer correct="false">a</answer>
+    <explanation lang="he">cut תמיד מדפיסה את השדות שנבחרו בסדר המקורי שלהם, בלי קשר לסדר שבו נכתבו. כדי לשנות סדר משתמשים ב-awk.</explanation>
+  </question>
+  <question id="prog_bash_193" level="5">
+    <prompt lang="he">בתוך סקריפט מוגדר alias ll='ls -l', ובהמשך קוראים ל-ll. מה קורה?</prompt>
+    <answer correct="false">ll מריצה ls -l כמצופה</answer>
+    <answer correct="false">Bash שואלת אם לשמור את ה-alias</answer>
+    <answer correct="false">ll מריצה ls בלי -l</answer>
+    <answer correct="true">ll: command not found</answer>
+    <explanation lang="he">shell לא אינטראקטיבי לא מרחיב alias-ים, אלא אם הופעל shopt -s expand_aliases. פונקציות עובדות בכל מקום.</explanation>
+  </question>
+  <question id="prog_bash_194" level="5">
+    <prompt lang="he">עם HISTCONTROL=ignoreboth, איזו פקודה לא נשמרת בהיסטוריה?</prompt>
+    <answer correct="false">פקודה שהורצה עם sudo</answer>
+    <answer correct="false">פקודה שנכשלה</answer>
+    <answer correct="true">פקודה שהוקלדה עם רווח בהתחלה</answer>
+    <answer correct="false">פקודה עם יותר מ-80 תווים</answer>
+    <explanation lang="he">ignoreboth פירושו ignorespace וגם ignoredups: שורות שמתחילות ברווח וחזרות על השורה הקודמת לא נשמרות.</explanation>
+  </question>
+  <question id="prog_bash_195" level="5">
+    <prompt lang="he">איך מוחקים קובץ ששמו -f?</prompt>
+    <answer correct="true">rm -- -f</answer>
+    <answer correct="false">rm -f</answer>
+    <answer correct="false">rm "-f"</answer>
+    <answer correct="false">rm '-f'</answer>
+    <explanation lang="he">ה-shell מסיר את המירכאות, ולכן rm עדיין רואה אפשרות. הסימן -- מסמן את סוף האפשרויות, וגם rm ./-f עובדת.</explanation>
+  </question>
+  <question id="prog_bash_196" level="5">
+    <prompt lang="he">מה מדפיסה printf '%s-%s\n' a b c?</prompt>
+    <answer correct="false">רק a-b, וה-c נזרק</answer>
+    <answer correct="false">a-b-c</answer>
+    <answer correct="false">שגיאה על יותר מדי ארגומנטים</answer>
+    <answer correct="true">a-b, ואז c- בשורה שנייה</answer>
+    <explanation lang="he">printf חוזרת על התבנית עד שכל הארגומנטים נוצלו, וממלאת ארגומנטים חסרים במחרוזת ריקה: a-b, ואז c-.</explanation>
+  </question>
+  <question id="prog_bash_197" level="5">
+    <prompt lang="he">מה מקבלת הפקודה מ-&lt;(sort a.txt) ב-diff &lt;(sort a.txt) &lt;(sort b.txt)?</prompt>
+    <answer correct="false">את הטקסט הממוין כארגומנט</answer>
+    <answer correct="false">עותק של a.txt שמוין קודם בדיסק</answer>
+    <answer correct="false">קובץ זמני שנמחק לפני diff</answer>
+    <answer correct="true">נתיב לקובץ שממנו קוראים את הפלט של sort</answer>
+    <explanation lang="he">החלפת תהליך (process substitution) מריצה את sort ומעבירה נתיב כמו /dev/fd/63, וכך diff קוראת פלט של שתי פקודות כקבצים.</explanation>
+  </question>
+  <question id="prog_bash_198" level="5">
+    <prompt lang="he">למה סקריפטים רבים מתחילים ב-#!/usr/bin/env bash ולא ב-#!/bin/bash?</prompt>
+    <answer correct="true">כך נבחר ה-bash הראשון שב-$PATH</answer>
+    <answer correct="false">env גורמת לסקריפט לרוץ מהר יותר</answer>
+    <answer correct="false">env טוענת את ה-.bashrc של המשתמש</answer>
+    <answer correct="false">כך נכפית גרסת Bash 3.2 של המערכת</answer>
+    <explanation lang="he">env מחפשת את bash ב-PATH, ולכן הסקריפט ימצא bash שהותקן במקום אחר, למשל גרסה חדשה מ-Homebrew.</explanation>
+  </question>
+  <question id="prog_bash_199" level="5">
+    <prompt lang="he">אין קובצי .bak. מה מדפיסה for f in *.bak; do echo "$f"; done כברירת מחדל?</prompt>
+    <answer correct="false">כלום</answer>
+    <answer correct="true">*.bak</answer>
+    <answer correct="false">שגיאה</answer>
+    <answer correct="false">.bak</answer>
+    <explanation lang="he">glob שלא מתאים לשום דבר נשאר כטקסט המקורי. עם shopt -s nullglob הוא מתרחב לכלום.</explanation>
+  </question>
+  <question id="prog_bash_200" level="5">
+    <prompt lang="he">סקריפט נעצר עם Ctrl+C. איזה קוד יציאה ה-shell מדווח בדרך כלל?</prompt>
+    <answer correct="true">130</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">255</answer>
+    <explanation lang="he">תהליך שנהרג בגלל סיגנל מדווח 128 ועוד מספר הסיגנל. SIGINT הוא 2, ולכן הקוד הוא 130.</explanation>
+  </question>
+</question-bank>

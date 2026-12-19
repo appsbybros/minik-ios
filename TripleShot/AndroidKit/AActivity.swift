@@ -293,8 +293,32 @@ final class AConfiguration: CustomStringConvertible {
     /// The configuration of the app window. Updated by AActivityHost on size/orientation and trait changes.
     nonisolated(unsafe) static var current: AConfiguration = AConfiguration.makeFallback()
 
-    /// `AConfiguration.locales[0]` (DESIGN 2.7): the device locales of the current configuration.
+    /// `AConfiguration.locales[0]` (DESIGN 2.7): the device locales of the current configuration (or the context
+    /// locale, `contextLocale`).
     static var locales: ALocaleList { current.locales }
+
+    /// The locale the activities' contexts were given in place of the device's languages: Android b472e60's
+    /// AppLanguageContext.wrap (Configuration.setLocale + Context.createConfigurationContext in attachBaseContext).
+    /// Android gives each activity that context; iOS has one configuration for the whole app (AContextResources.shared),
+    /// so it is the app's from then on and every later configuration (a rotation, a trait change) keeps it. nil = the
+    /// device's languages.
+    nonisolated(unsafe) private(set) static var contextLocale: ALocale?
+
+    /// Gives the app's configuration `locale` as its only language (Configuration.setLocale), its layout direction
+    /// included; nil gives it the device's languages again.
+    static func setContextLocale(_ locale: ALocale?) {
+        contextLocale = locale
+        let c = current
+        current = AConfiguration(orientation: c.orientation, screenWidthDp: c.screenWidthDp, screenHeightDp: c.screenHeightDp,
+                                 smallestScreenWidthDp: c.smallestScreenWidthDp, densityDpi: c.densityDpi,
+                                 fontScale: c.fontScale, uiMode: c.uiMode, locales: contextLocales())
+    }
+
+    /// The configuration's languages: the context locale alone, else the device's.
+    private static func contextLocales() -> ALocaleList {
+        if let locale = contextLocale { return ALocaleList([locale]) }
+        return ALocaleList.getDefault()
+    }
 
     /// Builds the configuration of a window of `size` points (iOS points = Android dp).
     static func make(windowSize size: CGSize, screenSize: CGSize, scale: CGFloat, dark: Bool) -> AConfiguration {
@@ -305,7 +329,7 @@ final class AConfiguration: CustomStringConvertible {
         return AConfiguration(orientation: w <= h ? ORIENTATION_PORTRAIT : ORIENTATION_LANDSCAPE,
                               screenWidthDp: w, screenHeightDp: h, smallestScreenWidthDp: smallest,
                               densityDpi: Int((scale * 160).rounded()), fontScale: 1,
-                              uiMode: UI_MODE_TYPE_NORMAL | night, locales: ALocaleList.getDefault())
+                              uiMode: UI_MODE_TYPE_NORMAL | night, locales: contextLocales())
     }
 
     private static func makeFallback() -> AConfiguration {
@@ -1542,6 +1566,11 @@ class AActivity: UIViewController, AContext, ALifecycleOwner {
 
     // MARK: Android lifecycle (override points; call super)
 
+    /// ContextWrapper.attachBaseContext(newBase), called by Activity.attach before onCreate (`performCreate`). The
+    /// activity is its own context on iOS and the resources are the app's (AContextResources.shared), so the base keeps
+    /// nothing: an override acts through what it calls (Android b472e60: AppLanguageContext.wrap).
+    func attachBaseContext(_ newBase: AContext) {}
+
     /// Activity.onCreate. Super attaches the FragmentManager, inflates `contentLayoutId` and creates the fragments.
     func onCreate(_ savedInstanceState: ABundle?) {
         mCalled = true
@@ -1654,6 +1683,8 @@ class AActivity: UIViewController, AContext, ALifecycleOwner {
 
     func performCreate() {
         if isCreatedState { return }
+        // Activity.attach: the base context first.
+        attachBaseContext(self)
         mCalled = false
         onCreate(nil)
         checkSuper("onCreate")
@@ -2268,10 +2299,35 @@ final class KitDecorView: AFrameLayout {
         }
     }
 
-    /// A fraction as aapt2 stores it (TypedValue complex: 23-bit mantissa, radix 0p23) and complexToFloat reads it.
+    /// A fraction resource ("95%"; `value` is 0.95) as aapt2 compiles it and TypedValue.complexToFloat reads it back.
+    /// ResTable::stringToFloat parses the percent with strtof, multiplies it by the Float 1.0f / 100, stores
+    /// bits = (uint64_t)(f * (1 << 23) + .5f) with the radix that fits (0p23 below 1) as a 24-bit mantissa, and
+    /// complexToFloat returns mantissa / 2^(23 - shift). The percent is recovered first because 80 % is
+    /// 80f * 0.01f = 0.79999995 (mantissa 0x666666 in the APK), not the encoding of the Float nearest 0.8 (0x666667).
     static func complexFraction(_ value: Float) -> Float {
-        let bits = UInt64(value * Float(1 << 23) + 0.5)
-        let mantissa = bits & 0xFFFFFF
-        return Float(mantissa) / Float(1 << 23)
+        guard value.isFinite, value.magnitude < 1_000_000 else { return value }
+        // The percent as written in the XML (up to four decimals), then f *= scale in Float.
+        let percent = Float((Double(value) * 1_000_000).rounded() / 10_000)
+        var f = percent * (Float(1) / 100)
+        let neg = f < 0
+        if neg {
+            f = -f
+        }
+        let bits = UInt64(f * Float(1 << 23) + 0.5)
+        let shift: UInt64
+        if bits & 0x7F_FFFF == 0 {
+            shift = 23 // COMPLEX_RADIX_23p0: no fraction
+        } else if bits & 0xFFFF_FFFF_FF80_0000 == 0 {
+            shift = 0 // COMPLEX_RADIX_0p23
+        } else if bits & 0xFFFF_FFFF_8000_0000 == 0 {
+            shift = 8 // COMPLEX_RADIX_8p15
+        } else if bits & 0xFFFF_FF80_0000_0000 == 0 {
+            shift = 16 // COMPLEX_RADIX_16p7
+        } else {
+            shift = 23 // COMPLEX_RADIX_23p0
+        }
+        let mantissa = (bits >> shift) & 0xFF_FFFF
+        let result = Float(mantissa) / Float(UInt64(1) << (23 - shift))
+        return neg ? -result : result
     }
 }

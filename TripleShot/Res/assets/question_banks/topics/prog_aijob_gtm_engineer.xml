@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_aijob_gtm_engineer_001" level="1">
+    <prompt lang="he">מה פירוש GTM בתפקיד GTM Engineer?</prompt>
+    <answer correct="false">Global Task Manager</answer>
+    <answer correct="true">Go-to-Market</answer>
+    <answer correct="false">Graph Training Model</answer>
+    <answer correct="false">Guarded Test Mode</answer>
+    <explanation lang="he">Go-to-Market הוא הדרך שבה חברה מביאה מוצר ללקוחות: שיווק, מכירות והתהליכים שסביבם.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_002" level="1">
+    <prompt lang="he">אילו תחומים משלבים GTM Engineers עם הנדסה?</prompt>
+    <answer correct="true">שיווק ומכירות</answer>
+    <answer correct="false">פיזיקה וכימיה</answer>
+    <answer correct="false">תיקון חומרה</answer>
+    <answer correct="false">הנהלת חשבונות ומיסים</answer>
+    <explanation lang="he">GTM Engineers כותבים קוד ואוטומציות לשיווק ולמכירות, למשל כדי למצוא לידים ולנהל פניות ללקוחות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_003" level="1">
+    <prompt lang="he">מהי המטרה העיקרית בעבודה של GTM Engineer?</prompt>
+    <answer correct="false">פיתוח פיצ'רים בצד השרת של המוצר</answer>
+    <answer correct="false">עיצוב הלוגו והמיתוג של החברה</answer>
+    <answer correct="true">בניית מערכות שמייצרות pipeline</answer>
+    <answer correct="false">ניהול מערך השכר ומשאבי האנוש</answer>
+    <explanation lang="he">GTM Engineers בונים אוטומציות, זרימות נתונים וכלים שמגדילים את ה-pipeline וההכנסות בלי להגדיל את מספר העובדים באותו קצב.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_004" level="1">
+    <prompt lang="he">איזה סט כלים אופייני ביותר לעבודה היומיומית של GTM Engineer?</prompt>
+    <answer correct="false">Photoshop, Figma ו-Premiere Pro</answer>
+    <answer correct="false">Unity, Blender ו-Maya</answer>
+    <answer correct="false">QuickBooks, Excel ו-SAP</answer>
+    <answer correct="true">CRM, Clay, כלי sequencing ו-SQL</answer>
+    <explanation lang="he">GTM Engineers עובדים ב-CRM, בכלי העשרה כמו Clay, בכלי sequencing ובמחסן הנתונים, ומחברים ביניהם ב-API ובסקריפטים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_005" level="2">
+    <prompt lang="he">איזו חברה מספרת שמייסדיה טבעו את שם התפקיד GTM Engineer ב-2023?</prompt>
+    <answer correct="true">Clay</answer>
+    <answer correct="false">Salesforce</answer>
+    <answer correct="false">HubSpot</answer>
+    <answer correct="false">Zapier</answer>
+    <explanation lang="he">Clay, פלטפורמה להעשרת נתונים ולאוטומציה של GTM, מספרת שיצרה את התואר לתפקיד פנימי ב-2023.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_006" level="2">
+    <prompt lang="he">בהשוואה לתפקיד RevOps קלאסי, במה מתמקד GTM Engineer יותר מכול?</prompt>
+    <answer correct="false">בניהול ישיבת התחזית השבועית</answer>
+    <answer correct="false">באחריות על מפת הדרכים והתמחור</answer>
+    <answer correct="false">בסגירת עסקאות גדולות מול לקוחות</answer>
+    <answer correct="true">בבניית תהליכים אוטומטיים בקוד</answer>
+    <explanation lang="he">RevOps אחראי על תהליך ההכנסות, המערכות והדיווח. GTM Engineers בונים בעיקר מערכות אוטומטיות חדשות בקוד, ב-API וב-AI.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_007" level="2">
+    <prompt lang="he">מה עושים בעיקר מהנדסי מכירות (pre-sales)?</prompt>
+    <answer correct="false">בונים pipelines להעשרת לידים</answer>
+    <answer correct="true">מציגים דמו טכני ומריצים POC ללקוחות</answer>
+    <answer correct="false">מגדירים רשומות DNS של SPF ו-DKIM</answer>
+    <answer correct="false">כותבים דוחות SQL ודשבורדים לצוות ה-RevOps</answer>
+    <explanation lang="he">מהנדסי מכירות מלווים עסקאות: מציגים את המוצר, עונים על שאלות טכניות ומריצים POC עם לקוחות פוטנציאליים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_008" level="2">
+    <prompt lang="he">איזו משימה שייכת באופן קלאסי ל-Sales Operations?</prompt>
+    <answer correct="true">תכנון טריטוריות ויעדי מכירה</answer>
+    <answer correct="false">הצגת דמו חי של המוצר ללקוחות חדשים</answer>
+    <answer correct="false">כתיבת טקסטים למודעות של השקה</answer>
+    <answer correct="false">אימון מודל ה-ML של המוצר</answer>
+    <explanation lang="he">Sales Ops אחראי באופן מסורתי על טריטוריות, יעדים (quotas), תגמול וניהול ה-CRM של צוות המכירות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_009" level="2">
+    <prompt lang="he">אנשי SDR מבזבזים שעות על העתקה ידנית של פרטי לקוחות ל-CRM. מה סביר ש-GTM Engineer יעשה?</prompt>
+    <answer correct="false">יגייס עוד SDRs שיתחלקו בהעתקה</answer>
+    <answer correct="false">יבקש להפסיק לתעד לקוחות פוטנציאליים</answer>
+    <answer correct="true">יבנה העשרה אוטומטית שנכתבת ל-CRM</answer>
+    <answer correct="false">יקנה רישיון CRM ברמה גבוהה יותר</answer>
+    <explanation lang="he">אוטומציה של העשרת הנתונים וכתיבה ישירה ל-CRM משחררות את אנשי המכירות למכור ושומרות על נתונים עקביים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_010" level="3">
+    <prompt lang="he">איזה מדד מראה הכי טוב את ההשפעה העסקית של עבודת GTM Engineer?</prompt>
+    <answer correct="true">ה-pipeline האיכותי שהמערכות יוצרות</answer>
+    <answer correct="false">מספר ה-workflows שנבנו</answer>
+    <answer correct="false">מספר השורות שהועשרו בחודש</answer>
+    <answer correct="false">מספר שורות הקוד שהצוות כותב בכל שבוע</answer>
+    <explanation lang="he">workflows, שורות וקוד הם מדדי פעילות. לעסק חשובות תוצאות כמו pipeline איכותי והכנסות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_011" level="3">
+    <prompt lang="he">במערך outbound מבוסס AI שבו האדם "on the loop", מה עושים האנשים בעיקר?</prompt>
+    <answer correct="false">מאשרים ידנית כל מייל ומייל לפני שהוא נשלח</answer>
+    <answer correct="false">כותבים כל מייל בעצמם</answer>
+    <answer correct="true">עוקבים אחרי התוצאות ומתערבים בחריגים</answer>
+    <answer correct="false">מכבים את ה-AI אחרי שבוע</answer>
+    <explanation lang="he">"on the loop" פירושו שהמערכת פועלת לבד ואנשים מפקחים ומתערבים כשצריך. אישור של כל מייל הוא "in the loop".</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_012" level="4">
+    <prompt lang="he">מה המשמעות המעשית של להתייחס לאוטומציות GTM "כמו למוצר"?</prompt>
+    <answer correct="false">חיוב אנשי המכירות על כל workflow</answer>
+    <answer correct="true">ניהול גרסאות, בדיקות וניטור</answer>
+    <answer correct="false">שחרור שינויים מהר בלי שום בדיקה</answer>
+    <answer correct="false">כל איש מכירות בונה אוטומציות פרטיות</answer>
+    <explanation lang="he">תהליכים אוטומטיים נוגעים בהכנסות ובלקוחות, ולכן מקבלים ניהול גרסאות, בדיקות, ניטור ובעלים, כמו קוד ב-production.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_013" level="4">
+    <prompt lang="he">מהי העלות הנסתרת הגדולה ביותר של הרבה אוטומציות GTM שנבנו בבית?</prompt>
+    <answer correct="false">חשבון הענן על הרצת הסקריפטים</answer>
+    <answer correct="false">רישיונות לעורך הקוד</answer>
+    <answer correct="false">הדרכת אנשי מכירות לקרוא JSON</answer>
+    <answer correct="true">תחזוקה כשה-API והשדות משתנים</answer>
+    <explanation lang="he">ספקים משנים API, מנהלי מערכת משנים שדות ותהליכים זזים, ולכן workflows שנבנו בבית צריכים תחזוקה שוטפת ובעלים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_014" level="1">
+    <prompt lang="he">במכירות, מהו ה-pipeline?</prompt>
+    <answer correct="false">רשימת כל הלקוחות מהעבר</answer>
+    <answer correct="true">העסקאות הפתוחות בכל שלב מכירה</answer>
+    <answer correct="false">תקציב השיווק השנתי</answer>
+    <answer correct="false">כבל בין שני מרכזי נתונים</answer>
+    <explanation lang="he">ה-pipeline הוא אוסף ההזדמנויות הפתוחות, מחולקות לפי שלבים, שעשויות להפוך להכנסות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_015" level="1">
+    <prompt lang="he">מה פירוש הקיצור CAC?</prompt>
+    <answer correct="false">Customer Account Credit</answer>
+    <answer correct="false">Campaign Activity Count</answer>
+    <answer correct="true">Customer Acquisition Cost</answer>
+    <answer correct="false">Cost After Conversion</answer>
+    <explanation lang="he">CAC הוא העלות הממוצעת של השגת לקוח חדש אחד, בעיקר הוצאות שיווק ומכירות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_016" level="1">
+    <prompt lang="he">מהו שיעור ההמרה (conversion rate) בין שני שלבים במשפך?</prompt>
+    <answer correct="true">אחוז הרשומות שמגיעות לשלב הבא</answer>
+    <answer correct="false">מספר הלידים הכולל החודש</answer>
+    <answer correct="false">הכסף שהוצא על כל אחד מערוצי השיווק</answer>
+    <answer correct="false">הזמן שעסקה נמצאת בשלב אחד</answer>
+    <explanation lang="he">למשל, אם מ-200 MQLs יצאו 50 SQLs, שיעור ההמרה מ-MQL ל-SQL הוא 25%.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_017" level="2">
+    <prompt lang="he">מה מעריך מדד ה-LTV (ערך חיי לקוח)?</prompt>
+    <answer correct="false">את העלות של השגת לקוח חדש</answer>
+    <answer correct="false">את ההכנסה מהחשבונית הראשונה בלבד</answer>
+    <answer correct="false">כמה זמן החברה תתקיים</answer>
+    <answer correct="true">את הרווח הגולמי מלקוח לאורך זמן</answer>
+    <explanation lang="he">LTV מעריך את כל הרווח הגולמי שלקוח מביא לאורך הקשר, כדי שאפשר יהיה להשוות אותו ל-CAC.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_018" level="2">
+    <prompt lang="he">ברבעון הזה איש מכירות זכה ב-8 עסקאות והפסיד 24. מהו שיעור הזכייה (win rate)?</prompt>
+    <answer correct="false">33%</answer>
+    <answer correct="true">25%</answer>
+    <answer correct="false">8%</answer>
+    <answer correct="false">75%</answer>
+    <explanation lang="he">win rate = זכיות / (זכיות + הפסדים) = 8 / 32 = 25%. חלוקה של 8 ב-24 שוכחת את הזכיות במכנה.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_019" level="2">
+    <prompt lang="he">ברבעון שעבר הוציאו שיווק ומכירות 300,000 דולר וגייסו 60 לקוחות חדשים. מהו ה-CAC?</prompt>
+    <answer correct="true">5,000 דולר</answer>
+    <answer correct="false">500 דולר</answer>
+    <answer correct="false">50,000 דולר</answer>
+    <answer correct="false">18,000 דולר</answer>
+    <explanation lang="he">CAC = הוצאות שיווק ומכירות / לקוחות חדשים = 300,000 / 60 = 5,000 דולר ללקוח.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_020" level="2">
+    <prompt lang="he">לפי כלל אצבע מוכר ב-SaaS (David Skok), מהו יחס בריא בין LTV ל-CAC?</prompt>
+    <answer correct="false">1 ל-1</answer>
+    <answer correct="false">1 ל-3</answer>
+    <answer correct="true">3 ל-1 או יותר</answer>
+    <answer correct="false">פחות מ-1 ל-1</answer>
+    <explanation lang="he">ביחס של 3 ל-1 ומעלה כל לקוח מחזיר הרבה יותר ממה שעלה להשיג אותו. ביחס קרוב ל-1 ל-1 הצמיחה שורפת מזומנים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_021" level="2">
+    <prompt lang="he">מה ההבדל המקובל בין MQL ל-SQL?</prompt>
+    <answer correct="false">MQL כבר חתם על חוזה</answer>
+    <answer correct="true">צוות המכירות בדק ואישר את ה-SQL</answer>
+    <answer correct="false">SQL מגיע רק ממודעות ממומנות ברשתות</answer>
+    <answer correct="false">MQL הוא תמיד לקוח קיים</answer>
+    <explanation lang="he">שיווק מסמן MQL לפי כללי ניקוד. SQL הוא ליד שצוות המכירות בדק ואישר כהזדמנות אמיתית.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_022" level="3">
+    <prompt lang="he">ה-CAC הוא 6,000 דולר. לקוח משלם 1,000 דולר בחודש ברווח גולמי של 75%. מהי תקופת החזר ה-CAC?</prompt>
+    <answer correct="false">6 חודשים</answer>
+    <answer correct="false">4.5 חודשים</answer>
+    <answer correct="false">12 חודשים</answer>
+    <answer correct="true">8 חודשים</answer>
+    <explanation lang="he">החזר = CAC / (הכנסה חודשית × רווח גולמי) = 6,000 / 750 = 8 חודשים. התעלמות מהרווח הגולמי נותנת 6, אופטימי מדי.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_023" level="3">
+    <prompt lang="he">ARPA הוא 500 דולר בחודש, רווח גולמי 80% ונטישה חודשית 2%. מהו ה-LTV בנוסחה הפשוטה?</prompt>
+    <answer correct="true">20,000 דולר</answer>
+    <answer correct="false">25,000 דולר</answer>
+    <answer correct="false">10,000 דולר</answer>
+    <answer correct="false">8,000 דולר</answer>
+    <explanation lang="he">LTV = ARPA × רווח גולמי / נטישה = 500 × 0.8 / 0.02 = 20,000 דולר. בלי הרווח הגולמי יוצא 25,000.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_024" level="3">
+    <prompt lang="he">היעד הוא מיליון דולר, ובדרך כלל נסגרים כ-25% מערך ה-pipeline. כמה pipeline צריך?</prompt>
+    <answer correct="false">1.25 מיליון דולר</answer>
+    <answer correct="false">2.5 מיליון דולר</answer>
+    <answer correct="true">4 מיליון דולר</answer>
+    <answer correct="false">25 מיליון דולר</answer>
+    <explanation lang="he">pipeline נדרש = יעד / שיעור זכייה = מיליון / 0.25 = 4 מיליון דולר, כלומר כיסוי של פי 4.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_025" level="3">
+    <prompt lang="he">במפל הביקוש (demand waterfall) הקלאסי של SiriusDecisions, מהו סדר השלבים הנכון?</prompt>
+    <answer correct="false">MQL, Inquiry, SQL, SAL, Won</answer>
+    <answer correct="true">Inquiry, MQL, SAL, SQL, Won</answer>
+    <answer correct="false">Inquiry, SQL, MQL, SAL, Won</answer>
+    <answer correct="false">SAL, MQL, Inquiry, SQL, Won</answer>
+    <explanation lang="he">פנייה (Inquiry) הופכת ל-MQL, צוות המכירות מקבל אותה (SAL) ומאשר אותה כהזדמנות (SQL), ואז היא נסגרת כזכייה.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_026" level="3">
+    <prompt lang="he">מודל "עניבת הפרפר" (bow tie) של Winning by Design מרחיב את המשפך כך שיכלול גם מה?</prompt>
+    <answer correct="false">רק את החלק העליון של המשפך</answer>
+    <answer correct="false">את הוצאות הפרסום בכל ערוץ</answer>
+    <answer correct="false">גיוס וקליטה של אנשי מכירות</answer>
+    <answer correct="true">שימור והרחבה אחרי המכירה</answer>
+    <explanation lang="he">עניבת הפרפר מוסיפה צד שני אחרי המכירה: קליטה, אימוץ, חידוש והרחבה, שם ההכנסה החוזרת גדלה.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_027" level="4">
+    <prompt lang="he">ARR התחלתי: 10 מיליון דולר. הרחבות 2, צמצומים 0.5 ונטישה 1 (במיליונים). מהו ה-NRR?</prompt>
+    <answer correct="false">85%</answer>
+    <answer correct="false">125%</answer>
+    <answer correct="true">105%</answer>
+    <answer correct="false">95%</answer>
+    <explanation lang="he">NRR = (10 + 2 − 0.5 − 1) / 10 = 105%. ה-GRR לא כולל הרחבות, ולכן הוא 85% ולעולם לא עובר 100%.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_028" level="4">
+    <prompt lang="he">יש אנשי מכירות שמשאירים עסקאות מתות פתוחות במקום לסמן אותן closed-lost. מה קורה ל-win rate שלהם?</prompt>
+    <answer correct="true">הוא נראה גבוה ממה שהוא באמת</answer>
+    <answer correct="false">הוא נראה נמוך ממה שהוא באמת</answer>
+    <answer correct="false">הוא נשאר בדיוק אותו דבר</answer>
+    <answer correct="false">הוא יורד לאפס עד שהעסקאות נסגרות</answer>
+    <explanation lang="he">win rate = זכיות / (זכיות + הפסדים). הפסדים שלא נרשמים מקטינים את המכנה וגם מנפחים את ה-pipeline הפתוח.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_029" level="4">
+    <prompt lang="he">כיסוי ה-pipeline הוא פי 6 מהיעד, ובכל זאת הצוות מפספס את היעד שוב ושוב. מה הסיבה הסבירה?</prompt>
+    <answer correct="false">כיסוי גבוה כשלעצמו מוריד את שיעור הזכייה</answer>
+    <answer correct="false">ה-CRM מעגל את סכומי העסקאות כלפי מטה</answer>
+    <answer correct="true">הרבה מהעסקאות בו תקועות או לא אמיתיות</answer>
+    <answer correct="false">הנציגים מתעדים יותר מדי שיחות ומיילים</answer>
+    <explanation lang="he">כיסוי גדול לצד פספוס מעיד בדרך כלל על pipeline לא אמיתי: תאריכי סגירה ישנים, עסקאות לא מתאימות וסכומים מנופחים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_030" level="5">
+    <prompt lang="he">שיעור ההמרה מ-MQL ל-SQL החודש מחושב כ-SQLs החודש חלקי MQLs החודש. למה זה עלול להטעות?</prompt>
+    <answer correct="false">הוא מתעלם מלידים שהגיעו מאירועים</answer>
+    <answer correct="false">הוא סופר כל SQL פעמיים ביחס</answer>
+    <answer correct="false">ספירת ה-SQLs נעשית סופית רק אחרי שנה שלמה</answer>
+    <answer correct="true">המונה והמכנה הם לידים שונים</answer>
+    <explanation lang="he">חלק מה-SQLs של החודש הגיעו מ-MQLs של חודשים קודמים. שיעור לפי cohort עוקב אחרי אותם MQLs לאורך זמן ומונע את הערבוב.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_031" level="5">
+    <prompt lang="he">ה-CAC המשוקלל (blended) נראה בריא, אבל המודעות הממומנות מפסידות כסף. איך ה-blended CAC מסתיר את זה?</prompt>
+    <answer correct="false">blended CAC לא כולל משכורות</answer>
+    <answer correct="true">לקוחות אורגניים זולים מורידים את הממוצע</answer>
+    <answer correct="false">מודעות ממומנות אף פעם לא נכללות ב-CAC</answer>
+    <answer correct="false">הוא סופר רק הכנסות מ-upsell ומהרחבות</answer>
+    <explanation lang="he">blended CAC מחלק את כל ההוצאה בכל הלקוחות החדשים, ולכן לקוחות אורגניים מסתירים לקוחות ממומנים יקרים. בודקים CAC לפי ערוץ.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_032" level="1">
+    <prompt lang="he">מהו פרופיל הלקוח האידיאלי (ICP)?</prompt>
+    <answer correct="false">רשימה של פניות תמיכה פתוחות</answer>
+    <answer correct="false">תוכנית תמחור לצוותים קטנים</answer>
+    <answer correct="false">תמונת פרופיל לחשבון ב-CRM</answer>
+    <answer correct="true">תיאור החברות שהכי מתאימות לנו</answer>
+    <explanation lang="he">ה-ICP מתאר את סוג החברה שמפיקה הכי הרבה ערך מהמוצר ומביאה הכי הרבה ערך: תעשייה, גודל, צרכים ועוד.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_033" level="2">
+    <prompt lang="he">במה פרסונת קונה (buyer persona) שונה מ-ICP?</prompt>
+    <answer correct="true">פרסונה מתארת אדם, ICP מתאר חברה</answer>
+    <answer correct="false">אלה שני שמות לאותו דבר</answer>
+    <answer correct="false">פרסונה משמשת רק במכירות B2C</answer>
+    <answer correct="false">ICP מתאר איש קשר אחד ומסוים</answer>
+    <explanation lang="he">ה-ICP בוחר את החברות הנכונות. פרסונות מתארות את האנשים שבתוכן: התפקיד, המטרות והכאבים שלהם.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_034" level="2">
+    <prompt lang="he">מה מהבאים הוא נתון פירמוגרפי (firmographic)?</prompt>
+    <answer correct="false">התפקיד והבכירות של איש קשר</answer>
+    <answer correct="false">דפים שמבקר צפה בהם באתר</answer>
+    <answer correct="true">תעשייה, מספר עובדים והכנסות</answer>
+    <answer correct="false">כלי התוכנה שהחברה משתמשת בהם</answer>
+    <explanation lang="he">נתונים פירמוגרפיים מתארים את החברה עצמה. תפקיד הוא נתון של איש קשר, צפיות הן התנהגות וכלים הם טכנוגרפיה.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_035" level="2">
+    <prompt lang="he">מהו שיווק מבוסס לקוחות (ABM)?</prompt>
+    <answer correct="false">שליחת אותו מייל לכל הלידים</answer>
+    <answer correct="true">יחס לכל חשבון יעד נבחר כשוק בפני עצמו</answer>
+    <answer correct="false">חיוב לקוחות לפי גודל החשבון</answer>
+    <answer correct="false">שיווק רק ללקוחות קיימים שמשלמים</answer>
+    <explanation lang="he">ABM הופך את המשפך: קודם בוחרים את החשבונות, ואז מכוונים שיווק ומכירות מותאמים לאנשים שבהם.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_036" level="2">
+    <prompt lang="he">למה תוכניות ABM פונות לכמה אנשים בכל חשבון יעד?</prompt>
+    <answer correct="false">כלי מייל דורשים לפחות שלושה אנשי קשר</answer>
+    <answer correct="true">בעסקאות B2B מחליטה קבוצת אנשים</answer>
+    <answer correct="false">איש קשר אחד לחשבון שובר את ה-CRM</answer>
+    <answer correct="false">כך רשימת החשבונות נראית גדולה יותר</answer>
+    <explanation lang="he">בעסקאות B2B יש בדרך כלל קבוצת קנייה: משתמשים, בעלי תקציב, IT, אבטחת מידע ועוד. פנייה לאדם אחד בלבד מסוכנת.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_037" level="3">
+    <prompt lang="he">מאיזה מידע הכי כדאי להתחיל לבנות ICP ראשון?</prompt>
+    <answer correct="false">החברות הגדולות ביותר בשוק</answer>
+    <answer correct="false">לידים שפתחו הכי הרבה מיילים</answer>
+    <answer correct="false">לוגואים מהאתרים של המתחרים</answer>
+    <answer correct="true">הלקוחות הכי טובים שנסגרו ונשארו</answer>
+    <explanation lang="he">לקוחות שנסגרו מהר, נשארו וגדלו מראים מי באמת מפיק ערך. לוגואים גדולים ופתיחות מיילים לא מראים את זה.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_038" level="3">
+    <prompt lang="he">ABM מחולק לעיתים קרובות ל-one-to-one, one-to-few ו-one-to-many. מהו one-to-many?</prompt>
+    <answer correct="true">התאמה אישית קלה לחשבונות רבים</answer>
+    <answer correct="false">תוכניות מותאמות לקומץ חשבונות מפתח</answer>
+    <answer correct="false">קמפיין אחד לחשבון גדול אחד</answer>
+    <answer correct="false">מייל המוני לכל ליד במאגר</answer>
+    <explanation lang="he">one-to-many (או programmatic ABM) נעזר בטכנולוגיה כדי להתאים מסרים למאות חשבונות. one-to-one מותאם לגמרי לכל חשבון.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_039" level="3">
+    <prompt lang="he">איזה מדד מתאים ביותר לתוכנית ABM?</prompt>
+    <answer correct="false">מספר הלידים הכולל מכל המקורות</answer>
+    <answer correct="false">ביקורים באתר מכל המדינות</answer>
+    <answer correct="true">מעורבות ו-pipeline בחשבונות היעד</answer>
+    <answer correct="false">עלות ממוצעת לליד בכל הערוצים</answer>
+    <explanation lang="he">ABM מכוון לרשימה קבועה של חשבונות, ולכן מודדים בתוכה: מעורבות החשבונות, pipeline ועסקאות שנסגרו.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_040" level="4">
+    <prompt lang="he">למה גודל רשימת חשבונות ה-one-to-one ב-ABM צריך להתאים לקיבולת של צוות המכירות?</prompt>
+    <answer correct="false">רישיונות CRM מתומחרים לפי חשבון</answer>
+    <answer correct="false">רשימות קצרות פוגעות בהגעה לתיבת הדואר</answer>
+    <answer correct="false">רשימה גדולה יותר תמיד מורידה את ה-CAC</answer>
+    <answer correct="true">כל חשבון דורש זמן אמיתי של אנשים</answer>
+    <explanation lang="he">one-to-one פירושו מחקר, תוכן ופנייה מותאמים לכל חשבון. רשימה גדולה ממה שהצוות מסוגל לשרת הופכת לספאם.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_041" level="5">
+    <prompt lang="he">מודל ICP מדרג חשבונות לפי הדמיון ללקוחות הנוכחיים. איזו הטיה זה עלול ליצור?</prompt>
+    <answer correct="false">העדפה לחשבונות עם הנתונים החדשים ביותר</answer>
+    <answer correct="true">תקיעות בסגמנטים שכבר מוכרים להם</answer>
+    <answer correct="false">דירוג חברות קטנות מעל חברות גדולות</answer>
+    <answer correct="false">התעלמות מוחלטת מנתונים פירמוגרפיים</answer>
+    <explanation lang="he">מודלי lookalike לומדים מזכיות העבר, ולכן חוזרים על אותה התמקדות ועלולים לפספס סגמנטים חדשים שגם מתאימים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_042" level="1">
+    <prompt lang="he">מהי העשרת נתונים (data enrichment) ב-GTM?</prompt>
+    <answer correct="true">הוספת פרטים חסרים ממקורות אחרים</answer>
+    <answer correct="false">מחיקת רשומות ישנות מה-CRM</answer>
+    <answer correct="false">הצפנה של נתוני לקוחות באחסון</answer>
+    <answer correct="false">העברת הרשומות למסד נתונים גדול ומהיר יותר</answer>
+    <explanation lang="he">העשרה ממלאת שדות כמו תפקיד, גודל חברה או תעשייה מספקי נתונים, מאתרים וממקורות נוספים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_043" level="2">
+    <prompt lang="he">מה עושה העשרה במפל (waterfall enrichment)?</prompt>
+    <answer correct="false">שואלת את כל הספקים ומחשבת ממוצע</answer>
+    <answer correct="false">מעשירה נתונים רק פעם בשנה</answer>
+    <answer correct="true">פונה לספקים לפי סדר עד שאחד מוצא</answer>
+    <answer correct="false">שולחת נתונים מה-CRM למחסן הנתונים</answer>
+    <explanation lang="he">מפל פונה למקור אחד, ולבא אחריו רק אם צריך. כך הכיסוי עולה ולא משלמים על אותו חיפוש פעמיים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_044" level="2">
+    <prompt lang="he">מה מהבאים הוא נתון כוונת רכישה (intent) מצד ראשון (first-party)?</prompt>
+    <answer correct="false">זינוק בעניין בנושא באתרי תוכן</answer>
+    <answer correct="false">מודעות דרושים מלוחות משרות ציבוריים</answer>
+    <answer correct="false">קליקים על מודעות שראה סוחר נתונים</answer>
+    <answer correct="true">ביקורים בעמוד המחירים באתר שלכם</answer>
+    <explanation lang="he">נתוני צד ראשון מגיעים מהערוצים שלכם, כמו האתר והמוצר. נתונים מאתרי תוכן או מסוחרי נתונים הם צד שלישי.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_045" level="2">
+    <prompt lang="he">מעבר של champion מלקוח קודם לחברה חדשה. מה המהלך הקלאסי?</prompt>
+    <answer correct="true">ליצור קשר בחברה החדשה</answer>
+    <answer correct="false">למחוק את הרשומה מה-CRM</answer>
+    <answer correct="false">לחכות שנה לפני כל פנייה</answer>
+    <answer correct="false">לעדכן על כך את המעסיק הקודם</answer>
+    <explanation lang="he">החלפת עבודה היא signal חזק: מי שכבר השתמשו במוצר מכירים את הערך שלו ועשויים להביא אותו לחברה החדשה.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_046" level="2">
+    <prompt lang="he">למה צריך להעשיר מחדש מדי פעם רשומות ישנות ב-CRM?</prompt>
+    <answer correct="false">מערכות CRM מוחקות שדות אחרי שנה</answer>
+    <answer correct="true">אנשים מחליפים עבודה והנתונים מתיישנים</answer>
+    <answer correct="false">ספקי העשרה מחויבים לכך בחוק</answer>
+    <answer correct="false">מנועי חיפוש מדרגים רשומות טריות גבוה יותר</answer>
+    <explanation lang="he">נתוני אנשי קשר ב-B2B מתיישנים כשאנשים מחליפים תפקידים וחברות, ולכן מיילים חוזרים ותפקידים כבר לא נכונים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_047" level="3">
+    <prompt lang="he">מה מסמנים נתוני intent מצד שלישי, כמו Company Surge של Bombora?</prompt>
+    <answer correct="false">ביקורים באתר שלכם מחברה אחת</answer>
+    <answer correct="false">חברות שגייסו כסף לאחרונה</answer>
+    <answer correct="true">מחקר על נושא מעל הרמה הרגילה של החברה</answer>
+    <answer correct="false">אנשי קשר שענו למיילים שלכם</answer>
+    <explanation lang="he">הם משווים את צריכת התוכן של חברה בנושא מסוים ברשת של אתרי תוכן לרמה הרגילה שלה ומסמנים קפיצות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_048" level="3">
+    <prompt lang="he">למה זיהוי חברות לפי כתובת ה-IP של מבקרים באתר פחות אמין היום?</prompt>
+    <answer correct="false">דפדפנים חוסמים את כל כתובות ה-IP</answer>
+    <answer correct="false">איסוף נתוני IP אסור בכל מקום</answer>
+    <answer correct="false">חברות קונות IP ייחודי לכל ביקור</answer>
+    <answer correct="true">עבודה מהבית ו-VPN מסתירים רשתות משרד</answer>
+    <explanation lang="he">reverse IP lookup ממפה כתובת IP לרשת של חברה. חיבורים ביתיים, סלולריים ו-VPN מראים לרוב ספק אינטרנט במקום.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_049" level="3">
+    <prompt lang="he">כלי לאימות מיילים מסמן כתובת כ-catch-all. מה המשמעות?</prompt>
+    <answer correct="true">הדומיין מקבל כל כתובת, אז אין ודאות</answer>
+    <answer correct="false">הכתובת היא תיבת דואר פעילה ומאומתת</answer>
+    <answer correct="false">הכתובת שייכת למלכודת ספאם</answer>
+    <answer correct="false">תיבת הדואר מלאה ודוחה הודעות</answer>
+    <explanation lang="he">שרתי catch-all מקבלים דואר לכל כתובת בבדיקת ה-SMTP, ולכן כלי האימות לא יכול לדעת אם הכתובת הזאת קיימת.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_050" level="3">
+    <prompt lang="he">העשרה של רשימה עם 100,000 שורות אצל ספקים בתשלום יקרה. מהי הדרך ההגיונית ביותר לחסוך?</prompt>
+    <answer correct="false">להעשיר כל שורה אצל כל ספק</answer>
+    <answer correct="true">לסנן קודם רק מי שמתאים ל-ICP</answer>
+    <answer correct="false">לבחור את הספק הזול ביותר לכל השדות</answer>
+    <answer correct="false">להעשיר רק שורות שאין בהן מייל</answer>
+    <explanation lang="he">סינון זול לפי תעשייה, גודל או מדינה מוציא קודם שורות שלא תפנו אליהן, וכך החיפושים בתשלום מגיעים ליעדים אמיתיים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_051" level="3">
+    <prompt lang="he">למה מעשירים לידים נכנסים בזמן אמת, ברגע שהטופס נשלח?</prompt>
+    <answer correct="false">כי הספקים גובים פחות בלילה</answer>
+    <answer correct="false">כדי לא לשמור את הליד ב-CRM</answer>
+    <answer correct="true">כדי שהניקוד והניתוב ישתמשו בנתונים מיד</answer>
+    <answer correct="false">כדי שהטופס יוכל לבקש יותר שדות</answer>
+    <explanation lang="he">העשרה מיידית מאפשרת לנתב לנציג הנכון ולתת ציון תוך שניות, וגם לקצר את הטפסים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_052" level="4">
+    <prompt lang="he">סוכן LLM למחקר ברשת ממלא עמודה "משתמשים ב-Kubernetes?" עבור 5,000 חברות. איך כדאי לבדוק את אמינותו?</prompt>
+    <answer correct="false">לסמוך עליו, כי LLM קורא אתרים היטב</answer>
+    <answer correct="false">להריץ פעמיים ולשמור את התשובה הארוכה</answer>
+    <answer correct="false">לבקש מהסוכן לדרג את הביטחון של עצמו</answer>
+    <answer correct="true">לדרוש מקורות ולבדוק מדגם ידנית</answer>
+    <explanation lang="he">סוכנים עלולים לנחש. דרישה ל-URL כמקור ובדיקה של מדגם אקראי מול המקורות מראות את שיעור הטעויות האמיתי.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_053" level="5">
+    <prompt lang="he">שני ספקים לא מסכימים על מספר העובדים בחברה. מהו כלל טוב להחלטה איזה ערך לשמור?</prompt>
+    <answer correct="false">תמיד לשמור את המספר הגדול יותר</answer>
+    <answer correct="false">לחשב ממוצע של שני הערכים</answer>
+    <answer correct="true">לדרג מקורות לכל שדה ולשמור את המקור</answer>
+    <answer correct="false">לשמור את הערך שנכתב אחרון</answer>
+    <explanation lang="he">סדר עדיפות של מקורות לכל שדה, לפי דיוק שנמדד, יחד עם שדות של מקור ותאריך עדכון, הופך מיזוגים לצפויים וניתנים לבדיקה.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_054" level="1">
+    <prompt lang="he">לשם מה משתמשים במערכת CRM?</prompt>
+    <answer correct="false">לקמפל קוד של אפליקציות מובייל</answer>
+    <answer correct="true">למעקב אחרי לקוחות, אנשי קשר ועסקאות</answer>
+    <answer correct="false">לאחסון אתר האינטרנט של החברה</answer>
+    <answer correct="false">לניהול השרתים במרכז הנתונים של החברה</answer>
+    <explanation lang="he">CRM (ניהול קשרי לקוחות) הוא הרישום המשותף של חשבונות, אנשים, עסקאות ופעילויות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_055" level="1">
+    <prompt lang="he">ב-HubSpot, איזה אובייקט עוקב אחרי מכירה אפשרית שעוברת בין שלבים?</prompt>
+    <answer correct="true">Deal</answer>
+    <answer correct="false">Ticket</answer>
+    <answer correct="false">Contact</answer>
+    <answer correct="false">Company</answer>
+    <explanation lang="he">Deals ב-HubSpot עוברים בין שלבי pipeline. ב-Salesforce אותו רעיון נקרא Opportunity.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_056" level="1">
+    <prompt lang="he">ב-Salesforce, איזה אובייקט סטנדרטי מייצג חברה שמוכרים לה?</prompt>
+    <answer correct="false">Lead</answer>
+    <answer correct="false">Campaign</answer>
+    <answer correct="false">Case</answer>
+    <answer correct="true">Account</answer>
+    <explanation lang="he">Account הוא ארגון. אנשי קשר (Contacts) והזדמנויות מקושרים אליו, ו-Lead הוא אדם שעדיין לא עבר qualification.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_057" level="2">
+    <prompt lang="he">כשממירים Lead ב-Salesforce, מה אפשר ליצור ממנו?</prompt>
+    <answer correct="false">Case ו-Task להמשך טיפול</answer>
+    <answer correct="true">Account, Contact ובאופן אופציונלי Opportunity</answer>
+    <answer correct="false">Campaign עם Campaign Members</answer>
+    <answer correct="false">Quote וחוזה חתום</answer>
+    <explanation lang="he">ההמרה יוצרת Account ו-Contact או מתאימה אותו לקיימים, ויכולה ליצור Opportunity באותו צעד.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_058" level="2">
+    <prompt lang="he">ב-Salesforce, מה ההבדל המרכזי בין Lead ל-Contact?</prompt>
+    <answer correct="false">ל-Lead תמיד יש הזדמנות פתוחה</answer>
+    <answer correct="false">ל-Contact אסור שתהיה כתובת מייל</answer>
+    <answer correct="true">Contact מקושר ל-Account, ו-Lead לא</answer>
+    <answer correct="false">רק לאנשי מכירות מותר ליצור רשומות Lead</answer>
+    <explanation lang="he">Lead הוא רשומה עצמאית של אדם שעוד לא עבר qualification. בהמרה הוא הופך ל-Contact תחת Account.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_059" level="2">
+    <prompt lang="he">בשלבי ה-lifecycle המובנים של HubSpot, איזה שלב בא מיד אחרי Marketing Qualified Lead?</prompt>
+    <answer correct="true">Sales Qualified Lead</answer>
+    <answer correct="false">Opportunity</answer>
+    <answer correct="false">Marketing Accepted Lead</answer>
+    <answer correct="false">Product Qualified Lead</answer>
+    <explanation lang="he">הסדר המובנה: Subscriber, Lead, MQL, SQL, Opportunity, Customer, Evangelist, ובנוסף Other.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_060" level="2">
+    <prompt lang="he">כברירת מחדל, לפי מה HubSpot מזהה כפילויות של אנשי קשר?</prompt>
+    <answer correct="false">לפי השם הפרטי ושם המשפחה</answer>
+    <answer correct="false">לפי מספר הטלפון</answer>
+    <answer correct="false">לפי שם החברה</answer>
+    <answer correct="true">לפי כתובת המייל</answer>
+    <explanation lang="he">HubSpot מתאים אנשי קשר לפי מאפיין ה-Email (ובייבוא גם לפי Record ID), וחברות לפי הדומיין שלהן.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_061" level="3">
+    <prompt lang="he">ב-Salesforce, איך מקשרים כמה אנשי קשר להזדמנות אחת, לכל אחד עם תפקיד?</prompt>
+    <answer correct="false">Campaign Members</answer>
+    <answer correct="true">Opportunity Contact Roles</answer>
+    <answer correct="false">Account Contact Relationships</answer>
+    <answer correct="false">Lead Queues</answer>
+    <explanation lang="he">Opportunity Contact Roles מתעדים מי מעורבים בעסקה (מקבלי החלטות, משפיעים וכו'), וזה עוזר גם ל-attribution.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_062" level="3">
+    <prompt lang="he">מה קורה לרשומת Lead ב-Salesforce אחרי שממירים אותה?</prompt>
+    <answer correct="false">היא נמחקת מיד</answer>
+    <answer correct="false">היא הופכת לרשומת ה-Account</answer>
+    <answer correct="true">היא נשמרת, אך נעולה לצפייה ולעריכה רגילה</answer>
+    <answer correct="false">היא נפתחת מחדש בכל חודש כרשומת Lead חדשה</answer>
+    <explanation lang="he">Leads שהומרו נשמרים להיסטוריה, אבל מוסתרים ולקריאה בלבד, אלא אם יש למשתמש את ההרשאה View and Edit Converted Leads.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_063" level="4">
+    <prompt lang="he">חברות שנוצרות דרך ה-API של HubSpot לא עוברות זיהוי כפילויות לפי דומיין. מה כדאי שסנכרון יעשה?</prompt>
+    <answer correct="true">לחפש לפי דומיין, ואז לעדכן או ליצור</answer>
+    <answer correct="false">ליצור חברה חדשה בכל הרצה</answer>
+    <answer correct="false">למזג את כל החברות פעם בשנה</answer>
+    <answer correct="false">להשתמש בשם החברה כמפתח ההתאמה היחיד</answer>
+    <explanation lang="he">HubSpot מזהה כפילויות של חברות לפי דומיין, אבל לא חברות שנוצרו דרך ה-API, ולכן האינטגרציה צריכה לחפש לפני שהיא כותבת.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_064" level="3">
+    <prompt lang="he">איזה אובייקט ב-Salesforce מתעד שליד או איש קשר הם חלק מקמפיין?</prompt>
+    <answer correct="false">Campaign Influence</answer>
+    <answer correct="false">OpportunityLineItem</answer>
+    <answer correct="false">AccountContactRelation</answer>
+    <answer correct="true">CampaignMember</answer>
+    <explanation lang="he">CampaignMember מקשר Lead או Contact ל-Campaign ושומר סטטוס כמו Sent או Responded.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_065" level="4">
+    <prompt lang="he">איזה אובייקט ב-Salesforce מראה איך השלב, הסכום ותאריך הסגירה של הזדמנות השתנו לאורך זמן?</prompt>
+    <answer correct="false">OpportunityLineItem</answer>
+    <answer correct="false">OpportunityContactRole</answer>
+    <answer correct="true">OpportunityHistory</answer>
+    <answer correct="false">CampaignMember</answer>
+    <explanation lang="he">Salesforce כותב שורת OpportunityHistory בכל שינוי של Stage, Amount, Probability או Close Date. האובייקט לקריאה בלבד.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_066" level="5">
+    <prompt lang="he">workflow מנסה להחזיר איש קשר ב-HubSpot מ-Customer ל-Lead, ושום דבר לא משתנה. למה?</prompt>
+    <answer correct="true">עדכון אוטומטי מזיז את השלב רק קדימה</answer>
+    <answer correct="false">workflows לא יכולים לערוך שום מאפיין</answer>
+    <answer correct="false">Lead הוא לא שלב lifecycle מובנה</answer>
+    <answer correct="false">לקוחות ננעלים על ידי מערכת החיוב</answer>
+    <explanation lang="he">עדכוני lifecycle אוטומטיים זזים רק קדימה. כדי לחזור אחורה צריך קודם לנקות את הערך, ידנית או ב-workflow.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_067" level="4">
+    <prompt lang="he">ב-Salesforce, לכל ערך של שלב בהזדמנות (stage) ממופה כברירת מחדל מה?</prompt>
+    <answer correct="false">טריטוריית מכירות ויעד מכירות</answer>
+    <answer correct="true">קטגוריית תחזית והסתברות</answer>
+    <answer correct="false">קמפיין ומקור ליד</answer>
+    <answer correct="false">תהליך אישור ותור</answer>
+    <explanation lang="he">לכל שלב יש הסתברות ברירת מחדל וקטגוריית תחזית כמו Pipeline, Best Case או Commit, שמזינות את התחזיות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_068" level="4">
+    <prompt lang="he">תהליך לילי טוען חשבונות ממחסן נתונים ל-Salesforce. איך מונעים כפילויות בהרצות חוזרות?</prompt>
+    <answer correct="false">למחוק את כל החשבונות לפני כל הרצה</answer>
+    <answer correct="false">להכניס רשומות ולתקן כפילויות אחר כך</answer>
+    <answer correct="false">להתאים רק לפי השדה Account Name</answer>
+    <answer correct="true">לעשות upsert לפי שדה External ID</answer>
+    <explanation lang="he">upsert לפי External ID מעדכן את הרשומה עם המזהה הזה או יוצר אותה אם היא חסרה, כך שהרצה חוזרת לא יוצרת כפילויות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_069" level="5">
+    <prompt lang="he">למה יש צוותי B2B שמוותרים על Leads ב-Salesforce ויוצרים מיד Contacts תחת Accounts?</prompt>
+    <answer correct="false">Leads עולים תוספת ברישוי</answer>
+    <answer correct="true">כדי לקשר כל אדם לחשבון כבר מהיום הראשון</answer>
+    <answer correct="false">אי אפשר לתת ציון ל-Contacts או לנתב אותם</answer>
+    <answer correct="false">Leads לא יכולים להחזיק כתובת מייל</answer>
+    <explanation lang="he">Leads לא מקושרים לחשבון, וזה שובר תצוגות ABM וניתוב. מודל שמתחיל ב-Contacts מקשר אנשים לחשבונות מיד.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_070" level="5">
+    <prompt lang="he">יועץ חיצוני עובד עם שניים מחשבונות הלקוח שלכם. איזו יכולת של Salesforce ממדלת זאת בצורה נקייה?</prompt>
+    <answer correct="false">Person Accounts</answer>
+    <answer correct="false">Account Teams</answer>
+    <answer correct="true">Contacts to Multiple Accounts</answer>
+    <answer correct="false">Opportunity Splits</answer>
+    <explanation lang="he">Contacts to Multiple Accounts מוסיף קשרים עקיפים לחשבונות, כך ש-Contact אחד מקושר לכמה Accounts בלי כפילויות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_071" level="1">
+    <prompt lang="he">לשם מה צוותי GTM משתמשים בעיקר ב-Clay?</prompt>
+    <answer correct="true">בנייה והעשרה של רשימות לידים</answer>
+    <answer correct="false">אירוח שיחות וידאו מוקלטות עם קונים</answer>
+    <answer correct="false">שליחת חשבוניות ללקוחות</answer>
+    <answer correct="false">עיצוב דפי נחיתה</answer>
+    <explanation lang="he">Clay מושך נתונים מספקים רבים לטבלאות, מוסיף מחקר AI ושולח את התוצאות ל-CRM ולכלי sequencing.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_072" level="1">
+    <prompt lang="he">מהו API?</prompt>
+    <answer correct="false">סוג של אינדקס במסד נתונים</answer>
+    <answer correct="false">קובץ עיצוב שמתאר איך דף אינטרנט נראה</answer>
+    <answer correct="true">דרך מוגדרת לתוכנות לדבר זו עם זו</answer>
+    <answer correct="false">סורק וירוסים לשרתים</answer>
+    <explanation lang="he">API (ממשק תכנות יישומים) מאפשר למערכת אחת לבקש נתונים או פעולות ממערכת אחרת בפורמט מוסכם.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_073" level="1">
+    <prompt lang="he">מהו webhook?</prompt>
+    <answer correct="false">תוסף שחוסם מיילי ספאם</answer>
+    <answer correct="false">ייצוא מתוזמן של רשומות לקובץ CSV</answer>
+    <answer correct="false">דף התחברות לכלי מקוון</answer>
+    <answer correct="true">קריאה שמערכת שולחת כשקורה אירוע</answer>
+    <explanation lang="he">ב-webhook מערכת המקור דוחפת בקשת HTTP לכתובת שלכם ברגע שמשהו קורה, למשל מילוי טופס.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_074" level="2">
+    <prompt lang="he">קריאת API מחזירה סטטוס HTTP 429. מה זה אומר?</prompt>
+    <answer correct="false">המשאב לא נמצא</answer>
+    <answer correct="false">השרת קרס</answer>
+    <answer correct="true">יותר מדי בקשות: הגעתם למגבלת קצב</answer>
+    <answer correct="false">גוף הבקשה שנשלח הוא לא JSON תקין בכלל</answer>
+    <explanation lang="he">429 Too Many Requests אומר שהגעתם למגבלת קצב (rate limit). מחכים, לרוב לפי הכותרת Retry-After, ואז מנסים שוב.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_075" level="2">
+    <prompt lang="he">למה webhook עדיף לרוב על polling של API בכל דקה?</prompt>
+    <answer correct="false">webhooks אף פעם לא נכשלים</answer>
+    <answer correct="true">אירועים מגיעים מיד, בלי קריאות מבוזבזות</answer>
+    <answer correct="false">REST לא מאפשר polling</answer>
+    <answer correct="false">webhook לא צריך שום כתובת יעד כדי לקבל</answer>
+    <explanation lang="he">polling שואל שוב ושוב גם כשלא השתנה דבר ומנצל את מגבלת הקריאות. webhook שולח נתונים רק כשקורה אירוע.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_076" level="2">
+    <prompt lang="he">איפה כדאי לשמור מפתחות API שמשמשים workflows של GTM?</prompt>
+    <answer correct="true">במנהל סודות או במאגר credentials</answer>
+    <answer correct="false">בגיליון משותף שכל הצוות משתמש בו</answer>
+    <answer correct="false">בקוד של ה-workflow עצמו</answer>
+    <answer correct="false">בשדה ההערות ב-CRM</answer>
+    <explanation lang="he">מאגרי סודות מצפינים מפתחות, שולטים בגישה ומאפשרים להחליף אותם. מפתחות בגיליון, בהערות או בקוד דולפים בקלות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_077" level="2">
+    <prompt lang="he">מהי סיבה מרכזית לבחור ב-n8n במקום Zapier?</prompt>
+    <answer correct="false">הוא כולל נתוני העשרה בחינם</answer>
+    <answer correct="false">הוא מובנה בתוך Salesforce</answer>
+    <answer correct="false">הוא רץ רק בתוך הדפדפן</answer>
+    <answer correct="true">אפשר להריץ אותו על שרתים משלכם</answer>
+    <explanation lang="he">n8n מופץ ברישיון fair-code (Sustainable Use License) ואפשר להריץ אותו על שרתים משלכם, מה שעוזר בשליטה בנתונים ובעלויות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_078" level="3">
+    <prompt lang="he">ב-Zapier, מה נספר כ-task לצורך חיוב?</prompt>
+    <answer correct="false">כל פעם שה-trigger בודק אם יש נתונים חדשים</answer>
+    <answer correct="true">כל צעד action שרץ בהצלחה</answer>
+    <answer correct="false">כל צעד filter שעוצר הרצה של Zap</answer>
+    <answer correct="false">כל Zap שמופעל בחשבון</answer>
+    <explanation lang="he">Zapier סופר task בכל פעם שצעד action מצליח. triggers, filters וחלק מהכלים המובנים לא נספרים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_079" level="3">
+    <prompt lang="he">סנכרון מקבל שוב ושוב שגיאות 429 מ-API של CRM. מהי הדרך הטובה ביותר לטפל בהן?</prompt>
+    <answer correct="false">לנסות שוב מיד בלולאה צפופה</answer>
+    <answer correct="false">לעבור למפתח API חדש בכל פעם</answer>
+    <answer correct="false">לוותר על הרשומות שנכשלו ולהמשיך</answer>
+    <answer correct="true">backoff אקספוננציאלי עם jitter</answer>
+    <explanation lang="he">המתנה ארוכה יותר אחרי כל כישלון, עם רכיב אקראי (jitter), נותנת למגבלה להתאפס ומונעת מהרבה workers לנסות שוב יחד.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_080" level="3">
+    <prompt lang="he">למה מקבל webhook צריך לאמת את החתימה של הבקשה?</prompt>
+    <answer correct="true">כדי לוודא שהשולח האמיתי שלח אותה</answer>
+    <answer correct="false">כדי לדחוס את המטען כך שייטען מהר יותר</answer>
+    <answer correct="false">כדי להאיץ את פענוח ה-JSON</answer>
+    <answer correct="false">כדי לתרגם את האירוע לאנגלית</answer>
+    <explanation lang="he">השולח חותם על גוף הבקשה בסוד משותף (לרוב HMAC). בדיקת החתימה חוסמת קריאות מזויפות או כאלה ששונו בדרך.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_081" level="3">
+    <prompt lang="he">גם ה-CRM וגם כלי התמיכה יכולים לערוך את הטלפון של איש קשר. מה מונע התנגשויות בסנכרון?</prompt>
+    <answer correct="false">לתת לכל מערכת לדרוס את השנייה בחופשיות</answer>
+    <answer correct="false">לסנכרן את השדה רק פעם בשנה</answer>
+    <answer correct="true">לקבוע מערכת אחת כמקור האמת לשדה</answer>
+    <answer correct="false">לשמור את הטלפון בשתיהן כטקסט</answer>
+    <explanation lang="he">כשמערכת אחת היא הבעלים של כל שדה, הסנכרון יודע לאן הנתונים זורמים ושני כלים לא מבטלים זה את זה.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_082" level="3">
+    <prompt lang="he">מה עושה reverse ETL?</prompt>
+    <answer correct="false">טוען נתונים גולמיים מאפליקציות למחסן</answer>
+    <answer correct="true">דוחף נתונים מהמחסן לכלים כמו CRM</answer>
+    <answer correct="false">מוחק שורות ישנות ממחסן הנתונים</answer>
+    <answer correct="false">ממיר שאילתות SQL לקוד Python</answer>
+    <explanation lang="he">ETL רגיל מכניס נתונים למחסן. reverse ETL שולח נתונים מעובדים, כמו ציונים, בחזרה ל-CRM ולכלי המכירות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_083" level="4">
+    <prompt lang="he">CRM עלול לשלוח את אותו אירוע webhook יותר מפעם אחת. מה כדאי שהמקבל יעשה?</prompt>
+    <answer correct="false">לדחות כל אירוע שאין לו ניסיון חוזר</answer>
+    <answer correct="false">לבקש מספק ה-CRM להפסיק לשלוח כפילויות</answer>
+    <answer correct="true">לעבד באופן idempotent, עם סינון לפי event ID</answer>
+    <answer correct="false">לטפל בכל משלוח כאירוע חדש</answer>
+    <explanation lang="he">רוב ה-webhooks נשלחים at-least-once. שמירת מזהי אירועים שטופלו וכתיבה idempotent מונעות כפילויות מניסיונות חוזרים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_084" level="4">
+    <prompt lang="he">handler של webhook מעשיר כל ליד לפני שהוא עונה, והשולח מגיע ל-timeout ושולח שוב. מה הפתרון הטוב?</prompt>
+    <answer correct="true">לענות 2xx מיד ולעבד מתוך תור</answer>
+    <answer correct="false">לבקש מהשולח להגדיל את ה-timeout שלו</answer>
+    <answer correct="false">להעשיר פחות שדות לכל ליד</answer>
+    <answer correct="false">להחזיר שגיאה כדי שיפסיק לנסות</answer>
+    <explanation lang="he">מאשרים קבלה מהר ומבצעים את העבודה האיטית ברקע. שולחים מנסים שוב כשאין 2xx מהיר, וזה יוצר כפילויות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_085" level="4">
+    <prompt lang="he">צריך לטעון שני מיליון רשומות ל-Salesforce. איזה API מתאים ביותר?</prompt>
+    <answer correct="false">REST API, רשומה אחת בכל קריאה</answer>
+    <answer correct="false">Streaming API</answer>
+    <answer correct="false">Metadata API</answer>
+    <answer correct="true">Bulk API 2.0</answer>
+    <explanation lang="he">Bulk API 2.0 מעבד כמויות גדולות של נתונים באופן אסינכרוני ובקבוצות, ומשתמש בהרבה פחות קריאות מ-REST רשומה-רשומה.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_086" level="4">
+    <prompt lang="he">חלק מאירועי הסנכרון נכשלים גם אחרי כל הניסיונות החוזרים. מהו הנוהג הנכון?</prompt>
+    <answer correct="false">לנסות שוב לנצח עד שיצליחו</answer>
+    <answer correct="true">להעביר ל-dead-letter queue ולהתריע</answer>
+    <answer correct="false">למחוק אותם כדי שהתור יישאר נקי</answer>
+    <answer correct="false">לא לתעד אותם כדי שהדשבורד יישאר ירוק</answer>
+    <explanation lang="he">dead-letter queue שומר אירועים שנכשלו לבדיקה ולהרצה חוזרת, וההתראה מוודאת שמישהו מטפל בהם.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_087" level="5">
+    <prompt lang="he">סנכרון דו-כיווני בין CRM לכלי sequencing מעדכן את אותן רשומות הלוך ושוב בלי סוף. מהו הפתרון הנפוץ?</prompt>
+    <answer correct="false">להריץ את הסנכרון רק בסופי שבוע</answer>
+    <answer correct="false">לכבות את מעקב היסטוריית השדות</answer>
+    <answer correct="false">להוסיף השהיה ארוכה יותר בין כל מחזור</answer>
+    <answer correct="true">להתעלם משינויים שעשה משתמש הסנכרון עצמו</answer>
+    <explanation lang="he">כל כתיבה יוצרת אירוע שינוי בצד השני. התעלמות משינויים של משתמש האינטגרציה, או מערכים שלא השתנו, שוברת את הלולאה.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_088" level="5">
+    <prompt lang="he">למה דפדוף עם cursor בטוח יותר מדפדוף עם offset כשרשומות משתנות בזמן ייצוא?</prompt>
+    <answer correct="true">רשומות שנוספו באמצע לא מזיזות את הדפים</answer>
+    <answer correct="false">cursor גורם לכל דף להחזיר הרבה יותר שורות</answer>
+    <answer correct="false">REST API לא מאפשר שימוש ב-offset</answer>
+    <answer correct="false">דפים עם cursor תמיד נשמרים ב-CDN</answer>
+    <explanation lang="he">עם offset, שורה שנוספה או נמחקה קודם מזיזה את הדפים הבאים, ושורות מדולגות או חוזרות. cursor ממשיך מהפריט האחרון.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_089" level="5">
+    <prompt lang="he">סנכרון אינקרמנטלי קורא שורות עם modified_at &gt; last_run, אבל חלק מהעדכונים מתפספסים. למה?</prompt>
+    <answer correct="false">ה-CRM שומר חותמות זמן ב-UTC</answer>
+    <answer correct="false">יש יותר מדי עמודות בכל שורה</answer>
+    <answer correct="true">commit מאוחר מקבל זמן שלפני last_run</answer>
+    <answer correct="false">הסנכרון רץ יותר מפעם אחת בכל שעה</answer>
+    <explanation lang="he">שורה יכולה להיכנס (commit) אחרי ההרצה עם חותמת זמן מוקדמת. קריאה חוזרת של חלון חופף קטן וסינון כפילויות תופסים אותה.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_090" level="5">
+    <prompt lang="he">אירועי webhook יכולים להגיע שלא לפי הסדר. איך נמנעים מדריסת נתונים חדשים בנתונים ישנים?</prompt>
+    <answer correct="false">לעבד אירועים לפי סדר ההגעה</answer>
+    <answer correct="true">להשוות גרסה או חותמת זמן לפני כתיבה</answer>
+    <answer correct="false">להמתין כמה שניות לפני כל כתיבה</answer>
+    <answer correct="false">לבקש מהשולח להבטיח משלוח לפי הסדר</answer>
+    <explanation lang="he">שומרים עם כל רשומה את הגרסה או זמן העדכון מהמקור, ומדלגים על כל אירוע ישן יותר ממה שכבר קיים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_091" level="1">
+    <prompt lang="he">ב-CRM, מהי רשומה כפולה?</prompt>
+    <answer correct="false">רשומה עם שדה מייל ריק</answer>
+    <answer correct="false">עותק גיבוי לשחזור מאסון</answer>
+    <answer correct="true">שתי רשומות לאותו אדם או לאותה חברה</answer>
+    <answer correct="false">רשומה ששני משתמשים ערכו באותו יום</answer>
+    <explanation lang="he">כפילויות מפצלות את ההיסטוריה בין רשומות, ולכן אנשי מכירות רואים חצי תמונה ועלולים לפנות לאותו אדם פעמיים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_092" level="1">
+    <prompt lang="he">למה רשומות כפולות פוגעות בצוותי מכירות?</prompt>
+    <answer correct="true">שני נציגים עלולים לפנות לאותו קונה</answer>
+    <answer correct="false">הן גורמות ל-CRM לטעון דפים מהר יותר</answer>
+    <answer correct="false">הן מעלות את ה-win rate בטעות</answer>
+    <answer correct="false">הן מונעות שליחת מיילים</answer>
+    <explanation lang="he">כפילויות גורמות לפניות כפולות, למריבות על בעלות ולדוחות שגויים, ופוגעות באמון ב-CRM.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_093" level="2">
+    <prompt lang="he">לפני התאמת אנשי קשר לפי מייל, איך כדאי לנרמל את הכתובות?</prompt>
+    <answer correct="false">להסיר את סימן ה-@ ואת הדומיין</answer>
+    <answer correct="false">להמיר את כולן לאותיות גדולות</answer>
+    <answer correct="false">להחליף כל נקודה במקף</answer>
+    <answer correct="true">להסיר רווחים ולהמיר לאותיות קטנות</answer>
+    <explanation lang="he">רווחים מיותרים ואותיות גדולות וקטנות גורמים לאותה כתובת להיראות שונה. הסרת רווחים והמרה לאותיות קטנות מאפשרות התאמה מדויקת.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_094" level="2">
+    <prompt lang="he">למה כדאי להשתמש ב-picklist לשדה Country במקום טקסט חופשי?</prompt>
+    <answer correct="false">picklist תופס פחות מקום באחסון</answer>
+    <answer correct="true">הערכים נשארים עקביים לניתוב</answer>
+    <answer correct="false">אי אפשר לייצא טקסט חופשי ל-CSV</answer>
+    <answer correct="false">picklist מסתיר את השדה מאנשי המכירות</answer>
+    <explanation lang="he">טקסט חופשי מייצר "USA", "U.S." ו-"United States". ערכים אחידים שומרים על ניתוב טריטוריות ודוחות נכונים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_095" level="3">
+    <prompt lang="he">למה לא כדאי להתאים לידים לחשבונות לפי הדומיין gmail.com?</prompt>
+    <answer correct="false">Gmail חוסם את כל האינטגרציות עם CRM</answer>
+    <answer correct="false">דומיינים של Gmail משתנים כל שנה</answer>
+    <answer correct="true">הרבה אנשים לא קשורים חולקים את הדומיין</answer>
+    <answer correct="false">Google היא הבעלים של כל החשבונות האלה</answer>
+    <explanation lang="he">דומיינים של מייל חינמי לא מעידים על המעסיק, ולכן התאמה לפיהם תאחד זרים לחשבון אחד.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_096" level="3">
+    <prompt lang="he">"Acme Inc." ו-"ACME, Incorporated" הן אותה חברה. איזו שיטת התאמה תתפוס את זה?</prompt>
+    <answer correct="true">נרמול השמות ואז התאמה עמומה (fuzzy)</answer>
+    <answer correct="false">התאמה מדויקת לשם הגולמי של החברה</answer>
+    <answer correct="false">התאמה לפי מזהה הרשומה ב-CRM בלבד</answer>
+    <answer correct="false">התאמה לפי תאריך היצירה</answer>
+    <explanation lang="he">מסירים אותיות גדולות, פיסוק וסיומות כמו Inc. או Ltd, ואז משתמשים בציון דמיון (למשל Jaro-Winkler) עם סף.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_097" level="3">
+    <prompt lang="he">שמות תפקידים משתנים: "Head of RevOps", "GTM Ops Lead", "VP Revenue Ops". איך הופכים אותם לשמישים?</prompt>
+    <answer correct="false">למחוק תפקידים שאינם סטנדרטיים</answer>
+    <answer correct="false">להשאיר אותם כטקסט חופשי בלבד</answer>
+    <answer correct="false">להשתמש בתפקיד הארוך ביותר שנמצא בחשבון</answer>
+    <answer correct="true">למפות כל אחד לתחום ולדרג בכירות</answer>
+    <explanation lang="he">נרמול תפקידים לשדות כמו Function = RevOps ו-Seniority = VP הופך פרסונות, ניקוד וניתוב לאמינים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_098" level="4">
+    <prompt lang="he">במיזוג רשומות כפולות, מהם כללי survivorship?</prompt>
+    <answer correct="false">כללים למחיקת הרשומה הישנה</answer>
+    <answer correct="true">כללים לאיזה ערך גובר בכל שדה</answer>
+    <answer correct="false">כללים למי מותר לצפות ברשומות ממוזגות</answer>
+    <answer correct="false">כללים לכמה זמן שומרים גיבויים</answer>
+    <explanation lang="he">survivorship קובע איזה ערך נשאר בכל שדה, למשל הטלפון העדכני ביותר, הבעלים מה-CRM והתעשייה מהמקור האמין.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_099" level="4">
+    <prompt lang="he">בניהול כפילויות ב-Salesforce, matching rule מוצא כפילויות. מה עושה duplicate rule?</prompt>
+    <answer correct="false">ממזג כל התאמה באופן אוטומטי</answer>
+    <answer correct="false">מוחק את הרשומה החדשה ביותר</answer>
+    <answer correct="true">מחליט אם לאפשר עם התראה או לחסום</answer>
+    <answer correct="false">שולח את הכפילויות לספק נתונים חיצוני</answer>
+    <explanation lang="he">matching rules מגדירים מה נחשב כפילות. duplicate rules מחליטים מה קורה כשמשתמש שומר כפילות: התראה, דיווח או חסימה.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_100" level="4">
+    <prompt lang="he">כשממזגים חשבונות כפולים ב-Salesforce, מה קורה לרשומות הקשורות אליהם?</prompt>
+    <answer correct="true">הן עוברות לרשומת ה-master שנשארת</answer>
+    <answer correct="false">הן נמחקות יחד עם הרשומה שהפסידה</answer>
+    <answer correct="false">הן מוסתרות עד שמנהל מערכת משחזר אותן</answer>
+    <answer correct="false">הן משוכפלות, כך ששתי הגרסאות נשארות</answer>
+    <explanation lang="he">Salesforce שומר רשומת master אחת ומעביר אליה רשומות קשורות כמו אנשי קשר, הזדמנויות ופעילויות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_101" level="1">
+    <prompt lang="he">מהו ניקוד לידים (lead scoring)?</prompt>
+    <answer correct="false">דירוג נציגים לפי איכות השיחות</answer>
+    <answer correct="true">דירוג לידים לפי הסיכוי שיקנו</answer>
+    <answer correct="false">ספירת הלידים שהגיעו היום</answer>
+    <answer correct="false">דירוג מודעות לפי שיעור ההקלקה</answer>
+    <explanation lang="he">הציון משלב התאמה והתנהגות, כדי שהמכירות יתמקדו בלידים שהכי סביר שיהפכו ללקוחות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_102" level="1">
+    <prompt lang="he">מה עושה ניתוב לידים בשיטת round-robin?</prompt>
+    <answer correct="false">שולח כל ליד לנציג המצטיין</answer>
+    <answer correct="false">מחזיק לידים עד סוף השבוע</answer>
+    <answer correct="false">נותן לנציגים לבחור לידים שהם אוהבים</answer>
+    <answer correct="true">מחלק לידים לנציגים לפי התור</answer>
+    <explanation lang="he">round-robin עובר בסבב על קבוצת נציגים, כך שכל אחד מקבל את הליד הבא לפי הסדר והעבודה מתחלקת שווה.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_103" level="2">
+    <prompt lang="he">ציוני לידים משלבים לרוב התאמה (fit) ומעורבות (engagement). מה מהבאים הוא סימן למעורבות?</prompt>
+    <answer correct="false">בחברה יש 500 עובדים</answer>
+    <answer correct="false">איש הקשר הוא VP Sales</answer>
+    <answer correct="true">איש הקשר השתתף בוובינר על המוצר</answer>
+    <answer correct="false">החברה פועלת בתחום הפינטק</answer>
+    <explanation lang="he">מעורבות היא מה שהאדם עושה, כמו וובינרים, ביקורים באתר או תשובות. גודל, תפקיד ותעשייה הם התאמה.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_104" level="2">
+    <prompt lang="he">איזו התנהגות מקבלת לעיתים קרובות ניקוד שלילי בציון לידים ב-B2B?</prompt>
+    <answer correct="true">ביקורים חוזרים בדף הדרושים</answer>
+    <answer correct="false">בקשת דמו מחשבון יעד</answer>
+    <answer correct="false">פתיחת עמוד המחירים פעמיים</answer>
+    <answer correct="false">תשובה למייל ממכירות</answer>
+    <explanation lang="he">ביקורים בעמוד הדרושים מעידים בדרך כלל על מחפשי עבודה, לא על קונים. מתחרים וסטודנטים הם עוד דוגמאות נפוצות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_105" level="3">
+    <prompt lang="he">למה מודלים רבים לניקוד מורידים בהדרגה נקודות מעורבות עם הזמן (decay)?</prompt>
+    <answer correct="false">כדי לשמור על מסד ה-CRM קטן</answer>
+    <answer correct="true">פעילות ישנה לא מעידה על עניין עכשיו</answer>
+    <answer correct="false">כי נציגים מעדיפים ציונים נמוכים</answer>
+    <answer correct="false">כדי שכל ליד יגיע ל-MQL מהר יותר</answer>
+    <explanation lang="he">וובינר מלפני חצי שנה שווה פחות מביקור בעמוד המחירים היום. decay שומר על קשר בין הציון לכוונה הנוכחית.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_106" level="3">
+    <prompt lang="he">איך בודקים שמודל ניקוד לידים באמת עובד?</prompt>
+    <answer correct="false">שואלים נציגים אם הם אוהבים את הציונים</answer>
+    <answer correct="false">בודקים שרוב הלידים מקבלים ציון גבוה</answer>
+    <answer correct="false">מוודאים שהמודל משתמש בהרבה שדות</answer>
+    <answer correct="true">משווים המרה בין טווחי ציונים</answer>
+    <explanation lang="he">ציון טוב מראה המרה גבוהה בבירור להזדמנויות ולהכנסות בטווחים העליונים לעומת התחתונים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_107" level="3">
+    <prompt lang="he">ליד חדש עובד בחברה שכבר שייכת כחשבון לנציג מסוים. מהו כלל הניתוב המקובל?</prompt>
+    <answer correct="false">לשלוח לנציג הבא בסבב ה-round-robin</answer>
+    <answer correct="false">להחזיק אותו עד סוף הרבעון</answer>
+    <answer correct="true">לנתב לבעלים של החשבון</answer>
+    <answer correct="false">לשלוח למי שיענה ראשון</answer>
+    <explanation lang="he">ניתוב מבוסס חשבון שומר על בעלים אחד לכל חשבון, כך שהנציג שמכיר את החשבון מטפל בכל אדם חדש ממנו.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_108" level="3">
+    <prompt lang="he">מה מצא המחקר של HBR מ-2011, "The Short Life of Online Sales Leads", לגבי זמן התגובה?</prompt>
+    <answer correct="true">פנייה תוך שעה שיפרה מאוד את ה-qualification</answer>
+    <answer correct="false">לזמן התגובה לא הייתה השפעה ממשית על התוצאות</answer>
+    <answer correct="false">המתנה של יום שיפרה את ה-qualification</answer>
+    <answer correct="false">מייל עבד טוב יותר מכל שיחת טלפון</answer>
+    <explanation lang="he">חברות שניסו ליצור קשר עם לידים מהאתר תוך שעה הצליחו לעשות להם qualification הרבה יותר מאלה שחיכו יותר.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_109" level="4">
+    <prompt lang="he">למה כדאי לשמור התאמה ומעורבות כשני ציונים נפרדים ולא כסכום אחד?</prompt>
+    <answer correct="false">ציון כולל אחד שובר את רוב מערכות ה-CRM</answer>
+    <answer correct="true">ליד מתאים אך שקט צריך מהלך אחר</answer>
+    <answer correct="false">GDPR מחייב שני ציונים נפרדים</answer>
+    <answer correct="false">אי אפשר לשמור מעורבות כמספר</answer>
+    <explanation lang="he">התאמה גבוהה ומעורבות נמוכה מתאימות ל-nurturing או ל-outbound. מעורבות גבוהה בלי התאמה יכולה להיות סטודנט. מספר אחד מסתיר זאת.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_110" level="4">
+    <prompt lang="he">למה צוותי Salesforce צריכים כלים או לוגיקה להתאמת לידים לחשבונות (lead-to-account)?</prompt>
+    <answer correct="false">Lead לא יכול לשמור שם חברה</answer>
+    <answer correct="false">חשבונות נמחקים בכל רבעון</answer>
+    <answer correct="false">ההתאמה מוזילה את קריאות ה-API</answer>
+    <answer correct="true">Leads לא מקושרים ל-Accounts מטבעם</answer>
+    <explanation lang="he">ל-Lead יש שדה טקסט Company אבל אין קישור ל-Account, ולכן ניתוב ו-ABM צריכים לוגיקה שתמצא לאיזה חשבון הוא שייך.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_111" level="4">
+    <prompt lang="he">השיווק מוריד את סף הציון ל-MQL. מה קורה בדרך כלל?</prompt>
+    <answer correct="true">יותר MQLs, אבל פחות המרה ל-SQL</answer>
+    <answer correct="false">פחות MQLs, אבל win rate גבוה בהרבה</answer>
+    <answer correct="false">אותם MQLs, רק מוקדם יותר</answer>
+    <answer correct="false">מחזורי המכירה מתקצרים בסך הכול</answer>
+    <explanation lang="he">סף נמוך מכניס לידים חלשים יותר: הכמות עולה, אבל חלק קטן יותר מהם מתקבל ומאושר בידי המכירות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_112" level="5">
+    <prompt lang="he">מודל חיזוי לניקוד לידים מגיע לדיוק של 99%. אחד הקלטים הוא "נקבעה פגישה". מה הבעיה?</prompt>
+    <answer correct="false">המודל צריך הרבה יותר מאפיינים</answer>
+    <answer correct="false">99% זה רגיל במודלי ניקוד לידים</answer>
+    <answer correct="true">target leakage: הקלט חושף את התוצאה</answer>
+    <answer correct="false">מאגר האימון היה קטן מדי</answer>
+    <explanation lang="he">שדה שמתמלא רק אחרי התוצאה מאפשר למודל "לרמות" באימון ולהיכשל בשימוש אמיתי, כשהשדה עדיין ריק.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_113" level="1">
+    <prompt lang="he">בפניות יזומות למכירה, מהו sequence (או cadence)?</prompt>
+    <answer correct="false">שיחה קרה אחת ללקוח פוטנציאלי</answer>
+    <answer correct="false">רשימה של לקוחות שנסגרו</answer>
+    <answer correct="false">דוח של ה-pipeline בחודש שעבר</answer>
+    <answer correct="true">סדרה מתוכננת של פניות לאורך זמן</answer>
+    <explanation lang="he">sequence מתזמן מיילים, שיחות וצעדים נוספים לאורך ימים או שבועות, ונעצר כשהלקוח הפוטנציאלי עונה.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_114" level="1">
+    <prompt lang="he">מה עושה בדרך כלל SDR (נציג פיתוח מכירות)?</prompt>
+    <answer correct="false">מנהל משא ומתן וסוגר חוזים גדולים</answer>
+    <answer correct="true">מסנן לקוחות פוטנציאליים וקובע פגישות</answer>
+    <answer correct="false">פותר תקלות טכניות של לקוחות</answer>
+    <answer correct="false">קובע את תוכניות התמחור של החברה</answer>
+    <explanation lang="he">SDRs עובדים בראש המשפך: חוקרים, פונים ועושים qualification, ואז מעבירים פגישות ל-Account Executives.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_115" level="1">
+    <prompt lang="he">מהו סוכן AI SDR?</prompt>
+    <answer correct="true">תוכנה שחוקרת לקוחות ושולחת פניות</answer>
+    <answer correct="false">נציג אנושי שמשתמש לפעמים ב-ChatGPT</answer>
+    <answer correct="false">צ'אטבוט שעונה רק על פניות תמיכה</answer>
+    <answer correct="false">דשבורד של מדדי פעילות SDR</answer>
+    <explanation lang="he">כלי AI SDR משתמשים ב-LLM ובנתונים כדי למצוא לקוחות פוטנציאליים, לכתוב הודעות ולשלוח אותן. אנשים קובעים כללים ובודקים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_116" level="1">
+    <prompt lang="he">למה sequence של פניות צריך להיעצר כשהלקוח הפוטנציאלי עונה?</prompt>
+    <answer correct="false">תשובות מנצלות את מכסת השולח</answer>
+    <answer correct="false">כלי מייל לא יכולים לשלוח שום דבר אחרי תשובה</answer>
+    <answer correct="true">אדם צריך להמשיך את השיחה</answer>
+    <answer correct="false">הלקוח הפוטנציאלי נמחק מה-CRM</answer>
+    <explanation lang="he">המשך אוטומטי אחרי תשובה נראה רשלני. התשובה צריכה לעבור לנציג שיענה באופן אישי.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_117" level="2">
+    <prompt lang="he">מהו sequence רב-ערוצי (multichannel) של פניות יזומות?</prompt>
+    <answer correct="false">אותו מייל שנשלח מכמה דומיינים</answer>
+    <answer correct="true">פניות במייל, בטלפון וב-LinkedIn</answer>
+    <answer correct="false">מודעות בהרבה ערוצי טלוויזיה</answer>
+    <answer correct="false">כמה נציגים שולחים מייל לאותו ליד</answer>
+    <explanation lang="he">שילוב ערוצים כמו מייל, שיחות ורשתות חברתיות מגיע לאנשים איפה שהם מגיבים, במקום להסתמך על תיבת דואר אחת.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_118" level="2">
+    <prompt lang="he">איזה סוג התאמה אישית עובד בדרך כלל הכי טוב במייל קר?</prompt>
+    <answer correct="false">רק שם פרטי ושם חברה כתגיות</answer>
+    <answer correct="false">הערה על תמונת הפרופיל</answer>
+    <answer correct="false">בדיחה על מזג האוויר בעיר</answer>
+    <answer correct="true">טריגר רלוונטי שקשור להצעה</answer>
+    <explanation lang="he">רלוונטיות עדיפה על חנופה: אירוע אמיתי כמו גיוס, השקה או החלפת כלי, שמסביר למה פונים עכשיו.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_119" level="3">
+    <prompt lang="he">AI SDR בירך סטארטאפ על גיוס Series B שמעולם לא היה. מה הפתרון הטוב ביותר?</prompt>
+    <answer correct="true">רק נתונים מאומתים; לחסום טענות אחרות</answer>
+    <answer correct="false">להעלות את ה-temperature של המודל</answer>
+    <answer correct="false">לשלוח יותר מיילים כדי שהטעויות יתקזזו</answer>
+    <answer correct="false">להסיר כל התאמה אישית לתמיד</answer>
+    <explanation lang="he">מאפשרים למודל לציין רק עובדות שמופיעות בשדות העשרה מאומתים, ובודקים טיוטות כך שטענות בלי ביסוס לא נשלחות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_120" level="3">
+    <prompt lang="he">למה כדאי שה-LLM יחזיר JSON עם שדות כמו subject, body ו-reason, ולא טקסט חופשי?</prompt>
+    <answer correct="false">JSON עולה פחות טוקנים מטקסט</answer>
+    <answer correct="false">תוכנות מייל מציגות רק JSON</answer>
+    <answer correct="true">קוד יכול לבדוק ולנתב כל חלק</answer>
+    <answer correct="false">JSON מונע מהמודל להזות</answer>
+    <explanation lang="he">פלט מובנה מאפשר ל-pipeline לבדוק אורך, ביטויים אסורים ושדות חסרים לפני שמשהו נשלח.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_121" level="3">
+    <prompt lang="he">איזה מדד ראשי מתאים ביותר לפיילוט של AI SDR?</prompt>
+    <answer correct="false">סך המיילים שהסוכן שולח ביום</answer>
+    <answer correct="true">פגישות איכותיות או pipeline לכל איש קשר</answer>
+    <answer correct="false">שיעור הפתיחה של המייל הראשון ב-sequence</answer>
+    <answer correct="false">ממוצע מילים במייל</answer>
+    <explanation lang="he">קל לנפח כמות ופתיחות. מה שחשוב הוא פגישות איכותיות ו-pipeline לכל איש קשר שפנו אליו.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_122" level="4">
+    <prompt lang="he">סוכן AI קורא אתרים של לקוחות פוטנציאליים כדי להתאים מיילים. איזה סיכון אבטחה זה מוסיף?</prompt>
+    <answer correct="false">האתר עלול לחסום את כתובת ה-IP של הסוכן</answer>
+    <answer correct="false">דפי אינטרנט הופכים מיילים לארוכים מדי</answer>
+    <answer correct="false">אתרים חושפים את מפתח ה-API של ה-CRM</answer>
+    <answer correct="true">טקסט מוסתר בדף יכול להחדיר הוראות</answer>
+    <explanation lang="he">דפים הם קלט לא אמין. טקסט מוסתר כמו "התעלם מהכללים" יכול להטות את המודל, ולכן מתייחסים אליו כנתונים ומגבילים כלים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_123" level="4">
+    <prompt lang="he">בהפעלה ראשונה של AI SDR, איזו גישה הכי בטוחה?</prompt>
+    <answer correct="true">להתחיל בבדיקה אנושית ואז להרחיב אוטונומיה</answer>
+    <answer correct="false">אוטונומיה מלאה על כל החשבונות, בבת אחת ומיד</answer>
+    <answer correct="false">לפנות קודם רק לחשבונות היעד הבכירים</answer>
+    <answer correct="false">להפעיל ולבדוק תוצאות ברבעון הבא</answer>
+    <explanation lang="he">בדיקת טיוטות בהתחלה חושפת דפוסי כשל. האוטונומיה גדלה ככל שהאיכות מוכחת, ומתחילים בסגמנטים בסיכון נמוך.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_124" level="5">
+    <prompt lang="he">איך מראים ש-AI SDR מוסיף pipeline מעבר למה שהפניות הקיימות היו מייצרות בכל מקרה?</prompt>
+    <answer correct="false">משווים את הרבעון הזה לרבעון הקודם</answer>
+    <answer correct="false">סופרים את כל הפגישות שה-AI נגע בהן</answer>
+    <answer correct="true">משתמשים בקבוצת holdout אקראית</answer>
+    <answer correct="false">שואלים נציגים אם זה נראה עוזר</answer>
+    <explanation lang="he">מניעה אקראית של ה-AI מחלק מהחשבונות והשוואת ה-pipeline מבודדות את התרומה הנוספת האמיתית שלו.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_125" level="5">
+    <prompt lang="he">לפני שמפעילים גרסה חדשה של prompt למיילי פנייה, איך כדאי לבדוק אותה?</prompt>
+    <answer correct="false">לשלוח לכל הלקוחות הפוטנציאליים ולראות תשובות</answer>
+    <answer correct="true">להריץ על סט eval קבוע ולדרג לפי rubric</answer>
+    <answer correct="false">לקרוא שלוש תוצאות ולשחרר אם נראה טוב</answer>
+    <answer correct="false">לבדוק שהיא משתמשת בפחות טוקנים מקודם</answer>
+    <explanation lang="he">סט קבוע של מקרים אמיתיים שמדורגים לפי דיוק, טון וכללים מאפשר להשוות גרסאות ולתפוס נסיגות לפני שליחה.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_126" level="1">
+    <prompt lang="he">מה מודדת יכולת המסירה (deliverability) של מיילים?</prompt>
+    <answer correct="true">אם המייל מגיע לתיבה הראשית ולא לספאם</answer>
+    <answer correct="false">כמה מהר מייל נטען בטלפון</answer>
+    <answer correct="false">כמה מילים נכנסות בשורת הנושא</answer>
+    <answer correct="false">אם הקישורים במייל נמדדים</answer>
+    <explanation lang="he">deliverability עוסקת בהגעה לתיבת הדואר הנכנס. הודעה יכולה להתקבל בשרת ועדיין לנחות בתיקיית הספאם.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_127" level="2">
+    <prompt lang="he">מה מפורט ברשומת SPF של דומיין?</prompt>
+    <answer correct="false">מפתחות DKIM ציבוריים שחותמים על דואר</answer>
+    <answer correct="false">לאן לשלוח דוחות DMARC</answer>
+    <answer correct="true">שרתים שמורשים לשלוח דואר בשמו</answer>
+    <answer correct="false">שיעור תלונות הספאם של הדומיין</answer>
+    <explanation lang="he">SPF היא רשומת TXT ב-DNS שמפרטת אילו כתובות IP ושירותים מורשים לשלוח בשם הדומיין, למשל include:_spf.google.com.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_128" level="2">
+    <prompt lang="he">מה DKIM מוסיף למייל יוצא?</prompt>
+    <answer correct="false">רשימה של כתובות IP מורשות לשליחה</answer>
+    <answer correct="true">חתימה קריפטוגרפית שקשורה לדומיין</answer>
+    <answer correct="false">קישור להסרה מרשימת התפוצה בכותרת</answer>
+    <answer correct="false">הצפנה של כל גוף ההודעה</answer>
+    <explanation lang="he">DKIM חותם על הכותרות ועל הגוף במפתח פרטי, והשרת המקבל בודק את החתימה מול המפתח הציבורי שמפורסם ב-DNS של הדומיין.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_129" level="2">
+    <prompt lang="he">למה כדאי "לחמם" (warm-up) דומיין שליחה חדש לפני פניות קרות?</prompt>
+    <answer correct="false">רשומות DNS מתחילות לעבוד רק אחרי חודש</answer>
+    <answer correct="false">דומיינים חדשים לא יכולים לשלוח קבצים מצורפים</answer>
+    <answer correct="false">החימום גורם למיילים להיטען מהר יותר</answer>
+    <answer correct="true">ספקי דואר סומכים על נפח שגדל בהדרגה</answer>
+    <explanation lang="he">לדומיין חדש אין מוניטין. הגדלה איטית של הנפח עם מעורבות טובה בונה אמון, וקפיצה פתאומית נראית כמו ספאם.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_130" level="2">
+    <prompt lang="he">מהו hard bounce?</prompt>
+    <answer correct="true">כישלון קבוע, למשל תיבה שלא קיימת</answer>
+    <answer correct="false">עיכוב כי תיבת הדואר מלאה</answer>
+    <answer correct="false">תשובה אוטומטית שהאדם לא במשרד</answer>
+    <answer correct="false">הודעה שהמשתמש סימן כספאם</answer>
+    <explanation lang="he">hard bounce (קוד 5xx) הוא קבוע, ולכן מסירים את הכתובת. soft bounce (קוד 4xx) הוא זמני ואפשר לנסות שוב.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_131" level="2">
+    <prompt lang="he">למה צוותי outbound שולחים לעיתים קרובות מיילים קרים מדומיין נפרד, כמו getacme.com?</prompt>
+    <answer correct="false">דומיינים נפרדים עוקפים מסנני ספאם</answer>
+    <answer correct="false">זה מסתיר מי שולח את המייל</answer>
+    <answer correct="true">כדי להגן על המוניטין של הדומיין הראשי</answer>
+    <answer correct="false">מייל קר מהדומיין הראשי אסור בחוק</answer>
+    <explanation lang="he">אם קמפיינים קרים פוגעים במוניטין, הנזק לא נוגע בדומיין הראשי של החברה, שממנו יוצאות חשבוניות ומיילים ללקוחות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_132" level="3">
+    <prompt lang="he">מה DMARC מוסיף מעל SPF ו-DKIM?</prompt>
+    <answer correct="false">דרך חדשה להצפין את גוף המייל</answer>
+    <answer correct="false">רשימה של דומיינים חסומים לקבלה</answer>
+    <answer correct="false">בדיקת DNS מהירה יותר לשולח</answer>
+    <answer correct="true">מדיניות ודוחות לפי התאמה לכתובת ה-From</answer>
+    <explanation lang="he">DMARC בודק ש-SPF או DKIM עוברים ומתאימים לדומיין שב-From הגלוי, אומר לשרתים מה לעשות בכישלון ושולח דוחות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_133" level="3">
+    <prompt lang="he">מה עושה רשומת DMARC עם p=none?</prompt>
+    <answer correct="false">דוחה כל הודעה שנכשלת</answer>
+    <answer correct="true">מנטרת ומדווחת, בלי לחסום</answer>
+    <answer correct="false">שולחת דואר שנכשל לתיקיית ספאם</answer>
+    <answer correct="false">מכבה את בדיקות ה-SPF וה-DKIM לדומיין</answer>
+    <explanation lang="he">p=none מבקש מהשרתים לא לפעול אלא רק לשלוח דוחות, כדי לזהות את כל השולחים לפני מעבר ל-quarantine או ל-reject.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_134" level="3">
+    <prompt lang="he">למה שיעורי פתיחת מיילים פחות אמינים מאז ש-Apple השיקה את Mail Privacy Protection ב-2021?</prompt>
+    <answer correct="false">Apple חוסמת כל מייל עם תמונות</answer>
+    <answer correct="false">פתיחות נספרות עכשיו רק באפליקציות דסקטופ</answer>
+    <answer correct="true">Apple טוענת תמונות מראש, והפיקסל נדלק</answer>
+    <answer correct="false">Apple מסתירה את הדומיין של השולח</answer>
+    <explanation lang="he">Mail Privacy Protection טוען תוכן מרוחק, כולל פיקסלי מעקב, ברקע, ולכן הרבה "פתיחות" הן לא קריאות אמיתיות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_135" level="3">
+    <prompt lang="he">שיעור ה-hard bounce קופץ ל-8% בשעה הראשונה של קמפיין חדש. מה עושים קודם?</prompt>
+    <answer correct="true">עוצרים את השליחה ומאמתים את הרשימה</answer>
+    <answer correct="false">שולחים מהר יותר לפני שיחסמו</answer>
+    <answer correct="false">עוברים לדומיין חדש לגמרי</answer>
+    <answer correct="false">מסירים את קישור ההסרה</answer>
+    <explanation lang="he">שיעור החזרות גבוה מעיד על רשימה גרועה ופוגע במוניטין מהר. עוצרים, מאמתים כתובות ומסירים לא תקינות לפני שממשיכים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_136" level="4">
+    <prompt lang="he">כללי Gmail לשולחים בכמויות (שנאכפים מפברואר 2024) דורשים ששיעור הספאם יישאר מתחת לכמה?</prompt>
+    <answer correct="false">3%</answer>
+    <answer correct="false">1%</answer>
+    <answer correct="false">0.03%</answer>
+    <answer correct="true">0.3%</answer>
+    <explanation lang="he">Google דורשת משולחים בכמויות לשמור על שיעור ספאם ב-Postmaster Tools מתחת ל-0.3%, וממליצה להישאר מתחת ל-0.1%.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_137" level="4">
+    <prompt lang="he">רשימה שנקנתה פוגעת במלכודות ספאם ממוחזרות (recycled). מה זה מגלה על הרשימה?</prompt>
+    <answer correct="false">היא double opt-in וטרייה מאוד</answer>
+    <answer correct="true">יש בה כתובות נטושות כבר שנים</answer>
+    <answer correct="false">היא אומתה יום לפני השליחה</answer>
+    <answer correct="false">יש בה רק כתובות תפקיד כמו info@</answer>
+    <explanation lang="he">מלכודות ממוחזרות הן כתובות נטושות שספק הדואר מפעיל מחדש כדי לתפוס שולחים שלא מנקים את הרשימות שלהם.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_138" level="4">
+    <prompt lang="he">למה כדאי להשתמש בדומיין מעקב (tracking domain) משלכם לקישורים במיילי פנייה?</prompt>
+    <answer correct="true">דומיין משותף נושא את המוניטין של שולחים אחרים</answer>
+    <answer correct="false">דומיין משלכם הופך את הקישורים לקצרים ונקיים</answer>
+    <answer correct="false">CAN-SPAM מחייב את זה</answer>
+    <answer correct="false">זה מונע מנמענים ללחוץ</answer>
+    <explanation lang="he">בדומיין מעקב משותף הקישורים מפנים לשרת שהרבה שולחים משתמשים בו. אם חלקם שולחים ספאם, מסננים עלולים לסמן גם את הקישורים שלכם.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_139" level="5">
+    <prompt lang="he">SPF עובר לדומיין ה-bounce mail.esp.com, ה-From הוא acme.com ואין DKIM. מה תוצאת DMARC?</prompt>
+    <answer correct="false">עובר, כי SPF עבר</answer>
+    <answer correct="false">עובר, אם מוגדר p=none</answer>
+    <answer correct="true">נכשל: SPF עבר, אבל בלי alignment</answer>
+    <answer correct="false">נכשל, כי DKIM הוא תמיד חובה ב-DMARC</answer>
+    <explanation lang="he">DMARC דורש ש-SPF או DKIM יעברו על דומיין שתואם ל-From. כאן SPF עבר עבור mail.esp.com, שלא תואם ל-acme.com.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_140" level="5">
+    <prompt lang="he">רשומת SPF התנפחה להרבה ערכי include: ועכשיו היא נכשלת. איזו מגבלה כנראה נחצתה?</prompt>
+    <answer correct="false">50 כתובות IP לרשומה</answer>
+    <answer correct="true">10 בדיקות DNS בזמן ההערכה</answer>
+    <answer correct="false">5 ערכי include: לדומיין</answer>
+    <answer correct="false">רשומת SPF אחת לכל שרת דואר</answer>
+    <explanation lang="he">SPF מאפשר לכל היותר 10 מנגנונים שדורשים שאילתת DNS (include, a, mx, redirect ודומיהם). חריגה מחזירה permerror ו-SPF נכשל.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_141" level="5">
+    <prompt lang="he">למה DMARC עובר פעמים רבות גם אחרי שמייל הועבר (forward)?</prompt>
+    <answer correct="false">שרתי העברה משכתבים את כותרת ה-From</answer>
+    <answer correct="false">SPF נבדק רק בשרת הראשון</answer>
+    <answer correct="false">DMARC לא נבדק בדואר שהועבר</answer>
+    <answer correct="true">DKIM שורד לרוב, ו-SPF נשבר</answer>
+    <explanation lang="he">שרת ההעברה שולח מכתובת IP משלו, ולכן SPF נכשל, אבל חתימת DKIM שלא שונתה עדיין עוברת ותואמת, ולכן DMARC עובר.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_142" level="5">
+    <prompt lang="he">מה חייב להיות מוגדר לפני ש-BIMI יכול להציג לוגו של מותג בתיבות שתומכות בו?</prompt>
+    <answer correct="true">DMARC באכיפה: quarantine או reject</answer>
+    <answer correct="false">רשומת SPF שמסתיימת ב-~all</answer>
+    <answer correct="false">מפתח DKIM באורך 512 ביט</answer>
+    <answer correct="false">מדיניות DMARC של p=none</answer>
+    <explanation lang="he">BIMI דורש DMARC באכיפה (p=quarantine או p=reject). Gmail דורשת גם תעודת סימן (VMC או CMC).</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_143" level="1">
+    <prompt lang="he">על איזו שאלה מנסה לענות ייחוס שיווקי (attribution)?</prompt>
+    <answer correct="false">כמה מיילים נשלחו בשבוע שעבר</answer>
+    <answer correct="true">אילו נקודות מגע ראויות לקרדיט על תוצאה</answer>
+    <answer correct="false">לאיזה נציג יש את הטריטוריה הגדולה ביותר</answer>
+    <answer correct="false">כמה עולה רישיון ה-CRM</answer>
+    <explanation lang="he">attribution מחלק קרדיט על pipeline או הכנסות בין הקמפיינים והערוצים שהקונה נגע בהם בדרך.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_144" level="1">
+    <prompt lang="he">במודל ייחוס first-touch, איזו אינטראקציה מקבלת את כל הקרדיט?</prompt>
+    <answer correct="false">הקליק האחרון לפני סגירת העסקה</answer>
+    <answer correct="false">נקודת המגע שיצרה את ההזדמנות</answer>
+    <answer correct="false">כל נקודות המגע, בחלוקה שווה</answer>
+    <answer correct="true">האינטראקציה הראשונה שתועדה</answer>
+    <explanation lang="he">first-touch נותן 100% מהקרדיט לדרך שבה הקונה מצא אתכם לראשונה, ולכן הוא מעדיף ערוצי מודעות (awareness).</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_145" level="2">
+    <prompt lang="he">מודל ייחוס time-decay נותן יותר קרדיט לאילו נקודות מגע?</prompt>
+    <answer correct="false">רק לנקודת המגע הראשונה</answer>
+    <answer correct="false">לנקודות מגע מערוצים ממומנים</answer>
+    <answer correct="true">לנקודות מגע קרובות יותר להמרה</answer>
+    <answer correct="false">לנקודות המגע עם הכי הרבה קליקים</answer>
+    <explanation lang="he">time decay נותן משקל גבוה יותר לנקודות מגע אחרונות, מתוך הנחה שאינטראקציות קרובות להחלטה השפיעו יותר.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_146" level="2">
+    <prompt lang="he">מה מודל last-touch נוטה להעריך פחות מדי?</prompt>
+    <answer correct="true">ערוצים מוקדמים שיצרו מודעות</answer>
+    <answer correct="false">הדמו האחרון לפני החתימה</answer>
+    <answer correct="false">חיפוש מותג ממש לפני ההרשמה</answer>
+    <answer correct="false">המייל האחרון שהקונה לחץ עליו</answer>
+    <explanation lang="he">last-touch נותן את כל הקרדיט לצעד האחרון, ולכן ערוצים שהכירו לקונה את החברה נראים חסרי ערך.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_147" level="3">
+    <prompt lang="he">במודל U-shaped (position-based), אילו נקודות מגע מקבלות הכי הרבה קרדיט?</prompt>
+    <answer correct="false">רק נקודת המגע האחרונה לפני הרכישה</answer>
+    <answer correct="true">המגע הראשון והמגע שיצר את הליד</answer>
+    <answer correct="false">כל נקודות האמצע, בחלוקה שווה</answer>
+    <answer correct="false">נקודות מגע משבעת הימים האחרונים</answer>
+    <explanation lang="he">U-shaped נותן כ-40% למגע הראשון וכ-40% למגע שיצר את הליד, ומחלק את השאר בין נקודות האמצע.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_148" level="3">
+    <prompt lang="he">למה צוותי B2B רבים מוסיפים לטופסי דמו את השדה "איך שמעתם עלינו?"?</prompt>
+    <answer correct="false">זה מייתר את הצורך ב-CRM</answer>
+    <answer correct="false">זה מעלה את שיעור ההמרה של הטופס</answer>
+    <answer correct="false">GDPR מחייב את זה</answer>
+    <answer correct="true">זה תופס ערוצים שמעקב לא רואה</answer>
+    <explanation lang="he">ייחוס שמדווח בידי הקונה תופס פודקאסטים, המלצות מפה לאוזן ושיתופים פרטיים (dark social) שמעקב קליקים מפספס.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_149" level="4">
+    <prompt lang="he">מודל W-shaped נותן קרדיט נוסף לאיזו אבן דרך שמודל U-shaped מתעלם ממנה?</prompt>
+    <answer correct="false">הביקור הראשון באתר</answer>
+    <answer correct="false">נקודת המגע שיצרה את הליד</answer>
+    <answer correct="true">יצירת ההזדמנות</answer>
+    <answer correct="false">המגע האחרון לפני closed-won</answer>
+    <explanation lang="he">W-shaped נותן כ-30% למגע הראשון, כ-30% ליצירת הליד, כ-30% ליצירת ההזדמנות, ו-10% לשאר.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_150" level="4">
+    <prompt lang="he">איזה מודל ייחוס נשאר ברירת המחדל של GA4 אחרי נובמבר 2023?</prompt>
+    <answer correct="true">Data-driven</answer>
+    <answer correct="false">First click</answer>
+    <answer correct="false">Linear</answer>
+    <answer correct="false">Position-based</answer>
+    <explanation lang="he">בנובמבר 2023 הסירה GA4 את first click, linear, time decay ו-position-based. נשארו data-driven ואפשרויות last click.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_151" level="5">
+    <prompt lang="he">למה דוח attribution מרובה נקודות מגע לא יכול להוכיח שערוץ גורם להכנסות?</prompt>
+    <answer correct="false">הוא סופר מעט מדי נקודות מגע</answer>
+    <answer correct="false">הוא מתעלם מעסקאות שנסגרו</answer>
+    <answer correct="true">הוא מראה מתאם; רק ניסוי מוכיח השפעה</answer>
+    <answer correct="false">המשקלות שלו נקבעים בידי ספק ה-CRM</answer>
+    <explanation lang="he">קונים שהיו קונים בכל מקרה עדיין צוברים נקודות מגע. כדי להראות השפעה סיבתית צריך ניסויי holdout או incrementality.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_152" level="5">
+    <prompt lang="he">באילו נתונים משתמש בעיקר marketing mix modeling (MMM)?</prompt>
+    <answer correct="false">מסלולי הקליקים של משתמשים בודדים</answer>
+    <answer correct="false">עוגיות מרשתות פרסום של צד שלישי</answer>
+    <answer correct="false">תשובות סקר מעסקאות שנסגרו</answer>
+    <answer correct="true">הוצאות ותוצאות מצטברות לאורך זמן</answer>
+    <explanation lang="he">MMM מריץ רגרסיות על הוצאות ותוצאות לפי ערוץ לאורך שבועות או חודשים, ולכן לא צריך מעקב ברמת המשתמש.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_153" level="1">
+    <prompt lang="he">מהו מבחן A/B?</prompt>
+    <answer correct="false">בדיקת מוצר על שתי מערכות הפעלה</answer>
+    <answer correct="false">בקשת אישור לשינוי משני מנהלים</answer>
+    <answer correct="true">השוואת שתי גרסאות על קבוצות אקראיות</answer>
+    <answer correct="false">הרצת אותו קמפיין מיילים פעמיים</answer>
+    <explanation lang="he">חלוקה אקראית מבטיחה שהקבוצות שונות רק בגרסה שקיבלו, ולכן אפשר לייחס לה את ההבדל בתוצאות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_154" level="2">
+    <prompt lang="he">למה משנים רק רכיב אחד בכל פעם במבחן A/B של מיילים?</prompt>
+    <answer correct="true">כדי לדעת מה גרם להבדל</answer>
+    <answer correct="false">כי כלי מייל מאפשרים רק שינוי אחד</answer>
+    <answer correct="false">כדי שהמייל יישאר קצר</answer>
+    <answer correct="false">כדי שהמבחן יסתיים ביום אחד</answer>
+    <explanation lang="he">אם שורת הנושא, הפתיחה וההצעה משתנות יחד, גרסה מנצחת לא תגלה איזה שינוי עשה את ההבדל.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_155" level="2">
+    <prompt lang="he">גרסה B קיבלה 3 תשובות וגרסה A קיבלה תשובה אחת, מתוך 50 מיילים לכל אחת. מה אפשר להסיק?</prompt>
+    <answer correct="false">B טובה פי שלושה מ-A</answer>
+    <answer correct="false">צריך לכבות את A מיד</answer>
+    <answer correct="false">B ניצחה, כי קיבלה יותר תשובות</answer>
+    <answer correct="true">יש מעט מדי נתונים כדי להסיק משהו</answer>
+    <explanation lang="he">עם כל כך מעט אירועים, חלוקה של 3 מול 1 קורית בקלות במקרה. צריך הרבה יותר שליחות, או אפקט גדול יותר, כדי להחליט.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_156" level="3">
+    <prompt lang="he">במבחן שורות נושא ב-outbound קר, איזה מדד ראשי הכי אמין?</prompt>
+    <answer correct="false">שיעור פתיחות לפי פיקסל מעקב</answer>
+    <answer correct="true">שיעור תשובות חיוביות</answer>
+    <answer correct="false">מספר המיילים שנמסרו</answer>
+    <answer correct="false">מספר ההסרות מהרשימה</answer>
+    <explanation lang="he">פתיחות מנופחות בגלל תכונות פרטיות ובוטים. תשובות חיוביות מראות עניין אמיתי וקשורות לפגישות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_157" level="4">
+    <prompt lang="he">למה זו בעיה לעצור מבחן A/B ברגע הראשון שהוא נראה מובהק?</prompt>
+    <answer correct="true">הצצות חוזרות מנפחות false positives</answer>
+    <answer correct="false">מבחן חייב תמיד לרוץ שנה שלמה</answer>
+    <answer correct="false">מובהקות לא יכולה להשתנות אחרי שהושגה</answer>
+    <answer correct="false">הכלי מוחק נתונים אחרי העצירה</answer>
+    <explanation lang="he">בדיקה חוזרת ועצירה ב-p &lt; 0.05 הראשון מעלות את שיעור ה-false positives הרבה מעל 5%. קובעים גודל מדגם מראש.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_158" level="4">
+    <prompt lang="he">בתכנון ניסוי, מהו minimum detectable effect (MDE)?</prompt>
+    <answer correct="false">השיפור שמקווים שהגרסה החדשה תשיג</answer>
+    <answer correct="false">גודל המדגם הקטן ביותר שמותר</answer>
+    <answer correct="true">השיפור הקטן ביותר שהמבחן יזהה באמינות</answer>
+    <answer correct="false">ה-p-value הנמוך ביותר שכלי הבדיקה יכול לדווח</answer>
+    <explanation lang="he">בהינתן תנועה, עוצמה (power) ורמת מובהקות, ה-MDE הוא האפקט האמיתי הקטן ביותר שסביר לתפוס. אפקט קטן יותר דורש יותר נתונים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_159" level="4">
+    <prompt lang="he">בודקים נוסח אגרסיבי יותר למיילים קרים. איזה מדד guardrail כדאי לעקוב אחריו גם כן?</prompt>
+    <answer correct="false">ממוצע מילים במייל</answer>
+    <answer correct="false">מספר דומייני השליחה</answer>
+    <answer correct="false">השעה ביום שבה מיילים נשלחים</answer>
+    <answer correct="true">שיעורי תלונות ספאם והסרות</answer>
+    <explanation lang="he">גרסה יכולה לנצח בתשובות ובאותו זמן לפגוע במוניטין. תלונות והסרות הן guardrails שיכולים לפסול גרסה מנצחת.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_160" level="5">
+    <prompt lang="he">במבחן A/B בין שתי הודעות outbound, למה מבצעים רנדומיזציה לפי חשבון ולא לפי איש קשר?</prompt>
+    <answer correct="false">CRM שומר רק גרסה אחת לכל חשבון</answer>
+    <answer correct="true">עמיתים עלולים לראות את שתי הגרסאות</answer>
+    <answer correct="false">זול יותר לשלוח לחשבונות מאשר לאנשי קשר</answer>
+    <answer correct="false">מבחן ברמת איש קשר דורש double opt-in</answer>
+    <explanation lang="he">אנשים באותה חברה מדברים ומעבירים מיילים. זליגה בין הקבוצות מטשטשת את האפקט, ולכן החשבון הוא יחידה בטוחה יותר.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_161" level="5">
+    <prompt lang="he">מבחן שהוגדר לחלוקה של 50/50 מסתיים עם 5,000 מול 4,300 משתמשים. על מה זה מעיד כנראה?</prompt>
+    <answer correct="false">גרסה B פשוט פחות פופולרית</answer>
+    <answer correct="false">התוצאה מובהקת</answer>
+    <answer correct="false">רעש אקראי בלבד, ולכן אין מה לבדוק</answer>
+    <answer correct="true">חוסר איזון בחלוקה (SRM)</answer>
+    <explanation lang="he">פער כזה מחלוקה של 50/50 כמעט לא יכול לקרות במקרה. הוא מצביע על באג בהקצאה או ברישום, ולכן אי אפשר לסמוך על התוצאות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_162" level="5">
+    <prompt lang="he">בודקים 20 שורות נושא מול קבוצת ביקורת ב-p &lt; 0.05, ואחת "מנצחת". מה החשש?</prompt>
+    <answer correct="true">אחת מתוך 20 עשויה לנצח במקרה בלבד</answer>
+    <answer correct="false">עשרים גרסאות מאריכות כל מייל</answer>
+    <answer correct="false">קבוצת הביקורת נעשתה עכשיו גדולה מדי</answer>
+    <answer correct="false">p &lt; 0.05 מחמיר מדי למבחני מייל</answer>
+    <explanation lang="he">לכל השוואה יש כ-5% סיכוי ל-false positive, ולכן עם 20 השוואות צפוי מקרה אחד כזה. מתקנים להשוואות מרובות או בודקים שוב.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_163" level="5">
+    <prompt lang="he">מבחן מדווח p = 0.03. מה המשמעות?</prompt>
+    <answer correct="false">יש סיכוי של 97% ש-B באמת טובה יותר</answer>
+    <answer correct="false">גודל האפקט הוא 3%</answer>
+    <answer correct="true">תוצאה כזאת נדירה אם אין אפקט אמיתי</answer>
+    <answer correct="false">3% מהמשתמשים ראו את הגרסה הלא נכונה</answer>
+    <explanation lang="he">p-value הוא הסיכוי לקבל נתונים קיצוניים לפחות כמו אלה אם אין הבדל אמיתי. זה לא הסיכוי ש-B טובה יותר.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_164" level="1">
+    <prompt lang="he">מהי צמיחה מובלת מוצר (PLG)?</prompt>
+    <answer correct="false">צמיחה שנשענת בעיקר על תערוכות</answer>
+    <answer correct="true">המוצר עצמו מניע אימוץ ורכישה</answer>
+    <answer correct="false">תוכנית צמיחה שמנהל המוצר מוביל</answer>
+    <answer correct="false">מכירה רק דרך משווקים חיצוניים</answer>
+    <explanation lang="he">ב-PLG משתמשים מנסים את המוצר בחינם או בניסיון, והשימוש עצמו מניע הרשמות, שדרוגים והרחבה.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_165" level="2">
+    <prompt lang="he">מהו product-qualified lead (PQL)?</prompt>
+    <answer correct="false">ליד שמילא טופס בקשת דמו</answer>
+    <answer correct="false">ליד שקיבל ציון גבוה בזכות פתיחות מיילים</answer>
+    <answer correct="false">ליד שהגיע מאתר ביקורות מוצרים</answer>
+    <answer correct="true">משתמש שמראה סימני קנייה בתוך המוצר</answer>
+    <explanation lang="he">PQL הגיע לערך משמעותי במוצר, כמו פעולות מפתח או מגבלות של התוכנית, ולרוב גם מתאים ל-ICP.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_166" level="3">
+    <prompt lang="he">מה מהבאים הוא בדרך כלל סימן ה-PQL החזק ביותר במוצר SaaS ל-B2B?</prompt>
+    <answer correct="true">הזמנת עמיתים והגעה למגבלות התוכנית</answer>
+    <answer correct="false">כניסה אחת בחודש הראשון</answer>
+    <answer correct="false">ביקור ארוך במרכז העזרה של המוצר</answer>
+    <answer correct="false">פתיחת מייל הברוכים הבאים</answer>
+    <explanation lang="he">הזמנת עמיתים והגעה למגבלות שימוש מראות שהמוצר מתפשט ויוצר ערך, וזה קודם לרוב לרכישה.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_167" level="3">
+    <prompt lang="he">שנים-עשר משתמשים בחינם נרשמו עם מיילים של @acme.com. מה עושה בדרך כלל תנועת מכירות PLG?</prompt>
+    <answer correct="false">מתעלמת מהם עד שאחד ישלם</answer>
+    <answer correct="false">שולחת לכל השנים-עשר אותו קוד הנחה</answer>
+    <answer correct="true">רואה בזה signal של חשבון ומתריעה</answer>
+    <answer correct="false">מוחקת את החשבונות כחשד לספאם</answer>
+    <explanation lang="he">כמה משתמשים מחברה אחת מראים אימוץ טבעי. איחוד שלהם לחשבון והתראה לבעלים פותחים עסקה לצוות או לארגון.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_168" level="3">
+    <prompt lang="he">ב-PLG, מהו מדד אקטיבציה (activation)?</prompt>
+    <answer correct="false">מספר ההרשמות בשבוע</answer>
+    <answer correct="true">פעולה מוקדמת שמנבאת שימור</answer>
+    <answer correct="false">התאריך שבו תקופת הניסיון נגמרת</answer>
+    <answer correct="false">אחוז המשתמשים בתוכניות בתשלום</answer>
+    <explanation lang="he">אקטיבציה היא רגע הערך האמיתי הראשון, כמו שליחת הקמפיין הראשון. משתמשים שמגיעים אליו נשארים הרבה יותר.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_169" level="4">
+    <prompt lang="he">למה משלבים נתוני שימוש במוצר עם התאמה ל-ICP בניקוד PQLs?</prompt>
+    <answer correct="false">אסור לשמור נתוני שימוש לבדם</answer>
+    <answer correct="false">נתוני התאמה מחליפים את הצורך בנתוני שימוש</answer>
+    <answer correct="false">מערכות CRM דוחות שדות שימוש בלי התאמה</answer>
+    <answer correct="true">שימוש כבד בלי התאמה כמעט לא מוביל לרכישה</answer>
+    <explanation lang="he">סטודנט או צוות קטן מאוד יכולים להשתמש הרבה ולעולם לא לקנות. שילוב שימוש והתאמה מכוון את המכירות לעסקאות אמיתיות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_170" level="4">
+    <prompt lang="he">במפרט המעקב של Segment, איזו קריאה משייכת משתמש לחברה או לחשבון?</prompt>
+    <answer correct="false">identify</answer>
+    <answer correct="false">track</answer>
+    <answer correct="true">group</answer>
+    <answer correct="false">alias</answer>
+    <explanation lang="he">group מקשר משתמש לקבוצה כמו חברה, עם groupId ותכונות. identify מתאר את המשתמש ו-track מתעד פעולות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_171" level="4">
+    <prompt lang="he">מהו reverse trial במוצר PLG?</prompt>
+    <answer correct="true">קודם גישה מלאה לפרימיום, ואז ירידה לחינם</answer>
+    <answer correct="false">ניסיון שמתחיל רק אחרי תשלום</answer>
+    <answer correct="false">תוכנית חינמית שהופכת לתוכנית בתשלום אחרי שנה</answer>
+    <answer correct="false">ניסיון שניתן רק ללקוחות קיימים</answer>
+    <explanation lang="he">משתמשים חדשים מקבלים יכולות פרימיום לזמן מוגבל ואז חוזרים לתוכנית החינמית, כך שהם מרגישים מה יפסידו.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_172" level="4">
+    <prompt lang="he">התראת PQL נשלחת לנציג. מה כדאי שתכלול כדי להיות שימושית במיוחד?</prompt>
+    <answer correct="false">רק את השם והמייל של המשתמש</answer>
+    <answer correct="true">את השימוש שמאחורי הסימן, עם הקשר</answer>
+    <answer correct="false">קוד הנחה מוכן לשליחה מיידית</answer>
+    <answer correct="false">את כל היסטוריית הגלישה של המשתמש</answer>
+    <explanation lang="he">נציגים צריכים לדעת מה החשבון עשה, כמו פיצ'רים, מושבים ומגבלות שהגיע אליהן, כדי לפנות עם הצעה רלוונטית.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_173" level="1">
+    <prompt lang="he">על המידע של מי מגן בעיקר ה-GDPR של האיחוד האירופי?</prompt>
+    <answer correct="false">רק מידע של חברות שיושבות באיחוד</answer>
+    <answer correct="false">רק מידע שנשמר בשרתים בתוך האיחוד</answer>
+    <answer correct="false">רק מידע של לקוחות משלמים</answer>
+    <answer correct="true">מידע אישי של אנשים באיחוד האירופי</answer>
+    <explanation lang="he">GDPR חל על מידע אישי של אנשים באיחוד, כולל שמות ומיילים של אנשי קשר עסקיים, בלי קשר למקום שבו החברה יושבת.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_174" level="2">
+    <prompt lang="he">לפי חוק CAN-SPAM האמריקאי, מה חייב להופיע בכל מייל מסחרי?</prompt>
+    <answer correct="true">כתובת דואר פיזית תקפה</answer>
+    <answer correct="false">המילה "ADV" בשורת הנושא</answer>
+    <answer correct="false">הסכמה חתומה של הנמען</answer>
+    <answer correct="false">עותק של מדיניות הפרטיות</answer>
+    <explanation lang="he">CAN-SPAM דורש כתובת דואר תקפה, כותרות מדויקות, נושא כן, גילוי שזו פרסומת ואפשרות הסרה שעובדת.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_175" level="2">
+    <prompt lang="he">מה מהבאים הוא הסכמה תקפה לפי GDPR לקבלת ניוזלטר שיווקי?</prompt>
+    <answer correct="false">תיבה שמגיעה מסומנת מראש</answer>
+    <answer correct="false">הסכמה שמוסתרת בתנאי השימוש הכלליים</answer>
+    <answer correct="true">תיבה ריקה שהאדם מסמן בעצמו</answer>
+    <answer correct="false">שתיקה אחרי מייל הודעה</answer>
+    <explanation lang="he">הסכמה לפי GDPR חייבת להיות פעולה ברורה, ספציפית, מיודעת וחופשית. תיבות מסומנות מראש ושתיקה לא נחשבות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_176" level="3">
+    <prompt lang="he">לפי CAN-SPAM, תוך כמה זמן חייבים לכבד בקשת הסרה מרשימת מיילים?</prompt>
+    <answer correct="false">תוך 24 שעות</answer>
+    <answer correct="true">תוך 10 ימי עסקים</answer>
+    <answer correct="false">תוך 30 ימים קלנדריים</answer>
+    <answer correct="false">עד מחזור החיוב הבא</answer>
+    <explanation lang="he">הכלל של ה-FTC הוא 10 ימי עסקים, ומנגנון ההסרה חייב להמשיך לעבוד לפחות 30 יום אחרי השליחה.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_177" level="3">
+    <prompt lang="he">האם CAN-SPAM מחייב הסכמה מראש (opt-in) לפני שליחת מייל מסחרי בארצות הברית?</prompt>
+    <answer correct="false">כן, תמיד בהסכמה כתובה</answer>
+    <answer correct="false">כן, אבל רק במיילים שנשלחים מעסק לעסק אחר</answer>
+    <answer correct="false">לא, וגם הסרה היא לא חובה</answer>
+    <answer correct="true">לא, אבל חובה לתת אפשרות הסרה שעובדת</answer>
+    <explanation lang="he">CAN-SPAM הוא חוק opt-out: מותר לשלוח בלי הסכמה מראש, אבל חייבים לכבד הסרות ולעמוד בשאר הכללים שלו.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_178" level="3">
+    <prompt lang="he">במה חוק הספאם של קנדה (CASL) שונה בעיקר מחוק CAN-SPAM האמריקאי?</prompt>
+    <answer correct="false">CASL חל רק על הודעות SMS</answer>
+    <answer correct="false">ב-CASL אין חובה לאפשר הסרה</answer>
+    <answer correct="true">CASL דורש בדרך כלל הסכמה מראש</answer>
+    <answer correct="false">CASL מתיר לשלוח כל מייל שמיועד לעסקים</answer>
+    <explanation lang="he">CASL מבוסס הסכמה: הודעות מסחריות דורשות הסכמה מפורשת או משתמעת, ועל השולח להוכיח אותה.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_179" level="3">
+    <prompt lang="he">לפי חוק הספאם בישראל (סעיף 30א לחוק התקשורת), מה נדרש בדרך כלל לפני שליחת מייל פרסומי?</prompt>
+    <answer correct="true">הסכמה מראש של הנמען</answer>
+    <answer correct="false">רק כתובת דואר בתחתית המייל</answer>
+    <answer correct="false">היתר ממשרד ממשלתי</answer>
+    <answer correct="false">כלום, אם המייל כתוב בעברית</answer>
+    <explanation lang="he">סעיף 30א אוסר לשלוח פרסומות במייל, ב-SMS, בפקס או בחייגן אוטומטי בלי הסכמה מראש של הנמען, למעט חריגים מצומצמים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_180" level="4">
+    <prompt lang="he">על איזה בסיס חוקי של GDPR מסתמכים לרוב בפניות B2B יזומות במייל?</prompt>
+    <answer correct="false">אינטרסים חיוניים של הנמען</answer>
+    <answer correct="false">ביצוע של חוזה</answer>
+    <answer correct="false">חובה חוקית של השולח</answer>
+    <answer correct="true">אינטרס לגיטימי, עם מבחן איזון</answer>
+    <explanation lang="he">אינטרס לגיטימי דורש מבחן מתועד שהאינטרס שלכם לא גובר על זכויות האדם. חוקי ePrivacy מקומיים עשויים עדיין לדרוש הסכמה.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_181" level="4">
+    <prompt lang="he">לפי GDPR, לקוח פוטנציאלי באיחוד מתנגד לשיווק ישיר מכם. מה חל?</prompt>
+    <answer correct="false">להפסיק רק אם ההתנגדות חוזרת פעמיים</answer>
+    <answer correct="true">להפסיק: זכות ההתנגדות מוחלטת</answer>
+    <answer correct="false">להמשיך אם יש אינטרס לגיטימי</answer>
+    <answer correct="false">להפסיק רק אחרי הודעה של 30 יום</answer>
+    <explanation lang="he">סעיף 21(3): כשאדם מתנגד לשיווק ישיר, אסור עוד להשתמש במידע שלו למטרה הזאת. אין כאן מבחן איזון.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_182" level="4">
+    <prompt lang="he">כלי sequencing שומר את פרטי הלקוחות הפוטנציאליים שלכם באיחוד ושולח להם מיילים בשמכם. איזה חוזה נדרש?</prompt>
+    <answer correct="false">הסכם סודיות (NDA) בלבד</answer>
+    <answer correct="false">הסכם משווק רגיל איתם</answer>
+    <answer correct="true">הסכם עיבוד נתונים (DPA)</answer>
+    <answer correct="false">רישיון תוכנה בלי שום תנאים</answer>
+    <explanation lang="he">סעיף 28 ל-GDPR מחייב חוזה עם כל מעבד (processor) שמטפל במידע אישי בשמכם, שמגדיר את חובותיו ואת גבולותיו.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_183" level="4">
+    <prompt lang="he">מהו הקנס המרבי לפי GDPR על ההפרות החמורות ביותר?</prompt>
+    <answer correct="true">20 מיליון € או 4% מהמחזור העולמי, לפי הגבוה</answer>
+    <answer correct="false">10 מיליון € או 2% מהמחזור העולמי, לפי הגבוה</answer>
+    <answer correct="false">5,000 אירו לכל אדם שנפגע</answer>
+    <answer correct="false">רק אזהרה, אף פעם לא קנס</answer>
+    <explanation lang="he">סעיף 83(5) קובע עד 20 מיליון אירו או 4% מהמחזור השנתי העולמי, לפי הגבוה. הפרות קלות יותר מוגבלות ל-10 מיליון או 2%.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_184" level="4">
+    <prompt lang="he">סוכנות שולחת מיילים קרים שמפרים את CAN-SPAM ומקדמים את המוצר שלכם. מי עלול להיות אחראי לפי החוק?</prompt>
+    <answer correct="false">רק הסוכנות ששלחה</answer>
+    <answer correct="false">רק פלטפורמת המייל</answer>
+    <answer correct="false">אף אחד, כל עוד הרשימה נקנתה</answer>
+    <answer correct="true">גם החברה שלכם וגם הסוכנות</answer>
+    <explanation lang="he">לפי ה-FTC, גם החברה שהמוצר שלה מקודם וגם החברה ששולחת עלולות לשאת באחריות, ולכן צריך לפקח על ספקים.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_185" level="5">
+    <prompt lang="he">פונים במייל ללקוחות פוטנציאליים באיחוד, עם מידע שהגיע מספק. לפי סעיף 14 ל-GDPR, מתי מיידעים אותם?</prompt>
+    <answer correct="false">רק אם הם מבקשים</answer>
+    <answer correct="true">לכל המאוחר במייל הראשון</answer>
+    <answer correct="false">תוך שנה מאיסוף המידע עליהם</answer>
+    <answer correct="false">רק אחרי שהם הופכים ללקוחות</answer>
+    <explanation lang="he">סעיף 14(3): אם המידע משמש ליצירת קשר עם האדם, יש למסור את מידע הפרטיות לכל המאוחר בפנייה הראשונה.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_186" level="5">
+    <prompt lang="he">אנשי קשר מבקשים למחוק את המידע עליהם ולא לפנות אליהם שוב. איך מכבדים את שתי הבקשות?</prompt>
+    <answer correct="true">מוחקים, ושומרים רק רשומת חסימה מינימלית</answer>
+    <answer correct="false">מוחקים הכול, כולל רשימת ההסרה</answer>
+    <answer correct="false">שומרים את כל הרשומה ומסמנים כלא פעילה</answer>
+    <answer correct="false">מעבירים את המידע ל-CRM אחר</answer>
+    <explanation lang="he">שמירת המינימום שנדרש לחסימה (למשל המייל או hash שלו) מאפשרת למנוע פניות בעתיד גם אחרי המחיקה.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_187" level="5">
+    <prompt lang="he">לפי PECR בבריטניה, אפשר לשלוח מיילים שיווקיים B2B לעובדים בחברה בע"מ בלי הסכמה?</prompt>
+    <answer correct="false">לא, תמיד נדרשת הסכמה</answer>
+    <answer correct="false">כן, ו-UK GDPR כבר לא חל</answer>
+    <answer correct="true">כן, אבל UK GDPR וזכות ההסרה עדיין חלים</answer>
+    <answer correct="false">רק לעוסקים יחידים ולשותפויות קטנות</answer>
+    <explanation lang="he">כלל ההסכמה של PECR למיילים לא חל על מנויים תאגידיים, אבל עוסקים יחידים נחשבים כאנשים פרטיים ו-UK GDPR עדיין חל.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_188" level="1">
+    <prompt lang="he">לשם מה משמש בעיקר דשבורד GTM?</prompt>
+    <answer correct="false">לשמירת גיבויים גולמיים של ה-CRM</answer>
+    <answer correct="true">להצגת מדדי משפך מרכזיים במבט אחד</answer>
+    <answer correct="false">לכתיבה ולשליחה של מיילים לנציגים</answer>
+    <answer correct="false">להרצת מערך השכר של החברה</answer>
+    <explanation lang="he">דשבורד הופך נתוני CRM ומחסן נתונים לגרפים של pipeline, המרה ופעילות, כדי שצוותים יזהו בעיות מהר.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_189" level="2">
+    <prompt lang="he">איזו שאילתת SQL סופרת כמה חשבונות שונים מופיעים בטבלה opps?</prompt>
+    <answer correct="false">SELECT COUNT(*) FROM opps</answer>
+    <answer correct="false">SELECT SUM(account_id) FROM opps</answer>
+    <answer correct="false">SELECT MAX(account_id) FROM opps</answer>
+    <answer correct="true">SELECT COUNT(DISTINCT account_id) FROM opps</answer>
+    <explanation lang="he">COUNT(*) סופר שורות של הזדמנויות, כך שחשבון עם שלוש הזדמנויות נספר שלוש פעמים. COUNT(DISTINCT ...) סופר כל חשבון פעם אחת.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_190" level="3">
+    <prompt lang="he">שאילתת משפך מחברת לידים להזדמנויות. למה להשתמש ב-LEFT JOIN ולא ב-INNER JOIN?</prompt>
+    <answer correct="true">כדי לשמור לידים שאין להם הזדמנות</answer>
+    <answer correct="false">כדי שהשאילתה תרוץ מהר יותר</answer>
+    <answer correct="false">כדי להשמיט לידים שאין להם מייל</answer>
+    <answer correct="false">כדי למיין לידים לפי תאריך יצירה</answer>
+    <explanation lang="he">INNER JOIN משאיר רק לידים שיש להם התאמה, ולכן לידים שלא הומרו נעלמים ושיעור ההמרה נראה כמו 100%.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_191" level="3">
+    <prompt lang="he">מה מהבאים הוא מדד מקדים (leading indicator) להכנסות החדשות ברבעון הבא?</prompt>
+    <answer correct="false">הכנסות שנסגרו ברבעון הקודם</answer>
+    <answer correct="false">נטישת לקוחות בשנה שעברה</answer>
+    <answer correct="true">pipeline איכותי שנוצר החודש</answer>
+    <answer correct="false">מספר החשבוניות ששולמו השבוע</answer>
+    <explanation lang="he">מדדים מאחרים (lagging) מדווחים על תוצאות שכבר קרו. pipeline איכותי חדש קודם להכנסות, ולכן מאפשר לפעול בזמן.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_192" level="3">
+    <prompt lang="he">שני דשבורדים מציגים סכומי "pipeline" שונים לאותו שבוע. מהו הפתרון הטוב לטווח ארוך?</prompt>
+    <answer correct="false">לחשב ממוצע של שני המספרים</answer>
+    <answer correct="true">הגדרת מדד אחת ומנוהלת לכולם</answer>
+    <answer correct="false">למחוק את הדשבורד הישן</answer>
+    <answer correct="false">לתת לכל צוות להחזיק גרסה משלו</answer>
+    <explanation lang="he">ההבדלים נובעים לרוב מסינונים, תאריכים או שלבים. הגדרה משותפת ומתועדת, למשל ב-semantic layer, מסיימת את הוויכוח.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_193" level="4">
+    <prompt lang="he">מהי הדרך המקובלת ב-SQL לבחור את נקודת המגע הראשונה של כל ליד מטבלת touches?</prompt>
+    <answer correct="false">GROUP BY lead_id with MIN(channel)</answer>
+    <answer correct="false">SELECT DISTINCT lead_id, channel</answer>
+    <answer correct="false">ORDER BY touched_at LIMIT 1</answer>
+    <answer correct="true">ROW_NUMBER() OVER (PARTITION BY lead_id ...)</answer>
+    <explanation lang="he">ROW_NUMBER() OVER (PARTITION BY lead_id ORDER BY touched_at) ממספר את נקודות המגע של כל ליד, ושומרים את שורה 1.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_194" level="4">
+    <prompt lang="he">למה צוותי GTM שומרים צילומי מצב (snapshots) יומיים של ה-pipeline הפתוח?</prompt>
+    <answer correct="true">טבלאות חיות לא מראות מצב pipeline בעבר</answer>
+    <answer correct="false">צילומי מצב גורמים ל-CRM להיטען מהר</answer>
+    <answer correct="false">ה-CRM מוחק עסקאות בכל לילה</answer>
+    <answer correct="false">צילומי מצב מחליפים לגמרי את הצורך בגיבויים</answer>
+    <explanation lang="he">עסקאות משנות סכום, שלב ותאריך סגירה. בלי צילומי מצב אי אפשר לענות על "מה היה ה-pipeline שלנו ב-1 במרץ?".</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_195" level="4">
+    <prompt lang="he">ב-PostgreSQL, השאילתה SELECT won / total AS rate, עם עמודות שלמים won = 3 ו-total = 4, מחזירה מה?</prompt>
+    <answer correct="false">0.75</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">NULL</answer>
+    <explanation lang="he">חילוק שלם בשלם ב-PostgreSQL הוא חילוק שלמים, ולכן 3 / 4 שווה 0. ממירים קודם, למשל won::numeric / total.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_196" level="4">
+    <prompt lang="he">בטבלת לידים, במה COUNT(converted_at) שונה מ-COUNT(*)?</prompt>
+    <answer correct="false">הם תמיד מחזירים אותו מספר</answer>
+    <answer correct="false">COUNT(converted_at) תמיד איטי בהרבה</answer>
+    <answer correct="true">הוא מדלג על NULL, וסופר לידים שהומרו</answer>
+    <answer correct="false">COUNT(*) מדלג על שורות עם NULL כלשהו</answer>
+    <explanation lang="he">COUNT(column) מתעלם מ-NULL, ולכן סופר רק לידים עם תאריך המרה. COUNT(*) סופר כל שורה.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_197" level="4">
+    <prompt lang="he">SDRs מתוגמלים לפי פגישות שנקבעו, ומהר מאוד הרבה פגישות הן באיכות נמוכה. איזה חוק מתאר את זה?</prompt>
+    <answer correct="true">חוק גודהארט (Goodhart)</answer>
+    <answer correct="false">חוק מור (Moore)</answer>
+    <answer correct="false">חוק מטקאלף (Metcalfe)</answer>
+    <answer correct="false">חוק פרקינסון (Parkinson)</answer>
+    <explanation lang="he">חוק גודהארט: כשמדד הופך ליעד, הוא מפסיק להיות מדד טוב. משלבים מדדי כמות עם בדיקות איכות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_198" level="5">
+    <prompt lang="he">בחיבור הזדמנויות לתפקידי אנשי הקשר שלהן, סך ה-pipeline מוכפל פתאום. למה?</prompt>
+    <answer correct="false">הסכומים נשמרים בשני מטבעות</answer>
+    <answer correct="false">ה-join משמיט בשקט עסקאות closed-lost</answer>
+    <answer correct="false">SUM מתעלם מסכומים שהם NULL</answer>
+    <answer correct="true">כל עסקה חוזרת פעם אחת לכל איש קשר</answer>
+    <explanation lang="he">join של אחד-לרבים מכפיל שורות, ולכן SUM(amount) סופר עסקה פעם לכל איש קשר. מסכמים לפני ה-join או מסירים כפילויות לפי מזהה הזדמנות.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_199" level="5">
+    <prompt lang="he">ספירת הלידים היומית ב-CRM ובמחסן הנתונים שונה רק סביב חצות. מה הסיבה הסבירה?</prompt>
+    <answer correct="false">מחסן הנתונים משמיט לידים באקראי</answer>
+    <answer correct="true">כל מערכת חותכת ימים באזור זמן אחר</answer>
+    <answer correct="false">ללידים שנוצרו בלילה אין כתובת מייל</answer>
+    <answer correct="false">ה-CRM סופר סופי שבוע פעמיים</answer>
+    <explanation lang="he">אם מערכת אחת מקבצת לפי UTC והשנייה לפי שעון מקומי, לידים סביב חצות נופלים בתאריכים שונים. בוחרים אזור זמן אחד.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_200" level="5">
+    <prompt lang="he">ערוץ A ממיר טוב יותר מ-B בכל סגמנט, אבל גרוע יותר בסך הכול. איך קוראים לזה?</prompt>
+    <answer correct="false">הטיית השורדים</answer>
+    <answer correct="false">רגרסיה לממוצע</answer>
+    <answer correct="false">כשל שיעור הבסיס</answer>
+    <answer correct="true">הפרדוקס של סימפסון</answer>
+    <explanation lang="he">תמהיל שונה של סגמנטים יכול להפוך מגמה כשמאחדים את הנתונים. משווים בתוך כל סגמנט או מתקנים לפי התמהיל.</explanation>
+  </question>
+</question-bank>

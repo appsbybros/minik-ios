@@ -52,9 +52,18 @@ private final class AudioBundleToken {}
     }
 
     /// Android `onInit` (2026-11): speech is offered only when the phone has a voice for the app language
-    /// (`setLanguage(...) >= LANG_AVAILABLE`); otherwise no phrase is offered and nothing is spoken.
-    static func voiceAvailable(_ language: String = AppText.speechLanguage) -> Bool {
-        return voice(language) != nil
+    /// (`setLanguage(...) >= LANG_AVAILABLE`); otherwise no phrase is offered and nothing is spoken. Like Android's
+    /// `onInit`, the answer comes later: the voices are looked up off the main thread, since on a freshly installed
+    /// device the first lookup waits for the speech service (minutes on a new simulator) and the first frame must never
+    /// wait for it (2026-12-19: a white first launch). The voices found, and US English for `speak(english:)`, are kept
+    /// for `speak`.
+    static func lookUpVoice(_ language: String = AppText.speechLanguage) async -> Bool {
+        return await Task.detached(priority: .userInitiated) { () -> Bool in
+            let voice = findVoice(language)
+            if let voice { foundVoices.keep(voice, for: language) }
+            if let english = findVoice("en-US") { foundVoices.keep(english, for: "en-US") }
+            return voice != nil
+        }.value
     }
 
     /// Android `speak(s, english, queued)`: QUEUE_FLUSH (or QUEUE_ADD for a chosen phrase) with the phone language
@@ -63,17 +72,40 @@ private final class AudioBundleToken {}
         if text.isEmpty { return }
         if !queued { synthesizer.stopSpeaking(at: .immediate) }
         let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = GameAudio.voice(english ? "en-US" : AppText.speechLanguage)
+        // The voice found off the main thread; until then (or without one) the system's default voice.
+        utterance.voice = foundVoices.voice(english ? "en-US" : AppText.speechLanguage)
         synthesizer.speak(utterance)
     }
 
     func stopSpeech() {
         synthesizer.stopSpeaking(at: .immediate)
     }
+}
 
-    private static func voice(_ language: String) -> AVSpeechSynthesisVoice? {
-        if let exact = AVSpeechSynthesisVoice(language: language) { return exact }
-        let prefix = language.lowercased()
-        return AVSpeechSynthesisVoice.speechVoices().first { $0.language.lowercased().hasPrefix(prefix) }
+/// The voice for a language: the exact one, or the first whose language starts with it. It can block for minutes on a
+/// fresh device, so it runs off the main thread (`GameAudio.lookUpVoice`).
+private func findVoice(_ language: String) -> AVSpeechSynthesisVoice? {
+    if let exact = AVSpeechSynthesisVoice(language: language) { return exact }
+    let prefix = language.lowercased()
+    return AVSpeechSynthesisVoice.speechVoices().first { $0.language.lowercased().hasPrefix(prefix) }
+}
+
+/// The voices `GameAudio.lookUpVoice` found, by language (written off the main thread, read by `speak`).
+private final class FoundVoices: @unchecked Sendable {
+    private let lock = NSLock()
+    private var voices: [String: AVSpeechSynthesisVoice] = [:]
+
+    func keep(_ voice: AVSpeechSynthesisVoice, for language: String) {
+        lock.lock()
+        voices[language] = voice
+        lock.unlock()
+    }
+
+    func voice(_ language: String) -> AVSpeechSynthesisVoice? {
+        lock.lock()
+        defer { lock.unlock() }
+        return voices[language]
     }
 }
+
+private let foundVoices = FoundVoices()

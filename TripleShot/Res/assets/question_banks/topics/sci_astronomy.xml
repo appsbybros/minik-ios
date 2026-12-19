@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="SCIENCE" language="he">
+  <question id="sci_astronomy_001" level="1">
+    <prompt lang="he">כמה כוכבי לכת יש במערכת השמש?</prompt>
+    <answer correct="false">שבעה</answer>
+    <answer correct="false">תשעה</answer>
+    <answer correct="true">שמונה</answer>
+    <answer correct="false">עשרה</answer>
+    <explanation lang="he">כוכב חמה, נוגה, כדור הארץ, מאדים, צדק, שבתאי, אורנוס ונפטון. פלוטו מוגדר מאז 2006 ככוכב לכת ננסי.</explanation>
+  </question>
+  <question id="sci_astronomy_002" level="1">
+    <prompt lang="he">איזה סוג של גרם שמיים היא השמש?</prompt>
+    <answer correct="false">כוכב לכת</answer>
+    <answer correct="false">שביט</answer>
+    <answer correct="true">כוכב</answer>
+    <answer correct="false">ירח</answer>
+    <explanation lang="he">השמש היא כוכב, כדור ענק של גז לוהט שמפיק אור משלו. היא נראית גדולה מכוכבים אחרים רק כי היא קרובה.</explanation>
+  </question>
+  <question id="sci_astronomy_003" level="1">
+    <prompt lang="he">איזה כוכב לכת מכונה "הכוכב האדום"?</prompt>
+    <answer correct="false">צדק</answer>
+    <answer correct="true">מאדים</answer>
+    <answer correct="false">נוגה</answer>
+    <answer correct="false">כוכב חמה</answer>
+    <explanation lang="he">מאדים נראה אדמדם כי האבק על פני השטח שלו עשיר בתחמוצת ברזל, אותו חומר שיש בחלודה.</explanation>
+  </question>
+  <question id="sci_astronomy_004" level="1">
+    <prompt lang="he">מה המקום של כדור הארץ בסדר כוכבי הלכת, מהשמש והלאה?</prompt>
+    <answer correct="false">השני</answer>
+    <answer correct="false">הרביעי</answer>
+    <answer correct="true">השלישי</answer>
+    <answer correct="false">החמישי</answer>
+    <explanation lang="he">הסדר הוא כוכב חמה, נוגה, כדור הארץ ומאדים, ולכן כדור הארץ הוא כוכב הלכת השלישי מהשמש.</explanation>
+  </question>
+  <question id="sci_astronomy_005" level="1">
+    <prompt lang="he">איזה כוכב לכת הוא הרחוק ביותר מהשמש?</prompt>
+    <answer correct="true">נפטון</answer>
+    <answer correct="false">אורנוס</answer>
+    <answer correct="false">שבתאי</answer>
+    <answer correct="false">פלוטו</answer>
+    <explanation lang="he">נפטון הוא כוכב הלכת השמיני והחיצוני ביותר, רחוק מהשמש פי 30 בערך מכדור הארץ. פלוטו הוא כוכב לכת ננסי.</explanation>
+  </question>
+  <question id="sci_astronomy_006" level="1">
+    <prompt lang="he">בערך כמה זמן לוקח לכדור הארץ להקיף את השמש פעם אחת?</prompt>
+    <answer correct="false">יום אחד</answer>
+    <answer correct="false">חודש אחד</answer>
+    <answer correct="true">כ-365 ימים</answer>
+    <answer correct="false">כ-10 שנים</answer>
+    <explanation lang="he">הקפה אחת של השמש נמשכת כ-365.25 ימים, וזו השנה שלנו.</explanation>
+  </question>
+  <question id="sci_astronomy_007" level="1">
+    <prompt lang="he">מה גורם ליום ולילה על כדור הארץ?</prompt>
+    <answer correct="true">סיבוב כדור הארץ סביב צירו</answer>
+    <answer correct="false">הירח שמסתיר את השמש</answer>
+    <answer correct="false">הקפת כדור הארץ את השמש</answer>
+    <answer correct="false">עננים שמכסים את השמש</answer>
+    <explanation lang="he">כדור הארץ מסתובב סביב צירו פעם בכ-24 שעות. בחצי הפונה לשמש יום, ובחצי האחר לילה.</explanation>
+  </question>
+  <question id="sci_astronomy_008" level="1">
+    <prompt lang="he">מהו "כוכב נופל"?</prompt>
+    <answer correct="false">כוכב שנופל לכדור הארץ</answer>
+    <answer correct="true">מטאור שנשרף באטמוספרה</answer>
+    <answer correct="false">שביט שחולף ליד השמש</answer>
+    <answer correct="false">כוכב לכת שנע מהר</answer>
+    <explanation lang="he">זה מטאור: גרגר אבק או סלע קטן מהחלל שמתחמם וזוהר כשהוא חודר במהירות לאטמוספרה של כדור הארץ.</explanation>
+  </question>
+  <question id="sci_astronomy_009" level="1">
+    <prompt lang="he">איזה כוכב הוא הקרוב ביותר לכדור הארץ?</prompt>
+    <answer correct="true">השמש</answer>
+    <answer correct="false">כוכב הצפון</answer>
+    <answer correct="false">סיריוס</answer>
+    <answer correct="false">פרוקסימה קנטאורי</answer>
+    <explanation lang="he">השמש היא כוכב במרחק כ-150 מיליון קילומטרים. הכוכב הבא בתור, פרוקסימה קנטאורי, רחוק כ-4.2 שנות אור.</explanation>
+  </question>
+  <question id="sci_astronomy_010" level="1">
+    <prompt lang="he">מי היה האדם הראשון שהלך על הירח?</prompt>
+    <answer correct="false">באז אולדרין</answer>
+    <answer correct="false">יורי גגרין</answer>
+    <answer correct="false">מייקל קולינס</answer>
+    <answer correct="true">ניל ארמסטרונג</answer>
+    <explanation lang="he">ניל ארמסטרונג, מפקד אפולו 11, יצא ראשון אל פני הירח. באז אולדרין הצטרף אליו כעבור כ-20 דקות.</explanation>
+  </question>
+  <question id="sci_astronomy_011" level="1">
+    <prompt lang="he">לאיזה כוכב לכת יש את פני השטח החמים ביותר?</prompt>
+    <answer correct="true">נוגה</answer>
+    <answer correct="false">כוכב חמה</answer>
+    <answer correct="false">מאדים</answer>
+    <answer correct="false">צדק</answer>
+    <explanation lang="he">האטמוספרה הסמיכה של נוגה, רובה פחמן דו-חמצני, לוכדת חום ושומרת על כ-465 מעלות, יותר מבכוכב חמה הקרוב יותר לשמש.</explanation>
+  </question>
+  <question id="sci_astronomy_012" level="1">
+    <prompt lang="he">ממה עשוי שביט בעיקר?</prompt>
+    <answer correct="false">גז לוהט וזוהר</answer>
+    <answer correct="false">ברזל מוצק</answer>
+    <answer correct="true">קרח, אבק וסלע</answer>
+    <answer correct="false">מים נוזליים</answer>
+    <explanation lang="he">גרעין השביט הוא "כדור שלג מלוכלך" של קרח, אבק וסלע. ליד השמש הקרח הופך לגז ויוצר ערפל זוהר וזנבות.</explanation>
+  </question>
+  <question id="sci_astronomy_013" level="1">
+    <prompt lang="he">באיזה כוכב לכת נמצא הכתם האדום הגדול, סערה ענקית?</prompt>
+    <answer correct="true">צדק</answer>
+    <answer correct="false">מאדים</answer>
+    <answer correct="false">שבתאי</answer>
+    <answer correct="false">נפטון</answer>
+    <explanation lang="he">הכתם האדום הגדול הוא סערה בצדק שרחבה יותר מכדור הארץ. צופים בה כבר יותר מ-150 שנה.</explanation>
+  </question>
+  <question id="sci_astronomy_014" level="1">
+    <prompt lang="he">איך נקרא מופע הירח שבו רואים את כל הצד המואר שלו?</prompt>
+    <answer correct="false">ירח חדש</answer>
+    <answer correct="true">ירח מלא</answer>
+    <answer correct="false">חצי ירח</answer>
+    <answer correct="false">סהר</answer>
+    <explanation lang="he">בירח מלא הירח נמצא בצד של כדור הארץ שמול השמש, ולכן רואים את כל החצי המואר שלו.</explanation>
+  </question>
+  <question id="sci_astronomy_015" level="1">
+    <prompt lang="he">פלוטו כבר אינו נחשב כוכב לכת. איך מגדירים אותו היום?</prompt>
+    <answer correct="true">כוכב לכת ננסי</answer>
+    <answer correct="false">שביט</answer>
+    <answer correct="false">אסטרואיד</answer>
+    <answer correct="false">ירח של נפטון</answer>
+    <explanation lang="he">ב-2006 הגדיר האיגוד האסטרונומי הבין-לאומי את פלוטו ככוכב לכת ננסי, יחד עם גופים כמו אריס וקרס.</explanation>
+  </question>
+  <question id="sci_astronomy_016" level="1">
+    <prompt lang="he">מהי קבוצת כוכבים (קונסטלציה)?</prompt>
+    <answer correct="false">קבוצה של כוכבי לכת שכנים</answer>
+    <answer correct="false">צביר קטן של גלקסיות רחוקות</answer>
+    <answer correct="true">תבנית כוכבים בשמיים בעלת שם</answer>
+    <answer correct="false">טבעת אבק שמקיפה כוכב</answer>
+    <explanation lang="he">קבוצות כוכבים הן תבניות שקיבלו שמות כבר בעת העתיקה, כמו אוריון. הכוכבים שבהן בדרך כלל אינם קרובים זה לזה בחלל.</explanation>
+  </question>
+  <question id="sci_astronomy_017" level="1">
+    <prompt lang="he">בערך באיזה כיוון השמש זורחת?</prompt>
+    <answer correct="false">מערב</answer>
+    <answer correct="true">מזרח</answer>
+    <answer correct="false">צפון</answer>
+    <answer correct="false">דרום</answer>
+    <explanation lang="he">כדור הארץ מסתובב ממערב למזרח, ולכן השמש, הירח והכוכבים נראים זורחים במזרח ושוקעים במערב.</explanation>
+  </question>
+  <question id="sci_astronomy_018" level="1">
+    <prompt lang="he">מה שמו של כוכב הצפון?</prompt>
+    <answer correct="false">סיריוס</answer>
+    <answer correct="false">וגה</answer>
+    <answer correct="false">בטלג'וז</answer>
+    <answer correct="true">פולריס</answer>
+    <explanation lang="he">פולריס נמצא כמעט בדיוק מעל הקוטב הצפוני של כדור הארץ, ולכן כמעט אינו זז בשמיים ומסמן את כיוון הצפון.</explanation>
+  </question>
+  <question id="sci_astronomy_019" level="1">
+    <prompt lang="he">היכן נמצאת חגורת האסטרואידים הראשית?</prompt>
+    <answer correct="false">בין כדור הארץ למאדים</answer>
+    <answer correct="false">בין צדק לשבתאי</answer>
+    <answer correct="false">בין נוגה לכדור הארץ</answer>
+    <answer correct="true">בין מאדים לצדק</answer>
+    <explanation lang="he">מיליוני גופים סלעיים מקיפים שם את השמש, אבל כולם יחד שוקלים רק כ-3% ממסת הירח.</explanation>
+  </question>
+  <question id="sci_astronomy_020" level="1">
+    <prompt lang="he">איך נקרא סלע מהחלל ששורד את הנפילה ונוחת על הקרקע?</prompt>
+    <answer correct="true">מטאוריט</answer>
+    <answer correct="false">מטאור</answer>
+    <answer correct="false">שביט</answer>
+    <answer correct="false">לוויין</answer>
+    <explanation lang="he">מטאור הוא פס האור בשמיים. חלק ששורד את הנפילה ומגיע לקרקע נקרא מטאוריט.</explanation>
+  </question>
+  <question id="sci_astronomy_021" level="1">
+    <prompt lang="he">מה הם הבורות העגולים שמכסים חלק גדול מפני הירח?</prompt>
+    <answer correct="false">פסגות של הרי געש ישנים</answer>
+    <answer correct="false">אגמים שהתייבשו</answer>
+    <answer correct="true">מכתשי פגיעה</answer>
+    <answer correct="false">חורים שחפרו הגאות והשפל</answer>
+    <explanation lang="he">רוב המכתשים בירח נוצרו מפגיעות של מטאורואידים ואסטרואידים. בלי רוח וגשם שישחקו אותם, הם נשמרים מיליארדי שנים.</explanation>
+  </question>
+  <question id="sci_astronomy_022" level="1">
+    <prompt lang="he">מהי תחנת החלל הבין-לאומית?</prompt>
+    <answer correct="false">טלסקופ שהוצב על הירח</answer>
+    <answer correct="false">אתר שיגור טילים בפלורידה</answer>
+    <answer correct="false">בסיס מחקר על מאדים</answer>
+    <answer correct="true">מעבדה מאוישת שמקיפה את כדור הארץ</answer>
+    <explanation lang="he">התחנה מקיפה את כדור הארץ בגובה של כ-400 קילומטרים. אסטרונאוטים ממדינות רבות חיים ועובדים בה ברציפות מאז 2000.</explanation>
+  </question>
+  <question id="sci_astronomy_023" level="1">
+    <prompt lang="he">מהו כוכב הלכת הקטן ביותר?</prompt>
+    <answer correct="false">מאדים</answer>
+    <answer correct="true">כוכב חמה</answer>
+    <answer correct="false">נוגה</answer>
+    <answer correct="false">כדור הארץ</answer>
+    <explanation lang="he">כוכב חמה הוא כוכב הלכת הקטן ביותר, רק מעט גדול יותר מהירח שלנו.</explanation>
+  </question>
+  <question id="sci_astronomy_024" level="1">
+    <prompt lang="he">באיזו שנה נחתו בני אדם לראשונה על הירח?</prompt>
+    <answer correct="false">1957</answer>
+    <answer correct="false">1961</answer>
+    <answer correct="true">1969</answer>
+    <answer correct="false">1975</answer>
+    <explanation lang="he">אפולו 11 נחתה ב-20 ביולי 1969. עד 1972 הלכו על הירח 12 אסטרונאוטים, בשש נחיתות.</explanation>
+  </question>
+  <question id="sci_astronomy_025" level="1">
+    <prompt lang="he">מה התפקיד העיקרי של טלסקופ?</prompt>
+    <answer correct="false">מודד את לחץ האוויר</answer>
+    <answer correct="false">שולח אותות רדיו לחלליות</answer>
+    <answer correct="false">מגן על העין מאור השמש</answer>
+    <answer correct="true">אוסף אור מעצמים חלשים ורחוקים</answer>
+    <explanation lang="he">טלסקופ אוסף הרבה יותר אור מהעין ומגדיל את התמונה, וכך אפשר לראות עצמים חלשים ורחוקים.</explanation>
+  </question>
+  <question id="sci_astronomy_026" level="1">
+    <prompt lang="he">איזה כוכב לכת מכונה לעיתים "התאום של כדור הארץ" בגלל גודלו הדומה?</prompt>
+    <answer correct="true">נוגה</answer>
+    <answer correct="false">מאדים</answer>
+    <answer correct="false">כוכב חמה</answer>
+    <answer correct="false">נפטון</answer>
+    <explanation lang="he">נוגה כמעט זהה לכדור הארץ בגודל ובמסה, אבל האטמוספרה הסמיכה והלוהטת שלו שונה מאוד משלנו.</explanation>
+  </question>
+  <question id="sci_astronomy_027" level="1">
+    <prompt lang="he">מהי גלקסיה?</prompt>
+    <answer correct="false">כוכב ענק אחד ובהיר במיוחד</answer>
+    <answer correct="true">מיליארדי כוכבים שקשורים בכבידה</answer>
+    <answer correct="false">ענן גז שעוטף כוכב לכת</answer>
+    <answer correct="false">כוכבי לכת סביב כוכב יחיד</answer>
+    <explanation lang="he">גלקסיה היא אוסף עצום של כוכבים, גז, אבק וחומר אפל שקשורים בכבידה. שביל החלב שלנו הוא אחת מגלקסיות רבות.</explanation>
+  </question>
+  <question id="sci_astronomy_028" level="1">
+    <prompt lang="he">כמה ימים יש בשנה מעוברת בלוח הלועזי?</prompt>
+    <answer correct="false">365</answer>
+    <answer correct="true">366</answer>
+    <answer correct="false">364</answer>
+    <answer correct="false">360</answer>
+    <explanation lang="he">בשנה מעוברת מוסיפים את 29 בפברואר, וכך יש בה 366 ימים. זה שומר על התאמת הלוח להקפה של כ-365.25 ימים.</explanation>
+  </question>
+  <question id="sci_astronomy_029" level="1">
+    <prompt lang="he">מהו כוכב הלכת השני בגודלו?</prompt>
+    <answer correct="false">נפטון</answer>
+    <answer correct="false">אורנוס</answer>
+    <answer correct="true">שבתאי</answer>
+    <answer correct="false">כדור הארץ</answer>
+    <explanation lang="he">שבתאי שני בגודלו רק לצדק. הקוטר שלו גדול פי 9 בערך מזה של כדור הארץ.</explanation>
+  </question>
+  <question id="sci_astronomy_030" level="1">
+    <prompt lang="he">איך נקרא גוף טבעי שמקיף כוכב לכת?</prompt>
+    <answer correct="true">ירח</answer>
+    <answer correct="false">כוכב</answer>
+    <answer correct="false">שביט</answer>
+    <answer correct="false">ערפילית</answer>
+    <explanation lang="he">ירח הוא לוויין טבעי. לכדור הארץ יש ירח אחד, ולצדק ולשבתאי יש עשרות ירחים.</explanation>
+  </question>
+  <question id="sci_astronomy_031" level="1">
+    <prompt lang="he">איך נקרא המדע שחוקר כוכבים, כוכבי לכת והחלל?</prompt>
+    <answer correct="true">אסטרונומיה</answer>
+    <answer correct="false">אסטרולוגיה</answer>
+    <answer correct="false">גאולוגיה</answer>
+    <answer correct="false">מטאורולוגיה</answer>
+    <explanation lang="he">אסטרונומיה חוקרת את החלל בעזרת תצפיות ופיזיקה. אסטרולוגיה טוענת שהכוכבים קובעים את גורל בני האדם, ומחקרים אינם תומכים בכך.</explanation>
+  </question>
+  <question id="sci_astronomy_032" level="1">
+    <prompt lang="he">כשבישראל קיץ, איזו עונה יש באוסטרליה?</prompt>
+    <answer correct="false">קיץ</answer>
+    <answer correct="false">אביב</answer>
+    <answer correct="true">חורף</answer>
+    <answer correct="false">סתיו</answer>
+    <explanation lang="he">ביוני נטיית הציר מפנה את חצי הכדור הצפוני אל השמש, ואילו חצי הכדור הדרומי נוטה ממנה ויש בו חורף.</explanation>
+  </question>
+  <question id="sci_astronomy_033" level="1">
+    <prompt lang="he">איך נקראת הדרך שבה כוכב לכת נע סביב השמש?</prompt>
+    <answer correct="false">ציר</answer>
+    <answer correct="true">מסלול</answer>
+    <answer correct="false">סיבוב</answer>
+    <answer correct="false">זנב</answer>
+    <explanation lang="he">מסלול הוא הדרך המעוקלת שגוף אחד עובר סביב גוף אחר בגלל הכבידה. מסלולי כוכבי הלכת הם מעגלים מעט מתוחים.</explanation>
+  </question>
+  <question id="sci_astronomy_034" level="1">
+    <prompt lang="he">באיזו קבוצת כוכבים יש שורה מפורסמת של שלושה כוכבים שנקראת "חגורה"?</prompt>
+    <answer correct="true">אוריון</answer>
+    <answer correct="false">הדובה הגדולה</answer>
+    <answer correct="false">קסיופאה</answer>
+    <answer correct="false">אריה</answer>
+    <explanation lang="he">באוריון, הצייד, שלושה כוכבים בהירים בשורה יוצרים את החגורה. בקבוצה נמצאים גם בטלג'וז האדום וריגל הכחלחל.</explanation>
+  </question>
+  <question id="sci_astronomy_035" level="1">
+    <prompt lang="he">איזה מכוכבי הלכת האלה הוא ענק שעשוי בעיקר מגז?</prompt>
+    <answer correct="false">מאדים</answer>
+    <answer correct="false">נוגה</answer>
+    <answer correct="false">כוכב חמה</answer>
+    <answer correct="true">צדק</answer>
+    <explanation lang="he">צדק עשוי בעיקר ממימן והליום. כוכב חמה, נוגה, כדור הארץ ומאדים הם כוכבי לכת סלעיים וקטנים יותר.</explanation>
+  </question>
+  <question id="sci_astronomy_036" level="1">
+    <prompt lang="he">מי היה האדם הראשון בחלל?</prompt>
+    <answer correct="false">ניל ארמסטרונג</answer>
+    <answer correct="false">ג'ון גלן</answer>
+    <answer correct="true">יורי גגרין</answer>
+    <answer correct="false">אלן שפרד</answer>
+    <explanation lang="he">יורי גגרין מברית המועצות הקיף את כדור הארץ פעם אחת ב-12 באפריל 1961, בחללית ווסטוק 1. הטיסה נמשכה כ-108 דקות.</explanation>
+  </question>
+  <question id="sci_astronomy_037" level="1">
+    <prompt lang="he">למה נראה שצורת הירח משתנה במשך החודש?</prompt>
+    <answer correct="false">צל כדור הארץ נופל על חלק ממנו</answer>
+    <answer correct="true">רואים כל פעם חלק אחר מצידו המואר</answer>
+    <answer correct="false">עננים על הירח מסתירים חלקים ממנו</answer>
+    <answer correct="false">הירח באמת גדל וקטן</answer>
+    <explanation lang="he">חצי מהירח מואר תמיד בידי השמש. בזמן שהוא מקיף את כדור הארץ, רואים חלק גדול או קטן יותר מהחצי הזה, ואלה המופעים.</explanation>
+  </question>
+  <question id="sci_astronomy_038" level="1">
+    <prompt lang="he">ממה עשויה השמש בעיקר?</prompt>
+    <answer correct="false">חמצן וחנקן</answer>
+    <answer correct="false">ברזל וסלע מותכים</answer>
+    <answer correct="true">מימן והליום</answer>
+    <answer correct="false">פחמן וחמצן</answer>
+    <explanation lang="he">במסה, השמש היא כשלושה רבעים מימן וכרבע הליום, עם מעט יסודות כבדים יותר כמו חמצן ופחמן.</explanation>
+  </question>
+  <question id="sci_astronomy_039" level="1">
+    <prompt lang="he">בערך כמה זמן לוקח לירח לעבור את כל המופעים, מירח מלא לירח מלא?</prompt>
+    <answer correct="false">כשבוע</answer>
+    <answer correct="true">כחודש</answer>
+    <answer correct="false">כשנה</answer>
+    <answer correct="false">כיום</answer>
+    <explanation lang="he">מחזור המופעים נמשך כ-29.5 ימים. המילה "חודש" באה מחידוש הירח בתחילת כל מחזור.</explanation>
+  </question>
+  <question id="sci_astronomy_040" level="1">
+    <prompt lang="he">ממה עשויות בעיקר הטבעות של שבתאי?</prompt>
+    <answer correct="false">יריעות מתכת דקות ומוצקות</answer>
+    <answer correct="false">ענני גז לוהטים</answer>
+    <answer correct="false">טיפות של מים נוזליים</answer>
+    <answer correct="true">גושי קרח וסלע</answer>
+    <explanation lang="he">הטבעות הן אינספור גושים, בעיקר של קרח מים, מגרגרי אבק ועד גושים בגודל בית, וכל אחד מקיף את שבתאי בעצמו.</explanation>
+  </question>
+  <question id="sci_astronomy_041" level="2">
+    <prompt lang="he">מה היה ספוטניק 1, ששוגר בידי ברית המועצות ב-1957?</prompt>
+    <answer correct="false">החללית הראשונה עם צוות</answer>
+    <answer correct="true">הלוויין המלאכותי הראשון</answer>
+    <answer correct="false">הגשושית הראשונה שנחתה על הירח</answer>
+    <answer correct="false">תחנת החלל הראשונה</answer>
+    <explanation lang="he">ספוטניק 1 שוגר ב-4 באוקטובר 1957 ושידר צפצופי רדיו מהמסלול. השיגור פתח את עידן החלל ואת המרוץ לחלל.</explanation>
+  </question>
+  <question id="sci_astronomy_042" level="2">
+    <prompt lang="he">מי הציע, בספר משנת 1543, שכדור הארץ וכוכבי הלכת מקיפים את השמש?</prompt>
+    <answer correct="false">קלאודיוס תלמי</answer>
+    <answer correct="false">טיכו ברהה</answer>
+    <answer correct="false">גלילאו גליליי</answer>
+    <answer correct="true">ניקולאוס קופרניקוס</answer>
+    <explanation lang="he">בספרו "על סיבובי הגלגלים השמימיים" הציב קופרניקוס את השמש במרכז, במקום המודל של תלמי שבו כדור הארץ במרכז.</explanation>
+  </question>
+  <question id="sci_astronomy_043" level="2">
+    <prompt lang="he">איזה כוכב לכת מסתובב כשהוא שוכב על הצד?</prompt>
+    <answer correct="false">נפטון</answer>
+    <answer correct="true">אורנוס</answer>
+    <answer correct="false">שבתאי</answer>
+    <answer correct="false">מאדים</answer>
+    <explanation lang="he">ציר הסיבוב של אורנוס נוטה בכ-98 מעלות, ולכן הוא "מתגלגל" סביב השמש על צידו. ייתכן שהתנגשות ענקית בעבר הטתה אותו.</explanation>
+  </question>
+  <question id="sci_astronomy_044" level="2">
+    <prompt lang="he">על איזה כוכב לכת נמצא הר אולימפוס, הר הגעש הגדול ביותר במערכת השמש?</prompt>
+    <answer correct="false">נוגה</answer>
+    <answer correct="false">כדור הארץ</answer>
+    <answer correct="true">מאדים</answer>
+    <answer correct="false">כוכב חמה</answer>
+    <explanation lang="he">הר אולימפוס במאדים מגיע לגובה של כ-22 קילומטרים, יותר מפי שניים מגובה האוורסט.</explanation>
+  </question>
+  <question id="sci_astronomy_045" level="2">
+    <prompt lang="he">באיזה צבע נראים הכוכבים החמים ביותר?</prompt>
+    <answer correct="false">אדום</answer>
+    <answer correct="true">כחול</answer>
+    <answer correct="false">כתום</answer>
+    <answer correct="false">צהוב</answer>
+    <explanation lang="he">גוף חם יותר זוהר באורכי גל קצרים יותר. הכוכבים החמים ביותר נראים כחולים, הקרים ביותר אדומים, והשמש באמצע.</explanation>
+  </question>
+  <question id="sci_astronomy_046" level="2">
+    <prompt lang="he">מהי יחידה אסטרונומית (AU)?</prompt>
+    <answer correct="true">המרחק הממוצע מכדור הארץ לשמש</answer>
+    <answer correct="false">המרחק שהאור עובר בשנה</answer>
+    <answer correct="false">הרוחב של שביל החלב</answer>
+    <answer correct="false">המרחק בין כדור הארץ לירח</answer>
+    <explanation lang="he">יחידה אסטרונומית היא כ-150 מיליון קילומטרים, המרחק הממוצע של כדור הארץ מהשמש. היא נוחה למרחקים בתוך מערכת השמש.</explanation>
+  </question>
+  <question id="sci_astronomy_047" level="2">
+    <prompt lang="he">באיזה מופע של הירח יכול להתרחש ליקוי חמה?</prompt>
+    <answer correct="true">מולד הירח</answer>
+    <answer correct="false">ירח מלא</answer>
+    <answer correct="false">רבע ראשון</answer>
+    <answer correct="false">רבע אחרון</answer>
+    <explanation lang="he">בליקוי חמה הירח צריך להיות בין כדור הארץ לשמש. זה קורה רק במולד, כשהצד החשוך של הירח פונה אלינו.</explanation>
+  </question>
+  <question id="sci_astronomy_048" level="2">
+    <prompt lang="he">מה גורם לליקוי ירח?</prompt>
+    <answer correct="false">הירח עובר לפני השמש</answer>
+    <answer correct="false">עננים מסתירים את הירח</answer>
+    <answer correct="false">אור השמש נחלש לזמן קצר מאוד</answer>
+    <answer correct="true">צל כדור הארץ נופל על הירח</answer>
+    <explanation lang="he">כשכדור הארץ נמצא בדיוק בין השמש לירח, בירח מלא, הצל שלו מחשיך את הירח. כל מי שבצד הלילה של כדור הארץ יכול לראות זאת.</explanation>
+  </question>
+  <question id="sci_astronomy_049" level="2">
+    <prompt lang="he">מה מיוחד ביום השוויון, בסביבות 20 במרץ ו-22 בספטמבר?</prompt>
+    <answer correct="true">היום והלילה כמעט שווים</answer>
+    <answer correct="false">זה היום הארוך ביותר בשנה</answer>
+    <answer correct="false">הירח הכי קרוב לכדור הארץ</answer>
+    <answer correct="false">כדור הארץ הכי קרוב לשמש</answer>
+    <explanation lang="he">ביום השוויון השמש נמצאת מעל קו המשווה, ולכן כמעט בכל מקום על כדור הארץ יש כ-12 שעות יום וכ-12 שעות לילה.</explanation>
+  </question>
+  <question id="sci_astronomy_050" level="2">
+    <prompt lang="he">מתי היום הארוך ביותר בשנה בחצי הכדור הצפוני?</prompt>
+    <answer correct="false">בסביבות 21 במרץ</answer>
+    <answer correct="true">בסביבות 21 ביוני</answer>
+    <answer correct="false">בסביבות 23 בספטמבר</answer>
+    <answer correct="false">בסביבות 21 בדצמבר</answer>
+    <explanation lang="he">בהיפוך הקיץ, ביוני, הקוטב הצפוני נוטה הכי הרבה אל השמש, ולכן השמש עולה הכי גבוה ונשארת מעל האופק הכי הרבה זמן.</explanation>
+  </question>
+  <question id="sci_astronomy_051" level="2">
+    <prompt lang="he">היכן נולדים כוכבים חדשים?</prompt>
+    <answer correct="true">בעננים של גז ואבק</answer>
+    <answer correct="false">בתוך חורים שחורים</answer>
+    <answer correct="false">בטבעות של כוכבי לכת ענקיים</answer>
+    <answer correct="false">במרכזם של שביטים</answer>
+    <explanation lang="he">כוכבים נוצרים בערפיליות, עננים קרים של גז ואבק. הכבידה מקבצת גושים עד שהליבה שלהם חמה מספיק להיתוך.</explanation>
+  </question>
+  <question id="sci_astronomy_052" level="2">
+    <prompt lang="he">איזה כוכב לכת נראה לעיתים קרובות כ"כוכב השחר" או כ"כוכב הערב" הבהיר?</prompt>
+    <answer correct="false">מאדים</answer>
+    <answer correct="true">נוגה</answer>
+    <answer correct="false">צדק</answer>
+    <answer correct="false">שבתאי</answer>
+    <explanation lang="he">נוגה הוא כוכב הלכת הבהיר ביותר. מסלולו בתוך מסלול כדור הארץ, ולכן הוא נראה תמיד קרוב לשמש, אחרי השקיעה או לפני הזריחה.</explanation>
+  </question>
+  <question id="sci_astronomy_053" level="2">
+    <prompt lang="he">לאילו שני כוכבי לכת אין ירחים כלל?</prompt>
+    <answer correct="true">כוכב חמה ונוגה</answer>
+    <answer correct="false">מאדים וכוכב חמה</answer>
+    <answer correct="false">נוגה ומאדים</answer>
+    <answer correct="false">אורנוס ונפטון</answer>
+    <explanation lang="he">לכוכב חמה ולנוגה אין ירחים. לכדור הארץ יש אחד, למאדים שניים קטנים, ולכל אחד מכוכבי הלכת הענקיים יש רבים.</explanation>
+  </question>
+  <question id="sci_astronomy_054" level="2">
+    <prompt lang="he">בערך כמה רחוק הירח מכדור הארץ?</prompt>
+    <answer correct="false">כ-38,000 קילומטרים</answer>
+    <answer correct="false">כ-3.8 מיליון קילומטרים</answer>
+    <answer correct="true">כ-384,000 קילומטרים</answer>
+    <answer correct="false">כ-38 מיליון קילומטרים</answer>
+    <explanation lang="he">המרחק הממוצע לירח הוא כ-384,000 קילומטרים, כ-30 פעמים קוטר כדור הארץ. האור שלו מגיע אלינו בקצת יותר משנייה.</explanation>
+  </question>
+  <question id="sci_astronomy_055" level="2">
+    <prompt lang="he">למה עקבות האסטרונאוטים על הירח עשויים להישאר מיליוני שנים?</prompt>
+    <answer correct="true">אין רוח וגשם שימחקו אותן</answer>
+    <answer correct="false">אבק הירח מתקשה כמו מלט</answer>
+    <answer correct="false">כבידה חזקה מחזיקה את האבק</answer>
+    <answer correct="false">חום השמש אופה אותן לסלע קשה</answer>
+    <explanation lang="he">לירח כמעט אין אטמוספרה, ולכן אין בו מזג אוויר. רק פגיעות של מטאורואידים זעירים משנות את האבק, לאט מאוד.</explanation>
+  </question>
+  <question id="sci_astronomy_056" level="2">
+    <prompt lang="he">"העגלה הגדולה" היא תבנית כוכבים מפורסמת. באיזו קבוצת כוכבים היא נמצאת?</prompt>
+    <answer correct="false">אוריון</answer>
+    <answer correct="true">הדובה הגדולה</answer>
+    <answer correct="false">קסיופאה</answer>
+    <answer correct="false">הדובה הקטנה</answer>
+    <explanation lang="he">שבעת הכוכבים הבהירים שלה יוצרים את הזנב והחלק האחורי של הדובה הגדולה. שניים מהם מצביעים לכיוון כוכב הצפון.</explanation>
+  </question>
+  <question id="sci_astronomy_057" level="2">
+    <prompt lang="he">רואים כוכב במרחק 1,000 שנות אור. מתי יצא ממנו האור שאנחנו רואים?</prompt>
+    <answer correct="false">ממש עכשיו</answer>
+    <answer correct="true">לפני כ-1,000 שנים</answer>
+    <answer correct="false">לפני כ-1,000 ימים</answer>
+    <answer correct="false">לפני כמיליון שנים</answer>
+    <explanation lang="he">האור צריך שנה כדי לעבור שנת אור, ולכן רואים את הכוכב כפי שהיה לפני כ-1,000 שנים. להביט רחוק זה להביט אחורה בזמן.</explanation>
+  </question>
+  <question id="sci_astronomy_058" level="2">
+    <prompt lang="he">מה גורם לזוהר הקוטבי?</prompt>
+    <answer correct="false">אור שמש שמוחזר מכיפות הקרח בקטבים</answer>
+    <answer correct="false">ברקים גבוה מעל העננים</answer>
+    <answer correct="false">אור ירח שמתפזר בשלג יורד</answer>
+    <answer correct="true">חלקיקים מהשמש שפוגעים באטמוספרה</answer>
+    <explanation lang="he">חלקיקים טעונים מהשמש מוסטים בידי השדה המגנטי של כדור הארץ אל הקטבים, ושם הם גורמים לאטומים באוויר העליון לזהור.</explanation>
+  </question>
+  <question id="sci_astronomy_059" level="2">
+    <prompt lang="he">במה משתמש טלסקופ החזרה כדי לאסוף אור?</prompt>
+    <answer correct="true">מראה קעורה</answer>
+    <answer correct="false">עדשת זכוכית גדולה</answer>
+    <answer correct="false">מנסרת זכוכית</answer>
+    <answer correct="false">חור קטן בלוח</answer>
+    <explanation lang="he">טלסקופ החזרה אוסף אור במראה קעורה, וטלסקופ שבירה משתמש בעדשה. כל הטלסקופים האופטיים הגדולים ביותר הם טלסקופי החזרה.</explanation>
+  </question>
+  <question id="sci_astronomy_060" level="2">
+    <prompt lang="he">למה מציבים חלק מהטלסקופים בחלל?</prompt>
+    <answer correct="false">כדי להיות הרבה יותר קרוב לכוכבים</answer>
+    <answer correct="false">הכבידה של כדור הארץ מעקמת את האור</answer>
+    <answer correct="false">כדי שטילים יוכלו לתחזק אותם</answer>
+    <answer correct="true">האוויר מטשטש וחוסם חלק מהאור</answer>
+    <explanation lang="he">האטמוספרה גורמת לכוכבים לרצד ובולעת חלק גדול מהאור האינפרה-אדום, העל-סגול וקרני הרנטגן. התקרבות של כמה מאות קילומטרים לא משנה דבר.</explanation>
+  </question>
+  <question id="sci_astronomy_061" level="2">
+    <prompt lang="he">בערך מה גיל היקום?</prompt>
+    <answer correct="false">כ-4.6 מיליארד שנים</answer>
+    <answer correct="false">כ-500 מיליון שנים</answer>
+    <answer correct="false">כ-100 מיליארד שנים</answer>
+    <answer correct="true">כ-13.8 מיליארד שנים</answer>
+    <explanation lang="he">מדידות של האור הקדום ביותר ושל קצב ההתפשטות נותנות ליקום גיל של כ-13.8 מיליארד שנים.</explanation>
+  </question>
+  <question id="sci_astronomy_062" level="2">
+    <prompt lang="he">בערך מה גילם של השמש ושל מערכת השמש?</prompt>
+    <answer correct="false">כ-460 מיליון שנים</answer>
+    <answer correct="true">כ-4.6 מיליארד שנים</answer>
+    <answer correct="false">כ-13.8 מיליארד שנים</answer>
+    <answer correct="false">כ-46 מיליארד שנים</answer>
+    <explanation lang="he">המטאוריטים העתיקים ביותר נוצרו לפני כ-4.57 מיליארד שנים, כשהשמש וכוכבי הלכת נוצרו מענן גז שקרס.</explanation>
+  </question>
+  <question id="sci_astronomy_063" level="2">
+    <prompt lang="he">מהו פס האור החלבי והחלש שחוצה את שמי הלילה החשוכים?</prompt>
+    <answer correct="false">ענן אבק ארוך באוויר שלנו</answer>
+    <answer correct="false">אור מגלקסיית אנדרומדה</answer>
+    <answer correct="true">הדיסקה של הגלקסיה שלנו</answer>
+    <answer correct="false">זנב של שביט ענק ועתיק</answer>
+    <explanation lang="he">אנחנו חיים בתוך הדיסקה השטוחה של שביל החלב. כשמביטים לאורכה רואים את הזוהר של מיליארדי כוכבים רחוקים.</explanation>
+  </question>
+  <question id="sci_astronomy_064" level="2">
+    <prompt lang="he">איזה ספר מדע פופולרי פרסם סטיבן הוקינג ב-1988?</prompt>
+    <answer correct="false">קוסמוס</answer>
+    <answer correct="false">על מוצא המינים</answer>
+    <answer correct="false">הגן האנוכי</answer>
+    <answer correct="true">קיצור תולדות הזמן</answer>
+    <explanation lang="he">"קיצור תולדות הזמן" הסביר לקהל הרחב חורים שחורים ואת המפץ הגדול, ונמכר במיליוני עותקים.</explanation>
+  </question>
+  <question id="sci_astronomy_065" level="2">
+    <prompt lang="he">מי הייתה האישה הראשונה שטסה לחלל, ב-1963?</prompt>
+    <answer correct="false">סאלי רייד</answer>
+    <answer correct="false">מיי ג'מיסון</answer>
+    <answer correct="false">סבטלנה סביצקאיה</answer>
+    <answer correct="true">ולנטינה טרשקובה</answer>
+    <explanation lang="he">הקוסמונאוטית ולנטינה טרשקובה הקיפה את כדור הארץ 48 פעמים בחללית ווסטוק 6. סאלי רייד הייתה האמריקאית הראשונה, ב-1983.</explanation>
+  </question>
+  <question id="sci_astronomy_066" level="2">
+    <prompt lang="he">מה גורם למטר מטאורים, כמו הפרסאידים באוגוסט?</prompt>
+    <answer correct="false">שביט שמתפרק קרוב לכדור הארץ</answer>
+    <answer correct="false">סלעים שניתזו מהירח לחלל</answer>
+    <answer correct="true">מעבר דרך שובל אבק של שביט</answer>
+    <answer correct="false">סערה של חלקיקים מהשמש</answer>
+    <explanation lang="he">שביטים משאירים שובלי אבק לאורך מסלולם. כשכדור הארץ חוצה שובל כזה, גרגרים רבים נשרפים באוויר בבת אחת, מדי שנה באותו מועד.</explanation>
+  </question>
+  <question id="sci_astronomy_067" level="2">
+    <prompt lang="he">לאיזה כיוון מצביע הזנב של שביט?</prompt>
+    <answer correct="false">מאחוריו, לאורך מסלולו</answer>
+    <answer correct="false">לכיוון השמש</answer>
+    <answer correct="true">הרחק מהשמש</answer>
+    <answer correct="false">לכיוון כדור הארץ</answer>
+    <explanation lang="he">אור השמש ורוח השמש דוחפים את הגז והאבק הרחק מהשמש, ולכן הזנב מצביע הרחק ממנה, גם כשהשביט כבר מתרחק ממנה.</explanation>
+  </question>
+  <question id="sci_astronomy_068" level="2">
+    <prompt lang="he">ב-1633 הועמד גלילאו למשפט בידי הכנסייה על כך שתמך באיזה רעיון?</prompt>
+    <answer correct="true">כדור הארץ נע סביב השמש</answer>
+    <answer correct="false">כדור הארץ עגול ולא שטוח</answer>
+    <answer correct="false">הירח מפיק אור משלו</answer>
+    <answer correct="false">היקום הוא אינסופי</answer>
+    <explanation lang="he">התצפיות של גלילאו בטלסקופ תמכו במודל של קופרניקוס, שבו השמש במרכז. הוא נאלץ לחזור בו וחי את שנותיו האחרונות במעצר בית.</explanation>
+  </question>
+  <question id="sci_astronomy_069" level="2">
+    <prompt lang="he">למה לא רואים כוכבים בשמי היום?</prompt>
+    <answer correct="false">כוכבים מפסיקים לזרוח ביום</answer>
+    <answer correct="false">השמש חוסמת אותם פיזית</answer>
+    <answer correct="true">אור השמיים מאפיל עליהם</answer>
+    <answer correct="false">כולם נמצאים מתחת לאופק</answer>
+    <explanation lang="he">הכוכבים נמצאים שם גם ביום, אבל אור השמש שמתפזר באוויר מאפיל על האור החלש שלהם. בזמן ליקוי חמה מלא חלקם נראים.</explanation>
+  </question>
+  <question id="sci_astronomy_070" level="2">
+    <prompt lang="he">איזו חללית היא העצם מעשה ידי אדם הרחוק ביותר מכדור הארץ?</prompt>
+    <answer correct="false">האבל</answer>
+    <answer correct="false">ניו הורייזונס</answer>
+    <answer correct="false">פיוניר 10</answer>
+    <answer correct="true">וויאג'ר 1</answer>
+    <explanation lang="he">וויאג'ר 1 שוגרה ב-1977 ונמצאת במרחק של יותר מ-160 יחידות אסטרונומיות, כך שאור ממנה מגיע אלינו בתוך כיממה.</explanation>
+  </question>
+  <question id="sci_astronomy_071" level="2">
+    <prompt lang="he">בערך כל כמה זמן חוזר השביט האלי אל מערכת השמש הפנימית?</prompt>
+    <answer correct="false">כל שנה</answer>
+    <answer correct="false">כל 11 שנים</answer>
+    <answer correct="true">כל 76 שנים</answer>
+    <answer correct="false">כל 1,000 שנים</answer>
+    <explanation lang="he">השביט האלי חוזר בערך כל 76 שנים. הוא עבר לאחרונה ב-1986, וצפוי לחזור ב-2061.</explanation>
+  </question>
+  <question id="sci_astronomy_072" level="2">
+    <prompt lang="he">בערך מה הטמפרטורה של פני השמש הנראים?</prompt>
+    <answer correct="true">כ-5,500 °C</answer>
+    <answer correct="false">כ-500 °C</answer>
+    <answer correct="false">כ-55,000 °C</answer>
+    <answer correct="false">כ-15 מיליון °C</answer>
+    <explanation lang="he">פני השטח, הפוטוספרה, חמים כ-5,500 מעלות. בליבה, שבה מתרחש ההיתוך, הטמפרטורה כ-15 מיליון מעלות.</explanation>
+  </question>
+  <question id="sci_astronomy_073" level="2">
+    <prompt lang="he">איזה סוג טלסקופ יכול לצפות דרך עננים ובאור יום?</prompt>
+    <answer correct="true">טלסקופ רדיו</answer>
+    <answer correct="false">טלסקופ החזרה</answer>
+    <answer correct="false">טלסקופ שבירה</answer>
+    <answer correct="false">טלסקופ על-סגול</answer>
+    <explanation lang="he">גלי רדיו עוברים דרך עננים ואור השמש אינו מאפיל עליהם, ולכן צלחות רדיו יכולות לצפות ביום ובלילה ברוב מזגי האוויר.</explanation>
+  </question>
+  <question id="sci_astronomy_074" level="2">
+    <prompt lang="he">מהי הגלקסיה הספירלית הגדולה הקרובה ביותר לשביל החלב?</prompt>
+    <answer correct="false">ענן מגלן הגדול</answer>
+    <answer correct="false">גלקסיית הסומבררו</answer>
+    <answer correct="false">גלקסיית המערבולת</answer>
+    <answer correct="true">גלקסיית אנדרומדה</answer>
+    <explanation lang="he">אנדרומדה נמצאת במרחק של כ-2.5 מיליון שנות אור והיא גדולה משביל החלב. ממקום חשוך אפשר לראות אותה בעין בלתי מזוינת.</explanation>
+  </question>
+  <question id="sci_astronomy_075" level="2">
+    <prompt lang="he">למה כתמי שמש נראים כהים?</prompt>
+    <answer correct="true">הם קרים יותר מהסביבה שלהם</answer>
+    <answer correct="false">הם חורים עמוקים שעוברים דרך השמש</answer>
+    <answer correct="false">הם צללים של כוכבי לכת שחולפים</answer>
+    <answer correct="false">הם ענני אבק שמרחפים מעל השמש</answer>
+    <explanation lang="he">כתמי שמש הם אזורים שבהם שדות מגנטיים חזקים עוצרים את זרימת החום. הם קרים ביותר מ-1,000 מעלות, ולכן נראים כהים לעומת סביבתם.</explanation>
+  </question>
+  <question id="sci_astronomy_076" level="2">
+    <prompt lang="he">מה צורתו של שביל החלב?</prompt>
+    <answer correct="false">כדור עגול של כוכבים</answer>
+    <answer correct="false">ענן לא סדיר וחסר צורה</answer>
+    <answer correct="false">טבעת דקה עם חור באמצע</answer>
+    <answer correct="true">ספירלה עם מוט במרכז</answer>
+    <explanation lang="he">שביל החלב הוא גלקסיה ספירלית מוטית: דיסקה שטוחה עם זרועות ספירליות, מוט של כוכבים במרכז והילה סביבה.</explanation>
+  </question>
+  <question id="sci_astronomy_077" level="2">
+    <prompt lang="he">מהי חגורת קויפר?</prompt>
+    <answer correct="false">טבעת אבק סביב כדור הארץ</answer>
+    <answer correct="true">גופים קפואים שמקיפים מעבר לנפטון</answer>
+    <answer correct="false">האזור הסלעי שבין מאדים לצדק</answer>
+    <answer correct="false">חגורת גז שמקיפה את השמש</answer>
+    <explanation lang="he">חגורת קויפר היא דיסקה רחבה של גופים קפואים מעבר למסלול נפטון. פלוטו הוא אחד הגופים הגדולים בה.</explanation>
+  </question>
+  <question id="sci_astronomy_078" level="2">
+    <prompt lang="he">מה פירוש המילה היוונית planetes, שממנה בא השם האנגלי planet?</prompt>
+    <answer correct="false">ענק</answer>
+    <answer correct="false">אור בהיר</answer>
+    <answer correct="false">אבן עגולה</answer>
+    <answer correct="true">נודד</answer>
+    <explanation lang="he">כוכבי הלכת זזים לאט בין הכוכבים הקבועים מלילה ללילה, ולכן היוונים כינו אותם "נודדים". גם השם "כוכב לכת" מתאר תנועה.</explanation>
+  </question>
+  <question id="sci_astronomy_079" level="2">
+    <prompt lang="he">היכן נוצרו רוב אטומי הפחמן והחמצן שבגוף שלנו?</prompt>
+    <answer correct="true">בתוך כוכבים קדומים</answer>
+    <answer correct="false">במפץ הגדול</answer>
+    <answer correct="false">בליבת כדור הארץ</answer>
+    <answer correct="false">בסופות ברקים</answer>
+    <explanation lang="he">המפץ הגדול יצר בעיקר מימן והליום. יסודות כבדים יותר, כמו פחמן וחמצן, נוצרו בכוכבים והתפזרו כשהם מתו.</explanation>
+  </question>
+  <question id="sci_astronomy_080" level="2">
+    <prompt lang="he">איזה מאלה הוא כוכב לכת ננסי?</prompt>
+    <answer correct="false">טיטאן</answer>
+    <answer correct="false">פובוס</answer>
+    <answer correct="false">השביט האלי</answer>
+    <answer correct="true">קרס</answer>
+    <explanation lang="he">קרס, הגוף הגדול ביותר בחגורת האסטרואידים, הוא כוכב לכת ננסי. טיטאן ופובוס הם ירחים, והאלי הוא שביט.</explanation>
+  </question>
+  <question id="sci_astronomy_081" level="3">
+    <prompt lang="he">מאיזה כיוון השמש הייתה זורחת על נוגה?</prompt>
+    <answer correct="false">מהמזרח, כמו על כדור הארץ</answer>
+    <answer correct="true">מהמערב</answer>
+    <answer correct="false">היא לעולם לא זורחת</answer>
+    <answer correct="false">מהצפון</answer>
+    <explanation lang="he">נוגה מסתובב לאט מאוד בכיוון הפוך לרוב כוכבי הלכת, ולכן השמש זורחת בו במערב ושוקעת במזרח.</explanation>
+  </question>
+  <question id="sci_astronomy_082" level="3">
+    <prompt lang="he">באיזה כוכב לכת נמדדו הרוחות המהירות ביותר במערכת השמש?</prompt>
+    <answer correct="true">נפטון</answer>
+    <answer correct="false">צדק</answer>
+    <answer correct="false">כדור הארץ</answer>
+    <answer correct="false">מאדים</answer>
+    <explanation lang="he">הרוחות בנפטון מגיעות לכ-2,000 קילומטרים בשעה, יותר ממהירות הקול על כדור הארץ, אף שהוא מקבל מעט מאוד חום מהשמש.</explanation>
+  </question>
+  <question id="sci_astronomy_083" level="3">
+    <prompt lang="he">באיזה תנאי להגדרת כוכב לכת פלוטו לא עמד ב-2006?</prompt>
+    <answer correct="true">לא פינה את אזור המסלול שלו מגופים</answer>
+    <answer correct="false">אינו מקיף את השמש ישירות</answer>
+    <answer correct="false">צורתו אינה עגולה מספיק</answer>
+    <answer correct="false">אין לו ירחים משלו</answer>
+    <explanation lang="he">לפי האיגוד האסטרונומי הבין-לאומי, כוכב לכת מקיף את השמש, עגול ופינה את אזור מסלולו. פלוטו חולק את אזורו עם גופים רבים בחגורת קויפר.</explanation>
+  </question>
+  <question id="sci_astronomy_084" level="3">
+    <prompt lang="he">איך נקרא סלע קטן או גרגר אבק כשהוא עדיין נע בחלל?</prompt>
+    <answer correct="false">מטאור</answer>
+    <answer correct="false">מטאוריט</answer>
+    <answer correct="false">שביט</answer>
+    <answer correct="true">מטאורואיד</answer>
+    <explanation lang="he">בחלל הוא נקרא מטאורואיד. פס האור שהוא יוצר באוויר הוא מטאור, וחלק שמגיע לקרקע הוא מטאוריט.</explanation>
+  </question>
+  <question id="sci_astronomy_085" level="3">
+    <prompt lang="he">למה אנחנו תמיד רואים את אותו צד של הירח?</prompt>
+    <answer correct="false">הירח אינו מסתובב סביב צירו כלל</answer>
+    <answer correct="false">הצל של כדור הארץ מסתיר את הצד הרחוק</answer>
+    <answer correct="false">הצד הרחוק תמיד חשוך</answer>
+    <answer correct="true">הוא מסתובב פעם אחת בכל הקפה</answer>
+    <explanation lang="he">כוחות הגאות של כדור הארץ האטו את סיבוב הירח עד שהשתווה לזמן ההקפה, כ-27 ימים. לתופעה קוראים נעילת גאות.</explanation>
+  </question>
+  <question id="sci_astronomy_086" level="3">
+    <prompt lang="he">למה לא מתרחשים ליקוי חמה וליקוי ירח בכל חודש?</prompt>
+    <answer correct="false">מסלול הירח אליפטי מדי</answer>
+    <answer correct="true">מסלול הירח נטוי ביחס לשלנו</answer>
+    <answer correct="false">אור השמש חזק מדי</answer>
+    <answer correct="false">מהירות כדור הארץ משתנה במסלול</answer>
+    <explanation lang="he">מסלול הירח נטוי בכ-5 מעלות למסלול כדור הארץ, ולכן ברוב המולדים והירחים המלאים שלושת הגופים אינם בקו ישר מדויק.</explanation>
+  </question>
+  <question id="sci_astronomy_087" level="3">
+    <prompt lang="he">למה הירח נראה לעיתים קרובות אדמדם בליקוי ירח מלא?</prompt>
+    <answer correct="false">הוא מחזיר אור אדום ממאדים</answer>
+    <answer correct="true">האוויר שלנו מכופף אליו אור אדום</answer>
+    <answer correct="false">הסלעים שלו זוהרים באדום מחום השמש</answer>
+    <answer correct="false">אבק אדום עולה מפני הירח</answer>
+    <explanation lang="he">האטמוספרה של כדור הארץ מפזרת את האור הכחול ומכופפת את האור האדום אל תוך הצל: האור של כל השקיעות על כדור הארץ.</explanation>
+  </question>
+  <question id="sci_astronomy_088" level="3">
+    <prompt lang="he">כדור הארץ הכי קרוב לשמש בתחילת ינואר. מה זה מלמד על העונות?</prompt>
+    <answer correct="false">את החורף גורם הירח</answer>
+    <answer correct="false">בינואר יש קיץ בכל העולם</answer>
+    <answer correct="true">המרחק מהשמש אינו הגורם לעונות</answer>
+    <answer correct="false">מסלול כדור הארץ מעגלי לגמרי</answer>
+    <explanation lang="he">בחצי הכדור הצפוני חורף דווקא כשכדור הארץ הכי קרוב לשמש, ולכן העונות נובעות מנטיית הציר ולא מהמרחק.</explanation>
+  </question>
+  <question id="sci_astronomy_089" level="3">
+    <prompt lang="he">בחצי הכדור הצפוני, באיזה גובה מעל האופק נמצא כוכב הצפון?</prompt>
+    <answer correct="false">תמיד ישר מעל הראש בלילה</answer>
+    <answer correct="true">בערך קו הרוחב שלכם במעלות</answer>
+    <answer correct="false">תמיד כ-45 מעלות מעל האופק</answer>
+    <answer correct="false">בערך קו האורך שלכם במעלות</answer>
+    <explanation lang="he">כוכב הצפון קרוב לקוטב השמימי, ולכן גובהו מעל האופק שווה בערך לקו הרוחב: כ-32 מעלות בתל אביב.</explanation>
+  </question>
+  <question id="sci_astronomy_090" level="3">
+    <prompt lang="he">מהו גלגל המזלות במונחי אסטרונומיה?</prompt>
+    <answer correct="false">כל הכוכבים שנראים מכדור הארץ</answer>
+    <answer correct="false">הכוכבים שמקיפים את כוכב הצפון</answer>
+    <answer correct="true">קבוצות כוכבים לאורך מסלול השמש</answer>
+    <answer correct="false">הכוכבים הבהירים של שמי החורף</answer>
+    <explanation lang="he">במשך השנה נראה שהשמש נעה דרך רצועה של קבוצות כוכבים לאורך המילקה (האקליפטיקה). הרצועה הזאת היא גלגל המזלות.</explanation>
+  </question>
+  <question id="sci_astronomy_091" level="3">
+    <prompt lang="he">כמה קבוצות כוכבים רשמיות מחלקות היום את כל השמיים?</prompt>
+    <answer correct="false">12</answer>
+    <answer correct="false">48</answer>
+    <answer correct="true">88</answer>
+    <answer correct="false">110</answer>
+    <explanation lang="he">ב-1922 אימץ האיגוד האסטרונומי הבין-לאומי 88 קבוצות כוכבים, וגבולותיהן נקבעו ב-1930. יחד הן מכסות את כל השמיים.</explanation>
+  </question>
+  <question id="sci_astronomy_092" level="3">
+    <prompt lang="he">בערך כמה שנות אור יש בפרסק אחד?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">3.26</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">100</answer>
+    <explanation lang="he">פרסק הוא כ-3.26 שנות אור, כלומר כ-31 טריליון קילומטרים. אסטרונומים משתמשים בו למרחקים בין כוכבים וגלקסיות.</explanation>
+  </question>
+  <question id="sci_astronomy_093" level="3">
+    <prompt lang="he">בערך כמה רחוקה שנת אור אחת?</prompt>
+    <answer correct="false">כ-300,000 קילומטרים</answer>
+    <answer correct="true">כ-9.5 טריליון קילומטרים</answer>
+    <answer correct="false">כ-150 מיליון קילומטרים</answer>
+    <answer correct="false">כ-9.5 מיליארד קילומטרים</answer>
+    <explanation lang="he">האור עובר כ-300,000 קילומטרים בכל שנייה. בשנה שלמה זה מצטבר לכ-9.46 טריליון קילומטרים.</explanation>
+  </question>
+  <question id="sci_astronomy_094" level="3">
+    <prompt lang="he">בסדרת סוגי הכוכבים O, B, A, F, G, K, M, לאיזה סוג שייכת השמש?</prompt>
+    <answer correct="false">O</answer>
+    <answer correct="false">B</answer>
+    <answer correct="false">M</answer>
+    <answer correct="true">G</answer>
+    <explanation lang="he">השמש היא כוכב מסוג G, ננס צהוב בטמפרטורה של כ-5,800 K. כוכבי O הם החמים ביותר וכוכבי M הקרים ביותר.</explanation>
+  </question>
+  <question id="sci_astronomy_095" level="3">
+    <prompt lang="he">לכוכב אחד בהירות (מגניטודה) 1 ולאחר מגניטודה 4. איזה מהם נראה בהיר יותר?</prompt>
+    <answer correct="true">הכוכב בעל מגניטודה 1</answer>
+    <answer correct="false">הכוכב בעל מגניטודה 4</answer>
+    <answer correct="false">שניהם נראים אותו דבר</answer>
+    <answer correct="false">אי אפשר לדעת</answer>
+    <explanation lang="he">הסולם הפוך: מספר קטן יותר פירושו כוכב בהיר יותר. הכוכבים החלשים ביותר שנראים בעין ממקום חשוך הם בערך ממגניטודה 6.</explanation>
+  </question>
+  <question id="sci_astronomy_096" level="3">
+    <prompt lang="he">מה מגלים בעיקר הקווים הכהים בספקטרום של כוכב?</prompt>
+    <answer correct="true">אילו יסודות יש בו</answer>
+    <answer correct="false">מה גילו של הכוכב</answer>
+    <answer correct="false">כמה כוכבי לכת מקיפים אותו</answer>
+    <answer correct="false">מה מרחקו מכדור הארץ</answer>
+    <explanation lang="he">כל יסוד בולע אור באורכי גל משלו. התאמת הקווים הכהים מראה אילו יסודות יש בשכבות החיצוניות של הכוכב.</explanation>
+  </question>
+  <question id="sci_astronomy_097" level="3">
+    <prompt lang="he">האור של גלקסיה מוסט לאדום. מה זה בדרך כלל אומר?</prompt>
+    <answer correct="false">היא מתקרבת אלינו</answer>
+    <answer correct="true">היא מתרחקת מאיתנו</answer>
+    <answer correct="false">היא עשויה מכוכבים חמים מאוד</answer>
+    <answer correct="false">היא מסתובבת מהר מאוד</answer>
+    <explanation lang="he">אור ממקור מתרחק נמתח לאורכי גל ארוכים ואדומים יותר, ולכן קווי הספקטרום שלו זזים לכיוון האדום. רוב הגלקסיות מראות זאת.</explanation>
+  </question>
+  <question id="sci_astronomy_098" level="3">
+    <prompt lang="he">בערך איזה חלק מחייו כוכב נמצא בסדרה הראשית?</prompt>
+    <answer correct="false">כ-1%</answer>
+    <answer correct="false">כ-10%</answer>
+    <answer correct="true">כ-90%</answer>
+    <answer correct="false">כ-50%</answer>
+    <explanation lang="he">הסדרה הראשית היא השלב הארוך והיציב של היתוך מימן בליבה. כוכבים נמצאים בה כ-90% מחייהם, וגם השמש נמצאת בה היום.</explanation>
+  </question>
+  <question id="sci_astronomy_099" level="3">
+    <prompt lang="he">בהשוואה לשמש, כמה זמן חי כוכב שמסתו גדולה פי 10?</prompt>
+    <answer correct="true">רק חלק קטן מזמן חייה</answer>
+    <answer correct="false">בערך אותו זמן</answer>
+    <answer correct="false">פי 10 יותר זמן</answer>
+    <answer correct="false">פי 100 יותר זמן</answer>
+    <explanation lang="he">כוכבים מסיביים שורפים את הדלק מהר הרבה יותר. כוכב של 10 מסות שמש חי רק עשרות מיליוני שנים, לעומת כ-10 מיליארד שנים לשמש.</explanation>
+  </question>
+  <question id="sci_astronomy_100" level="3">
+    <prompt lang="he">איך השמש צפויה לסיים את חייה?</prompt>
+    <answer correct="false">בפיצוץ של סופרנובה</answer>
+    <answer correct="true">כננס לבן</answer>
+    <answer correct="false">כחור שחור</answer>
+    <answer correct="false">ככוכב נייטרונים</answer>
+    <explanation lang="he">לשמש אין מספיק מסה כדי להתפוצץ. בעוד כ-5 מיליארד שנים היא תתנפח לענק אדום, תשיל את שכבותיה החיצוניות ותשאיר ננס לבן.</explanation>
+  </question>
+  <question id="sci_astronomy_101" level="3">
+    <prompt lang="he">מהם שלושת הסוגים העיקריים של גלקסיות לפי צורתן?</prompt>
+    <answer correct="false">ננסיות, ענקיות וענקיות-על</answer>
+    <answer correct="false">פתוחות, כדוריות ודחוסות</answer>
+    <answer correct="true">ספירליות, אליפטיות ולא סדירות</answer>
+    <answer correct="false">חמות, פושרות וקרות</answer>
+    <explanation lang="he">לספירליות יש דיסקה שטוחה עם זרועות, האליפטיות הן נחילים חלקים וסגלגלים של כוכבים, ולגלקסיות הלא סדירות אין צורה ברורה.</explanation>
+  </question>
+  <question id="sci_astronomy_102" level="3">
+    <prompt lang="he">בערך מה הרוחב של דיסקת הכוכבים של שביל החלב?</prompt>
+    <answer correct="true">כ-100,000 שנות אור</answer>
+    <answer correct="false">כ-1,000 שנות אור</answer>
+    <answer correct="false">כ-10 מיליון שנות אור</answer>
+    <answer correct="false">כ-100 שנות אור</answer>
+    <explanation lang="he">דיסקת הכוכבים העיקרית רחבה כ-100,000 שנות אור, אבל ליד השמש עובייה רק כ-1,000 שנות אור.</explanation>
+  </question>
+  <question id="sci_astronomy_103" level="3">
+    <prompt lang="he">למה החומר האפל נקרא "אפל"?</prompt>
+    <answer correct="false">הוא עשוי מאבק שחור</answer>
+    <answer correct="false">הוא קיים רק בתוך חורים שחורים</answer>
+    <answer correct="false">הוא בולע את כל האור שפוגע בו</answer>
+    <answer correct="true">הוא אינו פולט ואינו בולע אור</answer>
+    <explanation lang="he">חומר אפל אינו מגיב לאור כלל. מזהים אותו רק דרך הכבידה שלו, שמושכת כוכבים וגז ומעקמת את מסלול האור.</explanation>
+  </question>
+  <question id="sci_astronomy_104" level="3">
+    <prompt lang="he">איך שיטת המעבר מגלה כוכבי לכת סביב כוכבים אחרים?</prompt>
+    <answer correct="false">מצלמת את כוכבי הלכת ישירות</answer>
+    <answer correct="false">קולטת מהם אותות רדיו</answer>
+    <answer correct="true">מזהה ירידות קטנות באור הכוכב</answer>
+    <answer correct="false">מודדת את החום של כוכב הלכת</answer>
+    <explanation lang="he">כשכוכב לכת חולף לפני הכוכב שלו, אור הכוכב נחלש מעט. ירידות שחוזרות מגלות את גודל כוכב הלכת ואת זמן ההקפה שלו.</explanation>
+  </question>
+  <question id="sci_astronomy_105" level="3">
+    <prompt lang="he">מהו "אזור החיים" של כוכב?</prompt>
+    <answer correct="false">האזור השקט שמעל הקטבים של הכוכב</answer>
+    <answer correct="false">האזור שבו שביטים שומרים על הקרח</answer>
+    <answer correct="false">האזור המוגן מההתפרצויות של הכוכב</answer>
+    <answer correct="true">המרחק שבו ייתכנו מים נוזליים</answer>
+    <explanation lang="he">זה טווח המרחקים מהכוכב שבו על פני כוכב לכת סלעי יכולים להתקיים מים נוזליים, לא קפואים ולא רותחים.</explanation>
+  </question>
+  <question id="sci_astronomy_106" level="3">
+    <prompt lang="he">באיזו שנה שוגר טלסקופ החלל האבל?</prompt>
+    <answer correct="false">1977</answer>
+    <answer correct="false">1983</answer>
+    <answer correct="true">1990</answer>
+    <answer correct="false">2001</answer>
+    <explanation lang="he">מעבורת החלל דיסקברי הביאה את האבל למסלול באפריל 1990. אסטרונאוטים תיקנו ושדרגו אותו בחמש משימות.</explanation>
+  </question>
+  <question id="sci_astronomy_107" level="3">
+    <prompt lang="he">באיזה סוג אור צופה בעיקר טלסקופ החלל ג'יימס ווב?</prompt>
+    <answer correct="false">קרני רנטגן</answer>
+    <answer correct="false">גלי רדיו</answer>
+    <answer correct="false">על-סגול</answer>
+    <answer correct="true">אינפרה-אדום</answer>
+    <explanation lang="he">ווב צופה באור אינפרה-אדום, שעובר דרך אבק ומביא אור מהגלקסיות הקדומות ביותר, שנמתח בגלל התפשטות היקום.</explanation>
+  </question>
+  <question id="sci_astronomy_108" level="3">
+    <prompt lang="he">איזה רובר מאדים נשא את אינג'נואיטי, המסוק הראשון שטס על כוכב לכת אחר?</prompt>
+    <answer correct="true">פרסוורנס</answer>
+    <answer correct="false">קיוריוסיטי</answer>
+    <answer correct="false">אופורטיוניטי</answer>
+    <answer correct="false">סוג'ורנר</answer>
+    <explanation lang="he">פרסוורנס נחת במכתש ג'זירו ב-2021. אינג'נואיטי ביצע 72 טיסות, עד שנזק ללהבים סיים את משימתו ב-2024.</explanation>
+  </question>
+  <question id="sci_astronomy_109" level="3">
+    <prompt lang="he">איזו חללית ביצעה את המעבר הקרוב הראשון ליד פלוטו, ב-2015?</prompt>
+    <answer correct="true">ניו הורייזונס</answer>
+    <answer correct="false">וויאג'ר 2</answer>
+    <answer correct="false">קאסיני</answer>
+    <answer correct="false">ג'ונו</answer>
+    <explanation lang="he">ניו הורייזונס חלפה ליד פלוטו ביולי 2015 וגילתה הרים מקרח מים ומישור ענק בצורת לב, עשוי חנקן קפוא.</explanation>
+  </question>
+  <question id="sci_astronomy_110" level="3">
+    <prompt lang="he">מה קרה לחללית הישראלית בראשית באפריל 2019?</prompt>
+    <answer correct="false">נחתה ונסעה על הירח שנה</answer>
+    <answer correct="false">החטיאה את הירח וחלפה על פניו</answer>
+    <answer correct="true">התרסקה בזמן הנחיתה</answer>
+    <answer correct="false">מעולם לא יצאה ממסלול סביב כדור הארץ</answer>
+    <explanation lang="he">בראשית, שנבנתה בידי SpaceIL והתעשייה האווירית, הגיעה למסלול סביב הירח, אבל תקלה במנוע בזמן הנחיתה גרמה לה להתרסק.</explanation>
+  </question>
+  <question id="sci_astronomy_111" level="3">
+    <prompt lang="he">אילן רמון, האסטרונאוט הישראלי הראשון, טס ב-2003 באיזו מעבורת חלל?</prompt>
+    <answer correct="false">צ'לנג'ר</answer>
+    <answer correct="false">דיסקברי</answer>
+    <answer correct="true">קולומביה</answer>
+    <answer correct="false">אנדוור</answer>
+    <explanation lang="he">אילן רמון טס בקולומביה בינואר 2003. המעבורת התפרקה בחזרתה לאטמוספרה ב-1 בפברואר, ושבעת אנשי הצוות נהרגו.</explanation>
+  </question>
+  <question id="sci_astronomy_112" level="3">
+    <prompt lang="he">מה, לדעת המדענים, נמצא מתחת לקרום הקרח של אירופה, ירח של צדק?</prompt>
+    <answer correct="true">אוקיינוס עמוק של מים מלוחים</answer>
+    <answer correct="false">שכבה עבה של מתאן קפוא</answer>
+    <answer correct="false">חלל ריק לגמרי</answer>
+    <answer correct="false">ים של לבה מותכת</answer>
+    <explanation lang="he">מדידות מגנטיות של החללית גלילאו וצורות פני השטח מצביעות על אוקיינוס מלוח מתחת לקרח, אולי עם יותר מים מכל האוקיינוסים שלנו.</explanation>
+  </question>
+  <question id="sci_astronomy_113" level="3">
+    <prompt lang="he">איזה ירח הוא הגוף הפעיל ביותר מבחינה געשית במערכת השמש?</prompt>
+    <answer correct="false">אירופה</answer>
+    <answer correct="true">איו</answer>
+    <answer correct="false">טיטאן</answer>
+    <answer correct="false">הירח שלנו</answer>
+    <explanation lang="he">כוחות הגאות של צדק ושל הירחים השכנים לוחצים ומותחים את איו. החום שנוצר מפעיל מאות הרי געש פעילים.</explanation>
+  </question>
+  <question id="sci_astronomy_114" level="3">
+    <prompt lang="he">לאיזה ירח יש אטמוספרה סמיכה יותר משל כדור הארץ?</prompt>
+    <answer correct="false">אירופה</answer>
+    <answer correct="false">גנימדס</answer>
+    <answer correct="false">הירח שלנו</answer>
+    <answer correct="true">טיטאן</answer>
+    <explanation lang="he">לטיטאן, ירח של שבתאי, יש אטמוספרה סמיכה של חנקן, עם לחץ גדול פי 1.5 בערך מאשר על פני כדור הארץ, ואובך כתום.</explanation>
+  </question>
+  <question id="sci_astronomy_115" level="3">
+    <prompt lang="he">מהו הירח הגדול ביותר במערכת השמש?</prompt>
+    <answer correct="false">טיטאן</answer>
+    <answer correct="true">גנימדס</answer>
+    <answer correct="false">קליסטו</answer>
+    <answer correct="false">טריטון</answer>
+    <explanation lang="he">גנימדס של צדק רחב כ-5,270 קילומטרים, יותר מכוכב חמה. זה גם הירח היחיד הידוע שיש לו שדה מגנטי משלו.</explanation>
+  </question>
+  <question id="sci_astronomy_116" level="3">
+    <prompt lang="he">מה שמותיהם של שני הירחים הקטנים של מאדים?</prompt>
+    <answer correct="false">איו ואירופה</answer>
+    <answer correct="false">כארון וניקס</answer>
+    <answer correct="true">פובוס ודימוס</answer>
+    <answer correct="false">טיטאן ורהאה</answer>
+    <explanation lang="he">פובוס ודימוס, "פחד" ו"אימה" ביוונית, הם ירחים קטנים ולא עגולים, אולי אסטרואידים שנלכדו או שברים מהתנגשות.</explanation>
+  </question>
+  <question id="sci_astronomy_117" level="3">
+    <prompt lang="he">לאיזה כוכב לכת יש צפיפות ממוצעת נמוכה מזו של מים?</prompt>
+    <answer correct="false">צדק</answer>
+    <answer correct="false">אורנוס</answer>
+    <answer correct="false">נפטון</answer>
+    <answer correct="true">שבתאי</answer>
+    <explanation lang="he">הצפיפות הממוצעת של שבתאי היא כ-0.69 g/cm³, פחות מ-1 g/cm³ של מים. הוא כוכב הלכת הכי פחות צפוף.</explanation>
+  </question>
+  <question id="sci_astronomy_118" level="3">
+    <prompt lang="he">לאיזה כוכב לכת היום הקצר ביותר, סיבוב אחד בכ-10 שעות?</prompt>
+    <answer correct="false">כוכב חמה</answer>
+    <answer correct="true">צדק</answer>
+    <answer correct="false">כדור הארץ</answer>
+    <answer correct="false">מאדים</answer>
+    <explanation lang="he">צדק מסתובב פעם בכ-9 שעות ו-56 דקות, מהר כל כך שהוא בולט באזור קו המשווה שלו.</explanation>
+  </question>
+  <question id="sci_astronomy_119" level="3">
+    <prompt lang="he">בערך כמה כדורי ארץ אפשר לסדר בשורה לאורך הקוטר של השמש?</prompt>
+    <answer correct="false">כ-10</answer>
+    <answer correct="false">כ-50</answer>
+    <answer correct="true">כ-109</answer>
+    <answer correct="false">כ-1,000</answer>
+    <explanation lang="he">קוטר השמש כ-1.39 מיליון קילומטרים, פי 109 בערך מקוטר כדור הארץ. בנפח שלה ייכנסו כ-1.3 מיליון כדורי ארץ.</explanation>
+  </question>
+  <question id="sci_astronomy_120" level="3">
+    <prompt lang="he">למה רוחבו של אזור זמן הוא בערך 15 מעלות אורך?</prompt>
+    <answer correct="false">הירח נע 15 מעלות בכל יום</answer>
+    <answer correct="false">כדור הארץ נוטה 15 מעלות בכל עונה</answer>
+    <answer correct="false">מסלול כדור הארץ מחולק ל-15 חלקים</answer>
+    <answer correct="true">כדור הארץ מסתובב 15 מעלות בכל שעה</answer>
+    <explanation lang="he">כדור הארץ מסתובב 360 מעלות ב-24 שעות, כלומר 15 מעלות בשעה. לכן כל 15 מעלות אורך מזיזות את שעת השמש המקומית בשעה.</explanation>
+  </question>
+  <question id="sci_astronomy_121" level="4">
+    <prompt lang="he">לאיזה כוכב לכת סיבוב אחד סביב צירו נמשך יותר מהקפה שלמה סביב השמש?</prompt>
+    <answer correct="true">נוגה</answer>
+    <answer correct="false">כוכב חמה</answer>
+    <answer correct="false">מאדים</answer>
+    <answer correct="false">נפטון</answer>
+    <explanation lang="he">נוגה מסתובב פעם אחת סביב צירו בכ-243 ימי כדור הארץ, אבל מקיף את השמש בכ-225 ימים בלבד.</explanation>
+  </question>
+  <question id="sci_astronomy_122" level="4">
+    <prompt lang="he">בגלל הנטייה הקיצונית של אורנוס, בערך כמה זמן כל קוטב שלו מקבל אור שמש רצוף?</prompt>
+    <answer correct="true">כ-42 שנים</answer>
+    <answer correct="false">כחצי שנה</answer>
+    <answer correct="false">כ-84 ימים</answer>
+    <answer correct="false">כ-10 שעות</answer>
+    <explanation lang="he">אורנוס מקיף את השמש בכ-84 שנים. כל קוטב פונה אל השמש בערך במחצית הזמן, כ-42 שנים, ואחר כך שרוי בחושך.</explanation>
+  </question>
+  <question id="sci_astronomy_123" level="4">
+    <prompt lang="he">איך התגלה נפטון ב-1846?</prompt>
+    <answer correct="false">במקרה, על לוח צילום</answer>
+    <answer correct="false">על ידי חללית מחקר מוקדמת</answer>
+    <answer correct="false">הוא היה מוכר כבר בעת העתיקה</answer>
+    <answer correct="true">נחזה מתוך התנועה של אורנוס</answer>
+    <explanation lang="he">לה ורייה חישב היכן חייב להיות כוכב לכת נסתר שמושך את אורנוס. גאלה מצא את נפטון במרחק של כמעלה אחת מהנקודה הזאת.</explanation>
+  </question>
+  <question id="sci_astronomy_124" level="4">
+    <prompt lang="he">איזו תצפית של גלילאו הראתה שנוגה מקיף את השמש?</prompt>
+    <answer correct="false">ארבעת הירחים הגדולים שלו</answer>
+    <answer correct="true">מחזור מלא של מופעים</answer>
+    <answer correct="false">האטמוספרה המעוננת שלו</answer>
+    <answer correct="false">הסיבוב האיטי שלו לאחור</answer>
+    <explanation lang="he">גלילאו ראה שנוגה עובר מופעים כמו הירח, כולל כמעט מלא. זה בלתי אפשרי אם נוגה מקיף את כדור הארץ ונמצא תמיד בינו לבין השמש.</explanation>
+  </question>
+  <question id="sci_astronomy_125" level="4">
+    <prompt lang="he">גילויו של איזה גוף ב-2005 דחף את האסטרונומים להגדיר ב-2006 מהו כוכב לכת?</prompt>
+    <answer correct="false">קרס</answer>
+    <answer correct="false">סדנה</answer>
+    <answer correct="true">אריס</answer>
+    <answer correct="false">כארון</answer>
+    <explanation lang="he">אריס כמעט בגודל של פלוטו ומסיבי ממנו. ההצעה לקרוא לו כוכב הלכת העשירי עוררה את השאלה מהו בכלל כוכב לכת.</explanation>
+  </question>
+  <question id="sci_astronomy_126" level="4">
+    <prompt lang="he">בתצפיות המדויקות של מי, שנעשו בעין בלתי מזוינת, השתמש קפלר כדי לנסח את חוקיו?</prompt>
+    <answer correct="true">טיכו ברהה</answer>
+    <answer correct="false">גלילאו גליליי</answer>
+    <answer correct="false">קלאודיוס תלמי</answer>
+    <answer correct="false">אייזק ניוטון</answer>
+    <explanation lang="he">טיכו ברהה מדד מיקומי כוכבי לכת בדיוק חסר תקדים לפני עידן הטלסקופ. נתוני מאדים שלו הראו לקפלר שהמסלול אליפטי.</explanation>
+  </question>
+  <question id="sci_astronomy_127" level="4">
+    <prompt lang="he">לשביט ליד השמש יש לעיתים קרובות שני זנבות. איזה מהם מצביע ישר הרחק מהשמש?</prompt>
+    <answer correct="false">זנב האבק</answer>
+    <answer correct="true">זנב היונים (הגז)</answer>
+    <answer correct="false">שניהם מתעקלים מאחוריו</answer>
+    <answer correct="false">אף אחד, שניהם מצביעים אל השמש</answer>
+    <explanation lang="he">רוח השמש נושבת את זנב היונים הזוהר ישר החוצה. זנב האבק, הכבד יותר, מפגר מאחור ומתעקל לאורך מסלול השביט.</explanation>
+  </question>
+  <question id="sci_astronomy_128" level="4">
+    <prompt lang="he">מהיכן מגיעים רוב השביטים ארוכי המחזור, שמקיפים את השמש באלפי שנים ויותר?</prompt>
+    <answer correct="false">חגורת האסטרואידים</answer>
+    <answer correct="false">חגורת קויפר</answer>
+    <answer correct="false">הירחים של צדק</answer>
+    <answer correct="true">ענן אורט</answer>
+    <explanation lang="he">ענן אורט הוא קליפה עצומה ורחוקה של גופים קפואים, הרבה מעבר לפלוטו. איש לא ראה אותו ישירות, והשביטים הם העדות לקיומו.</explanation>
+  </question>
+  <question id="sci_astronomy_129" level="4">
+    <prompt lang="he">מה היה מיוחד באומואמואה, שהתגלה ב-2017?</prompt>
+    <answer correct="false">שביט שהתרסק אל צדק</answer>
+    <answer correct="false">ירח חדש של שבתאי</answer>
+    <answer correct="true">גוף שהגיע מחוץ למערכת השמש</answer>
+    <answer correct="false">אסטרואיד בדרך להתנגש בכדור הארץ</answer>
+    <explanation lang="he">המהירות והמסלול שלו הראו שאינו קשור לשמש. זה הגוף הראשון שזוהה בזמן שחלף דרכנו מהחלל הבין-כוכבי.</explanation>
+  </question>
+  <question id="sci_astronomy_130" level="4">
+    <prompt lang="he">מה השיגה משימת DART של נאס"א ב-2022?</prompt>
+    <answer correct="true">הזיזה מעט מסלול של אסטרואיד</answer>
+    <answer correct="false">החזירה דגימות סלע ממאדים</answer>
+    <answer correct="false">הנחיתה גשושית על שביט</answer>
+    <answer correct="false">חלפה ליד הירח הגדול של פלוטו</answer>
+    <explanation lang="he">DART התנגשה בדימורפוס, ירח קטן של האסטרואיד דידימוס, וקיצרה את מסלולו בכחצי שעה. זה היה הניסוי הראשון בהגנה פלנטרית.</explanation>
+  </question>
+  <question id="sci_astronomy_131" level="4">
+    <prompt lang="he">מראת טלסקופ רחבה פי שניים ממראה אחרת. פי כמה יותר אור היא אוספת?</prompt>
+    <answer correct="false">פי 2</answer>
+    <answer correct="false">פי 8</answer>
+    <answer correct="true">פי 4</answer>
+    <answer correct="false">פי 16</answer>
+    <explanation lang="he">כושר איסוף האור תלוי בשטח המראה, שגדל כריבוע הקוטר: 2² = 4, כלומר פי 4 יותר אור.</explanation>
+  </question>
+  <question id="sci_astronomy_132" level="4">
+    <prompt lang="he">למה לא נוצר כוכב לכת בחגורת האסטרואידים?</prompt>
+    <answer correct="false">חום השמש המיס את החומר</answer>
+    <answer correct="true">כבידת צדק ערבלה את הגופים</answer>
+    <answer correct="false">כדור הארץ לכד את רוב הסלעים</answer>
+    <answer correct="false">כוכב לכת שהיה שם התפוצץ</answer>
+    <explanation lang="he">המשיכה החזקה של צדק ערבלה את הגופים שם, כך שהם התנגשו מהר מדי מכדי להתחבר, ורבים מהם הועפו החוצה.</explanation>
+  </question>
+  <question id="sci_astronomy_133" level="4">
+    <prompt lang="he">בליקוי חמה טבעתי, למה נשארת טבעת של אור שמש סביב הירח?</prompt>
+    <answer correct="false">האוויר שלנו מכופף אור סביבו</answer>
+    <answer correct="false">השמש מתנפחת לזמן קצר</answer>
+    <answer correct="false">שולי הירח שקופים</answer>
+    <answer correct="true">הירח רחוק מהרגיל</answer>
+    <explanation lang="he">מסלול הירח אליפטי. כשהוא קרוב לנקודה הרחוקה ביותר, הוא נראה מעט קטן מהשמש ולכן אינו מכסה אותה כולה.</explanation>
+  </question>
+  <question id="sci_astronomy_134" level="4">
+    <prompt lang="he">איך, לדעת רוב המדענים, נוצר הירח?</prompt>
+    <answer correct="false">הכבידה של כדור הארץ לכדה אותו</answer>
+    <answer correct="false">הוא ניתק מכדור ארץ שהסתובב מהר</answer>
+    <answer correct="true">משברים של התנגשות ענקית</answer>
+    <answer correct="false">הוא נוצר רחוק ונסחף אלינו</answer>
+    <explanation lang="he">גוף בגודל מאדים, שמכונה לעיתים תיאה, פגע כנראה בכדור הארץ הצעיר. שברים שהועפו למסלול התקבצו ויצרו את הירח.</explanation>
+  </question>
+  <question id="sci_astronomy_135" level="4">
+    <prompt lang="he">מתי במהלך החודש ההפרש בין הגאות לשפל הוא הגדול ביותר?</prompt>
+    <answer correct="false">רק בחודשי הקיץ</answer>
+    <answer correct="false">ברבע הראשון וברבע האחרון</answer>
+    <answer correct="false">רק כשהירח הכי רחוק מאיתנו</answer>
+    <answer correct="true">במולד ובירח מלא</answer>
+    <explanation lang="he">במולד ובירח מלא השמש והירח בקו אחד, וכוחות הגאות שלהם מצטרפים. ברבעי הירח הם פועלים בניצב ומחלישים זה את זה.</explanation>
+  </question>
+  <question id="sci_astronomy_136" level="4">
+    <prompt lang="he">למה כוכב מסוים זורח בכל לילה כ-4 דקות מוקדם יותר?</prompt>
+    <answer correct="true">כדור הארץ גם מתקדם במסלולו</answer>
+    <answer correct="false">הכוכב נע מהר בחלל</answer>
+    <answer correct="false">הסיבוב של כדור הארץ מואץ לאט</answer>
+    <answer correct="false">משיכת הירח מזיזה את השמיים</answer>
+    <explanation lang="he">ביחס לכוכבים כדור הארץ מסתובב פעם בכ-23 שעות ו-56 דקות. יממת השמש, 24 שעות, ארוכה יותר כי כדור הארץ גם מקיף את השמש.</explanation>
+  </question>
+  <question id="sci_astronomy_137" level="4">
+    <prompt lang="he">למה 1900 לא הייתה שנה מעוברת בלוח הלועזי, אף ש-2000 הייתה?</prompt>
+    <answer correct="false">שנים מעוברות החלו רק ב-1904</answer>
+    <answer correct="true">שנת מאה מעוברת רק אם מתחלקת ב-400</answer>
+    <answer correct="false">הכלל מדלג על שנה אחת מכל עשר</answer>
+    <answer correct="false">במקום יום הוסיפו שנייה מעוברת</answer>
+    <explanation lang="he">שנה מעוברת חלה כל 4 שנים, אבל שנות מאה מעוברות רק אם הן מתחלקות ב-400. כך אורך השנה הממוצע הוא 365.2425 ימים.</explanation>
+  </question>
+  <question id="sci_astronomy_138" level="4">
+    <prompt lang="he">למה הלוח העברי מוסיף חודש אדר ב' 7 פעמים בכל 19 שנים?</prompt>
+    <answer correct="false">כדי להתאים טוב יותר למופעי הירח</answer>
+    <answer correct="false">כדי לציין את שנות היובל</answer>
+    <answer correct="false">כדי לפצות על טעויות ספירה ישנות</answer>
+    <answer correct="true">כדי לשמור על קצב שנת השמש</answer>
+    <explanation lang="he">12 חודשי ירח נמשכים כ-354 ימים, כ-11 ימים פחות משנת שמש. הוספת חודש 7 פעמים ב-19 שנים שומרת על פסח באביב.</explanation>
+  </question>
+  <question id="sci_astronomy_139" level="4">
+    <prompt lang="he">האם פולריס יהיה תמיד כוכב הצפון?</prompt>
+    <answer correct="false">כן, הוא קבוע שם לנצח</answer>
+    <answer correct="false">כן, עד שהשמש תכלה את הדלק שלה</answer>
+    <answer correct="false">לא, הוא עומד לכבות בקרוב</answer>
+    <answer correct="true">לא, ציר כדור הארץ מתנודד לאט</answer>
+    <explanation lang="he">ציר כדור הארץ משרטט מעגל בכל כ-26,000 שנים (נקיפה). בעוד כ-12,000 שנים הכוכב הבהיר וגה יהיה קרוב לקוטב.</explanation>
+  </question>
+  <question id="sci_astronomy_140" level="4">
+    <prompt lang="he">למה נראה לפעמים שמאדים נע לאחור (מערבה) בין הכוכבים?</prompt>
+    <answer correct="false">מאדים באמת הופך כיוון במסלולו</answer>
+    <answer correct="false">כבידת השמש מושכת אותו לאחור</answer>
+    <answer correct="true">כדור הארץ המהיר יותר עוקף אותו מבפנים</answer>
+    <answer correct="false">שני הירחים שלו מושכים אותו לאחור</answer>
+    <explanation lang="he">כדור הארץ נע מהר יותר במסלול הפנימי. כשאנחנו עוקפים את מאדים, הוא נראה נסוג על רקע הכוכבים כחודשיים, כמו מכונית איטית בכביש.</explanation>
+  </question>
+  <question id="sci_astronomy_141" level="4">
+    <prompt lang="he">מה נכון לגבי כוכב שנמצא במרחק של פרסק אחד בדיוק?</prompt>
+    <answer correct="false">בהירותו ממגניטודה 1</answer>
+    <answer correct="false">ההיסט שלו הוא מעלה אחת</answer>
+    <answer correct="true">ההיסט שלו הוא שנייה קשת אחת</answer>
+    <answer correct="false">ההסחה שלו לאדום היא 1</answer>
+    <explanation lang="he">כשכדור הארץ מקיף את השמש, כוכב קרוב נראה זז מעט על רקע כוכבים רחוקים. בפרסק אחד זווית ההיסט היא שנייה קשת אחת, ומכאן השם.</explanation>
+  </question>
+  <question id="sci_astronomy_142" level="4">
+    <prompt lang="he">הפרש של 5 מגניטודות מתאים ליחס בהירות של בערך כמה?</prompt>
+    <answer correct="true">פי 100</answer>
+    <answer correct="false">פי 5</answer>
+    <answer correct="false">פי 10</answer>
+    <answer correct="false">פי 50</answer>
+    <explanation lang="he">הסולם מוגדר כך ש-5 מגניטודות הן בדיוק פי 100. מגניטודה אחת היא בערך פי 2.512.</explanation>
+  </question>
+  <question id="sci_astronomy_143" level="4">
+    <prompt lang="he">איזה יסוד התגלה לראשונה בספקטרום של השמש, עוד לפני שנמצא על כדור הארץ?</prompt>
+    <answer correct="true">הליום</answer>
+    <answer correct="false">מימן</answer>
+    <answer correct="false">ניאון</answer>
+    <answer correct="false">חמצן</answer>
+    <explanation lang="he">ב-1868 זוהה באור השמש, בזמן ליקוי, קו צהוב לא מוכר. היסוד נקרא הליום, על שם המילה היוונית helios, "שמש".</explanation>
+  </question>
+  <question id="sci_astronomy_144" level="4">
+    <prompt lang="he">איזה סוג כוכב הוא הנפוץ ביותר בשביל החלב?</prompt>
+    <answer correct="false">כוכבים צהובים כמו השמש</answer>
+    <answer correct="true">ננסים אדומים</answer>
+    <answer correct="false">ענקים כחולים</answer>
+    <answer correct="false">ננסים לבנים</answer>
+    <explanation lang="he">כשלושה רבעים מהכוכבים הם ננסים אדומים, קטנים וקרים. הם חלשים מכדי שנראה אותם בעין, ויכולים לזרוח טריליוני שנים.</explanation>
+  </question>
+  <question id="sci_astronomy_145" level="4">
+    <prompt lang="he">ננס לבן דוחס מסה של בערך השמש לגוף בגודל של בערך מה?</prompt>
+    <answer correct="false">בערך בגודל של עיר</answer>
+    <answer correct="false">בערך בגודל של צדק</answer>
+    <answer correct="false">בערך בגודל מסלול הירח</answer>
+    <answer correct="true">בערך בגודל של כדור הארץ</answer>
+    <explanation lang="he">ננס לבן הוא הליבה החמה והחשופה שנותרה מכוכב כמו השמש. הוא מתקרר לאט במשך מיליארדי שנים.</explanation>
+  </question>
+  <question id="sci_astronomy_146" level="4">
+    <prompt lang="he">בערך כמה הייתה שוקלת על כדור הארץ כפית של חומר מכוכב נייטרונים?</prompt>
+    <answer correct="false">כ-100 קילוגרמים</answer>
+    <answer correct="false">כאלף טונות</answer>
+    <answer correct="true">כמיליארד טונות</answer>
+    <answer correct="false">כטריליון טריליון טונות</answer>
+    <explanation lang="he">כוכב נייטרונים דוחס יותר ממסת השמש לכדור ברוחב של כ-20 קילומטרים, ולכן החומר שלו צפוף כמו גרעין אטום.</explanation>
+  </question>
+  <question id="sci_astronomy_147" level="4">
+    <prompt lang="he">מהו פולסר?</prompt>
+    <answer correct="false">כוכב שמתנפח ומתכווץ</answer>
+    <answer correct="true">כוכב נייטרונים מסתובב שפולט אלומות</answer>
+    <answer correct="false">כוכב לכת עם סופות רדיו</answer>
+    <answer correct="false">חור שחור שמהבהב</answer>
+    <explanation lang="he">פולסר מסובב אלומות של גלי רדיו בזמן שהוא מסתובב, כמו מגדלור. יש פולסרים שמסתובבים מאות פעמים בשנייה.</explanation>
+  </question>
+  <question id="sci_astronomy_148" level="4">
+    <prompt lang="he">למה כל הטלסקופים האופטיים הגדולים ביותר הם טלסקופי החזרה ולא שבירה?</prompt>
+    <answer correct="false">עדשות אינן יכולות למקד אור כוכבים</answer>
+    <answer correct="true">אפשר לתמוך במראה מאחור</answer>
+    <answer correct="false">מראות תמיד מגדילות יותר מעדשות</answer>
+    <answer correct="false">טלסקופי שבירה פועלים רק ביום</answer>
+    <explanation lang="he">עדשה גדולה שוקעת תחת משקלה ומפרקת את האור לצבעים. במראה אפשר לתמוך לכל אורך גבה, והיא מחזירה את כל הצבעים באותו אופן.</explanation>
+  </question>
+  <question id="sci_astronomy_149" level="4">
+    <prompt lang="he">מה מציגה דיאגרמת הרצשפרונג-ראסל (H-R)?</prompt>
+    <answer correct="false">גודל כוכבי לכת לעומת מרחקם</answer>
+    <answer correct="false">מהירות גלקסיות לעומת מרחקן</answer>
+    <answer correct="false">מסת כוכבים לעומת גילם</answer>
+    <answer correct="true">בהירות כוכבים מול טמפרטורה</answer>
+    <explanation lang="he">בדיאגרמת H-R רוב הכוכבים נמצאים על הסדרה הראשית, הענקים מעליה והננסים הלבנים מתחתיה. היא כלי מרכזי בחקר התפתחות כוכבים.</explanation>
+  </question>
+  <question id="sci_astronomy_150" level="4">
+    <prompt lang="he">היכן נמצאת מערכת השמש בשביל החלב?</prompt>
+    <answer correct="false">בדיוק במרכז הגלקסיה</answer>
+    <answer correct="true">בזרוע, בערך באמצע הדרך</answer>
+    <answer correct="false">בקצה החיצוני ביותר של הדיסקה</answer>
+    <answer correct="false">בהילה, הרחק מעל הדיסקה</answer>
+    <explanation lang="he">השמש נמצאת כ-26,000 שנות אור ממרכז הגלקסיה, בזרוע ספירלית משנית שנקראת זרוע אוריון, קרוב למישור הדיסקה.</explanation>
+  </question>
+  <question id="sci_astronomy_151" level="4">
+    <prompt lang="he">מה הראה אדווין האבל בשנות ה-20 של המאה ה-20, בעזרת כוכבי קפאיד באנדרומדה?</prompt>
+    <answer correct="true">אנדרומדה היא גלקסיה נפרדת</answer>
+    <answer correct="false">אנדרומדה היא ענן גז קרוב</answer>
+    <answer correct="false">השמש נמצאת במרכז הגלקסיה</answer>
+    <answer correct="false">אנדרומדה מתרחקת מאיתנו</answer>
+    <explanation lang="he">הקפאידים מיקמו את אנדרומדה הרחק מחוץ לשביל החלב, וכך הוכח ש"ערפיליות ספירליות" הן גלקסיות בפני עצמן.</explanation>
+  </question>
+  <question id="sci_astronomy_152" level="4">
+    <prompt lang="he">בערך מה המסה של קשת A*, החור השחור במרכז שביל החלב?</prompt>
+    <answer correct="false">כ-10 מסות שמש</answer>
+    <answer correct="false">כ-4,000 מסות שמש</answer>
+    <answer correct="true">כ-4 מיליון מסות שמש</answer>
+    <answer correct="false">כ-4 מיליארד מסות שמש</answer>
+    <explanation lang="he">כוכבים שמקיפים אותו במהירות עצומה מגלים מסה של כ-4 מיליון שמשות. המחקר זיכה בפרס נובל לפיזיקה לשנת 2020.</explanation>
+  </question>
+  <question id="sci_astronomy_153" level="4">
+    <prompt lang="he">בניגוד לרוב הגלקסיות, האור של גלקסיית אנדרומדה מוסט לכחול. מה זה אומר?</prompt>
+    <answer correct="false">היא עשויה מכוכבים כחולים צעירים</answer>
+    <answer correct="false">היא מתכווצת</answer>
+    <answer correct="false">היא עתיקה יותר משביל החלב</answer>
+    <answer correct="true">היא מתקרבת אל שביל החלב</answer>
+    <explanation lang="he">אנדרומדה מתקרבת לשביל החלב במהירות של כ-110 קילומטרים בשנייה. ייתכן ששתי הגלקסיות יתמזגו בעוד מיליארדי שנים.</explanation>
+  </question>
+  <question id="sci_astronomy_154" level="4">
+    <prompt lang="he">מה גילתה ורה רובין כשמדדה באיזו מהירות כוכבים מקיפים גלקסיות ספירליות?</prompt>
+    <answer correct="true">הכוכבים החיצוניים מהירים מדי</answer>
+    <answer correct="false">גלקסיות אינן מסתובבות בכלל</answer>
+    <answer correct="false">הכוכבים הפנימיים נעים לאחור</answer>
+    <answer correct="false">הכוכבים החיצוניים כמעט אינם זזים</answer>
+    <explanation lang="he">כוכבים רחוקים מהמרכז מקיפים מהר כמו הכוכבים הפנימיים, ולכן חייבת להיות שם מסה רבה שאינה נראית. זו עדות מרכזית לחומר אפל.</explanation>
+  </question>
+  <question id="sci_astronomy_155" level="4">
+    <prompt lang="he">מה גילו ב-1998 תצפיות בסופרנובות רחוקות?</prompt>
+    <answer correct="true">התפשטות היקום מואצת</answer>
+    <answer correct="false">היקום מתכווץ לאט</answer>
+    <answer correct="false">ההתפשטות כמעט נעצרה</answer>
+    <answer correct="false">כל הגלקסיות נעות לעברנו</answer>
+    <explanation lang="he">הסופרנובות הרחוקות נראו חלשות מהצפוי, כלומר ההתפשטות מואצת. הגורם הלא ידוע לכך נקרא אנרגיה אפלה.</explanation>
+  </question>
+  <question id="sci_astronomy_156" level="4">
+    <prompt lang="he">היכן נמצא מרכז ההתפשטות של היקום?</prompt>
+    <answer correct="false">בשביל החלב</answer>
+    <answer correct="false">במקום שבו התרחש הפיצוץ בחלל</answer>
+    <answer correct="false">במרכז צביר הבתולה</answer>
+    <answer correct="true">אין לו מרכז</answer>
+    <explanation lang="he">המרחב עצמו מתרחב בכל מקום בבת אחת, כמו נקודות על בלון שמתנפח. מכל גלקסיה נראה שהאחרות מתרחקות ממנה.</explanation>
+  </question>
+  <question id="sci_astronomy_157" level="4">
+    <prompt lang="he">איך שיטת המהירות הרדיאלית מגלה כוכבי לכת חוץ-שמשיים?</prompt>
+    <answer correct="false">רואה את כוכב הלכת חוסם אור</answer>
+    <answer correct="false">מצלמת את כוכב הלכת ישירות</answer>
+    <answer correct="false">עוקבת אחרי הירחים של כוכב הלכת</answer>
+    <answer correct="true">מזהה את תנודת הכוכב לפי אפקט דופלר</answer>
+    <explanation lang="he">המשיכה של כוכב הלכת מזיזה את הכוכב במסלול קטן. אור הכוכב מוסט לכחול ואז לאדום, בקצב של הקפת כוכב הלכת.</explanation>
+  </question>
+  <question id="sci_astronomy_158" level="4">
+    <prompt lang="he">למה הגילוי של 51 Pegasi b ב-1995 היה אבן דרך?</prompt>
+    <answer correct="false">הראשון שגילה טלסקופ האבל</answer>
+    <answer correct="true">הראשון סביב כוכב דמוי שמש</answer>
+    <answer correct="false">הראשון שדומה לכדור הארץ</answer>
+    <answer correct="false">הראשון שיש בו סימני חיים</answer>
+    <explanation lang="he">מאיור וקלו גילו כוכב לכת ענק שמקיף את הכוכב שלו ב-4 ימים בלבד, "צדק חם". הם זכו על כך בפרס נובל לפיזיקה לשנת 2019.</explanation>
+  </question>
+  <question id="sci_astronomy_159" level="4">
+    <prompt lang="he">היכן פועל טלסקופ החלל ג'יימס ווב?</prompt>
+    <answer correct="false">במסלול נמוך סביב כדור הארץ, כמו האבל</answer>
+    <answer correct="false">על פני השטח בצד הרחוק של הירח</answer>
+    <answer correct="true">כ-1.5 מיליון קילומטרים מכדור הארץ</answer>
+    <answer correct="false">במסלול גבוה סביב מאדים</answer>
+    <explanation lang="he">ווב מקיף את נקודת L2 של מערכת שמש-ארץ, רחוק פי 4 בערך מהירח, ונשאר בקו אחד עם כדור הארץ.</explanation>
+  </question>
+  <question id="sci_astronomy_160" level="4">
+    <prompt lang="he">מה ראתה החללית קאסיני פורץ מהקוטב הדרומי של אנקלדוס, ירח של שבתאי?</prompt>
+    <answer correct="false">מזרקות של לבה לוהטת</answer>
+    <answer correct="true">סילונים של מים וקרח</answer>
+    <answer correct="false">פרצים חזקים של גלי רדיו</answer>
+    <answer correct="false">ענני מתאן שעולים</answer>
+    <explanation lang="he">גייזרים מסדקים ליד הקוטב הדרומי מתיזים מים מאוקיינוס שמתחת לקרח. קאסיני טסה דרך הסילונים ודגמה אותם.</explanation>
+  </question>
+  <question id="sci_astronomy_161" level="5">
+    <prompt lang="he">מעל איזו מסה, בערך, ננס לבן אינו יכול עוד לתמוך בעצמו (גבול צ'נדראסקאר)?</prompt>
+    <answer correct="false">כ-0.5 מסות שמש</answer>
+    <answer correct="false">כ-3 מסות שמש</answer>
+    <answer correct="false">כ-10 מסות שמש</answer>
+    <answer correct="true">כ-1.4 מסות שמש</answer>
+    <explanation lang="he">לחץ הניוון של האלקטרונים אינו יכול לשאת יותר מכ-1.4 מסות שמש. מעבר לכך הכוכב קורס או מתפוצץ.</explanation>
+  </question>
+  <question id="sci_astronomy_162" level="5">
+    <prompt lang="he">למה סופרנובות מסוג Ia שימושיות למדידת מרחקים לגלקסיות רחוקות?</prompt>
+    <answer correct="false">הן מתרחשות רק בגלקסיות קרובות</answer>
+    <answer correct="false">הן תמיד מופיעות בזוגות</answer>
+    <answer correct="true">בהירות השיא שלהן כמעט קבועה</answer>
+    <answer correct="false">הן משאירות פולסרים שאפשר לתזמן</answer>
+    <explanation lang="he">הן נוצרות מננסים לבנים שמתפוצצים במסה דומה, ולכן בהירות השיא שלהן ידועה. ההשוואה לבהירות שאנחנו רואים נותנת את המרחק.</explanation>
+  </question>
+  <question id="sci_astronomy_163" level="5">
+    <prompt lang="he">מה גילתה הנרייטה סוואן ליוויט ב-1912 על כוכבים משתנים מסוג קפאיד?</prompt>
+    <answer correct="false">כולם נמצאים בתוך הגלקסיה שלנו</answer>
+    <answer correct="true">הבהירים יותר פועמים לאט יותר</answer>
+    <answer correct="false">כל אחד מהם הוא בעצם זוג כוכבים</answer>
+    <answer correct="false">כל אחד פועם מהר יותר כשהוא מזדקן</answer>
+    <explanation lang="he">ליוויט מצאה שזמן הפעימה של קפאיד מגלה את עוצמת האור האמיתית שלו. כך הפכו הקפאידים לנרות תקניים למדידת מרחקים.</explanation>
+  </question>
+  <question id="sci_astronomy_164" level="5">
+    <prompt lang="he">הבהירות המוחלטת של כוכב היא הבהירות שהייתה נראית מאיזה מרחק?</prompt>
+    <answer correct="false">שנת אור אחת</answer>
+    <answer correct="false">יחידה אסטרונומית אחת</answer>
+    <answer correct="false">100 שנות אור</answer>
+    <answer correct="true">10 פרסקים</answer>
+    <explanation lang="he">הבהירות המוחלטת היא הבהירות הנראית שהייתה לכוכב במרחק 10 פרסקים, ולכן היא משווה עוצמות אמיתיות. של השמש היא כ-4.8.</explanation>
+  </question>
+  <question id="sci_astronomy_165" level="5">
+    <prompt lang="he">ספקטרום של כוכב מגיע לשיא באורך גל שהוא חצי מזה של השמש. מה טמפרטורת פני השטח שלו?</prompt>
+    <answer correct="true">בערך פי 2 משל השמש</answer>
+    <answer correct="false">בערך פי 4 משל השמש</answer>
+    <answer correct="false">בערך חצי משל השמש</answer>
+    <answer correct="false">בערך פי 16 משל השמש</answer>
+    <explanation lang="he">חוק וין: אורך הגל של השיא הפוך ביחס לטמפרטורה. חצי מאורך הגל פירושו בערך פי 2 מ-5,800 K של השמש.</explanation>
+  </question>
+  <question id="sci_astronomy_166" level="5">
+    <prompt lang="he">בקוסמולוגיה, מה גורם בעיקר להסחות הגדולות לאדום של גלקסיות רחוקות מאוד?</prompt>
+    <answer correct="false">תנועתן בתוך המרחב הרחק מאיתנו</answer>
+    <answer correct="true">מתיחת המרחב בזמן שהאור בדרך</answer>
+    <answer correct="false">אבק בגלקסיה שלנו שמאדים אותן</answer>
+    <answer correct="false">הכבידה של הגלקסיה שלנו</answer>
+    <explanation lang="he">התפשטות המרחב מותחת את אורך הגל של האור במהלך מסעו הארוך. ההסחה הקוסמולוגית אינה אפקט דופלר של תנועה.</explanation>
+  </question>
+  <question id="sci_astronomy_167" level="5">
+    <prompt lang="he">באור באיזה אורך גל ממפים אסטרונומי רדיו את גז המימן בשביל החלב?</prompt>
+    <answer correct="false">כ-500 nm</answer>
+    <answer correct="true">כ-21 cm</answer>
+    <answer correct="false">כ-1 mm</answer>
+    <answer correct="false">כ-2 m</answer>
+    <explanation lang="he">אטומי מימן ניטרליים פולטים באורך גל של 21 cm כשהספין של האלקטרון מתהפך. גלי הרדיו האלה עוברים דרך אבק וממפים את הזרועות.</explanation>
+  </question>
+  <question id="sci_astronomy_168" level="5">
+    <prompt lang="he">למה ההיתוך בליבה של כוכב מסיבי נעצר בברזל?</prompt>
+    <answer correct="false">ברזל נדיר מכדי להתמזג</answer>
+    <answer correct="false">הליבה מתקררת יותר מדי</answer>
+    <answer correct="false">לאטומי ברזל אין מטען</answer>
+    <answer correct="true">היתוך ברזל צורך אנרגיה</answer>
+    <explanation lang="he">לברזל יש מהגרעינים הקשורים בחוזקה הרבה ביותר. היתוך שלו צורך אנרגיה במקום לשחרר, ולכן הליבה מאבדת תמיכה וקורסת.</explanation>
+  </question>
+  <question id="sci_astronomy_169" level="5">
+    <prompt lang="he">מה הראה המיזוג של כוכבי הנייטרונים GW170817 ב-2017 על יסודות כמו זהב?</prompt>
+    <answer correct="false">הם נוצרו רק במפץ הגדול</answer>
+    <answer correct="false">הם נוצרים בליבת השמש</answer>
+    <answer correct="true">מיזוגים כאלה יוצרים רבים מהם</answer>
+    <answer correct="false">הם נוצרים רק בשביטים</answer>
+    <explanation lang="he">האור מהקילונובה שאחרי המיזוג הראה יסודות כבדים חדשים, שנוצרו בלכידה מהירה של נייטרונים. מיזוגים כאלה מייצרים חלק ניכר מהזהב.</explanation>
+  </question>
+  <question id="sci_astronomy_170" level="5">
+    <prompt lang="he">מי גילתה את הפולסר הראשון ב-1967, כשהייתה סטודנטית לתואר מתקדם?</prompt>
+    <answer correct="false">ורה רובין</answer>
+    <answer correct="false">הנרייטה ליוויט</answer>
+    <answer correct="false">ססיליה פיין</answer>
+    <answer correct="true">ג'וסלין בל ברנל</answer>
+    <explanation lang="he">ג'וסלין בל ברנל זיהתה פעימות רדיו סדירות בנתונים שלה. המנחה שלה חלק על כך את פרס נובל ב-1974, והיא לא נכללה בו.</explanation>
+  </question>
+  <question id="sci_astronomy_171" level="5">
+    <prompt lang="he">מה הראתה ססיליה פיין בעבודת הדוקטורט שלה ב-1925 על הכוכבים?</prompt>
+    <answer correct="false">הם עשויים בעיקר מברזל</answer>
+    <answer correct="false">הם זורחים משריפת גזים</answer>
+    <answer correct="false">רובם זוגות כוכבים</answer>
+    <answer correct="true">הם בעיקר מימן והליום</answer>
+    <explanation lang="he">פיין השתמשה בספקטרום ובפיזיקה אטומית והראתה שהכוכבים הם בעיקר מימן והליום, שלא כמו כדור הארץ. בהתחלה המומחים דחו זאת.</explanation>
+  </question>
+  <question id="sci_astronomy_172" level="5">
+    <prompt lang="he">ב-1933 ראה פריץ צוויקי שגלקסיות בצביר קומה נעות מהר מדי. מה הוא הציע?</prompt>
+    <answer correct="true">מסה בלתי נראית מחזיקה את הצביר</answer>
+    <answer correct="false">הצביר מתפרק ומתפזר</answer>
+    <answer correct="false">הגלקסיות בו צעירות מאוד</answer>
+    <answer correct="false">האור מאט ליד צבירים</answer>
+    <explanation lang="he">צוויקי חישב שלגלקסיות הנראות אין די מסה כדי להחזיק את הצביר יחד, וכינה את המסה החסרה "חומר אפל".</explanation>
+  </question>
+  <question id="sci_astronomy_173" level="5">
+    <prompt lang="he">למה צביר הקליע (Bullet Cluster) נחשב עדות חזקה לחומר אפל?</prompt>
+    <answer correct="true">המסה, לפי עדשות כבידה, מוסטת מהגז</answer>
+    <answer correct="false">אין בו כוכבים בכלל</answer>
+    <answer correct="false">כל הגלקסיות בו מקיפות לאחור</answer>
+    <answer correct="false">הוא אינו פולט קרני רנטגן בכלל</answer>
+    <explanation lang="he">שני צבירים התנגשו. הגז החם, רוב החומר הרגיל, הואט, אבל עדשות הכבידה מראות שרוב המסה המשיכה הלאה עם הגלקסיות.</explanation>
+  </question>
+  <question id="sci_astronomy_174" level="5">
+    <prompt lang="he">בקוסמולוגיה המקובלת כיום, בערך איזה חלק מתכולת האנרגיה של היקום הוא חומר רגיל?</prompt>
+    <answer correct="false">כ-27%</answer>
+    <answer correct="false">כ-68%</answer>
+    <answer correct="true">כ-5%</answer>
+    <answer correct="false">כ-50%</answer>
+    <explanation lang="he">חומר רגיל הוא כ-5%, חומר אפל כ-27% ואנרגיה אפלה כ-68% מכלל תכולת האנרגיה של היקום.</explanation>
+  </question>
+  <question id="sci_astronomy_175" level="5">
+    <prompt lang="he">למה הרדיוס של היקום הנצפה הוא כ-46 מיליארד שנות אור, ולא 13.8?</prompt>
+    <answer correct="false">האור נע מהר יותר ביקום הקדום</answer>
+    <answer correct="false">אנחנו רואים אור שהקיף את היקום</answer>
+    <answer correct="true">המרחב התפשט בזמן מסע האור</answer>
+    <answer correct="false">הטלסקופים סופרים כל מרחק פעמיים</answer>
+    <explanation lang="he">האור יצא ממקורותיו לפני כ-13.8 מיליארד שנים, אבל המרחב המשיך להתפשט, ולכן האזורים האלה רחוקים היום כ-46 מיליארד שנות אור.</explanation>
+  </question>
+  <question id="sci_astronomy_176" level="5">
+    <prompt lang="he">מהו "מתח האבל"?</prompt>
+    <answer correct="true">שתי שיטות מדידה של H₀ אינן מתיישבות</answer>
+    <answer correct="false">פגם במראה של טלסקופ האבל</answer>
+    <answer correct="false">מאמץ בגלקסיות בגלל הסיבוב</answer>
+    <answer correct="false">דעיכה איטית במסלול של האבל</answer>
+    <explanation lang="he">נתוני היקום הקדום נותנים קצב התפשטות של כ-67 קילומטרים בשנייה למגה-פרסק, וקפאידים וסופרנובות קרובים נותנים כ-73. הסיבה עדיין במחלוקת.</explanation>
+  </question>
+  <question id="sci_astronomy_177" level="5">
+    <prompt lang="he">מי הציע ב-1931 שהיקום התחיל מ"אטום קדמון"?</prompt>
+    <answer correct="false">אלברט איינשטיין</answer>
+    <answer correct="false">ארתור אדינגטון</answer>
+    <answer correct="true">ז'ורז' למטר</answer>
+    <answer correct="false">פרד הויל</answer>
+    <explanation lang="he">הכומר והפיזיקאי הבלגי ז'ורז' למטר גזר ב-1927 יקום מתפשט, וב-1931 הציע שהיקום התחיל מ"אטום קדמון".</explanation>
+  </question>
+  <question id="sci_astronomy_178" level="5">
+    <prompt lang="he">מי טבע את השם "המפץ הגדול" ברדיו BBC ב-1949, בזמן שתמך בתאוריה מתחרה?</prompt>
+    <answer correct="false">ז'ורז' למטר</answer>
+    <answer correct="false">אדווין האבל</answer>
+    <answer correct="false">ג'ורג' גאמוב</answer>
+    <answer correct="true">פרד הויל</answer>
+    <explanation lang="he">פרד הויל תמך בתאוריית המצב היציב, של יקום שאינו משתנה. הכינוי שלו, "המפץ הגדול", דבק דווקא במודל שהתנגד לו.</explanation>
+  </question>
+  <question id="sci_astronomy_179" level="5">
+    <prompt lang="he">בערך איזה חלק ממסת החומר הרגיל הפך במפץ הגדול להליום?</prompt>
+    <answer correct="false">כ-1%</answer>
+    <answer correct="true">כ-25%</answer>
+    <answer correct="false">כ-75%</answer>
+    <answer correct="false">כ-50%</answer>
+    <explanation lang="he">חישובי היווצרות היסודות במפץ הגדול צופים כ-25% הליום במסה, והשאר בעיקר מימן. הכמות שנמדדת תואמת זאת היטב.</explanation>
+  </question>
+  <question id="sci_astronomy_180" level="5">
+    <prompt lang="he">פרדוקס אולברס שואל למה שמי הלילה חשוכים אם החלל מלא כוכבים. מה מיישב אותו בעיקר?</prompt>
+    <answer correct="false">אבק בין-כוכבי בולע את כל האור</answer>
+    <answer correct="false">הכוכבים מפוזרים דליל מדי</answer>
+    <answer correct="false">רוב הכוכבים קטנים מדי</answer>
+    <answer correct="true">ליקום יש גיל סופי</answer>
+    <explanation lang="he">לאור מכוכבים רחוקים מאוד לא היה די זמן להגיע אלינו ב-13.8 מיליארד שנים, וההתפשטות גם מחלישה ומסיטה לאדום אור רחוק.</explanation>
+  </question>
+  <question id="sci_astronomy_181" level="5">
+    <prompt lang="he">איזו חידה בעיקר פותרת האינפלציה הקוסמית?</prompt>
+    <answer correct="false">למה עקומות הסיבוב של גלקסיות שטוחות</answer>
+    <answer correct="false">למה ההתפשטות מואצת היום</answer>
+    <answer correct="true">למה אזורים מרוחקים נראים זהים</answer>
+    <answer correct="false">למה קיימים יסודות כבדים</answer>
+    <explanation lang="he">רגע זעיר של גדילה מעריכית מתח אזור קטן ומעורבב אחד לכל מה שאנחנו רואים, וכך מוסבר למה היקום אחיד ושטוח כל כך.</explanation>
+  </question>
+  <question id="sci_astronomy_182" level="5">
+    <prompt lang="he">מעבר של כוכב לכת מחליש את כוכבו ב-1%. מה בערך היחס בין הרדיוסים שלהם?</prompt>
+    <answer correct="false">כ-1%</answer>
+    <answer correct="true">כ-10%</answer>
+    <answer correct="false">כ-50%</answer>
+    <answer correct="false">כ-0.1%</answer>
+    <explanation lang="he">עומק המעבר שווה ליחס שטחי הדסקות, (Rp/Rs)². עומק של 0.01 נותן יחס רדיוסים של 0.1, בערך כמו צדק החולף על פני השמש.</explanation>
+  </question>
+  <question id="sci_astronomy_183" level="5">
+    <prompt lang="he">מה נותנים נתוני מהירות רדיאלית לבדם על כוכב לכת חוץ-שמשי?</prompt>
+    <answer correct="true">גבול תחתון למסה שלו</answer>
+    <answer correct="false">הרדיוס שלו</answer>
+    <answer correct="false">המסה המדויקת שלו</answer>
+    <answer correct="false">טמפרטורת פני השטח שלו</answer>
+    <explanation lang="he">השיטה רואה רק את תנועת הכוכב לאורך קו הראייה שלנו, ולכן היא נותנת M sin i, גבול תחתון, אלא אם נטיית המסלול ידועה.</explanation>
+  </question>
+  <question id="sci_astronomy_184" level="5">
+    <prompt lang="he">בממוצע לאורך זמן, איזה כוכב לכת הוא הקרוב ביותר לכדור הארץ?</prompt>
+    <answer correct="true">כוכב חמה</answer>
+    <answer correct="false">נוגה</answer>
+    <answer correct="false">מאדים</answer>
+    <answer correct="false">צדק</answer>
+    <explanation lang="he">נוגה מתקרב אלינו יותר מכולם לפעמים, אבל נמצא זמן רב בצד הרחוק של השמש. המסלול הקטן של כוכב חמה שומר עליו קרוב יותר בממוצע.</explanation>
+  </question>
+  <question id="sci_astronomy_185" level="5">
+    <prompt lang="he">קרני לייזר שמוחזרות ממראות שהציבו משימות אפולו מראות שהירח מתרחק. בערך באיזה קצב?</prompt>
+    <answer correct="false">כ-3.8 מילימטרים בשנה</answer>
+    <answer correct="true">כ-3.8 סנטימטרים בשנה</answer>
+    <answer correct="false">כ-3.8 מטרים בשנה</answer>
+    <answer correct="false">כ-38 סנטימטרים בשנה</answer>
+    <explanation lang="he">כוחות הגאות מעבירים תנע מסיבוב כדור הארץ למסלול הירח, ולכן הירח מתרחק כ-3.8 סנטימטרים בשנה והיממה שלנו מתארכת לאט.</explanation>
+  </question>
+  <question id="sci_astronomy_186" level="5">
+    <prompt lang="he">מה צפוי לקרות בטווח הארוך לפובוס, ירח של מאדים?</prompt>
+    <answer correct="false">הוא יתרחק אל החלל העמוק</answer>
+    <answer correct="false">הוא יתאחד עם דימוס</answer>
+    <answer correct="true">הוא יתקרב בספירלה ויתפרק</answer>
+    <answer correct="false">הוא יישאר במסלולו לנצח</answer>
+    <explanation lang="he">פובוס מקיף מהר יותר ממה שמאדים מסתובב, ולכן כוחות הגאות מקרבים אותו בכ-2 מטרים במאה. בעוד עשרות מיליוני שנים הוא יתפרק או יתרסק.</explanation>
+  </question>
+  <question id="sci_astronomy_187" level="5">
+    <prompt lang="he">במה שונה הסיבוב של השמש מסיבוב של כדור מוצק?</prompt>
+    <answer correct="false">היא אינה מסתובבת כלל</answer>
+    <answer correct="false">הקטבים שלה מסתובבים הכי מהר</answer>
+    <answer correct="true">קו המשווה שלה מהיר יותר</answer>
+    <answer correct="false">הקטבים שלה מסתובבים לאחור</answer>
+    <explanation lang="he">השמש עשויה גז, ולכן היא מסתובבת בסיבוב דיפרנציאלי: כ-25 ימים בקו המשווה ויותר מ-30 ימים ליד הקטבים.</explanation>
+  </question>
+  <question id="sci_astronomy_188" level="5">
+    <prompt lang="he">הגלאים המוקדמים קלטו רק כשליש מהנייטרינו הצפויים מהשמש. מה הסביר זאת?</prompt>
+    <answer correct="false">ליבת השמש מתקררת</answer>
+    <answer correct="true">נייטרינו מחליפים סוג בדרך</answer>
+    <answer correct="false">הגלאים היו פגומים</answer>
+    <answer correct="false">השדה המגנטי של כדור הארץ חוסם אותם</answer>
+    <explanation lang="he">נייטרינו מתנודדים בין שלושה סוגים. הגלאי SNO ספר את כל הסוגים ואישש זאת בתחילת שנות ה-2000, ועל כך הוענק פרס נובל ב-2015.</explanation>
+  </question>
+  <question id="sci_astronomy_189" level="5">
+    <prompt lang="he">היכן נמצא קרח מים על כוכב חמה, למרות קרבתו לשמש?</prompt>
+    <answer correct="false">במישורים המוארים של קו המשווה</answer>
+    <answer correct="false">מתחת לשכבת העננים הסמיכה שלו</answer>
+    <answer correct="true">במכתשים מוצלים ליד הקטבים</answer>
+    <answer correct="false">עמוק בתוך הליבה המותכת שלו</answer>
+    <explanation lang="he">ציר כוכב חמה כמעט אינו נוטה, ולכן קרקעית של מכתשים ליד הקטבים לעולם אינה רואה אור שמש. החללית מסנג'ר אישרה שם קרח ב-2012.</explanation>
+  </question>
+  <question id="sci_astronomy_190" level="5">
+    <prompt lang="he">היכן נמצאים האסטרואידים הטרויאנים של צדק?</prompt>
+    <answer correct="false">בתוך הטבעות החלשות של צדק</answer>
+    <answer correct="false">באמצע הדרך בין צדק לשבתאי</answer>
+    <answer correct="false">בין הירחים החיצוניים של צדק</answer>
+    <answer correct="true">בנקודות L4 ו-L5 של צדק</answer>
+    <explanation lang="he">הם חולקים את מסלול צדק סביב שתי נקודות לגראנז' יציבות, 60 מעלות לפניו ו-60 מעלות אחריו. החללית לוסי של נאס"א בדרך אליהם.</explanation>
+  </question>
+  <question id="sci_astronomy_191" level="5">
+    <prompt lang="he">מטאורי הפרסאידים בכל אוגוסט מגיעים משיירי איזה שביט?</prompt>
+    <answer correct="false">השביט האלי</answer>
+    <answer correct="false">הייל-בופ</answer>
+    <answer correct="false">שומייקר-לוי 9</answer>
+    <answer correct="true">סוויפט-טאטל</answer>
+    <explanation lang="he">השביט סוויפט-טאטל מקיף את השמש בכל כ-133 שנים. כדור הארץ חוצה את שובל האבק שלו בסביבות 12 באוגוסט בכל שנה.</explanation>
+  </question>
+  <question id="sci_astronomy_192" level="5">
+    <prompt lang="he">מה עושה מערכת אופטיקה מסתגלת בטלסקופ קרקעי?</prompt>
+    <answer correct="false">מחליפה מראה לכל צבע</answer>
+    <answer correct="true">מבטלת בזמן אמת את טשטוש האוויר</answer>
+    <answer correct="false">חוסמת את אור הירח</answer>
+    <answer correct="false">עוקבת אחרי הכוכבים כשכדור הארץ מסתובב</answer>
+    <explanation lang="he">מראה גמישה משנה את צורתה מאות פעמים בשנייה, לפי כוכב בהיר או נקודת לייזר, כדי לבטל את המערבולות באטמוספרה.</explanation>
+  </question>
+  <question id="sci_astronomy_193" level="5">
+    <prompt lang="he">איך השיג טלסקופ אופק האירועים חדות מספקת כדי לצלם צל של חור שחור?</prompt>
+    <answer correct="true">קישור צלחות רדיו ברחבי העולם</answer>
+    <answer correct="false">מראה ענקית ששוגרה לחלל</answer>
+    <answer correct="false">שימוש בכבידת השמש כעדשה</answer>
+    <answer correct="false">מצלמות רנטגן על לוויין</answer>
+    <explanation lang="he">קישור צלחות ביבשות שונות בשיטת אינטרפרומטריה יצר טלסקופ וירטואלי ברוחב כדור הארץ. כך צולם ב-2019 החור השחור M87*.</explanation>
+  </question>
+  <question id="sci_astronomy_194" level="5">
+    <prompt lang="he">למה טלסקופ ג'יימס ווב צריך מגן שמש ענק?</prompt>
+    <answer correct="false">כדי להגן עליו מפני מטאורואידים</answer>
+    <answer correct="true">כדי לשמור עליו קר לאינפרה-אדום</answer>
+    <answer correct="false">כדי לכוון אור שמש ללוחות הסולאריים</answer>
+    <answer correct="false">כדי להסתיר אותו מרדאר</answer>
+    <explanation lang="he">חלקים חמים זוהרים באינפרה-אדום ומאפילים על אותות חלשים. המגן בן חמש השכבות שומר על הטלסקופ מתחת לכ-50 K, כמינוס 223 מעלות.</explanation>
+  </question>
+  <question id="sci_astronomy_195" level="5">
+    <prompt lang="he">לשם מה נבנתה בעיקר משימת גאיה של סוכנות החלל האירופית?</prompt>
+    <answer correct="true">למפות מיליארד כוכבים ויותר</answer>
+    <answer correct="false">להנחית גשושית על גרעין שביט</answer>
+    <answer correct="false">לחפש סימני חיים על מאדים</answer>
+    <answer correct="false">לצלם את העטרה של השמש</answer>
+    <explanation lang="he">בין 2013 ל-2025 מדדה גאיה מיקום, תנועה ומרחק לפי היסט של יותר ממיליארד כוכבים: המפה המדויקת ביותר של שביל החלב.</explanation>
+  </question>
+  <question id="sci_astronomy_196" level="5">
+    <prompt lang="he">מהן עלייה ישרה ונטייה (Right Ascension ו-Declination)?</prompt>
+    <answer correct="false">שני מדדים לבהירות כוכב</answer>
+    <answer correct="true">קווי האורך והרוחב של השמיים</answer>
+    <answer correct="false">שני סוגים של ספקטרום כוכבים</answer>
+    <answer correct="false">שני שלבים בסוף חייו של כוכב</answer>
+    <explanation lang="he">הן מאתרות עצמים על הכיפה השמימית. הנטייה היא המעלות צפונה או דרומה מקו המשווה השמימי, והעלייה הישרה נמדדת מזרחה לאורכו.</explanation>
+  </question>
+  <question id="sci_astronomy_197" level="5">
+    <prompt lang="he">מה מספק את האנרגיה של קוואזר?</prompt>
+    <answer correct="false">צביר ענק של כוכבים צעירים וחמים</answer>
+    <answer correct="false">שתי גלקסיות שמתנגשות חזיתית</answer>
+    <answer correct="true">חומר שנופל לחור שחור על-מסיבי</answer>
+    <answer correct="false">שרשרת ארוכה של פיצוצי סופרנובה</answer>
+    <explanation lang="he">קוואזר הוא מרכז גלקסיה שבו גז מסתחרר אל חור שחור של מיליוני עד מיליארדי מסות שמש, מתלהט וזוהר יותר מהגלקסיה כולה.</explanation>
+  </question>
+  <question id="sci_astronomy_198" level="5">
+    <prompt lang="he">מה גורם לפערי קירקווד בחגורת האסטרואידים?</prompt>
+    <answer correct="false">התנגשויות עתיקות בשביטים גדולים</answer>
+    <answer correct="false">הדחיפה הקבועה של אור השמש</answer>
+    <answer correct="true">תהודה עם המסלול של צדק</answer>
+    <answer correct="false">הירחים של מאדים מנקים אותם</answer>
+    <explanation lang="he">במקום שבו אסטרואיד היה מקיף את השמש ביחס פשוט לזמן ההקפה של צדק, למשל 3 הקפות לאחת של צדק, משיכות חוזרות מפנות את האזור.</explanation>
+  </question>
+  <question id="sci_astronomy_199" level="5">
+    <prompt lang="he">רוב הטבעות העיקריות של שבתאי נמצאות בתוך גבול רוש שלו. מה המשמעות?</prompt>
+    <answer correct="false">קרח שם היה נמס מהר</answer>
+    <answer correct="false">אור השמש אינו מגיע לאזור הזה</answer>
+    <answer correct="false">הכבידה שם החלשה ביותר</answer>
+    <answer correct="true">כוחות גאות קורעים שם ירחים</answer>
+    <explanation lang="he">בתוך גבול רוש, כוח הגאות של שבתאי חזק מהכבידה העצמית שמחזיקה ירח, ולכן חלקיקי הטבעות אינם יכולים להתגבש לירח.</explanation>
+  </question>
+  <question id="sci_astronomy_200" level="5">
+    <prompt lang="he">מה ממלא את האגמים והימים של טיטאן, ירח של שבתאי?</prompt>
+    <answer correct="false">מים נוזליים מלוחים</answer>
+    <answer correct="false">גופרית מותכת</answer>
+    <answer correct="false">פחמן דו-חמצני נוזלי</answer>
+    <answer correct="true">מתאן ואתאן נוזליים</answer>
+    <explanation lang="he">בטמפרטורה של כמינוס 179 מעלות, מתאן ואתאן נוזליים על טיטאן. מלבד כדור הארץ, זה העולם היחיד הידוע עם נוזלים יציבים על פני השטח.</explanation>
+  </question>
+</question-bank>

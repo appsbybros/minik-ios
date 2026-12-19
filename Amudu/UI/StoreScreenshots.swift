@@ -28,6 +28,13 @@ enum SpudScreenshot {
         return name.hasSuffix("+owner") || name.hasPrefix("spudqa.game") || name.hasPrefix("spudqa.play")
     }
 
+    /// Android `qaSkipsReady` (5925fa6): captured matches skip the Ready screen unless the scene asks for it
+    /// (`spudqa.ready...`).
+    static var skipsReady: Bool {
+        guard let name else { return false }
+        return !name.contains(".ready")
+    }
+
     static var wantsLandscape: Bool {
         return UserDefaults.standard.string(forKey: "MinikScreenshotOrientation") == "landscape"
     }

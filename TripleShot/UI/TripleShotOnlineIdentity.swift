@@ -1,6 +1,8 @@
 import UIKit
 
-// Port of ui/TripleShotOnlineIdentity.kt (TripleShotGame 6c38131), spec 05 section 4.13.
+// Port of ui/TripleShotOnlineIdentity.kt (TripleShotGame 8720cf8), spec 05 section 4.13. Android 8720cf8 (8bb700d): a
+// quick second tap no longer opens a second nickname window under the first (`openWindow`, a OneOpenWindow from
+// oneOpenDialog()).
 //
 // The online nickname (1-5 letters, OnlineNickname.valid) kept in SharedPreferences "tripleshot_online_identity"
 // (keys "nickname" and "confirmed"), and the programmatic bilingual chooser dialog: an android.app.AlertDialog
@@ -36,6 +38,8 @@ enum TripleShotOnlineIdentity {
             ready(name(c: c))
             return
         }
+        // A quick second tap must not open a second nickname window under the first ([oneOpenDialog]).
+        if !openWindow.mayOpen() { return }
         // Build.VERSION.SDK_INT >= 24: configuration.locales[0].language.
         let language = c.resources.configuration.locales[0].language
         let he = ["he", "iw"].contains(language)
@@ -140,7 +144,11 @@ enum TripleShotOnlineIdentity {
             dialog.window?.setLayout(min(dp(n: 560), c.resources.displayMetrics.widthPixels - dp(n: 32)), -2)
         }
         dialog.show()
+        openWindow.opened(dialog)
     }
+
+    /** The nickname window on screen. */
+    private static let openWindow = oneOpenDialog()
 
     // MARK: Positional (Kotlin call-site) forms
 

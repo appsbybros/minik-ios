@@ -350,6 +350,18 @@ final class LocalProgressRepository: ProgressRepository, ActivityEventSink {
         decoder = JSONDecoder()
     }
 
+    /// A snapshot as `saveSnapshot` wrote it: Learning Progress reads another child's, kept aside by
+    /// ChildProfileStore, for its charts tab.
+    static func snapshot(from data: Data) throws -> ProgressSnapshot {
+        guard let envelope = try? JSONDecoder().decode(Envelope.self, from: data) else {
+            throw ProgressRepositoryError.decodingFailed
+        }
+        guard envelope.schemaVersion == schemaVersion else {
+            throw ProgressRepositoryError.unsupportedSchema(found: envelope.schemaVersion, supported: schemaVersion)
+        }
+        return envelope.snapshot
+    }
+
     func loadSnapshot() throws -> ProgressSnapshot {
         guard let data = userDefaults.data(forKey: storageKey) else { return ProgressSnapshot() }
         let envelope: Envelope

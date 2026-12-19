@@ -1,0 +1,68 @@
+{
+  "id": "first_day_of_school",
+  "order": 2,
+  "name": {
+    "he": "היום הראשון בבית הספר",
+    "en": "Minik's First Day of School"
+  },
+  "poster": "poster.webp",
+  "video": "video.mp4",
+  "narration": [
+    {
+      "atMs": 200,
+      "text": {
+        "he": "מיניק התעורר בבוקר.",
+        "en": "Minik woke up."
+      }
+    },
+    {
+      "atMs": 1000,
+      "text": {
+        "he": "היום הוא היום הראשון שלו בבית הספר!",
+        "en": "It was his first day of school!",
+        "ssml": { "he": "<speak>היום הוא היום הראשון <prosody rate=\"fast\">שלו</prosody> בבית הספר!</speak>" }
+      }
+    },
+    {
+      "atMs": 3000,
+      "text": {
+        "he": "מיניק התארגן והכניס לתיק קופסת אוכל ובקבוק מים.",
+        "en": "He got ready and packed his lunchbox and water bottle.",
+        "voice": { "he": "מיניק התארגן והכניס לַתִּיק קופסת אוכל וּבָקְבּוּק מים." }
+      }
+    },
+    {
+      "atMs": 5850,
+      "text": {
+        "he": "הוא הגיע לבית הספר עם אמא ואבא,",
+        "en": "He arrived at school with Mom and Dad,"
+      }
+    },
+    {
+      "atMs": 7850,
+      "text": {
+        "he": "נפרד מהם והתרגש להיכנס.",
+        "en": "said goodbye, and was excited to go inside."
+      }
+    }
+  ],
+  "pictures": ["story_1.webp", "story_2.webp", "story_3.webp", "story_4.webp", "story_5.webp"],
+  "questions": [
+    {
+      "question": {
+        "he": "איך מיניק הרגיש כשנכנס לבית הספר?",
+        "en": "How did Minik feel when he went into school?"
+      },
+      "options": [
+        { "emotion": "sad", "name": { "he": "עצוב", "en": "Sad" }, "picture": "feeling_sad.webp" },
+        { "emotion": "excited", "name": { "he": "מתרגש", "en": "Excited" }, "picture": "feeling_excited.webp" },
+        { "emotion": "angry", "name": { "he": "כועס", "en": "Angry" }, "picture": "feeling_angry.webp" }
+      ],
+      "answer": "excited",
+      "feedback": {
+        "he": "נכון! מיניק התרגש לקראת היום הראשון שלו בבית הספר. טבעי להתרגש כשמתחילים משהו חדש!",
+        "en": "That's right! Minik was excited about his first day of school. It's natural to feel excited when we start something new!"
+      }
+    }
+  ]
+}

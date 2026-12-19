@@ -306,6 +306,7 @@ extension RoomMeta {
             "startedAt": startedAt,
             "gameType": gameType,
             "categories": categories,
+            "topics": topics,
             "timeLimitSeconds": Codec.integer(timeLimitSeconds),
             "maxPlayers": Codec.integer(maxPlayers)
         ]
@@ -327,6 +328,7 @@ extension RoomMeta {
             case "startedAt": result.startedAt = try Codec.convertLong(item)
             case "gameType": result.gameType = try Codec.convertString(item)
             case "categories": result.categories = try Codec.convertStringList(item)
+            case "topics": result.topics = try Codec.convertStringList(item)
             case "timeLimitSeconds": result.timeLimitSeconds = try Codec.convertInteger(item)
             case "maxPlayers": result.maxPlayers = try Codec.convertInteger(item)
             default: Codec.unknownProperty(key, FIREBASE_CLASS_NAME, firebaseProperties)

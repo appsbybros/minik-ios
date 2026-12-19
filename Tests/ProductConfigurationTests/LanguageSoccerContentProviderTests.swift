@@ -369,15 +369,19 @@ final class LanguageSoccerContentProviderTests: XCTestCase {
         XCTAssertNil(math.makeSoccerSession(for: .english))
     }
 
-    func testSoccerIsPresentOnlyInProductionLanguageGamesSection() throws {
+    /// Android dfa827a: the game keeps its card in Games and is also copied into Words (the owner:
+    /// "it's fine to have them twice"); no other category has it.
+    func testSoccerIsInGamesAndCopiedIntoWordsOnly() throws {
         let sections = ActivityCatalog.languageSections(
             for: .configuration(for: .minikPlus)
         )
         let games = try XCTUnwrap(sections.first { $0.id == "games" })
+        let words = try XCTUnwrap(sections.first { $0.id == "words" })
 
         XCTAssertTrue(games.activities.contains(.soccer))
+        XCTAssertTrue(words.activities.contains(.soccer))
         XCTAssertFalse(sections
-            .filter { $0.id != "games" }
+            .filter { $0.id != "games" && $0.id != "words" }
             .contains(where: { $0.activities.contains(.soccer) }))
     }
 

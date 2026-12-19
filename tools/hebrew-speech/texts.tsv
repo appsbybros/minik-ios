@@ -48,6 +48,350 @@ key	recorded text	said for
 8 תשובות נכונות ברצף	8 ת'שובות נכונות ברצף	streak
 9 תשובות נכונות ברצף	9 ת'שובות נכונות ברצף	streak
 kiwi	קיווי	word
+magiclab sound א hirik י	אִי	magic lab sound
+magiclab sound א kamatz ה	אָה	magic lab sound
+magiclab sound א segol ה	אֶה	magic lab sound
+magiclab sound א ו dagesh	אוּ	magic lab sound
+magiclab sound א ו holam	אוֹ	magic lab sound
+magiclab sound ב dagesh hirik י	בִּי	magic lab sound
+magiclab sound ב dagesh kamatz ה	בָּה	magic lab sound
+magiclab sound ב dagesh segol ה	בֶּה	magic lab sound
+magiclab sound ב dagesh ו dagesh	בּוּ	magic lab sound
+magiclab sound ב dagesh ו holam	בּוֹ	magic lab sound
+magiclab sound ג dagesh hirik י	גִּי	magic lab sound
+magiclab sound ג dagesh kamatz א	גָּא	magic lab sound
+magiclab sound ג dagesh segol ה	גֶּה	magic lab sound
+magiclab sound ג dagesh ו dagesh	גּוּ	magic lab sound
+magiclab sound ג dagesh ו holam	גּוֹ	magic lab sound
+magiclab sound ד dagesh hirik י	דִּי	magic lab sound
+magiclab sound ד dagesh kamatz ה	דָּה	magic lab sound
+magiclab sound ד dagesh segol ה	דֶּה	magic lab sound
+magiclab sound ד dagesh ו dagesh	דּוּ	magic lab sound
+magiclab sound ד dagesh ו holam	דּוֹ	magic lab sound
+magiclab sound ו hirik י	וִי	magic lab sound
+magiclab sound ו kamatz ה	וָה	magic lab sound
+magiclab sound ו segol ה	וֶה	magic lab sound
+magiclab sound ו ו dagesh	ווּ	magic lab sound
+magiclab sound ו ו holam	ווֹ	magic lab sound
+magiclab sound ז hirik י	זִי	magic lab sound
+magiclab sound ז kamatz א	זָא	magic lab sound
+magiclab sound ז segol ה	זֶה	magic lab sound
+magiclab sound ז ו dagesh	זוּ	magic lab sound
+magiclab sound ז ו holam	זוֹ	magic lab sound
+magiclab sound ח hirik י	חִי	magic lab sound
+magiclab sound ח kamatz ה	חָה	magic lab sound
+magiclab sound ח segol ה	חֶה	magic lab sound
+magiclab sound ח ו dagesh	חוּ	magic lab sound
+magiclab sound ח ו holam	חוֹ	magic lab sound
+magiclab sound ט hirik י	טִי	magic lab sound
+magiclab sound ט kamatz ה	טָה	magic lab sound
+magiclab sound ט segol ה	טֶה	magic lab sound
+magiclab sound ט ו dagesh	טוּ	magic lab sound
+magiclab sound ט ו holam	טוֹ	magic lab sound
+magiclab sound י hirik י	יִי	magic lab sound
+magiclab sound י kamatz ה	יָה	magic lab sound
+magiclab sound י segol ה	יֶה	magic lab sound
+magiclab sound י ו dagesh	יוּ	magic lab sound
+magiclab sound י ו holam	יוֹ	magic lab sound
+magiclab sound ל hirik י	לִי	magic lab sound
+magiclab sound ל kamatz ה	לָה	magic lab sound
+magiclab sound ל segol ה	לֶה	magic lab sound
+magiclab sound ל ו dagesh	לוּ	magic lab sound
+magiclab sound ל ו holam	לוֹ	magic lab sound
+magiclab sound מ hirik י	מִי	magic lab sound
+magiclab sound מ kamatz ה	מָה	magic lab sound
+magiclab sound מ segol ה	מֶה	magic lab sound
+magiclab sound מ ו dagesh	מוּ	magic lab sound
+magiclab sound מ ו holam	מוֹ	magic lab sound
+magiclab sound נ hirik י	נִי	magic lab sound
+magiclab sound נ kamatz א	נָא	magic lab sound
+magiclab sound נ segol ה	נֶה	magic lab sound
+magiclab sound נ ו dagesh	נוּ	magic lab sound
+magiclab sound נ ו holam	נוֹ	magic lab sound
+magiclab sound ס hirik י	סִי	magic lab sound
+magiclab sound ס kamatz ה	סָה	magic lab sound
+magiclab sound ס segol ה	סֶה	magic lab sound
+magiclab sound ס ו dagesh	סוּ	magic lab sound
+magiclab sound ס ו holam	סוֹ	magic lab sound
+magiclab sound פ dagesh hirik י	פִּי	magic lab sound
+magiclab sound פ dagesh kamatz א	פָּא	magic lab sound
+magiclab sound פ dagesh segol ה	פֶּה	magic lab sound
+magiclab sound פ dagesh ו dagesh	פּוּ	magic lab sound
+magiclab sound פ dagesh ו holam	פּוֹ	magic lab sound
+magiclab sound פ hirik י	פִי	magic lab sound
+magiclab sound פ kamatz א	פָא	magic lab sound
+magiclab sound פ segol א	פֶא	magic lab sound
+magiclab sound פ ו dagesh	פוּ	magic lab sound
+magiclab sound פ ו holam	פוֹ	magic lab sound
+magiclab sound צ hirik י	צִי	magic lab sound
+magiclab sound צ kamatz ה	צָה	magic lab sound
+magiclab sound צ segol ה	צֶה	magic lab sound
+magiclab sound צ ו dagesh	צוּ	magic lab sound
+magiclab sound צ ו holam	צוֹ	magic lab sound
+magiclab sound ק hirik י	קִי	magic lab sound
+magiclab sound ק kamatz ה	קָה	magic lab sound
+magiclab sound ק segol ה	קֶה	magic lab sound
+magiclab sound ק ו dagesh	קוּ	magic lab sound
+magiclab sound ק ו holam	קוֹ	magic lab sound
+magiclab sound ר hirik י	רִי	magic lab sound
+magiclab sound ר kamatz ה	רָה	magic lab sound
+magiclab sound ר segol ה	רֶה	magic lab sound
+magiclab sound ר ו dagesh	רוּ	magic lab sound
+magiclab sound ר ו holam	רוֹ	magic lab sound
+magiclab sound ש shindot hirik י	שִׁי	magic lab sound
+magiclab sound ש shindot kamatz א	שָׁא	magic lab sound
+magiclab sound ש shindot segol ה	שֶׁה	magic lab sound
+magiclab sound ש shindot ו dagesh	שׁוּ	magic lab sound
+magiclab sound ש shindot ו holam	שׁוֹ	magic lab sound
+magiclab sound ת dagesh hirik י	תִּי	magic lab sound
+magiclab sound ת dagesh kamatz א	תָּא	magic lab sound
+magiclab sound ת dagesh segol ה	תֶּה	magic lab sound
+magiclab sound ת dagesh ו dagesh	תּוּ	magic lab sound
+toystore list before and ארבע בובות	✂0-995/0,0/wav✂ארבע בובות ושלושה כדורים.	toy store part
+toystore list before and ארבע מכוניות	✂0-1135/0,0/wav✂ארבע מכוניות ושלושה כדורים.	toy store part
+toystore list before and ארבע סירות	✂0-935/0,0/wav✂ארבע סירות ושלושה כדורים.	toy store part
+toystore list before and ארבע קוביות	✂0-1045/0,0/wav✂ארבע קוביות ושלושה כדורים.	toy store part
+toystore list before and ארבע רכבות	✂0-1095/0,0/wav✂ארבע רכבות ושלושה כדורים.	toy store part
+toystore list before and ארבעה ברווזים	✂0-1260/0,0/wav✂ארבעה ברווזים ושלושה כדורים.	toy store part
+toystore list before and ארבעה דובים	✂0-1090/0,0/wav✂ארבעה דובים ושלושה כדורים.	toy store part
+toystore list before and ארבעה כדורים	✂0-1195/0,0/wav✂ארבעה כדורים ושלושה דובים.	toy store part
+toystore list before and ארבעה רובוטים	✂0-1240/0,0/wav✂ארבעה רובוטים ושלושה כדורים.	toy store part
+toystore list before and ארבעה תופים	✂0-1055/0,0/wav✂ארבעה {tu.ˈpim|תופים} ושלושה כדורים.	toy store part
+toystore list before and בובה אחת	✂0-950/0,0/wav✂בובה אחת ושלושה כדורים.	toy store part
+toystore list before and ברווז אחד	✂0-1045/0,0/wav✂ברווז אחד ושלושה כדורים.	toy store part
+toystore list before and דובי אחד	✂0-870/0,0/wav✂{ˈdu.bi|דובי} אחד ושלושה כדורים.	toy store part
+toystore list before and חמישה ברווזים	✂0-1315/0,0/wav✂חמישה ברווזים ושלושה כדורים.	toy store part
+toystore list before and חמישה דובים	✂0-1130/0,0/wav✂חמישה דובים ושלושה כדורים.	toy store part
+toystore list before and חמישה כדורים	✂0-1255/0,0/wav✂חמישה כדורים ושלושה דובים.	toy store part
+toystore list before and חמישה רובוטים	✂0-1265/0,0/wav✂חמישה רובוטים ושלושה כדורים.	toy store part
+toystore list before and חמישה תופים	✂0-1105/0,0/wav✂חמישה {tu.ˈpim|תופים} ושלושה כדורים.	toy store part
+toystore list before and חמש בובות	✂0-1035/0,0/wav✂חמש בובות ושלושה כדורים.	toy store part
+toystore list before and חמש מכוניות	✂0-1160/0,0/wav✂חמש מכוניות ושלושה כדורים.	toy store part
+toystore list before and חמש סירות	✂0-980/0,0/wav✂חמש סירות ושלושה כדורים.	toy store part
+toystore list before and חמש קוביות	✂0-1070/0,0/wav✂חמש קוביות ושלושה כדורים.	toy store part
+toystore list before and חמש רכבות	✂0-1075/0,0/wav✂חמש רכבות ושלושה כדורים.	toy store part
+toystore list before and כדור אחד	✂0-845/0,0/wav✂כדור אחד ושלושה דובים.	toy store part
+toystore list before and מכונית אחת	✂0-950/0,0/wav✂מכונית אחת ושלושה כדורים.	toy store part
+toystore list before and סירה אחת	✂0-930/0,0/wav✂סירה אחת ושלושה כדורים.	toy store part
+toystore list before and קובייה אחת	✂0-920/0,0/wav✂קובייה אחת ושלושה כדורים.	toy store part
+toystore list before and רובוט אחד	✂0-855/0,0/wav✂רובוט אחד ושלושה כדורים.	toy store part
+toystore list before and רכבת אחת	✂0-975/0,0/wav✂רכבת אחת ושלושה כדורים.	toy store part
+toystore list before and שלוש בובות	✂0-1015/0,0/wav✂שלוש בובות ושלושה כדורים.	toy store part
+toystore list before and שלוש מכוניות	✂0-1160/0,0/wav✂שלוש מכוניות ושלושה כדורים.	toy store part
+toystore list before and שלוש סירות	✂0-980/0,0/wav✂שלוש סירות ושלושה כדורים.	toy store part
+toystore list before and שלוש קוביות	✂0-1060/0,0/wav✂שלוש קוביות ושלושה כדורים.	toy store part
+toystore list before and שלוש רכבות	✂0-1055/0,0/wav✂שלוש רכבות ושלושה כדורים.	toy store part
+toystore list before and שלושה ברווזים	✂0-1270/0,0/wav✂שלושה ברווזים ושלושה כדורים.	toy store part
+toystore list before and שלושה דובים	✂0-1070/0,0/wav✂שלושה דובים ושלושה כדורים.	toy store part
+toystore list before and שלושה כדורים	✂0-1145/0,0/wav✂שלושה כדורים ושלושה דובים.	toy store part
+toystore list before and שלושה רובוטים	✂0-1175/0,0/wav✂שלושה רובוטים ושלושה כדורים.	toy store part
+toystore list before and שלושה תופים	✂0-1020/0,0/wav✂שלושה {tu.ˈpim|תופים} ושלושה כדורים.	toy store part
+toystore list before and שני ברווזים	✂0-1210/0,0/wav✂שני ברווזים ושלושה כדורים.	toy store part
+toystore list before and שני דובים	✂0-975/0,0/wav✂שני דובים ושלושה כדורים.	toy store part
+toystore list before and שני כדורים	✂0-1040/0,0/wav✂שני כדורים ושלושה דובים.	toy store part
+toystore list before and שני רובוטים	✂0-1090/0,0/wav✂שני רובוטים ושלושה כדורים.	toy store part
+toystore list before and שני תופים	✂0-940/0,0/wav✂שני {tu.ˈpim|תופים} ושלושה כדורים.	toy store part
+toystore list before and שתי בובות	✂0-970/0,0/wav✂שתי בובות ושלושה כדורים.	toy store part
+toystore list before and שתי מכוניות	✂0-1095/0,0/wav✂שתי מכוניות ושלושה כדורים.	toy store part
+toystore list before and שתי סירות	✂0-970/0,0/wav✂שתי סירות ושלושה כדורים.	toy store part
+toystore list before and שתי קוביות	✂0-985/0,0/wav✂שתי קוביות ושלושה כדורים.	toy store part
+toystore list before and שתי רכבות	✂0-1035/0,0/wav✂שתי רכבות ושלושה כדורים.	toy store part
+toystore list before and תוף אחד	✂0-710/0,0/wav✂תוף אחד ושלושה כדורים.	toy store part
+toystore list before comma ארבע בובות	✂0-1348/0,0/wav✂ארבע בובות, שתי קוביות ושלושה כדורים.	toy store part
+toystore list before comma ארבע מכוניות	✂0-1552/0,0/wav✂ארבע מכוניות, שני רובוטים ושלושה כדורים.	toy store part
+toystore list before comma ארבע סירות	✂0-1342/0,0/wav✂ארבע סירות, שתי רכבות ושלושה כדורים.	toy store part
+toystore list before comma ארבע קוביות	✂0-1442/0,0/wav✂ארבע קוביות, שתי בובות ושלושה כדורים.	toy store part
+toystore list before comma ארבע רכבות	✂0-1492/0,0/wav✂ארבע רכבות, שתי סירות ושלושה כדורים.	toy store part
+toystore list before comma ארבעה ברווזים	✂0-1668/0,0/wav✂ארבעה ברווזים, שני דובים ושלושה כדורים.	toy store part
+toystore list before comma ארבעה דובים	✂0-1508/0,0/wav✂ארבעה דובים, שני ברווזים ושלושה כדורים.	toy store part
+toystore list before comma ארבעה כדורים	✂0-1552/0,0/wav✂ארבעה כדורים, שני {tu.ˈpim|תופים} ושלושה דובים.	toy store part
+toystore list before comma ארבעה רובוטים	✂0-1628/0,0/wav✂ארבעה רובוטים, שתי מכוניות ושלושה כדורים.	toy store part
+toystore list before comma ארבעה תופים	✂0-1462/0,0/wav✂ארבעה {tu.ˈpim|תופים}, שני כדורים ושלושה דובים.	toy store part
+toystore list before comma בובה אחת	✂0-1382/0,0/wav✂בובה אחת, ארבע רכבות ושלושה כדורים.	toy store part
+toystore list before comma ברווז אחד	✂0-1432/0,0/wav✂ברווז אחד, ארבע מכוניות ושלושה כדורים.	toy store part
+toystore list before comma דובי אחד	✂0-1348/0,0/wav✂{ˈdu.bi|דובי} אחד, ארבעה רובוטים ושלושה כדורים.	toy store part
+toystore list before comma חמישה ברווזים	✂0-1672/0,0/wav✂חמישה ברווזים, שלושה דובים ושלושה כדורים.	toy store part
+toystore list before comma חמישה דובים	✂0-1482/0,0/wav✂חמישה דובים, שלושה ברווזים ושלושה כדורים.	toy store part
+toystore list before comma חמישה כדורים	✂0-1542/0,0/wav✂חמישה כדורים, שלושה {tu.ˈpim|תופים} ושלושה דובים.	toy store part
+toystore list before comma חמישה רובוטים	✂0-1638/0,0/wav✂חמישה רובוטים, שלוש מכוניות ושלושה כדורים.	toy store part
+toystore list before comma חמישה תופים	✂0-1468/0,0/wav✂חמישה {tu.ˈpim|תופים}, שלושה כדורים ושלושה דובים.	toy store part
+toystore list before comma חמש בובות	✂0-1382/0,0/wav✂חמש בובות, שלוש קוביות ושלושה כדורים.	toy store part
+toystore list before comma חמש מכוניות	✂0-1562/0,0/wav✂חמש מכוניות, שלושה רובוטים ושלושה כדורים.	toy store part
+toystore list before comma חמש סירות	✂0-1338/0,0/wav✂חמש סירות, שלוש רכבות ושלושה כדורים.	toy store part
+toystore list before comma חמש קוביות	✂0-1432/0,0/wav✂חמש קוביות, שלוש בובות ושלושה כדורים.	toy store part
+toystore list before comma חמש רכבות	✂0-1492/0,0/wav✂חמש רכבות, שלוש סירות ושלושה כדורים.	toy store part
+toystore list before comma כדור אחד	✂0-1348/0,0/wav✂כדור אחד, ארבעה ברווזים ושלושה דובים.	toy store part
+toystore list before comma מכונית אחת	✂0-1382/0,0/wav✂מכונית אחת, ארבע קוביות ושלושה כדורים.	toy store part
+toystore list before comma סירה אחת	✂0-1418/0,0/wav✂סירה אחת, ארבעה כדורים ושלושה דובים.	toy store part
+toystore list before comma קובייה אחת	✂0-1392/0,0/wav✂קובייה אחת, ארבע סירות ושלושה כדורים.	toy store part
+toystore list before comma רובוט אחד	✂0-1318/0,0/wav✂רובוט אחד, ארבע בובות ושלושה כדורים.	toy store part
+toystore list before comma רכבת אחת	✂0-1418/0,0/wav✂רכבת אחת, ארבעה {tu.ˈpim|תופים} ושלושה כדורים.	toy store part
+toystore list before comma שלוש בובות	✂0-1402/0,0/wav✂שלוש בובות, קובייה אחת ושלושה כדורים.	toy store part
+toystore list before comma שלוש מכוניות	✂0-1572/0,0/wav✂שלוש מכוניות, רובוט אחד ושלושה כדורים.	toy store part
+toystore list before comma שלוש סירות	✂0-1392/0,0/wav✂שלוש סירות, רכבת אחת ושלושה כדורים.	toy store part
+toystore list before comma שלוש קוביות	✂0-1468/0,0/wav✂שלוש קוביות, בובה אחת ושלושה כדורים.	toy store part
+toystore list before comma שלוש רכבות	✂0-1438/0,0/wav✂שלוש רכבות, סירה אחת ושלושה כדורים.	toy store part
+toystore list before comma שלושה ברווזים	✂0-1638/0,0/wav✂שלושה ברווזים, {ˈdu.bi|דובי} אחד ושלושה כדורים.	toy store part
+toystore list before comma שלושה דובים	✂0-1432/0,0/wav✂שלושה דובים, ברווז אחד ושלושה כדורים.	toy store part
+toystore list before comma שלושה כדורים	✂0-1518/0,0/wav✂שלושה כדורים, תוף אחד ושלושה דובים.	toy store part
+toystore list before comma שלושה רובוטים	✂0-1518/0,0/wav✂שלושה רובוטים, מכונית אחת ושלושה כדורים.	toy store part
+toystore list before comma שלושה תופים	✂0-1412/0,0/wav✂שלושה {tu.ˈpim|תופים}, כדור אחד ושלושה דובים.	toy store part
+toystore list before comma שני ברווזים	✂0-1548/0,0/wav✂שני ברווזים, חמש מכוניות ושלושה כדורים.	toy store part
+toystore list before comma שני דובים	✂0-1388/0,0/wav✂שני דובים, חמישה רובוטים ושלושה כדורים.	toy store part
+toystore list before comma שני כדורים	✂0-1418/0,0/wav✂שני כדורים, חמישה ברווזים ושלושה דובים.	toy store part
+toystore list before comma שני רובוטים	✂0-1452/0,0/wav✂שני רובוטים, חמש בובות ושלושה כדורים.	toy store part
+toystore list before comma שני תופים	✂0-1378/0,0/wav✂שני {tu.ˈpim|תופים}, חמישה דובים ושלושה כדורים.	toy store part
+toystore list before comma שתי בובות	✂0-1428/0,0/wav✂שתי בובות, חמש רכבות ושלושה כדורים.	toy store part
+toystore list before comma שתי מכוניות	✂0-1538/0,0/wav✂שתי מכוניות, חמש קוביות ושלושה כדורים.	toy store part
+toystore list before comma שתי סירות	✂0-1408/0,0/wav✂שתי סירות, חמישה כדורים ושלושה דובים.	toy store part
+toystore list before comma שתי קוביות	✂0-1428/0,0/wav✂שתי קוביות, חמש סירות ושלושה כדורים.	toy store part
+toystore list before comma שתי רכבות	✂0-1402/0,0/wav✂שתי רכבות, חמישה {tu.ˈpim|תופים} ושלושה כדורים.	toy store part
+toystore list before comma תוף אחד	✂0-1232/0,0/wav✂תוף אחד, ארבעה דובים ושלושה כדורים.	toy store part
+toystore list end וארבע בובות	✂940-2021/0,0/wav✂קובייה גדולה וארבע בובות.	toy store part
+toystore list end וארבע מכוניות	✂945-2184/0,0/wav✂קובייה גדולה וארבע מכוניות.	toy store part
+toystore list end וארבע סירות	✂935-2034/0,0/wav✂קובייה גדולה וארבע סירות.	toy store part
+toystore list end וארבע קוביות	✂905-2085/0,0/wav✂בובה גדולה וארבע קוביות.	toy store part
+toystore list end וארבע רכבות	✂940-2117/0,0/wav✂קובייה גדולה וארבע רכבות.	toy store part
+toystore list end וארבעה ברווזים	✂940-2219/0,0/wav✂קובייה גדולה וארבעה ברווזים.	toy store part
+toystore list end וארבעה דובים	✂930-2062/0,0/wav✂קובייה גדולה וארבעה דובים.	toy store part
+toystore list end וארבעה כדורים	✂940-2141/0,0/wav✂קובייה גדולה וארבעה כדורים.	toy store part
+toystore list end וארבעה רובוטים	✂940-2187/0,0/wav✂קובייה גדולה וארבעה רובוטים.	toy store part
+toystore list end וארבעה תופים	✂930-2056/0,0/wav✂קובייה גדולה וארבעה {tu.ˈpim|תופים}.	toy store part
+toystore list end ובובה אחת	✂970-1968/0,0/wav✂שתי סירות ובובה אחת.	toy store part
+toystore list end וברווז אחד	✂965-1988/0,0/wav✂שתי סירות וברווז אחד.	toy store part
+toystore list end ודובי אחד	✂960-2015/0,0/wav✂קובייה גדולה {ve.ˈdu.bi|ודובי} אחד.	toy store part
+toystore list end וחמישה ברווזים	✂920-2168/0,0/wav✂קובייה גדולה וחמישה ברווזים.	toy store part
+toystore list end וחמישה דובים	✂920-2024/0,0/wav✂קובייה גדולה וחמישה דובים.	toy store part
+toystore list end וחמישה כדורים	✂930-2118/0,0/wav✂קובייה גדולה וחמישה כדורים.	toy store part
+toystore list end וחמישה רובוטים	✂930-2159/0,0/wav✂קובייה גדולה וחמישה רובוטים.	toy store part
+toystore list end וחמישה תופים	✂930-2065/0,0/wav✂קובייה גדולה וחמישה {tu.ˈpim|תופים}.	toy store part
+toystore list end וחמש בובות	✂915-2046/0,0/wav✂קובייה גדולה וחמש בובות.	toy store part
+toystore list end וחמש מכוניות	✂955-2202/0,0/wav✂קובייה גדולה וחמש מכוניות.	toy store part
+toystore list end וחמש סירות	✂935-2046/0,0/wav✂קובייה גדולה וחמש סירות.	toy store part
+toystore list end וחמש קוביות	✂890-2084/0,0/wav✂בובה גדולה וחמש קוביות.	toy store part
+toystore list end וחמש רכבות	✂950-2143/0,0/wav✂קובייה גדולה וחמש רכבות.	toy store part
+toystore list end וכדור אחד	✂950-1953/0,0/wav✂קובייה גדולה {ve.ka.ˈduʁ|וכדור} אחד.	toy store part
+toystore list end ומכונית אחת	✂965-1965/0,0/wav✂שתי סירות ומכונית אחת.	toy store part
+toystore list end וסירה אחת	✂905-1990/0,0/wav✂קובייה גדולה וסירה אחת.	toy store part
+toystore list end וקובייה אחת	✂880-2090/0,0/wav✂בובה גדולה וקובייה אחת.	toy store part
+toystore list end ורובוט אחד	✂910-1903/0,0/wav✂קובייה גדולה ורובוט אחד.	toy store part
+toystore list end ורכבת אחת	✂1005-2154/0,0/wav✂קובייה גדולה ורכבת אחת.	toy store part
+toystore list end ושלוש בובות	✂945-2072/0,0/wav✂קובייה גדולה ושלוש בובות.	toy store part
+toystore list end ושלוש מכוניות	✂940-2209/0,0/wav✂קובייה גדולה ושלוש מכוניות.	toy store part
+toystore list end ושלוש סירות	✂935-2046/0,0/wav✂קובייה גדולה ושלוש סירות.	toy store part
+toystore list end ושלוש קוביות	✂885-2097/0,0/wav✂בובה גדולה ושלוש קוביות.	toy store part
+toystore list end ושלוש רכבות	✂945-2143/0,0/wav✂קובייה גדולה ושלוש רכבות.	toy store part
+toystore list end ושלושה ברווזים	✂935-2154/0,0/wav✂שתי סירות ושלושה ברווזים.	toy store part
+toystore list end ושלושה דובים	✂930-1960/0,0/wav✂שתי סירות ושלושה דובים.	toy store part
+toystore list end ושלושה כדורים	✂965-2061/0,0/wav✂שתי סירות ושלושה כדורים.	toy store part
+toystore list end ושלושה רובוטים	✂915-2067/0,0/wav✂שתי סירות ושלושה רובוטים.	toy store part
+toystore list end ושלושה תופים	✂910-1968/0,0/wav✂שתי סירות ושלושה {tu.ˈpim|תופים}.	toy store part
+toystore list end ושני ברווזים	✂965-2004/0,0/wav✂שתי סירות ושני ברווזים.	toy store part
+toystore list end ושני דובים	✂915-1810/0,0/wav✂שתי סירות ושני דובים.	toy store part
+toystore list end ושני כדורים	✂950-1929/0,0/wav✂שתי סירות ושני כדורים.	toy store part
+toystore list end ושני רובוטים	✂920-1960/0,0/wav✂שתי סירות ושני רובוטים.	toy store part
+toystore list end ושני תופים	✂915-1838/0,0/wav✂שתי סירות ושני {tu.ˈpim|תופים}.	toy store part
+toystore list end ושתי בובות	✂910-1904/0,0/wav✂שתי סירות ושתי בובות.	toy store part
+toystore list end ושתי מכוניות	✂910-1993/0,0/wav✂שתי סירות ושתי מכוניות.	toy store part
+toystore list end ושתי סירות	✂920-1934/0,0/wav✂שתי בובות ושתי סירות.	toy store part
+toystore list end ושתי קוביות	✂925-1966/0,0/wav✂שתי סירות ושתי קוביות.	toy store part
+toystore list end ושתי רכבות	✂945-1996/0,0/wav✂שתי סירות ושתי רכבות.	toy store part
+toystore list end ותוף אחד	✂960-1884/0,0/wav✂קובייה גדולה ותוף אחד.	toy store part
+toystore list middle ארבע בובות	✂1318-2045/0,0/wav✂רובוט אחד, ארבע בובות ושלושה כדורים.	toy store part
+toystore list middle ארבע מכוניות	✂1432-2270/0,0/wav✂ברווז אחד, ארבע מכוניות ושלושה כדורים.	toy store part
+toystore list middle ארבע סירות	✂1392-2090/0,0/wav✂קובייה אחת, ארבע סירות ושלושה כדורים.	toy store part
+toystore list middle ארבע קוביות	✂1382-2155/0,0/wav✂מכונית אחת, ארבע קוביות ושלושה כדורים.	toy store part
+toystore list middle ארבע רכבות	✂1382-2165/0,0/wav✂בובה אחת, ארבע רכבות ושלושה כדורים.	toy store part
+toystore list middle ארבעה ברווזים	✂1348-2345/0,0/wav✂כדור אחד, ארבעה ברווזים ושלושה דובים.	toy store part
+toystore list middle ארבעה דובים	✂1232-2050/0,0/wav✂תוף אחד, ארבעה דובים ושלושה כדורים.	toy store part
+toystore list middle ארבעה כדורים	✂1418-2340/0,0/wav✂סירה אחת, ארבעה כדורים ושלושה דובים.	toy store part
+toystore list middle ארבעה רובוטים	✂1348-2255/0,0/wav✂{ˈdu.bi|דובי} אחד, ארבעה רובוטים ושלושה כדורים.	toy store part
+toystore list middle ארבעה תופים	✂1418-2255/0,0/wav✂רכבת אחת, ארבעה {tu.ˈpim|תופים} ושלושה כדורים.	toy store part
+toystore list middle בובה אחת	✂1468-2200/0,0/wav✂שלוש קוביות, בובה אחת ושלושה כדורים.	toy store part
+toystore list middle ברווז אחד	✂1432-2225/0,0/wav✂שלושה דובים, ברווז אחד ושלושה כדורים.	toy store part
+toystore list middle דובי אחד	✂1638-2380/0,0/wav✂שלושה ברווזים, {ˈdu.bi|דובי} אחד ושלושה כדורים.	toy store part
+toystore list middle חמישה ברווזים	✂1418-2495/0,0/wav✂שני כדורים, חמישה ברווזים ושלושה דובים.	toy store part
+toystore list middle חמישה דובים	✂1378-2260/0,0/wav✂שני {tu.ˈpim|תופים}, חמישה דובים ושלושה כדורים.	toy store part
+toystore list middle חמישה כדורים	✂1408-2380/0,0/wav✂שתי סירות, חמישה כדורים ושלושה דובים.	toy store part
+toystore list middle חמישה רובוטים	✂1388-2400/0,0/wav✂שני דובים, חמישה רובוטים ושלושה כדורים.	toy store part
+toystore list middle חמישה תופים	✂1402-2315/0,0/wav✂שתי רכבות, חמישה {tu.ˈpim|תופים} ושלושה כדורים.	toy store part
+toystore list middle חמש בובות	✂1452-2250/0,0/wav✂שני רובוטים, חמש בובות ושלושה כדורים.	toy store part
+toystore list middle חמש מכוניות	✂1548-2465/0,0/wav✂שני ברווזים, חמש מכוניות ושלושה כדורים.	toy store part
+toystore list middle חמש סירות	✂1428-2190/0,0/wav✂שתי קוביות, חמש סירות ושלושה כדורים.	toy store part
+toystore list middle חמש קוביות	✂1538-2395/0,0/wav✂שתי מכוניות, חמש קוביות ושלושה כדורים.	toy store part
+toystore list middle חמש רכבות	✂1428-2285/0,0/wav✂שתי בובות, חמש רכבות ושלושה כדורים.	toy store part
+toystore list middle כדור אחד	✂1412-2055/0,0/wav✂שלושה {tu.ˈpim|תופים}, כדור אחד ושלושה דובים.	toy store part
+toystore list middle מכונית אחת	✂1518-2265/0,0/wav✂שלושה רובוטים, מכונית אחת ושלושה כדורים.	toy store part
+toystore list middle סירה אחת	✂1438-2150/0,0/wav✂שלוש רכבות, סירה אחת ושלושה כדורים.	toy store part
+toystore list middle קובייה אחת	✂1402-2140/0,0/wav✂שלוש בובות, קובייה אחת ושלושה כדורים.	toy store part
+toystore list middle רובוט אחד	✂1572-2295/0,0/wav✂שלוש מכוניות, רובוט אחד ושלושה כדורים.	toy store part
+toystore list middle רכבת אחת	✂1392-2150/0,0/wav✂שלוש סירות, רכבת אחת ושלושה כדורים.	toy store part
+toystore list middle שלוש בובות	✂1432-2270/0,0/wav✂חמש קוביות, שלוש בובות ושלושה כדורים.	toy store part
+toystore list middle שלוש מכוניות	✂1638-2580/0,0/wav✂חמישה רובוטים, שלוש מכוניות ושלושה כדורים.	toy store part
+toystore list middle שלוש סירות	✂1492-2290/0,0/wav✂חמש רכבות, שלוש סירות ושלושה כדורים.	toy store part
+toystore list middle שלוש קוביות	✂1382-2255/0,0/wav✂חמש בובות, שלוש קוביות ושלושה כדורים.	toy store part
+toystore list middle שלוש רכבות	✂1338-2220/0,0/wav✂חמש סירות, שלוש רכבות ושלושה כדורים.	toy store part
+toystore list middle שלושה ברווזים	✂1482-2505/0,0/wav✂חמישה דובים, שלושה ברווזים ושלושה כדורים.	toy store part
+toystore list middle שלושה דובים	✂1672-2515/0,0/wav✂חמישה ברווזים, שלושה דובים ושלושה כדורים.	toy store part
+toystore list middle שלושה כדורים	✂1468-2410/0,0/wav✂חמישה {tu.ˈpim|תופים}, שלושה כדורים ושלושה דובים.	toy store part
+toystore list middle שלושה רובוטים	✂1562-2530/0,0/wav✂חמש מכוניות, שלושה רובוטים ושלושה כדורים.	toy store part
+toystore list middle שלושה תופים	✂1542-2405/0,0/wav✂חמישה כדורים, שלושה {tu.ˈpim|תופים} ושלושה דובים.	toy store part
+toystore list middle שני ברווזים	✂1508-2390/0,0/wav✂ארבעה דובים, שני ברווזים ושלושה כדורים.	toy store part
+toystore list middle שני דובים	✂1668-2405/0,0/wav✂ארבעה ברווזים, שני דובים ושלושה כדורים.	toy store part
+toystore list middle שני כדורים	✂1462-2265/0,0/wav✂ארבעה {tu.ˈpim|תופים}, שני כדורים ושלושה דובים.	toy store part
+toystore list middle שני רובוטים	✂1552-2365/0,0/wav✂ארבע מכוניות, שני רובוטים ושלושה כדורים.	toy store part
+toystore list middle שני תופים	✂1552-2310/0,0/wav✂ארבעה כדורים, שני {tu.ˈpim|תופים} ושלושה דובים.	toy store part
+toystore list middle שתי בובות	✂1442-2155/0,0/wav✂ארבע קוביות, שתי בובות ושלושה כדורים.	toy store part
+toystore list middle שתי מכוניות	✂1628-2465/0,0/wav✂ארבעה רובוטים, שתי מכוניות ושלושה כדורים.	toy store part
+toystore list middle שתי סירות	✂1492-2190/0,0/wav✂ארבע רכבות, שתי סירות ושלושה כדורים.	toy store part
+toystore list middle שתי קוביות	✂1348-2100/0,0/wav✂ארבע בובות, שתי קוביות ושלושה כדורים.	toy store part
+toystore list middle שתי רכבות	✂1342-2130/0,0/wav✂ארבע סירות, שתי רכבות ושלושה כדורים.	toy store part
+toystore list middle תוף אחד	✂1518-2030/0,0/wav✂שלושה כדורים, תוף אחד ושלושה דובים.	toy store part
+toystore wrong pay chose בחרתם אחת	✂0-1362/0,0✂בחרתם אחת, החבילה {ʔo.ˈla|עולה} שתיים.	toy store part
+toystore wrong pay chose בחרתם אחת עשרה	✂0-1508/0,0✂בחרתם {ʔa.χat.es.ˈʁe|אחת עשרה}, החבילה {ʔo.ˈla|עולה} {ʃtejm.es.ˈʁe|שתים עשרה}.	toy store part
+toystore wrong pay chose בחרתם ארבע	✂0-1318/0,0✂בחרתם ארבע, החבילה {ʔo.ˈla|עולה} חמש.	toy store part
+toystore wrong pay chose בחרתם ארבע עשרה	✂0-1552/0,0✂בחרתם {ʔaʁ.ba.es.ˈʁe|ארבע עשרה}, החבילה {ʔo.ˈla|עולה} {χa.meʃ.es.ˈʁe|חמש עשרה}.	toy store part
+toystore wrong pay chose בחרתם חמש	✂0-1428/0,0✂בחרתם חמש, החבילה {ʔo.ˈla|עולה} שש.	toy store part
+toystore wrong pay chose בחרתם חמש עשרה	✂0-1598/0,0✂בחרתם {χa.meʃ.es.ˈʁe|חמש עשרה}, החבילה {ʔo.ˈla|עולה} {ʃeʃ.es.ˈʁe|שש עשרה}.	toy store part
+toystore wrong pay chose בחרתם עשר	✂0-1398/0,0✂בחרתם {ˈʔe.seʁ|עשר}, החבילה {ʔo.ˈla|עולה} {ʔa.χat.es.ˈʁe|אחת עשרה}.	toy store part
+toystore wrong pay chose בחרתם עשרים	✂0-1392/0,0✂בחרתם עשרים, החבילה {ʔo.ˈla|עולה} שתיים.	toy store part
+toystore wrong pay chose בחרתם עשרים ואחת	✂0-1818/0,0✂בחרתם עשרים ואחת, החבילה {ʔo.ˈla|עולה} שלוש.	toy store part
+toystore wrong pay chose בחרתם עשרים וארבע	✂0-1738/0,0✂בחרתם עשרים וארבע, החבילה {ʔo.ˈla|עולה} שש.	toy store part
+toystore wrong pay chose בחרתם עשרים וחמש	✂0-1818/0,0✂בחרתם עשרים וחמש, החבילה {ʔo.ˈla|עולה} שבע.	toy store part
+toystore wrong pay chose בחרתם עשרים ושלוש	✂0-1862/0,0✂בחרתם עשרים ושלוש, החבילה {ʔo.ˈla|עולה} חמש.	toy store part
+toystore wrong pay chose בחרתם עשרים ושתיים	✂0-1818/0,0✂בחרתם עשרים ושתיים, החבילה {ʔo.ˈla|עולה} ארבע.	toy store part
+toystore wrong pay chose בחרתם שבע	✂0-1342/0,0✂בחרתם שבע, החבילה {ʔo.ˈla|עולה} {ʃmo.ˈne|שמונה}.	toy store part
+toystore wrong pay chose בחרתם שבע עשרה	✂0-1518/0,0✂בחרתם {ʃva.es.ˈʁe|שבע עשרה}, החבילה {ʔo.ˈla|עולה} {ʃmo.ne.es.ˈʁe|שמונה עשרה}.	toy store part
+toystore wrong pay chose בחרתם שלוש	✂0-1428/0,0✂בחרתם שלוש, החבילה {ʔo.ˈla|עולה} ארבע.	toy store part
+toystore wrong pay chose בחרתם שלוש עשרה	✂0-1592/0,0✂בחרתם {ʃloʃ.es.ˈʁe|שלוש עשרה}, החבילה {ʔo.ˈla|עולה} {ʔaʁ.ba.es.ˈʁe|ארבע עשרה}.	toy store part
+toystore wrong pay chose בחרתם שלושים	✂0-1478/0,0✂בחרתם שלושים, החבילה {ʔo.ˈla|עולה} {ʃmo.ˈne|שמונה}.	toy store part
+toystore wrong pay chose בחרתם שמונה	✂0-1362/0,0✂בחרתם {ʃmo.ˈne|שמונה}, החבילה {ʔo.ˈla|עולה} תשע.	toy store part
+toystore wrong pay chose בחרתם שמונה עשרה	✂0-1632/0,0✂בחרתם {ʃmo.ne.es.ˈʁe|שמונה עשרה}, החבילה {ʔo.ˈla|עולה} {tʃa.es.ˈʁe|תשע עשרה}.	toy store part
+toystore wrong pay chose בחרתם שש	✂0-1332/0,0✂בחרתם שש, החבילה {ʔo.ˈla|עולה} שבע.	toy store part
+toystore wrong pay chose בחרתם שש עשרה	✂0-1518/0,0✂בחרתם {ʃeʃ.es.ˈʁe|שש עשרה}, החבילה {ʔo.ˈla|עולה} {ʃva.es.ˈʁe|שבע עשרה}.	toy store part
+toystore wrong pay chose בחרתם שתיים	✂0-1442/0,0✂בחרתם שתיים, החבילה {ʔo.ˈla|עולה} שלוש.	toy store part
+toystore wrong pay chose בחרתם שתים עשרה	✂0-1558/0,0✂בחרתם {ʃtejm.es.ˈʁe|שתים עשרה}, החבילה {ʔo.ˈla|עולה} {ʃloʃ.es.ˈʁe|שלוש עשרה}.	toy store part
+toystore wrong pay chose בחרתם תשע	✂0-1362/0,0✂בחרתם תשע, החבילה {ʔo.ˈla|עולה} {ˈʔe.seʁ|עשר}.	toy store part
+toystore wrong pay chose בחרתם תשע עשרה	✂0-1428/0,0✂בחרתם {tʃa.es.ˈʁe|תשע עשרה}, החבילה {ʔo.ˈla|עולה} עשרים.	toy store part
+toystore wrong pay costs החבילה עולה אחת עשרה	✂135-1792/0,0✂החבילה {ʔo.ˈla|עולה} {ʔa.χat.es.ˈʁe|אחת עשרה}.	toy store part
+toystore wrong pay costs החבילה עולה ארבע	✂134-1615/0,0✂החבילה {ʔo.ˈla|עולה} ארבע.	toy store part
+toystore wrong pay costs החבילה עולה ארבע עשרה	✂135-1842/0,0✂החבילה {ʔo.ˈla|עולה} {ʔaʁ.ba.es.ˈʁe|ארבע עשרה}.	toy store part
+toystore wrong pay costs החבילה עולה חמש	✂172-1778/0,0✂החבילה {ʔo.ˈla|עולה} חמש.	toy store part
+toystore wrong pay costs החבילה עולה חמש עשרה	✂172-1852/0,0✂החבילה {ʔo.ˈla|עולה} {χa.meʃ.es.ˈʁe|חמש עשרה}.	toy store part
+toystore wrong pay costs החבילה עולה עשר	✂160-1693/0,0✂החבילה {ʔo.ˈla|עולה} {ˈʔe.seʁ|עשר}.	toy store part
+toystore wrong pay costs החבילה עולה עשרים	✂134-1712/0,0✂החבילה {ʔo.ˈla|עולה} עשרים.	toy store part
+toystore wrong pay costs החבילה עולה שבע	✂135-1559/0,0✂החבילה {ʔo.ˈla|עולה} שבע.	toy store part
+toystore wrong pay costs החבילה עולה שבע עשרה	✂135-1721/0,0✂החבילה {ʔo.ˈla|עולה} {ʃva.es.ˈʁe|שבע עשרה}.	toy store part
+toystore wrong pay costs החבילה עולה שלוש	✂135-1779/0,0✂החבילה {ʔo.ˈla|עולה} שלוש.	toy store part
+toystore wrong pay costs החבילה עולה שלוש עשרה	✂135-1833/0,0✂החבילה {ʔo.ˈla|עולה} {ʃloʃ.es.ˈʁe|שלוש עשרה}.	toy store part
+toystore wrong pay costs החבילה עולה שמונה	✂134-1608/0,0✂החבילה {ʔo.ˈla|עולה} {ʃmo.ˈne|שמונה}.	toy store part
+toystore wrong pay costs החבילה עולה שמונה עשרה	✂172-1858/0,0✂החבילה {ʔo.ˈla|עולה} {ʃmo.ne.es.ˈʁe|שמונה עשרה}.	toy store part
+toystore wrong pay costs החבילה עולה שש	✂135-1636/0,0✂החבילה {ʔo.ˈla|עולה} שש.	toy store part
+toystore wrong pay costs החבילה עולה שש עשרה	✂135-1727/0,0✂החבילה {ʔo.ˈla|עולה} {ʃeʃ.es.ˈʁe|שש עשרה}.	toy store part
+toystore wrong pay costs החבילה עולה שתיים	✂134-1662/0,0✂החבילה {ʔo.ˈla|עולה} שתיים.	toy store part
+toystore wrong pay costs החבילה עולה שתים עשרה	✂134-1792/0,0✂החבילה {ʔo.ˈla|עולה} {ʃtejm.es.ˈʁe|שתים עשרה}.	toy store part
+toystore wrong pay costs החבילה עולה תשע	✂134-1590/0,0✂החבילה {ʔo.ˈla|עולה} תשע.	toy store part
+toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0✂החבילה {ʔo.ˈla|עולה} {tʃa.es.ˈʁe|תשע עשרה}.	toy store part
 א	אָלֶף	letter
 אב חורג	אב חורג	word
 אב קדמון	אב קדמון	word
@@ -58,7 +402,7 @@ kiwi	קיווי	word
 אביב	אביב	word
 אביר	אביר	word
 אבקת כביסה	אבקת כביסה	word
-אגס	אגס	word
+אגס	אגס	word, magic lab word
 אדום	אדום	word
 אדריכל	אדריכל	word
 אהבה	אהבה	word
@@ -68,13 +412,14 @@ kiwi	קיווי	word
 אוזן	אוזן	word
 אוזניות	{oz.ni.ˈjot|אוזניות}	word
 אוטו גלידה	אוטו גלידה	word
-אוטובוס	אוטובוס	word
+אוטובוס	אוטובוס	word, magic lab word
 אוכל לקחת	{ˈʔoχel|אוכל} לקחת	word
 אוכמנית	אוכמנית	word
 אוסטרליה	אוסטרליה	word
 אופה	אוֹפֶה	word
 אופנוע	אופנוע	word
 אופניים	אופניים	word
+אופנים	אוֹפַנַּיִם	magic lab word
 אוצר	אוצר	word
 אוקטובר	אוקטובר	word
 אורוגוואי	אוּרוּגְוַאי	word
@@ -82,6 +427,7 @@ kiwi	קיווי	word
 אורח	אורח	word
 אזהרה	אזהרה	word
 אזור תגובות	אזור תגובות	word
+אזן	אֹזֶן	magic lab word
 אזרחות	אזרחות	word
 אחד עשר	אחד עשר	word
 אחורה	אחורה	word
@@ -94,15 +440,17 @@ kiwi	קיווי	word
 אחריות	אחריות	word
 אחת	אחת	word
 אטום	אָטוֹם	word
-אי	אִי	word
+אי	אִי	word, magic lab word
 איזה יופי	איזה יופי!	encouragement
+איזו אות יוצרת את המילה של התמונה	איזו אות יוצרת את המילה של התמונה?	magic lab (English course)
+איזו תמונה מתחילה בצליל של האות	איזו תמונה מתחילה {ba.ˈtslil|בצליל} של האות?	magic lab (English course)
 איזון	איזון	word
 איטליה	איטליה	word
 איטלקית	איטלקית	word
 אינדונזית	אינדונזית	word
 אינטרנט	אינטרנט	word
 איקס או עיגול בשביל הכיף	איקס או עיגול, בשביל הכיף	tic-tac-toe
-איש	איש	word
+איש	איש	word, magic lab word
 אישה	אישה	word
 אליפסה	אֵלִיפְּסָה	word
 אלף	אלף	word
@@ -110,7 +458,7 @@ kiwi	קיווי	word
 אלפיים	אלפיים	word
 אלרגיה	אלרגיה	word
 אם חורגת	אם חורגת	word
-אמא	אמא	word
+אמא	אמא	word, magic lab word
 אמבטיה	אמבטיה	word
 אמהרית	אמהרית	word
 אמון	אמון	word
@@ -136,24 +484,37 @@ kiwi	קיווי	word
 אקורדיון	אקורדיון	word
 אקלים	אקלים	word
 ארבע	ארבע	word
+ארבע בובות	ארבע בובות	toy store
 ארבע מאות	ארבע מאות	word
+ארבע מכוניות	ארבע מכוניות	toy store
+ארבע סירות	ארבע סירות	toy store
+ארבע קוביות	ארבע קוביות	toy store
+ארבע רכבות	ארבע רכבות	toy store
+ארבעה ברווזים	ארבעה ברווזים	toy store
+ארבעה דובים	ארבעה דובים	toy store
+ארבעה כדורים	ארבעה כדורים	toy store
 ארבעה עשר	{aʁbaˈʔa ʔaˈsaʁ|ארבעה עשר}	word
+ארבעה רובוטים	ארבעה רובוטים	toy store
+ארבעה תופים	ארבעה {tu.ˈpim|תופים}	toy store
 ארבעים	ארבעים	word
 ארגמן	ארגמן	word
 ארגנטינה	ארגנטינה	word
 ארוגולה	ארוגולה	word
 ארוחה מאוזנת	ארוחה מאוזנת	word
-ארון	ארון	word
+ארון	ארון	word, magic lab word
 ארוס	ארוס	word
 ארוסה	{a.ʁu.ˈsa|ארוסה}	word
+ארז	אֹרֶז	magic lab word
 ארטיק	{ˈaʁtik|ארטיק}	word
 ארטישוק	ארטישוק	word
 ארטישוק ירושלמי	ארטישוק ירושלמי	word
-אריה	אריה	word, alphabet word
+אריה	אריה	word, alphabet word, magic lab word
 ארמון	ארמון	word
-ארנב	ארנב	word
+ארנב	ארנב	word, magic lab word
 ארצות הברית	ארצות הברית	word
+אשה	אִשָּׁה	magic lab word
 אשכולית	{eʃ.ko.ˈlit|אשכולית}	word
+אתגר הקסמים הגדול הראו למיניק את כל מה שלמדתם	אתגר הקסמים הגדול! {haʁ.ˈʔu|הראו} {le.ˈmi.nɪk|למיניק} את כל מה שֶׁלְּמַדְתֶּם.	magic lab, magic lab (English course)
 אתם לומדים מהר	אתם לומדים מהר!	encouragement
 אתם על הגל	אתם על הגל!	encouragement
 אתמול	אתמול	word
@@ -162,6 +523,9 @@ kiwi	קיווי	word
 ב	בֵּת	letter
 באלכסון	באלכסון	word
 בבקשה	{be.va.ka.ˈʃa|בבקשה}	word
+בואו נכין שיקויים בוחרים בקבוק והסימן שעליו קופץ אל האות	בואו נכין שיקויים! בוחרים בקבוק, והסימן שעליו קופץ אל האות.	magic lab
+בואו נכיר את חמש התנועות לכל אחת יש צליל קצר	בואו נכיר את חמש התנועות! לכל אחת יש צליל קצר.	magic lab (English course)
+בובה אחת	בובה אחת	toy store
 בולגריה	בולגריה	word
 בוקר	{ˈbokeʁ|בוקר}	word
 בורדו	בורדו	word
@@ -169,7 +533,14 @@ kiwi	קיווי	word
 בז'	בז'	word
 בחוץ	בחוץ	word
 בחירות	בחירות	word
+בחלק מהמילים האלה יש אותיות שלא עושות את הצליל הרגיל שלהן הסתכלו היטב	בחלק מהמילים האלה יש אותיות שלא עושות את הצליל הרגיל שלהן. הסתכלו היטב!	magic lab (English course)
 בחרו איקס או עיגול או לחצו על משבצת כדי להתחיל	{biχ.ˈʁu|בחרו} איקס או עיגול או {liχ.ˈtsu|לחצו} על משבצת כדי להתחיל	tic-tac-toe
+בחרו את האות שבה מתחילה המילה	{biχ.ˈʁu|בחרו} את האות שבה מתחילה המילה:	magic lab
+בחרו את הציור שמתאים למשפט	{biχ.ˈʁu|בחרו} את הציור שמתאים למשפט:	magic lab, magic lab (English course)
+בחרו את הצליל שבו מתחילה המילה	{biχ.ˈʁu|בחרו} את הצליל שבו מתחילה המילה:	magic lab
+בחרו את השיקוי שיוצר את הצליל הראשון של התמונה	{biχ.ˈʁu|בחרו} את {ha.ʃi.ˈkuj|השיקוי} שיוצר את הצליל הראשון של התמונה:	magic lab
+בחרו את התמונה שמתאימה למילה	{biχ.ˈʁu|בחרו} את התמונה שמתאימה למילה:	magic lab, magic lab (English course)
+בחרו נושא כדי לתרגל אותו	{biχ.ˈʁu|בחרו} נושא כדי לתרגל אותו.	magic lab, magic lab (English course)
 בחרו תרגול כדי להתחיל	{biχ.ˈʁu|בחרו} תרגול כדי להתחיל	menu
 בטטה	בטטה	word
 ביולוג	ביולוג	word
@@ -177,14 +548,15 @@ kiwi	קיווי	word
 בייגל	בייגל	word
 בייגלה	בייגלה	word
 בינה מלאכותית	בִּינָה מְלָאכוּתִית	word
-בית	בית	word
+בית	בית	word, magic lab word
 בית גידול	בית גידול	word
 בית חכם	בַּיִת חָכָם	word
 בית מלון	בית מלון	word
 בית ספר	בית ספר	word
 בית עץ	בית עץ	word
 בלגיה	בלגיה	word
-בלון	בלון	word
+בלון	בלון	word, magic lab word
+בלי נקודה	בלי נקודה:	magic lab
 במורד	במורד	word
 במורד הזרם	במורד הזרם	word
 במעלה	בְּמַעֲלֶה	word
@@ -193,14 +565,18 @@ kiwi	קיווי	word
 בן דוד	{ben ˈdod|בן דוד}	word
 בן חורג	בן חורג	word
 בנאי	בנאי	word
-בננה	בננה	word, alphabet word
+בננה	בננה	word, alphabet word, magic lab word
 בעל	בעל	word
 בפנים	בפנים	word
 בצורת	בצורת	word
 בצל ירוק	בצל ירוק	word
-בקבוק	בקבוק	word
+בקבוק	בקבוק	word, magic lab word
 בקבוק רב פעמי	בקבוק רב פעמי	word
 ברווז	ברווז	word
+ברווז אחד	ברווז אחד	toy store
+ברוז	בַּרְוָז	magic lab word
+ברוכים הבאים למעבדת הקסמים כאן לומדים לקרוא באנגלית האותיות והצלילים שלהן	ברוכים הבאים {le.ma.ʔa.ba.ˈdat|למעבדת} הקסמים! כאן לומדים לקרוא באנגלית: האותיות והצלילים שלהן.	magic lab (English course)
+ברוכים הבאים למעבדת הקסמים כאן לומדים לקרוא עם ניקוד	ברוכים הבאים {le.ma.ʔa.ba.ˈdat|למעבדת} הקסמים! כאן לומדים לקרוא עם ניקוד.	magic lab
 ברומטר	ברומטר	word
 ברוקוליני	ברוקוליני	word
 ברזיל	ברזיל	word
@@ -213,7 +589,7 @@ kiwi	קיווי	word
 ג'קפרוט	{ˈdʒekfʁut|ג'קפרוט}	word
 גאה	{geˈʔe|גאה}	word
 גבול אישי	גבול אישי	word
-גבינה	גבינה	word
+גבינה	גבינה	word, magic lab word
 גביע	גביע	word
 גביע גלידה	גביע גלידה	word
 גביש	גביש	word
@@ -222,39 +598,44 @@ kiwi	קיווי	word
 גואנבנה	{guanaˈbana|גואנבנה}	word
 גול	גול!!	soccer
 גורם	גורם	word
-גזר	{ˈgezeʁ|גזר}	word, alphabet word
+גזר	{ˈgezeʁ|גזר}	word, alphabet word, magic lab word
 גיאולוג	גיאולוג	word
 גיס	גיס	word
 גיסה	גיסה	word
-גיר	גיר	word
+גיר	גיר	word, magic lab word
 גלאי עשן	גלאי עשן	word
-גלגל	גלגל	word
+גלגל	גלגל	word, magic lab word
 גלובוס	גלובוס	word
-גלידה	גלידה	word
+גלידה	גלידה	word, magic lab word
 גליל	גליל	word
+גם הסימן הזה יוצר את אותו הצליל	גם הסימן הזה יוצר את אותו הצליל!	magic lab
 גרגר הנחלים	גרגר הנחלים	word
 גרמניה	גרמניה	word
 גרמנית	גרמנית	word
 גרפיקה	גרפיקה	word
-גררו את האותיות לפי הסדר הנכון כדי להרכיב את המילה שמופיעה נסו להבקיע גול נגד מיניק עם כל אות אות נכונה + גול = נקודה אחת לכם אות לא נכונה + בלי גול = נקודה אחת למיניק לחצו על להתחיל על מנת להתחיל את המשחק בהצלחה	{gʁe.ˈʁu|גררו} את האותיות לפי הסדר הנכון כדי להרכיב את המילה שמופיעה. / {na.ˈsu|נסו} להבקיע גול {ne.ˈged ˈmi.nɪk|נגד מיניק} עם {kol|כל} {ʔot|אות}. / אות נכונה וגם גול תעניק נקודה אחת לכם! / אות לא נכונה, וללא גול, תעניק נקודה אחת {le.ˈmi.nɪk|למיניק}! / {liχ.ˈtsu|לחצו} על הכפתור להתחיל על מנת להתחיל את המשחק. בהצלחה!	soccer introduction
+גררו את האות הסוגרת למקום הנכון בגשר	{ɡʁʁe.ˈʁu|גררו} את האות הסוגרת לַמָּקוֹם הנכון בַּגשר	letter bridge
+גררו את האותיות לפי הסדר הנכון כדי להרכיב את המילה שמופיעה נסו להבקיע גול נגד מיניק עם כל אות אות נכונה + גול = נקודה אחת לכם אות לא נכונה + בלי גול = נקודה אחת למיניק לחצו על להתחיל על מנת להתחיל את המשחק בהצלחה	{gʁe.ˈʁu|גררו} את האותיות לפי הסדר הנכון כדי להרכיב את המילה שמופיעה. / {na.ˈsu|נסו} להבקיע גול {ne.ˈged ˈmi.nɪk|נגד מיניק} עם {kol|כל} {ʔot|אות}. / גול עם אות נכונה יעניק לכם נקודה. / החמצה עם אות לא נכונה תעניק נקודה {le.ˈmi.nɪk|למיניק}. / {liχ.ˈtsu|לחצו} על הכפתור להתחיל על מנת להתחיל את המשחק. בהצלחה!	soccer introduction
 גשר	גשר	word
-ד	דָּלֶת	letter
+ד	{ˈda.let|דלת}	letter
+דבדבן	דֻּבְדְּבָן	magic lab word
 דבק	דבק	word
-דג	דג	word, alphabet word
-דגל	דגל	word
+דג	דג	word, alphabet word, magic lab word
+דגל	דגל	word, magic lab word
 דגני בוקר	{digˈnej ˈbokeʁ|דגני בוקר}	word
-דוב	דוב	word
+דוב	דוב	word, magic lab word
 דובדבן	דובדבן	word
+דובי אחד	{ˈdu.bi|דובי} אחד	toy store
 דוד	דוד	word
 דוח	דוח	word
-דולפין	דולפין	word
+דולפין	דולפין	word, magic lab word
 דומדמניות	דֻּמְדְּמָנִיּוֹת	word
 דונאט	דונאט	word
 דחליל	דחליל	word
 דיג	{ˈdajig|דיג}	word
 דיון	דיון	word
+דלי	דְּלִי	magic lab word
 דלעת	{ˈdlaʔat|דלעת}	word
-דלת	דלת	word
+דלת	דלת	word, magic lab word
 דנית	{de.ˈnit|דנית}	word
 דנמרק	דנמרק	word
 דפדפן	דפדפן	word
@@ -267,7 +648,8 @@ kiwi	קיווי	word
 דרך	דרך	word
 דרכון	דרכון	word
 דרקון	דרקון	word
-ה	הֵא	letter
+ה	הֵי	letter
+האות e הקסומה כשהיא בסוף המילה התנועה אומרת את השם שלה	האות אִי הקסומה! כשהיא בסוף המילה, התנועה אומרת את השם שלה.	magic lab (English course)
 הגדרות	הגדרות	word
 הודית	{hoˈdit|הודית}	word
 הודעה	הודעה	word
@@ -281,10 +663,41 @@ kiwi	קיווי	word
 הורדה	הורדה	word
 הזמנה לאירוע	הזמנה לאירוע	word
 הזמנת מקום	הַזְמָנַת מָקוֹם	word
+החבילה עולה אחת עשרה	החבילה {ʔo.ˈla|עולה} {ʔa.χat.es.ˈʁe|אחת עשרה}.	toy store
+החבילה עולה ארבע	החבילה {ʔo.ˈla|עולה} ארבע.	toy store
+החבילה עולה ארבע עשרה	החבילה {ʔo.ˈla|עולה} {ʔaʁ.ba.es.ˈʁe|ארבע עשרה}.	toy store
+החבילה עולה חמש	החבילה {ʔo.ˈla|עולה} חמש.	toy store
+החבילה עולה חמש עשרה	החבילה {ʔo.ˈla|עולה} {χa.meʃ.es.ˈʁe|חמש עשרה}.	toy store
+החבילה עולה עשר	החבילה {ʔo.ˈla|עולה} {ˈʔe.seʁ|עשר}.	toy store
+החבילה עולה עשרים	החבילה {ʔo.ˈla|עולה} עשרים.	toy store
+החבילה עולה שבע	החבילה {ʔo.ˈla|עולה} שבע.	toy store
+החבילה עולה שבע עשרה	החבילה {ʔo.ˈla|עולה} {ʃva.es.ˈʁe|שבע עשרה}.	toy store
+החבילה עולה שלוש	החבילה {ʔo.ˈla|עולה} שלוש.	toy store
+החבילה עולה שלוש עשרה	החבילה {ʔo.ˈla|עולה} {ʃloʃ.es.ˈʁe|שלוש עשרה}.	toy store
+החבילה עולה שמונה	החבילה {ʔo.ˈla|עולה} {ʃmo.ˈne|שמונה}.	toy store
+החבילה עולה שמונה עשרה	החבילה {ʔo.ˈla|עולה} {ʃmo.ne.es.ˈʁe|שמונה עשרה}.	toy store
+החבילה עולה שש	החבילה {ʔo.ˈla|עולה} שש.	toy store
+החבילה עולה שש עשרה	החבילה {ʔo.ˈla|עולה} {ʃeʃ.es.ˈʁe|שש עשרה}.	toy store
+החבילה עולה שתיים	החבילה {ʔo.ˈla|עולה} שתיים.	toy store
+החבילה עולה שתים עשרה	החבילה {ʔo.ˈla|עולה} {ʃtejm.es.ˈʁe|שתים עשרה}.	toy store
+החבילה עולה תשע	החבילה {ʔo.ˈla|עולה} תשע.	toy store
+החבילה עולה תשע עשרה	החבילה {ʔo.ˈla|עולה} {tʃa.es.ˈʁe|תשע עשרה}.	toy store
 החלטה	החלטה	word
+החתול ליד הכסא	הֶחָתוּל לְיַד הַכִּסֵּא.	magic lab sentence
+החתול מתחת לכסא	הֶחָתוּל מִתַּחַת לַכִּסֵּא.	magic lab sentence
+החתול על הכסא	הֶחָתוּל עַל הַכִּסֵּא.	magic lab sentence
 היום	היום	word
+היום נכיר קסם חדש כשמוסיפים לאות סימן קטן הצליל שלה משתנה	היום נכיר קסם חדש! כשמוסיפים לאות סימן קטן, הצליל שלה מִשְׁתַּנֶּה.	magic lab
+הכדור האדם מתחת לשלחן	הַכַּדּוּר הָאָדֹם מִתַּחַת לַשֻּׁלְחָן.	magic lab sentence
+הכדור האדם על השלחן	הַכַּדּוּר הָאָדֹם עַל הַשֻּׁלְחָן.	magic lab sentence
+הכדור הכחל על השלחן	הַכַּדּוּר הַכָּחֹל עַל הַשֻּׁלְחָן.	magic lab sentence
+הכדור ליד השלחן	הַכַּדּוּר לְיַד הַשֻּׁלְחָן.	magic lab sentence
+הכדור מתחת לשלחן	הַכַּדּוּר מִתַּחַת לַשֻּׁלְחָן.	magic lab sentence
+הכדור על השלחן	הַכַּדּוּר עַל הַשֻּׁלְחָן.	magic lab sentence
+הכניסו לסל את הכמות המתאימה	הַכְנִיסוּ {laa.ˈsal|לסל} את הכמות המתאימה.	toy store
 המבורגר	הַם בּוּרְגֶּר	word
 המגדל הושלם	המגדל הושלם!	tower
+הנושא הזה ייפתח אחרי הנושאים שלפניו	הנושא הזה יִפָּתַח אחרי הנושאים שלפניו.	magic lab, magic lab (English course)
 הסבר	הסבר	word
 הסוואה	הסוואה	word
 הסוף	הסוף	word
@@ -292,6 +705,21 @@ kiwi	קיווי	word
 הפכו שתי משבצות	הפכו שתי משבצות	memory
 הפעם הפסדנו מקווים שהיה כיף	הפעם הפסדנו. מקווים שהיה כיף!	tic-tac-toe
 הצלחה	הצלחה!	encouragement
+הקשיבו איזו תמונה מתחילה בצליל הזה	הַקְשִׁיבוּ. איזו תמונה מתחילה {ba.ˈtslil|בצליל} הזה?	magic lab (English course)
+הקשיבו למילה איזו אות עושה את הצליל האחרון שלה	הַקְשִׁיבוּ למילה. איזו אות עוֹשָׂה את הצליל האחרון שלה?	magic lab (English course)
+הקשיבו למילה איזו תנועה שומעים באמצע	הַקְשִׁיבוּ למילה. איזו תנועה שומעים באמצע?	magic lab (English course)
+הקשיבו למילה אילו שתי אותיות עושות את הצליל החסר	הַקְשִׁיבוּ למילה. אילו שתי אותיות עושות את הצליל החסר?	magic lab (English course)
+הקשיבו למילה ובחרו את האות שבה היא מתחילה	הַקְשִׁיבוּ למילה {u.viχ.ˈʁu|ובחרו} את האות שבה היא מתחילה:	magic lab
+הקשיבו למילה ובחרו את התמונה שמתאימה לה	הַקְשִׁיבוּ למילה {u.viχ.ˈʁu|ובחרו} את התמונה שמתאימה לה:	magic lab
+הקשיבו למילה ומצאו אותה	הַקְשִׁיבוּ למילה {u.mits.ˈʔu|ומצאו} אותה:	magic lab (English course)
+הקשיבו לצליל איזו אות עושה אותו	הַקְשִׁיבוּ לצליל. איזו אות עוֹשָׂה אותו?	magic lab (English course)
+הקשיבו לצליל איזו תנועה עושה אותו	הַקְשִׁיבוּ לצליל. איזו תנועה עוֹשָׂה אותו?	magic lab (English course)
+הקשיבו לצליל באיזו תמונה יש אותו	הַקְשִׁיבוּ לצליל. באיזו תמונה יש אותו?	magic lab (English course)
+הקשיבו לצליל ובחרו את האות המתאימה	הַקְשִׁיבוּ לצליל {u.viχ.ˈʁu|ובחרו} את האות המתאימה:	magic lab
+הקשיבו לצליל ובחרו את השיקוי שיוצר אותו	הַקְשִׁיבוּ לצליל {u.viχ.ˈʁu|ובחרו} את {ha.ʃi.ˈkuj|השיקוי} שיוצר אותו:	magic lab
+הקשיבו לצליל של האות איזו תמונה מתחילה בו	הַקְשִׁיבוּ לצליל של האות. איזו תמונה מתחילה בו?	magic lab (English course)
+הקשיבו לתנועה באיזו תמונה יש את הצליל הזה	הַקְשִׁיבוּ לַתְּנוּעָה. באיזו תמונה יש את הצליל הזה?	magic lab (English course)
+הקשיבו קראו את המילה ובחרו את התמונה שלה	הַקְשִׁיבוּ, {kiʁ.ˈʔu|קראו} את המילה {u.viχ.ˈʁu|ובחרו} את התמונה שלה:	magic lab (English course)
 הר	הר	alphabet word
 השערה	{haʃʔaˈʁa|השערה}	word
 השפעה	השפעה	word
@@ -301,12 +729,13 @@ kiwi	קיווי	word
 וופל	וַפֶל	word
 וטרינר	וטרינר	word
 ויאטנמית	וְיֶטְנָאמִית	word
-וילון	וילון	word
+וילון	וילון	word, magic lab word
 ורד	ורד	alphabet word
 ורוד	ורוד	word
 ז	זַיִן	letter
 זאב	זאב	word
-זברה	זֶבְּרָה	word, alphabet word
+זברה	זֶבְּרָה	word, alphabet word, magic lab word
+זה השווא שתי נקודות אחת מעל השנייה מתחת לאות הקשיבו איך הוא נשמע בתוך מילים	זה {ha.ˈʃva|השווא}: שתי נקודות, אחת מעל השנייה, מתחת לָאוֹת. הַקְשִׁיבוּ איך הוא נשמע בתוך מילים.	magic lab
 זהב	זהב	word
 זיהום	זיהום	word
 זית	זית	word
@@ -337,22 +766,42 @@ kiwi	קיווי	word
 חייל	חייל	word
 חיפוש	חיפוש	word
 חכם	חכם	word
-חלב	חלב	word
+חלב	חלב	word, magic lab word
 חלום	חלום	word
-חלון	חלון	word
+חלון	חלון	word, magic lab word
 חלופה	חלופה	word
 חמאת בוטנים	חמאת בוטנים	word
 חמוצית	חמוצית	word
+חמישה ברווזים	חמישה ברווזים	toy store
+חמישה דובים	חמישה דובים	toy store
+חמישה כדורים	חמישה כדורים	toy store
 חמישה עשר	חמישה עשר	word
+חמישה רובוטים	חמישה רובוטים	toy store
+חמישה תופים	חמישה {tu.ˈpim|תופים}	toy store
 חמישים	חמישים	word
 חמישית	חמישית	word
 חמש	חמש	word
+חמש בובות	חמש בובות	toy store
+חמש ועוד אחת זה שש לא עשר	חמש ועוד אחת זה שש, לא {ˈʔe.seʁ|עשר}.	toy store
+חמש ועוד ארבע זה תשע לא עשר	חמש ועוד ארבע זה תשע, לא {ˈʔe.seʁ|עשר}.	toy store
+חמש ועוד עשר זה חמש עשרה לא עשר	חמש ועוד {ˈʔe.seʁ|עשר} זה {χa.meʃ.es.ˈʁe|חמש עשרה}, לא {ˈʔe.seʁ|עשר}.	toy store
+חמש ועוד שלוש זה שמונה לא עשר	חמש ועוד שלוש זה {ʃmo.ˈne|שמונה}, לא {ˈʔe.seʁ|עשר}.	toy store
+חמש ועוד שתיים זה שבע לא עשר	חמש ועוד שתיים זה שבע, לא {ˈʔe.seʁ|עשר}.	toy store
 חמש מאות	חמש מאות	word
-חץ	חץ	word
+חמש מכוניות	חמש מכוניות	toy store
+חמש סירות	חמש סירות	toy store
+חמש עשרה ועוד אחת זה שש עשרה לא עשרים	{χa.meʃ.es.ˈʁe|חמש עשרה} ועוד אחת זה {ʃeʃ.es.ˈʁe|שש עשרה}, לא עשרים.	toy store
+חמש עשרה ועוד ארבע זה תשע עשרה לא עשרים	{χa.meʃ.es.ˈʁe|חמש עשרה} ועוד ארבע זה {tʃa.es.ˈʁe|תשע עשרה}, לא עשרים.	toy store
+חמש עשרה ועוד עשר זה עשרים וחמש לא עשרים	{χa.meʃ.es.ˈʁe|חמש עשרה} ועוד {ˈʔe.seʁ|עשר} זה עשרים וחמש, לא עשרים.	toy store
+חמש עשרה ועוד שלוש זה שמונה עשרה לא עשרים	{χa.meʃ.es.ˈʁe|חמש עשרה} ועוד שלוש זה {ʃmo.ne.es.ˈʁe|שמונה עשרה}, לא עשרים.	toy store
+חמש עשרה ועוד שתיים זה שבע עשרה לא עשרים	{χa.meʃ.es.ˈʁe|חמש עשרה} ועוד שתיים זה {ʃva.es.ˈʁe|שבע עשרה}, לא עשרים.	toy store
+חמש קוביות	חמש קוביות	toy store
+חמש רכבות	חמש רכבות	toy store
+חץ	חץ	word, magic lab word
 חצוצרה	חצוצרה	word
 חצות	חצות	word
 חצי	חצי	word
-חציל	חציל	word
+חציל	חציל	word, magic lab word
 חקלאי	חקלאי	word
 חרב	חרב	word
 חרדל	חרדל	word
@@ -361,7 +810,7 @@ kiwi	קיווי	word
 חשבון משתמש	חשבון משתמש	word
 חשבונייה	חשבונייה	word
 חשמלאי	חשמלאי	word
-חתול	חתול	word, alphabet word
+חתול	חתול	word, alphabet word, magic lab word
 ט	טֵת	letter
 טאבלט	טאבלט	word
 טבח	טבח	word
@@ -369,28 +818,28 @@ kiwi	קיווי	word
 טבלת אחריות	טבלת אחריות	word
 טבלת מחזור היסודות	טבלת מחזור היסודות	word
 טבע	טבע	word
-טבעת	טבעת	word
+טבעת	טבעת	word, magic lab word
 טוב	טוב	word
 טוב יותר	טוב יותר	word
 טווס	טווס	alphabet word
 טוסט גבינה	טוסט גבינה	word
 טוסט צרפתי	טוֹסְט צָרְפָתִי	word
 טורקיז	טורקיז	word
-טוש	טוש	word
+טוש	טוש	word, magic lab word
 טחינה	{tχiˈna|טחינה}	word
 טיוטה	טיוטה	word
 טייס	טייס	word
-טיל	טיל	word
+טיל	טיל	word, magic lab word
 טיעון	טיעון	word
 טיפול	טיפול	word
-טירה	{ti.ˈʁa|טירה}	word
+טירה	{ti.ˈʁa|טירה}	word, magic lab word
 טלוויזיה	טלוויזיה	word
 טלסקופ	טלסקופ	word
-טלפון	טלפון	word
+טלפון	טלפון	word, magic lab word
 טמפרטורה	טמפרטורה	word
 טרפז	{tʁa.ˈpez|טרפז}	word
-י	יוּד	letter
-יד	יד	word
+י	יוֹד	letter
+יד	יד	word, magic lab word
 יהלום	יהלום	word
 יוגורט	יוגורט	word
 יוון	יוון	word
@@ -404,8 +853,9 @@ kiwi	קיווי	word
 יום שלישי	יום שלישי	word
 יופי	יופי!	encouragement
 יופי של משחק	יופי של משחק!	encouragement
-ילד	ילד	word
-ילדה	ילדה	word
+יופי של תרגול נתרגל עוד קצת לפני שנמשיך הלאה	יופי של תרגול! נְתַרְגֵּל עוד קצת לפני שנמשיך הלאה.	magic lab, end of a unit, magic lab (English course), end of a unit
+ילד	ילד	word, magic lab word
+ילדה	ילדה	word, magic lab word
 ימינה	ימינה	word
 ינואר	ינואר	word
 יעד	יעד	word
@@ -418,7 +868,8 @@ kiwi	קיווי	word
 ירוק	ירוק	word
 ירוק בהיר	ירוק בהיר	word
 ירוק כהה	ירוק כהה	word
-ירח	ירח	word
+ירח	ירח	word, magic lab word
+יש מילים שרואים כל הזמן בואו נלמד לזהות אותן במבט אחד	יש מילים שרואים כל הזמן. בואו נלמד לזהות אותן במבט אחד.	magic lab (English course)
 ישראל	ישראל	word
 ך	כָּף סוֹפִית	letter
 כ	כָּף	letter
@@ -427,8 +878,9 @@ kiwi	קיווי	word
 כבוד	כבוד	word
 כבידה	כבידה	word
 כבל מאריך	כֶּבֶל מַאֲרִיךְ	word
-כבשה	כִּבְשָׂה	word, alphabet word
-כדור	כדור	word
+כבשה	כִּבְשָׂה	word, alphabet word, magic lab word
+כדור	כדור	word, magic lab word
+כדור אחד	כדור אחד	toy store
 כדור טניס	כדור טניס	word
 כדור ים	כדור ים	word
 כדור כדורגל	כדור כדורגל	word
@@ -436,7 +888,7 @@ kiwi	קיווי	word
 כדור כדורעף	כדור כדורעף	word
 כדורגל	כדורגל	word
 כוח	כוח	word
-כוכב	כוכב	word
+כוכב	כוכב	word, magic lab word
 כוכב לכת	כוכב לכת	word
 כוננית ספרים	כוננית ספרים	word
 כוס	כוס	word
@@ -446,36 +898,81 @@ kiwi	קיווי	word
 כותרת	כותרת	word
 כחול	כחול	word
 כחול כהה	כחול כהה	word
-כיור	כיור	word
+כיור	כיור	word, magic lab word
 כינור	כינור	word
 כיסא	כיסא	word
 כיריים	כִּירַיִים	word
 כיתה	כיתה	word
 כל הכבוד	כל הכבוד	encouragement
-כלב	כלב	word
+כל הכבוד סיימתם יחידה	כל הכבוד! סִיַּמְתֶּם יחידה!	magic lab, end of a unit, magic lab (English course), end of a unit
+כל הכבוד סיימתם יחידה יופי של תרגול נתרגל עוד קצת לפני שנמשיך הלאה	כל הכבוד! סִיַּמְתֶּם יחידה! יופי של תרגול! נְתַרְגֵּל עוד קצת לפני שנמשיך הלאה.	magic lab, end of a unit, magic lab (English course), end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש ar or er	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: אַר, אוֹר, אֶר!	magic lab (English course), end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש magic e	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: מֶגִ׳יק אִי!	magic lab (English course), end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש אותיות גדולות וקטנות	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: אותיות גדולות וקטנות!	magic lab (English course), end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש אתגר הקסמים הגדול	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: אתגר הקסמים הגדול!	magic lab, end of a unit, magic lab (English course), end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש חולם	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: {χo.ˈlam|חולם}!	magic lab, end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש חיבור צלילים	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: חיבור צלילים!	magic lab (English course), end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש חיריק	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: חיריק!	magic lab, end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש כל התנועות יחד	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: כל התנועות יחד!	magic lab, end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש מילים נפוצות	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: מילים נפוצות!	magic lab (English course), end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש משפחות מילים	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: מִשְׁפָּחוֹת מילים!	magic lab (English course), end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש סגול וצירה	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: {se.ˈgol|סגול} {ve.tse.ˈʁe|וצירה}!	magic lab, end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש ציוותי תנועות	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: {tsi.vu.ˈtej|ציוותי} תנועות!	magic lab (English course), end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש צירופי אותיות	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: צירופי אותיות!	magic lab (English course), end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש צליל סוגר	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: צליל סוגר!	magic lab (English course), end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש צליל פותח	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: צליל פותח!	magic lab (English course), end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש צלילי האותיות	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: צלילי האותיות!	magic lab (English course), end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש קוראים מילים	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: קוראים מילים!	magic lab, end of a unit, magic lab (English course), end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש קוראים משפטים	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: קוראים משפטים!	magic lab, end of a unit, magic lab (English course), end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש קמץ ופתח	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: קמץ ופתח!	magic lab, end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש קסם הדגש	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: קסם הדגש!	magic lab, end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש קסם השווא	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: קסם {ha.ˈʃva|השווא}!	magic lab, end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש ש ימנית וש שמאלית	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: שִׁין יְמָנִית וְסִין שְׂמָאלִית!	magic lab, end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש שורוק וקובוץ	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: שורוק וקובוץ!	magic lab, end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש שיקויי ניקוד	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: {ʃi.ku.ˈjej|שיקויי} ניקוד!	magic lab, end of a unit
+כל הכבוד סיימתם יחידה למדתם קסם חדש תנועות קצרות	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: תנועות קצרות!	magic lab (English course), end of a unit
+כל הכבוד סיימתם יחידה ניצחתם באתגר הקסמים הגדול עכשיו הקריאה היא הקסם שלכם	כל הכבוד! סִיַּמְתֶּם יחידה! נִצַּחְתֶּם באתגר הקסמים הגדול! עכשיו הקריאה היא הקסם שלכם!	magic lab, end of a unit, magic lab (English course), end of a unit
+כל הכבוד סיימתם יחידה עכשיו נסו לבד	כל הכבוד! סִיַּמְתֶּם יחידה! עכשיו {na.ˈsu|נסו} לבד!	magic lab (English course), end of a unit
+כל הכבוד סיימתם יחידה עכשיו קוראים לבד בלי צליל	כל הכבוד! סִיַּמְתֶּם יחידה! עכשיו קוראים לבד, בלי צליל!	magic lab, end of a unit
+כל הכבוד סיימתם יחידה עליתם לרמה 2	כל הכבוד! סִיַּמְתֶּם יחידה! עֲלִיתֶם לרמה 2!	magic lab, end of a unit, magic lab (English course), end of a unit
+כל הכבוד סיימתם יחידה עליתם לרמה 3	כל הכבוד! סִיַּמְתֶּם יחידה! עֲלִיתֶם לרמה 3!	magic lab, end of a unit, magic lab (English course), end of a unit
+כל הכבוד סיימתם יחידה עליתם לרמה 4	כל הכבוד! סִיַּמְתֶּם יחידה! עֲלִיתֶם לרמה 4!	magic lab, end of a unit, magic lab (English course), end of a unit
+כל הכבוד סיימתם יחידה עליתם לרמה 5	כל הכבוד! סִיַּמְתֶּם יחידה! עֲלִיתֶם לרמה 5!	magic lab, end of a unit, magic lab (English course), end of a unit
+כל הכבוד עזרתם למיניק להשלים את הגשר	כל הכבוד! עזרתם {le.ˈmi.nɪk|למיניק} להשלים את הגשר!	letter bridge
+כל הכבוד עזרתם למיניק לשלם על החבילה	כל הכבוד! עזרתם {le.ˈmi.nɪk|למיניק} לשלם על החבילה!	toy store
+כל מילה מתחילה בצליל הקשיבו לצליל הראשון	כל מילה מתחילה {be.ˈtslil|בצליל}. הַקְשִׁיבוּ לצליל הראשון.	magic lab (English course)
+כלב	כלב	word, magic lab word
 כלה	כלה	word
 כלכלן	כלכלן	word
 כלל	כלל	word
+כמה עודף מיניק צריך לקבל לחצו על המטבע המתאים	כמה עודף {ˈmi.nɪk tsa.ˈʁiχ|מיניק צריך} לקבל? {liχ.ˈtsu|לחצו} על המטבע המתאים.	toy store
 כן	כן	word
+כנור	כִּנּוֹר	magic lab word
+כסא	כִּסֵּא	magic lab word
 כסף	כסף	word
 כפר	כפר	word
 כפתור	כפתור	word
-כרוב	כרוּב	word
+כרוב	כרוּב	word, magic lab word
 כרובית	כרובית	word
 כרטיס	כרטיס	word
 כרטיס ספרייה	כרטיס ספרייה	word
 כרטיס עלייה למטוס	כרטיס עלייה למטוס	word
-כריך	כריך	word
-כריש	כָּרִישׁ	word
+כריך	כריך	word, magic lab word
+כריש	כָּרִישׁ	word, magic lab word
 כרישה	כרישה	word
-כתר	כתר	word
+כשהאות r מגיעה אחרי תנועה הצליל של התנועה משתנה	כשהאות אַר מגיעה אחרי תנועה, הצליל של התנועה מִשְׁתַּנֶּה.	magic lab (English course)
+כשמוצאים את הזוג המתאים שתי הצורות יוצאות יחד מהסיר	כשמוצאים את הזוג המתאים, שתי הצורות יוצאות יחד מהסיר!	magic lab (English course)
+כשמחליפים את האות הראשונה מקבלים מילה חדשה	כשמחליפים את האות הראשונה, מקבלים מילה חדשה!	magic lab (English course)
+כשנכנסת נקודה לתוך האותיות ב כ ו פ הצליל שלהן משתנה	כשנכנסת נקודה לתוך האותיות בֵּת, כָּף וְפֵּי, הצליל שלהן מִשְׁתַּנֶּה.	magic lab
+כתר	כתר	word, magic lab word
 ל	{ˈlamed|לָמֵד}	letter
 לא	לא	word
 לא מסכים	לא מסכים	word
 לא מקוון	לא מקוון	word
 לאורך	לאורך	word
+לאות ש יש נקודה למעלה נקודה בצד ימין ונקודה בצד שמאל נשמעות אחרת	לָאוֹת {ʃin|שין} יש נקודה למעלה. נקודה בצד ימין ונקודה בצד שמאל נשמעות אחרת!	magic lab
 לאכול	לאכול	word
-לב	לב	word
+לב	לב	word, magic lab word
 לבחור	לבחור	word
 לבן	לבן	word
 לבנות	לבנות	word
@@ -498,10 +995,11 @@ kiwi	קיווי	word
 להתראות	להתראות	word
 לוויין	לוויין	word
 לווייתן	לווייתן	word
-לוח	לוח	word
+לוח	לוח	word, magic lab word
 לוח זמנים	לוח זמנים	word
 לוח לבן	לוח לבן	word
 לוח שנה	לוח שנה	word
+לויתן	לִוְיָתָן	magic lab word
 לומר	לומר	word
 לוקסמבורג	לוקסמבורג	word
 לזכור	לזכור	word
@@ -510,19 +1008,56 @@ kiwi	קיווי	word
 לחוץ	לחוץ	word
 לחכות	לחכות	word
 לחץ חברתי	{ˈlaχats|לחץ} חֶבְרָתִי	word
+לחצו על המטבעות המתאימים כדי לשלם	{liχ.ˈtsu|לחצו} על המטבעות המתאימים כדי לשלם.	toy store
 לחצו על משבצת כדי להפוך אותה	{liχ.ˈtsu|לחצו} על משבצת כדי להפוך אותה	memory
 לחשוב	לחשוב	word
 ליים	{lajm|ליים}	word
 ליכטנשטיין	ליכטנשטיין	word
 לילה	לילה	word
 לילך	לילך	word
-לימון	לימון	word
+לימון	לימון	word, magic lab word
 ליצן	ליצן	alphabet word
 לישון	לישון	word
+לכל אות באנגלית יש שתי צורות גדולה וקטנה	לכל אות באנגלית יש שתי צורות: גדולה וקטנה.	magic lab (English course)
+לכל אות יש שם ויש צליל הקשיבו קודם השם ואחר כך הצליל	לכל אות יש שֵׁם ויש צליל. הַקְשִׁיבוּ: קודם השם, ואחר כך הצליל.	magic lab (English course)
 לכתוב	לכתוב	word
 ללכת	ללכת	word
 למדוד	למדוד	word
+למדתם קסם חדש ar or er	לְמַדְתֶּם קסם חדש: אַר, אוֹר, אֶר!	magic lab (English course), end of a unit
+למדתם קסם חדש magic e	לְמַדְתֶּם קסם חדש: מֶגִ׳יק אִי!	magic lab (English course), end of a unit
+למדתם קסם חדש אותיות גדולות וקטנות	לְמַדְתֶּם קסם חדש: אותיות גדולות וקטנות!	magic lab (English course), end of a unit
+למדתם קסם חדש אתגר הקסמים הגדול	לְמַדְתֶּם קסם חדש: אתגר הקסמים הגדול!	magic lab, end of a unit, magic lab (English course), end of a unit
+למדתם קסם חדש חולם	לְמַדְתֶּם קסם חדש: {χo.ˈlam|חולם}!	magic lab, end of a unit
+למדתם קסם חדש חיבור צלילים	לְמַדְתֶּם קסם חדש: חיבור צלילים!	magic lab (English course), end of a unit
+למדתם קסם חדש חיריק	לְמַדְתֶּם קסם חדש: חיריק!	magic lab, end of a unit
+למדתם קסם חדש כל התנועות יחד	לְמַדְתֶּם קסם חדש: כל התנועות יחד!	magic lab, end of a unit
+למדתם קסם חדש מילים נפוצות	לְמַדְתֶּם קסם חדש: מילים נפוצות!	magic lab (English course), end of a unit
+למדתם קסם חדש משפחות מילים	לְמַדְתֶּם קסם חדש: מִשְׁפָּחוֹת מילים!	magic lab (English course), end of a unit
+למדתם קסם חדש סגול וצירה	לְמַדְתֶּם קסם חדש: {se.ˈgol|סגול} {ve.tse.ˈʁe|וצירה}!	magic lab, end of a unit
+למדתם קסם חדש ציוותי תנועות	לְמַדְתֶּם קסם חדש: {tsi.vu.ˈtej|ציוותי} תנועות!	magic lab (English course), end of a unit
+למדתם קסם חדש צירופי אותיות	לְמַדְתֶּם קסם חדש: צירופי אותיות!	magic lab (English course), end of a unit
+למדתם קסם חדש צליל סוגר	לְמַדְתֶּם קסם חדש: צליל סוגר!	magic lab (English course), end of a unit
+למדתם קסם חדש צליל פותח	לְמַדְתֶּם קסם חדש: צליל פותח!	magic lab (English course), end of a unit
+למדתם קסם חדש צלילי האותיות	לְמַדְתֶּם קסם חדש: צלילי האותיות!	magic lab (English course), end of a unit
+למדתם קסם חדש קוראים מילים	לְמַדְתֶּם קסם חדש: קוראים מילים!	magic lab, end of a unit, magic lab (English course), end of a unit
+למדתם קסם חדש קוראים משפטים	לְמַדְתֶּם קסם חדש: קוראים משפטים!	magic lab, end of a unit, magic lab (English course), end of a unit
+למדתם קסם חדש קמץ ופתח	לְמַדְתֶּם קסם חדש: קמץ ופתח!	magic lab, end of a unit
+למדתם קסם חדש קסם הדגש	לְמַדְתֶּם קסם חדש: קסם הדגש!	magic lab, end of a unit
+למדתם קסם חדש קסם השווא	לְמַדְתֶּם קסם חדש: קסם {ha.ˈʃva|השווא}!	magic lab, end of a unit
+למדתם קסם חדש ש ימנית וש שמאלית	לְמַדְתֶּם קסם חדש: שִׁין יְמָנִית וְסִין שְׂמָאלִית!	magic lab, end of a unit
+למדתם קסם חדש שורוק וקובוץ	לְמַדְתֶּם קסם חדש: שורוק וקובוץ!	magic lab, end of a unit
+למדתם קסם חדש שיקויי ניקוד	לְמַדְתֶּם קסם חדש: {ʃi.ku.ˈjej|שיקויי} ניקוד!	magic lab, end of a unit
+למדתם קסם חדש תנועות קצרות	לְמַדְתֶּם קסם חדש: תנועות קצרות!	magic lab (English course), end of a unit
 למטה	למטה	word
+למיניק יש בלון אדם	{le.ˈmi.nɪk|למיניק} יֵשׁ בָּלוֹן אָדֹם.	magic lab sentence
+למיניק יש בלון כחל	{le.ˈmi.nɪk|למיניק} יֵשׁ בָּלוֹן כָּחֹל.	magic lab sentence
+למיניק יש בלון צהב	{le.ˈmi.nɪk|למיניק} יֵשׁ בָּלוֹן צָהֹב.	magic lab sentence
+למיניק יש כדור אדם	{le.ˈmi.nɪk|למיניק} יֵשׁ כַּדּוּר אָדֹם.	magic lab sentence
+למיניק יש כדור ירק	{le.ˈmi.nɪk|למיניק} יֵשׁ כַּדּוּר יָרֹק.	magic lab sentence
+למיניק יש כדור כחל	{le.ˈmi.nɪk|למיניק} יֵשׁ כַּדּוּר כָּחֹל.	magic lab sentence
+למיניק יש כדור צהב	{le.ˈmi.nɪk|למיניק} יֵשׁ כַּדּוּר צָהֹב.	magic lab sentence
+למיניק יש שלושה בלונים	{le.ˈmi.nɪk|למיניק} יֵשׁ שְׁלוֹשָׁה בָּלוֹנִים.	magic lab sentence
+למיניק יש שני בלונים	{le.ˈmi.nɪk|למיניק} יֵשׁ שְׁנֵי בָּלוֹנִים.	magic lab sentence
 למעלה	למעלה	word
 למצוא	למצוא	word
 לנקות	לנקות	word
@@ -535,6 +1070,8 @@ kiwi	קיווי	word
 לענות	לענות	word
 לעצור	לעצור	word
 לפני	לפני	word
+לפעמים הסימן נמצא על האות ו או בתוכה ואז קוראים אותה יחד עם האות שלפניה	לפעמים הסימן נמצא על האות וָו או בתוכה, ואז קוראים אותה יחד עם האות שלפניה.	magic lab
+לפעמים שתי אותיות מתחברות ועושות צליל אחד חדש	לפעמים שתי אותיות מתחברות ועושות צליל אחד חדש.	magic lab (English course)
 לפת	{ˈlefet|לפת}	word
 לפתוח	לפתוח	word
 לפתור	לפתור	word
@@ -555,6 +1092,8 @@ kiwi	קיווי	word
 לשכוח	לשכוח	word
 לשמוע	לשמוע	word
 לשתות	לשתות	word
+לשתי האותיות האלה יחד יש שני צלילים שונים הקשיבו	לשתי האותיות האלה יחד יש שני צלילים שונים. הַקְשִׁיבוּ!	magic lab (English course)
+לשתי האותיות האלה יש שני צלילים הקשיבו לשניהם	לשתי האותיות האלה יש שני צלילים. הַקְשִׁיבוּ לשניהם.	magic lab (English course)
 לתאר	לתאר	word
 לתפוס	לתפוס	word
 לתת	לתת	word
@@ -570,7 +1109,7 @@ kiwi	קיווי	word
 מבוסס ראיות	מבוסס ראיות	word
 מבחנה	מַבְחֵנָה	word
 מברשת שיניים	מברשת שיניים	word
-מגבת	מגבת	word
+מגבת	מגבת	word, magic lab word
 מגירה	מגירה	word
 מגן	מגן	word
 מגן דוד	מגן דוד	word
@@ -605,43 +1144,82 @@ kiwi	קיווי	word
 מחברת	{maχˈbeʁet|מחברת}	word
 מחדד	{me.χa.ˈded|מחדד}	word
 מחומש	מחומש	word
-מחק	מחק	word
+מחק	מחק	word, magic lab word
 מחקר	מחקר	word
 מחר	מחר	word
 מחר בלילה	מחר בלילה	word
-מחשב	מחשב	word
+מחשב	מחשב	word, magic lab word
 מחשב נייד	מחשב נייד	word
 מחשבון	מחשבון	word
-מטוס	מטוס	word
+מטה	מִטָּה	magic lab word
+מטוס	מטוס	word, magic lab word
 מטלה	מטלה	word
 מטען	מַטְעֵן	word
 מטרה	מטרה	word
 מטרונום	מטרונום	word
+מטריה	מִטְרִיָּה	magic lab word
 מיחזור	מיחזור	word
 מיטה	מיטה	word
 מייבש כביסה	מייבש כביסה	word
 מייבש לחות	מייבש לחות	word
 מיליארד	מיליארד	word
 מיליון	מיליון	word
-מים	מים	word
+מילים ארוכות קוראים בחלקים קוראים כל חלק ואז מחברים	מילים ארוכות קוראים {be.χa.la.ˈkim|בחלקים}: קוראים כל {ˈχe.lek|חלק}, ואז מחברים.	magic lab (English course)
+מים	מים	word, magic lab word
+מיניק אוכל	{ˈmi.nɪk|מיניק} {ʔo.ˈχel|אוכל}.	magic lab sentence
+מיניק אוכל תפוח	{ˈmi.nɪk|מיניק} {ʔo.ˈχel|אוכל} תַּפּוּחַ.	magic lab sentence
+מיניק אוכל תפוח אדם	{ˈmi.nɪk|מיניק} {ʔo.ˈχel|אוכל} תַּפּוּחַ אָדֹם.	magic lab sentence
+מיניק אוכל תפוח ירק	{ˈmi.nɪk|מיניק} {ʔo.ˈχel|אוכל} תַּפּוּחַ יָרֹק.	magic lab sentence
+מיניק אוכל תפוח צהב	{ˈmi.nɪk|מיניק} {ʔo.ˈχel|אוכל} תַּפּוּחַ צָהֹב.	magic lab sentence
+מיניק בונה	{ˈmi.nɪk|מיניק} בּוֹנֶה.	magic lab sentence
+מיניק בונה מגדל	{ˈmi.nɪk|מיניק} בּוֹנֶה מִגְדָּל.	magic lab sentence
+מיניק בועט	{ˈmi.nɪk|מיניק} בּוֹעֵט.	magic lab sentence
+מיניק בועט בכדור	{ˈmi.nɪk|מיניק} בּוֹעֵט {ba.ka.ˈduʁ|בכדור}.	magic lab sentence
+מיניק יושב	{ˈmi.nɪk|מיניק} יוֹשֵׁב.	magic lab sentence
+מיניק יושב ליד הכסא	{ˈmi.nɪk|מיניק} יוֹשֵׁב לְיַד הַכִּסֵּא.	magic lab sentence
+מיניק יושב על הכסא	{ˈmi.nɪk|מיניק} יוֹשֵׁב עַל הַכִּסֵּא.	magic lab sentence
+מיניק יושב על כסא אדם	{ˈmi.nɪk|מיניק} יוֹשֵׁב עַל כִּסֵּא אָדֹם.	magic lab sentence
+מיניק יושב על כסא כחל	{ˈmi.nɪk|מיניק} יוֹשֵׁב עַל כִּסֵּא כָּחֹל.	magic lab sentence
+מיניק לובש חלצה ירקה	{ˈmi.nɪk|מיניק} לוֹבֵשׁ חֻלְצָה יְרֻקָּה.	magic lab sentence
+מיניק לובש חלצה כחלה	{ˈmi.nɪk|מיניק} לוֹבֵשׁ חֻלְצָה כְּחֻלָּה.	magic lab sentence
+מיניק לובש חלצה צהבה	{ˈmi.nɪk|מיניק} לוֹבֵשׁ חֻלְצָה צְהֻבָּה.	magic lab sentence
+מיניק מחבר את הצלילים ויוצר מילה הקשיבו	{ˈmi.nɪk|מיניק} מחבר את הצלילים ויוצר מילה. הַקְשִׁיבוּ!	magic lab (English course)
 מיניק ניצח	{ˈmi.nɪk|מיניק} ניצח!	soccer
-מיץ	מיץ	word
+מיניק קופץ	{ˈmi.nɪk|מיניק} קוֹפֵץ.	magic lab sentence
+מיניק שותה	{ˈmi.nɪk|מיניק} שׁוֹתֶה.	magic lab sentence
+מיניק שותה חלב	{ˈmi.nɪk|מיניק} שׁוֹתֶה חָלָב.	magic lab sentence
+מיניק שותה מים	{ˈmi.nɪk|מיניק} שׁוֹתֶה מַיִם.	magic lab sentence
+מיניק שותה מיץ	{ˈmi.nɪk|מיניק} שׁוֹתֶה מִיץ.	magic lab sentence
+מיניק שילם עשר החבילה עולה חמש	{ˈmi.nɪk|מיניק} שילם {ˈʔe.seʁ|עשר}. החבילה {ʔo.ˈla|עולה} חמש.	toy store
+מיניק שילם עשר החבילה עולה שבע	{ˈmi.nɪk|מיניק} שילם {ˈʔe.seʁ|עשר}. החבילה {ʔo.ˈla|עולה} שבע.	toy store
+מיניק שילם עשר החבילה עולה שמונה	{ˈmi.nɪk|מיניק} שילם {ˈʔe.seʁ|עשר}. החבילה {ʔo.ˈla|עולה} {ʃmo.ˈne|שמונה}.	toy store
+מיניק שילם עשר החבילה עולה שש	{ˈmi.nɪk|מיניק} שילם {ˈʔe.seʁ|עשר}. החבילה {ʔo.ˈla|עולה} שש.	toy store
+מיניק שילם עשר החבילה עולה תשע	{ˈmi.nɪk|מיניק} שילם {ˈʔe.seʁ|עשר}. החבילה {ʔo.ˈla|עולה} תשע.	toy store
+מיניק שילם עשרים החבילה עולה חמש עשרה	{ˈmi.nɪk|מיניק} שילם עשרים. החבילה {ʔo.ˈla|עולה} {χa.meʃ.es.ˈʁe|חמש עשרה}.	toy store
+מיניק שילם עשרים החבילה עולה עשר	{ˈmi.nɪk|מיניק} שילם עשרים. החבילה {ʔo.ˈla|עולה} {ˈʔe.seʁ|עשר}.	toy store
+מיניק שילם עשרים החבילה עולה שבע עשרה	{ˈmi.nɪk|מיניק} שילם עשרים. החבילה {ʔo.ˈla|עולה} {ʃva.es.ˈʁe|שבע עשרה}.	toy store
+מיניק שילם עשרים החבילה עולה שמונה עשרה	{ˈmi.nɪk|מיניק} שילם עשרים. החבילה {ʔo.ˈla|עולה} {ʃmo.ne.es.ˈʁe|שמונה עשרה}.	toy store
+מיניק שילם עשרים החבילה עולה שש עשרה	{ˈmi.nɪk|מיניק} שילם עשרים. החבילה {ʔo.ˈla|עולה} {ʃeʃ.es.ˈʁe|שש עשרה}.	toy store
+מיניק שילם עשרים החבילה עולה תשע עשרה	{ˈmi.nɪk|מיניק} שילם עשרים. החבילה {ʔo.ˈla|עולה} {tʃa.es.ˈʁe|תשע עשרה}.	toy store
+מיץ	מיץ	word, magic lab word
 מיקרוגל	מיקרוגל	word
 מיקרוסקופ	מיקרוסקופ	word
 מיקרופון	מיקרופון	word
 מירוץ	מירוץ	word
 מכונאי	מכונאי	word
 מכונית	מכונית	word
+מכונית אחת	מכונית אחת	toy store
 מכונת כביסה	מכונת כביסה	word
 מכס	מכס	word
 מכסה	{miχˈse|מכסה}	word
 מכר	מַכָּר	word
 מכשיר אדים	מכשיר אדים	word
 מלבן	מַלְבֵּן	word
+מלון	מָלוֹן	magic lab word
 מלח	מַלָּח	word
-מלך	מֶלֶךְ	word, alphabet word
-מלכה	מלכה	word, alphabet word
-מלפפון	מלפפון	word
+מלך	מֶלֶךְ	word, alphabet word, magic lab word
+מלכה	מלכה	word, alphabet word, magic lab word
+מלפפון	מלפפון	word, magic lab word
 מנגו	מנגו	word
 מנגולד	מנגולד	word
 מנדרינה	מַנְדָּרִינָה	word
@@ -658,6 +1236,7 @@ kiwi	קיווי	word
 מסלול טיול	מסלול טיול	word
 מסעדה	מסעדה	word
 מספריים	מספריים	word
+מספרים	מִסְפָּרַיִם	magic lab word
 מסקנה	מסקנה	word
 מעבדה	{ma.ʔa.ba.ˈda|מעבדה}	word
 מעבר חציה	מעבר חציה	word
@@ -668,11 +1247,14 @@ kiwi	קיווי	word
 מעצב	מעצב	word
 מערב	מערב	word
 מפוחית	מפוחית	word
-מפתח	מפתח	word
+מפתח	מפתח	word, magic lab word
+מצאו את האות הגדולה שמתאימה לאות הקטנה	{mits.ˈʔu|מצאו} את האות הגדולה שמתאימה לָאוֹת הקטנה:	magic lab (English course)
+מצאו את האות הקטנה שמתאימה לאות הגדולה	{mits.ˈʔu|מצאו} את האות הקטנה שמתאימה לָאוֹת הגדולה:	magic lab (English course)
+מצאו את האות עם השווא	{mits.ˈʔu|מצאו} את האות עם {ha.ˈʃva|השווא}:	magic lab
 מצגת	מצגת	word
 מצוין	מצוין	encouragement
 מצטער	מצטער	word
-מצלמה	מצלמה	word
+מצלמה	מצלמה	word, magic lab word
 מצנח	מצנח	word
 מצפן	{matsˈpen|מצפן}	word
 מצרים	מצרים	word
@@ -692,10 +1274,10 @@ kiwi	קיווי	word
 מרכך שיער	מְרַכֵּךְ שֵׂעָר	word
 מרפסת	מרפסת	word
 מרץ	{meʁts|מרץ}	word
-מרק	מרק	word
+מרק	מרק	word, magic lab word
 מרק עוף	מרק עוף	word
 משאב	משאב	word
-משאית	משאית	word
+משאית	משאית	word, magic lab word
 משוב	משוב	word
 משולש	משולש	word
 משושה	{me.ʃu.ˈʃe|משושה}	word
@@ -726,22 +1308,26 @@ kiwi	קיווי	word
 נורווגיה	נורווגיה	word
 נורווגית	נורווגית	word
 נחמד	נחמד	word
-נחש	נחש	word
+נחש	נחש	word, magic lab word
 ניגוד	ניגוד	word
 ניסוי	ניסוי	word
 ניצחתם	ניצחתם	tic-tac-toe
+ניצחתם באתגר הקסמים הגדול עכשיו הקריאה היא הקסם שלכם	נִצַּחְתֶּם באתגר הקסמים הגדול! עכשיו הקריאה היא הקסם שלכם!	magic lab, end of a unit, magic lab (English course), end of a unit
 נכד	נכד	word
 נכון	נכון!	encouragement
-נמר	נמר	word, alphabet word
-נסיך	נסיך	word
+נמר	נמר	word, alphabet word, magic lab word
+נסיך	נסיך	word, magic lab word
 נסיכה	נסיכה	word
 נפלא	נפלא!	encouragement
+נקודה בצד ימין	נקודה בצד ימין:	magic lab
+נקודה בצד שמאל כמו ס	נקודה בצד שמאל, כמו סָמֶךְ:	magic lab
 נקטרינה	נַקְטָרִינָה	word
 נקניקייה	נקניקייה	word
+נר	נֵר	magic lab word
 נתונים	נתונים	word
 ס	סָמֶךְ	letter
-סבא	סבא	word
-סבון	סבון	word
+סבא	סבא	word, magic lab word
+סבון	סבון	word, magic lab word
 סברס	{ˈsabʁes|סברס}	word
 סבתא	סבתא	word
 סגול	סגול	word
@@ -750,7 +1336,7 @@ kiwi	קיווי	word
 סוכרייה	{su.kaʁ.ˈja|סוכרייה}	word
 סוכרייה על מקל	סוכרייה על מקל	word
 סוללה	{so.le.ˈla|סוללה}	word
-סוס	סוס	word, alphabet word
+סוס	סוס	word, alphabet word, magic lab word
 סוף שבוע	סוף שבוע	word
 סושי	סושי	word
 סיבה	סיבה	word
@@ -758,22 +1344,26 @@ kiwi	קיווי	word
 סיכום	סיכום	word
 סינית	סינית	word
 סיסמה	סיסמה	word
-סירה	סירה	word
-סל	סל	word
+סיר	סִיר	magic lab word
+סירה	סירה	word, magic lab word
+סירה אחת	סירה אחת	toy store
+סכריה	סֻכָּרִיָּה	magic lab word
+סל	סל	word, magic lab word
 סליל	{slil|סליל}	word
 סלק	סֶלֶק	word
 סן מרינו	סן מרינו	word
 סנדק	סנדק	word
 סנדקית	סנדקית	word
-ספה	סַפָּה	word
+ספה	סַפָּה	word, magic lab word
 ספטמבר	ספטמבר	word
-ספינה	ספינה	word
-ספר	סֵפֶר	word
+ספינה	ספינה	word, magic lab word
+ספר	סֵפֶר	word, magic lab word
 ספרד	ספרד	word
 ספרדית	ספרדית	word
 ספרנית	ספרנית	word
+ספרתם נכון	{sfaʁ.ˈtem|ספרתם} נכון!	toy store
 סקר דעות	סקר דעות	word
-סרגל	סרגל	word
+סרגל	סרגל	word, magic lab word
 סתיו	סתיו	word
 ע	עַיִן	letter
 עבר	עבר	word
@@ -781,37 +1371,69 @@ kiwi	קיווי	word
 עגבנייה	עגבנייה	word
 עדיפות	עדיפות	word
 עדכון	עדכון	word
-עוגה	עוגה	word
+עוגה	עוגה	word, magic lab word
+עוגיה	עוּגִיָּה	magic lab word
 עוגייה	עוגייה	word
 עולם	עולם	alphabet word
 עורך דין	עורך דין	word
-עז	{ʔez|עז}	word
-עט	עט	word
+עז	{ʔez|עז}	word, magic lab word
+עזרו למיניק להכין הזמנה	{ʔiz.ˈʁu|עזרו} {le.ˈmi.nɪk|למיניק} ⏸50→40 להכין הזמנה!	toy store
+עזרו למיניק למצוא את המילה שמתחילה בצליל	{ʔiz.ˈʁu|עזרו} {le.ˈmi.nɪk|למיניק} למצוא את המילה שמתחילה {ba.ˈtslil|בצליל}:	magic lab
+עט	עט	word, magic lab word
 עיגול	עיגול	word
 עיכוב	עיכוב	word
-עין	עין	word
+עין	עין	word, magic lab word
 עיפרון	עיפרון	word
 עיצוב	עיצוב	word
 עיר	עיר	word
 עיתונאית	עיתונאית	word
-עכבר	עכבר	word, alphabet word
+עכבר	עכבר	word, alphabet word, magic lab word
+עכשיו הקשיבו לצליל האחרון של המילה	עכשיו הַקְשִׁיבוּ לצליל האחרון של המילה.	magic lab (English course)
+עכשיו נסו לבד	עכשיו {na.ˈsu|נסו} לבד!	magic lab (English course), end of a unit
+עכשיו נערבב את כל הקסמים שלמדנו	עכשיו נערבב את כל הקסמים שלמדנו!	magic lab
+עכשיו קוראים לבד בלי צליל	עכשיו קוראים לבד, בלי צליל!	magic lab, end of a unit
+עכשיו קוראים מילים שלמות קראו את המילה ובחרו את התמונה	עכשיו קוראים מילים שלמות! {kiʁ.ˈʔu|קראו} את המילה {u.viχ.ˈʁu|ובחרו} את התמונה.	magic lab, magic lab (English course)
+עכשיו קוראים משפטים קראו את המשפט ובחרו את הציור שמתאים לו	עכשיו קוראים משפטים! {kiʁ.ˈʔu|קראו} את המשפט {u.viχ.ˈʁu|ובחרו} את הציור שמתאים לו.	magic lab, magic lab (English course)
+עכשיו תורכם	עכשיו תורכם!	magic lab, magic lab (English course)
 על	על	word
+עליתם לרמה 2	עֲלִיתֶם לרמה 2!	magic lab, end of a unit, magic lab (English course), end of a unit
+עליתם לרמה 3	עֲלִיתֶם לרמה 3!	magic lab, end of a unit, magic lab (English course), end of a unit
+עליתם לרמה 4	עֲלִיתֶם לרמה 4!	magic lab, end of a unit, magic lab (English course), end of a unit
+עליתם לרמה 5	עֲלִיתֶם לרמה 5!	magic lab, end of a unit, magic lab (English course), end of a unit
 עם כיוון השעון	עם {ki.ˈvun|כיוון} השעון	word
+עם נקודה	עם נקודה:	magic lab
 ענבים	ענבים	word
 ענבר	ענבר	word
-עץ	עץ	word, alphabet word
+עפרון	עִפָּרוֹן	magic lab word
+עץ	עץ	word, alphabet word, magic lab word
 עצוב	עצוב	word
 עצמאות	עצמאות	word
 ערב	ערב	word
 ערבית	ערבית	word
 עשירית	עשירית	word
 עשר	עשר	word
+עשר ועוד אחת זה אחת עשרה לא עשרים	{ˈʔe.seʁ|עשר} ועוד אחת זה {ʔa.χat.es.ˈʁe|אחת עשרה}, לא עשרים.	toy store
+עשר ועוד ארבע זה ארבע עשרה לא עשרים	{ˈʔe.seʁ|עשר} ועוד ארבע זה {ʔaʁ.ba.es.ˈʁe|ארבע עשרה}, לא עשרים.	toy store
+עשר ועוד חמש זה חמש עשרה לא עשרים	{ˈʔe.seʁ|עשר} ועוד חמש זה {χa.meʃ.es.ˈʁe|חמש עשרה}, לא עשרים.	toy store
+עשר ועוד שלוש זה שלוש עשרה לא עשרים	{ˈʔe.seʁ|עשר} ועוד שלוש זה {ʃloʃ.es.ˈʁe|שלוש עשרה}, לא עשרים.	toy store
+עשר ועוד שתיים זה שתים עשרה לא עשרים	{ˈʔe.seʁ|עשר} ועוד שתיים זה {ʃtejm.es.ˈʁe|שתים עשרה}, לא עשרים.	toy store
+עשר פחות חמש שווה חמש כל הכבוד	{ˈʔe.seʁ|עשר} פחות חמש שווה חמש. כל הכבוד!	toy store
+עשר פחות שבע שווה שלוש כל הכבוד	{ˈʔe.seʁ|עשר} פחות שבע שווה שלוש. כל הכבוד!	toy store
+עשר פחות שמונה שווה שתיים כל הכבוד	{ˈʔe.seʁ|עשר} פחות {ʃmo.ˈne|שמונה} שווה שתיים. כל הכבוד!	toy store
+עשר פחות שש שווה ארבע כל הכבוד	{ˈʔe.seʁ|עשר} פחות שש שווה ארבע. כל הכבוד!	toy store
+עשר פחות תשע שווה אחת כל הכבוד	{ˈʔe.seʁ|עשר} פחות תשע שווה אחת. כל הכבוד!	toy store
 עשרים	עשרים	word
+עשרים פחות חמש עשרה שווה חמש כל הכבוד	עשרים פחות {χa.meʃ.es.ˈʁe|חמש עשרה} שווה חמש. כל הכבוד!	toy store
+עשרים פחות עשר שווה עשר כל הכבוד	עשרים פחות {ˈʔe.seʁ|עשר} שווה {ˈʔe.seʁ|עשר}. כל הכבוד!	toy store
+עשרים פחות שבע עשרה שווה שלוש כל הכבוד	עשרים פחות {ʃva.es.ˈʁe|שבע עשרה} שווה שלוש. כל הכבוד!	toy store
+עשרים פחות שמונה עשרה שווה שתיים כל הכבוד	עשרים פחות {ʃmo.ne.es.ˈʁe|שמונה עשרה} שווה שתיים. כל הכבוד!	toy store
+עשרים פחות שש עשרה שווה ארבע כל הכבוד	עשרים פחות {ʃeʃ.es.ˈʁe|שש עשרה} שווה ארבע. כל הכבוד!	toy store
+עשרים פחות תשע עשרה שווה אחת כל הכבוד	עשרים פחות {tʃa.es.ˈʁe|תשע עשרה} שווה אחת. כל הכבוד!	toy store
 עשרת אלפים	עשרת אלפים	word
 עתיד	עתיד	word
-ף	פֵּא סוֹפִית	letter
-פ	פֵּא	letter
-פ' סופית	פֵּא סוֹפִית	letter
+ף	פֵּי סוֹפִית	letter
+פ	פֵּי	letter
+פ' סופית	פֵּי סוֹפִית	letter
 פאזל	פאזל	word
 פאנל סולארי	פאנל סולארי	word
 פארק	פארק	word
@@ -824,23 +1446,24 @@ kiwi	קיווי	word
 פח מחזור	פַּח מִחְזוּר	word
 פטל	פֶּטֶל	word
 פטרוזיליה	פטרוזיליה	word
+פטריה	פִּטְרִיָּה	magic lab word
 פטרייה	פטרייה	word
 פיה	{fe.ˈja|פיה}	word
 פיזיקאי	פיזיקאי	word
 פיטאיה	{pi.ˈta.ja|פיטאיה}	word
-פיל	פיל	word
+פיל	פיל	word, magic lab word
 פינלנד	פינלנד	word
-פיצה	{ˈpitsa|פיצה}	word
+פיצה	{ˈpitsa|פיצה}	word, magic lab word
 פיקסל	פיקסל	word
 פיראט	{piː.ˈʁat|פיראט}	word
 פירמידה	פירמידה	word
 פיתה	פיתה	word
 פלאפל	פלאפל	word
-פלפל	פלפל	word
+פלפל	פלפל	word, magic lab word
 פנס	פנס	word
 פנקייק	פנקייק	word
 פסולת	פסולת	word
-פסטה	פסטה	word
+פסטה	פסטה	word, magic lab word
 פסיכולוג	פסיכולוג	word
 פסקה	פִּסְקָה	word
 פעילות גופנית	פעילות גופנית	word
@@ -848,7 +1471,7 @@ kiwi	קיווי	word
 פציעה	פציעה	word
 פקק	פְּקָק	word
 פקק שעם	פְּקַק שַׁעַם	word
-פרה	פרה	word
+פרה	פרה	word, magic lab word
 פרויקט	פרויקט	word
 פרופיל	פרופיל	word
 פרטיות	פרטיות	word
@@ -862,7 +1485,7 @@ kiwi	קיווי	word
 צ'יפס	צִ'יפְּס	word
 צ'כיה	צ'כיה	word
 צאצא	צאצא	word
-צב	צב	word, alphabet word
+צב	צב	word, alphabet word, magic lab word
 צבעי שעווה	צִבְעֵי {ʃa.ʔa.ˈva|שעווה}	word
 צהוב	צהוב	word
 צהריים	צהריים	word
@@ -870,26 +1493,79 @@ kiwi	קיווי	word
 ציאן	צִיאָן	word
 ציטוט	ציטוט	word
 ציפור	ציפור	word
-צלחת	צלחת	word
+צלחת	צלחת	word, magic lab word
 צלם	צלם	word
 צנון	{tsnon|צנון}	word
 צעצוע	צעצוע	word
 צפון	צפון	word
 צפון מזרח	צפון-מזרח	word
 צפון מערב	צפון-מערב	word
-צפרדע	צפרדע	word
+צפור	צִפּוֹר	magic lab word
+צפרדע	צפרדע	word, magic lab word
+צריך ארבע בובות	צריך ארבע בובות.	toy store
+צריך ארבע מכוניות	צריך ארבע מכוניות.	toy store
+צריך ארבע סירות	צריך ארבע סירות.	toy store
+צריך ארבע קוביות	צריך ארבע קוביות.	toy store
+צריך ארבע רכבות	צריך ארבע רכבות.	toy store
+צריך ארבעה ברווזים	צריך ארבעה ברווזים.	toy store
+צריך ארבעה דובים	צריך ארבעה דובים.	toy store
+צריך ארבעה כדורים	צריך ארבעה כדורים.	toy store
+צריך ארבעה רובוטים	צריך ארבעה רובוטים.	toy store
+צריך ארבעה תופים	צריך ארבעה {tu.ˈpim|תופים}.	toy store
+צריך בובה אחת	צריך בובה אחת.	toy store
+צריך ברווז אחד	צריך ברווז אחד.	toy store
+צריך דובי אחד	צריך {ˈdu.bi|דובי} אחד.	toy store
+צריך חמישה ברווזים	צריך חמישה ברווזים.	toy store
+צריך חמישה דובים	צריך חמישה דובים.	toy store
+צריך חמישה כדורים	צריך חמישה כדורים.	toy store
+צריך חמישה רובוטים	צריך חמישה רובוטים.	toy store
+צריך חמישה תופים	צריך חמישה {tu.ˈpim|תופים}.	toy store
+צריך חמש בובות	צריך חמש בובות.	toy store
+צריך חמש מכוניות	צריך חמש מכוניות.	toy store
+צריך חמש סירות	צריך חמש סירות.	toy store
+צריך חמש קוביות	צריך חמש קוביות.	toy store
+צריך חמש רכבות	צריך חמש רכבות.	toy store
+צריך כדור אחד	צריך כדור אחד.	toy store
+צריך מכונית אחת	צריך מכונית אחת.	toy store
+צריך סירה אחת	צריך סירה אחת.	toy store
+צריך קובייה אחת	צריך קובייה אחת.	toy store
+צריך רובוט אחד	צריך רובוט אחד.	toy store
+צריך רכבת אחת	צריך רכבת אחת.	toy store
+צריך שלוש בובות	צריך שלוש בובות.	toy store
+צריך שלוש מכוניות	צריך שלוש מכוניות.	toy store
+צריך שלוש סירות	צריך שלוש סירות.	toy store
+צריך שלוש קוביות	צריך שלוש קוביות.	toy store
+צריך שלוש רכבות	צריך שלוש רכבות.	toy store
+צריך שלושה ברווזים	צריך שלושה ברווזים.	toy store
+צריך שלושה דובים	צריך שלושה דובים.	toy store
+צריך שלושה כדורים	צריך שלושה כדורים.	toy store
+צריך שלושה רובוטים	צריך שלושה רובוטים.	toy store
+צריך שלושה תופים	צריך שלושה {tu.ˈpim|תופים}.	toy store
+צריך שני ברווזים	צריך שני ברווזים.	toy store
+צריך שני דובים	צריך שני דובים.	toy store
+צריך שני כדורים	צריך שני כדורים.	toy store
+צריך שני רובוטים	צריך שני רובוטים.	toy store
+צריך שני תופים	צריך שני {tu.ˈpim|תופים}.	toy store
+צריך שתי בובות	צריך שתי בובות.	toy store
+צריך שתי מכוניות	צריך שתי מכוניות.	toy store
+צריך שתי סירות	צריך שתי סירות.	toy store
+צריך שתי קוביות	צריך שתי קוביות.	toy store
+צריך שתי רכבות	צריך שתי רכבות.	toy store
+צריך תוף אחד	צריך תוף אחד.	toy store
 צרפתית	צרפתית	word
 ק	קוּף	letter
+קביה	קֻבִּיָּה	magic lab word
 קדימה	קדימה	word
 קהילה	קהילה	word
 קו	קו	word
 קובייה	קובייה	word
+קובייה אחת	קובייה אחת	toy store
 קולרבי	קולרבי	word
 קומפוסט	קומפוסט	word
 קומקוואט תפוז סיני	קומקוואט (תפוז סיני)	word
 קונסולת משחקים	קונסולת משחקים	word
-קוסם	קוסם	word
-קוף	קוף	word
+קוסם	קוסם	word, magic lab word
+קוף	קוף	word, magic lab word
 קופאי	{ku.pa.ˈʔi|קופאי}	word
 קופסת אוכל	קופסת אוכל	word
 קוקוס	קוקוס	word
@@ -897,6 +1573,7 @@ kiwi	קיווי	word
 קטר	קטר	word
 קטשופ	קטשופ	word
 קיווי	קיווי	word
+קיוי	{ˈki.wi|קיוי}	magic lab word
 קייל	קֵייל	word
 קיץ	קיץ	word
 קיש	קיש	word
@@ -905,13 +1582,16 @@ kiwi	קיווי	word
 קליבר	קליבר	word
 קליידוסקופ	{klej.dos.ˈkop|קליידוסקופ}	word
 קלמנטינה	קלמנטינה	word
-קנגורו	{ken.gu.ˈʁuː|קנגורו}	word, alphabet word
-קסדה	קסדה	word
+קנגורו	{ken.gu.ˈʁuː|קנגורו}	word, alphabet word, magic lab word
+קסדה	קסדה	word, magic lab word
 קסדייה	{kesaˈdija|קסדייה}	word
 קסילופון	{ksi.lo.ˈfon|קסילופון}	word
 קסם	קסם	word
 קפריסין	קפריסין	word
 קצב	קַצָּב	word
+קראו את החלקים אחד אחרי השני ובחרו את התמונה	{kiʁ.ˈʔu|קראו} את החלקים אחד אחרי השני {u.viχ.ˈʁu|ובחרו} את התמונה:	magic lab
+קראו את הצלילים יחד איזו תמונה זו	{kiʁ.ˈʔu|קראו} את הצלילים יחד. איזו תמונה זו?	magic lab (English course)
+קראו בעצמכם איזו מילה מתחילה בצליל הזה	{kiʁ.ˈʔu|קראו} בעצמכם: איזו מילה מתחילה {ba.ˈtslil|בצליל} הזה?	magic lab
 קרוב	קרוב	word
 קרוב משפחה	{kʁov|קרוב} מִשְׁפָּחָה	word
 קרם הגנה	קרם הגנה	word
@@ -922,18 +1602,20 @@ kiwi	קיווי	word
 ראיה	ראיה	word
 ראיון	ראיון	word
 ראש	ראש	word
+רבה	רִבָּה	magic lab word
 רביולי	רביולי	word
 רבע	רבע	word
 רגוע	רגוע	word
-רגל	רגל	word
+רגל	רגל	word, magic lab word
 רגש	רגש	word
-רדיו	רדיו	word
+רדיו	רדיו	word, magic lab word
 רואה חשבון	רואה חשבון	word
-רובוט	רובוט	word
+רובוט	רובוט	word, magic lab word
+רובוט אחד	רובוט אחד	toy store
 רומניה	רומניה	word
 רוסיה	רוסיה	word
 רוסית	רוסית	word
-רופא	רופא	word
+רופא	רופא	word, magic lab word
 רופא שיניים	רופא שיניים	word
 רוקח	רוקח	word
 רחוק	רחוק	word
@@ -941,20 +1623,33 @@ kiwi	קיווי	word
 ריבה	ריבה	word
 ריבוע	ריבוע	word
 רימון	רימון	word
-רכבת	רכבת	word, alphabet word
-רמזור	רמזור	word
+רכבת	רכבת	word, alphabet word, magic lab word
+רכבת אחת	רכבת אחת	toy store
+רמון	רִמּוֹן	magic lab word
+רמזור	רמזור	word, magic lab word
 רמקול	רמקול	word
 רציף	רציף	word
+רק הצעצועים שבהזמנה נכנסים לסל	רק הצעצועים שבהזמנה נכנסים {laa.ˈsaal|לסל}.	toy store
 רקדנית	רקדנית	word
 רשות	רֶשׁוּת	word
 רשימת בדיקה	רשימת בדיקה	word
 רשימת מרכיבים	רשימת מרכיבים	word
 רשת	רשת	word
-ש	שִׁין	letter
+ש	{ʃin|שין}	letter
 שאלוט	{ʃaˈlot|שאלוט}	word
 שבוע	שָׁבוּעַ	word
-שבלול	שבלול	alphabet word
+שבלול	שבלול	alphabet word, magic lab word
 שבע	שבע	word
+שבע ועוד אחת זה שמונה לא עשר	שבע ועוד אחת זה {ʃmo.ˈne|שמונה}, לא {ˈʔe.seʁ|עשר}.	toy store
+שבע ועוד ארבע זה אחת עשרה לא עשר	שבע ועוד ארבע זה {ʔa.χat.es.ˈʁe|אחת עשרה}, לא {ˈʔe.seʁ|עשר}.	toy store
+שבע ועוד חמש זה שתים עשרה לא עשר	שבע ועוד חמש זה {ʃtejm.es.ˈʁe|שתים עשרה}, לא {ˈʔe.seʁ|עשר}.	toy store
+שבע ועוד עשר זה שבע עשרה לא עשר	שבע ועוד {ˈʔe.seʁ|עשר} זה {ʃva.es.ˈʁe|שבע עשרה}, לא {ˈʔe.seʁ|עשר}.	toy store
+שבע ועוד שתיים זה תשע לא עשר	שבע ועוד שתיים זה תשע, לא {ˈʔe.seʁ|עשר}.	toy store
+שבע עשרה ועוד אחת זה שמונה עשרה לא עשרים	{ʃva.es.ˈʁe|שבע עשרה} ועוד אחת זה {ʃmo.ne.es.ˈʁe|שמונה עשרה}, לא עשרים.	toy store
+שבע עשרה ועוד ארבע זה עשרים ואחת לא עשרים	{ʃva.es.ˈʁe|שבע עשרה} ועוד ארבע זה עשרים ואחת, לא עשרים.	toy store
+שבע עשרה ועוד חמש זה עשרים ושתיים לא עשרים	{ʃva.es.ˈʁe|שבע עשרה} ועוד חמש זה עשרים ושתיים, לא עשרים.	toy store
+שבע עשרה ועוד עשר זה עשרים ושבע לא עשרים	{ʃva.es.ˈʁe|שבע עשרה} ועוד {ˈʔe.seʁ|עשר} זה עשרים ושבע, לא עשרים.	toy store
+שבע עשרה ועוד שתיים זה תשע עשרה לא עשרים	{ʃva.es.ˈʁe|שבע עשרה} ועוד שתיים זה {tʃa.es.ˈʁe|תשע עשרה}, לא עשרים.	toy store
 שבעה עשר	{ʃivˈʔa ʔaˈsaʁ|שבעה עשר}	word
 שבעים	שבעים	word
 שבת	שבת	word
@@ -964,25 +1659,26 @@ kiwi	קיווי	word
 שוודיה	שוודיה	word
 שוויון	שוויון	tic-tac-toe
 שוויץ	שוויץ	word
-שוטר	שוטר	word
+שוטר	שוטר	word, magic lab word
 שולחן	שולחן	word
 שולחן כתיבה	שולחן כתיבה	word
-שום	שום	word
+שום	שום	word, magic lab word
 שומר	שומר	word
-שועל	שועל	word
-שופט	שופט	word
-שוקולד	שוקולד	word
+שועל	שועל	word, magic lab word
+שופט	שופט	word, magic lab word
+שוקולד	שוקולד	word, magic lab word
 שורש פטרוזיליה	שורש פטרוזיליה	word
 שושנת רוחות	שושנת רוחות	word
 שזיף	שזיף	word
 שחור	שחור	word
-שחקן	שחקן	word
-שטיח	שטיח	word
+שחקן	שחקן	word, magic lab word
+שטיח	שטיח	word, magic lab word
 שיחה	שיחה	word
 שיחה מעמיקה	שיחה מעמיקה	word
 שיחת וידאו	שיחת וידאו	word
 שיטפון	שיטפון	word
 שימור	שימור	word
+שיר	שִׁיר	magic lab word
 שירות	שירות	word
 שישה עשר	שִׁשָּׁה עָשָׂר	word
 שישים	שישים	word
@@ -990,27 +1686,53 @@ kiwi	קיווי	word
 שכן	שָׁכֵן	word
 שלום	שלום	word
 שלוש	שלוש	word
+שלוש בובות	שלוש בובות	toy store
 שלוש מאות	{ʃloʃ meˈʔot|שלוש מאות}	word
+שלוש מכוניות	שלוש מכוניות	toy store
+שלוש סירות	שלוש סירות	toy store
+שלוש קוביות	שלוש קוביות	toy store
+שלוש רכבות	שלוש רכבות	toy store
+שלושה ברווזים	שלושה ברווזים	toy store
+שלושה דובים	שלושה דובים	toy store
+שלושה כדורים	שלושה כדורים	toy store
 שלושה עשר	שְׁלוֹשָׁה עָשָׂר	word
+שלושה רובוטים	שלושה רובוטים	toy store
+שלושה תופים	שלושה {tu.ˈpim|תופים}	toy store
 שלושים	שלושים	word
+שלחן	שֻׁלְחָן	magic lab word
 שלט	שֶׁלֶט	word
 שלט רחוק	שַׁלָּט רָחוֹק	word
 שליש	שליש	word
 שמאלה	שמאלה	word
 שמונה	שמונה	word
+שמונה ועוד אחת זה תשע לא עשר	{ʃmo.ˈne|שמונה} ועוד אחת זה תשע, לא {ˈʔe.seʁ|עשר}.	toy store
+שמונה ועוד ארבע זה שתים עשרה לא עשר	{ʃmo.ˈne|שמונה} ועוד ארבע זה {ʃtejm.es.ˈʁe|שתים עשרה}, לא {ˈʔe.seʁ|עשר}.	toy store
+שמונה ועוד חמש זה שלוש עשרה לא עשר	{ʃmo.ˈne|שמונה} ועוד חמש זה {ʃloʃ.es.ˈʁe|שלוש עשרה}, לא {ˈʔe.seʁ|עשר}.	toy store
+שמונה ועוד עשר זה שמונה עשרה לא עשר	{ʃmo.ˈne|שמונה} ועוד {ˈʔe.seʁ|עשר} זה {ʃmo.ne.es.ˈʁe|שמונה עשרה}, לא {ˈʔe.seʁ|עשר}.	toy store
+שמונה ועוד שלוש זה אחת עשרה לא עשר	{ʃmo.ˈne|שמונה} ועוד שלוש זה {ʔa.χat.es.ˈʁe|אחת עשרה}, לא {ˈʔe.seʁ|עשר}.	toy store
 שמונה עשר	שְׁמוֹנָה עָשָׂר	word
+שמונה עשרה ועוד אחת זה תשע עשרה לא עשרים	{ʃmo.ne.es.ˈʁe|שמונה עשרה} ועוד אחת זה {tʃa.es.ˈʁe|תשע עשרה}, לא עשרים.	toy store
+שמונה עשרה ועוד ארבע זה עשרים ושתיים לא עשרים	{ʃmo.ne.es.ˈʁe|שמונה עשרה} ועוד ארבע זה עשרים ושתיים, לא עשרים.	toy store
+שמונה עשרה ועוד חמש זה עשרים ושלוש לא עשרים	{ʃmo.ne.es.ˈʁe|שמונה עשרה} ועוד חמש זה עשרים ושלוש, לא עשרים.	toy store
+שמונה עשרה ועוד עשר זה עשרים ושמונה לא עשרים	{ʃmo.ne.es.ˈʁe|שמונה עשרה} ועוד {ˈʔe.seʁ|עשר} זה עשרים ושמונה, לא עשרים.	toy store
+שמונה עשרה ועוד שלוש זה עשרים ואחת לא עשרים	{ʃmo.ne.es.ˈʁe|שמונה עשרה} ועוד שלוש זה עשרים ואחת, לא עשרים.	toy store
 שמונים	שמונים	word
-שמח	שמח	word
-שמיכה	שמיכה	word
+שמח	שמח	word, magic lab word
+שמיכה	שמיכה	word, magic lab word
 שמיר	שמיר	word
-שמש	שמש	word
+שמש	שמש	word, magic lab word
 שנה	שנה	word
 שנהב	שנהב	word
+שני ברווזים	שני ברווזים	toy store
+שני דובים	שני דובים	toy store
+שני כדורים	שני כדורים	toy store
+שני רובוטים	שני רובוטים	toy store
+שני תופים	שני {tu.ˈpim|תופים}	toy store
 שנייה	שנייה	word
 שניים עשר	{ʃnejm ʔaˈsaʁ|שניים עשר}	word
 שסק	{ˈʃesek|שסק}	word
 שעה	שעה	word
-שעון	שעון	word, alphabet word
+שעון	שעון	word, alphabet word, magic lab word
 שעון חכם	שעון חכם	word
 שעועית	שעועית	word
 שעת השינה	שעת השינה	word
@@ -1019,6 +1741,22 @@ kiwi	קיווי	word
 שריון	שריון	word
 שרפת יער	שְׂרֵפַת יַעַר	word
 שש	שש	word
+שש ועוד אחת זה שבע לא עשר	שש ועוד אחת זה שבע, לא {ˈʔe.seʁ|עשר}.	toy store
+שש ועוד חמש זה אחת עשרה לא עשר	שש ועוד חמש זה {ʔa.χat.es.ˈʁe|אחת עשרה}, לא {ˈʔe.seʁ|עשר}.	toy store
+שש ועוד עשר זה שש עשרה לא עשר	שש ועוד {ˈʔe.seʁ|עשר} זה {ʃeʃ.es.ˈʁe|שש עשרה}, לא {ˈʔe.seʁ|עשר}.	toy store
+שש ועוד שלוש זה תשע לא עשר	שש ועוד שלוש זה תשע, לא {ˈʔe.seʁ|עשר}.	toy store
+שש ועוד שתיים זה שמונה לא עשר	שש ועוד שתיים זה {ʃmo.ˈne|שמונה}, לא {ˈʔe.seʁ|עשר}.	toy store
+שש עשרה ועוד אחת זה שבע עשרה לא עשרים	{ʃeʃ.es.ˈʁe|שש עשרה} ועוד אחת זה {ʃva.es.ˈʁe|שבע עשרה}, לא עשרים.	toy store
+שש עשרה ועוד חמש זה עשרים ואחת לא עשרים	{ʃeʃ.es.ˈʁe|שש עשרה} ועוד חמש זה עשרים ואחת, לא עשרים.	toy store
+שש עשרה ועוד עשר זה עשרים ושש לא עשרים	{ʃeʃ.es.ˈʁe|שש עשרה} ועוד {ˈʔe.seʁ|עשר} זה עשרים ושש, לא עשרים.	toy store
+שש עשרה ועוד שלוש זה תשע עשרה לא עשרים	{ʃeʃ.es.ˈʁe|שש עשרה} ועוד שלוש זה {tʃa.es.ˈʁe|תשע עשרה}, לא עשרים.	toy store
+שש עשרה ועוד שתיים זה שמונה עשרה לא עשרים	{ʃeʃ.es.ˈʁe|שש עשרה} ועוד שתיים זה {ʃmo.ne.es.ˈʁe|שמונה עשרה}, לא עשרים.	toy store
+שתי בובות	שתי בובות	toy store
+שתי מכוניות	שתי מכוניות	toy store
+שתי סירות	שתי סירות	toy store
+שתי קוביות	שתי קוביות	toy store
+שתי רכבות	שתי רכבות	toy store
+שתי תנועות יכולות לעבוד יחד כצוות ולעשות צליל אחד	שתי תנועות יכולות לעבוד יחד כצוות ולעשות צליל אחד.	magic lab (English course)
 שתייה מספקת	שתייה מספקת	word
 שתיים	שתיים	word
 ת	{tav|תָּיו}	letter
@@ -1028,37 +1766,38 @@ kiwi	קיווי	word
 תגובה	תגובה	word
 תווית	תווית	word
 תוכנית	{toχˈnit|תוכנית}	word
-תוף	תוף	word
+תוף	תוף	word, magic lab word
+תוף אחד	תוף אחד	toy store
 תוצאה	תוצאה	word
 תוצאה שווה	תוצאה שווה	tic-tac-toe
 תוצאת חיפוש	תוצאת חיפוש	word
 תוצאת ניסוי	תוצאת ניסוי	word
 תור	תור	word
-תות	{tut|תות}	word, alphabet word
+תות	{tut|תות}	word, alphabet word, magic lab word
 תזונה	תזונה	word
 תזכורת	תזכורת	word
 תזמורת	תזמורת	word
 תחבושת	תחבושת	word
 תחנת מיחזור	תחנת מיחזור	word
 תחפושת	תחפושת	word
-תינוק	תינוק	word
+תינוק	תינוק	word, magic lab word
 תינוקת	תינוקת	word
-תיק	תיק	word
+תיק	תיק	word, magic lab word
 תיק גב	תיק גב	word
 תיקו	{ˈtejku|תיקו!}	tic-tac-toe
 תיקייה	תיקייה	word
-תירס	תירס	word
+תירס	תירס	word, magic lab word
 תכלת	תכלת	word
 תכנות	תכנות	word
 תלמיד	תלמיד	word
 תמרהינדי	{tamaʁˈhindi|תמרהינדי}	word
 תמרים	תמרים	word
 תמשיכו ככה	תמשיכו ככה!	encouragement
-תנור	תנור	word
-תנין	תנין	word
+תנור	תנור	word, magic lab word
+תנין	תנין	word, magic lab word
 תסמינים	תסמינים	word
-תפוז	תפוז	word
-תפוח	תפוח	word
+תפוז	תפוז	word, magic lab word
+תפוח	תפוח	word, magic lab word
 תפוח אדמה	תפוח אדמה	word
 תצפית	תצפית	word
 תקציב	תקציב	word
@@ -1066,7 +1805,18 @@ kiwi	קיווי	word
 תרופה	תרופה	word
 תרמוסטט	{teʁmosˈtat|תרמוסטט}	word
 תרנגולת	{taʁ.ne.ˈgoː.let|תרנגולת}	word
+תרנגלת	תַּרְנְגֹלֶת	magic lab word
 תשובה נכונה	{tʃu.ˈvaː|תשובה} נְכוֹנָה!	encouragement
 תשע	תשע	word
+תשע ועוד ארבע זה שלוש עשרה לא עשר	תשע ועוד ארבע זה {ʃloʃ.es.ˈʁe|שלוש עשרה}, לא {ˈʔe.seʁ|עשר}.	toy store
+תשע ועוד חמש זה ארבע עשרה לא עשר	תשע ועוד חמש זה {ʔaʁ.ba.es.ˈʁe|ארבע עשרה}, לא {ˈʔe.seʁ|עשר}.	toy store
+תשע ועוד עשר זה תשע עשרה לא עשר	תשע ועוד {ˈʔe.seʁ|עשר} זה {tʃa.es.ˈʁe|תשע עשרה}, לא {ˈʔe.seʁ|עשר}.	toy store
+תשע ועוד שלוש זה שתים עשרה לא עשר	תשע ועוד שלוש זה {ʃtejm.es.ˈʁe|שתים עשרה}, לא {ˈʔe.seʁ|עשר}.	toy store
+תשע ועוד שתיים זה אחת עשרה לא עשר	תשע ועוד שתיים זה {ʔa.χat.es.ˈʁe|אחת עשרה}, לא {ˈʔe.seʁ|עשר}.	toy store
+תשע עשרה ועוד ארבע זה עשרים ושלוש לא עשרים	{tʃa.es.ˈʁe|תשע עשרה} ועוד ארבע זה עשרים ושלוש, לא עשרים.	toy store
+תשע עשרה ועוד חמש זה עשרים וארבע לא עשרים	{tʃa.es.ˈʁe|תשע עשרה} ועוד חמש זה עשרים וארבע, לא עשרים.	toy store
+תשע עשרה ועוד עשר זה עשרים ותשע לא עשרים	{tʃa.es.ˈʁe|תשע עשרה} ועוד {ˈʔe.seʁ|עשר} זה עשרים ותשע, לא עשרים.	toy store
+תשע עשרה ועוד שלוש זה עשרים ושתיים לא עשרים	{tʃa.es.ˈʁe|תשע עשרה} ועוד שלוש זה עשרים ושתיים, לא עשרים.	toy store
+תשע עשרה ועוד שתיים זה עשרים ואחת לא עשרים	{tʃa.es.ˈʁe|תשע עשרה} ועוד שתיים זה עשרים ואחת, לא עשרים.	toy store
 תשעה עשר	{tiʃˈʔa ʔaˈsaʁ|תשעה עשר}	word
 תשעים	תשעים	word

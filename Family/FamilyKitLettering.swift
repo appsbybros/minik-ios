@@ -1,3 +1,4 @@
+import CoreText
 import SwiftUI
 import UIKit
 
@@ -54,6 +55,97 @@ extension FamilyKit {
         /// choice, set once before the first screen: Spud uses 0 (its reviewer saw every label sitting low).
         static var opticalOffset: CGFloat = 3
 
+        /// Android Spud's own `FamilyButtonAlignment` (3ef1ec6, owner 2026-12-18: the pause dialog's labels looked
+        /// uneven): an app-level choice, nil in every app but Spud. When set, a label is centred on its letters' bodies:
+        /// Latin labels between the capital height and the baseline, other scripts on the rows holding at least
+        /// `bodyShare` of the fullest row's ink (not one tall or hanging stroke). A text layout does not carry its
+        /// string, so the closure says whether the app's labels are in Latin letters (its language).
+        static var latinLabels: (@MainActor () -> Bool)?
+        /// Android `BODY_SHARE`.
+        static let bodyShare: CGFloat = 0.35
+
+        /// Spud (2026-12-19): sample words in the app's language, for labels not in Latin letters; nil in every other
+        /// app. On iOS the mask of a label's own shaped lines (below) left Spud's Hebrew and Arabic labels where they lay,
+        /// 2 to 3 points below their faces (Run Check 50442924141), so their bodies come from these words instead: drawn
+        /// once with Core Text in the bold system font, by Android's rule (the rows holding at least `bodyShare` of the
+        /// fullest row's ink), as shares of the line's ascent above and below the baseline (`sampleRows`).
+        static var bodySample: (@MainActor () -> String?)?
+
+        /// The system font's capital height as a share of its ascent (Android measures "H" with the label's paint).
+        private static let capitalShare: CGFloat = {
+            let font = UIFont.systemFont(ofSize: 100, weight: .bold)
+            return font.ascender > 0 ? font.capHeight / font.ascender : 0.72
+        }()
+
+        /// Android `latinOnly` → `(baseline + capital.top + lastBaseline) / 2`: from the first line's capital height to
+        /// the last line's baseline.
+        static func capitalRows(_ layout: Text.Layout) -> ClosedRange<CGFloat>? {
+            guard let first = layout.first, let last = layout.last else { return nil }
+            let top = first.typographicBounds.origin.y - first.typographicBounds.ascent * capitalShare
+            let bottom = last.typographicBounds.origin.y
+            return top <= bottom ? top...bottom : nil
+        }
+
+        /// The bodies of each sample's letters: how far above the baseline they start and how far below it they end,
+        /// as shares of the line's ascent.
+        private static var sampleBodies: [String: (above: CGFloat, below: CGFloat)] = [:]
+
+        /// `bodySample`'s letter bodies placed on the label's lines: from `above` times the first line's ascent over its
+        /// baseline to `below` times the last line's ascent under its baseline (a line's ascent includes the fallback
+        /// font that draws the script, as the sample's does).
+        static func sampleRows(_ layout: Text.Layout, sample: String) -> ClosedRange<CGFloat>? {
+            guard let first = layout.first, let last = layout.last, let body = sampleBody(sample) else { return nil }
+            let top = first.typographicBounds.origin.y - first.typographicBounds.ascent * body.above
+            let bottom = last.typographicBounds.origin.y + last.typographicBounds.ascent * body.below
+            return top <= bottom ? top...bottom : nil
+        }
+
+        /// Android's body rule on the sample drawn at 100 points with Core Text: the rows holding at least `bodyShare`
+        /// of the fullest row's ink (coverage at least 16 of 255).
+        static func sampleBody(_ sample: String) -> (above: CGFloat, below: CGFloat)? {
+            if let known = sampleBodies[sample] { return known }
+            let font = UIFont.systemFont(ofSize: 100, weight: .bold)
+            let attributes: [NSAttributedString.Key: Any] = [.font: font, NSAttributedString.Key(kCTForegroundColorFromContextAttributeName as String): true]
+            let line = CTLineCreateWithAttributedString(NSAttributedString(string: sample, attributes: attributes) as CFAttributedString)
+            var ascent: CGFloat = 0, descent: CGFloat = 0, leading: CGFloat = 0
+            let width = CGFloat(CTLineGetTypographicBounds(line, &ascent, &descent, &leading))
+            if ascent <= 0 || width <= 0 { return nil }
+            // Room for marks outside the line box.
+            let pad: CGFloat = 100
+            let w = Int((width + 2 * pad).rounded(.up)), h = Int((ascent + descent + 2 * pad).rounded(.up))
+            if w > 8192 { return nil }
+            var pixels = [UInt8](repeating: 0, count: w * h)
+            let drawn: Bool = pixels.withUnsafeMutableBytes { buffer in
+                guard let context = CGContext(data: buffer.baseAddress, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w,
+                                              space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return false }
+                // White letters on black; the baseline `pad + descent` above the bitmap's bottom.
+                context.setFillColor(gray: 1, alpha: 1)
+                context.textPosition = CGPoint(x: pad, y: pad + descent)
+                CTLineDraw(line, context)
+                return true
+            }
+            if !drawn { return nil }
+            // A bitmap context's first row is its top, so the baseline is `h - pad - descent` rows down.
+            var counts = [Int](repeating: 0, count: h)
+            var most = 0
+            for y in 0..<h {
+                var n = 0
+                for x in 0..<w where pixels[y * w + x] >= 16 { n += 1 }
+                counts[y] = n
+                most = max(most, n)
+            }
+            if most == 0 { return nil }
+            var first = -1, last = -1
+            for y in 0..<h where CGFloat(counts[y]) >= CGFloat(most) * bodyShare {
+                if first < 0 { first = y }
+                last = y
+            }
+            let baseline = CGFloat(h) - pad - descent
+            let body = (above: (baseline - CGFloat(first)) / ascent, below: (CGFloat(last + 1) - baseline) / ascent)
+            sampleBodies[sample] = body
+            return body
+        }
+
         /// Where the middle of the ink belongs in a raised button of this size (not a panel).
         static func target(size: CGSize, cornerRadius: CGFloat, pressed: Bool, pixel: CGFloat) -> CGFloat? {
             let face = fullRaisedFace
@@ -66,6 +158,9 @@ extension FamilyKit {
         /// Android `measureInkMiddle`: draws the layout's lines into a mask and returns the first and last
         /// rows holding ink (alpha at least 16 of 255), in the layout's coordinates; nil without ink.
         static func inkRows(_ layout: Text.Layout, scale: CGFloat) -> ClosedRange<CGFloat>? {
+            let bodies = latinLabels != nil
+            if latinLabels?() == true { return capitalRows(layout) }
+            if let sample = bodySample?(), !sample.isEmpty { return sampleRows(layout, sample: sample) }
             var bounds = CGRect.null
             for line in layout {
                 bounds = bounds.union(line.typographicBounds.rect)
@@ -101,16 +196,38 @@ extension FamilyKit {
             }
             if !drawn { return nil }
             var first = -1, last = -1
-            for y in 0..<height {
-                let row = y * bytesPerRow
-                var x = 3
-                while x < bytesPerRow {
-                    if pixels[row + x] >= 16 {
-                        if first < 0 { first = y }
-                        last = y
-                        break
+            if bodies {
+                // The letters' bodies: rows with at least `bodyShare` of the fullest row's ink.
+                var counts = [Int](repeating: 0, count: height)
+                var most = 0
+                for y in 0..<height {
+                    let row = y * bytesPerRow
+                    var n = 0
+                    var x = 3
+                    while x < bytesPerRow {
+                        if pixels[row + x] >= 16 { n += 1 }
+                        x += 4
                     }
-                    x += 4
+                    counts[y] = n
+                    most = max(most, n)
+                }
+                if most == 0 { return nil }
+                for y in 0..<height where CGFloat(counts[y]) >= CGFloat(most) * bodyShare {
+                    if first < 0 { first = y }
+                    last = y
+                }
+            } else {
+                for y in 0..<height {
+                    let row = y * bytesPerRow
+                    var x = 3
+                    while x < bytesPerRow {
+                        if pixels[row + x] >= 16 {
+                            if first < 0 { first = y }
+                            last = y
+                            break
+                        }
+                        x += 4
+                    }
                 }
             }
             if first < 0 { return nil }

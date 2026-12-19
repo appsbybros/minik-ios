@@ -639,10 +639,14 @@ final class AndroidKitWidgetsTests: XCTestCase {
         AndroidKitTestLoop.advance(millis: 40)
         XCTAssertEqual(recorder.selected, [1])
         XCTAssertEqual(recorder.ids, [1])
-        // setSelection(position, false) with the listener set: an immediate layout, a posted report.
+        // setSelection(position, false) with the listener set: an immediate layout, a posted report. Spinner.layout
+        // calls invalidate() before checkSelectionChanged posts the SelectionNotifier, so the window's traversal
+        // barrier holds the report until the next frame's traversal.
         spinner.setSelection(0, false)
         XCTAssertEqual(recorder.selected, [1])
         AndroidKitTestLoop.runDueMessages()
+        XCTAssertEqual(recorder.selected, [1])
+        AndroidKitTestLoop.advance(millis: 40)
         XCTAssertEqual(recorder.selected, [1, 0])
         root.dispose()
         _ = window

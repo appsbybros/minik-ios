@@ -84,6 +84,9 @@ struct BuildView: View {
     @State private var feedbackStartedAt = Date()
     @State private var wordCompletionID = UUID()
     @State private var feedbackBonusRun = 0
+    /// Whether the finished word had words said for it (the app-language clue): with the parents'
+    /// encouragement off the next word waits for them (LanguageRightAnswerPause).
+    @State private var wordCompletionSaysWords = false
     @State private var successAsset = MinikVisualAsset.success
     @State private var successDirection: Double = 1
     @Environment(\.languageWordBonusRun) private var bonusRun
@@ -119,8 +122,17 @@ struct BuildView: View {
         .task(id: AdvanceTaskKey(challenge: automaticAdvanceChallengeID, active: scenePhase == .active)) {
             guard scenePhase == .active, let challengeID = automaticAdvanceChallengeID else { return }
             do {
-                try await Task.sleep(nanoseconds: 800_000_000)
-                if isLanguageBuild { await speechPlayer.waitUntilFinished() }
+                if isLanguageBuild && !encouragementEnabled {
+                    // Android 00bbc0a and 5dd4fbc: with the parents' encouragement messages off, the next
+                    // word waits for the finished word's words and a breath after them
+                    // (LanguageRightAnswerPause), at least 0.8 and at most 6 seconds after the last letter.
+                    await speechPlayer.waitAfterRightAnswer(answeredAt: feedbackStartedAt,
+                                                            saidWords: wordCompletionSaysWords)
+                    try Task.checkCancellation()
+                } else {
+                    try await Task.sleep(nanoseconds: 800_000_000)
+                    if isLanguageBuild { await speechPlayer.waitUntilFinished() }
+                }
                 guard !Task.isCancelled, scenePhase == .active,
                       session.currentChallenge.id == challengeID else { return }
                 advance()
@@ -754,7 +766,23 @@ struct BuildView: View {
             && !session.selectedTokenIDs.contains(token.id)
             && challenge.availableTokens.contains(where: { $0.id == token.id })
         if isLanguageBuild && !shouldRecordLanguageAttempt { return }
+        let hadIncorrectLetter = session.hasIncorrectAttempt
         session.selectToken(token.id)
+        // Learning Progress (Android WriteScreen.learningWord): one answer per word, wrong at its first wrong
+        // letter, right when it was built without one.
+        if isLanguageBuild, let content = challenge.languageWordContent {
+            let wrong = session.lastSelectionResult == .incorrect && !hadIncorrectLetter
+            let built = session.answerResult == .correct && !session.hasIncorrectAttempt
+            if wrong || built {
+                let hebrew = LearningRecorder.learnsHebrew
+                LearningRecorder.record(LearningAnswers.wordGameAnswer(
+                    game: .buildWord,
+                    item: LearningGameReports.wordText(of: content.contentItemID, hebrew: hebrew) ?? content.targetText.text,
+                    chosen: nil, right: built, firstTry: true, hebrew: hebrew,
+                    englishOnly: LearningRecorder.englishOnly, level: LearningRecorder.wordLevel
+                ))
+            }
+        }
         if isLanguageBuild {
             if session.lastSelectionResult == .incorrect {
                 languageFeedback = .incorrect
@@ -819,6 +847,7 @@ struct BuildView: View {
                     cues.append(hostCue)
                 }
                 speechPlayer.speak(cues)
+                wordCompletionSaysWords = !cues.isEmpty
                 if encouragementEnabled {
                     speechPlayer.enqueuePracticeEncouragement(cleanRun: feedbackBonusRun, interfaceLocale: interfaceLocaleID)
                 }

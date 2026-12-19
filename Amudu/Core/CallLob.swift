@@ -24,6 +24,19 @@ enum CallLob {
         return low + (maximumVz(scene) - low) * pow(Kotlin.clamp(power, 0.0, 1.0), 2.0)
     }
 
+    /// Andromeda's name-call ball spends a long time high up (an apex of up to 36 m). Above 5 m it moves faster, up to
+    /// 1.5 times from 12 m, on the same path; below 5 m nothing changes, so the time to react as it comes down is the
+    /// same (owner, 2026-12-18; Android 3ef1ec6). The host and the guests' playback (`MotionState`) use the same rule.
+    static let WARP_FROM = 5.0
+    private static let WARP_FULL = 12.0
+    private static let WARP_EXTRA = 0.5
+
+    static func timeWarp(_ scene: ArenaScene, _ height: Double) -> Double {
+        if scene != .andromeda || height <= WARP_FROM { return 1.0 }
+        let p = Kotlin.clamp((height - WARP_FROM) / (WARP_FULL - WARP_FROM), 0.0, 1.0)
+        return 1.0 + WARP_EXTRA * p * p * (3 - 2 * p)
+    }
+
     static func high(_ scene: ArenaScene, _ vz: Double) -> Bool {
         return (1.2 + vz * vz / (2 * scene.gravity)) >= 0.80 * (1.2 + pow(maximumVz(scene), 2.0) / (2 * scene.gravity))
     }

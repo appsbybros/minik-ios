@@ -128,6 +128,8 @@ struct LanguageSoccerView: View {
     @State private var introductionSecondsLeft = 44
     @State private var introductionCountdown: Task<Void, Never>?
     @State private var hasKicked = false
+    /// Learning Progress: one answer per word (Android LettersSoccerGame.learningWord).
+    @State private var learningWords = LearningWordAnswerTracker()
     @State private var goalStarsStartedAt: Date?
     @State private var roundCelebration: LanguageSoccerRoundCelebration?
     /// When "Goal" was last said (goalSpeechAllowed).
@@ -1400,6 +1402,13 @@ struct LanguageSoccerView: View {
         cancelFlightTasks()
         flights.removeAll()
         kickingDragStarts.removeAll()
+        // Learning Progress: a word spelled without a wrong kick is right (Android LettersSoccerGame).
+        if let word = session.orderedTokenContent?.targetText.text {
+            LearningRecorder.record(learningWords.wordFinished(
+                game: .letterSoccer, wordID: practice.currentContentItemID.rawValue,
+                word: learningWord(word), hebrew: LearningWordAnswerTracker.hasHebrewLetters(word)
+            ))
+        }
         onWordCompleted()
         guard practice.advanceToNextRound() else { return }
         if let boundary = practice.lastAdvanceBoundary {
@@ -1440,6 +1449,21 @@ struct LanguageSoccerView: View {
                   languageVocabularyLevel: kickSession.orderedTokenContent?.vocabularyLevel
               ) else { return }
         onAttempt(attempt)
+        // Learning Progress: the word's first wrong kick is its answer (Android LettersSoccerGame).
+        if !correct, let word = kickSession.orderedTokenContent?.targetText.text {
+            LearningRecorder.record(learningWords.letter(
+                game: .letterSoccer, wordID: practice.currentContentItemID.rawValue,
+                word: learningWord(word), hebrew: LearningWordAnswerTracker.hasHebrewLetters(word),
+                right: false, completesWord: false
+            ))
+        }
+    }
+
+    /// The word in the learning language (as the other word games name it), or as the game spells it.
+    private func learningWord(_ spelled: String) -> String {
+        LearningGameReports.wordText(
+            of: practice.currentContentItemID, hebrew: LearningWordAnswerTracker.hasHebrewLetters(spelled)
+        ) ?? spelled
     }
 
     private func keeperPosition(at date: Date, layout: SoccerBoardMetrics) -> Double {

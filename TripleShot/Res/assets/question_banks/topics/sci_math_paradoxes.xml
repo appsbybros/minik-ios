@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="SCIENCE" language="he">
+  <question id="sci_math_paradoxes_001" level="1">
+    <prompt lang="he">בבעיית מונטי הול הקלאסית, מה נמצא מאחורי שלוש הדלתות?</prompt>
+    <answer correct="false">שתי מכוניות ועז אחת</answer>
+    <answer correct="false">שלוש מכוניות בשווי שונה</answer>
+    <answer correct="true">מכונית אחת ושתי עזים</answer>
+    <answer correct="false">שלוש עזים ובלי מכונית</answer>
+    <explanation lang="he">מאחורי דלת אחת יש מכונית ומאחורי שתיים יש עזים. בוחרים דלת, ואז המנחה פותח אחת משתי האחרות ומראה עז.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_002" level="1">
+    <prompt lang="he">בבעיית מונטי הול, מה הסיכוי שהדלת שנבחרה ראשונה מסתירה את המכונית?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="true">1/3</answer>
+    <answer correct="false">2/3</answer>
+    <answer correct="false">1/4</answer>
+    <explanation lang="he">יש שלוש דלתות ומכונית אחת, והבחירה הראשונה היא ניחוש עיוור, ולכן היא נכונה ב-1/3 מהמקרים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_003" level="1">
+    <prompt lang="he">מטבע הוגן נפל על עץ 5 פעמים ברצף. מה הסיכוי לעץ בהטלה הבאה?</prompt>
+    <answer correct="true">1/2</answer>
+    <answer correct="false">פחות מ-1/2</answer>
+    <answer correct="false">יותר מ-1/2</answer>
+    <answer correct="false">1/32</answer>
+    <explanation lang="he">כל הטלה של מטבע הוגן בלתי תלויה בקודמות. למטבע אין זיכרון, ולכן הסיכוי לעץ נשאר 1/2.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_004" level="1">
+    <prompt lang="he">איך נקראת האמונה השגויה שאחרי רצף ארוך של עץ 'מגיע' כבר פלי?</prompt>
+    <answer correct="false">כשל העלות השקועה</answer>
+    <answer correct="false">כשל שיעור הבסיס</answer>
+    <answer correct="false">הטיית השורדים</answer>
+    <answer correct="true">כשל המהמר</answer>
+    <explanation lang="he">כשל המהמר מתייחס לאירועים בלתי תלויים כאילו הם חייבים להתאזן בקרוב. למטבע הוגן אף צד לא 'מגיע'.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_005" level="1">
+    <prompt lang="he">בהגרלה הוגנת, לאיזה כרטיס סיכוי גבוה יותר לזכות: 1, 2, 3, 4, 5, 6 או 3, 11, 19, 24, 37, 42?</prompt>
+    <answer correct="false">1, 2, 3, 4, 5, 6</answer>
+    <answer correct="true">לשניהם אותו סיכוי בדיוק</answer>
+    <answer correct="false">3, 11, 19, 24, 37, 42</answer>
+    <answer correct="false">תלוי במכונת ההגרלה</answer>
+    <explanation lang="he">לכל צירוף מסוים יש בדיוק אותו סיכוי. הרצף 1 עד 6 נראה מיוחד רק לבני אדם, ולהגרלה זה לא משנה.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_006" level="1">
+    <prompt lang="he">מטילים מטבע הוגן 6 פעמים (H עץ, T פלי). איזה רצף מדויק סביר יותר: HHHHHH או HTTHTH?</prompt>
+    <answer correct="false">HHHHHH</answer>
+    <answer correct="false">HTTHTH</answer>
+    <answer correct="false">תלוי בהטלה הראשונה</answer>
+    <answer correct="true">לשניהם אותו סיכוי</answer>
+    <explanation lang="he">לכל רצף מדויק של 6 הטלות הסתברות של (1/2)⁶ = 1/64. הרצף HTTHTH רק נראה אקראי יותר לעין.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_007" level="1">
+    <prompt lang="he">האם 0.999... (כשהספרה 9 חוזרת עד אינסוף) שווה ל-1?</prompt>
+    <answer correct="false">לא, הוא מעט פחות מ-1</answer>
+    <answer correct="false">לא, הוא רק מתקרב ל-1</answer>
+    <answer correct="true">כן, בדיוק</answer>
+    <answer correct="false">רק אחרי עיגול</answer>
+    <explanation lang="he">1/3 = 0.333..., ושלוש פעמים זה נותן 0.999... = 1. אין מספר ממשי ביניהם, ולכן זה אותו מספר.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_008" level="1">
+    <prompt lang="he">האם יש מספר שלם גדול ביותר?</prompt>
+    <answer correct="true">לא, n + 1 תמיד גדול ממנו</answer>
+    <answer correct="false">כן, גוגולפלקס</answer>
+    <answer correct="false">כן, אבל אף אחד לא מכיר אותו</answer>
+    <answer correct="false">כן, האינסוף</answer>
+    <explanation lang="he">לכל מספר שלם n, המספר n + 1 גדול ממנו, ולכן המספרים השלמים לא נגמרים. אינסוף אינו מספר שלם.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_009" level="1">
+    <prompt lang="he">האם יש שבר חיובי קטן ביותר?</prompt>
+    <answer correct="false">כן, מיליונית</answer>
+    <answer correct="false">כן, אבל הוא קטן מכדי לכתוב אותו</answer>
+    <answer correct="true">לא, חצי ממנו תמיד קטן יותר</answer>
+    <answer correct="false">כן, אפס</answer>
+    <explanation lang="he">חצי מכל שבר חיובי הוא עדיין חיובי וקטן ממנו, ולכן אין שבר חיובי קטן ביותר. אפס אינו חיובי.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_010" level="1">
+    <prompt lang="he">האם יש יותר מספרים טבעיים (1, 2, 3, ...) ממספרים זוגיים (2, 4, 6, ...)?</prompt>
+    <answer correct="false">כן, פי שניים</answer>
+    <answer correct="false">כן, בדיוק אחד יותר</answer>
+    <answer correct="false">לא, יש יותר מספרים זוגיים</answer>
+    <answer correct="true">לא, שתי הקבוצות באותו גודל</answer>
+    <explanation lang="he">מצמידים לכל n את 2n: 1↔2, 2↔4, 3↔6 וכן הלאה. לכל מספר יש בן זוג אחד בדיוק, ולכן לשתי הקבוצות האינסופיות אותו גודל.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_011" level="1">
+    <prompt lang="he">כמה זה 1/2 + 1/4 + 1/8 + 1/16 + ..., כשהאיברים נמשכים לנצח?</prompt>
+    <answer correct="false">אינסוף</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">אין לו ערך</answer>
+    <explanation lang="he">כל איבר מכסה חצי ממה שנשאר עד 1. הסכומים החלקיים מתקרבים ל-1 ככל שרוצים, ולכן הסכום הוא בדיוק 1.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_012" level="1">
+    <prompt lang="he">כמה אנשים בערך צריך כדי שהסיכוי ששניים מהם חוגגים יום הולדת באותו יום יעלה על 50%?</prompt>
+    <answer correct="true">23</answer>
+    <answer correct="false">183</answer>
+    <answer correct="false">365</answer>
+    <answer correct="false">57</answer>
+    <explanation lang="he">עם 365 ימי הולדת שווי סיכוי, ל-23 אנשים כבר יש סיכוי של 50.7%, כי כל זוג אנשים הוא התאמה אפשרית.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_013" level="1">
+    <prompt lang="he">משפט הקוף האינסופי אומר שקוף שמקיש באקראי על מקלדת לנצח כמעט בוודאות...</prompt>
+    <answer correct="false">אף פעם לא יקליד מילה בעלת משמעות</answer>
+    <answer correct="true">יקליד כל טקסט נתון, למשל את המלט</answer>
+    <answer correct="false">יקליד רק אותיות שהוא אוהב</answer>
+    <answer correct="false">יחזור על אות אחת לנצח</answer>
+    <explanation lang="he">לכל טקסט קבוע יש סיכוי זעיר בכל ניסיון. באינסוף ניסיונות הוא יופיע בהסתברות 1, אחרי זמן ארוך עד אבסורד.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_014" level="1">
+    <prompt lang="he">במתמטיקה, מה פירוש המילה 'פרדוקס' בדרך כלל?</prompt>
+    <answer correct="false">כלל שנכון רק במספרים גדולים</answer>
+    <answer correct="false">בעיה מפורסמת שעדיין פתוחה</answer>
+    <answer correct="false">הוכחה שכתובה בסדר הפוך</answer>
+    <answer correct="true">תוצאה שנראית סותרת את האינטואיציה</answer>
+    <explanation lang="he">יש פרדוקסים נכונים אך מפתיעים, כמו מונטי הול, ויש כאלה שחושפים פגם אמיתי בכללים, כמו פרדוקס ראסל בתורת הקבוצות הנאיבית.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_015" level="1">
+    <prompt lang="he">במלון של הילברט יש אינסוף חדרים, וכולם תפוסים. איך מכניסים אורח חדש אחד?</prompt>
+    <answer correct="false">שמים שני אורחים בחדר 1</answer>
+    <answer correct="false">מעבירים את האורח מהחדר האחרון למקום אחר</answer>
+    <answer correct="true">כל אורח עובר מחדר n לחדר n + 1</answer>
+    <answer correct="false">אי אפשר, כי המלון מלא</answer>
+    <explanation lang="he">אחרי שכולם עוברים חדר אחד קדימה, חדר 1 מתפנה. אין חדר אחרון, ולכן אף אחד לא נדחק החוצה.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_016" level="1">
+    <prompt lang="he">אורחים משלמים 30 דולר על חדר. מחזירים להם 5, אבל השליח שומר 2 מתוכם. כמה נשאר למלון?</prompt>
+    <answer correct="false">27 דולר</answer>
+    <answer correct="true">25 דולר</answer>
+    <answer correct="false">28 דולר</answer>
+    <answer correct="false">29 דולר</answer>
+    <explanation lang="he">למלון נשארו 25, לשליח 2, ולאורחים חזרו 3: 25 + 2 + 3 = 30. שום דולר לא חסר.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_017" level="1">
+    <prompt lang="he">בכדורסל, מה טוענת האמונה ב'יד חמה'?</prompt>
+    <answer correct="false">ידיים קרות גורמות ליותר החטאות</answer>
+    <answer correct="false">שמאליים קולעים טוב יותר</answer>
+    <answer correct="true">אחרי רצף קליעות, גם הבאה סבירה יותר</answer>
+    <answer correct="false">זריקות עונשין קלות יותר בדקות האחרונות</answer>
+    <explanation lang="he">לפי האמונה, הצלחה מביאה הצלחה. סטטיסטיקאים מתווכחים כבר עשרות שנים אם רצפים כאלה הם יותר ממקרה.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_018" level="1">
+    <prompt lang="he">'הוכחה' ש-1 = 2 מסתירה בדרך כלל איזה צעד אסור?</prompt>
+    <answer correct="false">הוספת 1 לשני האגפים</answer>
+    <answer correct="true">חלוקת שני האגפים באפס</answer>
+    <answer correct="false">הכפלת שני האגפים ב-2</answer>
+    <answer correct="false">החלפת האגפים זה בזה</answer>
+    <explanation lang="he">בגרסה הקלאסית a = b, ולכן a − b = 0, וה'הוכחה' מחלקת ב-a − b. חלוקה באפס שוברת את כללי האלגברה.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_019" level="1">
+    <prompt lang="he">מה בטוח בכל קבוצה של 13 אנשים?</prompt>
+    <answer correct="true">שניים נולדו באותו חודש</answer>
+    <answer correct="false">לשניים אותו יום הולדת</answer>
+    <answer correct="false">מישהו נולד בינואר או בפברואר</answer>
+    <answer correct="false">שניים באותו גיל</answer>
+    <explanation lang="he">יש רק 12 חודשים, ולכן מבין 13 אנשים לפחות שניים נולדו באותו חודש. זהו עקרון שובך היונים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_020" level="1">
+    <prompt lang="he">כמה נקודות יש בקטע באורך 1 ס״מ?</prompt>
+    <answer correct="false">כמיליון</answer>
+    <answer correct="false">בדיוק 100</answer>
+    <answer correct="false">כמספר האטומים בו</answer>
+    <answer correct="true">אינסוף</answer>
+    <explanation lang="he">לנקודה מתמטית אין גודל, ובין כל שתי נקודות יש עוד נקודה, ולכן גם בקטע זעיר יש אינסוף נקודות.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_021" level="1">
+    <prompt lang="he">מי היה מונטי הול, שעל שמו נקראת הבעיה?</prompt>
+    <answer correct="false">פרופסור להסתברות</answer>
+    <answer correct="false">אלוף שחמט</answer>
+    <answer correct="false">בעלים של קזינו</answer>
+    <answer correct="true">מנחה שעשועון בטלוויזיה</answer>
+    <explanation lang="he">מונטי הול הנחה את השעשועון האמריקאי Let's Make a Deal, שבו מתמודדים בחרו בין דלתות וקופסאות שהסתירו פרסים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_022" level="1">
+    <prompt lang="he">במובן הרגיל, מה קורה לסכום 1 + 2 + 3 + 4 + ... כשממשיכים לחבר?</prompt>
+    <answer correct="false">מתייצב על 1,000</answer>
+    <answer correct="false">מתייצב על שבר קטן</answer>
+    <answer correct="true">גדל בלי שום גבול</answer>
+    <answer correct="false">יורד מתחת לאפס</answer>
+    <explanation lang="he">בכל צעד מוסיפים מספר גדול יותר, ולכן הסכומים החלקיים עוברים כל גבול. הטור מתבדר, ואין לו סכום רגיל.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_023" level="1">
+    <prompt lang="he">בבעיית מונטי הול, איזו דלת המנחה פותח?</prompt>
+    <answer correct="true">דלת שלא נבחרה ויש מאחוריה עז</answer>
+    <answer correct="false">הדלת שהמתמודדים בחרו בהתחלה</answer>
+    <answer correct="false">הדלת עם המכונית</answer>
+    <answer correct="false">דלת כלשהי, באקראי</answer>
+    <explanation lang="he">המנחה יודע איפה המכונית ותמיד פותח דלת אחרת שמסתירה עז. הידיעה הזאת היא מה שהופך את ההחלפה למשתלמת.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_024" level="1">
+    <prompt lang="he">כשמודדים קו חוף סלעי בסרגל קצר יותר, האורך הכולל יוצא בדרך כלל...</prompt>
+    <answer correct="false">קצר יותר</answer>
+    <answer correct="true">ארוך יותר</answer>
+    <answer correct="false">זהה בדיוק</answer>
+    <answer correct="false">אפס</answer>
+    <explanation lang="he">סרגל קצר עוקב אחרי יותר מפרצים ופיתולים, ולכן הסכום גדל. זה פרדוקס קו החוף: לחוף אין אורך אמיתי אחד.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_025" level="1">
+    <prompt lang="he">מטילים קובייה הוגנת 6 פעמים. האם מובטח שייצא 6 לפחות פעם אחת?</prompt>
+    <answer correct="false">כן, כל פאה יוצאת פעם אחת</answer>
+    <answer correct="false">כן, אם הקובייה הוגנת</answer>
+    <answer correct="false">לא, הסיכוי הוא בדיוק 1/6</answer>
+    <answer correct="true">לא, הסיכוי הוא כ-67%</answer>
+    <explanation lang="he">הסיכוי שלא ייצא 6 בכלל הוא (5/6)⁶, כ-33.5%, ולכן 6 ייצא לפחות פעם אחת רק בכ-66.5% מהמקרים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_026" level="1">
+    <prompt lang="he">בלי שנים מעוברות, מה הסיכוי ששני אנשים מסוימים חוגגים יום הולדת באותו יום?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">1/23</answer>
+    <answer correct="true">1/365</answer>
+    <answer correct="false">1/730</answer>
+    <explanation lang="he">יהיה יום ההולדת של הראשון אשר יהיה, השני מתאים לו בסיכוי 1/365. בקבוצה גדולה זה שונה, כי יש בה זוגות רבים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_027" level="1">
+    <prompt lang="he">מחבט וכדור עולים יחד 1.10 דולר. המחבט יקר מהכדור בדולר אחד. כמה עולה הכדור?</prompt>
+    <answer correct="true">5 סנט</answer>
+    <answer correct="false">10 סנט</answer>
+    <answer correct="false">1 סנט</answer>
+    <answer correct="false">15 סנט</answer>
+    <explanation lang="he">אם הכדור עולה x, המחבט עולה x + 1, ולכן 2x + 1 = 1.10 ו-x = 0.05. התשובה המהירה, 10 סנט, נותנת סכום של 1.20.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_028" level="1">
+    <prompt lang="he">כתם נופרים מכפיל את שטחו בכל יום ומכסה את כל האגם ביום ה-48. באיזה יום כיסה חצי מהאגם?</prompt>
+    <answer correct="false">ביום ה-24</answer>
+    <answer correct="false">ביום ה-12</answer>
+    <answer correct="false">ביום ה-36</answer>
+    <answer correct="true">ביום ה-47</answer>
+    <explanation lang="he">השטח מוכפל בכל יום, ולכן יום אחד לפני שהאגם כוסה כולו, הוא היה מכוסה בחציו: ביום ה-47.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_029" level="1">
+    <prompt lang="he">אם 5 מכונות מייצרות 5 מוצרים ב-5 דקות, כמה זמן ייקח ל-100 מכונות לייצר 100 מוצרים?</prompt>
+    <answer correct="false">100 דקות</answer>
+    <answer correct="true">5 דקות</answer>
+    <answer correct="false">20 דקות</answer>
+    <answer correct="false">50 דקות</answer>
+    <explanation lang="he">כל מכונה מייצרת מוצר אחד ב-5 דקות, ולכן 100 מכונות שעובדות יחד מייצרות 100 מוצרים באותן 5 דקות.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_030" level="1">
+    <prompt lang="he">מכונית נוסעת לעיר במהירות 30 קמ״ש וחוזרת באותה דרך ב-60 קמ״ש. מהי מהירותה הממוצעת?</prompt>
+    <answer correct="false">45 קמ״ש</answer>
+    <answer correct="false">50 קמ״ש</answer>
+    <answer correct="true">40 קמ״ש</answer>
+    <answer correct="false">35 קמ״ש</answer>
+    <explanation lang="he">אם כל כיוון הוא 60 ק״מ: שעתיים הלוך ושעה חזור, 120 ק״מ ב-3 שעות, כלומר 40 קמ״ש. רוב הזמן עובר במהירות האיטית.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_031" level="1">
+    <prompt lang="he">מחיר עולה ב-50% ואז יורד ב-50%. איפה הוא מסתיים?</prompt>
+    <answer correct="true">נמוך ב-25% מבהתחלה</answer>
+    <answer correct="false">בדיוק במחיר ההתחלתי</answer>
+    <answer correct="false">גבוה ב-25% מבהתחלה</answer>
+    <answer correct="false">נמוך ב-50% מבהתחלה</answer>
+    <explanation lang="he">מ-100 הוא עולה ל-150, וחצי מ-150 הוא 75. הירידה מחושבת מבסיס גדול יותר, ולכן המחיר נגמר נמוך ב-25%.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_032" level="1">
+    <prompt lang="he">גרגר אורז אחד במשבצת הראשונה של לוח שחמט, וכפליים בכל משבצת הבאה. כמה בערך במשבצת ה-64?</prompt>
+    <answer correct="false">128</answer>
+    <answer correct="false">כ-4 מיליון</answer>
+    <answer correct="true">כ-9.2 × 10^18</answer>
+    <answer correct="false">כ-640 מיליארד</answer>
+    <explanation lang="he">במשבצת ה-64 יש 2^63, כ-9.2 × 10^18 גרגרים, מאות מיליוני טונות. הכפלה חוזרת גדלה מהר להפליא.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_033" level="1">
+    <prompt lang="he">מהצהריים ועד רגע לפני חצות, כמה פעמים מחוגי השעות והדקות של שעון מתלכדים?</prompt>
+    <answer correct="false">12 פעמים</answer>
+    <answer correct="true">11 פעמים</answer>
+    <answer correct="false">24 פעמים</answer>
+    <answer correct="false">13 פעמים</answer>
+    <explanation lang="he">המחוגים נפגשים כל 12/11 שעות, כשעה ו-5 דקות. ב-12 שעות יש 11 מפגשים: בצהריים ועוד 10.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_034" level="1">
+    <prompt lang="he">חפיסה של 52 קלפים נטרפת היטב. האם הסדר המדויק הזה הופיע כנראה כבר בעבר?</prompt>
+    <answer correct="false">כן, בסיכוי של אחד לעשרה</answer>
+    <answer correct="false">כן, רוב הסדרים כבר הופיעו</answer>
+    <answer correct="false">רק בקזינו גדול</answer>
+    <answer correct="true">כמעט בוודאות לא</answer>
+    <explanation lang="he">יש 52 עצרת סדרים, כ-8 × 10^67, ולכן גם מיליארדי טריפות בשנייה מאז המפץ הגדול לא היו מתקרבות לכיסוי שלהם.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_035" level="1">
+    <prompt lang="he">חילזון בבאר בעומק 10 מטרים מטפס 3 מטרים בכל יום ומחליק 2 מטרים בכל לילה. באיזה יום ייצא?</prompt>
+    <answer correct="true">ביום ה-8</answer>
+    <answer correct="false">ביום ה-10</answer>
+    <answer correct="false">ביום ה-7</answer>
+    <answer correct="false">ביום ה-5</answer>
+    <explanation lang="he">אחרי 7 ימים ולילות הוא בגובה 7 מטרים. ביום ה-8 הוא מטפס 3 מטרים, מגיע לפתח ויוצא לפני שהוא מחליק.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_036" level="1">
+    <prompt lang="he">למשהו יש סיכוי של 1% בכל ניסיון. האם 100 ניסיונות בלתי תלויים מבטיחים שיקרה?</prompt>
+    <answer correct="false">כן, 100 כפול 1% זה 100%</answer>
+    <answer correct="false">כן, אם כל ניסיון הוגן</answer>
+    <answer correct="true">לא, הסיכוי הוא כ-63%</answer>
+    <answer correct="false">לא, הסיכוי הוא כ-10%</answer>
+    <explanation lang="he">הסיכוי ל-100 כישלונות הוא 0.99 בחזקת 100, כ-36.6%, ולכן ההצלחה מגיעה רק בכ-63.4%. סיכויים לא פשוט מתחברים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_037" level="1">
+    <prompt lang="he">גדר ישרה באורך 10 מטרים, ועמוד בכל מטר, כולל שני הקצוות. כמה עמודים יש?</prompt>
+    <answer correct="false">10</answer>
+    <answer correct="true">11</answer>
+    <answer correct="false">9</answer>
+    <answer correct="false">12</answer>
+    <explanation lang="he">ל-10 רווחים של מטר צריך 11 עמודים, אחד יותר ממספר הרווחים. הבלבול ביניהם נקרא טעות עמודי הגדר.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_038" level="1">
+    <prompt lang="he">במעטפה אחת סכום כפול מבשנייה. לפני שפותחים מעטפה כלשהי, האם כדאי להחליף?</prompt>
+    <answer correct="false">כן, מרוויחים 25% בממוצע</answer>
+    <answer correct="false">כן, זה תמיד מכפיל את הכסף</answer>
+    <answer correct="false">רק אם מחליפים פעמיים</answer>
+    <answer correct="true">לא, לשתיהן אותה תוחלת</answer>
+    <explanation lang="he">בלי שום מידע שתי המעטפות סימטריות, ולכן אף אחת לא עדיפה. בטיעון מפורסם שממליץ להחליף חייבת להיות טעות.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_039" level="1">
+    <prompt lang="he">במשפחה שני ילדים, והבכורה היא בת. כל ילד הוא בת בסיכוי 1/2. מה הסיכוי ששניהם בנות?</prompt>
+    <answer correct="false">1/3</answer>
+    <answer correct="false">1/4</answer>
+    <answer correct="true">1/2</answer>
+    <answer correct="false">2/3</answer>
+    <explanation lang="he">רק הילד הצעיר לא ידוע, והוא בת בסיכוי 1/2. מין הילד הבכור לא אומר דבר על מין הצעיר.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_040" level="1">
+    <prompt lang="he">אוטובוס מגיע בדיוק כל 10 דקות, ומגיעים לתחנה ברגע אקראי. מהו זמן ההמתנה הממוצע?</prompt>
+    <answer correct="true">5 דקות</answer>
+    <answer correct="false">10 דקות</answer>
+    <answer correct="false">2.5 דקות</answer>
+    <answer correct="false">7.5 דקות</answer>
+    <explanation lang="he">ההמתנה מתפזרת באופן שווה בין 0 ל-10 דקות, ולכן הממוצע הוא 5. כשהאוטובוסים לא סדירים, ההמתנה הממוצעת מתארכת.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_041" level="2">
+    <prompt lang="he">בבעיית מונטי הול, מה הסיכוי לזכות במכונית אם מחליפים דלת?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">1/3</answer>
+    <answer correct="false">3/4</answer>
+    <answer correct="true">2/3</answer>
+    <explanation lang="he">ההחלפה מנצחת בכל פעם שהבחירה הראשונה הייתה עז, כלומר ב-2/3 מהמקרים, כי אז המנחה חייב להשאיר את המכונית סגורה.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_042" level="2">
+    <prompt lang="he">הטור של מי במגזין, ב-1990, הפך את בעיית מונטי הול למפורסמת ועורר אלפי מכתבים זועמים?</prompt>
+    <answer correct="false">מרטין גרדנר</answer>
+    <answer correct="true">מרילין ווס סוואנט</answer>
+    <answer correct="false">פול ארדש</answer>
+    <answer correct="false">דאגלס הופשטטר</answer>
+    <explanation lang="he">מרילין ווס סוואנט ענתה 'להחליף' במגזין Parade. קוראים רבים, גם בעלי דוקטורט, כתבו שהיא טועה. היא צדקה.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_043" level="2">
+    <prompt lang="he">מונטי הול עם 100 דלתות: אחרי הבחירה המנחה פותח 98 דלתות עם עזים. מה הסיכוי לזכות בהחלפה?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">1/99</answer>
+    <answer correct="true">99/100</answer>
+    <answer correct="false">1/100</answer>
+    <explanation lang="he">הבחירה הראשונה נכונה רק ב-1/100 מהמקרים. בכל שאר המקרים הדלת היחידה שהמנחה השאיר סגורה מסתירה את המכונית.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_044" level="2">
+    <prompt lang="he">בכיתה של 30 תלמידים (365 ימי הולדת שווי סיכוי), מה הסיכוי ששניים חוגגים יום הולדת באותו יום?</prompt>
+    <answer correct="true">כ-71%</answer>
+    <answer correct="false">כ-8%</answer>
+    <answer correct="false">כ-30%</answer>
+    <answer correct="false">כ-50%</answer>
+    <explanation lang="he">הסיכוי שכל ה-30 שונים הוא (365 × 364 × ... × 336) חלקי 365^30, כ-29.4%, ולכן הסיכוי ליום הולדת משותף הוא כ-70.6%.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_045" level="2">
+    <prompt lang="he">פרדוקס יום ההולדת עובד כי 23 אנשים יוצרים זוגות רבים. כמה זוגות?</prompt>
+    <answer correct="false">23</answer>
+    <answer correct="true">253</answer>
+    <answer correct="false">506</answer>
+    <answer correct="false">46</answer>
+    <explanation lang="he">כל זוג עשוי להתאים, ו-23 אנשים יוצרים 23 × 22 / 2 = 253 זוגות. לכן התאמה סבירה יותר ממה שהאינטואיציה אומרת.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_046" level="2">
+    <prompt lang="he">ב-1913, בקזינו של מונטה קרלו, הרולטה יצאה על שחור כמה פעמים ברצף?</prompt>
+    <answer correct="false">10</answer>
+    <answer correct="false">15</answer>
+    <answer correct="false">50</answer>
+    <answer correct="true">26</answer>
+    <explanation lang="he">מהמרים הפסידו הון כשהימרו שאדום 'חייב' לצאת. כל סיבוב היה בלתי תלוי, ולכן האדום לא נעשה סביר יותר.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_047" level="2">
+    <prompt lang="he">שולפים 3 קלפים אדומים מחפיסה טרופה של 52 ומניחים בצד. האם הקלף הבא סביר יותר שיהיה שחור?</prompt>
+    <answer correct="true">כן, 26 מתוך 49 הנותרים שחורים</answer>
+    <answer correct="false">לא, לקלפים אין זיכרון</answer>
+    <answer correct="false">לא, הסיכוי תמיד 1/2</answer>
+    <answer correct="false">כן, אבל רק אחרי שיצאו 10 אדומים</answer>
+    <explanation lang="he">בלי החזרה, העבר משנה את מה שנשאר: 26 שחורים ו-23 אדומים. בהטלת מטבע זה שונה, כי שום דבר לא נגמר.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_048" level="2">
+    <prompt lang="he">מה מתאר הפרדוקס של סימפסון?</prompt>
+    <answer correct="false">מדגמים קטנים תמיד מטעים</answer>
+    <answer correct="false">שני ממוצעים תמיד מתקזזים</answer>
+    <answer correct="true">מגמה בכל קבוצה מתהפכת כשמאחדים</answer>
+    <answer correct="false">אירוע נדיר תמיד קורה אם מחכים מספיק</answer>
+    <explanation lang="he">טיפול יכול לנצח בכל תת-קבוצה ולהפסיד בסיכום הכולל, כשהקבוצות שונות מאוד בגודלן או בקושי שלהן.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_049" level="2">
+    <prompt lang="he">בדיקה למחלה 'מדויקת ב-99%'. האם תוצאה חיובית פירושה סיכוי של 99% להיות חולים?</prompt>
+    <answer correct="false">כן, בדיוק ב-99% מהמקרים</answer>
+    <answer correct="true">לא, זה תלוי עד כמה המחלה נדירה</answer>
+    <answer correct="false">כן, כל עוד הבדיקה נעשתה כראוי במעבדה</answer>
+    <answer correct="false">לא, זה תמיד בדיוק 50%</answer>
+    <explanation lang="he">כשהמחלה נדירה, התוצאות החיוביות השגויות מבין הבריאים הרבים יכולות לעלות על החולים האמיתיים. זה כשל שיעור הבסיס.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_050" level="2">
+    <prompt lang="he">פרדוקס החברות אומר שבממוצע, לחברים של אנשים...</prompt>
+    <answer correct="false">יש פחות חברים מאשר להם</answer>
+    <answer correct="false">יש בדיוק אותו מספר חברים</answer>
+    <answer correct="false">אין היכרות ביניהם</answer>
+    <answer correct="true">יש יותר חברים מאשר להם</answer>
+    <explanation lang="he">הסוציולוג סקוט פלד תיאר אותו ב-1991. הוא מתקיים כמעט בכל רשת חברתית אמיתית שבה מספרי החברים שונים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_051" level="2">
+    <prompt lang="he">האיברים של 1 + 1/2 + 1/3 + 1/4 + ... שואפים לאפס. מה קורה לסכום?</prompt>
+    <answer correct="false">מתכנס ל-2</answer>
+    <answer correct="true">גדל בלי גבול</answer>
+    <answer correct="false">מתכנס ל-e</answer>
+    <answer correct="false">מתכנס בדיוק ל-10</answer>
+    <explanation lang="he">הטור ההרמוני מתבדר, אם כי לאט מאוד. איברים ששואפים לאפס לא מבטיחים סכום סופי.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_052" level="2">
+    <prompt lang="he">מה מוזר בקרן גבריאל, צורת החצוצרה האינסופית?</prompt>
+    <answer correct="true">נפח סופי אבל שטח פנים אינסופי</answer>
+    <answer correct="false">שטח פנים סופי אבל נפח אינסופי</answer>
+    <answer correct="false">נפח אפס ושטח פנים אפס</answer>
+    <answer correct="false">נפח אינסופי ואורך אינסופי</answer>
+    <explanation lang="he">סיבוב y = 1/x עבור x ≥ 1 נותן קרן שאפשר למלא בכמות סופית של צבע, אבל את פני השטח שלה אי אפשר לצבוע לעולם.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_053" level="2">
+    <prompt lang="he">בכל שלב של פתית השלג של קוך ההיקף מוכפל ב-4/3. מה קורה להיקף?</prompt>
+    <answer correct="false">מוכפל פעם אחת ונעצר</answer>
+    <answer correct="false">קטן ושואף לאפס</answer>
+    <answer correct="true">גדל בלי גבול</answer>
+    <answer correct="false">נשאר קבוע</answer>
+    <explanation lang="he">(4/3) בחזקת n גדל בלי גבול, ולכן ההיקף אינסופי, אף שכל הפתית נכנס בתוך עיגול קטן.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_054" level="2">
+    <prompt lang="he">לפי חוק בנפורד, באיזו שכיחות בערך 1 היא הספרה הראשונה בהרבה מאגרי נתונים מהעולם האמיתי?</prompt>
+    <answer correct="true">כ-30%</answer>
+    <answer correct="false">כ-11%</answer>
+    <answer correct="false">כ-50%</answer>
+    <answer correct="false">כ-20%</answer>
+    <explanation lang="he">לפי חוק בנפורד, הסיכוי לספרה מובילה 1 הוא log10(2), כ-30.1%, ולספרה 9 רק כ-4.6%. בפיזור אחיד היה 11% לכל ספרה.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_055" level="2">
+    <prompt lang="he">מה עושים הסכומים החלקיים של הטור של גרנדי 1 − 1 + 1 − 1 + ...?</prompt>
+    <answer correct="false">גדלים יותר ויותר בלי שום גבול</answer>
+    <answer correct="false">מתייצבים על 0</answer>
+    <answer correct="false">מתייצבים על 1</answer>
+    <answer correct="true">קופצים בין 1 ל-0 לנצח</answer>
+    <explanation lang="he">הם 1, 0, 1, 0 וכן הלאה, ולעולם לא מתייצבים על ערך אחד. לכן הטור מתבדר ואין לו סכום רגיל.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_056" level="2">
+    <prompt lang="he">100 ק״ג תפוחי אדמה הם 99% מים. מייבשים אותם עד שהם 98% מים. כמה הם שוקלים עכשיו?</prompt>
+    <answer correct="false">98 ק״ג</answer>
+    <answer correct="true">50 ק״ג</answer>
+    <answer correct="false">99 ק״ג</answer>
+    <answer correct="false">90 ק״ג</answer>
+    <explanation lang="he">הקילוגרם של החומר היבש לא משתנה. ב-98% מים הוא 2% מהכול, ולכן המשקל הכולל הוא 1 חלקי 0.02, כלומר 50 ק״ג.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_057" level="2">
+    <prompt lang="he">חבל מקיף את קו המשווה צמוד לקרקע. בכמה צריך להאריך אותו כדי שירחף מטר אחד מעליה בכל מקום?</prompt>
+    <answer correct="false">בכ-6,400 ק״מ</answer>
+    <answer correct="false">בכ-40 ק״מ</answer>
+    <answer correct="true">בכ-6.3 מטרים</answer>
+    <answer correct="false">בדיוק במטר אחד</answer>
+    <explanation lang="he">ההיקף הוא 2πr, ולכן הגדלת הרדיוס במטר אחד מוסיפה 2π, כ-6.28 מטרים, בלי קשר לגודל כדור הארץ.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_058" level="2">
+    <prompt lang="he">אילו היו מקפלים לחצי 42 פעמים דף נייר בעובי 0.1 מ״מ, מה היה עובי הערימה?</prompt>
+    <answer correct="false">כ-4 מטרים</answer>
+    <answer correct="false">כגובה של בית</answer>
+    <answer correct="false">כ-40 ק״מ</answer>
+    <answer correct="true">יותר מהמרחק לירח</answer>
+    <explanation lang="he">0.1 מ״מ כפול 2^42 הוא כ-440,000 ק״מ, יותר מ-384,000 הק״מ של המרחק הממוצע לירח. במציאות אי אפשר לקפל נייר כל כך הרבה.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_059" level="2">
+    <prompt lang="he">במלחמת העולם השנייה, היכן המליץ אברהם ולד להוסיף שריון למפציצים?</prompt>
+    <answer correct="true">היכן שבמטוסים שחזרו לא היו חורים</answer>
+    <answer correct="false">היכן שבמטוסים שחזרו היו הכי הרבה חורים</answer>
+    <answer correct="false">רק בקצות הכנפיים</answer>
+    <answer correct="false">באופן שווה על כל המטוס</answer>
+    <explanation lang="he">מטוסים שנפגעו במקומות האלה, כמו המנועים, לא חזרו. הסקת מסקנות רק מהשורדים נקראת הטיית השורדים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_060" level="2">
+    <prompt lang="he">קבוצה משחקת משחק טוב בהרבה מהממוצע שלה, בין השאר בזכות מזל. איך ייראה כנראה המשחק הבא?</prompt>
+    <answer correct="false">טוב עוד יותר</answer>
+    <answer correct="true">קרוב יותר לממוצע</answer>
+    <answer correct="false">זהה בדיוק</answer>
+    <answer correct="false">הרבה מתחת לממוצע</answer>
+    <explanation lang="he">המזל לא חוזר לפי הזמנה, ולכן אחרי תוצאה קיצונית באה בדרך כלל תוצאה רגילה יותר. זו הנסיגה לממוצע.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_061" level="2">
+    <prompt lang="he">האם רוב חברי הקבוצה יכולים להיות מעל הממוצע של הקבוצה?</prompt>
+    <answer correct="false">לא, לכל היותר חצי</answer>
+    <answer correct="false">רק אם כל הערכים שווים</answer>
+    <answer correct="true">כן, אם כמה ערכים נמוכים מושכים אותו למטה</answer>
+    <answer correct="false">רק בקבוצות של יותר מ-100</answer>
+    <explanation lang="he">ב-1, 10, 10, 10 הממוצע הוא 7.75, ושלושה מתוך ארבעה ערכים מעליו. החציון הוא שמחלק את הקבוצה לשני חצאים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_062" level="2">
+    <prompt lang="he">10 תלמידים קיבלו במבחן ממוצע 80, ו-30 אחרים ממוצע 90. מהו הממוצע של כל ה-40?</prompt>
+    <answer correct="false">85</answer>
+    <answer correct="false">90</answer>
+    <answer correct="false">80</answer>
+    <answer correct="true">87.5</answer>
+    <explanation lang="he">סך הנקודות: 10 × 80 + 30 × 90 = 3,500, ו-3,500 חלקי 40 הוא 87.5. ממוצע של שני הממוצעים מתעלם מגודל הקבוצות.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_063" level="2">
+    <prompt lang="he">אם מפזרים נקודות על מפה באקראי לגמרי, מה הן מראות בדרך כלל?</prompt>
+    <answer correct="true">כמה אשכולות, במקרה בלבד</answer>
+    <answer correct="false">פיזור אחיד לחלוטין</answer>
+    <answer correct="false">תבנית מסודרת של רשת</answer>
+    <answer correct="false">אין שתי נקודות קרובות</answer>
+    <explanation lang="he">אקראיות אמיתית נוטה להתקבץ. מציאת משמעות באשכולות כאלה, כמו 'אשכולות סרטן' שמתגלים בדיעבד, היא אשליית ההתקבצות.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_064" level="2">
+    <prompt lang="he">ב-20 הטלות של מטבע הוגן, מה הסיכוי לרצף של לפחות 4 פעמים ברציפות של אותו צד?</prompt>
+    <answer correct="false">כ-5%</answer>
+    <answer correct="false">כ-25%</answer>
+    <answer correct="true">כ-77%</answer>
+    <answer correct="false">כ-99%</answer>
+    <explanation lang="he">הסיכוי המדויק הוא כ-76.8%. מי שממציאים רצפים 'אקראיים' נמנעים מרצפים ארוכים, וכך אפשר לזהות הטלות מומצאות.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_065" level="2">
+    <prompt lang="he">מה אומר פרדוקס בנך-טרסקי במתמטיקה?</prompt>
+    <answer correct="false">לכל כדור מלא נפח אפס</answer>
+    <answer correct="true">אפשר להפוך כדור לשני כדורים בגודלו</answer>
+    <answer correct="false">אי אפשר לחתוך ספרה לחלקים</answer>
+    <answer correct="false">לכל שני כדורים אותו נפח</answer>
+    <explanation lang="he">אפשר לחתוך כדור מלא למספר סופי של חלקים ולהזיז ולסובב אותם לשני כדורים בגודל של הכדור המקורי.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_066" level="2">
+    <prompt lang="he">מי הוכיח לראשונה, בשנות ה-70 של המאה ה-19, שיש קבוצות אינסופיות גדולות מאחרות?</prompt>
+    <answer correct="false">דויד הילברט</answer>
+    <answer correct="false">אייזק ניוטון</answer>
+    <answer correct="false">לאונרד אוילר</answer>
+    <answer correct="true">גאורג קנטור</answer>
+    <explanation lang="he">גאורג קנטור הראה שאי אפשר להתאים את המספרים הממשיים אחד-לאחד למספרים הטבעיים, ולכן יש גדלים שונים של אינסוף.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_067" level="2">
+    <prompt lang="he">למלון המלא של הילברט מגיע אוטובוס עם אינסוף אורחים חדשים. איזה מהלך מפנה מספיק חדרים?</prompt>
+    <answer correct="true">כל אורח עובר מחדר n לחדר 2n</answer>
+    <answer correct="false">שמים את כל החדשים בחדר 1</answer>
+    <answer correct="false">כל אורח עובר 1,000 חדרים קדימה</answer>
+    <answer correct="false">בונים קומה אינסופית נוספת</answer>
+    <explanation lang="he">המעבר מ-n ל-2n מכניס את האורחים הוותיקים לחדרים הזוגיים, וכל החדרים האי-זוגיים, אינסוף מהם, מתפנים לחדשים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_068" level="2">
+    <prompt lang="he">גלילאו שם לב שהריבועים 1, 4, 9, 16, ... נעשים נדירים, אבל אפשר להתאים אותם אחד-לאחד ל...</prompt>
+    <answer correct="false">100 המספרים הטבעיים הראשונים</answer>
+    <answer correct="false">הנקודות של ריבוע מלא</answer>
+    <answer correct="true">כל המספרים הטבעיים</answer>
+    <answer correct="false">המספרים שמתחת למיליון</answer>
+    <explanation lang="he">מתאימים לכל n את n²: 1↔1, 2↔4, 3↔9 וכן הלאה. לכל מספר טבעי יש ריבוע משלו, ולכן יש ריבועים כמו מספרים טבעיים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_069" level="2">
+    <prompt lang="he">בחידת הריבוע החסר, אותם ארבעה חלקים יוצרים שני 'משולשים' של 13 על 5, ובאחד יש חור. למה?</prompt>
+    <answer correct="false">אחד החלקים מתכווץ בסתר</answer>
+    <answer correct="true">אף אחת מהצורות אינה באמת משולש</answer>
+    <answer correct="false">משבצות הרשת אינן שוות</answer>
+    <answer correct="false">החור הוא אשליה אופטית</answer>
+    <explanation lang="he">לשני המשולשים הקטנים שיפועים שונים, ולכן הצלע הארוכה מתכופפת מעט. הפס הדק בין הצורות מסתכם במשבצת אחת.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_070" level="2">
+    <prompt lang="he">בחידת הדולר החסר, האורחים שילמו 27 דולר ולשליח יש 2, ביחד 29. איפה הטעות?</prompt>
+    <answer correct="false">פקיד הקבלה טעה בעודף</answer>
+    <answer correct="false">האורחים שילמו בעצם 31</answer>
+    <answer correct="true">ה-2 כלולים ב-27, הם לא תוספת</answer>
+    <answer correct="false">דולר אבד בעיגול</answer>
+    <explanation lang="he">ה-27 שהאורחים שילמו הם 25 למלון ועוד 2 לשליח. כדי לקבל 30 צריך להוסיף את 3 הדולרים שהוחזרו, לא את ה-2.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_071" level="2">
+    <prompt lang="he">האם בקטע באורך 2 ס״מ יש יותר נקודות מבקטע באורך 1 ס״מ?</prompt>
+    <answer correct="true">לא, בשניהם אותו מספר נקודות</answer>
+    <answer correct="false">כן, בדיוק פי שניים</answer>
+    <answer correct="false">כן, בנקודה אחת יותר</answer>
+    <answer correct="false">לא, בקצר יש יותר</answer>
+    <explanation lang="he">ההתאמה x → 2x מצמידה לכל נקודה בקטע הקצר נקודה אחת בדיוק בקטע הארוך, ולכן בשניהם אותו מספר אינסופי של נקודות.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_072" level="2">
+    <prompt lang="he">מהמרים מכפילים את ההימור אחרי כל הפסד ברולטה. האם השיטה מנצחת את הקזינו לאורך זמן?</prompt>
+    <answer correct="false">כן, בסוף תמיד מנצחים</answer>
+    <answer correct="false">כן, אם ההימור הראשון קטן</answer>
+    <answer correct="false">רק כשמהמרים על אדום</answer>
+    <answer correct="true">לא, הפסדים ענקיים ונדירים מבטלים את הרווחים</answer>
+    <explanation lang="he">לכל הימור עדיין תוחלת שלילית. הרבה רווחים קטנים מתקזזים ברצפי הפסדים נדירים שמכלים את הקופה או מגיעים לתקרת השולחן.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_073" level="2">
+    <prompt lang="he">במשפחה עם 4 ילדים (כל ילד בן או בת בסיכוי 1/2), איזו חלוקה הכי סבירה?</prompt>
+    <answer correct="false">2 ו-2</answer>
+    <answer correct="true">3 ו-1, לכל כיוון</answer>
+    <answer correct="false">תלוי בילד הראשון</answer>
+    <answer correct="false">4 ו-0, לכל כיוון</answer>
+    <explanation lang="he">לשניים מכל מין יש סיכוי של 6/16, כלומר 37.5%, ול-3 ו-1 לכל כיוון יש 8/16, כלומר 50%.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_074" level="2">
+    <prompt lang="he">מטבע הוגן נפל על עץ ב-10 ההטלות הראשונות. כמה פעמים עץ צפויות בסך הכול אחרי 100 הטלות?</prompt>
+    <answer correct="false">50</answer>
+    <answer correct="false">45</answer>
+    <answer correct="true">55</answer>
+    <answer correct="false">60</answer>
+    <explanation lang="he">10 העצים נשארים, ו-90 ההטלות הבאות נותנות בממוצע 45: סך הכול 55. רצפים מתמהלים בהטלות הבאות, הם לא מתוקנים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_075" level="2">
+    <prompt lang="he">רוב תאונות הדרכים קורות קרוב לבית. למה זה לא מוכיח שהכבישים ליד הבית מסוכנים יותר?</prompt>
+    <answer correct="true">רוב הנסיעות הן ליד הבית</answer>
+    <answer correct="false">הכבישים ליד הבית בנויים רע</answer>
+    <answer correct="false">הנהגים עייפים ליד הבית</answer>
+    <answer correct="false">תאונות רחוקות לא מדווחות</answer>
+    <explanation lang="he">נוסעים ליד הבית הרבה יותר. צריך להשוות תאונות לכל קילומטר נסיעה, לא מספרים גולמיים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_076" level="2">
+    <prompt lang="he">מכירות הגלידה ומקרי הטביעה עולים ויורדים יחד. מה ההסבר הסביר ביותר?</prompt>
+    <answer correct="false">גלידה גורמת להתכווצויות</answer>
+    <answer correct="false">טביעות מגבירות את מכירות הגלידה</answer>
+    <answer correct="false">צירוף מקרים גרידא</answer>
+    <answer correct="true">מזג אוויר חם מגביר את שניהם</answer>
+    <explanation lang="he">מזג אוויר חם שולח יותר אנשים גם לדוכני גלידה וגם למים. סיבה משותפת נסתרת יוצרת את המתאם.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_077" level="2">
+    <prompt lang="he">בחדר עם 23 אנשים, מה הסיכוי שמישהו אחר חוגג יום הולדת באותו יום כמו אדם מסוים אחד?</prompt>
+    <answer correct="false">כ-50%</answer>
+    <answer correct="true">כ-6%</answer>
+    <answer correct="false">כ-23%</answer>
+    <answer correct="false">כ-1%</answer>
+    <explanation lang="he">כל אחד מ-22 האחרים מחטיא בסיכוי 364/365, ולכן הסיכוי הוא 1 פחות (364/365)^22, כ-5.9%. ה-50% מתייחס לזוג כלשהו.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_078" level="2">
+    <prompt lang="he">מכונית נוסעת ק״מ אחד ב-30 קמ״ש. כמה מהר עליה לנסוע ק״מ שני כדי שהממוצע לשניהם יהיה 60 קמ״ש?</prompt>
+    <answer correct="false">90 קמ״ש</answer>
+    <answer correct="false">120 קמ״ש</answer>
+    <answer correct="true">זה בלתי אפשרי</answer>
+    <answer correct="false">כל מהירות מעל 60 קמ״ש</answer>
+    <explanation lang="he">ממוצע של 60 קמ״ש על 2 ק״מ מאפשר 2 דקות בסך הכול, אבל הק״מ הראשון ב-30 קמ״ש כבר ניצל את שתיהן.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_079" level="2">
+    <prompt lang="he">בבית חולים אחד יש 15 לידות ביום, ובאחר 45. באיזה יהיו יותר ימים שבהם מעל 60% מהתינוקות בנים?</prompt>
+    <answer correct="true">בבית החולים הקטן</answer>
+    <answer correct="false">בבית החולים הגדול</answer>
+    <answer correct="false">בשניהם בערך אותו דבר</answer>
+    <answer correct="false">באף אחד, אף פעם</answer>
+    <explanation lang="he">מדגמים קטנים נעים יותר: כ-15% מהימים בקטן לעומת כ-7% בגדול. זו דוגמה מפורסמת של כהנמן וטברסקי.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_080" level="2">
+    <prompt lang="he">סיכון עולה מ-1 ל-2 מתוך 10,000, והכותרת היא 'הסיכון הוכפל!'. מה השתנה במונחים מוחלטים?</prompt>
+    <answer correct="false">עלייה של 100 נקודות אחוז</answer>
+    <answer correct="false">עלייה מ-1% ל-2%</answer>
+    <answer correct="false">עכשיו חצי מכל האנשים בסיכון</answer>
+    <answer correct="true">עלייה של 0.01 נקודות אחוז</answer>
+    <explanation lang="he">הסיכון היחסי עלה ב-100%, אבל הסיכון המוחלט עלה רק מ-0.01% ל-0.02%, מקרה נוסף אחד לכל 10,000 איש.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_081" level="3">
+    <prompt lang="he">מבין כל המשפחות עם שני ילדים ולפחות בן אחד (כל ילד 50/50), איזה חלק הן עם שני בנים?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="true">1/3</answer>
+    <answer correct="false">1/4</answer>
+    <answer correct="false">2/3</answer>
+    <explanation lang="he">מתוך בן-בן, בן-בת, בת-בן ובת-בת נפסל רק בת-בת, ונשארים שלושה מקרים שווים, אחד מהם בן-בן. 'הבכור בן' היה נותן 1/2.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_082" level="3">
+    <prompt lang="he">קופסאות: 2 זהב, 2 כסף, 1 מכל סוג. מטבע מקופסה אקראית הוא זהב. מה הסיכוי שגם השני בה זהב?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">1/3</answer>
+    <answer correct="false">3/4</answer>
+    <answer correct="true">2/3</answer>
+    <explanation lang="he">מבין שלושת מטבעות הזהב, שניים נמצאים בקופסת זהב-זהב, ולכל אחד אותו סיכוי להישלף. לכן הסיכוי 2/3 (ברטראן, 1889).</explanation>
+  </question>
+  <question id="sci_math_paradoxes_083" level="3">
+    <prompt lang="he">אחד מ-A, B, C מקבל חנינה באקראי. הסוהר אומר ל-A ש-B יוצא להורג (בהטלת מטבע אם A חונן). מה סיכויי A?</prompt>
+    <answer correct="true">1/3</answer>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">2/3</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="he">הסוהר תמיד יכול לנקוב בשם של מישהו אחר, ולכן A לא לומד דבר: עדיין 1/3. הסיכוי של C עולה ל-2/3, כמו הדלת הסגורה במונטי הול.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_084" level="3">
+    <prompt lang="he">מנחה שלא יודע איפה המכונית פותח באקראי דלת אחרת, ובמקרה יש מאחוריה עז. מה הסיכוי לזכות בהחלפה?</prompt>
+    <answer correct="false">2/3</answer>
+    <answer correct="false">1/3</answer>
+    <answer correct="true">1/2</answer>
+    <answer correct="false">3/4</answer>
+    <explanation lang="he">מבין ארבעת המצבים שווי הסיכוי שבהם נחשפת עז, ההחלפה מנצחת בשניים. בלי הידיעה של המנחה, היתרון נעלם.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_085" level="3">
+    <prompt lang="he">ל-1% יש מחלה. בדיקה מזהה 99% מהחולים ומסמנת 1% מהבריאים. אם התוצאה חיובית, מה הסיכוי למחלה?</prompt>
+    <answer correct="false">99%</answer>
+    <answer correct="true">50%</answer>
+    <answer correct="false">90%</answer>
+    <answer correct="false">1%</answer>
+    <explanation lang="he">מתוך 10,000 איש: 99 חולים יוצאים חיוביים, וגם 99 מתוך 9,900 הבריאים. לכן רק 99 מתוך 198 החיוביים חולים: 50%.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_086" level="3">
+    <prompt lang="he">איך נקראת הטעות שבה מתייחסים ל'הסתברות הראיה בהינתן חפות' כאילו היא 'הסתברות החפות בהינתן הראיה'?</prompt>
+    <answer correct="false">הכשל האקולוגי</answer>
+    <answer correct="false">כשל הצירוף</answer>
+    <answer correct="false">כשל העלות השקועה</answer>
+    <answer correct="true">כשל התובע</answer>
+    <explanation lang="he">סיכוי של אחד למיליון להתאמה מקרית לא אומר סיכוי של אחד למיליון לחפות. זה תלוי בכמה אחרים יכולים להתאים גם.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_087" level="3">
+    <prompt lang="he">למה לחברים של רוב האנשים יש בממוצע יותר חברים מאשר להם?</prompt>
+    <answer correct="true">אנשים פופולריים מופיעים ברשימות רבות</answer>
+    <answer correct="false">אנשים משקרים לגבי מספר החברים שלהם</answer>
+    <answer correct="false">לרוב האנשים אין חברים בכלל</answer>
+    <answer correct="false">חברויות לרוב אינן הדדיות</answer>
+    <explanation lang="he">אדם עם 100 חברים מופיע ב-100 רשימות חברים, ואדם עם חבר אחד רק באחת. ממוצע על פני חברים סופר את הפופולריים שוב ושוב.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_088" level="3">
+    <prompt lang="he">אוטובוסים מגיעים באקראי (תהליך פואסון), בממוצע כל 10 דקות. מהו זמן ההמתנה הממוצע?</prompt>
+    <answer correct="false">5 דקות</answer>
+    <answer correct="false">2.5 דקות</answer>
+    <answer correct="true">10 דקות</answer>
+    <answer correct="false">20 דקות</answer>
+    <explanation lang="he">הגעה אקראית נוטה ליפול בפער ארוך, כי פערים ארוכים מכסים יותר זמן. באוטובוסים של פואסון ההמתנה הממוצעת היא 10 דקות שלמות.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_089" level="3">
+    <prompt lang="he">בבית ספר יש כיתה של 10 תלמידים וכיתה של 90. מהו גודל הכיתה הממוצע מנקודת המבט של התלמידים?</prompt>
+    <answer correct="false">50</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">90</answer>
+    <answer correct="true">82</answer>
+    <explanation lang="he">10 תלמידים יושבים בכיתה של 10 ו-90 בכיתה של 90: (10 × 10 + 90 × 90) חלקי 100 = 82. הממוצע לכיתה הוא 50, אבל לתלמידים 82.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_090" level="3">
+    <prompt lang="he">מטילים מטבע עד שיוצא עץ. אם זה לוקח k הטלות, הפרס הוא 2^k דולר. מהי תוחלת הפרס?</prompt>
+    <answer correct="false">2 דולר</answer>
+    <answer correct="true">אינסופית</answer>
+    <answer correct="false">4 דולר</answer>
+    <answer correct="false">100 דולר</answer>
+    <explanation lang="he">כל תוצאה אפשרית תורמת לתוחלת (1/2)^k × 2^k, כלומר דולר אחד, ויש אינסוף תוצאות, ולכן הסכום אינסופי.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_091" level="3">
+    <prompt lang="he">איך פתר דניאל ברנולי את פרדוקס סנט פטרבורג ב-1738?</prompt>
+    <answer correct="false">הוכיח שהתוחלת דווקא סופית</answer>
+    <answer correct="false">אסר על משחקים עם פרסים אינסופיים</answer>
+    <answer correct="true">טען שכל דולר נוסף שווה פחות ופחות</answer>
+    <answer correct="false">הראה שהמטבע במשחק חייב להיות מוטה</answer>
+    <explanation lang="he">הוא העריך כסף לפי התועלת שלו, שגדלה כמו לוגריתם. עם הערכה כזאת, המשחק שווה סכום צנוע וסופי.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_092" level="3">
+    <prompt lang="he">שתי מעטפות: טיעון נאיבי אומר שבשנייה יש 2A או A/2, חצי-חצי. איזו תוחלת יוצאת ממנו?</prompt>
+    <answer correct="true">1.25A</answer>
+    <answer correct="false">A</answer>
+    <answer correct="false">2A</answer>
+    <answer correct="false">1.5A</answer>
+    <explanation lang="he">התוחלת היא (2A + A/2) חלקי 2 = 1.25A, ולפי זה תמיד כדאי להחליף, וגם להחליף בחזרה. זה אבסורד, ולכן בטיעון יש פגם.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_093" level="3">
+    <prompt lang="he">ב-1973 ברקלי קיבלה גברים בשיעור כולל גבוה יותר. מה הראו הנתונים לפי מחלקות?</prompt>
+    <answer correct="false">כל המחלקות העדיפו גברים</answer>
+    <answer correct="true">רוב המחלקות לא העדיפו גברים</answer>
+    <answer correct="false">הנתונים זויפו</answer>
+    <answer correct="false">נשים פנו בעיקר למחלקות קלות</answer>
+    <explanation lang="he">נשים פנו יותר למחלקות תחרותיות עם שיעורי קבלה נמוכים. בתוך המחלקות כמעט לא הייתה הטיה נגדן.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_094" level="3">
+    <prompt lang="he">טיפול A ניצח את B באבנים קטנות וגם בגדולות, ובכל זאת B ניצח בסיכום הכולל. מה ההסבר?</prompt>
+    <answer correct="false">טיפול B פשוט טוב יותר</answer>
+    <answer correct="false">המחקר ספר מטופלים פעמיים</answer>
+    <answer correct="false">אבנים קטנות היו נדירות הרבה יותר במחקר</answer>
+    <answer correct="true">טיפול A ניתן בעיקר לאבנים גדולות וקשות</answer>
+    <explanation lang="he">בנתוני 1986, A הצליח ב-93% מול 87% באבנים קטנות וב-73% מול 69% בגדולות, אבל A קיבל הרבה יותר מהמקרים הקשים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_095" level="3">
+    <prompt lang="he">מכללה מקבלת בעלי ציונים או מבחן כניסה גבוהים. בין המתקבלים שני המדדים נראים הפוכים. איך זה נקרא?</prompt>
+    <answer correct="false">הפרדוקס של סימפסון</answer>
+    <answer correct="false">כשל המהמר</answer>
+    <answer correct="true">הפרדוקס של ברקסון</answer>
+    <answer correct="false">חוק בנפורד</answer>
+    <explanation lang="he">הסינון לפי 'זה או זה' משמיט את מי שנמוכים בשניהם, וזה יוצר קשר שלילי מדומה. זה הפרדוקס של ברקסון.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_096" level="3">
+    <prompt lang="he">ב-1638, מה הסיק גלילאו מההתאמה בין המספרים הטבעיים לריבועים שלהם?</prompt>
+    <answer correct="true">'שווה', 'יותר' ו'פחות' לא חלים על אינסוף</answer>
+    <answer correct="false">יש יותר מספרים מריבועים</answer>
+    <answer correct="false">יש יותר ריבועים ממספרים</answer>
+    <answer correct="false">אי אפשר בכלל להתאים בין קבוצות אינסופיות</answer>
+    <explanation lang="he">גלילאו ויתר על השוואת אוספים אינסופיים. קנטור הלך מאוחר יותר בדרך ההפוכה: התאמה אחד-לאחד מגדירה גודל שווה.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_097" level="3">
+    <prompt lang="he">מה מוכיחה שיטת האלכסון של קנטור (1891)?</prompt>
+    <answer correct="false">יש אינסוף מספרים ראשוניים</answer>
+    <answer correct="false">השורש של 2 אינו רציונלי</answer>
+    <answer correct="true">אי אפשר לסדר את הממשיים ברשימה</answer>
+    <answer correct="false">לכל מספר יש ייצוג עשרוני</answer>
+    <explanation lang="he">בכל רשימה של ממשיים משנים את הספרה ה-n של המספר ה-n ובונים מספר שאינו ברשימה. לכן הממשיים אינם בני מנייה.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_098" level="3">
+    <prompt lang="he">האם יש יותר שברים (מספרים רציונליים) ממספרים טבעיים?</prompt>
+    <answer correct="false">כן, אינסוף פעמים יותר</answer>
+    <answer correct="true">לא, אפשר לסדר אותם ברשימה</answer>
+    <answer correct="false">כן, פי שניים</answer>
+    <answer correct="false">לא, יש פחות שברים ממספרים טבעיים</answer>
+    <explanation lang="he">קנטור סידר את כל השברים ברשימה בהליכה בזיגזג על טבלה של מונים ומכנים, ולכן לשתי הקבוצות אותו גודל.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_099" level="3">
+    <prompt lang="he">למי כתב ראסל ב-1902 שהפרדוקס שגילה הופך את מערכת הלוגיקה החדשה של הנמען לסותרת?</prompt>
+    <answer correct="false">גאורג קנטור</answer>
+    <answer correct="false">דויד הילברט</answer>
+    <answer correct="false">קורט גדל</answer>
+    <answer correct="true">גוטלוב פרגה</answer>
+    <explanation lang="he">בספרו של פרגה 'חוקי היסוד של האריתמטיקה' כל תכונה מגדירה קבוצה. קבוצת כל הקבוצות שאינן איברים של עצמן שברה את זה.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_100" level="3">
+    <prompt lang="he">משפט אי-השלמות הראשון של גדל (1931) אומר שמערכת עקבית שמכילה אריתמטיקה בסיסית...</prompt>
+    <answer correct="true">לא יכולה להכריע בחלק מהטענות שלה</answer>
+    <answer correct="false">חייבת להכיל סתירה</answer>
+    <answer correct="false">יכולה להוכיח כל טענה נכונה שהיא מנסחת</answer>
+    <answer correct="false">אפשר להחליף אותה במחשב</answer>
+    <explanation lang="he">יש בה טענות שאי אפשר להוכיח או להפריך בתוכה, והוספתן כאקסיומות רק יוצרת טענות חדשות כאלה.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_101" level="3">
+    <prompt lang="he">סיבוב y = 1/x עבור x ≥ 1 סביב ציר x יוצר את קרן גבריאל. מהו הנפח שלה?</prompt>
+    <answer correct="false">אינסופי</answer>
+    <answer correct="false">2π</answer>
+    <answer correct="true">π</answer>
+    <answer correct="false">π/2</answer>
+    <explanation lang="he">הנפח הוא π כפול האינטגרל של 1/x² מ-1 עד אינסוף, כלומר π. בשטח הפנים מופיע האינטגרל של 1/x, שמתבדר, ולכן הוא אינסופי.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_102" level="3">
+    <prompt lang="he">איזה מאמר של בנואה מנדלברוט מ-1967 השתמש בפרדוקס קו החוף כדי להציג רעיונות של פרקטלים?</prompt>
+    <answer correct="false">הגאומטריה הפרקטלית של הטבע</answer>
+    <answer correct="true">מה אורכו של החוף של בריטניה?</answer>
+    <answer correct="false">כאוס: יצירתו של מדע חדש</answer>
+    <answer correct="false">צורת המרחב</answer>
+    <explanation lang="he">המאמר פורסם ב-Science ונשען על נתונים של לואיס פריי ריצ'רדסון, שהראו שאורך גבולות וחופים גדל ככל שהסרגל מתקצר.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_103" level="3">
+    <prompt lang="he">איך הראה ניקול אורסם, בסביבות 1350, שהטור ההרמוני מתבדר?</prompt>
+    <answer correct="true">קיבץ איברים לבלוקים ששווים לפחות 1/2</answer>
+    <answer correct="false">הראה שכל איבר גדול מ-1/2</answer>
+    <answer correct="false">חישב את הסכום בעזרת טבלאות</answer>
+    <answer correct="false">הכפיל כל איבר בריבוע שלו</answer>
+    <explanation lang="he">1/3 + 1/4 &gt; 1/2, וגם 1/5 + ... + 1/8 &gt; 1/2, וכן הלאה. אינסוף בלוקים של לפחות 1/2 מסתכמים באינסוף.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_104" level="3">
+    <prompt lang="he">בניגוד לטור ההרמוני, הטור 1 + 1/4 + 1/9 + 1/16 + ... מתכנס. לאיזה ערך? (אוילר, 1734)</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">e</answer>
+    <answer correct="false">π/2</answer>
+    <answer correct="true">π²/6</answer>
+    <explanation lang="he">סכום 1/n² הוא π²/6, כ-1.645, והבעיה נקראת בעיית בזל. ריבוע האיברים גורם להם לקטון מספיק מהר כדי לתת סכום סופי.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_105" level="3">
+    <prompt lang="he">חץ פוגע באקראי, באופן אחיד, בעיגול ברדיוס 1. מה הסיכוי שיפגע במרחק של עד 0.5 מהמרכז?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="true">1/4</answer>
+    <answer correct="false">1/3</answer>
+    <answer correct="false">1/8</answer>
+    <explanation lang="he">השטח גדל כמו ריבוע הרדיוס: π(0.5)² חלקי π(1)² = 1/4. חצי מהרדיוס מכסה רק רבע מהשטח.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_106" level="3">
+    <prompt lang="he">אכילס רץ מהר פי 10 מצב שמתחיל 100 מטרים לפניו. כמה ירוץ אכילס עד שישיג אותו?</prompt>
+    <answer correct="false">110 מטרים</answer>
+    <answer correct="false">הוא לעולם לא משיג אותו</answer>
+    <answer correct="false">1,000 מטרים</answer>
+    <answer correct="true">כ-111.1 מטרים</answer>
+    <explanation lang="he">100 + 10 + 1 + 0.1 + ... = 100 חלקי (1 − 1/10) = 1000/9, כ-111.1 מטרים. אינסוף שלבים נכנסים במרחק ובזמן סופיים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_107" level="3">
+    <prompt lang="he">בחידת הריבוע החסר יש צלעות באורכים 2, 3, 5, 8 ו-13. מאיזו סדרה הם לקוחים?</prompt>
+    <answer correct="true">סדרת פיבונאצ'י</answer>
+    <answer correct="false">המספרים הראשוניים</answer>
+    <answer correct="false">המספרים הריבועיים</answer>
+    <answer correct="false">החזקות של 2</answer>
+    <explanation lang="he">יחסים בין מספרי פיבונאצ'י, כמו 2/5 ו-3/8, קרובים זה לזה אבל לא שווים, ולכן הצלעות ה'ישרות' מסתירות כיפוף קטן.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_108" level="3">
+    <prompt lang="he">איזה מאגר נתונים מהבאים לא צפוי לציית לחוק בנפורד?</prompt>
+    <answer correct="false">אוכלוסיות של ערים בעולם</answer>
+    <answer correct="false">אורכי נהרות</answer>
+    <answer correct="true">גובה מבוגרים בסנטימטרים</answer>
+    <answer correct="false">הכנסות של חברות</answer>
+    <explanation lang="he">חוק בנפורד דורש נתונים שמתפרסים על פני כמה סדרי גודל. גובה של מבוגרים מתחיל כמעט תמיד ב-1 (150 עד 199 ס״מ).</explanation>
+  </question>
+  <question id="sci_math_paradoxes_109" level="3">
+    <prompt lang="he">שלושה מצביעים מדרגים A&gt;B&gt;C, B&gt;C&gt;A ו-C&gt;A&gt;B. מה נותנות הצבעות הרוב בין כל זוג מועמדים?</prompt>
+    <answer correct="false">המועמד A מנצח בכל עימות</answer>
+    <answer correct="true">מעגל: כל אחד מנצח אחד ומפסיד לאחר</answer>
+    <answer correct="false">תיקו משולש בכל הצבעה</answer>
+    <answer correct="false">המועמד B מנצח בכל עימות</answer>
+    <explanation lang="he">כל זוג מוכרע 2 מול 1: A גובר על B, ו-B על C, אבל C גובר על A. אין מנצח כולל: זה פרדוקס קונדורסה (1785).</explanation>
+  </question>
+  <question id="sci_math_paradoxes_110" level="3">
+    <prompt lang="he">קבוצה X היא {1, 2, 3} וקבוצה Y היא {4, 5, 6}. מה קורה לממוצעים כשמעבירים את 4 מ-Y ל-X?</prompt>
+    <answer correct="true">שני הממוצעים עולים</answer>
+    <answer correct="false">שני הממוצעים יורדים</answer>
+    <answer correct="false">של X עולה ושל Y יורד</answer>
+    <answer correct="false">אף ממוצע לא משתנה</answer>
+    <explanation lang="he">הממוצע של X עולה מ-2 ל-2.5, ושל Y מ-5 ל-5.5. זו תופעת ויל רוג'רס, שמופיעה כשמטופלים עוברים בין שלבי מחלה.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_111" level="3">
+    <prompt lang="he">מה הסיקו גילוביץ', ואלונה וטברסקי ב-1985 על היד החמה בכדורסל?</prompt>
+    <answer correct="false">הרצפים היו ארוכים בהרבה ממקרה</answer>
+    <answer correct="false">רק בזריקות עונשין היו רצפים</answer>
+    <answer correct="false">שחקנים קלעו גרוע יותר כשצפו בהם</answer>
+    <answer correct="true">הרצפים התאימו למקרה בלבד</answer>
+    <explanation lang="he">הם לא מצאו יותר רצפים ממה שהטלות מטבע היו נותנות, וקראו ליד החמה אשליה קוגניטיבית. מחקרים מאוחרים ערערו על כך.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_112" level="3">
+    <prompt lang="he">בוחרים מספר באקראי, באופן אחיד, בין 0 ל-1. מה הסיכוי שהוא בדיוק 0.5?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">1/10</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">1/1,000,000</answer>
+    <explanation lang="he">יש אינסוף שאינו בן מנייה של ערכים אפשריים, ולכל ערך בודד הסתברות 0. ובכל זאת 0.5 יכול לצאת: הסתברות 0 אינה פירושה בלתי אפשרי.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_113" level="3">
+    <prompt lang="he">קוף מקליד 6 אותיות אקראיות במקלדת של 26 אותיות לטיניות. מה הסיכוי שיקליד banana?</prompt>
+    <answer correct="false">1 ל-156</answer>
+    <answer correct="true">1 ל-26^6, כ-309 מיליון</answer>
+    <answer correct="false">1 ל-6^26, כ-10^20</answer>
+    <answer correct="false">1 ל-2^26, כ-67 מיליון</answer>
+    <explanation lang="he">כל אות צריכה להתאים בסיכוי 1/26, ולכן הסיכוי הוא (1/26)^6, אחד ל-308,915,776. טקסטים ארוכים יותר נעשים בלתי סבירים עד אבסורד.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_114" level="3">
+    <prompt lang="he">'הוכחה' מפורסמת באינדוקציה מראה שכל הסוסים באותו צבע. באיזה שלב היא נכשלת?</prompt>
+    <answer correct="true">במעבר מסוס אחד לשני סוסים</answer>
+    <answer correct="false">במקרה של סוס אחד</answer>
+    <answer correct="false">במעבר מ-10 ל-11 סוסים</answer>
+    <answer correct="false">בספירה הסופית של כל הסוסים</answer>
+    <explanation lang="he">הצעד מוציא סוס אחד ואחר כך סוס אחר, ומסתמך על חפיפה בין שתי הקבוצות. עם 2 סוסים בלבד אין להן אף סוס משותף.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_115" level="3">
+    <prompt lang="he">בחשבון אינפיניטסימלי, למה ∞ − ∞ נקרא צורה בלתי מוגדרת?</prompt>
+    <answer correct="false">הוא תמיד שווה 0</answer>
+    <answer correct="false">הוא תמיד שווה אינסוף</answer>
+    <answer correct="false">הוא שווה 1 לפי מוסכמה</answer>
+    <answer correct="true">גבולות כאלה יכולים לצאת כל ערך</answer>
+    <explanation lang="he">הביטוי (x + 5) − x שואף ל-5, הביטוי x² − x שואף לאינסוף, ו-x − x² למינוס אינסוף. הצורה עצמה לא קובעת את הגבול.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_116" level="3">
+    <prompt lang="he">מדריכי טיסה ראו שאחרי שבח באות נחיתות גרועות יותר, ואחרי ביקורת טובות יותר. מה הסיבה העיקרית?</prompt>
+    <answer correct="false">שבחים מעצלים טייסים</answer>
+    <answer correct="true">נסיגה לממוצע</answer>
+    <answer correct="false">עונש באמת עובד טוב יותר</answer>
+    <answer correct="false">המדריכים נתנו ציונים לא הוגנים</answer>
+    <explanation lang="he">הדוגמה הקלאסית של כהנמן: אחרי נחיתה טובה במיוחד באה בדרך כלל נחיתה רגילה יותר, בלי קשר לתגובת המדריכים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_117" level="3">
+    <prompt lang="he">מטילים מטבע הוגן 1,000 פעמים. מה הסיכוי שייצא עץ בדיוק 500 פעמים?</prompt>
+    <answer correct="false">כ-50%</answer>
+    <answer correct="false">כ-25%</answer>
+    <answer correct="true">כ-2.5%</answer>
+    <answer correct="false">כ-0.1%</answer>
+    <explanation lang="he">הסיכוי הוא C(1000, 500) חלקי 2^1000, כ-2.5%. 500 היא התוצאה הבודדת הסבירה ביותר, אבל יש תוצאות רבות אחרות קרובות אליה.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_118" level="3">
+    <prompt lang="he">על איזו אקסיומה שנויה במחלוקת של תורת הקבוצות נשען פרדוקס בנך-טרסקי?</prompt>
+    <answer correct="true">אקסיומת הבחירה</answer>
+    <answer correct="false">אקסיומת האינסוף</answer>
+    <answer correct="false">אקסיומת המקבילים</answer>
+    <answer correct="false">אקסיומת ההיקפיות</answer>
+    <explanation lang="he">אקסיומת הבחירה מאפשרת לבחור נקודה מכל אחת מאינסוף קבוצות בלי שום כלל, וכך נבנים החלקים המוזרים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_119" level="3">
+    <prompt lang="he">הימורים הוגנים של דולר: 10 דולר מול 990 של קזינו, עד שצד אחד מתרושש. מה הסיכוי שצד ה-10 יזכה בהכול?</prompt>
+    <answer correct="false">50%</answer>
+    <answer correct="false">10%</answer>
+    <answer correct="false">0.1%</answer>
+    <answer correct="true">1%</answer>
+    <explanation lang="he">במשחק הוגן, הסיכוי לרושש את הצד השני שווה לחלק של הצד בכסף הכולל: 10 חלקי 1,000, כלומר 1%. קופה קטנה בדרך כלל מפסידה.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_120" level="3">
+    <prompt lang="he">עם 70 אנשים ו-365 ימי הולדת שווי סיכוי, מה הסיכוי ששניים חוגגים יום הולדת באותו יום?</prompt>
+    <answer correct="false">כ-70%</answer>
+    <answer correct="false">כ-50%</answer>
+    <answer correct="true">כ-99.9%</answer>
+    <answer correct="false">כ-19%</answer>
+    <explanation lang="he">הסיכוי שכל ה-70 שונים הוא כ-0.08%, ולכן יש התאמה בכ-99.9% מהמקרים, עם הרבה פחות מ-365 אנשים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_121" level="4">
+    <prompt lang="he">משפחות עם שני ילדים ולפחות בן אחד שנולד ביום שלישי (כל המקרים שווי סיכוי): איזה חלק עם שני בנים?</prompt>
+    <answer correct="false">1/3</answer>
+    <answer correct="false">1/2</answer>
+    <answer correct="true">13/27</answer>
+    <answer correct="false">1/7</answer>
+    <explanation lang="he">מבין 27 הצירופים שווי הסיכוי (מין ויום בשבוע) עם בן שנולד ביום שלישי, 13 הם שני בנים. פרט נוסף על בן אחד מקרב את התשובה ל-1/2.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_122" level="4">
+    <prompt lang="he">מחברים 2 נקודות אקראיות על מעגל. מה הסיכוי שהמיתר ארוך מצלע המשולש שווה הצלעות החסום במעגל?</prompt>
+    <answer correct="true">1/3</answer>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">1/4</answer>
+    <answer correct="false">2/3</answer>
+    <explanation lang="he">מקבעים קצה אחד; המיתר ארוך יותר רק אם הקצה השני נופל בשליש הנגדי של המעגל: 1/3. שיטות אחרות לבחירת מיתר נותנות 1/2 או 1/4.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_123" level="4">
+    <prompt lang="he">מנחה מציע החלפה רק כשהבחירה הראשונה היא המכונית. אם הוצעה החלפה, מה הסיכוי שהיא תזכה?</prompt>
+    <answer correct="false">2/3</answer>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">1/3</answer>
+    <answer correct="true">0</answer>
+    <explanation lang="he">ההצעה עצמה מגלה שהבחירה הראשונה היא המכונית, ולכן ההחלפה תמיד מפסידה. הכלל של המנחה, ולא רק הדלת שנפתחה, קובע.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_124" level="4">
+    <prompt lang="he">4 דלתות ומכונית אחת. אחרי הבחירה המנחה, שיודע, חושף עז. מעבר לדלת סגורה אחרת באקראי מנצח בסיכוי?</prompt>
+    <answer correct="false">1/4</answer>
+    <answer correct="true">3/8</answer>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">3/4</answer>
+    <explanation lang="he">הבחירה הראשונה היא עז ב-3/4 מהמקרים, ואז המכונית מאחורי אחת משתי הדלתות הסגורות האחרות: 3/4 × 1/2 = 3/8, יותר מ-1/4.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_125" level="4">
+    <prompt lang="he">לטור של גרנדי 1 − 1 + 1 − 1 + ... אין סכום רגיל. איזו שיטה נותנת לו ערך, ואיזה ערך?</prompt>
+    <answer correct="false">סכימת אבל נותנת 0</answer>
+    <answer correct="false">גבול רגיל נותן 1</answer>
+    <answer correct="true">מיצוע צ'זארו נותן 1/2</answer>
+    <answer correct="false">רגולריזציית זטא נותנת 1</answer>
+    <explanation lang="he">לסכומים החלקיים 1, 0, 1, 0, ... יש ממוצעים מצטברים ששואפים ל-1/2. גם השיטה של אבל נותנת 1/2.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_126" level="4">
+    <prompt lang="he">ל-1 מכל 1,000 יש מחלה. בדיקה מגלה כל חולה ומסמנת 5% מהבריאים. מה הסיכוי שתוצאה חיובית מעידה על מחלה?</prompt>
+    <answer correct="true">כ-2%</answer>
+    <answer correct="false">כ-95%</answer>
+    <answer correct="false">כ-50%</answer>
+    <answer correct="false">כ-5%</answer>
+    <explanation lang="he">מכל 1,000 איש: חיובי אמיתי אחד וכ-50 חיוביים שגויים, כלומר כ-1 ל-51, כ-2%. במחקר בהרווארד ב-1978 התשובה הנפוצה הייתה 95%.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_127" level="4">
+    <prompt lang="he">למה הנתון 'אחד ל-73 מיליון' במשפט של סאלי קלארק ב-1999 היה שגוי מאוד?</prompt>
+    <answer correct="false">הוא נשען על מדגם קטן מדי של משפחות בריטיות</answer>
+    <answer correct="false">הוא התעלם מגיל ההורים</answer>
+    <answer correct="false">זו הייתה טעות הקלדה פשוטה</answer>
+    <answer correct="true">הוא הניח ששני מקרי מוות בעריסה בלתי תלויים</answer>
+    <explanation lang="he">העלאה בריבוע של 1 ל-8,543 מניחה אי-תלות, אבל במשפחה יש גורמי סיכון משותפים. בנוסף, הנתון פורש בטעות כסיכוי לחפות.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_128" level="4">
+    <prompt lang="he">ג'וזף ברקסון (1946) הראה שקשרים מדומים בין מחלות יכולים להופיע באיזה סוג מחקר?</prompt>
+    <answer correct="false">סקרים של תאומים זהים שגדלו בנפרד</answer>
+    <answer correct="true">מחקרים על מטופלים בבתי חולים בלבד</answer>
+    <answer correct="false">סקרים טלפוניים בחיוג אקראי</answer>
+    <answer correct="false">ניסויים עם קבוצת פלצבו</answer>
+    <explanation lang="he">מטופלים נמצאים בבית החולים כי יש להם מחלה כלשהי, ולכן הבחירה בהם יכולה ליצור קשרים בין מחלות שלא קיימים מחוץ לבית החולים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_129" level="4">
+    <prompt lang="he">לג'סטיס היה ממוצע חבטות גבוה משל ג'יטר גם ב-1995 וגם ב-1996, אבל במצטבר ג'יטר גבוה יותר. איך?</prompt>
+    <answer correct="false">המספרים של ג'יטר נספרו לא נכון בליגה</answer>
+    <answer correct="false">ג'סטיס שיחק ביותר משחקים</answer>
+    <answer correct="true">חלוקת החבטות שלהם בין השנים שונה מאוד</answer>
+    <answer correct="false">אי אפשר לשלב ממוצעים</answer>
+    <explanation lang="he">ג'יטר חבט 0.250 ב-48 ניסיונות בלבד ב-1995 ו-0.314 ב-582 ב-1996. אצל ג'סטיס המשקלות הפוכים: פרדוקס סימפסון אמיתי.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_130" level="4">
+    <prompt lang="he">הפרדוקס של פארונדו: משחקים A ו-B מפסידים כסף כל אחד לבדו. מה יכול לקרות כשמשחקים אותם לסירוגין?</prompt>
+    <answer correct="false">מפסידים מהר פי שניים</answer>
+    <answer correct="false">תמיד יוצאים מאוזנים</answer>
+    <answer correct="false">ההפסד יכול רק לגדול</answer>
+    <answer correct="true">השילוב יכול להרוויח</answer>
+    <explanation lang="he">חואן פארונדו (1996) בנה את B כך שיהיה תלוי בהון הנוכחי, ולכן שילוב עם A מטה את הסיכויים לטובה. שני מפסידים יוצרים מנצח.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_131" level="4">
+    <prompt lang="he">למה פרדוקס בנך-טרסקי לא סותר את העובדה שהזזת חלקים שומרת על הנפח הכולל?</prompt>
+    <answer correct="true">לחלקים אין נפח מוגדר</answer>
+    <answer correct="false">החלקים נמתחים מעט</answer>
+    <answer correct="false">הכדור השני חלול</answer>
+    <answer correct="false">במתמטיקה אין שימור נפח</answer>
+    <explanation lang="he">החלקים אינם מדידים: אי אפשר לייחס להם נפח, ולכן אי אפשר בכלל לנסח בעזרתם 'נפח לפני שווה לנפח אחרי'.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_132" level="4">
+    <prompt lang="he">למלון המלא של הילברט מגיעים אינסוף אוטובוסים, ובכל אחד אינסוף אורחים. איזו שיטה עובדת?</prompt>
+    <answer correct="false">כולם עוברים חדר אחד קדימה לכל אוטובוס</answer>
+    <answer correct="false">כל אוטובוס מקבל חדר אחד</answer>
+    <answer correct="true">מספרי חדרים שהם חזקות של ראשוניים</answer>
+    <answer correct="false">כל האורחים חולקים חדרים בזוגות</answer>
+    <explanation lang="he">הוותיקים עוברים לחדרים 2^n, והאורח ה-n של אוטובוס k לחדר p^n, כש-p הוא הראשוני ה-(k+1). חזקות של ראשוניים שונים לא מתנגשות.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_133" level="4">
+    <prompt lang="he">משפט קנטור אומר שלכל קבוצה S, קבוצת כל תת-הקבוצות של S היא...</prompt>
+    <answer correct="false">באותו גודל כמו S</answer>
+    <answer correct="true">גדולה ממש מ-S</answer>
+    <answer correct="false">קטנה מ-S אם S אינסופית</answer>
+    <answer correct="false">תמיד בת מנייה</answer>
+    <explanation lang="he">שום התאמה לא מכסה את כל תת-הקבוצות: תת-הקבוצה של האיברים שאינם בבן הזוג שלהם תמיד מוחמצת. לכן אין אינסוף גדול ביותר.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_134" level="4">
+    <prompt lang="he">המספרים האלגבריים הם בני מנייה, והממשיים לא. מה נובע מכך על המספרים הטרנסצנדנטיים?</prompt>
+    <answer correct="false">הם בני מנייה</answer>
+    <answer correct="false">הם רק π ו-e</answer>
+    <answer correct="false">הם נדירים הרבה יותר מהמספרים האלגבריים</answer>
+    <answer correct="true">כמעט כל המספרים הממשיים טרנסצנדנטיים</answer>
+    <explanation lang="he">הוצאת קבוצה בת מנייה מקבוצה שאינה בת מנייה משאירה קבוצה שאינה בת מנייה, ולכן כמעט כל מספר ממשי הוא טרנסצנדנטי.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_135" level="4">
+    <prompt lang="he">קנטור כתב 'אני רואה זאת, אבל איני מאמין' (1877) על איזו תוצאה שלו?</prompt>
+    <answer correct="true">בקטע יש אותו מספר נקודות כמו בריבוע</answer>
+    <answer correct="false">אפשר לסדר את הרציונליים ברשימה</answer>
+    <answer correct="false">יש אינסופים גדולים מאחרים</answer>
+    <answer correct="false">האלכסון של ריבוע הוא אי-רציונלי</answer>
+    <explanation lang="he">הוא התאים אחד-לאחד את נקודות הקטע לנקודות הריבוע, ולכן הממד אינו משנה את מספר הנקודות.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_136" level="4">
+    <prompt lang="he">איך תורת הקבוצות של צרמלו-פרנקל נמנעת מהפרדוקס של ראסל?</prompt>
+    <answer correct="false">היא אוסרת כל קבוצה אינסופית</answer>
+    <answer correct="false">היא מכריזה שהפרדוקס נכון</answer>
+    <answer correct="true">קבוצות חדשות נחתכות רק מקבוצות קיימות</answer>
+    <answer correct="false">היא מוותרת על הקבוצה הריקה</answer>
+    <explanation lang="he">אקסיומת ההפרדה בונה את {x ב-A : תכונה} רק בתוך קבוצה A שכבר קיימת, ולכן אי אפשר לבנות 'קבוצה של כל הקבוצות'.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_137" level="4">
+    <prompt lang="he">משפט אי-השלמות השני של גדל אומר שמערכת עקבית כמו האריתמטיקה של פאנו אינה יכולה...</prompt>
+    <answer correct="false">להוכיח כל טענה שהיא</answer>
+    <answer correct="true">להוכיח את העקביות של עצמה</answer>
+    <answer correct="false">להכיל את המספר אפס</answer>
+    <answer correct="false">להיכתב במלואה</answer>
+    <explanation lang="he">אילו מערכת כזאת הייתה מוכיחה את העקביות של עצמה, היא הייתה לא עקבית. אפשר להוכיח עקביות רק ממערכת חזקה יותר.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_138" level="4">
+    <prompt lang="he">המשפט הבלתי ניתן להוכחה של גדל אומר, בערך, מה על עצמו?</prompt>
+    <answer correct="true">'אי אפשר להוכיח את הטענה הזאת כאן'</answer>
+    <answer correct="false">'הטענה הזאת שקרית'</answer>
+    <answer correct="false">'אפשר להוכיח כאן כל טענה נכונה שהיא'</answer>
+    <answer correct="false">'אפס שווה לאחד'</answer>
+    <explanation lang="he">בשונה ממשפט השקרן, הוא מדבר על יכולת הוכחה ולא על אמת. אם המערכת עקבית, המשפט נכון ואינו ניתן להוכחה בה.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_139" level="4">
+    <prompt lang="he">למה הביטוי 'המספר הטבעי הקטן ביותר שאי אפשר לתאר בפחות מעשרים מילים' פרדוקסלי?</prompt>
+    <answer correct="false">אין מספר כזה</answer>
+    <answer correct="false">הוא מתייחס בסתר למספר אינסופי כלשהו</answer>
+    <answer correct="false">הוא מגדיר מספר שלילי</answer>
+    <answer correct="true">הביטוי עצמו קצר מעשרים מילים</answer>
+    <explanation lang="he">בפחות מ-20 מילים אפשר לתאר רק מספר סופי של מספרים, ולכן מספר כזה קיים, אבל הביטוי מתאר אותו. ראסל ייחס את הרעיון לג׳. ג׳. ברי.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_140" level="4">
+    <prompt lang="he">מהמשפט 'אם המשפט הזה נכון, אז X', לוגיקה נאיבית מאפשרת להוכיח מה?</prompt>
+    <answer correct="false">רק ש-X שקרי</answer>
+    <answer correct="true">כל טענה X שהיא</answer>
+    <answer correct="false">כלום, המשפט חסר משמעות</answer>
+    <answer correct="false">רק טענות על מספרים</answer>
+    <explanation lang="he">מניחים את המשפט ומקבלים X, ולכן המשפט נכון, ולכן X נכון. האסקל קרי (1942) הראה שזה עובד לכל X.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_141" level="4">
+    <prompt lang="he">לפתית השלג של קוך היקף אינסופי. פי כמה השטח שלו גדול משטח המשולש שממנו התחיל?</prompt>
+    <answer correct="false">פי אינסוף</answer>
+    <answer correct="false">פי 2</answer>
+    <answer correct="true">פי 8/5</answer>
+    <answer correct="false">פי 4/3</answer>
+    <explanation lang="he">בכל שלב מתווספים משולשים שהשטח הכולל שלהם יוצר טור הנדסי. הוא מתכנס, ומתקבל 8/5 משטח המשולש המקורי.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_142" level="4">
+    <prompt lang="he">כמה איברים של הטור ההרמוני 1 + 1/2 + 1/3 + ... צריך כדי שהסכום יעבור את 10?</prompt>
+    <answer correct="true">12,367</answer>
+    <answer correct="false">1,000</answer>
+    <answer correct="false">100</answer>
+    <answer correct="false">כמיליארד</answer>
+    <explanation lang="he">הסכום החלקי הוא בערך ln n + 0.577, ולכן הוא עובר את 10 ב-n = 12,367. כדי לעבור את 100 צריך כ-1.5 × 10^43 איברים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_143" level="4">
+    <prompt lang="he">משפט הסידור מחדש של רימן: את איברי טור שמתכנס בתנאי אפשר לסדר מחדש כך שיתכנס ל...</prompt>
+    <answer correct="false">סכומו המקורי בלבד</answer>
+    <answer correct="false">אפס בלבד</answer>
+    <answer correct="false">סכום גדול יותר בלבד</answer>
+    <answer correct="true">כל מספר ממשי שהוא</answer>
+    <explanation lang="he">האיברים החיוביים והשליליים שלו מתבדרים כל אחד לחוד, ולכן בבחירת סדר מתאים אפשר לכוון את הסכומים החלקיים לכל יעד.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_144" level="4">
+    <prompt lang="he">מהו הסכום של הטור ההרמוני המתחלף 1 − 1/2 + 1/3 − 1/4 + ...?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">ln 2 ≈ 0.693</answer>
+    <answer correct="false">π/4</answer>
+    <answer correct="false">הוא מתבדר</answer>
+    <explanation lang="he">בניגוד לטור ההרמוני, הסימנים המתחלפים גורמים לו להתכנס, ל-ln 2. בסדר אחר, אותם איברים יכולים לתת סכום אחר.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_145" level="4">
+    <prompt lang="he">כשמערמים ספרים זהים על קצה שולחן, כמה רחוק יכול הספר העליון לבלוט, אם יש מספיק ספרים?</prompt>
+    <answer correct="false">חצי אורך ספר</answer>
+    <answer correct="false">אורך ספר אחד</answer>
+    <answer correct="true">כמה שרוצים</answer>
+    <answer correct="false">שני אורכי ספר</answer>
+    <explanation lang="he">עם n ספרים אפשר לבלוט חצי מהמספר ההרמוני ה-n. הוא מתבדר, ולכן אין גבול לבליטה; כבר 4 ספרים עוברים אורך ספר שלם.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_146" level="4">
+    <prompt lang="he">הפונקציה של קרל ויירשטראס (1872) הראתה שפונקציה יכולה להיות...</prompt>
+    <answer correct="true">רציפה בכל מקום וגזירה בשום מקום</answer>
+    <answer correct="false">גזירה בכל מקום ורציפה בשום מקום</answer>
+    <answer correct="false">לא מוגדרת באף מספר רציונלי</answer>
+    <answer correct="false">מהירה בגידולה מכל פונקציה מעריכית</answer>
+    <explanation lang="he">לסכום גלי הקוסינוס שלו אין משיק באף נקודה. רבים באותה תקופה כינו פונקציות כאלה 'מפלצות'.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_147" level="4">
+    <prompt lang="he">לקבוצת קנטור (מסירים שוב ושוב את השליש האמצעי) אורך כולל 0. כמה נקודות יש בה?</prompt>
+    <answer correct="false">רק שתי נקודות הקצה 0 ו-1</answer>
+    <answer correct="false">מספר סופי</answer>
+    <answer correct="false">מספר בן מנייה</answer>
+    <answer correct="true">מספר שאינו בן מנייה</answer>
+    <explanation lang="he">הנקודות שלה הן בדיוק המספרים ב-[0, 1] שבבסיס 3 נכתבים רק בספרות 0 ו-2, ויש כאלה כמו כל המספרים הממשיים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_148" level="4">
+    <prompt lang="he">מה הראתה העקומה של ג'וזפה פאנו מ-1890?</prompt>
+    <answer correct="false">לכל עקומה סגורה יש אורך סופי</answer>
+    <answer correct="true">עקומה רציפה יכולה למלא ריבוע</answer>
+    <answer correct="false">לכל עקומה רציפה יש משיק</answer>
+    <answer correct="false">אפשר לרבע את העיגול</answer>
+    <explanation lang="he">היא מעתיקה את הקטע [0, 1] ברציפות על ריבוע שלם, ושוברת את האינטואיציה שעקומה היא דקה וחד-ממדית.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_149" level="4">
+    <prompt lang="he">מועמדים רבים מגיעים בזה אחר זה, ועל כל אחד מחליטים מיד. מה הסיכוי הטוב ביותר לבחור את הטוב מכולם?</prompt>
+    <answer correct="false">כ-50%</answer>
+    <answer correct="false">כ-10%</answer>
+    <answer correct="true">כ-37%</answer>
+    <answer correct="false">כ-1/n</answer>
+    <explanation lang="he">מדלגים על n/e הראשונים (כ-37%) ובוחרים את הראשון שטוב מכל קודמיו. כך הסיכוי לבחור את הטוב ביותר שואף ל-1/e.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_150" level="4">
+    <prompt lang="he">אורחים מקבלים בחזרה את כובעיהם באקראי. ככל שמספרם גדל, הסיכוי שאף אחד לא יקבל את שלו שואף ל...</prompt>
+    <answer correct="true">1/e ≈ 36.8%</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">1/2</answer>
+    <explanation lang="he">חלקן של התמורות בלי נקודת שבת שואף ל-1/e, וכבר ב-10 אורחים הוא 36.79%. הוא כמעט לא תלוי במספר האורחים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_151" level="4">
+    <prompt lang="he">בקוביות של אפרון כל קובייה גוברת על הבאה, והאחרונה גוברת על הראשונה. באיזה סיכוי כל פעם?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">5/9</answer>
+    <answer correct="false">3/4</answer>
+    <answer correct="true">2/3</answer>
+    <explanation lang="he">היחס 'גוברת על' אינו טרנזיטיבי: כל קובייה מפסידה לאחרת ב-2/3 מהמקרים, ולכן מי שבוחרים שניים תמיד יכולים לבחור מנצחת.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_152" level="4">
+    <prompt lang="he">בהטלות של מטבע הוגן (H עץ, T פלי), מהו מספר ההטלות הצפוי עד ההופעה הראשונה של HH, ושל HT?</prompt>
+    <answer correct="false">4 לשניהם</answer>
+    <answer correct="true">6 ל-HH ו-4 ל-HT</answer>
+    <answer correct="false">4 ל-HH ו-6 ל-HT</answer>
+    <answer correct="false">2 לשניהם</answer>
+    <explanation lang="he">אחרי H, החטאה ב-HT (עוד H) עדיין משאירה צעד אחד מהיעד, אבל החטאה ב-HH (יוצא T) מחזירה להתחלה.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_153" level="4">
+    <prompt lang="he">איזה הימור עדיף על חצי-חצי: לפחות 6 אחד ב-4 הטלות, או לפחות שש-שש אחד ב-24 הטלות של שתי קוביות?</prompt>
+    <answer correct="true">רק 6 אחד ב-4 הטלות</answer>
+    <answer correct="false">רק שש-שש אחד ב-24 הטלות</answer>
+    <answer correct="false">שניהם טובים מחצי-חצי</answer>
+    <answer correct="false">אף אחד מהם</answer>
+    <explanation lang="he">1 − (5/6)⁴ ≈ 51.8%, אבל 1 − (35/36)^24 ≈ 49.1%. החידה של האביר דה מרה עוררה את מכתבי פסקל ופרמה ב-1654.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_154" level="4">
+    <prompt lang="he">משפט ארו: אין שיטת הצבעה מדורגת ל-3 אפשרויות או יותר שמקיימת כמה תנאי הוגנות יחד. מהו אחד מהם?</prompt>
+    <answer correct="false">הצבעה חשאית לכל מצביע</answer>
+    <answer correct="false">סיבוב שני בין שני המובילים</answer>
+    <answer correct="true">אי-תלות באפשרויות לא רלוונטיות</answer>
+    <answer correct="false">כל מצביע מדרג עד שתי אפשרויות</answer>
+    <explanation lang="he">האחרים הם תחום לא מוגבל, הסכמה פה אחד (פארטו) ואי-דיקטטורה. קנת ארו הוכיח זאת ב-1951 וזכה בפרס נובל ב-1972.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_155" level="4">
+    <prompt lang="he">היפהפייה הנרדמת מתעוררת פעם אחת אם המטבע יצא עץ ופעמיים, בלי זיכרון, אם פלי. מה מידת האמונה שלה בעץ?</prompt>
+    <answer correct="false">בדיוק 1/2, הוכח</answer>
+    <answer correct="false">בדיוק 1/3, הוכח</answer>
+    <answer correct="false">בדיוק 2/3, הוכח</answer>
+    <answer correct="true">עדיין שנוי במחלוקת: בעיקר 1/3 מול 1/2</answer>
+    <explanation lang="he">'השלישיים' סופרים התעוררויות ואומרים 1/3; 'החצאיים' אומרים שהמטבע הוגן והיא לא לומדת דבר חדש, ולכן 1/2. הוויכוח נמשך.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_156" level="4">
+    <prompt lang="he">האם יש הסבר מוסכם אחד למה שמשתבש בפרדוקס שתי המעטפות?</prompt>
+    <answer correct="true">לא, כמה פתרונות עדיין שנויים במחלוקת</answer>
+    <answer correct="false">כן, הרווח הצפוי של 25% מהחלפה אמיתי לגמרי</answer>
+    <answer correct="false">כן, תמיד לשמור את הראשונה</answer>
+    <answer correct="false">לא, אין בבעיה שום פגם</answer>
+    <explanation lang="he">רובם מסכימים שהטיעון בעד החלפה פגום, אבל לא על הסיבה המדויקת: התפלגויות מוקדמות, תוחלות אינסופיות או סימן אחד לשני סכומים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_157" level="4">
+    <prompt lang="he">לפי פרדוקס יום ההולדת, אחרי בערך כמה ניסיונות נמצא התנגשות בפונקציית גיבוב אידאלית של n ביטים?</prompt>
+    <answer correct="false">כ-2^n</answer>
+    <answer correct="false">כ-n²</answer>
+    <answer correct="true">כ-2^(n/2)</answer>
+    <answer correct="false">כ-n/2</answer>
+    <explanation lang="he">כשיש N = 2^n פלטים, כ-√N ניסיונות נותנים סיכוי טוב להתאמה, ולכן לגיבוב של 128 ביט יש רק כ-64 ביט של עמידות להתנגשויות.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_158" level="4">
+    <prompt lang="he">כמה אנשים אחרים צריך כדי שהסיכוי שאחד מהם חוגג באותו יום כמו אדם מסוים יעלה על 50%?</prompt>
+    <answer correct="false">183</answer>
+    <answer correct="true">253</answer>
+    <answer correct="false">365</answer>
+    <answer correct="false">23</answer>
+    <explanation lang="he">1 פחות (364/365) בחזקת n עובר את 1/2 לראשונה ב-n = 253, בערך פי 11 מה-23 שצריך להתאמה בין שניים כלשהם.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_159" level="4">
+    <prompt lang="he">ב-1881 שם לב סיימון ניוקום לדפוס הספרה הראשונה שנקרא אחר כך חוק בנפורד. ממה?</prompt>
+    <answer correct="false">מחירי מניות בעיתונים</answer>
+    <answer correct="false">טבלאות מפקד של ערים בארצות הברית</answer>
+    <answer correct="false">יומני ספינות</answer>
+    <answer correct="true">הדפים הבלויים בטבלאות לוגריתמים</answer>
+    <explanation lang="he">הדפים של מספרים שמתחילים ב-1 היו הבלויים ביותר. הפיזיקאי פרנק בנפורד גילה ובדק את הדפוס מחדש ב-1938.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_160" level="4">
+    <prompt lang="he">איזה מתמטיקאי צרפתי כתב ב-1913 על קופים מקלידים, גרסה מוקדמת של משפט הקוף האינסופי?</prompt>
+    <answer correct="false">ארתור אדינגטון</answer>
+    <answer correct="true">אמיל בורל</answer>
+    <answer correct="false">חורחה לואיס בורחס</answer>
+    <answer correct="false">תומאס הקסלי</answer>
+    <explanation lang="he">אמיל בורל השתמש במיליון קופים מול מכונות כתיבה כדי להמחיש אירוע לא סביר מאוד. אדינגטון ובורחס השתמשו בדימוי מאוחר יותר.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_161" level="5">
+    <prompt lang="he">מהו המספר הקטן ביותר של חלקים שנדרש כדי להכפיל כדור מלא לפי בנך-טרסקי?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">3</answer>
+    <answer correct="true">5</answer>
+    <answer correct="false">אינסוף</answer>
+    <explanation lang="he">רפאל רובינסון הוכיח ב-1947 שחמישה חלקים מספיקים, ושלכדור מלא מספר קטן יותר לא יספיק.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_162" level="5">
+    <prompt lang="he">למה אין פרדוקס בנך-טרסקי לעיגול במישור?</prompt>
+    <answer correct="true">אפשר לתת לכל קבוצה במישור שטח עקבי</answer>
+    <answer correct="false">בעיגול פחות נקודות מבכדור</answer>
+    <answer correct="false">במישור אי אפשר לחתוך</answer>
+    <answer correct="false">אקסיומת הבחירה נכשלת בממד 2</answer>
+    <explanation lang="he">חבורת התנועות של המישור ממוצעת (amenable), ולכן בנך (1923) יכול היה לתת לכל קבוצה במישור שטח אדיטיבי סופית שתנועות שומרות.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_163" level="5">
+    <prompt lang="he">בעיית ריבוע העיגול של טרסקי: האם אפשר לחתוך עיגול לחלקים ולהזיז אותם לריבוע בשטח שווה?</prompt>
+    <answer correct="false">לא, זה בלתי אפשרי</answer>
+    <answer correct="false">רק בעזרת אינסוף חלקים</answer>
+    <answer correct="false">רק אם הריבוע גדול יותר</answer>
+    <answer correct="true">כן, במספר סופי של חלקים</answer>
+    <explanation lang="he">מיקלוש לאצקוביץ' הוכיח זאת ב-1990, עם כ-10^50 חלקים שמוזזים בהזזות בלבד, בלי סיבובים בכלל.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_164" level="5">
+    <prompt lang="he">בנך וטרסקי התבססו על איזו תוצאה מ-1914 על פירוק פני הספרה?</prompt>
+    <answer correct="false">הפרדוקס של קבוצת ויטלי</answer>
+    <answer correct="true">הפרדוקס של האוסדורף</answer>
+    <answer correct="false">הפרדוקס של סקולם</answer>
+    <answer correct="false">הפרדוקס של רישאר</answer>
+    <explanation lang="he">פליקס האוסדורף הראה שספרה, בלי קבוצה בת מנייה, מתפרקת לחלקים A, B, C כך ש-A, B, C ו-B ∪ C כולם חופפים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_165" level="5">
+    <prompt lang="he">המערכת ZFC מוכיחה שיש קבוצות שאינן בנות מנייה, אבל אם היא עקבית יש לה מודל בן מנייה. מה הפתרון?</prompt>
+    <answer correct="false">המערכת ZFC חייבת בהכרח להיות סותרת</answer>
+    <answer correct="false">אין קבוצות שאינן בנות מנייה</answer>
+    <answer correct="true">'בן מנייה' הוא מושג יחסי למודל</answer>
+    <answer correct="false">הממשיים בעצם בני מנייה</answer>
+    <explanation lang="he">זה הפרדוקס של סקולם. בתוך המודל בן המנייה חסרה ההתאמה שהייתה מונה את הקבוצות ה'לא בנות מנייה' שלו.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_166" level="5">
+    <prompt lang="he">הפרדוקס של בוראלי-פורטי (1897) מראה שאיזה אוסף אינו יכול להיות קבוצה?</prompt>
+    <answer correct="true">אוסף כל המספרים הסודרים</answer>
+    <answer correct="false">אוסף כל המספרים הזוגיים</answer>
+    <answer correct="false">אוסף כל המספרים הממשיים</answer>
+    <answer correct="false">הקבוצה הריקה</answer>
+    <explanation lang="he">אילו כל הסודרים היו קבוצה, היא הייתה סדורה היטב ובעלת סודר משלה, גדול מכל סודר, כולל מעצמו.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_167" level="5">
+    <prompt lang="he">מה ידוע על השערת הרצף (אין אינסוף שגודלו ממש בין ℕ לבין ℝ)?</prompt>
+    <answer correct="false">קנטור הוכיח שהיא נכונה</answer>
+    <answer correct="false">גדל הוכיח שהיא שגויה</answer>
+    <answer correct="false">פול כהן הוכיח ב-1963 שהיא נכונה</answer>
+    <answer correct="true">אי אפשר להוכיח או להפריך אותה ב-ZFC</answer>
+    <explanation lang="he">גדל (1940) הראה ש-ZFC לא יכולה להפריך אותה, ופול כהן (1963) הראה שהיא לא יכולה להוכיח אותה, בשיטת הכפייה (forcing) שפיתח.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_168" level="5">
+    <prompt lang="he">מה מפתיע בסדרות של גודסטיין, שגדלות בהתחלה בצורה עצומה?</prompt>
+    <answer correct="false">הן גדלות לנצח</answer>
+    <answer correct="true">תמיד מגיעות ל-0, אבל PA לא מוכיחה זאת</answer>
+    <answer correct="false">הן מגיעות ל-0 רק כשמתחילים ממספרים קטנים</answer>
+    <answer correct="false">התנהגותן עדיין לא ידועה</answer>
+    <explanation lang="he">גודסטיין (1944) הוכיח שכל סדרה כזאת מסתיימת ב-0. קירבי ופריס (1982) הראו שהאריתמטיקה של פאנו (PA) לא יכולה להוכיח זאת.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_169" level="5">
+    <prompt lang="he">גנצן הוכיח ב-1936 שהאריתמטיקה של פאנו עקבית. למה זה לא סותר את גדל?</prompt>
+    <answer correct="false">כי זה מראה שגדל טעה</answer>
+    <answer correct="false">כי השתמש רק באקסיומות של האריתמטיקה של פאנו</answer>
+    <answer correct="true">כי הוא השתמש באינדוקציה עד הסודר ε₀</answer>
+    <answer correct="false">כי נמצאה אחר כך טעות בהוכחה</answer>
+    <explanation lang="he">ההוכחה השתמשה באינדוקציה טרנספיניטית עד ε₀, עיקרון שהאריתמטיקה של פאנו עצמה לא מוכיחה. גדל שולל רק הוכחה מתוך המערכת.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_170" level="5">
+    <prompt lang="he">גרסה פורמלית של הפרדוקס של ברי מוכיחה איזו תוצאה על התיאור הקצר ביותר של מחרוזת?</prompt>
+    <answer correct="true">סיבוכיות קולמוגורוב אינה ניתנת לחישוב</answer>
+    <answer correct="false">לכל מספר שלם יש תיאור קצר</answer>
+    <answer correct="false">בעיית העצירה פתירה</answer>
+    <answer correct="false">באנגלית יש מספר סופי של מילים</answer>
+    <explanation lang="he">אילו תוכנית הייתה מחשבת את אורך התיאור הקצר ביותר, תוכנית קצרה הייתה מוצאת את 'המחרוזת הראשונה שצריכה תיאור ארוך'.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_171" level="5">
+    <prompt lang="he">בשונה מפרדוקס השקרן או מהפרדוקס של ראסל, הפרדוקס של קרי אינו זקוק לאיזה רכיב לוגי?</prompt>
+    <answer correct="false">הפניה עצמית</answer>
+    <answer correct="false">גרירה (אם... אז)</answer>
+    <answer correct="false">שום כלל לוגי בכלל</answer>
+    <answer correct="true">שלילה</answer>
+    <explanation lang="he">הוא משתמש רק בהפניה עצמית וב'אם... אז', ולכן לוגיקות שמחלישות את השלילה כדי להימנע מהשקרן עדיין נופלות לפרדוקס של קרי.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_172" level="5">
+    <prompt lang="he">באיזה מובן אפשר לייחס לטור 1 + 2 + 3 + 4 + ... את הערך מינוס 1/12?</prompt>
+    <answer correct="false">הסכומים החלקיים שואפים אליו</answer>
+    <answer correct="true">ברגולריזציה של פונקציית זטא</answer>
+    <answer correct="false">במיצוע צ'זארו</answer>
+    <answer correct="false">בגלל שגיאות עיגול במחשב</answer>
+    <explanation lang="he">הטור מתבדר, אבל ההמשכה האנליטית של פונקציית זטא של רימן נותנת בנקודה מינוס 1 את הערך מינוס 1/12. ערכים כאלה מופיעים בתורת המיתרים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_173" level="5">
+    <prompt lang="he">מה קורה לסכום ההופכיים של המספרים הראשוניים, 1/2 + 1/3 + 1/5 + 1/7 + 1/11 + ...?</prompt>
+    <answer correct="true">מתבדר, אבל לאט מאוד</answer>
+    <answer correct="false">מתכנס, לאט מאוד, לכ-2.5</answer>
+    <answer correct="false">מתכנס ל-π²/6</answer>
+    <answer correct="false">מתכנס ל-ln 2</answer>
+    <explanation lang="he">אוילר הראה ב-1737 שהוא מתבדר וגדל כמו ln ln n: ההופכיים של הראשוניים עד 10 מיליון מסתכמים רק בכ-3.04.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_174" level="5">
+    <prompt lang="he">מוחקים מהטור ההרמוני כל איבר שבמכנה שלו מופיעה הספרה 9. מה קורה?</prompt>
+    <answer correct="false">מתבדר כמו הטור ההרמוני</answer>
+    <answer correct="false">מתכנס בדיוק ל-9</answer>
+    <answer correct="true">מתכנס, לכ-22.92</answer>
+    <answer correct="false">מתכנס לכ-2.3</answer>
+    <explanation lang="he">קמפנר (1914): כמעט כל המספרים הגדולים מכילים 9, ולכן האיברים שנשארים מתדללים מספיק מהר, והסכום מתכנס לכ-22.92.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_175" level="5">
+    <prompt lang="he">מהו הממד הפרקטלי (ממד הדמיון) של עקומת קוך?</prompt>
+    <answer correct="false">בדיוק 1</answer>
+    <answer correct="false">כ-1.58</answer>
+    <answer correct="false">בדיוק 2</answer>
+    <answer correct="true">כ-1.26</answer>
+    <explanation lang="he">בכל שלב נוצרים 4 עותקים בקנה מידה 1/3, ולכן 3^D = 4 ו-D = log 4 / log 3 ≈ 1.26: יותר מקו ופחות ממישור.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_176" level="5">
+    <prompt lang="he">במאמר של מנדלברוט מ-1967, מה היה בערך הממד הפרקטלי של החוף המערבי של בריטניה?</prompt>
+    <answer correct="true">כ-1.25</answer>
+    <answer correct="false">כ-1.02</answer>
+    <answer correct="false">כ-1.75</answer>
+    <answer correct="false">בדיוק 2</answer>
+    <explanation lang="he">לפי הנתונים של ריצ'רדסון, האורך הנמדד גדל כמו (אורך הסרגל) בחזקת 1 − D, עם D ≈ 1.25. החוף החלק של דרום אפריקה היה כ-1.02.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_177" level="5">
+    <prompt lang="he">עבור 3 מועמדים או יותר, מה אומר משפט גיברד-סאטרתווייט על שיטות הצבעה דטרמיניסטיות?</prompt>
+    <answer correct="false">כל שיטה מוצאת מנצח קונדורסה</answer>
+    <answer correct="true">כל שיטה לא דיקטטורית חשופה להצבעה טקטית</answer>
+    <answer correct="false">שיטת הרוב היחסי חסינה למניפולציה</answer>
+    <answer correct="false">פתקים מדורגים תמיד עדיפים</answer>
+    <explanation lang="he">אם אף מצביע אינו דיקטטור וכל מועמד יכול לנצח, אז לפעמים משתלם למצביע כלשהו לדרג שלא בכנות.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_178" level="5">
+    <prompt lang="he">עם 3 מועמדים והמון מצביעים שמדרגים באקראי, באיזו שכיחות אין מנצח קונדורסה?</prompt>
+    <answer correct="false">כ-0.1%</answer>
+    <answer correct="false">כ-33%</answer>
+    <answer correct="true">כ-8.8%</answer>
+    <answer correct="false">כ-50%</answer>
+    <explanation lang="he">כשכל הדירוגים שווי סיכוי, הסיכוי למעגל רוב שואף ל-1/4 − (3/(2π))·arcsin(1/3), כ-8.8% (גילבו, 1952).</explanation>
+  </question>
+  <question id="sci_math_paradoxes_179" level="5">
+    <prompt lang="he">ב-1985 מצא פיינשטיין שההישרדות מסרטן ריאות עלתה בכל שלב בלי שיפור כולל אמיתי. למה?</prompt>
+    <answer correct="true">דימות טוב יותר העביר חולים לשלבים מתקדמים</answer>
+    <answer correct="false">תרופה חדשה שיפרה את ההישרדות בכל שלב</answer>
+    <answer correct="false">חולים נספרו פעמיים</answer>
+    <answer correct="false">נתוני ההישרדות זויפו</answer>
+    <explanation lang="he">דימות טוב יותר גילה גרורות קטנות והעביר את החולים במצב הגרוע של השלבים המוקדמים לשלבים מאוחרים: תופעת ויל רוג'רס.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_180" level="5">
+    <prompt lang="he">מילר וסנחורחו (2018) פתחו מחדש את הוויכוח על היד החמה. איזה פגם מצאו במחקר מ-1985?</prompt>
+    <answer correct="false">הנתונים המקוריים זויפו</answer>
+    <answer correct="false">שחקנים קלעו טוב יותר כשהיו עייפים</answer>
+    <answer correct="false">רצפים נספרו יותר מדי פעמים</answer>
+    <answer correct="true">שיעורי קליעה אחרי רצף מוטים כלפי מטה</answer>
+    <explanation lang="he">ברצף סופי, שיעור הקליעות מיד אחרי קליעה צפוי לצאת נמוך משיעור הקליעה. אחרי תיקון, הנתונים מרמזים על יד חמה מתונה.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_181" level="5">
+    <prompt lang="he">במאמר שלו מ-2000 על בעיית היפהפייה הנרדמת, באיזו מידת אמונה בעץ צידד אדם אלגה?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="true">1/3</answer>
+    <answer correct="false">2/3</answer>
+    <answer correct="false">1/4</answer>
+    <explanation lang="he">אלגה טען ל-1/3, ודייוויד לואיס השיב ב-1/2. הבעיה עדיין שנויה במחלוקת, עם 'שלישיים', 'חצאיים' ועמדות אחרות.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_182" level="5">
+    <prompt lang="he">למה אי אפשר שבמעטפה השנייה יהיו 2A או A/2 בסיכוי 1/2 לכל ערך אפשרי של A?</prompt>
+    <answer correct="true">אין התפלגות אחידה על כל הסכומים</answer>
+    <answer correct="false">המעטפות אינן סימטריות</answer>
+    <answer correct="false">הסכומים חייבים להיות שלמים</answer>
+    <answer correct="false">המנחה תמיד בוחר את הגדולה</answer>
+    <explanation lang="he">זה דורש התפלגות אחידה על אינסוף סדרי גודל, וכזאת אינה קיימת. יש התפלגויות שעדיין מעדיפות החלפה, ולכן הוויכוח נמשך.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_183" level="5">
+    <prompt lang="he">משחק סנט פטרבורג משלם 2^k דולר, אבל הקזינו יכול לשלם לכל היותר 2^30 דולר, כמיליארד. מהי תוחלת הפרס?</prompt>
+    <answer correct="false">כמיליארד דולר</answer>
+    <answer correct="false">אינסופית</answer>
+    <answer correct="true">כ-31 דולר</answer>
+    <answer correct="false">כ-2 דולר</answer>
+    <explanation lang="he">כל אחת מ-30 התוצאות הראשונות תורמת דולר, וכל המשחקים הארוכים יותר יחד תורמים עוד דולר: 31. מגבלות אמיתיות מכווצות את ה'אינסוף'.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_184" level="5">
+    <prompt lang="he">מי הציג לראשונה את בעיית סנט פטרבורג, במכתב מ-1713 לפייר רמון דה מונמור?</prompt>
+    <answer correct="false">דניאל ברנולי</answer>
+    <answer correct="false">פייר דה פרמה</answer>
+    <answer correct="false">בלז פסקל</answer>
+    <answer correct="true">ניקולאוס ברנולי</answer>
+    <explanation lang="he">ניקולאוס ברנולי הציג אותה. בן דודו דניאל פרסם ב-1738 את הפתרון מבוסס התועלת בכתב העת של האקדמיה בסנט פטרבורג.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_185" level="5">
+    <prompt lang="he">הפערים בין אוטובוסים מתחלפים: 5 דקות ואחר כך 15. מגיעים לתחנה ברגע אקראי. מהי ההמתנה הממוצעת?</prompt>
+    <answer correct="false">5 דקות</answer>
+    <answer correct="true">6.25 דקות</answer>
+    <answer correct="false">7.5 דקות</answer>
+    <answer correct="false">10 דקות</answer>
+    <explanation lang="he">ההמתנה הממוצעת היא E[T²] חלקי 2E[T], כלומר 125 חלקי 20 = 6.25 דקות. פערי 15 הדקות תופסים 75% מהזמן, ולכן נופלים בהם יותר.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_186" level="5">
+    <prompt lang="he">מספר החברים הממוצע של חבר אקראי הוא E[d²]/E[d]. מתי הוא שווה לממוצע E[d]?</prompt>
+    <answer correct="false">כשהרשת גדולה מאוד</answer>
+    <answer correct="false">כשכל החברויות הדדיות</answer>
+    <answer correct="false">כשלכל אחד יש לפחות חבר אחד</answer>
+    <answer correct="true">כשלכולם אותו מספר חברים</answer>
+    <explanation lang="he">מתקיים E[d²]/E[d] = E[d] + Var(d)/E[d], ולכן השניים שווים רק כשהשונות 0, כלומר כשלכולם אותו מספר חברים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_187" level="5">
+    <prompt lang="he">במחקר השפעת של כריסטאקיס ופאולר בהרווארד ב-2009, מתי חלו החברים שצוינו בהשוואה לסטודנטים האקראיים?</prompt>
+    <answer correct="true">כשבועיים קודם</answer>
+    <answer correct="false">באותו זמן</answer>
+    <answer correct="false">כשבועיים אחר כך</answer>
+    <answer correct="false">רק בשנה שלאחר מכן</answer>
+    <explanation lang="he">חברים נמצאים במקום מרכזי יותר ברשת, ולכן השפעת הגיעה אליהם כשבועיים מוקדם יותר. פרדוקס החברות יכול לתת התרעה מוקדמת.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_188" level="5">
+    <prompt lang="he">נבחרה דלת 1. המנחה תמיד פותח את דלת העז עם המספר הנמוך ביותר, והוא פותח את דלת 3. מה סיכויי ההחלפה?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">2/3</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">1/3</answer>
+    <explanation lang="he">אילו המכונית הייתה מאחורי דלת 1, הוא היה פותח את דלת 2. לכן פתיחת דלת 3 אומרת שהמכונית מאחורי דלת 2: ההחלפה מנצחת בוודאות.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_189" level="5">
+    <prompt lang="he">בבעיית המיתר האקראי של ברטראן, לאיזו תשובה טען א. ת. ג'יינס (1973), ולמה?</prompt>
+    <answer correct="true">1/2, בזכות אי-שינוי בהזזה ובקנה מידה</answer>
+    <answer correct="false">1/3, לפי קצוות אקראיים</answer>
+    <answer correct="false">1/4, לפי נקודות אמצע אקראיות</answer>
+    <answer correct="false">שאי אפשר לקבוע שום תשובה כנכונה</answer>
+    <explanation lang="he">ג'יינס שאל איזו שיטה לא משתנה כשמזיזים את המעגל או משנים את גודלו, כמו קשיות שנזרקות על מעגל. רק 'רדיוס אקראי', 1/2, עומדת בזה.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_190" level="5">
+    <prompt lang="he">ריבוע 8 על 8 נחתך ומורכב מחדש למלבן 5 על 13: לכאורה 64 = 65. איזו זהות מסבירה זאת?</prompt>
+    <answer correct="false">משפט פיתגורס</answer>
+    <answer correct="false">זהות אוילר</answer>
+    <answer correct="false">המשפט הקטן של פרמה למספרים ראשוניים</answer>
+    <answer correct="true">זהות קסיני למספרי פיבונאצ'י</answer>
+    <explanation lang="he">למספרי פיבונאצ'י עוקבים, F(n−1)·F(n+1) − F(n)² = ±1, ולכן 5 × 13 − 8² = 1. רווח אלכסוני דק מכיל את היחידה העודפת.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_191" level="5">
+    <prompt lang="he">100 אסירים מחפשים את מספריהם ב-100 קופסאות; בכל חיפוש פותחים 50. מה הסיכוי הטוב ביותר שכולם יצליחו?</prompt>
+    <answer correct="false">כמעט 0, כמו בניחוש אקראי</answer>
+    <answer correct="true">כ-31%</answer>
+    <answer correct="false">כ-50%</answer>
+    <answer correct="false">כ-37%</answer>
+    <explanation lang="he">מתחילים בקופסה שעליה המספר האישי ועוקבים אחרי המעגל. כולם מצליחים אם אין מעגל ארוך מ-50: הסיכוי הוא כ-31.2%.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_192" level="5">
+    <prompt lang="he">במשחק המטבעות של פני, היריב בוחר HHH. איזה רצף של 3 הטלות כדאי לבחור, ובאיזו שכיחות הוא מנצח?</prompt>
+    <answer correct="true">לבחור THH, שמנצח ב-7/8</answer>
+    <answer correct="false">לבחור HHT, שמנצח ב-3/4</answer>
+    <answer correct="false">לבחור TTT, שמנצח ב-7/8</answer>
+    <answer correct="false">לבחור HTH, שמנצח ב-2/3</answer>
+    <explanation lang="he">אם HHH לא מופיע ב-3 ההטלות הראשונות (סיכוי 1/8), לפני כל HHH יש T, ולכן THH מופיע קודם. THH מנצח ב-7/8 מהמקרים (H עץ, T פלי).</explanation>
+  </question>
+  <question id="sci_math_paradoxes_193" level="5">
+    <prompt lang="he">מה מתאר הפרדוקס של לינדלי (1957) במדגמים גדולים מאוד?</prompt>
+    <answer correct="false">שתי הגישות תמיד מסכימות</answer>
+    <answer correct="false">מדגם גדול מבטל את ערך ה-p</answer>
+    <answer correct="true">מובהק (p &lt; 0.05), אך הבייסיאני מעדיף את האפס</answer>
+    <answer correct="false">ההתפלגות המוקדמת מפסיקה להשפיע</answer>
+    <explanation lang="he">כש-n עצום, תוצאה יכולה להיות 'מובהקת' ב-p &lt; 0.05, בעוד שניתוח בייסיאני עם התפלגות מוקדמת רחבה תומך מאוד בהשערת האפס.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_194" level="5">
+    <prompt lang="he">הפרדוקס של שטיין: באמידה משותפת של k תוחלות נורמליות, ממוצעי המדגם ניתנים לשיפור מאיזה k?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">10</answer>
+    <answer correct="true">3</answer>
+    <explanation lang="he">החל מ-3 תוחלות, לאומד ג'יימס-שטיין יש שגיאה ריבועית כוללת צפויה נמוכה יותר בכל ערך אמיתי, אפילו לגדלים שאינם קשורים.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_195" level="5">
+    <prompt lang="he">בפרדוקס של לורד (1967), שני סטטיסטיקאים בוחנים את אותם נתוני משקל של שתי קבוצות. מה קורה?</prompt>
+    <answer correct="false">באחד הניתוחים יש טעות חשבון</answer>
+    <answer correct="true">שני ניתוחים סבירים מגיעים למסקנות הפוכות</answer>
+    <answer correct="false">הנתונים נאספו פעמיים</answer>
+    <answer correct="false">אי אפשר למדוד משקל באמינות</answer>
+    <explanation lang="he">ניתוח אחד משווה את העלייה הממוצעת במשקל ולא מוצא הבדל, והשני מתקן לפי המשקל ההתחלתי ומוצא הבדל. כל ניתוח עונה על שאלה אחרת.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_196" level="5">
+    <prompt lang="he">הפרדוקס של מוריס אלה (1953) מראה שבחירות אמיתיות מפרות לעיתים קרובות איזה חלק מתורת ההחלטות?</prompt>
+    <answer correct="false">חוק המספרים הגדולים</answer>
+    <answer correct="true">אקסיומת האי-תלות של התועלת הצפויה</answer>
+    <answer correct="false">משפט בייס</answer>
+    <answer correct="false">משפט הגבול המרכזי</answer>
+    <explanation lang="he">רבים מעדיפים מיליון דולר בוודאות על פני הגרלה, אבל הופכים את ההעדפה כששתי האפשרויות מדוללות באותו סיכוי לא לקבל כלום.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_197" level="5">
+    <prompt lang="he">ב-1957 הוכיח סטיבן סמייל שאפשר להפוך ספרה מבפנים החוצה במרחב תלת-ממדי. לפי אילו כללים?</prompt>
+    <answer correct="false">מותר לקרוע חור קטן אחד</answer>
+    <answer correct="false">חייבים לחתוך לאורך מעגל גדול</answer>
+    <answer correct="true">מותר לחצות את עצמה, אבל בלי קפלים חדים</answer>
+    <answer correct="false">רק מתיחה, בלי לחצות את עצמה</answer>
+    <explanation lang="he">המשטח רשאי לעבור דרך עצמו אבל חייב להישאר חלק, בלי קרעים או קפלים חדים. ההוכחה קדמה בשנים לכל דרך להמחיש זאת.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_198" level="5">
+    <prompt lang="he">הפרדוקס של סימפסון נקרא על שם אדוארד סימפסון (1951). מי כבר תיאר אותו ב-1903?</prompt>
+    <answer correct="false">רונלד פישר</answer>
+    <answer correct="true">אודני יול</answer>
+    <answer correct="false">פרנסיס גלטון</answer>
+    <answer correct="false">פלורנס נייטינגייל</answer>
+    <explanation lang="he">אודני יול כתב עליו ב-1903, וקרל פירסון ועמיתיו הבחינו בו עוד קודם, ולכן הוא נקרא גם אפקט יול-סימפסון.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_199" level="5">
+    <prompt lang="he">איזה מתמטיקאי טען ב-1754 שבשתי הטלות מטבע הסיכוי לפחות לעץ אחד הוא 2/3?</prompt>
+    <answer correct="false">לאונרד אוילר</answer>
+    <answer correct="false">דניאל ברנולי</answer>
+    <answer correct="false">ז'וזף-לואי לגראנז'</answer>
+    <answer correct="true">ז'אן ד'אלמבר</answer>
+    <explanation lang="he">ד'אלמבר ספר את H, את TH ואת TT (H עץ, T פלי) כשווי סיכוי, אבל הם לא: H מכסה גם את HH וגם את HT, ולכן התשובה הנכונה היא 3/4.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_200" level="5">
+    <prompt lang="he">מי הציג לראשונה את בעיית מונטי הול בשמה, במכתבים ל-The American Statistician ב-1975?</prompt>
+    <answer correct="false">מרילין ווס סוואנט</answer>
+    <answer correct="false">מרטין גרדנר</answer>
+    <answer correct="true">סטיב סלווין</answer>
+    <answer correct="false">פול ארדש</answer>
+    <explanation lang="he">הביוסטטיסטיקאי סטיב סלווין הציג ופתר אותה ב-1975, 15 שנה לפני שהטור של מרילין ווס סוואנט הפך אותה למפורסמת.</explanation>
+  </question>
+</question-bank>

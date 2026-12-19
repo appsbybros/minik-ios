@@ -92,6 +92,11 @@ enum AmuduCharacters {
         return all.contains { $0.id == id }
     }
 
+    /// Girls and women among the avatars, for nickname forms (המצחיקה, not המצחיק). Everyone else is a boy or a man
+    /// (Android 3ef1ec6).
+    private static let female: Set<String> = ["kyra", "gaya", "mia", "amber", "june"]
+    static func isFemale(_ id: String) -> Bool { return female.contains(id) }
+
     /// Human duplicates are allowed. Bots are distinct and never reuse a human avatar.
     static func availableBots(humans: [Member], requested: [String], fillTo: Int = 0) -> [String] {
         let occupied = Set(humans.map { $0.character })
@@ -693,8 +698,23 @@ enum Words {
     static let en = ["happy", "bouncy", "cosmic", "tiny", "dancing", "sleepy", "sparkly", "flying", "funky", "frog", "turtle", "panda",
                      "noodle", "mango", "pickle", "cloud", "comet", "penguin", "waffle", "banana", "captain", "professor", "super",
                      "moon", "star"]
-    static let he = ["הצפרדע", "הקופצנית", "הצב", "המרחף", "הפנדה", "המצחיקה", "המנגו", "הענן", "הפינגווין", "הבננה", "בננה", "הכוכב",
-                     "המחייך", "הנודל", "המלפפון", "קפטן", "פרופסור", "חללית", "קופץ", "רוקד", "מנצנץ", "המנצנץ", "קטנטן"]
+    /// Hebrew words in list order; a pair is (boy's form, girl's form) (owner, 2026-12-18; Android 3ef1ec6).
+    private static let heSlots: [[String]] = [["הצפרדע"], ["הקופצן", "הקופצנית"], ["הצב"], ["המרחף", "המרחפת"], ["הפנדה"],
+                                              ["המצחיק", "המצחיקה"], ["המנגו"], ["הענן"], ["הפינגווין"], ["הבננה"], ["בננה"], ["הכוכב"],
+                                              ["המחייך", "המחייכת"], ["הנודל"], ["המלפפון"], ["קפטן"], ["פרופסור"], ["חללית"],
+                                              ["קופץ", "קופצת"], ["רוקד", "רוקדת"], ["מנצנץ", "מנצנצת"], ["המנצנץ", "המנצנצת"],
+                                              ["קטנטן", "קטנטנה"]]
+    /// Every Hebrew word in both forms (validation and older callers).
+    static let he: [String] = Words.heSlots.flatMap { $0 }
+    /// Both gender forms of one word map to the boy's form (normalized).
+    private static let pairOf: [String: String] = {
+        var out: [String: String] = [:]
+        for p in Words.heSlots where p.count == 2 {
+            for w in p { out[Words.normalize(w)] = Words.normalize(p[0]) }
+        }
+        return out
+    }()
+    private static let FEMININE_JOKE_RATE = 0.15
     static let phrasesEn = ["Nice catch!", "You almost got me!", "Ready for takeoff!", "Oops, slippery fingers!", "Cool game dudes",
                             "Here comes the bouncy ball!"]
     static let phrasesHe = ["תפיסה יפה!", "כמעט תפסת אותי!", "מוכנים להמראה!", "אופס, אצבעות חלקלקות!", "אחלה משחק חברים",
@@ -706,15 +726,66 @@ enum Words {
         return digest.prefix(10).map { String(format: "%02x", $0) }.joined()
     }
 
-    /// Kotlin `uniqueSuggestion(seed, hebrew, used)`: the first funny word from `seed` on that nobody proposed yet, or "".
-    static func uniqueSuggestion(_ seed: Int, hebrew: Bool, used: [String]) -> String {
-        let list = hebrew ? he : en
-        let existing = Set(used.map { normalize($0) })
-        for i in list.indices {
-            let word = list[Kotlin.floorMod(seed + i, list.count)]
-            if !existing.contains(normalize(word)) { return word }
+    /// Kotlin `uniqueSuggestion(seed, hebrew, used, female)`: a house player's word for a nickname vote. Never a word
+    /// anyone in the match already has (owner, 2026-12-18: two players were both "המצחיקה"), nor the other gender's form
+    /// of it. For a boy at most one Hebrew suggestion in five is a girl's form (`FEMININE_JOKE_RATE`), and the other way
+    /// round. `female` nil: no gender (old callers).
+    static func uniqueSuggestion(_ seed: Int, hebrew: Bool, used: [String], female: Bool? = nil) -> String {
+        let existing = Set(used.map { family($0) })
+        // Kotlin `java.util.Random(seed.toLong() * 31 + 7).nextDouble() < FEMININE_JOKE_RATE`.
+        let joke = javaNextDouble(Int64(seed) * 31 + 7) < FEMININE_JOKE_RATE
+        let slots: [[String]] = hebrew ? heSlots : en.map { [$0] }
+        for i in slots.indices {
+            // Kotlin Int arithmetic: `seed + i` wraps at 32 bits.
+            let slot = slots[Kotlin.floorMod(Int(Int32(truncatingIfNeeded: seed &+ i)), slots.count)]
+            let word: String
+            if slot.count == 1 {
+                word = slot[0]
+            } else {
+                let wantFemale = (female ?? false) != joke
+                word = slot[wantFemale ? 1 : 0]
+            }
+            if !existing.contains(family(word)) { return word }
         }
         return ""
+    }
+
+    /// Kotlin `choicesFor`: the suggestion list a person sees for a player of this gender: no word anyone already has in
+    /// the match.
+    static func choicesFor(hebrew: Bool, female: Bool, used: [String]) -> [String] {
+        let existing = Set(used.map { family($0) })
+        let list = hebrew ? heSlots.map { $0.count == 1 ? $0[0] : $0[female ? 1 : 0] } : en
+        return list.filter { !existing.contains(family($0)) }
+    }
+
+    /// True when the word (or its other gender's form) already belongs to a nickname in this match.
+    static func taken(_ word: String, _ used: [String]) -> Bool {
+        return Set(used.map { family($0) }).contains(family(word))
+    }
+
+    /// Every word of every nickname in the match.
+    static func assigned(_ actors: [GameActor]) -> [String] {
+        return actors.flatMap { $0.suffixes }
+    }
+
+    /// Both gender forms of one word count as the same nickname.
+    private static func family(_ word: String) -> String {
+        let n = normalize(word)
+        return pairOf[n] ?? n
+    }
+
+    /// `java.util.Random(seed).nextDouble()`: the 48-bit LCG, two draws (26 and 27 bits).
+    static func javaNextDouble(_ seed: Int64) -> Double {
+        let multiplier: UInt64 = 0x5DEECE66D
+        let mask: UInt64 = (1 << 48) - 1
+        var state = (UInt64(bitPattern: seed) ^ multiplier) & mask
+        func next(_ bits: Int) -> Int64 {
+            state = (state &* multiplier &+ 0xB) & mask
+            return Int64(Int32(truncatingIfNeeded: state >> UInt64(48 - bits)))
+        }
+        let high = next(26)
+        let low = next(27)
+        return Double((high << 27) + low) * 0x1.0p-53
     }
     private static let suggestionsEn = ["frog", "banana", "noodle", "panda", "pickle", "waffle"]
     private static let suggestionsHe = ["הצפרדע", "הפנדה", "בננה", "הכוכב", "הצב", "הפינגווין"]
@@ -763,6 +834,15 @@ enum Words {
     static func suggestion(_ index: Int, hebrew: Bool) -> String {
         let list = hebrew ? suggestionsHe : suggestionsEn
         return list[Kotlin.floorMod(index, 6)]
+    }
+
+    /// Kotlin `fallback`: the word used when nobody suggested one: the usual fallback, or the next free one if a player
+    /// already has it.
+    static func fallback(_ index: Int, hebrew: Bool, used: [String], female: Bool? = nil) -> String {
+        let usual = suggestion(index, hebrew: hebrew)
+        if !taken(usual, used) { return usual }
+        let next = uniqueSuggestion(index, hebrew: hebrew, used: used, female: female)
+        return next.isEmpty ? usual : next
     }
 
     static func validName(_ name: String) -> Bool {

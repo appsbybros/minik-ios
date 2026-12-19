@@ -93,7 +93,7 @@ struct ChildProfileStoredKey: Hashable, Sendable {
     /// (rewardOwnerID).
     static func learnerKeys(for product: ProductVariant) -> [ChildProfileStoredKey] {
         let productID = product.rawValue
-        return [
+        let keys: [ChildProfileStoredKey] = [
             // LocalRewardRepository: points and the current and best streak.
             ChildProfileStoredKey(name: "minik.rewards.v1", kind: .data),
             // LocalProgressRepository: Progress & Statistics.
@@ -111,13 +111,35 @@ struct ChildProfileStoredKey: Hashable, Sendable {
             ChildProfileStoredKey(name: "minik.language-levels.v1.\(productID).soccer", kind: .string),
             // LanguageAutoProgressRepository (Android userLevelRamp and the word counters).
             ChildProfileStoredKey(name: "minik.language-auto-progress.v1.\(productID).local-default", kind: .data),
+            // ToyStoreProgressRepository (Android toyStore_<slot>): the Toy Store's level and stars.
+            ChildProfileStoredKey(name: "minik.toy-store.progress.v1", kind: .string),
             // TicTacToePreferences (Android userLevel_TTT_, ttt_auto and alreadySaidHowToPlay).
             ChildProfileStoredKey(name: "minik.tic-tac-toe.selected-level", kind: .string),
             ChildProfileStoredKey(name: "minik.tic-tac-toe.adaptive-state", kind: .data),
             ChildProfileStoredKey(name: "minik.tic-tac-toe.first-instruction-spoken", kind: .bool),
             // SoccerIntroductionRepository (Android numOfTimesShownSoccerIntro).
-            ChildProfileStoredKey(name: "minik.languageSoccer.introductionPresentationCount.v1", kind: .integer)
+            ChildProfileStoredKey(name: "minik.languageSoccer.introductionPresentationCount.v1", kind: .integer),
+            // LetterBridgeUserDefaultsStore (Android letterBridge_<slot> and its recent pictures).
+            ChildProfileStoredKey(name: LetterBridgeStoredKeys.progress, kind: .string),
+            ChildProfileStoredKey(name: LetterBridgeStoredKeys.recent, kind: .string),
+            // PictureGameUserDefaultsStore (Android pictureGames_<slot> and pictureGamesEn_<slot>, a9a3f88):
+            // Rhymes, Opposites and Odd One Out, right answers per game, apart per learning language.
+            ChildProfileStoredKey(name: PictureGameStoredKeys.hebrewProgress, kind: .string),
+            ChildProfileStoredKey(name: PictureGameStoredKeys.englishProgress, kind: .string),
+            // MagicLabProgressRepository (Android magicLab_<slot> and magicLabEn_<slot>): the Hebrew and the English
+            // Magic Lab, kept apart as on Android.
+            ChildProfileStoredKey(name: "minik.magic-lab.progress.v1", kind: .string),
+            ChildProfileStoredKey(name: "minik.magic-lab-en.progress.v1", kind: .string),
+            // CinemaProgressRepository (Android cinema_<slot> and cinemaEn_<slot>): the films finished, per language.
+            ChildProfileStoredKey(name: CinemaProgressRepository.key, kind: .string),
+            ChildProfileStoredKey(name: CinemaProgressRepository.englishKey, kind: .string)
         ]
+        // SyllablesStore: Clap the Syllables' level, stars and recent words, per learning language
+        // (Android syllables_<slot> and syllablesEn_<slot>, a9a3f88).
+        // Learning Progress (Android a9a3f88): the English twins of the keys above, Minik Plus only.
+        return keys + SyllablesStoredKeys.learnerKeys
+            + PlusCatchGames.learnerKeys // the catch games, Big · Small · Equal, the sequence bridges (he / en apart)
+            + LearningLanguageProgress.learnerKeys(for: product)
     }
 
     static func learnedLanguage(for product: ProductVariant) -> ChildProfileStoredKey {
@@ -132,6 +154,52 @@ struct ChildProfileStoredKey: Hashable, Sendable {
     /// AndroidCompatibleRecordsIdentityStore's key for this learner.
     static func playerIDKey(for product: ProductVariant, ownerID: RewardOwnerID) -> String {
         "minik.records.player-id.v2.\(product.rawValue).\(ownerID.rawValue)"
+    }
+}
+
+// MARK: - Learning Progress (Android a9a3f88 and 856ec95)
+
+extension ChildProfileStore {
+    /// Once, before the hub reads any progress (Android LearningProgress.splitOnce in MainActivity): every learner
+    /// who learns English now gets a copy of their progress so far as their English progress; it stays their Hebrew
+    /// progress too. Minik Plus only.
+    static func splitLearningLanguageProgressOnce(for product: ProductVariant, userDefaults: UserDefaults = .standard) {
+        guard product == .minikPlus,
+              !userDefaults.bool(forKey: LearningLanguageProgress.splitDoneKey) else { return }
+        ChildProfileStore(product: product, userDefaults: userDefaults).splitLearningLanguageProgress()
+        userDefaults.set(true, forKey: LearningLanguageProgress.splitDoneKey)
+    }
+
+    private func splitLearningLanguageProgress() {
+        let languageKey = ChildProfileStoredKey.learnedLanguage(for: product).name
+        let live = liveValues()
+        for (key, value) in englishSeed(live, languageKey: languageKey) {
+            userDefaults.set(value, forKey: key)
+        }
+        let others: [ChildProfileLearner] = ([ChildProfileLearner.guest] + state.children.map { .child($0.id) })
+            .filter { $0 != activeLearner }
+        for learner in others {
+            var kept = archive(for: learner)
+            guard !kept.isEmpty else { continue }
+            let seed = englishSeed(kept, languageKey: languageKey)
+            guard !seed.isEmpty else { continue }
+            kept.merge(seed) { old, _ in old }
+            writeArchive(kept, for: learner)
+        }
+    }
+
+    private func englishSeed(_ values: [String: Any], languageKey: String) -> [String: Any] {
+        let hebrew = LearningLanguageProgress.learnsHebrew(
+            storedLanguage: values[languageKey] as? String, userDefaults: userDefaults, product: product
+        )
+        return LearningLanguageProgress.englishSeed(values, learnsEnglish: !hebrew, product: product)
+    }
+
+    /// A learner's saved value: in place for the playing learner, else kept aside (Learning Progress reads another
+    /// child's learning language without making the child the one who plays).
+    func storedValue(_ name: String, of learner: ChildProfileLearner) -> Any? {
+        if learner == activeLearner { return userDefaults.object(forKey: name) }
+        return archive(for: learner)[name]
     }
 }
 
@@ -245,6 +313,8 @@ final class ChildProfileStore: ObservableObject {
         guard let index = state.children.firstIndex(where: { $0.id == id }) else { return }
         state.children.remove(at: index)
         let deleted = ChildProfileLearner.child(id)
+        // Android LearningStore.deleteChild: the child's learning record goes with it.
+        LearningRecorder.deleteRecord(of: deleted)
         schedulePublicRecordCleanup(for: deleted.rewardOwnerID)
         if id == state.selectedChildID {
             let next: ChildProfileLearner
