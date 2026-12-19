@@ -12,7 +12,7 @@ struct CatchScreenTexts: Equatable {
     /// The widths the texts are drawn at (Android's balanced line breaks), centred in their boxes.
     var titleWidth: CGFloat
     var instructionWidth: CGFloat
-    /// A one-line text moved so its letters' body is in the middle of its box (UI rule 1, Android centreBody).
+    /// A text moved so its letters' body is in the middle of its box (UI rule 1, measured by TextInk).
     var titleOffset: CGFloat
     var instructionOffset: CGFloat
 }
@@ -345,8 +345,8 @@ final class CatchGame: ObservableObject {
             instruction: chosen.instruction,
             titleWidth: titleWidth,
             instructionWidth: instructionWidth,
-            titleOffset: ToyStoreTextMeasure.bodyOffset(chosen.title, width: titleWidth, height: l.title.height),
-            instructionOffset: ToyStoreTextMeasure.bodyOffset(chosen.instruction, width: instructionWidth, height: l.instruction.height)
+            titleOffset: TextInk.bodyOffset(chosen.title.attributed, width: titleWidth, height: l.title.height),
+            instructionOffset: TextInk.bodyOffset(chosen.instruction.attributed, width: instructionWidth, height: l.instruction.height)
         )
         let previousPlay = layout?.play
         layout = l
@@ -704,12 +704,12 @@ final class CatchGame: ObservableObject {
             heading: heading,
             headingBox: headingBox,
             headingWidth: headingWidth,
-            headingOffset: ToyStoreTextMeasure.bodyOffset(heading, width: headingWidth, height: headingH),
+            headingOffset: TextInk.bodyOffset(heading.attributed, width: headingWidth, height: headingH),
             buttons: placed,
             label: label,
             labelBox: labelBox,
             labelWidth: labelWidth,
-            labelOffset: ToyStoreTextMeasure.bodyOffset(label, width: labelWidth, height: labelH),
+            labelOffset: TextInk.bodyOffset(label.attributed, width: labelWidth, height: labelH),
             bubbles: bubbles
         )
     }
