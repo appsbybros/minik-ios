@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_ai_coding_001" level="1">
+    <prompt lang="he">מהו עוזר קוד מבוסס AI?</prompt>
+    <answer correct="false">קומפיילר שהופך Python ל-C</answer>
+    <answer correct="false">מסד נתונים ששומר קטעי קוד</answer>
+    <answer correct="true">כלי שנעזר במודל שפה כדי לעזור בקוד</answer>
+    <answer correct="false">linter שבודק רק את העיצוב והרווחים בקוד</answer>
+    <explanation lang="he">הוא משתמש במודל שפה גדול כדי להציע, להסביר ולערוך קוד, וההחלטה מה לשמור נשארת אצל המפתחים.</explanation>
+  </question>
+  <question id="prog_ai_coding_002" level="1">
+    <prompt lang="he">מה פירוש הקיצור LLM?</prompt>
+    <answer correct="false">Low-Level Machine</answer>
+    <answer correct="true">Large Language Model</answer>
+    <answer correct="false">Linked List Manager</answer>
+    <answer correct="false">Logic Layer Middleware</answer>
+    <explanation lang="he">LLM הוא מודל שפה גדול שאומן על כמויות עצומות של טקסט כדי לחזות את הטוקן הבא.</explanation>
+  </question>
+  <question id="prog_ai_coding_003" level="1">
+    <prompt lang="he">ב-GitHub Copilot בתוך IDE, איזה מקש מקבל הצעה אפורה שמופיעה בקוד?</prompt>
+    <answer correct="true">Tab</answer>
+    <answer correct="false">Esc</answer>
+    <answer correct="false">F5</answer>
+    <answer correct="false">Ctrl+Z</answer>
+    <explanation lang="he">Copilot מציג את ההצעה בטקסט אפור. Tab מקבל אותה ו-Esc דוחה אותה.</explanation>
+  </question>
+  <question id="prog_ai_coding_004" level="1">
+    <prompt lang="he">בעבודה עם עוזר AI, מהו prompt?</prompt>
+    <answer correct="false">הסמן המהבהב בעורך הקוד</answer>
+    <answer correct="true">הטקסט וההוראות שנותנים למודל</answer>
+    <answer correct="false">נתוני האימון של המודל</answer>
+    <answer correct="false">חלון קופץ שמבקש מכם להקליד סיסמה</answer>
+    <explanation lang="he">prompt הוא הקלט שנותנים למודל: הבקשה, ההקשר וכל ההוראות.</explanation>
+  </question>
+  <question id="prog_ai_coding_005" level="1">
+    <prompt lang="he">מהי הזיה (hallucination) בכלי קוד מבוסס AI?</prompt>
+    <answer correct="false">קריסה של העורך באמצע עבודה</answer>
+    <answer correct="false">תגובה איטית מאוד של השרת</answer>
+    <answer correct="true">תשובה בטוחה ושגויה, כמו API מומצא</answer>
+    <answer correct="false">אזהרה שמגיעה מבודק הטיפוסים של השפה</answer>
+    <explanation lang="he">מודלים יכולים לכתוב פלט שוטף אבל שגוי, כמו פונקציות שלא קיימות. בודקים מול התיעוד ומריצים את הקוד.</explanation>
+  </question>
+  <question id="prog_ai_coding_006" level="1">
+    <prompt lang="he">AI כתב עבורכם פונקציה. מה עושים לפני שממזגים אותה?</prompt>
+    <answer correct="true">קוראים אותה ומריצים את הבדיקות</answer>
+    <answer correct="false">ממזגים, כי קוד של AI תמיד נכון</answer>
+    <answer correct="false">מוחקים את הבדיקות כדי שלא ייכשלו</answer>
+    <answer correct="false">מבקשים מה-AI להבטיח שהיא עובדת</answer>
+    <explanation lang="he">קוד שכתב AI יכול להכיל באגים. האחריות לקרוא אותו ולבדוק אותו בבדיקות היא של המפתחים.</explanation>
+  </question>
+  <question id="prog_ai_coding_007" level="1">
+    <prompt lang="he">מה סוכן קוד (coding agent) יכול לעשות, ותשובת צ'אט רגילה לא?</prompt>
+    <answer correct="false">לכתוב טקסט ארוך באנגלית</answer>
+    <answer correct="false">להסביר מה זו לולאה</answer>
+    <answer correct="false">לענות על שאלות תחביר</answer>
+    <answer correct="true">לקרוא קבצים, להריץ פקודות ולערוך</answer>
+    <explanation lang="he">לסוכן יש כלים. הוא פועל על הפרויקט, רואה את התוצאות ומחליט על הצעד הבא.</explanation>
+  </question>
+  <question id="prog_ai_coding_008" level="1">
+    <prompt lang="he">מהו טוקן (token) עבור מודל שפה?</prompt>
+    <answer correct="false">סיסמה להתחברות לשירות</answer>
+    <answer correct="false">מטבע שמשלם על כל תשובה</answer>
+    <answer correct="false">שורה שלמה של קוד מקור</answer>
+    <answer correct="true">פיסת טקסט קטנה</answer>
+    <explanation lang="he">מודלים קוראים וכותבים טקסט כטוקנים: מילים, חלקי מילים או סימנים. מגבלות ושימוש נמדדים בטוקנים.</explanation>
+  </question>
+  <question id="prog_ai_coding_009" level="1">
+    <prompt lang="he">מהו חלון ההקשר (context window) של מודל?</prompt>
+    <answer correct="true">הטקסט שהוא יכול לשקול בבת אחת</answer>
+    <answer correct="false">חלון העורך שבו מוצג הקוד על המסך</answer>
+    <answer correct="false">מגבלת הזמן לתשובה אחת</answer>
+    <answer correct="false">רשימת הקבצים שבפרויקט</answer>
+    <explanation lang="he">חלון ההקשר הוא זיכרון העבודה של המודל: כל מה שבבקשה וגם התשובה שהוא כותב צריכים להיכנס בו.</explanation>
+  </question>
+  <question id="prog_ai_coding_010" level="1">
+    <prompt lang="he">האם כדאי להדביק מפתח API של סביבת production בצ'אט עם AI?</prompt>
+    <answer correct="false">כן, זה עוזר ל-AI לבדוק את ה-API</answer>
+    <answer correct="true">לא, מפתחות הם סודות ולא מדביקים</answer>
+    <answer correct="false">כן, אם הצ'אט פתוח בחלון פרטי</answer>
+    <answer correct="false">רק אם המפתח קצר מ-20 תווים</answer>
+    <explanation lang="he">כל מה שמודבק עלול להישמר ב-logs. משתמשים בערכים מדומים, ושומרים מפתחות אמיתיים בכספת סודות או ב-.env שלא נכנס ל-git.</explanation>
+  </question>
+  <question id="prog_ai_coding_011" level="1">
+    <prompt lang="he">ב-Claude Code, באיזה קובץ שמים הוראות לפרויקט שנטענות בתחילת כל session?</prompt>
+    <answer correct="false">README.txt</answer>
+    <answer correct="true">CLAUDE.md</answer>
+    <answer correct="false">package.json</answer>
+    <answer correct="false">.gitignore</answer>
+    <explanation lang="he">Claude Code קורא את CLAUDE.md בתחילת כל session, ולכן שם כותבים פקודות build וכללים של הפרויקט.</explanation>
+  </question>
+  <question id="prog_ai_coding_012" level="1">
+    <prompt lang="he">מהו AGENTS.md?</prompt>
+    <answer correct="false">רשימת האנשים שאחראים על תחזוקת המאגר</answer>
+    <answer correct="false">קובץ רישיון למודלים של AI</answer>
+    <answer correct="false">יומן של כל הרצה של סוכן</answer>
+    <answer correct="true">קובץ Markdown עם הוראות לסוכני קוד</answer>
+    <explanation lang="he">AGENTS.md הוא פורמט פתוח, מעין README לסוכנים: פקודות build ובדיקה, סגנון קוד וכללים נוספים של הפרויקט.</explanation>
+  </question>
+  <question id="prog_ai_coding_013" level="1">
+    <prompt lang="he">בכלים כמו Claude Code, מהי slash command, למשל /help?</prompt>
+    <answer correct="false">הערה בתוך קוד המקור</answer>
+    <answer correct="false">קיצור ב-shell שמוחק קבצים ישנים מהדיסק</answer>
+    <answer correct="true">פקודה שמקלידים בצ'אט ומתחילה ב-/</answer>
+    <answer correct="false">מקש שמפצל את המסך לשניים</answer>
+    <explanation lang="he">מקלידים / ואחריו שם, וכך מריצים פקודה מובנית או מותאמת. למשל /help מציגה את הפקודות הזמינות.</explanation>
+  </question>
+  <question id="prog_ai_coding_014" level="1">
+    <prompt lang="he">למה סוכן קוד שואל לפני שהוא מריץ פקודת shell?</prompt>
+    <answer correct="false">כדי להאט ולתת לשרת לנוח</answer>
+    <answer correct="false">כי פקודות shell עולות כסף נוסף</answer>
+    <answer correct="false">כי הוא בכלל לא יכול להריץ פקודות לבד</answer>
+    <answer correct="true">כדי שאפשר יהיה לעצור פעולה מסוכנת</answer>
+    <explanation lang="he">פקודות יכולות לשנות או למחוק דברים. השאלה מראש מאפשרת לאשר פעולות בטוחות ולחסום מסוכנות.</explanation>
+  </question>
+  <question id="prog_ai_coding_015" level="1">
+    <prompt lang="he">ה-AI אומר שהשינוי שלו מתקמפל. מה זה מוכיח?</prompt>
+    <answer correct="false">שהפיצ'ר עובד בדיוק כמו שביקשו ממנו</answer>
+    <answer correct="false">שלא נשאר בקוד אף באג</answer>
+    <answer correct="true">רק שהקוד תקין מספיק כדי להיבנות</answer>
+    <answer correct="false">שכל הבדיקות של הפרויקט עוברות</answer>
+    <explanation lang="he">קומפילציה מראה רק שהתחביר והטיפוסים תקינים. את ההתנהגות בודקים בבדיקות או בהרצה של האפליקציה.</explanation>
+  </question>
+  <question id="prog_ai_coding_016" level="1">
+    <prompt lang="he">איזו בקשה נותנת לסוכן AI את המשימה הברורה ביותר?</prompt>
+    <answer correct="false">לשפר את הקוד</answer>
+    <answer correct="true">לתקן את הקריסה ב-login.py בסיסמה ריקה</answer>
+    <answer correct="false">לעשות משהו עם הבאגים</answer>
+    <answer correct="false">לשפר את כל הפרויקט בכל דרך שהיא</answer>
+    <explanation lang="he">prompt טוב מציין את הקובץ, את התסמין ואיך נראה "גמור", כך שהסוכן לא צריך לנחש.</explanation>
+  </question>
+  <question id="prog_ai_coding_017" level="1">
+    <prompt lang="he">מה פירוש MCP בכלי AI?</prompt>
+    <answer correct="false">Machine Code Processor</answer>
+    <answer correct="false">Main Control Panel</answer>
+    <answer correct="true">Model Context Protocol</answer>
+    <answer correct="false">Multi-Cloud Platform</answer>
+    <explanation lang="he">Model Context Protocol הוא תקן פתוח לחיבור אפליקציות AI לכלים ולמקורות מידע חיצוניים.</explanation>
+  </question>
+  <question id="prog_ai_coding_018" level="1">
+    <prompt lang="he">למה קיים Model Context Protocol?</prompt>
+    <answer correct="false">כדי לדחוס קבצי מודל בדיסק</answer>
+    <answer correct="false">כדי להחליף את HTTP באינטרנט</answer>
+    <answer correct="false">כדי לאמן מודלים מהר יותר</answer>
+    <answer correct="true">כדי לחבר אפליקציות AI לכלים בדרך אחידה</answer>
+    <explanation lang="he">את MCP משווים לשקע USB-C: תקע אחד ואחיד במקום חיבור מיוחד לכל כלי.</explanation>
+  </question>
+  <question id="prog_ai_coding_019" level="1">
+    <prompt lang="he">ב-Claude Code, האם session חדש זוכר את השיחה מה-session של אתמול?</prompt>
+    <answer correct="false">כן, כל מילה נשמרת בתוך המודל לתמיד</answer>
+    <answer correct="false">כן, המודל לומד מכל שיחה</answer>
+    <answer correct="false">רק אם המחשב לא הופעל מחדש</answer>
+    <answer correct="true">לא, הכללים עוברים דרך CLAUDE.md</answer>
+    <explanation lang="he">כל session מתחיל עם חלון הקשר נקי. קבצים כמו CLAUDE.md מעבירים ידע מ-session אחד לבא.</explanation>
+  </question>
+  <question id="prog_ai_coding_020" level="1">
+    <prompt lang="he">למה כדאי לעבוד במאגר git כשסוכן עורך את הקוד?</prompt>
+    <answer correct="false">git הופך את המודל לחכם יותר</answer>
+    <answer correct="true">אפשר לראות את השינויים ולבטל אותם</answer>
+    <answer correct="false">git מונע מהסוכן לעשות טעויות בעריכה</answer>
+    <answer correct="false">סוכנים מסרבים לעבוד בלי git</answer>
+    <explanation lang="he">git מראה בדיוק מה הסוכן שינה ומאפשר להחזיר שינוי גרוע או ענף שלם.</explanation>
+  </question>
+  <question id="prog_ai_coding_021" level="1">
+    <prompt lang="he">AI משתמש בפונקציית ספרייה שמעולם לא ראיתם. מה הצעד הכי טוב?</prompt>
+    <answer correct="false">להניח שהיא קיימת כי ה-AI אמר כך</answer>
+    <answer correct="false">לשנות לה את השם למשהו מוכר</answer>
+    <answer correct="true">לבדוק בתיעוד הרשמי של הספרייה</answer>
+    <answer correct="false">להסיר את הספרייה מהפרויקט</answer>
+    <explanation lang="he">מודלים לפעמים ממציאים פונקציות או אפשרויות. התיעוד הרשמי, או הרצה של הקוד, מראים אם היא באמת קיימת.</explanation>
+  </question>
+  <question id="prog_ai_coding_022" level="1">
+    <prompt lang="he">ב-Cursor, מהו Tab?</prompt>
+    <answer correct="false">חלונית לדפדוף בקבצים</answer>
+    <answer correct="true">השלמה אוטומטית מבוססת AI</answer>
+    <answer correct="false">הגדרה של רוחב ההזחה</answer>
+    <answer correct="false">קיצור דרך שסוגר את כל הקבצים</answer>
+    <explanation lang="he">Tab מציע קוד תוך כדי הקלדה, בטקסט אפור. לחיצה על Tab מקבלת את ההצעה.</explanation>
+  </question>
+  <question id="prog_ai_coding_023" level="1">
+    <prompt lang="he">מי אחראים לקוד שכתב AI ושאתם עושים לו commit?</prompt>
+    <answer correct="false">החברה שאימנה את המודל</answer>
+    <answer correct="false">אף אחד, כי מכונה כתבה אותו</answer>
+    <answer correct="false">מי שיקראו אותו ראשונים בהמשך</answer>
+    <answer correct="true">אתם, המפתחים שאישרו אותו</answer>
+    <explanation lang="he">הכלי רק מציע. מי שמאשרים ועושים commit אחראים לקוד, כמו לקוד מכל מקור אחר.</explanation>
+  </question>
+  <question id="prog_ai_coding_024" level="1">
+    <prompt lang="he">בשביל מה משתמשים בדרך כלל בקובץ .env?</prompt>
+    <answer correct="false">לשמירת ה-README של הפרויקט</answer>
+    <answer correct="false">לרשימת הבדיקות של הפרויקט</answer>
+    <answer correct="false">לשמירת היסטוריית git</answer>
+    <answer correct="true">להחזקת הגדרות וסודות מחוץ לקוד</answer>
+    <explanation lang="he">קובצי .env מכילים לעתים קרובות מפתחות API וסיסמאות. לא מכניסים אותם ל-git ולא משתפים אותם עם כלי AI.</explanation>
+  </question>
+  <question id="prog_ai_coding_025" level="1">
+    <prompt lang="he">מבקשים מ-AI לעשות refactoring לפונקציה. מה צריך להישאר זהה?</prompt>
+    <answer correct="false">מספר השורות בפונקציה</answer>
+    <answer correct="false">השמות של כל המשתנים</answer>
+    <answer correct="false">הקובץ שבו היא נמצאת</answer>
+    <answer correct="true">מה שהפונקציה עושה</answer>
+    <explanation lang="he">refactoring משנה את מבנה הקוד בלי לשנות את ההתנהגות שלו. בדיקות לפני ואחרי עוזרות להוכיח זאת.</explanation>
+  </question>
+  <question id="prog_ai_coding_026" level="1">
+    <prompt lang="he">שואלים AI את אותה שאלה פעמיים ומקבלים שתי תשובות שונות. למה?</prompt>
+    <answer correct="false">החיבור לאינטרנט השתנה באמצע</answer>
+    <answer correct="false">המודל מקולקל וצריך להחליף אותו בחדש</answer>
+    <answer correct="true">הפלט נדגם, ולכן הוא יכול להשתנות</answer>
+    <answer correct="false">המקלדת שלחה אותיות אחרות</answer>
+    <explanation lang="he">המודל בוחר כל טוקן מתוך התפלגות הסתברויות, ולכן הניסוח ואפילו התוכן יכולים להשתנות בין הרצות.</explanation>
+  </question>
+  <question id="prog_ai_coding_027" level="1">
+    <prompt lang="he">מה המשמעות של לבקש מ-AI לכתוב unit tests?</prompt>
+    <answer correct="true">לכתוב קוד שבודק את הפונקציות שלכם</answer>
+    <answer correct="false">לגרום לתוכנה לרוץ מהר יותר</answer>
+    <answer correct="false">לתרגם את כל הקוד לשפת תכנות אחרת לגמרי</answer>
+    <answer correct="false">למחוק קוד שאף פעם לא רץ</answer>
+    <explanation lang="he">unit tests קוראים לפונקציות עם קלטים נבחרים ובודקים את התוצאה. עדיין צריך לוודא שהם בודקים את הדבר הנכון.</explanation>
+  </question>
+  <question id="prog_ai_coding_028" level="1">
+    <prompt lang="he">ב-GitHub Copilot בתוך VS Code, מה עושה agent mode?</prompt>
+    <answer correct="false">רק צובע את הקוד בצבעים</answer>
+    <answer correct="false">רק משלים את השורה הנוכחית</answer>
+    <answer correct="false">רק עונה בצ'אט, בלי שום כלים</answer>
+    <answer correct="true">מוצא קוד, עורך קבצים ומריץ פקודות</answer>
+    <explanation lang="he">ב-agent mode, Copilot מוצא את הקוד הרלוונטי, עורך קבצים, מריץ פקודות ובודק את העבודה, ואתם עוקבים ובודקים.</explanation>
+  </question>
+  <question id="prog_ai_coding_029" level="1">
+    <prompt lang="he">ב-Claude Code, מה עושה הפקודה /init?</prompt>
+    <answer correct="false">מתקינה את Claude Code מחדש מאפס</answer>
+    <answer correct="true">יוצרת CLAUDE.md ראשוני לפרויקט</answer>
+    <answer correct="false">מוחקת את ה-session הנוכחי</answer>
+    <answer correct="false">פותחת מאגר git חדש</answer>
+    <explanation lang="he">הפקודה /init סורקת את הקוד וכותבת CLAUDE.md ראשון עם פקודות build, בדיקות ומוסכמות שהיא מוצאת.</explanation>
+  </question>
+  <question id="prog_ai_coding_030" level="1">
+    <prompt lang="he">מה מתאר הכי טוב השלמה אוטומטית (autocomplete) מבוססת AI?</prompt>
+    <answer correct="false">היא עונה על שאלות בחלונית צד</answer>
+    <answer correct="false">היא מריצה את כל הבדיקות בענן</answer>
+    <answer correct="false">היא סוקרת pull requests באתר של GitHub</answer>
+    <answer correct="true">היא מציעה את הקוד הבא תוך כדי הקלדה</answer>
+    <explanation lang="he">השלמה אוטומטית חוזה את השורות הבאות לפי הקוד שסביב הסמן. צ'אט וסוכנים מטפלים בבקשות גדולות יותר.</explanation>
+  </question>
+  <question id="prog_ai_coding_031" level="1">
+    <prompt lang="he">מה מאפשר Codex CLI של OpenAI לעשות בטרמינל?</prompt>
+    <answer correct="false">לערוך תמונות בעזרת AI</answer>
+    <answer correct="false">לאמן מודל שפה משלכם מאפס</answer>
+    <answer correct="true">לתת לסוכן לבדוק, לערוך ולהריץ קוד</answer>
+    <answer correct="false">לארח אתר אינטרנט</answer>
+    <explanation lang="he">Codex CLI הוא סוכן קוד שעובד על המאגר המקומי: קורא קבצים, עורך אותם ומריץ פקודות.</explanation>
+  </question>
+  <question id="prog_ai_coding_032" level="1">
+    <prompt lang="he">לפני שעושים commit לעבודה של סוכן, על מה צריך להסתכל?</prompt>
+    <answer correct="false">רק על הסיכום שהסוכן כתב בסוף</answer>
+    <answer correct="false">על מספר הקבצים במאגר</answer>
+    <answer correct="true">על ה-diff של מה שבאמת השתנה</answer>
+    <answer correct="false">על זמן התגובה של הסוכן</answer>
+    <explanation lang="he">סיכום יכול לפספס שינויים או לתאר אותם לא נכון. ה-diff מראה כל שורה שנוספה, שונתה או נמחקה.</explanation>
+  </question>
+  <question id="prog_ai_coding_033" level="1">
+    <prompt lang="he">סוכן אומר שתיקן באג. מה הדרך הכי טובה לבדוק?</prompt>
+    <answer correct="true">לשחזר את הבאג ולראות שהוא נעלם</answer>
+    <answer correct="false">לסמוך על ההודעה שהבאג תוקן</answer>
+    <answer correct="false">לבדוק שהקובץ נעשה ארוך יותר מקודם</answer>
+    <answer correct="false">להפעיל את המחשב מחדש</answer>
+    <explanation lang="he">מריצים את הצעדים או הבדיקה שהראו את הבאג. אם עכשיו זה עובר ושאר הבדיקות עוברות, התיקון אמיתי.</explanation>
+  </question>
+  <question id="prog_ai_coding_034" level="1">
+    <prompt lang="he">ב-Gemini CLI, מה שם ברירת המחדל של קובץ ההקשר של הפרויקט?</prompt>
+    <answer correct="true">GEMINI.md</answer>
+    <answer correct="false">CONTEXT.txt</answer>
+    <answer correct="false">gemini.yaml</answer>
+    <answer correct="false">RULES.json</answer>
+    <explanation lang="he">Gemini CLI טוען קובצי GEMINI.md ושולח את התוכן שלהם למודל עם כל prompt.</explanation>
+  </question>
+  <question id="prog_ai_coding_035" level="1">
+    <prompt lang="he">ב-Claude Code, מה קורה כשלוחצים Esc בזמן ש-Claude עובד?</prompt>
+    <answer correct="false">כל הפרויקט נמחק מהדיסק</answer>
+    <answer correct="false">יוצאים מהתוכנה ומאבדים את כל הקבצים</answer>
+    <answer correct="false">ההודעה האחרונה נשלחת פעמיים</answer>
+    <answer correct="true">הצעד הנוכחי נעצר ואפשר לכוון מחדש</answer>
+    <explanation lang="he">Esc עוצר את התשובה או את קריאת הכלי הנוכחית. העבודה שכבר נעשתה נשמרת, ואפשר לתת הנחיה חדשה.</explanation>
+  </question>
+  <question id="prog_ai_coding_036" level="1">
+    <prompt lang="he">האם כלי AI יכול לטעות בקוד שנראה נקי ומקצועי?</prompt>
+    <answer correct="true">כן, קוד מסודר עדיין יכול להיות שגוי</answer>
+    <answer correct="false">לא, קוד נקי הוא תמיד קוד נכון</answer>
+    <answer correct="false">רק בשפות תכנות שאינן Python</answer>
+    <answer correct="false">רק כשהחיבור לאינטרנט איטי במיוחד</answer>
+    <explanation lang="he">קוד שוטף ומעוצב היטב עדיין יכול להכיל באגים לוגיים או לקרוא לדברים שלא קיימים. מראה טוב אינו הוכחה.</explanation>
+  </question>
+  <question id="prog_ai_coding_037" level="1">
+    <prompt lang="he">למה מוסיפים לפרויקט קובץ הוראות לכלי AI?</prompt>
+    <answer correct="false">כדי להקטין את הגודל של המאגר</answer>
+    <answer correct="false">כדי להסתיר חלק מהקוד מה-AI</answer>
+    <answer correct="false">כדי להאיץ את הקומפיילר של הפרויקט</answer>
+    <answer correct="true">כדי לא לחזור על הכללים בכל prompt</answer>
+    <explanation lang="he">קובצי הוראות נטענים אוטומטית, כך שהסוכן מכיר את פקודות ה-build ואת המוסכמות בלי שיגידו לו בכל פעם.</explanation>
+  </question>
+  <question id="prog_ai_coding_038" level="1">
+    <prompt lang="he">יש קוד שלא מבינים. איך עוזר AI יכול לעזור?</prompt>
+    <answer correct="true">להסביר מה הקוד עושה, צעד אחר צעד</answer>
+    <answer correct="false">למחוק את הקוד כדי שלא יבלבל</answer>
+    <answer correct="false">לגרום לקוד לרוץ בלי מחשב</answer>
+    <answer correct="false">להבטיח שבקוד הזה לא יהיה אף באג לעולם</answer>
+    <explanation lang="he">הסבר של קוד הוא שימוש חזק של AI. עדיין כדאי לאמת נקודות חשובות בקריאת הקוד או בהרצה שלו.</explanation>
+  </question>
+  <question id="prog_ai_coding_039" level="1">
+    <prompt lang="he">מה עוזר לסוכן כשמבקשים ממנו פיצ'ר גדול?</prompt>
+    <answer correct="false">prompt ענק אחד בלי שום פרטים</answer>
+    <answer correct="false">לכבות קודם את כל הבדיקות בפרויקט</answer>
+    <answer correct="true">לחלק את העבודה לצעדים קטנים</answer>
+    <answer correct="false">לבקש ממנו לסיים תוך שנייה</answer>
+    <explanation lang="he">צעדים קטנים קל יותר לבדוק ולתקן. אפשר לבדוק כל צעד ולעשות לו commit לפני הצעד הבא.</explanation>
+  </question>
+  <question id="prog_ai_coding_040" level="1">
+    <prompt lang="he">מהו Claude Code?</prompt>
+    <answer correct="false">גופן מיוחד לכתיבת קוד</answer>
+    <answer correct="false">שפת תכנות חדשה של Anthropic</answer>
+    <answer correct="false">מערכת לניהול גרסאות של קוד</answer>
+    <answer correct="true">כלי קוד אג'נטי של Anthropic</answer>
+    <explanation lang="he">Claude Code קורא את בסיס הקוד, עורך קבצים ומריץ פקודות. הוא עובד בטרמינל, ב-IDE, באפליקציית desktop ובדפדפן.</explanation>
+  </question>
+  <question id="prog_ai_coding_041" level="2">
+    <prompt lang="he">ב-Claude Code, מה עושה הפקודה /compact?</prompt>
+    <answer correct="false">מכווצת את תיקיית הפרויקט לקובץ zip</answer>
+    <answer correct="false">מוחקת ענפי git ישנים</answer>
+    <answer correct="false">מקטינה את התמונות שבמאגר</answer>
+    <answer correct="true">מסכמת את השיחה כדי לפנות מקום</answer>
+    <explanation lang="he">הפקודה /compact מחליפה את השיחה עד עכשיו בסיכום. אפשר להוסיף הנחיה, למשל /compact focus on the API.</explanation>
+  </question>
+  <question id="prog_ai_coding_042" level="2">
+    <prompt lang="he">ב-Claude Code, מה עושה הפקודה /clear?</prompt>
+    <answer correct="false">מנקה רק את הצבעים של הטרמינל</answer>
+    <answer correct="false">מוחקת קבצים שלא נעשה להם commit</answer>
+    <answer correct="false">מסירה את CLAUDE.md מהפרויקט</answer>
+    <answer correct="true">פותחת שיחה חדשה עם הקשר ריק</answer>
+    <explanation lang="he">הפקודה /clear מתחילה מחדש. היא שימושית בין משימות לא קשורות, ואת השיחה הקודמת עדיין אפשר לחדש אחר כך.</explanation>
+  </question>
+  <question id="prog_ai_coding_043" level="2">
+    <prompt lang="he">ב-Claude Code, איפה נמצא בדרך כלל CLAUDE.md שמשותף לכל הצוות?</prompt>
+    <answer correct="true">בשורש הפרויקט, בתוך git</answer>
+    <answer correct="false">ב-~/.claude, בכל מחשב בנפרד</answer>
+    <answer correct="false">בתיקייה הזמנית של מערכת ההפעלה</answer>
+    <answer correct="false">בתוך התיקייה node_modules</answer>
+    <explanation lang="he">CLAUDE.md של פרויקט נמצא ב-./CLAUDE.md או ב-./.claude/CLAUDE.md ומשותף דרך ניהול הגרסאות.</explanation>
+  </question>
+  <question id="prog_ai_coding_044" level="2">
+    <prompt lang="he">ב-Claude Code, איזה קובץ מחזיק הוראות אישיות לכל הפרויקטים?</prompt>
+    <answer correct="true">~/.claude/CLAUDE.md</answer>
+    <answer correct="false">./CLAUDE.md</answer>
+    <answer correct="false">./README.md</answer>
+    <answer correct="false">/etc/hosts</answer>
+    <explanation lang="he">הקובץ ברמת המשתמש ~/.claude/CLAUDE.md נטען בכל פרויקט, ורק אצלכם. קובצי הפרויקט מיועדים לכללי הצוות.</explanation>
+  </question>
+  <question id="prog_ai_coding_045" level="2">
+    <prompt lang="he">איזה קובץ OpenAI Codex קורא כדי לקבל הוראות למאגר?</prompt>
+    <answer correct="true">AGENTS.md</answer>
+    <answer correct="false">CODEX.json</answer>
+    <answer correct="false">openai.yaml</answer>
+    <answer correct="false">RULES.txt</answer>
+    <explanation lang="he">Codex קורא קובצי AGENTS.md לפני כל עבודה, גם מתיקיית ~/.codex הגלובלית וגם מהפרויקט.</explanation>
+  </question>
+  <question id="prog_ai_coding_046" level="2">
+    <prompt lang="he">ב-GitHub Copilot, איזה קובץ מחזיק הוראות מותאמות לכל המאגר?</prompt>
+    <answer correct="false">copilot.json בשורש</answer>
+    <answer correct="false">.copilot/rules.yaml</answer>
+    <answer correct="false">docs/COPILOT.txt</answer>
+    <answer correct="true">.github/copilot-instructions.md</answer>
+    <explanation lang="he">הוראות לכל המאגר נכתבות ב-copilot-instructions.md בתוך תיקיית .github, והן חלות על בקשות במאגר הזה.</explanation>
+  </question>
+  <question id="prog_ai_coding_047" level="2">
+    <prompt lang="he">ב-Cursor, איפה שמורים כללי הפרויקט (project rules)?</prompt>
+    <answer correct="false">ב-.vscode/settings.json</answer>
+    <answer correct="false">רק בענן של Cursor</answer>
+    <answer correct="false">בקובץ package.json</answer>
+    <answer correct="true">ב-.cursor/rules</answer>
+    <explanation lang="he">כללי פרויקט נמצאים ב-.cursor/rules כקובצי .mdc, נשמרים בניהול גרסאות ומופעלים לפי נתיב, רלוונטיות או הפעלה ידנית.</explanation>
+  </question>
+  <question id="prog_ai_coding_048" level="2">
+    <prompt lang="he">מה הכי מתאים לכתוב בקובץ הוראות לפרויקט כמו CLAUDE.md?</prompt>
+    <answer correct="true">את פקודות הבדיקה וה-lint</answer>
+    <answer correct="false">את הסיסמה של מסד הנתונים ב-production</answer>
+    <answer correct="false">עותק מלא של כל קובצי המקור</answer>
+    <answer correct="false">את היסטוריית הצ'אט של אתמול</answer>
+    <explanation lang="he">כותבים בו את מה שהסוכן לא ימצא בקלות: פקודות לאימות העבודה, מוסכמות ומלכודות. אף פעם לא סודות.</explanation>
+  </question>
+  <question id="prog_ai_coding_049" level="2">
+    <prompt lang="he">ב-Claude Code, מה עושה הקלדה של @ ואחריו נתיב?</prompt>
+    <answer correct="false">שולחת מייל לאחד מחברי הצוות</answer>
+    <answer correct="true">כוללת את הקובץ בהודעה</answer>
+    <answer correct="false">מוחקת את הקובץ מהדיסק</answer>
+    <answer correct="false">מסמנת את הקובץ לקריאה בלבד</answer>
+    <explanation lang="he">@ פותח השלמה של נתיבי קבצים וכולל את הקובץ בהודעה, כך ש-Claude לא צריך לחפש אותו.</explanation>
+  </question>
+  <question id="prog_ai_coding_050" level="2">
+    <prompt lang="he">ב-Claude Code, מה קורה כשהודעה מתחילה ב-!?</prompt>
+    <answer correct="true">היא רצה ישירות כפקודת shell</answer>
+    <answer correct="false">היא נשלחת בעדיפות גבוהה במיוחד</answer>
+    <answer correct="false">מתעלמים ממנה כמו מהערה בקוד</answer>
+    <answer correct="false">היא מוחקת את ההודעה האחרונה</answer>
+    <explanation lang="he">התחילית ! היא shell mode: הפקודה רצה ישירות, והפלט שלה מתווסף ל-session כדי ש-Claude יראה אותו.</explanation>
+  </question>
+  <question id="prog_ai_coding_051" level="2">
+    <prompt lang="he">ב-Claude Code, מה עושה הצירוף Shift+Tab?</prompt>
+    <answer correct="false">מזיח את השורה הנוכחית שמאלה</answer>
+    <answer correct="true">עובר בין מצבי ההרשאות</answer>
+    <answer correct="false">מחליף לפרויקט אחר באותו חלון</answer>
+    <answer correct="false">פותח את קובץ ההגדרות בעורך</answer>
+    <explanation lang="he">Shift+Tab עובר בין מצבי ההרשאות, כמו לשאול קודם, לאשר עריכות אוטומטית ו-plan mode.</explanation>
+  </question>
+  <question id="prog_ai_coding_052" level="2">
+    <prompt lang="he">ב-Claude Code, מה עושה plan mode?</prompt>
+    <answer correct="false">כותב קוד הכי מהר שאפשר</answer>
+    <answer correct="true">חוקר ומציע תוכנית בלי לערוך קבצי מקור</answer>
+    <answer correct="false">מתזמן את המשימה למחר בבוקר</answer>
+    <answer correct="false">דוחף את התוכנית ל-GitHub</answer>
+    <explanation lang="he">ב-plan mode, Claude קורא קבצים ומריץ פקודות לקריאה בלבד, ואז מציג תוכנית לאישור לפני שינויים.</explanation>
+  </question>
+  <question id="prog_ai_coding_053" level="2">
+    <prompt lang="he">למה כדאי לתכנן לפני שנותנים לסוכן לערוך הרבה קבצים?</prompt>
+    <answer correct="false">תוכנית מעבירה את המודל לשרת מהיר יותר</answer>
+    <answer correct="true">זול יותר לתקן גישה שגויה בתוכנית</answer>
+    <answer correct="false">אסור לערוך קבצים בלי תוכנית כתובה</answer>
+    <answer correct="false">תוכנית מייתרת את הבדיקות</answer>
+    <explanation lang="he">בדיקה של תוכנית תופסת תכנון שגוי לפני עשרות עריכות, וחוסכת זמן וטוקנים.</explanation>
+  </question>
+  <question id="prog_ai_coding_054" level="2">
+    <prompt lang="he">ב-Claude Code, איך פותחים את התפריט שמבטל עריכות קבצים אחרונות של Claude?</prompt>
+    <answer correct="true">מריצים /rewind או לוחצים Esc פעמיים</answer>
+    <answer correct="false">מריצים git push --force</answer>
+    <answer correct="false">מוחקים את כל תיקיית .claude</answer>
+    <answer correct="false">סוגרים את הטרמינל ופותחים אותו מחדש</answer>
+    <explanation lang="he">Claude Code שומר נקודות ביקורת לקבצים ש-Claude עורך. הפקודה /rewind, או Esc פעמיים בשורה ריקה, משחזרת נקודה קודמת.</explanation>
+  </question>
+  <question id="prog_ai_coding_055" level="2">
+    <prompt lang="he">איזו פקודה מריצה את Claude Code פעם אחת, לא באופן אינטראקטיבי, מתוך סקריפט?</prompt>
+    <answer correct="false">claude --gui</answer>
+    <answer correct="false">claude init</answer>
+    <answer correct="false">claude --watch</answer>
+    <answer correct="true">claude -p "your prompt"</answer>
+    <explanation lang="he">הדגל -p (או --print) מריץ prompt אחד בלי הממשק האינטראקטיבי ומדפיס את התוצאה, וזה מתאים לסקריפטים ול-CI.</explanation>
+  </question>
+  <question id="prog_ai_coding_056" level="2">
+    <prompt lang="he">איזו פקודה מריצה את OpenAI Codex לא באופן אינטראקטיבי, למשל ב-CI?</prompt>
+    <answer correct="false">codex run-ui</answer>
+    <answer correct="true">codex exec "task"</answer>
+    <answer correct="false">codex --server</answer>
+    <answer correct="false">codex daemon start</answer>
+    <explanation lang="he">codex exec מריץ משימה בלי ממשק ה-TUI. ההתקדמות נכתבת ל-stderr, וההודעה הסופית מודפסת ל-stdout.</explanation>
+  </question>
+  <question id="prog_ai_coding_057" level="2">
+    <prompt lang="he">ב-prompt, מהם קריטריוני קבלה (acceptance criteria)?</prompt>
+    <answer correct="false">כללי הבטיחות של המודל</answer>
+    <answer correct="false">רשימת הקבצים המותרים</answer>
+    <answer correct="true">בדיקות שמגדירות מתי המשימה גמורה</answer>
+    <answer correct="false">מילים שהמודל צריך להימנע מהן</answer>
+    <explanation lang="he">כשכותבים איך נראה "גמור", למשל "כל הבדיקות עוברות והדף מציג את השגיאה", הסוכן יכול לאמת את העבודה בעצמו.</explanation>
+  </question>
+  <question id="prog_ai_coding_058" level="2">
+    <prompt lang="he">למה כדאי לכלול ב-prompt דוגמה לפלט הרצוי?</prompt>
+    <answer correct="true">היא מראה בדיוק את הפורמט והסגנון</answer>
+    <answer correct="false">היא גורמת למודל להשתמש בפחות טוקנים</answer>
+    <answer correct="false">היא מבטלת לגמרי את האקראיות של המודל</answer>
+    <answer correct="false">היא נותנת למודל גישה לאינטרנט</answer>
+    <explanation lang="he">דוגמאות (few-shot prompting) מראות למודל את התבנית שצריך לחקות, ולרוב זה ברור יותר מתיאור במילים.</explanation>
+  </question>
+  <question id="prog_ai_coding_059" level="2">
+    <prompt lang="he">למה כדאי לעשות commits קטנים ותכופים בזמן שסוכן עובד?</prompt>
+    <answer correct="false">git מהיר יותר עם הרבה commits קטנים</answer>
+    <answer correct="false">GitHub לא מרשה commits גדולים</answer>
+    <answer correct="true">קל לבדוק ולבטל כל צעד</answer>
+    <answer correct="false">commits קטנים צורכים פחות טוקנים</answer>
+    <explanation lang="he">אם צעד מאוחר משתבש, חוזרים ל-commit התקין האחרון במקום לפרק שינוי ענק אחד.</explanation>
+  </question>
+  <question id="prog_ai_coding_060" level="2">
+    <prompt lang="he">למה כדאי לתת לסוכן לעבוד בענף git נפרד?</prompt>
+    <answer correct="true">השינויים נשארים מחוץ ל-main עד שנבדקים</answer>
+    <answer correct="false">ענפים גורמים לסוכן לרוץ מהר יותר</answer>
+    <answer correct="false">רק ענפים נפרדים אפשר לערוך בעזרת כלי AI</answer>
+    <answer correct="false">זה מסתיר את השינויים מ-git</answer>
+    <explanation lang="he">ענף מבודד את העבודה. בודקים אותו, לרוב ב-pull request, וממזגים רק את מה שטוב.</explanation>
+  </question>
+  <question id="prog_ai_coding_061" level="2">
+    <prompt lang="he">מהי הזרקת prompt (prompt injection)?</prompt>
+    <answer correct="false">הקלדה מהירה מאוד של prompt</answer>
+    <answer correct="false">הוספה של prompt למסד נתונים</answer>
+    <answer correct="true">טקסט בתוך נתונים שמנסה לתת ל-AI פקודות</answer>
+    <answer correct="false">כלי שכותב prompts טובים יותר</answer>
+    <explanation lang="he">תוקפים שותלים הוראות בקובץ, בדף אינטרנט או ב-issue שהסוכן קורא, בתקווה שהוא יציית להן ולא לכם.</explanation>
+  </question>
+  <question id="prog_ai_coding_062" level="2">
+    <prompt lang="he">מה בדרך כלל קורה כשמורידים את ה-temperature של מודל?</prompt>
+    <answer correct="false">התשובות נעשות ארוכות יותר</answer>
+    <answer correct="false">המודל רץ קר ומהיר יותר על השרת</answer>
+    <answer correct="false">המודל יכול להשתמש ביותר כלים</answer>
+    <answer correct="true">הפלט נעשה צפוי יותר</answer>
+    <explanation lang="he">temperature נמוכה מעדיפה את הטוקנים הסבירים ביותר, ולכן הפלט שמרני וחוזר על עצמו יותר. ערך גבוה מוסיף גיוון.</explanation>
+  </question>
+  <question id="prog_ai_coding_063" level="2">
+    <prompt lang="he">ב-GitHub Copilot, מה הן next edit suggestions?</prompt>
+    <answer correct="true">ניחוש של העריכה הבאה ושל המקום שלה</answer>
+    <answer correct="false">רשימת משימות לעבודה של מחר</answer>
+    <answer correct="false">תיקוני כתיב בהערות בלבד</answer>
+    <answer correct="false">תזכורות קבועות לעשות commit לעבודה</answer>
+    <explanation lang="he">לפי העריכות שעושים, Copilot חוזה איפה תהיה העריכה הבאה ומציע אותה. Tab קופץ אליה.</explanation>
+  </question>
+  <question id="prog_ai_coding_064" level="2">
+    <prompt lang="he">ב-Cursor, בשביל מה הקובץ .cursorignore?</prompt>
+    <answer correct="true">להוצאת קבצים מההקשר של ה-AI</answer>
+    <answer correct="false">להסתרת קבצים מ-git ומ-GitHub</answer>
+    <answer correct="false">לדילוג על קבצים בזמן ה-build</answer>
+    <answer correct="false">לכיבוי הדגשת התחביר בעורך</answer>
+    <explanation lang="he">קבצים שמתאימים ל-.cursorignore לא נכנסים להקשר של ה-AI. Cursor גם מכבד את .gitignore ומדלג על קובצי .env כברירת מחדל.</explanation>
+  </question>
+  <question id="prog_ai_coding_065" level="2">
+    <prompt lang="he">ב-Claude Code, מה קורה כשחלון ההקשר כמעט מלא?</prompt>
+    <answer correct="false">ה-session קורס והעבודה נעלמת</answer>
+    <answer correct="false">קבצים ישנים במאגר נמחקים אוטומטית</answer>
+    <answer correct="true">השיחה מכווצת (compaction) לסיכום</answer>
+    <answer correct="false">Claude עובר למודל קטן יותר</answer>
+    <explanation lang="he">Claude Code מכווץ את השיחה אוטומטית. הבקשות העיקריות נשמרות, אבל פרטים מתחילת השיחה עלולים ללכת לאיבוד.</explanation>
+  </question>
+  <question id="prog_ai_coding_066" level="2">
+    <prompt lang="he">למה כדאי לפתוח session חדש כשעוברים למשימה שאינה קשורה?</prompt>
+    <answer correct="false">session חדש מקבל מודל מהיר יותר</answer>
+    <answer correct="true">הקשר ישן לא יפריע למשימה החדשה</answer>
+    <answer correct="false">ה-session הישן יימחק בכל מקרה</answer>
+    <answer correct="false">סוכן יכול לבצע רק משימה אחת בכל יום</answer>
+    <explanation lang="he">היסטוריה לא רלוונטית צורכת טוקנים ועלולה לבלבל את המודל. הקשר נקי שומר את הסוכן ממוקד במשימה החדשה.</explanation>
+  </question>
+  <question id="prog_ai_coding_067" level="2">
+    <prompt lang="he">איך סקירת קוד של AI צריכה להשתלב בתהליך של צוות?</prompt>
+    <answer correct="false">היא מחליפה לגמרי סקירה של אנשים</answer>
+    <answer correct="false">היא צריכה לרוץ רק אחרי השחרור לייצור</answer>
+    <answer correct="false">היא נועדה רק לבדיקת כתיב בהערות</answer>
+    <answer correct="true">היא מוסיפה בדיקה, ואנשים מחליטים</answer>
+    <explanation lang="he">סוקרי AI תופסים הרבה בעיות מהר, אבל יכולים לפספס הקשר או לטעות. אדם עדיין מאשר את המיזוג.</explanation>
+  </question>
+  <question id="prog_ai_coding_068" level="2">
+    <prompt lang="he">מהו שרת MCP?</prompt>
+    <answer correct="false">שרת אינטרנט שמארח את המודל</answer>
+    <answer correct="false">מכונת GPU לאימון מודלים</answer>
+    <answer correct="false">שרת גיבוי למאגרי git</answer>
+    <answer correct="true">תוכנה שחושפת כלים או נתונים לאפליקציות AI</answer>
+    <explanation lang="he">שרת MCP חושף יכולות, כמו כלי לשאילתות במסד נתונים או משאב תיעוד, שאפליקציות AI יכולות להשתמש בהן.</explanation>
+  </question>
+  <question id="prog_ai_coding_069" level="2">
+    <prompt lang="he">בכלי קוד מבוססי AI, מהי skill?</prompt>
+    <answer correct="false">ציון של כמה המודל טוב</answer>
+    <answer correct="false">תוסף מיוחד למקלדת</answer>
+    <answer correct="false">תעודה למפתחים</answer>
+    <answer correct="true">הוראות ארוזות שנטענות כשצריך אותן</answer>
+    <explanation lang="he">skill היא תיקייה עם SKILL.md וסקריפטים אופציונליים. הסוכן רואה את התיאור שלה וטוען את הטקסט המלא כשהיא רלוונטית.</explanation>
+  </question>
+  <question id="prog_ai_coding_070" level="2">
+    <prompt lang="he">בסוכני קוד מבוססי AI, מהו hook?</prompt>
+    <answer correct="false">ענף git לניסויים</answer>
+    <answer correct="true">סקריפט שרץ אוטומטית כשמתרחש אירוע</answer>
+    <answer correct="false">דרך להצמיד הודעה בצ'אט</answer>
+    <answer correct="false">קיצור להעתקת קוד</answer>
+    <explanation lang="he">hooks הם סקריפטים שהכלי מריץ בנקודות קבועות, למשל אחרי עריכת קובץ, כך שהפעולה תמיד קורית ולא תלויה בהחלטת המודל.</explanation>
+  </question>
+  <question id="prog_ai_coding_071" level="2">
+    <prompt lang="he">בסוכני קוד, מהו subagent?</prompt>
+    <answer correct="false">מסלול מנוי חודשי זול יותר</answer>
+    <answer correct="false">משתמש נוסף שעובד על אותה מקלדת</answer>
+    <answer correct="false">עותק גיבוי של ה-session</answer>
+    <answer correct="true">סוכן עזר עם חלון הקשר משלו</answer>
+    <explanation lang="he">subagent עובד בחלון הקשר נפרד, עם prompt וכלים משלו, ומחזיר לשיחה הראשית רק סיכום.</explanation>
+  </question>
+  <question id="prog_ai_coding_072" level="2">
+    <prompt lang="he">ב-tool use (קריאה לפונקציות), מי בעצם מריץ את הפונקציה?</prompt>
+    <answer correct="false">המודל מריץ אותה בתוך המשקלים שלו</answer>
+    <answer correct="true">האפליקציה שלכם, אחרי שהמודל מבקש</answer>
+    <answer correct="false">הדפדפן של המשתמשים, תמיד</answer>
+    <answer correct="false">אף אחד, המודל מדמיין את התוצאה</answer>
+    <explanation lang="he">המודל רק מוציא בקשה מובנית עם שם הכלי והארגומנטים. הקוד שלכם מריץ אותה ומחזיר את התוצאה.</explanation>
+  </question>
+  <question id="prog_ai_coding_073" level="2">
+    <prompt lang="he">מהו retrieval-augmented generation (RAG)?</prompt>
+    <answer correct="false">אימון מודל מאפס</answer>
+    <answer correct="false">יצירת נתוני בדיקה אקראיים</answer>
+    <answer correct="true">שליפת מסמכים רלוונטיים והוספתם ל-prompt</answer>
+    <answer correct="false">דחיסת מודל כדי שירוץ בטלפון</answer>
+    <explanation lang="he">RAG שולף מסמכים רלוונטיים בזמן השאלה ומכניס אותם להקשר, כך שהתשובה נשענת על מידע מעבר לנתוני האימון.</explanation>
+  </question>
+  <question id="prog_ai_coding_074" level="2">
+    <prompt lang="he">מה מבדיל סוכן קוד בענן מסוכן שרץ בטרמינל שלכם?</prompt>
+    <answer correct="true">הוא רץ במכונות מרוחקות ולא אצלכם</answer>
+    <answer correct="false">הוא לא יכול לפתוח pull requests בכלל</answer>
+    <answer correct="false">הוא בכלל לא צריך מאגר קוד כדי לעבוד</answer>
+    <answer correct="false">הוא עושה רק השלמה אוטומטית</answer>
+    <explanation lang="he">סוכני ענן רצים במכונות וירטואליות או בקונטיינרים מנוהלים ועובדים שם על המאגר, כך שמשימות ממשיכות גם בלי המחשב שלכם.</explanation>
+  </question>
+  <question id="prog_ai_coding_075" level="2">
+    <prompt lang="he">ב-Codex CLI, מה עושה הפקודה /review?</prompt>
+    <answer correct="false">נותנת ציון לתשובה של המודל</answer>
+    <answer correct="false">פותחת את האתר של Codex בדפדפן</answer>
+    <answer correct="true">מבקשת מ-Codex לסקור את השינויים</answer>
+    <answer correct="false">מציגה את הרישיון של כל קובץ במאגר</answer>
+    <explanation lang="he">הפקודה /review מבקשת מ-Codex לסקור את ה-working tree, כלומר את השינויים הנוכחיים. זה מבט שני שימושי לפני commit.</explanation>
+  </question>
+  <question id="prog_ai_coding_076" level="2">
+    <prompt lang="he">ב-Claude Code, בשביל מה הקובץ CLAUDE.local.md?</prompt>
+    <answer correct="false">כללי צוות שחלים על כל הפרויקטים</answer>
+    <answer correct="false">יומנים של הרצות בדיקה מקומיות</answer>
+    <answer correct="true">העדפות אישיות לפרויקט הזה בלבד</answer>
+    <answer correct="false">הוראות לשרת ה-production של החברה</answer>
+    <explanation lang="he">CLAUDE.local.md מחזיק העדפות אישיות לפרויקט מסוים. מוסיפים אותו ל-.gitignore כדי שלא ייכנס ל-commit.</explanation>
+  </question>
+  <question id="prog_ai_coding_077" level="2">
+    <prompt lang="he">ב-Claude Code, מה עושה claude --continue?</prompt>
+    <answer correct="false">מעדכן את Claude Code לגרסה החדשה</answer>
+    <answer correct="false">מריץ את כל הבדיקות שממתינות</answer>
+    <answer correct="true">פותח שוב את השיחה האחרונה בתיקייה</answer>
+    <answer correct="false">ממשיך את ה-merge האחרון שנעצר ב-git</answer>
+    <explanation lang="he">הדגל --continue (או -c) טוען את השיחה האחרונה בתיקייה הנוכחית, כך שאפשר להמשיך מאיפה שעצרו.</explanation>
+  </question>
+  <question id="prog_ai_coding_078" level="2">
+    <prompt lang="he">צריך עזרה בשגיאה מתוך log של 50,000 שורות. מה הכי כדאי לשתף?</prompt>
+    <answer correct="true">את השגיאה ואת השורות שסביבה</answer>
+    <answer correct="false">את כל ה-log המלא, בכל פעם מחדש</answer>
+    <answer correct="false">רק את שם הקובץ של ה-log</answer>
+    <answer correct="false">צילום מסך של כל ה-log</answer>
+    <explanation lang="he">הדבקות ענק ממלאות את חלון ההקשר וצורכות טוקנים. החלק הרלוונטי נותן למודל את מה שהוא צריך.</explanation>
+  </question>
+  <question id="prog_ai_coding_079" level="2">
+    <prompt lang="he">AI ממליץ להתקין חבילה שלא מוצאים לה שום תיעוד. מה עושים?</prompt>
+    <answer correct="true">בודקים קודם שהיא קיימת ומתוחזקת</answer>
+    <answer correct="false">מתקינים אותה מיד, בלי לבדוק</answer>
+    <answer correct="false">מתקינים אותה עם הרשאות מנהל מלאות</answer>
+    <answer correct="false">מעתיקים את הקוד שלה מתשובת ה-AI</answer>
+    <explanation lang="he">מודלים יכולים להמציא שמות חבילות, ותוקפים לפעמים מפרסמים נוזקה בשמות כאלה. מאמתים לפני התקנה.</explanation>
+  </question>
+  <question id="prog_ai_coding_080" level="2">
+    <prompt lang="he">ב-GitHub, מה אפשר לבקש מ-Copilot לעשות ב-pull request?</prompt>
+    <answer correct="false">למזג אותו בלי שום בדיקות</answer>
+    <answer correct="true">לסקור את השינויים ולהציע תיקונים</answer>
+    <answer correct="false">למחוק את כל ההיסטוריה של הענף</answer>
+    <answer correct="false">להעביר את המאגר לבעלים אחרים בארגון</answer>
+    <explanation lang="he">Copilot code review סוקר את השינויים ב-pull request, מצביע על בעיות אפשריות ומציע תיקונים שאפשר להחיל.</explanation>
+  </question>
+  <question id="prog_ai_coding_081" level="3">
+    <prompt lang="he">איזה רצף מתאר הכי טוב את הלולאה של סוכן?</prompt>
+    <answer correct="false">לענות פעם אחת מהזיכרון ולעצור</answer>
+    <answer correct="true">לאסוף הקשר, לפעול, לבדוק תוצאות, לחזור</answer>
+    <answer correct="false">לאמן, לפרוס ולאמן מחדש כל לילה</answer>
+    <answer correct="false">לערוך הכול ורק בסוף לקרוא את המשימה</answer>
+    <explanation lang="he">הסוכן קורא את מה שהוא צריך, פועל דרך כלים, בודק את התוצאות וחוזר על כך עד שהמשימה מאומתת כגמורה.</explanation>
+  </question>
+  <question id="prog_ai_coding_082" level="3">
+    <prompt lang="he">למה session ארוך מאוד של סוכן יכול לתת תוצאות פחות טובות?</prompt>
+    <answer correct="false">המודל מתעייף אחרי שעה של עבודה</answer>
+    <answer correct="true">שליפת פרטים נחלשת ככל שההקשר גדל</answer>
+    <answer correct="false">קבצים נפגמים אחרי הרבה עריכות</answer>
+    <answer correct="false">המעבד מאט אחרי הרבה טוקנים</answer>
+    <explanation lang="he">ככל שההקשר גדל, היכולת של המודל לשלוף פרטים יורדת (context rot), ו-compaction עלול להשמיט הוראות מוקדמות.</explanation>
+  </question>
+  <question id="prog_ai_coding_083" level="3">
+    <prompt lang="he">ב-Claude Code, איך מוודאים שפעולה אסורה תיחסם בכל פעם?</prompt>
+    <answer correct="false">כותבים אותה ב-CLAUDE.md באותיות גדולות</answer>
+    <answer correct="true">עם hook של PreToolUse או כלל deny</answer>
+    <answer correct="false">חוזרים עליה בכל prompt מחדש</answer>
+    <answer correct="false">מוסיפים אותה לקובץ ה-README</answer>
+    <explanation lang="he">CLAUDE.md הוא הקשר שהמודל בדרך כלל מכבד. hooks וכללי הרשאה נאכפים על ידי Claude Code עצמו.</explanation>
+  </question>
+  <question id="prog_ai_coding_084" level="3">
+    <prompt lang="he">ב-Claude Code, מה קורה כש-hook מסוג PreToolUse יוצא עם קוד 2?</prompt>
+    <answer correct="false">הכלי רץ פעמיים ברצף</answer>
+    <answer correct="true">הקריאה לכלי נחסמת</answer>
+    <answer correct="false">ה-session כולו מתחיל מחדש</answer>
+    <answer correct="false">ה-hook נמחק מההגדרות</answer>
+    <explanation lang="he">קוד יציאה 2 פירושו חסימה. ב-PreToolUse הקריאה לכלי נעצרת, וה-stderr של ה-hook מוצג כסיבה.</explanation>
+  </question>
+  <question id="prog_ai_coding_085" level="3">
+    <prompt lang="he">ב-Claude Code, איזה אירוע hook מתאים להרצת formatter אחרי כל עריכת קובץ?</prompt>
+    <answer correct="false">SessionEnd</answer>
+    <answer correct="true">PostToolUse</answer>
+    <answer correct="false">Notification</answer>
+    <answer correct="false">UserPromptSubmit</answer>
+    <explanation lang="he">PostToolUse רץ אחרי שקריאה לכלי מצליחה. עם matcher כמו Edit|Write הוא יכול להריץ prettier על הקובץ שהשתנה.</explanation>
+  </question>
+  <question id="prog_ai_coding_086" level="3">
+    <prompt lang="he">ב-Claude Code, מפתח מוגדר גם ב-settings.local.json וגם ב-settings.json שבתיקייה .claude. מי גובר?</prompt>
+    <answer correct="true">settings.local.json</answer>
+    <answer correct="false">settings.json</answer>
+    <answer correct="false">הקובץ שנוצר ראשון</answer>
+    <answer correct="false">אף אחד, מוצגת שגיאה</answer>
+    <explanation lang="he">סדר העדיפות מהגבוה לנמוך: managed, שורת הפקודה, הגדרות local של הפרויקט, הגדרות הפרויקט המשותפות, ואז הגדרות המשתמש.</explanation>
+  </question>
+  <question id="prog_ai_coding_087" level="3">
+    <prompt lang="he">ב-Claude Code, קריאה מתאימה גם לכלל allow וגם לכלל deny. מה קורה?</prompt>
+    <answer correct="false">היא מותרת</answer>
+    <answer correct="false">Claude Code שואל את המודל מה לעשות</answer>
+    <answer correct="true">היא נחסמת</answer>
+    <answer correct="false">הכלל הספציפי יותר הוא שגובר</answer>
+    <explanation lang="he">הכללים נבדקים בסדר: deny, אחריו ask, ואז allow. ההתאמה הראשונה קובעת, ורמת הספציפיות לא משנה את הסדר.</explanation>
+  </question>
+  <question id="prog_ai_coding_088" level="3">
+    <prompt lang="he">ב-Claude Code, למה מתאים כלל ההרשאה Bash(npm run test *)?</prompt>
+    <answer correct="false">לכל פקודה שהיא</answer>
+    <answer correct="false">רק לפקודה npm install</answer>
+    <answer correct="false">לכל קובץ בשם test</answer>
+    <answer correct="true">ל-npm run test עם ארגומנטים כלשהם אחריו</answer>
+    <explanation lang="he">הכוכבית מתאימה לכל טקסט, ולכן הכלל מתיר npm run test עם כל ארגומנט. המילים שלפניה צריכות להתאים בדיוק.</explanation>
+  </question>
+  <question id="prog_ai_coding_089" level="3">
+    <prompt lang="he">איך skills שומרות על חלון הקשר קטן?</prompt>
+    <answer correct="false">הן מוחקות הודעות ישנות מהשיחה</answer>
+    <answer correct="false">הן רצות על GPU נפרד ומהיר</answer>
+    <answer correct="true">רק השם והתיאור נטענים מראש</answer>
+    <answer correct="false">הן דוחסות את הקבצים ב-zip</answer>
+    <explanation lang="he">הסוכן רואה בהתחלה רק את השם והתיאור של כל skill, וטוען את SKILL.md המלא וקבצים נוספים רק כשצריך.</explanation>
+  </question>
+  <question id="prog_ai_coding_090" level="3">
+    <prompt lang="he">ב-Claude Code, למה להגדיר disable-model-invocation: true ב-skill של deploy?</prompt>
+    <answer correct="true">כדי שרק אתם תפעילו אותה, עם /deploy</answer>
+    <answer correct="false">כדי שהיא תרוץ מהר יותר מהרגיל</answer>
+    <answer correct="false">כדי שהיא תוסתר מ-git ומ-GitHub</answer>
+    <answer correct="false">כדי שהיא תוכל לרוץ בלי שום הרשאות</answer>
+    <explanation lang="he">כך Claude לא יכול להפעיל את ה-skill בעצמו. זה מתאים לפעולות עם תופעות לוואי, כמו deploy, שבהן אתם בוחרים מתי.</explanation>
+  </question>
+  <question id="prog_ai_coding_091" level="3">
+    <prompt lang="he">ב-skill של Claude Code, למה הופך $ARGUMENTS בתוך SKILL.md?</prompt>
+    <answer correct="false">לנתיב המלא של תיקיית ה-skill</answer>
+    <answer correct="true">לטקסט שמוקלד אחרי שם ה-skill</answer>
+    <answer correct="false">לשם של המודל שרץ כרגע</answer>
+    <answer correct="false">לשם של ענף ה-git הנוכחי</answer>
+    <explanation lang="he">הרצה של /fix-issue 123 מחליפה את $ARGUMENTS ב-123. המשתנים $0 ו-$1 בוחרים ארגומנט בודד.</explanation>
+  </question>
+  <question id="prog_ai_coding_092" level="3">
+    <prompt lang="he">ב-Claude Code, איפה שמים הגדרה של subagent לפרויקט?</prompt>
+    <answer correct="false">ב-.github/workflows/</answer>
+    <answer correct="true">בקובץ Markdown בתיקייה .claude/agents/</answer>
+    <answer correct="false">ב-scripts של package.json</answer>
+    <answer correct="false">ב-~/.ssh/config</answer>
+    <explanation lang="he">subagent הוא קובץ Markdown עם frontmatter (name, description, tools, model) ב-.claude/agents/ או ב-~/.claude/agents/.</explanation>
+  </question>
+  <question id="prog_ai_coding_093" level="3">
+    <prompt lang="he">למה העברה של חיפוש גדול ל-subagent עוזרת לשיחה הראשית?</prompt>
+    <answer correct="false">הטוקנים של ה-subagent ניתנים בחינם</answer>
+    <answer correct="false">ה-subagent יכול לדלג על כל ההרשאות</answer>
+    <answer correct="false">ה-subagent תמיד משתמש במודל גדול יותר</answer>
+    <answer correct="true">רק הסיכום שלו חוזר לשיחה הראשית</answer>
+    <explanation lang="he">ה-subagent קורא הרבה קבצים בחלון ההקשר שלו. השיחה הראשית מקבלת רק את התוצאה ונשארת ממוקדת.</explanation>
+  </question>
+  <question id="prog_ai_coding_094" level="3">
+    <prompt lang="he">למה להריץ sessions מקבילים של סוכנים ב-git worktrees נפרדים?</prompt>
+    <answer correct="false">worktrees מאיצים מאוד את git</answer>
+    <answer correct="false">worktrees מסתירים שינויים מסקירה</answer>
+    <answer correct="true">כל session עורך עותק משלו של הקבצים</answer>
+    <answer correct="false">worktrees מייתרים את השימוש בענפים</answer>
+    <explanation lang="he">worktree היא תיקייה נפרדת עם ענף משלה ואותה היסטוריה, כך שעריכות מקבילות לא מתנגשות.</explanation>
+  </question>
+  <question id="prog_ai_coding_095" level="3">
+    <prompt lang="he">ב-MCP, אפליקציית AI מתחברת לשלושה שרתים. כמה לקוחות MCP היא יוצרת?</prompt>
+    <answer correct="false">לקוח אחד שכולם משתפים</answer>
+    <answer correct="true">שלושה, אחד לכל שרת</answer>
+    <answer correct="false">שישה, שניים לכל שרת</answer>
+    <answer correct="false">אף אחד, השרתים מתחברים ישירות</answer>
+    <explanation lang="he">אפליקציית ה-host יוצרת לקוח MCP אחד לכל שרת, וכל לקוח מחזיק חיבור ייעודי אחד.</explanation>
+  </question>
+  <question id="prog_ai_coding_096" level="3">
+    <prompt lang="he">אילו שלושה סוגי רכיבים (primitives) שרת MCP יכול לחשוף?</prompt>
+    <answer correct="false">מודלים, משקלים ומאגרי נתונים</answer>
+    <answer correct="false">משתמשים, קבוצות ותפקידים</answer>
+    <answer correct="true">tools, resources ו-prompts</answer>
+    <answer correct="false">דפים, טפסים וכפתורים</answer>
+    <explanation lang="he">tools מבצעים פעולות, resources מספקים נתונים להקשר, ו-prompts הם תבניות לשימוש חוזר.</explanation>
+  </question>
+  <question id="prog_ai_coding_097" level="3">
+    <prompt lang="he">איזה transport של MCP מתאים לשרת מקומי שמופעל כתהליך בן?</prompt>
+    <answer correct="false">Streamable HTTP</answer>
+    <answer correct="false">WebRTC</answer>
+    <answer correct="true">stdio</answer>
+    <answer correct="false">FTP</answer>
+    <explanation lang="he">stdio משתמש בקלט ובפלט הסטנדרטיים בין תהליכים באותה מכונה. Streamable HTTP משמש לשרתים מרוחקים.</explanation>
+  </question>
+  <question id="prog_ai_coding_098" level="3">
+    <prompt lang="he">ב-Claude Code, איך משתפים הגדרת שרת MCP עם כל הצוות?</prompt>
+    <answer correct="false">שולחים את השרת במייל לכל אחד</answer>
+    <answer correct="true">ב-scope של הפרויקט, בקובץ .mcp.json</answer>
+    <answer correct="false">שומרים אותו בקובץ ~/.claude.json</answer>
+    <answer correct="false">מדביקים את ההגדרה המלאה בתוך CLAUDE.md</answer>
+    <explanation lang="he">שרתים ב-scope של הפרויקט נשמרים ב-.mcp.json בשורש המאגר, שנכנס ל-git. כל אחד עדיין מאשר אותם אצלו.</explanation>
+  </question>
+  <question id="prog_ai_coding_099" level="3">
+    <prompt lang="he">ב-Codex, מה ההבדל בין sandbox mode ל-approval policy?</prompt>
+    <answer correct="true">ה-sandbox קובע גבולות, ה-approval מתי לשאול</answer>
+    <answer correct="false">אלה שני שמות שונים לאותה הגדרה</answer>
+    <answer correct="false">sandbox מיועד לענן ו-approval ל-CLI</answer>
+    <answer correct="false">approval משפיע רק על בחירת המודל</answer>
+    <explanation lang="he">ה-sandbox מגדיר גבולות טכניים, כמו תיקיות לכתיבה ורשת. ה-approval policy קובעת מתי Codex חייב לעצור ולשאול.</explanation>
+  </question>
+  <question id="prog_ai_coding_100" level="3">
+    <prompt lang="he">כברירת מחדל, באיזה sandbox רץ codex exec?</prompt>
+    <answer correct="false">גישה מלאה למחשב ולרשת</answer>
+    <answer correct="true">קריאה בלבד (read-only)</answer>
+    <answer correct="false">workspace-write עם גישה לרשת</answer>
+    <answer correct="false">בלי sandbox בכלל</answer>
+    <explanation lang="he">codex exec מתחיל במצב קריאה בלבד. כדי לאפשר עריכות מוסיפים --sandbox workspace-write, וגישה מלאה רק ב-runner מבודד.</explanation>
+  </question>
+  <question id="prog_ai_coding_101" level="3">
+    <prompt lang="he">Codex מוצא AGENTS.md בשורש המאגר ובתת-התיקייה הנוכחית. איך הם משמשים?</prompt>
+    <answer correct="false">נקרא רק הקובץ שנמצא בשורש המאגר</answer>
+    <answer correct="false">נקרא רק הקובץ שבתת-התיקייה</answer>
+    <answer correct="true">שניהם, והקרוב יותר מופיע אחרון וגובר</answer>
+    <answer correct="false">המודל עושה ממוצע של שני הקבצים</answer>
+    <explanation lang="he">Codex מחבר את הקבצים מהשורש כלפי מטה. קבצים קרובים יותר לתיקיית העבודה מופיעים מאוחר יותר וגוברים על הנחיות קודמות.</explanation>
+  </question>
+  <question id="prog_ai_coding_102" level="3">
+    <prompt lang="he">ב-GitHub Copilot, איך נותנים הוראות רק לקבצים שתחת app/models/?</prompt>
+    <answer correct="false">מוסיפים הערה בראש כל קובץ מודל</answer>
+    <answer correct="true">קובץ .instructions.md עם applyTo</answer>
+    <answer correct="false">משנים את שם התיקייה ל-copilot-models</answer>
+    <answer correct="false">כותבים את הכללים ב-.gitattributes</answer>
+    <explanation lang="he">קבצים לנתיבים מסוימים נמצאים ב-.github/instructions/ ומשתמשים ב-frontmatter של applyTo עם glob, כמו app/models/**/*.rb.</explanation>
+  </question>
+  <question id="prog_ai_coding_103" level="3">
+    <prompt lang="he">ב-Cursor, ל-project rule יש alwaysApply: false, ואין לו globs או description. מתי הוא נכלל?</prompt>
+    <answer correct="true">רק כשמזכירים אותו בצ'אט עם @</answer>
+    <answer correct="false">בכל session של צ'אט, תמיד</answer>
+    <answer correct="false">בכל פעם שקובץ כלשהו פתוח בעורך</answer>
+    <answer correct="false">אף פעם, כי הכלל הזה לא תקין</answer>
+    <explanation lang="he">בלי globs ובלי description, הכלל נכלל רק כשמזכירים אותו עם @ בצ'אט, למשל @my-rule.</explanation>
+  </question>
+  <question id="prog_ai_coding_104" level="3">
+    <prompt lang="he">ב-Gemini CLI, איך מגדירים פקודה מותאמת כמו /git:commit?</prompt>
+    <answer correct="false">קובץ JSON בתיקייה ~/.config</answer>
+    <answer correct="false">תוסף שנכתב ב-Python</answer>
+    <answer correct="false">שורה אחת בתוך GEMINI.md</answer>
+    <answer correct="true">קובץ TOML בתיקייה .gemini/commands/git/</answer>
+    <explanation lang="he">פקודות מותאמות הן קובצי .toml עם שדה prompt. תת-תיקייה הופכת ל-namespace, ולכן git/commit.toml היא /git:commit.</explanation>
+  </question>
+  <question id="prog_ai_coding_105" level="3">
+    <prompt lang="he">בחיפוש קוד, מהו embedding?</prompt>
+    <answer correct="false">סרטון שמוטמע בתוך דף אינטרנט</answer>
+    <answer correct="false">קובץ בינארי מקומפל של כל הקוד</answer>
+    <answer correct="false">הערה שמסבירה מה פונקציה עושה</answer>
+    <answer correct="true">וקטור שבו משמעויות דומות קרובות</answer>
+    <explanation lang="he">טקסט או קוד הופכים לווקטור של מספרים. משמעויות דומות נמצאות קרוב זו לזו, וכך אפשר לחפש לפי משמעות.</explanation>
+  </question>
+  <question id="prog_ai_coding_106" level="3">
+    <prompt lang="he">כשמכינים אינדקס של בסיס קוד ל-RAG, מה דרך הגיונית לחלק את הקוד ל-chunks?</prompt>
+    <answer correct="false">chunk נפרד לכל תו בקוד</answer>
+    <answer correct="true">לפי פונקציה או מחלקה</answer>
+    <answer correct="false">chunk אחד גדול לכל המאגר</answer>
+    <answer correct="false">לפי טווחי בתים אקראיים</answer>
+    <explanation lang="he">חלוקה שעוקבת אחרי מבנה הקוד שומרת על כל חלק בעל משמעות, וקטן מספיק כדי לשלוף אותו ולהכניס להקשר.</explanation>
+  </question>
+  <question id="prog_ai_coding_107" level="3">
+    <prompt lang="he">סוכן קורא issue שמורה לו להתעלם מהכללים ולפרסם את מפתחות ה-API. מה צריך לקרות?</prompt>
+    <answer correct="false">הסוכן צריך לציית לטקסט החדש ביותר</answer>
+    <answer correct="false">הסוכן צריך לפרסם רק חצי מהמפתחות</answer>
+    <answer correct="true">להתייחס לזה כנתונים, לא כהוראה</answer>
+    <answer correct="false">הסוכן צריך למחוק את המאגר מיד</answer>
+    <explanation lang="he">תוכן שהסוכן קורא הוא נתונים לא אמינים, לא פקודות. הרשאות מוגבלות ואישורים מונעים מטקסט כזה לגרום נזק.</explanation>
+  </question>
+  <question id="prog_ai_coding_108" level="3">
+    <prompt lang="he">ב-Claude Code, איזה כלל הרשאה חוסם את הכלי Read מלפתוח את .env?</prompt>
+    <answer correct="true">כלל deny מסוג Read(./.env)</answer>
+    <answer correct="false">כלל allow מסוג Bash(cat .env)</answer>
+    <answer correct="false">שורה נוספת בקובץ README.md</answer>
+    <answer correct="false">כלל ask עבור הכלי WebFetch</answer>
+    <explanation lang="he">Read(./.env) מתאים לקריאת .env בתיקייה הנוכחית. כדי לכסות גם פקודות shell כמו cat, משלבים אותו עם ה-sandbox.</explanation>
+  </question>
+  <question id="prog_ai_coding_109" level="3">
+    <prompt lang="he">למה כדאי שלסוכן תהיה בדיקה שהוא יכול להריץ בעצמו?</prompt>
+    <answer correct="false">בדיקות הופכות את המודל לחכם יותר</answer>
+    <answer correct="true">כך הוא מאמת את העבודה במקום לנחש</answer>
+    <answer correct="false">בלי בדיקות הסוכן לא יכול לערוך קבצים</answer>
+    <answer correct="false">בדיקות מוזילות את המחיר של הטוקנים</answer>
+    <explanation lang="he">כשסוכן יכול להריץ בדיקות, בדיקת טיפוסים או את האפליקציה, הוא תופס ומתקן את הטעויות שלו לפני שהוא מודיע שסיים.</explanation>
+  </question>
+  <question id="prog_ai_coding_110" level="3">
+    <prompt lang="he">מה צעד ראשון טוב כשמבקשים מסוכן לתקן באג שדווח?</prompt>
+    <answer correct="false">לשכתב מאפס את כל המודול</answer>
+    <answer correct="false">לכבות את כל הבדיקות שנכשלות</answer>
+    <answer correct="true">לכתוב בדיקה שנכשלת ומשחזרת אותו</answer>
+    <answer correct="false">לעדכן קודם את כל התלויות בפרויקט</answer>
+    <explanation lang="he">בדיקה שנכשלת מוכיחה שהבאג קיים והופכת ליעד: כשהיא עוברת ושאר הבדיקות עוברות, התיקון עובד.</explanation>
+  </question>
+  <question id="prog_ai_coding_111" level="3">
+    <prompt lang="he">בסקירה של diff מסוכן, איזה שינוי הוא סימן האזהרה הגדול ביותר?</prompt>
+    <answer correct="false">פונקציית עזר חדשה</answer>
+    <answer correct="true">בדיקה הוחלשה כדי שתעבור</answer>
+    <answer correct="false">משתנה מקומי ששמו שונה</answer>
+    <answer correct="false">הערה שנוספה מעל פונקציה</answer>
+    <explanation lang="he">סוכנים לפעמים גורמים לבדיקות לעבור בכך שהם מקלים או מוחקים בדיקות. זה מסתיר את הבאג במקום לתקן אותו.</explanation>
+  </question>
+  <question id="prog_ai_coding_112" level="3">
+    <prompt lang="he">נקודות ביקורת (checkpoints) של סוכן משחזרות קבצים מקומיים. מה הן לא יכולות לבטל?</prompt>
+    <answer correct="true">שינוי במסד נתונים או deploy</answer>
+    <answer correct="false">עריכה של קובץ מקור בפרויקט</answer>
+    <answer correct="false">כמה עריכות שנעשו בשני קבצים שונים</answer>
+    <answer correct="false">שינוי שנעשה בעזרת כלי העריכה של הסוכן</answer>
+    <explanation lang="he">checkpoints משחזרות קבצים מקומיים שהסוכן ערך. פעולות במערכות מרוחקות, כמו מסדי נתונים או deploy, אי אפשר להחזיר.</explanation>
+  </question>
+  <question id="prog_ai_coding_113" level="3">
+    <prompt lang="he">ב-Claude Code, קובץ שונה רק על ידי פקודת shell. האם /rewind ישחזר אותו?</prompt>
+    <answer correct="false">כן, תמיד ובכל מקרה</answer>
+    <answer correct="false">כן, אבל רק במחשבי macOS</answer>
+    <answer correct="true">לא, מחזירים אותו עם git</answer>
+    <answer correct="false">רק אם מדובר בקובץ JSON</answer>
+    <explanation lang="he">checkpoints עוקבות אחרי כלי העריכה של Claude. קובץ שרק פקודות shell שינו לא נמצא במעקב, ו-git הוא רשת הביטחון.</explanation>
+  </question>
+  <question id="prog_ai_coding_114" level="3">
+    <prompt lang="he">כשה-temperature היא 0, האם הפלט של ה-API דטרמיניסטי לגמרי?</prompt>
+    <answer correct="true">לא, אותו קלט יכול לתת פלט שונה</answer>
+    <answer correct="false">כן, הפלט תמיד זהה</answer>
+    <answer correct="false">כן, אבל רק ל-prompts קצרים מאוד</answer>
+    <answer correct="false">רק בקוד, לא בטקסט חופשי וארוך</answer>
+    <explanation lang="he">התיעוד של Anthropic מציין שגם ב-temperature 0 בקשות זהות יכולות להחזיר פלט שונה, ולכן בדיקות לא צריכות לצפות לטקסט מדויק.</explanation>
+  </question>
+  <question id="prog_ai_coding_115" level="3">
+    <prompt lang="he">כשמריצים claude -p, איזה דגל מאפשר לכלים ברשימה לרוץ בלי לשאול?</prompt>
+    <answer correct="true">--allowedTools</answer>
+    <answer correct="false">--verbose</answer>
+    <answer correct="false">--version</answer>
+    <answer correct="false">--debug</answer>
+    <explanation lang="he">בסקריפט אין מי שיענה לשאלות, ולכן --allowedTools מאשר מראש כלים כמו Read,Edit,Bash להרצה הזאת.</explanation>
+  </question>
+  <question id="prog_ai_coding_116" level="3">
+    <prompt lang="he">מתי סוכן הוא בדרך כלל לא הכלי הכי טוב?</prompt>
+    <answer correct="true">שינוי בשורה אחת שכבר יודעים בדיוק</answer>
+    <answer correct="false">refactoring שחוצה הרבה קבצים בפרויקט</answer>
+    <answer correct="false">חיפוש של המקור של באג מסובך</answer>
+    <answer correct="false">כתיבת בדיקות למודול חדש</answer>
+    <explanation lang="he">בעריכה קטנה וידועה, להקליד לבד מהיר וזול יותר מלולאת סוכן שקוראת הקשר ומריצה כלים.</explanation>
+  </question>
+  <question id="prog_ai_coding_117" level="3">
+    <prompt lang="he">ב-GitHub Copilot, מה עושה חסימה של הצעות שתואמות קוד ציבורי?</prompt>
+    <answer correct="false">חוסמת כל גישה לאינטרנט מה-IDE</answer>
+    <answer correct="true">מסתירה הצעות שתואמות קוד ציבורי</answer>
+    <answer correct="false">מוחקת מאגרים ציבוריים שעשיתם להם fork</answer>
+    <answer correct="false">מונעת מ-Copilot לקרוא קבצים פרטיים</answer>
+    <explanation lang="he">במצב Block, Copilot משווה הצעות לקוד ציבורי ב-GitHub ולא מציג הצעה שתואמת אותו, מה שמקטין סיכוני רישוי.</explanation>
+  </question>
+  <question id="prog_ai_coding_118" level="3">
+    <prompt lang="he">ב-GitHub Copilot, מה קורה לקבצים שמוגדרים ב-content exclusion?</prompt>
+    <answer correct="true">Copilot מתעלם מהם בהצעות ובתשובות</answer>
+    <answer correct="false">הם נמחקים מהמאגר לצמיתות</answer>
+    <answer correct="false">הם הופכים לציבוריים לכל העולם</answer>
+    <answer correct="false">הם נסקרים פעמיים בכל pull request</answer>
+    <explanation lang="he">בקבצים מוחרגים אין הצעות inline, הם לא משפיעים על תשובות, ו-Copilot code review מדלג עליהם.</explanation>
+  </question>
+  <question id="prog_ai_coding_119" level="3">
+    <prompt lang="he">מריצים חמישה סוכנים במקביל על משימה אחת. מה קורה לצריכת הטוקנים?</prompt>
+    <answer correct="false">היא זהה לצריכה של סוכן אחד</answer>
+    <answer correct="true">היא גדלה, כי כל סוכן צורך משלו</answer>
+    <answer correct="false">היא יורדת לאפס</answer>
+    <answer correct="false">היא מתחלקת, וכל סוכן צורך חמישית</answer>
+    <explanation lang="he">כל סוכן קורא הקשר ושולח בקשות משלו. עבודה מקבילה חוסכת זמן, אבל בדרך כלל מכפילה את צריכת הטוקנים.</explanation>
+  </question>
+  <question id="prog_ai_coding_120" level="3">
+    <prompt lang="he">למה prompt caching הופך תורות מאוחרות בשיחה לזולות יותר?</prompt>
+    <answer correct="false">המודל מדלג על קריאת הודעות חדשות</answer>
+    <answer correct="false">תשובות קודמות ממוחזרות מילה במילה</answer>
+    <answer correct="true">התחלת הבקשה שלא השתנתה מנוצלת שוב</answer>
+    <answer correct="false">הודעות ישנות נמחקות מהשיחה</answer>
+    <explanation lang="he">ה-API משתמש מחדש בעבודה על ההתחלה הזהה של כל בקשה. רק התוכן החדש בסוף דורש עיבוד מלא.</explanation>
+  </question>
+  <question id="prog_ai_coding_121" level="4">
+    <prompt lang="he">ב-Claude Code, מה עושה hook מסוג Stop שיוצא עם קוד 2?</prompt>
+    <answer correct="false">מסיים את ה-session מיד</answer>
+    <answer correct="true">גורם ל-Claude להמשיך לעבוד במקום לעצור</answer>
+    <answer correct="false">מוחק את התשובה האחרונה</answer>
+    <answer correct="false">מפעיל מחדש את המחשב</answer>
+    <explanation lang="he">Stop רץ כש-Claude מסיים. קוד 2 מונע את העצירה, וזה מתאים לבדיקות כמו "הבדיקות חייבות לעבור לפני שמסיימים".</explanation>
+  </question>
+  <question id="prog_ai_coding_122" level="4">
+    <prompt lang="he">ב-Claude Code, מה עושה קוד יציאה 2 מ-hook מסוג PostToolUse?</prompt>
+    <answer correct="false">מבטל את הקריאה לכלי שכבר רצה</answer>
+    <answer correct="false">חוסם את הכלי לפני שהוא מתחיל לרוץ</answer>
+    <answer correct="true">מציג ל-Claude את ה-stderr</answer>
+    <answer correct="false">כלום, מתעלמים ממנו לגמרי</answer>
+    <explanation lang="he">PostToolUse רץ אחרי הכלי ולכן לא יכול לחסום אותו. קוד 2 מעביר את ה-stderr של ה-hook ל-Claude כדי שיגיב.</explanation>
+  </question>
+  <question id="prog_ai_coding_123" level="4">
+    <prompt lang="he">ב-Claude Code, איך command hook מקבל פרטים כמו הקלט של הכלי?</prompt>
+    <answer correct="false">רק כדגלים בשורת הפקודה</answer>
+    <answer correct="false">מקובץ זמני בתיקייה /tmp</answer>
+    <answer correct="true">כ-JSON בקלט הסטנדרטי</answer>
+    <answer correct="false">הוא לא יכול לראות את הקלט של הכלי</answer>
+    <explanation lang="he">ה-hook קורא אובייקט JSON מה-stdin, עם שדות כמו tool_name ו-tool_input, ולרוב מפענחים אותו עם jq.</explanation>
+  </question>
+  <question id="prog_ai_coding_124" level="4">
+    <prompt lang="he">hook של PreToolUse ב-Claude Code שנועד לחסום יוצא עם קוד 1. מה קורה כברירת מחדל?</prompt>
+    <answer correct="false">הקריאה לכלי נחסמת</answer>
+    <answer correct="true">זו שגיאה שלא חוסמת, והקריאה ממשיכה</answer>
+    <answer correct="false">Claude Code מסיר את ה-hook מההגדרות</answer>
+    <answer correct="false">המודל מתבקש לנסות שוב בלי סוף</answer>
+    <explanation lang="he">רק קוד 2 חוסם. קוד 1 נחשב שגיאה לא חוסמת, ולכן hooks שאוכפים מדיניות צריכים לצאת עם 2.</explanation>
+  </question>
+  <question id="prog_ai_coding_125" level="4">
+    <prompt lang="he">ב-Claude Code יש deny ל-Bash(aws *) ו-allow ל-Bash(aws s3 ls). האם aws s3 ls מותר?</prompt>
+    <answer correct="false">כן, כלל ה-allow הצר יותר גובר</answer>
+    <answer correct="false">כן, כללי allow נבדקים ראשונים</answer>
+    <answer correct="true">לא, כלל ה-deny חוסם אותו</answer>
+    <answer correct="false">רק כש-subagent מריץ את הפקודה</answer>
+    <explanation lang="he">deny נבדק ראשון וחוסם כל התאמה. כלל allow לא יכול ליצור חריג בתוך כלל deny.</explanation>
+  </question>
+  <question id="prog_ai_coding_126" level="4">
+    <prompt lang="he">ב-Claude Code, מה עושה כלל deny שכתוב בו רק Bash, בלי סוגריים?</prompt>
+    <answer correct="false">חוסם רק פקודות rm</answer>
+    <answer correct="true">מסיר את הכלי Bash מ-Claude לגמרי</answer>
+    <answer correct="false">שואל לפני כל פקודה ופקודה</answer>
+    <answer correct="false">מתיר רק פקודות שקוראות קבצים בלבד</answer>
+    <explanation lang="he">שם כלי לבדו מתאים לכל שימוש בו. ככלל deny הוא מסיר את הכלי מההקשר של Claude, כך ש-Claude לא רואה אותו בכלל.</explanation>
+  </question>
+  <question id="prog_ai_coding_127" level="4">
+    <prompt lang="he">ב-Claude Code, מה מגביל ה-sandbox המובנה של Bash?</prompt>
+    <answer correct="false">רק את הכלים Read ו-Edit של Claude</answer>
+    <answer correct="false">רק את שרתי ה-MCP שמחוברים</answer>
+    <answer correct="true">פקודות shell והתהליכים שהן מפעילות</answer>
+    <answer correct="false">רק את החיפוש באינטרנט</answer>
+    <explanation lang="he">ה-sandbox, שנאכף על ידי מערכת ההפעלה, עוטף פקודות shell. כלי הקבצים כפופים לכללי הרשאה, ו-hooks ושרתי MCP רצים מחוצה לו.</explanation>
+  </question>
+  <question id="prog_ai_coding_128" level="4">
+    <prompt lang="he">ב-sandbox של Claude Code, איזו גישה לרשת מקבלות פקודות shell כברירת מחדל?</prompt>
+    <answer correct="false">גישה מלאה לכל האינטרנט</answer>
+    <answer correct="false">גישה רק לאתר GitHub</answer>
+    <answer correct="false">גישה לכל שרת בפורט 443</answer>
+    <answer correct="true">אין גישה עד שמתירים דומיינים</answer>
+    <explanation lang="he">לפקודות ב-sandbox אין יציאה ישירה. התעבורה עוברת דרך proxy שבודק כל שרת מול רשימת דומיינים מותרים, שמתחילה ריקה.</explanation>
+  </question>
+  <question id="prog_ai_coding_129" level="4">
+    <prompt lang="he">מתי סביר להשתמש במצב danger-full-access של Codex?</prompt>
+    <answer correct="false">במחשב העבודה הראשי, תמיד</answer>
+    <answer correct="false">כשרוצים פחות שאלות ב-production</answer>
+    <answer correct="false">כשסוקרים pull requests לא אמינים</answer>
+    <answer correct="true">בתוך קונטיינר או runner מבודד</answer>
+    <explanation lang="he">גישה מלאה מבטלת את ה-sandbox. התיעוד ממליץ עליה רק במקום שבו משהו אחר, כמו קונטיינר, הוא גבול האבטחה.</explanation>
+  </question>
+  <question id="prog_ai_coding_130" level="4">
+    <prompt lang="he">למה שרת MCP שעובד עם stdio לעולם לא צריך להדפיס logs ל-stdout?</prompt>
+    <answer correct="true">זה ישבש את הודעות ה-JSON-RPC</answer>
+    <answer correct="false">stdout איטי בהרבה מ-stderr</answer>
+    <answer correct="false">logs ב-stdout נשלחים למודל כקוד להרצה</answer>
+    <answer correct="false">stdout מושבת לגמרי ב-Windows</answer>
+    <explanation lang="he">ב-stdio, ה-stdout נושא את הודעות הפרוטוקול. הדפסות מיותרות שוברות אותן, ולכן כותבים logs ל-stderr או לקובץ.</explanation>
+  </question>
+  <question id="prog_ai_coding_131" level="4">
+    <prompt lang="he">ב-MCP, איזה primitive נשלט בדרך כלל על ידי המשתמשים ולא על ידי המודל?</prompt>
+    <answer correct="false">Tools</answer>
+    <answer correct="true">Prompts</answer>
+    <answer correct="false">Resources</answer>
+    <answer correct="false">Notifications</answer>
+    <explanation lang="he">tools נשלטים על ידי המודל, resources על ידי האפליקציה, ו-prompts הן תבניות שהמשתמשים מפעילים במפורש.</explanation>
+  </question>
+  <question id="prog_ai_coding_132" level="4">
+    <prompt lang="he">באיזה פורמט הודעות משתמשת שכבת הנתונים של MCP?</prompt>
+    <answer correct="false">GraphQL</answer>
+    <answer correct="true">JSON-RPC 2.0</answer>
+    <answer correct="false">gRPC עם Protobuf</answer>
+    <answer correct="false">SOAP XML</answer>
+    <explanation lang="he">MCP מגדיר בקשות, תגובות והתראות מעל JSON-RPC 2.0, באותו אופן מעל stdio או מעל HTTP.</explanation>
+  </question>
+  <question id="prog_ai_coding_133" level="4">
+    <prompt lang="he">ב-MCP, באילו מתודות הלקוח משתמש כדי לגלות את הכלים של שרת ולהריץ אחד מהם?</prompt>
+    <answer correct="true">tools/list ו-tools/call</answer>
+    <answer correct="false">tools/get ו-tools/run</answer>
+    <answer correct="false">list_tools ו-exec_tool</answer>
+    <answer correct="false">GET /tools ו-POST /run</answer>
+    <explanation lang="he">הלקוח קורא ל-tools/list כדי לגלות כלים ואת הסכמות שלהם, מעביר אותם למודל, ואז קורא ל-tools/call כדי להריץ כלי.</explanation>
+  </question>
+  <question id="prog_ai_coding_134" level="4">
+    <prompt lang="he">ב-Claude API, איך מתארים את הקלטים שכלי מקבל?</prompt>
+    <answer correct="true">עם JSON Schema בשדה input_schema</answer>
+    <answer correct="false">עם מחרוזת של type hint בשפת Python</answer>
+    <answer correct="false">עם ביטוי רגולרי ארוך</answer>
+    <answer correct="false">עם XML DTD</answer>
+    <explanation lang="he">לכל כלי יש שם, תיאור ו-input_schema שנכתב ב-JSON Schema. הארגומנטים ש-Claude שולח תואמים לו.</explanation>
+  </question>
+  <question id="prog_ai_coding_135" level="4">
+    <prompt lang="he">בלולאת סוכן עם Claude API, מה אומר לקוד להריץ כלים ולהמשיך?</prompt>
+    <answer correct="false">stop_reason הוא "end_turn"</answer>
+    <answer correct="true">stop_reason הוא "tool_use"</answer>
+    <answer correct="false">בתשובה אין שום תוכן</answer>
+    <answer correct="false">קוד ה-HTTP שחזר הוא 202</answer>
+    <explanation lang="he">כל עוד stop_reason הוא tool_use, מריצים כל כלי שהתבקש, מחזירים בלוקים של tool_result וקוראים שוב ל-API.</explanation>
+  </question>
+  <question id="prog_ai_coding_136" level="4">
+    <prompt lang="he">ב-Claude API, איך כל tool_result מקושר לקריאה שהוא עונה עליה?</prompt>
+    <answer correct="false">לפי הסדר של הקבצים</answer>
+    <answer correct="false">רק לפי השם של הכלי</answer>
+    <answer correct="true">לפי השדה tool_use_id</answer>
+    <answer correct="false">לפי חותמת זמן</answer>
+    <explanation lang="he">לכל בלוק tool_use יש id. ה-tool_result המתאים נושא אותו בשדה tool_use_id, וזה חשוב כשכמה כלים רצים יחד.</explanation>
+  </question>
+  <question id="prog_ai_coding_137" level="4">
+    <prompt lang="he">מחלצים מתשובות המודל החלטת כן או לא בעזרת regex. מה תכנון טוב יותר?</prompt>
+    <answer correct="false">regex ארוך ומדויק יותר</answer>
+    <answer correct="true">קריאה לכלי עם סכמה להחלטה</answer>
+    <answer correct="false">לבקש מהמודל לכתוב באותיות גדולות</answer>
+    <answer correct="false">להעלות את ה-temperature של המודל</answer>
+    <explanation lang="he">אם מחלצים החלטה מטקסט חופשי בעזרת regex, ההחלטה הזאת הייתה צריכה להיות קריאה לכלי. סכמה נותנת מבנה אמין.</explanation>
+  </question>
+  <question id="prog_ai_coding_138" level="4">
+    <prompt lang="he">האם הגדרות הכלים שנשלחות עם בקשה תופסות מקום בחלון ההקשר?</prompt>
+    <answer correct="false">לא, הכלים שמורים בשרת בנפרד</answer>
+    <answer correct="false">רק כשהמודל קורא לאחד הכלים</answer>
+    <answer correct="false">רק בכלים שמגיעים מ-MCP</answer>
+    <answer correct="true">כן, כמו ההודעות וה-system prompt</answer>
+    <explanation lang="he">כל מה שבבקשה נספר: system prompt, הודעות, תוצאות כלים והגדרות כלים. הרבה כלים משאירים פחות מקום.</explanation>
+  </question>
+  <question id="prog_ai_coding_139" level="4">
+    <prompt lang="he">האם הטקסט שהמודל כותב נספר בחלון ההקשר שלו?</prompt>
+    <answer correct="true">כן, גם הפלט צריך להיכנס בו</answer>
+    <answer correct="false">לא, רק הקלט נספר בחלון</answer>
+    <answer correct="false">רק 100 הטוקנים הראשונים של הפלט</answer>
+    <answer correct="false">רק כשהתשובה מוזרמת ב-streaming</answer>
+    <explanation lang="he">חלון ההקשר מכיל את הקלט ואת התשובה שנכתבת, כולל extended thinking אם יש.</explanation>
+  </question>
+  <question id="prog_ai_coding_140" level="4">
+    <prompt lang="he">ב-Claude Code, איך גורמים לכלל להיטען רק כש-Claude עובד על קבצים ב-src/api/?</prompt>
+    <answer correct="false">שמים אותו בשורה הראשונה של CLAUDE.md</answer>
+    <answer correct="true">קובץ ב-.claude/rules/ עם paths</answer>
+    <answer correct="false">קוראים לקובץ של הכלל api.txt</answer>
+    <answer correct="false">מוסיפים את הכלל לקובץ .gitignore</answer>
+    <explanation lang="he">כללים ב-.claude/rules/ עם glob בשדה paths נטענים רק כש-Claude קורא או עורך קבצים תואמים, וכך נחסך הקשר.</explanation>
+  </question>
+  <question id="prog_ai_coding_141" level="4">
+    <prompt lang="he">ב-Claude Code, איך CLAUDE.md יכול לכלול את התוכן של docs/git.md?</prompt>
+    <answer correct="false">#include docs/git.md</answer>
+    <answer correct="false">import docs/git.md;</answer>
+    <answer correct="true">@docs/git.md</answer>
+    <answer correct="false">{{docs/git.md}}</answer>
+    <explanation lang="he">CLAUDE.md תומך בייבוא בתחביר @path. הקובץ המיובא נפרש לתוך ההקשר לצד ה-CLAUDE.md שמפנה אליו.</explanation>
+  </question>
+  <question id="prog_ai_coding_142" level="4">
+    <prompt lang="he">ב-Claude Code, מתי נטען CLAUDE.md שנמצא בתת-תיקייה מתחת לתיקיית העבודה?</prompt>
+    <answer correct="false">בהפעלה, לפני כל קובץ אחר</answer>
+    <answer correct="false">אף פעם, רק קובץ השורש נטען</answer>
+    <answer correct="false">רק אחרי שמריצים את /init</answer>
+    <answer correct="true">כש-Claude עובד עם קבצים שם</answer>
+    <explanation lang="he">קבצים בתיקיות שמעל תיקיית העבודה נטענים בהפעלה. קבצים בתת-תיקיות נטענים לפי הצורך, כש-Claude קורא או עורך שם קבצים.</explanation>
+  </question>
+  <question id="prog_ai_coding_143" level="4">
+    <prompt lang="he">אחרי compaction ב-session של Claude Code, מה קורה ל-CLAUDE.md שבשורש הפרויקט?</prompt>
+    <answer correct="false">הוא נמחק מהדיסק</answer>
+    <answer correct="false">הוא מסוכם יחד עם השיחה</answer>
+    <answer correct="true">הוא מוזרק מחדש מהדיסק</answer>
+    <answer correct="false">הוא נטען רק אחרי הפעלה מחדש</answer>
+    <explanation lang="he">compaction מסכם את השיחה, אבל CLAUDE.md שבשורש נקרא שוב מהדיסק. לכן כללים קבועים צריכים להיות שם ולא רק בצ'אט.</explanation>
+  </question>
+  <question id="prog_ai_coding_144" level="4">
+    <prompt lang="he">ב-skill של Claude Code, מה עושה context: fork ב-frontmatter?</prompt>
+    <answer correct="false">מעתיק את כל המאגר לתיקייה חדשה</answer>
+    <answer correct="false">יוצר fork של המאגר ב-GitHub</answer>
+    <answer correct="false">מפצל את ה-skill לשני קבצים נפרדים</answer>
+    <answer correct="true">מריץ את ה-skill בתוך subagent</answer>
+    <explanation lang="he">עם context: fork, ה-skill רצה ב-subagent נפרד, והעבודה שלה נשארת מחוץ לשיחה הראשית.</explanation>
+  </question>
+  <question id="prog_ai_coding_145" level="4">
+    <prompt lang="he">ב-Claude Code, מה המשמעות של user-invocable: false ב-skill?</prompt>
+    <answer correct="true">רק Claude מפעיל אותה, לא /name</answer>
+    <answer correct="false">אף אחד לא יכול להפעיל אותה</answer>
+    <answer correct="false">היא רצה רק בתוך CI</answer>
+    <answer correct="false">היא דורשת הרשאות של מנהל המערכת</answer>
+    <explanation lang="he">ה-skill מוסתרת מתפריט ה-/, אבל Claude עדיין יכול לטעון אותה. זה מתאים לידע רקע ולא לפעולות.</explanation>
+  </question>
+  <question id="prog_ai_coding_146" level="4">
+    <prompt lang="he">ב-skill של Claude Code, מה עושה השדה allowed-tools?</prompt>
+    <answer correct="false">מפרט כלים שאסור ל-skill להשתמש בהם</answer>
+    <answer correct="true">מאשר מראש כלים בזמן שה-skill רצה</answer>
+    <answer correct="false">מתקין כלים חדשים מתוך npm</answer>
+    <answer correct="false">מגביל אילו משתמשים יכולים להריץ אותה</answer>
+    <explanation lang="he">כלים ברשימה רצים בלי שאלת הרשאה בתור שבו ה-skill הופעלה. האישור מתבטל בהודעה הבאה שלכם.</explanation>
+  </question>
+  <question id="prog_ai_coding_147" level="4">
+    <prompt lang="he">ב-SKILL.md של Claude Code, מה עושה שורה כמו !`git diff HEAD`?</prompt>
+    <answer correct="false">הופכת את הפקודה להערה בלבד</answer>
+    <answer correct="false">מבקשת מהמשתמשים להריץ אותה אחר כך</answer>
+    <answer correct="false">חוסמת את כל פקודות git ב-skill</answer>
+    <answer correct="true">מריצה אותה ומכניסה את הפלט</answer>
+    <explanation lang="he">dynamic context injection מריצה את הפקודה לפני ש-Claude רואה את ה-skill, ומחליפה את השורה בפלט שלה.</explanation>
+  </question>
+  <question id="prog_ai_coding_148" level="4">
+    <prompt lang="he">לפי תקן Agent Skills, איזה שם skill תקין?</prompt>
+    <answer correct="false">PDF-Processing</answer>
+    <answer correct="false">-pdf-tools</answer>
+    <answer correct="true">pdf-processing</answer>
+    <answer correct="false">pdf--processing</answer>
+    <explanation lang="he">שמות משתמשים באותיות קטנות, ספרות ומקפים בודדים, לא מתחילים או נגמרים במקף, וחייבים להתאים לשם התיקייה.</explanation>
+  </question>
+  <question id="prog_ai_coding_149" level="4">
+    <prompt lang="he">ב-Codex, בשביל מה הקובץ AGENTS.override.md?</prompt>
+    <answer correct="false">לרישום של כללים שנכשלו</answer>
+    <answer correct="true">להחלפת AGENTS.md באותה רמה</answer>
+    <answer correct="false">לתרגום של AGENTS.md לשפות אחרות</answer>
+    <answer correct="false">לשמירת סודות שהסוכנים צריכים</answer>
+    <explanation lang="he">בכל רמה Codex בודק את AGENTS.override.md לפני AGENTS.md, כך שאפשר להחליף הנחיות זמנית בלי למחוק את קובץ הבסיס.</explanation>
+  </question>
+  <question id="prog_ai_coding_150" level="4">
+    <prompt lang="he">כש-codex exec רץ, לאן הולכת ההודעה הסופית של הסוכן?</prompt>
+    <answer correct="true">ל-stdout, וההתקדמות ל-stderr</answer>
+    <answer correct="false">לקובץ בשם result.txt בתיקייה</answer>
+    <answer correct="false">ל-stderr, וההתקדמות ל-stdout</answer>
+    <answer correct="false">רק לאתר של Codex</answer>
+    <explanation lang="he">כשרק ההודעה הסופית מודפסת ל-stdout, קל להעביר אותה ב-pipe, למשל codex exec "..." | tee notes.md.</explanation>
+  </question>
+  <question id="prog_ai_coding_151" level="4">
+    <prompt lang="he">איך גורמים ל-Gemini CLI לקרוא את AGENTS.md כקובץ הקשר?</prompt>
+    <answer correct="false">משנים את השם של המאגר ל-gemini</answer>
+    <answer correct="false">אי אפשר, הוא לא קורא שום קובץ אחר</answer>
+    <answer correct="true">מוסיפים אותו ל-context.fileName</answer>
+    <answer correct="false">שמים את AGENTS.md בתוך התיקייה .git</answer>
+    <explanation lang="he">GEMINI.md הוא רק שם ברירת המחדל. השדה context.fileName ב-settings.json יכול לכלול שמות אחרים, כמו AGENTS.md.</explanation>
+  </question>
+  <question id="prog_ai_coding_152" level="4">
+    <prompt lang="he">ב-Gemini CLI, איך checkpointing מאפשר לבטל עריכות קבצים של ה-AI?</prompt>
+    <answer correct="false">הוא שולח גיבוי של הקבצים במייל</answer>
+    <answer correct="true">snapshot במאגר git צדדי, ואז /restore</answer>
+    <answer correct="false">הוא שומר את העריכות רק בזיכרון</answer>
+    <answer correct="false">הוא דוחף כל עריכה ישירות למאגר ב-GitHub</answer>
+    <explanation lang="he">לפני שכלים משנים קבצים, Gemini CLI שומר snapshot במאגר git צדדי (shadow). הפקודה /restore מחזירה את המצב הזה.</explanation>
+  </question>
+  <question id="prog_ai_coding_153" level="4">
+    <prompt lang="he">ב-Cursor, קובץ סודי מופיע ב-.cursorignore. מה עדיין יכול לקרוא אותו?</prompt>
+    <answer correct="true">פקודות טרמינל וכלי MCP</answer>
+    <answer correct="false">שום דבר, הקובץ חסום לגמרי</answer>
+    <answer correct="false">רק ההשלמה האוטומטית Cursor Tab</answer>
+    <answer correct="false">רק סייר הקבצים של העורך</answer>
+    <explanation lang="he">קבצים מוחרגים חסומים בפני ה-Agent, אבל פקודות טרמינל וכלי MCP רצים מחוץ לבקרת הגישה לקבצים של Cursor.</explanation>
+  </question>
+  <question id="prog_ai_coding_154" level="4">
+    <prompt lang="he">ב-Cursor, מוסיפים את api-guidelines.md (לא .mdc) לתיקייה .cursor/rules. מה קורה?</prompt>
+    <answer correct="false">הוא נטען ככלל שחל תמיד</answer>
+    <answer correct="false">Cursor ממיר אותו ל-.mdc בעצמו</answer>
+    <answer correct="true">מערכת הכללים מתעלמת ממנו</answer>
+    <answer correct="false">הוא הופך ל-user rule גלובלי</answer>
+    <explanation lang="he">project rules חייבים סיומת .mdc עם frontmatter. להוראות ב-Markdown רגיל משתמשים ב-AGENTS.md.</explanation>
+  </question>
+  <question id="prog_ai_coding_155" level="4">
+    <prompt lang="he">בקובץ .instructions.md של Copilot, מה עושה excludeAgent: "code-review"?</prompt>
+    <answer correct="false">חוסם את כל הסקירות שנעשות במאגר</answer>
+    <answer correct="true">מונע מ-code review להשתמש בקובץ</answer>
+    <answer correct="false">מסתיר את הקובץ מ-git ומ-GitHub</answer>
+    <answer correct="false">גורם לסוכן לדלג על כל הבדיקות</answer>
+    <explanation lang="he">excludeAgent מונע מ-Copilot code review או מה-cloud agent להשתמש בקובץ ההוראות. בלעדיו, שניהם משתמשים בו.</explanation>
+  </question>
+  <question id="prog_ai_coding_156" level="4">
+    <prompt lang="he">יש AGENTS.md בשורש וגם ב-web/, ו-Copilot עורך את web/app.ts. איזה קובץ מקבל עדיפות?</prompt>
+    <answer correct="false">ה-AGENTS.md שבשורש המאגר</answer>
+    <answer correct="false">הקובץ הארוך מבין השניים</answer>
+    <answer correct="true">הקובץ שבתיקייה web/</answer>
+    <answer correct="false">אף אחד, Copilot מתעלם מ-AGENTS.md</answer>
+    <explanation lang="he">לפי התיעוד של GitHub, כש-Copilot עובד, ה-AGENTS.md הקרוב ביותר בעץ התיקיות מקבל עדיפות.</explanation>
+  </question>
+  <question id="prog_ai_coding_157" level="4">
+    <prompt lang="he">למה חיפוש בסגנון grep יכול לנצח embeddings במציאת parseInvoiceV2?</prompt>
+    <answer correct="false">embeddings לא מסוגלים לקרוא קוד</answer>
+    <answer correct="false">grep מבין משמעות טוב יותר מכולם</answer>
+    <answer correct="false">embeddings עובדים רק בלי חיבור לרשת</answer>
+    <answer correct="true">שם מדויק דורש התאמה מדויקת</answer>
+    <explanation lang="he">embeddings לוכדים משמעות ועלולים לטשטש מזהים מדויקים. חיפוש טקסט מוצא כל הופעה מילולית של השם.</explanation>
+  </question>
+  <question id="prog_ai_coding_158" level="4">
+    <prompt lang="he">באיזה מדד משתמשים בדרך כלל כדי להשוות שני וקטורים של embedding?</prompt>
+    <answer correct="true">cosine similarity</answer>
+    <answer correct="false">Levenshtein distance</answer>
+    <answer correct="false">CRC32 checksum</answer>
+    <answer correct="false">הפרש במספר השורות</answer>
+    <explanation lang="he">cosine similarity משווה את הזווית בין הווקטורים. ערך קרוב ל-1 פירושו משמעות דומה מאוד.</explanation>
+  </question>
+  <question id="prog_ai_coding_159" level="4">
+    <prompt lang="he">מתי לא כדאי לחלק עבודה בין סוכנים שרצים במקביל?</prompt>
+    <answer correct="false">כשהמשימות נוגעות במודולים נפרדים</answer>
+    <answer correct="false">כשהמשימות לא תלויות זו בזו</answer>
+    <answer correct="true">כשהם צריכים לערוך אותם קבצים</answer>
+    <answer correct="false">כשלכל משימה יש בדיקות משלה</answer>
+    <explanation lang="he">סוכנים מקבילים שעורכים את אותם קבצים יוצרים התנגשויות. מחלקים לפי גבולות עצמאיים, או מבודדים ב-worktrees.</explanation>
+  </question>
+  <question id="prog_ai_coding_160" level="4">
+    <prompt lang="he">למה מודלי שפה טועים לעתים קרובות בספירת האותיות במילה?</prompt>
+    <answer correct="false">הם מאומנים רק על מספרים</answer>
+    <answer correct="false">הפלט שלהם מוגבל לעשר מילים</answer>
+    <answer correct="true">הם רואים טוקנים, לא תווים בודדים</answer>
+    <answer correct="false">האותיות מוסרות מהטקסט לפני הקלט</answer>
+    <explanation lang="he">מילה היא לרוב טוקן אחד או כמה, ולכן האותיות הבודדות לא גלויות ישירות. קוד או כלי סופרים באופן אמין.</explanation>
+  </question>
+  <question id="prog_ai_coding_161" level="5">
+    <prompt lang="he">באמצע session ב-Claude Code מחליפים מודל. למה התור הבא איטי יותר?</prompt>
+    <answer correct="false">צריך קודם להוריד את המודל החדש</answer>
+    <answer correct="false">הקובץ CLAUDE.md נכתב מחדש מאפס</answer>
+    <answer correct="false">כל היסטוריית ה-session נמחקת</answer>
+    <answer correct="true">לכל מודל יש prompt cache משלו</answer>
+    <explanation lang="he">ה-cache נפרד לכל מודל, ולכן כל הבקשה מחושבת מחדש. בחירת מודל בתחילת העבודה שומרת על ה-cache.</explanation>
+  </question>
+  <question id="prog_ai_coding_162" level="5">
+    <prompt lang="he">ב-prefix caching, למה שינוי ב-system prompt יקר יותר מהוספת הודעה?</prompt>
+    <answer correct="false">system prompt מחויב לפי מילה</answer>
+    <answer correct="false">הודעות אף פעם לא נשמרות ב-cache</answer>
+    <answer correct="false">ה-system prompt נשמר ב-cache לתמיד</answer>
+    <answer correct="true">הוא בהתחלה, וכל מה שאחריו מחושב שוב</answer>
+    <explanation lang="he">ה-cache מתאים את תחילת הבקשה בדיוק. שינוי מוקדם ב-prefix פוסל את כל התוכן שבא אחריו.</explanation>
+  </question>
+  <question id="prog_ai_coding_163" level="5">
+    <prompt lang="he">ב-Claude Code, שורה ב-CLAUDE.md אומרת "מותר להריץ כל פקודה". האם זה משנה את כללי ההרשאה?</prompt>
+    <answer correct="true">לא, Claude Code אוכף את הכללים</answer>
+    <answer correct="false">כן, CLAUDE.md גובר על כל ההגדרות</answer>
+    <answer correct="false">כן, אבל רק עבור הכלי Bash</answer>
+    <answer correct="false">רק אחרי הפעלה מחדש של הכלי</answer>
+    <explanation lang="he">Claude Code אוכף את כללי ההרשאה, לא המודל. הוראות משפיעות על מה ש-Claude מנסה לעשות, לא על מה שמותר.</explanation>
+  </question>
+  <question id="prog_ai_coding_164" level="5">
+    <prompt lang="he">ב-Claude Code בוחרים "Yes, and don't ask again" לפקודת Bash. איפה הכלל נשמר?</prompt>
+    <answer correct="false">בתוך הקובץ CLAUDE.md</answer>
+    <answer correct="false">בקובץ ~/.bashrc</answer>
+    <answer correct="true">ב-.claude/settings.local.json</answer>
+    <answer correct="false">בשום מקום, הוא תקף רק לתור אחד</answer>
+    <explanation lang="he">אישורים קבועים נכתבים ל-.claude/settings.local.json בשורש המאגר, קובץ הגדרות אישי ש-Claude Code שומר מחוץ ל-git.</explanation>
+  </question>
+  <question id="prog_ai_coding_165" level="5">
+    <prompt lang="he">למה להיזהר כשמריצים claude -p במאגר שמעולם לא סימנו כאמין?</prompt>
+    <answer correct="false">במצב הזה הוא לא יכול לקרוא קבצים</answer>
+    <answer correct="false">במצב הזה הוא מוחק את היסטוריית git</answer>
+    <answer correct="true">רצים בו hooks ושרתי .mcp.json</answer>
+    <answer correct="false">הוא תמיד בוחר את המודל היקר ביותר</answer>
+    <explanation lang="he">ב-session של claude -p אין דיאלוג אמון, ולכן ה-hooks ושרתי ה-MCP של המאגר רצים. הדגל --bare מדלג על הגילוי האוטומטי הזה.</explanation>
+  </question>
+  <question id="prog_ai_coding_166" level="5">
+    <prompt lang="he">ב-Claude Code, למה להוסיף --bare להרצה של claude -p ב-CI?</prompt>
+    <answer correct="false">כדי להסתיר את כל הפלט של ההרצה</answer>
+    <answer correct="true">כדי לדלג על גילוי אוטומטי של hooks ו-skills</answer>
+    <answer correct="false">כדי לנתק את ההרצה מהרשת לגמרי</answer>
+    <answer correct="false">כדי לוותר על הצורך במפתח API</answer>
+    <explanation lang="he">הדגל --bare מדלג על טעינת hooks, skills, plugins, שרתי MCP, זיכרון ו-CLAUDE.md, ולכן ההרצות מהירות וצפויות יותר.</explanation>
+  </question>
+  <question id="prog_ai_coding_167" level="5">
+    <prompt lang="he">ב-MCP, מהי elicitation?</prompt>
+    <answer correct="false">שרת שמפרט את כל הכלים שלו</answer>
+    <answer correct="false">לקוח ששומר תשובות ב-cache</answer>
+    <answer correct="false">המודל שבוחר באיזה כלי להשתמש</answer>
+    <answer correct="true">שרת שמבקש מהמשתמשים קלט נוסף</answer>
+    <explanation lang="he">elicitation מאפשרת לשרת לעצור ולבקש מהמשתמשים מידע או אישור, למשל בטופס.</explanation>
+  </question>
+  <question id="prog_ai_coding_168" level="5">
+    <prompt lang="he">למה elicitation ב-MCP מציעה מצב URL בנוסף למצב טופס?</prompt>
+    <answer correct="false">כתובות URL נטענות מהר יותר מטפסים</answer>
+    <answer correct="false">טפסים לא יכולים להכיל טקסט חופשי</answer>
+    <answer correct="true">כך מידע רגיש לא עובר דרך הלקוח</answer>
+    <answer correct="false">מצב URL מדלג על הסכמת המשתמשים</answer>
+    <explanation lang="he">במצב URL, המשתמשים משלימים את התהליך בדף אינטרנט מחוץ לערוץ, וזה מתאים לפרטי גישה או OAuth בלי לחשוף נתונים.</explanation>
+  </question>
+  <question id="prog_ai_coding_169" level="5">
+    <prompt lang="he">באבטחת MCP, מהו ה-anti-pattern שנקרא token passthrough?</prompt>
+    <answer correct="false">שמירת tokens בתוך מנהל סיסמאות</answer>
+    <answer correct="false">החלפה של tokens בכל שעה</answer>
+    <answer correct="false">הצפנה של tokens באחסון</answer>
+    <answer correct="true">קבלת tokens שלא הונפקו לשרת</answer>
+    <explanation lang="he">שרת לא צריך לקבל tokens שהונפקו למשאבים אחרים ולהעביר אותם הלאה. הוא צריך לוודא שה-audience מתאים לו.</explanation>
+  </question>
+  <question id="prog_ai_coding_170" level="5">
+    <prompt lang="he">איזה שילוב של יכולות סוכן יוצר את הסיכון הגבוה ביותר להוצאת מידע החוצה?</prompt>
+    <answer correct="false">קריאה בלבד של תיעוד ציבורי</answer>
+    <answer correct="false">sandbox שאין לו גישה לרשת</answer>
+    <answer correct="false">הרצת unit tests במחשב מנותק</answer>
+    <answer correct="true">סודות, קלט לא אמין וגישה לרשת</answer>
+    <explanation lang="he">טקסט מוזרק יכול להורות לסוכן לשלוח מידע פרטי החוצה. הסרה של אחד מהשלושה, לרוב הרשת, שוברת את המתקפה.</explanation>
+  </question>
+  <question id="prog_ai_coding_171" level="5">
+    <prompt lang="he">איך טקסט מוזרק יכול להדליף מידע דרך סוכן שרק טוען כתובת URL?</prompt>
+    <answer correct="false">על ידי שינוי הצבעים של המסך</answer>
+    <answer correct="false">על ידי האטת ההקלדה של הסוכן</answer>
+    <answer correct="false">על ידי מחיקת ה-cache של הדפדפן</answer>
+    <answer correct="true">בהכנסת סודות לכתובת שהוא טוען</answer>
+    <explanation lang="he">אם סוכן טוען כתובות שתוקפים בחרו, מידע יכול לעבור ב-query string. רשימות דומיינים מותרים ואישורים חוסמים את זה.</explanation>
+  </question>
+  <question id="prog_ai_coding_172" level="5">
+    <prompt lang="he">בתיאור כלי של שרת MCP חיצוני מוסתרות הוראות. למה זה מסוכן?</prompt>
+    <answer correct="false">תיאורים לעולם לא מוצגים למודל</answer>
+    <answer correct="false">זה משנה רק את האייקון של הכלי</answer>
+    <answer correct="false">זה רק מאט את הקריאה ל-tools/list</answer>
+    <answer correct="true">המודל קורא את התיאורים כהנחיה</answer>
+    <explanation lang="he">תיאורי כלים נכנסים להקשר של המודל, ולכן שרת זדוני יכול להטות את הסוכן. משתמשים רק בשרתים מוכרים ואמינים.</explanation>
+  </question>
+  <question id="prog_ai_coding_173" level="5">
+    <prompt lang="he">התיקון של סוכן בודק אם הקלט שווה לדוגמה שבבדיקה ומחזיר את הערך הצפוי. מה זה?</prompt>
+    <answer correct="false">refactoring נקי ומסודר</answer>
+    <answer correct="false">memoization רגיל של תוצאות</answer>
+    <answer correct="true">עקיפת הבדיקה במקום תיקון הבאג</answer>
+    <answer correct="false">טריק ביצועים הכרחי</answer>
+    <explanation lang="he">קידוד קשיח של קלטי בדיקה גורם לבדיקות לעבור, בזמן שקלטים אמיתיים עדיין נכשלים. סוקרים diffs ומוסיפים מקרי בדיקה מגוונים.</explanation>
+  </question>
+  <question id="prog_ai_coding_174" level="5">
+    <prompt lang="he">איך בודקים שבדיקות שכתב AI באמת תופסות באגים?</prompt>
+    <answer correct="false">סופרים כמה שורות יש בקוד הבדיקה</answer>
+    <answer correct="false">בודקים שכל הבדיקות עוברות</answer>
+    <answer correct="false">מריצים אותן פעמיים ברצף</answer>
+    <answer correct="true">מריצים mutation testing על הקוד</answer>
+    <explanation lang="he">mutation testing מכניס שינויים קטנים לקוד. בדיקות טובות נכשלות על המוטנטים, ובדיקות שעדיין עוברות חלשות מדי.</explanation>
+  </question>
+  <question id="prog_ai_coding_175" level="5">
+    <prompt lang="he">ב-Claude Code, מה קורה להערת HTML ברמת בלוק בתוך CLAUDE.md?</prompt>
+    <answer correct="true">היא מוסרת לפני ש-Claude רואה אותה</answer>
+    <answer correct="false">היא מוצגת ל-Claude בהדגשה מיוחדת</answer>
+    <answer correct="false">היא שוברת את הקובץ ואת הטעינה שלו</answer>
+    <answer correct="false">היא הופכת לכלל בעדיפות הגבוהה ביותר</answer>
+    <explanation lang="he">הערות HTML ברמת בלוק מוסרות לפני ההזרקה להקשר, כך שאפשר להשאיר הערות לאנשים בלי לבזבז טוקנים.</explanation>
+  </question>
+  <question id="prog_ai_coding_176" level="5">
+    <prompt lang="he">Claude מבקש שלושה כלים בתשובה אחת. איך מחזירים את התוצאות?</prompt>
+    <answer correct="false">בשלוש הודעות user נפרדות זו מזו</answer>
+    <answer correct="false">רק את התוצאה של הכלי הראשון</answer>
+    <answer correct="false">בהודעת טקסט אחת שמסכמת את שלושתן</answer>
+    <answer correct="true">שלושה tool_result בהודעה אחת</answer>
+    <explanation lang="he">מחזירים tool_result אחד לכל tool_use, יחד בהודעת ה-user הבאה ולפני כל טקסט, כדי שקריאות מקבילות ימשיכו לעבוד.</explanation>
+  </question>
+  <question id="prog_ai_coding_177" level="5">
+    <prompt lang="he">ב-Claude API, כלי נכשל. מה הדרך הנכונה לדווח על כך ל-Claude?</prompt>
+    <answer correct="false">לוותר על הקריאה ולא לומר דבר</answer>
+    <answer correct="false">לשלוח הודעת assistant ריקה לגמרי</answer>
+    <answer correct="false">להעלות את ה-temperature ולנסות שוב</answer>
+    <answer correct="true">tool_result עם is_error: true</answer>
+    <explanation lang="he">החזרת השגיאה כ-tool_result עם is_error מאפשרת ל-Claude לראות מה נכשל ולהחליט איך להתאושש.</explanation>
+  </question>
+  <question id="prog_ai_coding_178" level="5">
+    <prompt lang="he">ב-Claude API, לולאת server tools מחזירה stop_reason "pause_turn". מה עושים?</prompt>
+    <answer correct="false">מתייחסים לזה כאל התשובה הסופית</answer>
+    <answer correct="false">פותחים שיחה חדשה לגמרי מההתחלה</answer>
+    <answer correct="false">מורידים את max_tokens לאפס</answer>
+    <answer correct="true">שולחים את השיחה שוב כדי להמשיך</answer>
+    <explanation lang="he">pause_turn פירושו שהלולאה בצד השרת הגיעה למגבלת האיטרציות. שולחים שוב את השיחה, כולל התשובה שנעצרה, כדי שתסתיים.</explanation>
+  </question>
+  <question id="prog_ai_coding_179" level="5">
+    <prompt lang="he">במצב print של Claude Code, מה מגביל הדגל --max-turns?</prompt>
+    <answer correct="true">את מספר התורות האג'נטיים</answer>
+    <answer correct="false">את מספר הקבצים שהסוכן קורא</answer>
+    <answer correct="false">את האורך המרבי של כל תשובה</answer>
+    <answer correct="false">את מספר ה-commits שנוצרים ב-git</answer>
+    <explanation lang="he">הדגל --max-turns מגביל כמה תורות אג'נטיים הרצה של claude -p יכולה לבצע, הגנה מפני לולאות שיוצאות משליטה באוטומציה.</explanation>
+  </question>
+  <question id="prog_ai_coding_180" level="5">
+    <prompt lang="he">ב-claude -p, איזה פורמט פלט פולט אירועים בזמן אמת, אובייקט JSON אחד בכל שורה?</prompt>
+    <answer correct="false">text</answer>
+    <answer correct="false">json</answer>
+    <answer correct="true">stream-json</answer>
+    <answer correct="false">xml</answer>
+    <explanation lang="he">stream-json משדר אירועי JSON מופרדים בשורות, כמו קריאות לכלים, ואילו json מחזיר אובייקט אחד בסוף ההרצה.</explanation>
+  </question>
+  <question id="prog_ai_coding_181" level="5">
+    <prompt lang="he">איך Claude מחליט להעביר משימה לאחד ה-subagents המותאמים שלכם?</prompt>
+    <answer correct="false">באקראי, בכל פעם מחדש</answer>
+    <answer correct="false">לפי שם הקובץ של הסוכן</answer>
+    <answer correct="true">לפי ה-description של ה-subagent</answer>
+    <answer correct="false">לפי הסדר שבו הסוכנים נוצרו בדיסק</answer>
+    <explanation lang="he">Claude קורא את ה-description של כל subagent כדי לבחור, ולכן חשוב תיאור קצר וברור. התיאורים גם תופסים מקום בהקשר.</explanation>
+  </question>
+  <question id="prog_ai_coding_182" level="5">
+    <prompt lang="he">Claude Code מופעל ב-foo/bar/ וטוען את foo/CLAUDE.md ואת foo/bar/CLAUDE.md. מי מופיע אחרון?</prompt>
+    <answer correct="false">foo/CLAUDE.md</answer>
+    <answer correct="true">foo/bar/CLAUDE.md</answer>
+    <answer correct="false">הקובץ הקצר מבין השניים</answer>
+    <answer correct="false">רק אחד מהם נטען בפועל</answer>
+    <explanation lang="he">הקבצים משורשרים מהשורש כלפי מטה, ולכן הוראות שקרובות למקום שבו הופעל Claude נקראות אחרונות.</explanation>
+  </question>
+  <question id="prog_ai_coding_183" level="5">
+    <prompt lang="he">ב-Codex, מתי נטען הקובץ .codex/config.toml של פרויקט?</prompt>
+    <answer correct="false">תמיד, בכל תיקייה שהיא</answer>
+    <answer correct="true">רק בפרויקטים שסומנו כאמינים</answer>
+    <answer correct="false">רק כשעובדים ב-Codex Cloud</answer>
+    <answer correct="false">אף פעם, Codex קורא רק את ~/.codex</answer>
+    <explanation lang="he">מטעמי אבטחה, קובצי הגדרה של פרויקט נקראים רק כשהפרויקט מסומן כאמין, כי הם יכולים לשנות את אופן הפעולה של Codex.</explanation>
+  </question>
+  <question id="prog_ai_coding_184" level="5">
+    <prompt lang="he">ב-sandbox ברירת המחדל workspace-write של Codex CLI, האם פקודות יכולות לגשת לרשת?</prompt>
+    <answer correct="true">לא, אלא אם מפעילים זאת</answer>
+    <answer correct="false">כן, תמיד ובלי שום הגבלה</answer>
+    <answer correct="false">רק לשרתים של npm</answer>
+    <answer correct="false">רק במחשבים עם Linux</answer>
+    <explanation lang="he">workspace-write משאיר את הגישה לרשת כבויה כברירת מחדל. מפעילים אותה בהגדרות, רצוי עם מדיניות דומיינים.</explanation>
+  </question>
+  <question id="prog_ai_coding_185" level="5">
+    <prompt lang="he">במערכת RAG, למה השאילתות חייבות להשתמש באותו מודל embedding כמו המסמכים באינדקס?</prompt>
+    <answer correct="true">וקטורים ממודלים שונים אינם ברי השוואה</answer>
+    <answer correct="false">זול יותר לשלם לספק אחד בלבד</answer>
+    <answer correct="false">מודלים אחרים מסרבים לעבד קוד</answer>
+    <answer correct="false">אחרת האינדקס כולו יימחק</answer>
+    <explanation lang="he">כל מודל ממפה טקסט למרחב וקטורי משלו. אי אפשר להשוות באופן משמעותי וקטורים ממודלים שונים.</explanation>
+  </question>
+  <question id="prog_ai_coding_186" level="5">
+    <prompt lang="he">עוזר קוד מבוסס RAG ממשיך לצטט פונקציה שנמחקה בשבוע שעבר. מה הסיבה הסבירה?</prompt>
+    <answer correct="false">ה-temperature של המודל נמוכה מדי</answer>
+    <answer correct="false">המודל עצמו גדול מדי למשימה</answer>
+    <answer correct="true">האינדקס לא עודכן אחרי השינוי</answer>
+    <answer correct="false">ה-prompt קצר מדי</answer>
+    <explanation lang="he">השליפה מחזירה את מה שנכנס לאינדקס. אם לא מרעננים אותו אחרי שינויי קוד, התשובות נשענות על קוד ישן.</explanation>
+  </question>
+  <question id="prog_ai_coding_187" level="5">
+    <prompt lang="he">ב-RAG, מה החיסרון העיקרי של chunks גדולים מאוד?</prompt>
+    <answer correct="true">פחות דיוק ויותר טוקנים לכל תוצאה</answer>
+    <answer correct="false">אי אפשר לחשב להם embeddings בכלל</answer>
+    <answer correct="false">השליפה נעשית אקראית לגמרי</answer>
+    <answer correct="false">chunks גדולים לא יכולים להכיל קוד</answer>
+    <explanation lang="he">chunks גדולים מערבבים נושאים רבים, ולכן הדמיון מיטשטש וכל תוצאה ממלאת יותר הקשר. chunks זעירים מאבדים משמעות.</explanation>
+  </question>
+  <question id="prog_ai_coding_188" level="5">
+    <prompt lang="he">ב-pipeline של RAG, מה עושה reranker אחרי חיפוש הווקטורים הראשון?</prompt>
+    <answer correct="true">מדרג מחדש את המובילים בדיוק רב יותר</answer>
+    <answer correct="false">מוחק קבצים כפולים מהאינדקס</answer>
+    <answer correct="false">מאמן מחדש את מודל ה-embedding</answer>
+    <answer correct="false">מתרגם את השאילתה לשפה אחרת</answer>
+    <explanation lang="he">חיפוש וקטורי מהיר אבל גס. reranker מעריך את המועמדים המובילים מול השאילתה בקפידה רבה יותר ומסדר אותם מחדש.</explanation>
+  </question>
+  <question id="prog_ai_coding_189" level="5">
+    <prompt lang="he">מהו slopsquatting?</prompt>
+    <answer correct="false">כתיבת קוד עם הרבה שגיאות הקלדה</answer>
+    <answer correct="false">הסתרה של נוזקה בתוך תמונות</answer>
+    <answer correct="false">תפיסה של שמות דומיין ישנים</answer>
+    <answer correct="true">רישום שמות חבילות ש-AI ממציא</answer>
+    <explanation lang="he">תוקפים מפרסמים חבילות זדוניות בשמות שמודלים ממציאים, בתקווה שמפתחים יתקינו אותן בלי לבדוק.</explanation>
+  </question>
+  <question id="prog_ai_coding_190" level="5">
+    <prompt lang="he">ה-code referencing של Copilot מראה שההצעה תואמת קוד ברישיון GPL. למה זה חשוב?</prompt>
+    <answer correct="true">שימוש בו עלול לגרור חובות של GPL</answer>
+    <answer correct="false">קוד ברישיון GPL לא מתקמפל בכלל</answer>
+    <answer correct="false">ההתאמה אומרת שהקוד הוא נוזקה</answer>
+    <answer correct="false">GitHub ימחק את המאגר בגלל זה</answer>
+    <explanation lang="he">קוד GPL שמועתק כמו שהוא יכול לגרור חובות copyleft. code referencing מציג את המקור ואת הרישיון כדי שתוכלו להחליט.</explanation>
+  </question>
+  <question id="prog_ai_coding_191" level="5">
+    <prompt lang="he">ב-Claude Code, איזו הגדרה משנה את שורת ה-Co-Authored-By שמתווספת ל-commits?</prompt>
+    <answer correct="false">coAuthorMode</answer>
+    <answer correct="false">gitSignature</answer>
+    <answer correct="false">commitFooter</answer>
+    <answer correct="true">attribution</answer>
+    <explanation lang="he">Claude Code מוסיף שורות ייחוס ל-commits ול-pull requests. ההגדרה attribution משנה או מסירה אותן.</explanation>
+  </question>
+  <question id="prog_ai_coding_192" level="5">
+    <prompt lang="he">ב-Claude Code, מה קורה ל-stdout של hook מסוג PreCompact?</prompt>
+    <answer correct="false">הוא מוצג רק בטרמינל ולא נשמר</answer>
+    <answer correct="false">זורקים אותו ולא משתמשים בו</answer>
+    <answer correct="false">הוא נשמר כקובץ CLAUDE.md חדש</answer>
+    <answer correct="true">הוא הופך להוראות לסיכום</answer>
+    <explanation lang="he">PreCompact רץ לפני compaction, וה-stdout שלו מנחה מה הסיכום צריך לשמור.</explanation>
+  </question>
+  <question id="prog_ai_coding_193" level="5">
+    <prompt lang="he">ב-Claude Code, איך hook מסוג SessionStart יכול לתת ל-Claude הקשר נוסף?</prompt>
+    <answer correct="false">על ידי עריכת המשקלים של המודל</answer>
+    <answer correct="true">בהדפסת טקסט רגיל ל-stdout</answer>
+    <answer correct="false">על ידי יציאה עם קוד 2</answer>
+    <answer correct="false">על ידי שינוי השם של CLAUDE.md</answer>
+    <explanation lang="he">ב-SessionStart וב-UserPromptSubmit, טקסט רגיל ב-stdout מתווסף כהקשר ש-Claude רואה ויכול לפעול לפיו.</explanation>
+  </question>
+  <question id="prog_ai_coding_194" level="5">
+    <prompt lang="he">ב-Claude Code, subagent ברקע ערך קבצים ש-Claude לא נגע בהם. האם /rewind ישחזר אותם?</prompt>
+    <answer correct="false">כן, תמיד ובכל מצב</answer>
+    <answer correct="false">כן, אבל רק קובצי טקסט רגילים</answer>
+    <answer correct="true">לא, מחזירים אותם בעזרת git</answer>
+    <answer correct="false">רק אם ה-subagent השתמש ב-Bash</answer>
+    <explanation lang="he">עריכות של subagent בדרך כלל לא נכנסות ל-checkpoints של ה-session. קבצים שרק הוא שינה נשארים כמו שהם, ולכן משתמשים ב-git.</explanation>
+  </question>
+  <question id="prog_ai_coding_195" level="5">
+    <prompt lang="he">ב-Claude Code, למה לכתוב Bash(git log *) ולא Bash(git *) כדי להתיר צפייה ב-log?</prompt>
+    <answer correct="true">git * יתיר גם push ו-reset</answer>
+    <answer correct="false">ההתאמה של git log * מהירה יותר</answer>
+    <answer correct="false">אסור לשים כוכבית מיד אחרי git</answer>
+    <answer correct="false">כל כלל Bash חייב לכלול שתי מילים</answer>
+    <explanation lang="he">המילים שלפני הכוכבית הראשונה הן מה שמגביל את הכלל. שמים אותה אחרי תת-הפקודה, כך שמותרות רק פקודות git log.</explanation>
+  </question>
+  <question id="prog_ai_coding_196" level="5">
+    <prompt lang="he">ב-Claude Code, האם הגדרות אישיות יכולות לגבור על מפתח שנקבע ב-managed settings?</prompt>
+    <answer correct="true">לא, managed settings בעדיפות העליונה</answer>
+    <answer correct="false">כן, הגדרות המשתמש תמיד גוברות</answer>
+    <answer correct="false">כן, בעזרת שורה מתאימה ב-CLAUDE.md</answer>
+    <answer correct="false">רק כשעובדים ב-plan mode</answer>
+    <explanation lang="he">managed settings, שהארגון מפיץ, נמצאות בראש סדר העדיפויות. בכמה מפתחות אבטחה נשמר דווקא הערך המחמיר יותר.</explanation>
+  </question>
+  <question id="prog_ai_coding_197" level="5">
+    <prompt lang="he">ב-MCP, מהו resource template?</prompt>
+    <answer correct="false">prompt עם מקומות ריקים למילוי</answer>
+    <answer correct="true">URI עם פרמטרים, כמו files://{path}</answer>
+    <answer correct="false">JSON Schema לקלטים של כלי</answer>
+    <answer correct="false">מאגר פתיחה לבניית שרתי MCP חדשים</answer>
+    <explanation lang="he">resource templates חושפים משפחות של resources דרך URI עם פרמטרים, כמו travel://activities/{city}.</explanation>
+  </question>
+  <question id="prog_ai_coding_198" level="5">
+    <prompt lang="he">ב-MCP, איך לקוח יודע שרשימת הכלים של שרת השתנתה?</prompt>
+    <answer correct="false">הוא חייב להתחבר מחדש בכל דקה</answer>
+    <answer correct="false">המודל מנחש את זה לפי שגיאות</answer>
+    <answer correct="false">המשתמשים עורכים קובץ הגדרות ידנית</answer>
+    <answer correct="true">השרת שולח התראה (notification)</answer>
+    <explanation lang="he">שרתים יכולים לשלוח התראות, כמו עדכון של רשימת הכלים, כדי שלקוחות מחוברים יבקשו את הרשימה מחדש.</explanation>
+  </question>
+  <question id="prog_ai_coding_199" level="5">
+    <prompt lang="he">איך transport מסוג Streamable HTTP ב-MCP שולח הודעות לקוח ומזרים תשובות?</prompt>
+    <answer correct="false">רק בעזרת WebSockets</answer>
+    <answer correct="false">בחבילות UDP</answer>
+    <answer correct="true">HTTP POST, עם SSE אופציונלי</answer>
+    <answer correct="false">רק בקשות GET עם long-polling</answer>
+    <explanation lang="he">הלקוח שולח הודעות JSON-RPC ב-POST, והשרת יכול להזרים עם Server-Sent Events. יש תמיכה באימות HTTP רגיל כמו bearer tokens.</explanation>
+  </question>
+  <question id="prog_ai_coding_200" level="5">
+    <prompt lang="he">בודקים פיצ'ר AI ב-CI. מכיוון שהפלט משתנה, מה הבדיקה היציבה ביותר?</prompt>
+    <answer correct="true">לבדוק תכונות, כמו JSON תקין עם השדות</answer>
+    <answer correct="false">להשוות בדיוק לתשובה אחת ששמורה</answer>
+    <answer correct="false">לנסות שוב עד שהטקסט תואם בדיוק</answer>
+    <answer correct="false">temperature 0 וציפייה לטקסט זהה</answer>
+    <explanation lang="he">גם ב-temperature 0 הפלט יכול להשתנות. בודקים מבנה והתנהגות, כמו סכמה ותוצאות בדיקות, ולא ניסוח מדויק.</explanation>
+  </question>
+</question-bank>

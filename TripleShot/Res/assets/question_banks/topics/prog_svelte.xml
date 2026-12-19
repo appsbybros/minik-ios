@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_svelte_001" level="1">
+    <prompt lang="he">מה זה Svelte?</prompt>
+    <answer correct="false">ספריית CSS לעיצוב דפים</answer>
+    <answer correct="true">פריימוורק לממשקים שמבוסס על קומפיילר</answer>
+    <answer correct="false">מסד נתונים לאפליקציות אינטרנט</answer>
+    <answer correct="false">תוסף דפדפן לדיבאג של אפליקציות JavaScript</answer>
+    <explanation lang="he">Svelte הוא פריימוורק לבניית ממשקי משתמש. הקומפיילר שלו הופך קומפוננטות לקוד JavaScript יעיל בזמן הבנייה.</explanation>
+  </question>
+  <question id="prog_svelte_002" level="1">
+    <prompt lang="he">האם Svelte משתמש ב-virtual DOM?</prompt>
+    <answer correct="false">כן, כמו React</answer>
+    <answer correct="false">כן, אבל רק כשמריצים את האפליקציה במצב פיתוח</answer>
+    <answer correct="true">לא, הקוד המקומפל מעדכן את ה-DOM ישירות</answer>
+    <answer correct="false">לא, הוא מרנדר רק בשרת</answer>
+    <explanation lang="he">Svelte מקמפל קומפוננטות לקוד שמשנה בדיוק את צומתי ה-DOM שצריך לעדכן, בלי השוואה של virtual DOM.</explanation>
+  </question>
+  <question id="prog_svelte_003" level="1">
+    <prompt lang="he">באיזו סיומת קבצים משתמשות קומפוננטות Svelte?</prompt>
+    <answer correct="false">.svx</answer>
+    <answer correct="false">.sv</answer>
+    <answer correct="true">.svelte</answer>
+    <answer correct="false">.jsx</answer>
+    <explanation lang="he">כל קומפוננטה נמצאת בקובץ .svelte משלה, ובו הסקריפט, ה-markup והעיצוב שלה.</explanation>
+  </question>
+  <question id="prog_svelte_004" level="1">
+    <prompt lang="he">איזו פקודה יוצרת פרויקט חדש עם ה-CLI הרשמי של Svelte?</prompt>
+    <answer correct="false">npm install svelte-app</answer>
+    <answer correct="true">npx sv create my-app</answer>
+    <answer correct="false">svelte init my-app</answer>
+    <answer correct="false">npx svelte-start my-app</answer>
+    <explanation lang="he">sv הוא ה-CLI הרשמי של Svelte. הפקודה sv create יוצרת פרויקט SvelteKit חדש ויכולה להוסיף כלים כמו TypeScript או Vitest.</explanation>
+  </question>
+  <question id="prog_svelte_005" level="1">
+    <prompt lang="he">באיזה כלי בנייה משתמשים פרויקטים חדשים של Svelte ו-SvelteKit?</prompt>
+    <answer correct="true">Vite</answer>
+    <answer correct="false">Webpack</answer>
+    <answer correct="false">Gulp</answer>
+    <answer correct="false">Grunt</answer>
+    <explanation lang="he">פרויקטים של Svelte נבנים עם Vite, שנותן שרת פיתוח מהיר עם hot module replacement.</explanation>
+  </question>
+  <question id="prog_svelte_006" level="1">
+    <prompt lang="he">אילו שלושה חלקים יכולים להופיע בקובץ .svelte?</prompt>
+    <answer correct="false">head, body ו-footer</answer>
+    <answer correct="false">imports, exports ובדיקות יחידה</answer>
+    <answer correct="true">&lt;script&gt;, markup ו-&lt;style&gt;</answer>
+    <answer correct="false">HTML, JSON ו-XML</answer>
+    <explanation lang="he">קובץ .svelte יכול להכיל &lt;script&gt; ללוגיקה, markup לממשק ובלוק &lt;style&gt; לעיצוב. כל חלק הוא אופציונלי.</explanation>
+  </question>
+  <question id="prog_svelte_007" level="1">
+    <prompt lang="he">איך מציגים את הערך של המשתנה name בתוך ה-markup?</prompt>
+    <answer correct="true">{name}</answer>
+    <answer correct="false">{{name}}</answer>
+    <answer correct="false">${name}</answer>
+    <answer correct="false">&lt;%= name %&gt;</answer>
+    <explanation lang="he">סוגריים מסולסלים מכניסים ביטוי JavaScript ל-markup, למשל &lt;h1&gt;Hello {name}!&lt;/h1&gt;.</explanation>
+  </question>
+  <question id="prog_svelte_008" level="1">
+    <prompt lang="he">כברירת מחדל, על אילו אלמנטים משפיע ה-CSS שבבלוק &lt;style&gt; של קומפוננטה?</prompt>
+    <answer correct="false">על כל האלמנטים בדף</answer>
+    <answer correct="false">רק על אלמנטים בקומפוננטות ילד</answer>
+    <answer correct="true">רק על ה-markup של אותה קומפוננטה</answer>
+    <answer correct="false">רק על אלמנטים עם id</answer>
+    <explanation lang="he">Svelte מגביל את העיצוב לקומפוננטה בעזרת מחלקה ייחודית שהוא מוסיף, כך שהכללים לא דולפים לקומפוננטות אחרות.</explanation>
+  </question>
+  <question id="prog_svelte_009" level="1">
+    <prompt lang="he">מה זה rune ב-Svelte 5?</prompt>
+    <answer correct="false">תוסף ל-Vite</answer>
+    <answer correct="false">סוג של סלקטור CSS</answer>
+    <answer correct="false">קובץ בתיקיית routes</answer>
+    <answer correct="true">מילת מפתח עם $ שהקומפיילר מבין</answer>
+    <explanation lang="he">runes כמו $state ו-$derived נראים כמו פונקציות, אבל הם מילות מפתח שאומרות לקומפיילר איך לטפל בריאקטיביות.</explanation>
+  </question>
+  <question id="prog_svelte_010" level="1">
+    <prompt lang="he">איזה rune מגדיר state ריאקטיבי?</prompt>
+    <answer correct="false">$props</answer>
+    <answer correct="true">$state</answer>
+    <answer correct="false">$effect</answer>
+    <answer correct="false">$inspect</answer>
+    <explanation lang="he">let count = $state(0) יוצר state. כש-count משתנה, החלקים בממשק שמשתמשים בו מתעדכנים.</explanation>
+  </question>
+  <question id="prog_svelte_011" level="1">
+    <prompt lang="he">יש let count = $state(0). איך מוסיפים 1 ל-count בתוך handler של לחיצה?</prompt>
+    <answer correct="true">count++</answer>
+    <answer correct="false">setCount(count + 1)</answer>
+    <answer correct="false">count.set(count + 1)</answer>
+    <answer correct="false">this.setState({ count: count + 1 })</answer>
+    <explanation lang="he">state ב-Svelte הוא משתנה רגיל. מספיקה השמה כמו count++ כדי שהממשק יתעדכן.</explanation>
+  </question>
+  <question id="prog_svelte_012" level="1">
+    <prompt lang="he">איך מאזינים ללחיצות על כפתור ב-Svelte 5?</prompt>
+    <answer correct="false">&lt;button @click={handle}&gt;</answer>
+    <answer correct="false">&lt;button (click)={handle}&gt;</answer>
+    <answer correct="false">&lt;button v-on:click={handle}&gt;</answer>
+    <answer correct="true">&lt;button onclick={handle}&gt;</answer>
+    <explanation lang="he">ב-Svelte 5 מאזיני אירועים הם מאפיינים רגילים כמו onclick. הדירקטיבה הישנה on:click מיושנת (deprecated).</explanation>
+  </question>
+  <question id="prog_svelte_013" level="1">
+    <prompt lang="he">איזה rune מחשב ערך מ-state אחר ושומר אותו מעודכן?</prompt>
+    <answer correct="false">$state</answer>
+    <answer correct="true">$derived</answer>
+    <answer correct="false">$props</answer>
+    <answer correct="false">$bindable</answer>
+    <explanation lang="he">let double = $derived(count * 2) מחושב מחדש בכל פעם ש-count משתנה.</explanation>
+  </question>
+  <question id="prog_svelte_014" level="1">
+    <prompt lang="he">איך קומפוננטה ב-Svelte 5 קוראת את ה-props שהיא מקבלת?</prompt>
+    <answer correct="false">props.name</answer>
+    <answer correct="false">this.props.name</answer>
+    <answer correct="false">const name = useProps()</answer>
+    <answer correct="true">let { name } = $props();</answer>
+    <explanation lang="he">$props() מחזיר את אובייקט ה-props. פירוק (destructuring) שלו נותן לכל prop משתנה משלו.</explanation>
+  </question>
+  <question id="prog_svelte_015" level="1">
+    <prompt lang="he">איך קומפוננטת הורה מעבירה ל-Greeting את ה-prop name עם הערך "Ada"?</prompt>
+    <answer correct="true">&lt;Greeting name="Ada" /&gt;</answer>
+    <answer correct="false">&lt;Greeting props.name="Ada" /&gt;</answer>
+    <answer correct="false">&lt;Greeting :name="Ada" /&gt;</answer>
+    <answer correct="false">&lt;Greeting&gt;{name: "Ada"}&lt;/Greeting&gt;</answer>
+    <explanation lang="he">props נכתבים כמו מאפייני HTML על תגית הקומפוננטה.</explanation>
+  </question>
+  <question id="prog_svelte_016" level="1">
+    <prompt lang="he">איזה בלוק מציג markup רק כשתנאי מתקיים?</prompt>
+    <answer correct="false">{#each}</answer>
+    <answer correct="false">{#await}</answer>
+    <answer correct="false">{#key}</answer>
+    <answer correct="true">{#if}</answer>
+    <explanation lang="he">{#if loggedIn}...{/if} מרנדר את התוכן שלו רק כל עוד התנאי מתקיים.</explanation>
+  </question>
+  <question id="prog_svelte_017" level="1">
+    <prompt lang="he">איזה בלוק מרנדר markup פעם אחת לכל פריט במערך?</prompt>
+    <answer correct="false">{#if}</answer>
+    <answer correct="false">{#for}</answer>
+    <answer correct="true">{#each}</answer>
+    <answer correct="false">{#map}</answer>
+    <explanation lang="he">{#each items as item}...{/each} חוזר על התוכן שלו לכל פריט ברשימה.</explanation>
+  </question>
+  <question id="prog_svelte_018" level="1">
+    <prompt lang="he">איך סוגרים בלוק {#if}?</prompt>
+    <answer correct="false">{#endif}</answer>
+    <answer correct="false">{end}</answer>
+    <answer correct="true">{/if}</answer>
+    <answer correct="false">&lt;/if&gt;</answer>
+    <explanation lang="he">בלוקים נפתחים עם # ונסגרים עם /, ולכן {#if x} מסתיים ב-{/if}.</explanation>
+  </question>
+  <question id="prog_svelte_019" level="1">
+    <prompt lang="he">בתוך בלוק {#if}, איך מוסיפים ענף למקרה שהתנאי לא מתקיים?</prompt>
+    <answer correct="true">{:else}</answer>
+    <answer correct="false">{#else}</answer>
+    <answer correct="false">{else}</answer>
+    <answer correct="false">{/else}</answer>
+    <explanation lang="he">ענפים שממשיכים בלוק מתחילים בנקודתיים, כמו {:else} ו-{:else if other}.</explanation>
+  </question>
+  <question id="prog_svelte_020" level="1">
+    <prompt lang="he">איך משתמשים בקומפוננטה Button בתוך קומפוננטה אחרת?</prompt>
+    <answer correct="false">כותבים &lt;button&gt; ו-Svelte מוצא אותה</answer>
+    <answer correct="false">רושמים אותה ב-svelte.config.js</answer>
+    <answer correct="false">קוראים ל-Button() בתוך &lt;style&gt;</answer>
+    <answer correct="true">מייבאים ב-&lt;script&gt; וכותבים &lt;Button /&gt;</answer>
+    <explanation lang="he">קומפוננטות מיובאות כמו מודולים, למשל import Button from './Button.svelte', ומשמשות כתגיות.</explanation>
+  </question>
+  <question id="prog_svelte_021" level="1">
+    <prompt lang="he">ב-markup, איך Svelte מבדיל בין &lt;Button&gt; (קומפוננטה) לבין &lt;button&gt;?</prompt>
+    <answer correct="false">לפי הקובץ שבו הם נמצאים</answer>
+    <answer correct="true">תגית שמתחילה באות גדולה היא קומפוננטה</answer>
+    <answer correct="false">לקומפוננטות צריך קידומת $</answer>
+    <answer correct="false">קומפוננטות חייבות תמיד להיסגר בעצמן עם /&gt;</answer>
+    <explanation lang="he">תגיות באותיות קטנות הן אלמנטים של HTML. תגית באות גדולה כמו &lt;Button&gt; מתייחסת לקומפוננטה שזמינה בקוד.</explanation>
+  </question>
+  <question id="prog_svelte_022" level="1">
+    <prompt lang="he">בפרויקט SvelteKit חדש, איזו פקודה מפעילה את שרת הפיתוח?</prompt>
+    <answer correct="false">npm start svelte</answer>
+    <answer correct="false">npx sv serve</answer>
+    <answer correct="true">npm run dev</answer>
+    <answer correct="false">node index.js</answer>
+    <explanation lang="he">npm run dev מריץ את שרת הפיתוח של Vite, שמעדכן את הדף כשקבצים משתנים.</explanation>
+  </question>
+  <question id="prog_svelte_023" level="1">
+    <prompt lang="he">מה זה SvelteKit?</prompt>
+    <answer correct="true">פריימוורק לאפליקציות שלמות שמבוסס על Svelte</answer>
+    <answer correct="false">ערכת רכיבי ממשק מוכנים ל-Svelte</answer>
+    <answer correct="false">תוסף דפדפן שמריץ Svelte</answer>
+    <answer correct="false">גרסה של Svelte לאפליקציות מובייל</answer>
+    <explanation lang="he">SvelteKit מוסיף מעל Svelte ניתוב, רינדור בשרת, טעינת נתונים ו-adapters לפריסה.</explanation>
+  </question>
+  <question id="prog_svelte_024" level="1">
+    <prompt lang="he">ב-SvelteKit, איזה קובץ מגדיר את הדף שמוצג בכתובת /about?</prompt>
+    <answer correct="false">src/pages/about.svelte</answer>
+    <answer correct="false">src/about/index.html</answer>
+    <answer correct="false">src/routes/about.svelte</answer>
+    <answer correct="true">src/routes/about/+page.svelte</answer>
+    <explanation lang="he">הנתיבים נקבעים לפי התיקיות ב-src/routes. הקובץ +page.svelte בתיקייה הוא הדף של אותו נתיב.</explanation>
+  </question>
+  <question id="prog_svelte_025" level="1">
+    <prompt lang="he">איזה binding שומר על שדה טקסט ועל משתנה מסונכרנים בשני הכיוונים?</prompt>
+    <answer correct="false">value={text}</answer>
+    <answer correct="true">bind:value={text}</answer>
+    <answer correct="false">sync:value={text}</answer>
+    <answer correct="false">model={text}</answer>
+    <explanation lang="he">bind:value מעדכן את text בזמן ההקלדה, ומעדכן את השדה כש-text משתנה.</explanation>
+  </question>
+  <question id="prog_svelte_026" level="1">
+    <prompt lang="he">איזה binding מחבר תיבת סימון (checkbox) למשתנה true/false?</prompt>
+    <answer correct="false">bind:value={done}</answer>
+    <answer correct="false">bind:selected={done}</answer>
+    <answer correct="true">bind:checked={done}</answer>
+    <answer correct="false">bind:on={done}</answer>
+    <explanation lang="he">bind:checked שומר משתנה בוליאני מסונכרן עם מצב הסימון של התיבה.</explanation>
+  </question>
+  <question id="prog_svelte_027" level="1">
+    <prompt lang="he">ב-Svelte, מה המשמעות של &lt;img {src} alt="" /&gt;?</prompt>
+    <answer correct="false">המאפיין src נשאר ריק</answer>
+    <answer correct="false">src נלקח מכתובת הדף</answer>
+    <answer correct="true">זה קיצור של src={src}</answer>
+    <answer correct="false">זו שגיאת תחביר</answer>
+    <explanation lang="he">כשלמאפיין ולמשתנה יש אותו שם, {src} הוא קיצור של src={src}.</explanation>
+  </question>
+  <question id="prog_svelte_028" level="1">
+    <prompt lang="he">האם צריך לייבא את $state לפני שמשתמשים בו בקומפוננטה?</prompt>
+    <answer correct="false">כן, עם import { $state } from 'svelte'</answer>
+    <answer correct="true">לא, runes הם חלק מהשפה</answer>
+    <answer correct="false">כן, מ-'svelte/store'</answer>
+    <answer correct="false">רק בקובצי TypeScript</answer>
+    <explanation lang="he">runes הם חלק מהתחביר של Svelte. הקומפיילר מזהה אותם, ולכן אין מה לייבא.</explanation>
+  </question>
+  <question id="prog_svelte_029" level="1">
+    <prompt lang="he">למה משתמשים בעיקר ב-$effect?</prompt>
+    <answer correct="false">להגדרת props</answer>
+    <answer correct="false">לעיצוב אלמנטים כשהמחלקות שלהם משתנות</answer>
+    <answer correct="false">להגדרת נתיבים</answer>
+    <answer correct="true">להרצת תופעות לוואי כש-state משתנה</answer>
+    <explanation lang="he">$effect מריץ קוד אחרי עדכון ה-DOM, ושוב כשה-state שהוא קורא משתנה, למשל לציור על canvas.</explanation>
+  </question>
+  <question id="prog_svelte_030" level="1">
+    <prompt lang="he">אחרי import { fade } from 'svelte/transition', איך גורמים ל-&lt;p&gt; להופיע ולהיעלם בהדרגה?</prompt>
+    <answer correct="false">&lt;p class="fade"&gt;</answer>
+    <answer correct="true">&lt;p transition:fade&gt;</answer>
+    <answer correct="false">&lt;p animate={fade}&gt;</answer>
+    <answer correct="false">&lt;p style:fade&gt;</answer>
+    <explanation lang="he">transition:fade מפעיל את האפקט כשהאלמנט נוסף ל-DOM או מוסר ממנו, למשל בתוך {#if}.</explanation>
+  </question>
+  <question id="prog_svelte_031" level="1">
+    <prompt lang="he">מה מרנדר {#each [1, 2, 3] as n}{n}{/each}?</prompt>
+    <answer correct="false">n n n</answer>
+    <answer correct="false">[1, 2, 3]</answer>
+    <answer correct="false">1,2,3</answer>
+    <answer correct="true">123</answer>
+    <explanation lang="he">הבלוק חוזר על {n} פעם אחת לכל פריט בלי שום דבר ביניהם, ולכן הטקסט הוא 123.</explanation>
+  </question>
+  <question id="prog_svelte_032" level="1">
+    <prompt lang="he">איזה אלמנט מיוחד מאפשר לקומפוננטה לקבוע את ה-&lt;title&gt; של הדף?</prompt>
+    <answer correct="true">&lt;svelte:head&gt;</answer>
+    <answer correct="false">&lt;svelte:title&gt;</answer>
+    <answer correct="false">&lt;svelte:document&gt;</answer>
+    <answer correct="false">&lt;svelte:meta&gt;</answer>
+    <explanation lang="he">תוכן בתוך &lt;svelte:head&gt; נכנס ל-document.head, גם ברינדור בשרת.</explanation>
+  </question>
+  <question id="prog_svelte_033" level="1">
+    <prompt lang="he">איזו פונקציה מ-'svelte' מריצה קוד ברגע שהקומפוננטה נוספת לראשונה ל-DOM?</prompt>
+    <answer correct="true">onMount</answer>
+    <answer correct="false">onCreate</answer>
+    <answer correct="false">onReady</answer>
+    <answer correct="false">onLoad</answer>
+    <explanation lang="he">onMount רצה אחרי שהקומפוננטה עולה בדפדפן. היא לא רצה ברינדור בשרת.</explanation>
+  </question>
+  <question id="prog_svelte_034" level="1">
+    <prompt lang="he">בפרויקט SvelteKit, מה עושה npm run build?</prompt>
+    <answer correct="false">מפעיל את שרת הפיתוח</answer>
+    <answer correct="false">מריץ את בדיקות היחידה</answer>
+    <answer correct="true">יוצר build מותאם ל-production</answer>
+    <answer correct="false">מפרסם את האפליקציה כחבילה חדשה ב-npm</answer>
+    <explanation lang="he">npm run build מריץ vite build, וה-adapter הופך את התוצאה לפלט שמתאים לשירות האחסון.</explanation>
+  </question>
+  <question id="prog_svelte_035" level="1">
+    <prompt lang="he">למה הקומפיילר של Svelte הופך קובץ .svelte?</prompt>
+    <answer correct="false">למחלקת Java</answer>
+    <answer correct="false">לתבנית HTML שהדפדפן קורא בזמן ריצה</answer>
+    <answer correct="true">ל-JavaScript, ועוד CSS לעיצוב</answer>
+    <answer correct="false">לקובץ WebAssembly</answer>
+    <explanation lang="he">הקומפיילר מוציא מודול JavaScript של הקומפוננטה, ו-CSS לעיצוב שמוגבל אליה.</explanation>
+  </question>
+  <question id="prog_svelte_036" level="1">
+    <prompt lang="he">האם קובץ .svelte שמכיל רק &lt;h1&gt;Hello&lt;/h1&gt; הוא קומפוננטה תקינה?</prompt>
+    <answer correct="false">לא, צריך בלוק &lt;script&gt;</answer>
+    <answer correct="false">לא, הוא חייב לייצא פונקציית קומפוננטה</answer>
+    <answer correct="false">לא, צריך בלוק &lt;style&gt;</answer>
+    <answer correct="true">כן, script ו-style הם אופציונליים</answer>
+    <explanation lang="he">כל חלק בקובץ .svelte הוא אופציונלי, ולכן markup לבדו הוא כבר קומפוננטה שעובדת.</explanation>
+  </question>
+  <question id="prog_svelte_037" level="1">
+    <prompt lang="he">איך כותבים הערה ב-markup של קומפוננטה?</prompt>
+    <answer correct="true">&lt;!-- note --&gt;</answer>
+    <answer correct="false">// note</answer>
+    <answer correct="false">{# note #}</answer>
+    <answer correct="false">-- note</answer>
+    <explanation lang="he">הערות ב-markup נכתבות בתחביר HTML הרגיל. בתוך &lt;script&gt; משתמשים בהערות של JavaScript.</explanation>
+  </question>
+  <question id="prog_svelte_038" level="1">
+    <prompt lang="he">ב-SvelteKit, איזה קובץ הוא הדף של כתובת השורש /?</prompt>
+    <answer correct="false">src/index.svelte</answer>
+    <answer correct="true">src/routes/+page.svelte</answer>
+    <answer correct="false">src/routes/index/+page.svelte</answer>
+    <answer correct="false">src/app.html</answer>
+    <explanation lang="he">הקובץ +page.svelte שנמצא ישירות ב-src/routes הוא דף הבית. src/app.html הוא מעטפת ה-HTML של כל הדפים.</explanation>
+  </question>
+  <question id="prog_svelte_039" level="1">
+    <prompt lang="he">איפה שמים את ה-JavaScript של קומפוננטה, כמו ה-state והפונקציות שלה?</prompt>
+    <answer correct="false">בתגית &lt;code&gt;</answer>
+    <answer correct="false">במאפיין בשם js</answer>
+    <answer correct="false">בקובץ נפרד בשם logic.json</answer>
+    <answer correct="true">בבלוק &lt;script&gt;</answer>
+    <explanation lang="he">בלוק ה-&lt;script&gt; רץ כשהקומפוננטה נוצרת, ומכיל את הייבואים, ה-state והפונקציות שלה.</explanation>
+  </question>
+  <question id="prog_svelte_040" level="1">
+    <prompt lang="he">ב-{#each items as item, i}, מה זה i?</prompt>
+    <answer correct="false">ה-id של הפריט</answer>
+    <answer correct="true">האינדקס של הפריט הנוכחי</answer>
+    <answer correct="false">המספר הכולל של הפריטים במערך</answer>
+    <answer correct="false">הפריט הקודם</answer>
+    <explanation lang="he">השם השני, שהוא אופציונלי, מקבל את המיקום של הפריט, החל מ-0.</explanation>
+  </question>
+  <question id="prog_svelte_041" level="2">
+    <prompt lang="he">מה זה (item.id) ב-{#each items as item (item.id)}?</prompt>
+    <answer correct="false">מסנן שמדלג על פריטים בלי id</answer>
+    <answer correct="false">סדר המיון של הרשימה</answer>
+    <answer correct="false">id של CSS שניתן לכל אלמנט</answer>
+    <answer correct="true">מפתח שקושר כל אלמנט לפריט שלו</answer>
+    <explanation lang="he">עם מפתח, Svelte מזיז, מוסיף או מסיר את האלמנטים הנכונים כשהרשימה משתנה, במקום לעדכן לפי מיקום.</explanation>
+  </question>
+  <question id="prog_svelte_042" level="2">
+    <prompt lang="he">מתי מוצג החלק {:else} של בלוק {#each}?</prompt>
+    <answer correct="true">כשהרשימה ריקה</answer>
+    <answer correct="false">אחרי הפריט האחרון</answer>
+    <answer correct="false">כשפריט הוא null</answer>
+    <answer correct="false">כשטעינת הרשימה נכשלת</answer>
+    <explanation lang="he">{#each todos as todo}...{:else}&lt;p&gt;Nothing to do&lt;/p&gt;{/each} מציג את החלופה רק כשהרשימה ריקה.</explanation>
+  </question>
+  <question id="prog_svelte_043" level="2">
+    <prompt lang="he">איזה בלוק מציג markup שונה כש-Promise ממתין, מתממש או נדחה?</prompt>
+    <answer correct="false">{#if}</answer>
+    <answer correct="false">{#key}</answer>
+    <answer correct="false">{#try}</answer>
+    <answer correct="true">{#await}</answer>
+    <explanation lang="he">{#await p}loading{:then value}{value}{:catch error}{error.message}{/await} מטפל בשלושת המצבים.</explanation>
+  </question>
+  <question id="prog_svelte_044" level="2">
+    <prompt lang="he">מה קורה לפונקציה ש-$effect מחזיר?</prompt>
+    <answer correct="false">היא הופכת לגוף החדש של ה-effect בפעם הבאה</answer>
+    <answer correct="false">מתעלמים ממנה</answer>
+    <answer correct="true">היא רצה לפני כל הרצה חוזרת וגם בהשמדה</answer>
+    <answer correct="false">היא רצה רק פעם אחת, בעלייה</answer>
+    <explanation lang="he">פונקציית הניקוי היא המקום לנקות טיימרים או להסיר מאזינים לפני שה-effect רץ שוב או כשהקומפוננטה יורדת.</explanation>
+  </question>
+  <question id="prog_svelte_045" level="2">
+    <prompt lang="he">איך נותנים ל-prop בשם size ערך ברירת מחדל 'md'?</prompt>
+    <answer correct="false">let { size } = $props('md');</answer>
+    <answer correct="true">let { size = 'md' } = $props();</answer>
+    <answer correct="false">$props.default({ size: 'md' });</answer>
+    <answer correct="false">export default size = 'md';</answer>
+    <explanation lang="he">ערך ברירת המחדל ב-destructuring משמש כשההורה לא מעביר את ה-prop או מעביר undefined.</explanation>
+  </question>
+  <question id="prog_svelte_046" level="2">
+    <prompt lang="he">ב-Svelte 5, איך קומפוננטת ילד בדרך כלל מודיעה להורה שמשהו קרה?</prompt>
+    <answer correct="true">קוראת ל-callback prop כמו onsave</answer>
+    <answer correct="false">מחזירה ערך מה-&lt;script&gt; שלה</answer>
+    <answer correct="false">כותבת למשתנה גלובלי</answer>
+    <answer correct="false">משנה ישירות את ה-state של ההורה</answer>
+    <explanation lang="he">ההורה מעביר פונקציה, למשל &lt;Form onsave={save} /&gt;, והילד קורא לה. createEventDispatcher מיושן.</explanation>
+  </question>
+  <question id="prog_svelte_047" level="2">
+    <prompt lang="he">יש כמה כפתורי רדיו עם אותו bind:group={size}. מה מכיל size?</prompt>
+    <answer correct="false">מערך של כל אפשרויות הרדיו בקבוצה</answer>
+    <answer correct="false">את מספר הכפתורים</answer>
+    <answer correct="true">את ה-value של הכפתור שנבחר</answer>
+    <answer correct="false">true או false</answer>
+    <explanation lang="he">bind:group על כפתורי רדיו שם ב-size את מאפיין ה-value של הכפתור המסומן.</explanation>
+  </question>
+  <question id="prog_svelte_048" level="2">
+    <prompt lang="he">מה נותן bind:this={canvas} על אלמנט &lt;canvas&gt;?</prompt>
+    <answer correct="false">את הרוחב של ה-canvas</answer>
+    <answer correct="false">עותק של התמונה שמצוירת על ה-canvas</answer>
+    <answer correct="false">את הקונטקסט לציור דו-ממדי</answer>
+    <answer correct="true">הפניה לאלמנט ה-DOM עצמו</answer>
+    <explanation lang="he">bind:this שומר ב-canvas את האלמנט עצמו אחרי שהוא עולה, ואז אפשר לקרוא למתודות ה-DOM שלו.</explanation>
+  </question>
+  <question id="prog_svelte_049" level="2">
+    <prompt lang="he">מה עושה class:active={isActive} על אלמנט?</prompt>
+    <answer correct="false">קובע את שם המחלקה לערך הטקסט של isActive</answer>
+    <answer correct="true">מוסיף active כל עוד isActive הוא truthy</answer>
+    <answer correct="false">מאפשר לאלמנט לקבל פוקוס</answer>
+    <answer correct="false">מסיר את כל שאר המחלקות</answer>
+    <explanation lang="he">הדירקטיבה class: מוסיפה ומסירה מחלקה אחת. class:active לבד הוא קיצור של class:active={active}.</explanation>
+  </question>
+  <question id="prog_svelte_050" level="2">
+    <prompt lang="he">מה עושה style:color={color}?</prompt>
+    <answer correct="true">קובע את color ב-style של האלמנט</answer>
+    <answer correct="false">מייבא צבע מקובץ CSS</answer>
+    <answer correct="false">מוסיף מחלקה בשם color</answer>
+    <answer correct="false">משנה את צבע הטקסט בכל האלמנטים בדף</answer>
+    <explanation lang="he">הדירקטיבה style: קובעת מאפיין CSS אחד ב-style של האלמנט, והיא עובדת גם עם משתני CSS כמו style:--size.</explanation>
+  </question>
+  <question id="prog_svelte_051" level="2">
+    <prompt lang="he">מה הסיכון העיקרי ב-{@html userComment}?</prompt>
+    <answer correct="false">זה איטי יותר מטקסט רגיל</answer>
+    <answer correct="false">זה עובד רק בשרת</answer>
+    <answer correct="true">HTML לא מחוטא עלול לאפשר מתקפת XSS</answer>
+    <answer correct="false">זה מוחק את כל כללי העיצוב של הקומפוננטה</answer>
+    <explanation lang="he">{@html} מכניס את המחרוזת כ-HTML גולמי בלי escaping, ולכן צריך לחטא (sanitize) קלט לא מהימן לפני כן.</explanation>
+  </question>
+  <question id="prog_svelte_052" level="2">
+    <prompt lang="he">איזה צמד מגדיר קטע markup לשימוש חוזר ואז מרנדר אותו?</prompt>
+    <answer correct="true">{#snippet} ו-{@render}</answer>
+    <answer correct="false">{#block} ו-{@use}</answer>
+    <answer correct="false">&lt;template&gt; ו-{@show}</answer>
+    <answer correct="false">{#slot} ו-{@insert}</answer>
+    <explanation lang="he">{#snippet row(item)}...{/snippet} מגדיר markup, ו-{@render row(item)} מציג אותו בכל מקום שצריך.</explanation>
+  </question>
+  <question id="prog_svelte_053" level="2">
+    <prompt lang="he">הורה כותב &lt;Card&gt;Hello&lt;/Card&gt;. איך Card מציגה את התוכן הזה ב-Svelte 5?</prompt>
+    <answer correct="false">&lt;Content /&gt;</answer>
+    <answer correct="true">{@render children()}</answer>
+    <answer correct="false">{children}</answer>
+    <answer correct="false">{@html children}</answer>
+    <explanation lang="he">תוכן בין תגיות הקומפוננטה מגיע כ-snippet בשם children: let { children } = $props(), ואז {@render children()}.</explanation>
+  </question>
+  <question id="prog_svelte_054" level="2">
+    <prompt lang="he">ב-Svelte 5 אין modifier בשם |preventDefault. איך עוצרים את השליחה הרגילה של טופס?</prompt>
+    <answer correct="false">מוסיפים מאפיין nosubmit</answer>
+    <answer correct="true">קוראים ל-event.preventDefault() ב-handler</answer>
+    <answer correct="false">קובעים form.disabled = true בתוך ה-handler</answer>
+    <answer correct="false">משתמשים ב-onsubmit:prevent</answer>
+    <explanation lang="he">מאזיני אירועים הם פונקציות רגילות, ולכן קוראים בעצמנו ל-event.preventDefault() בתוך ה-handler.</explanation>
+  </question>
+  <question id="prog_svelte_055" level="2">
+    <prompt lang="he">יש const count = writable(0) בסקריפט של קומפוננטה. איך מציגים את ערכו ב-markup ושומרים אותו מעודכן?</prompt>
+    <answer correct="false">{count.value}</answer>
+    <answer correct="false">{count()}</answer>
+    <answer correct="false">{count.get()}</answer>
+    <answer correct="true">{$count}</answer>
+    <explanation lang="he">קידומת $ לפני store נרשמת אליו, שומרת את הערך מעודכן ומבטלת את ההרשמה כשהקומפוננטה מושמדת.</explanation>
+  </question>
+  <question id="prog_svelte_056" level="2">
+    <prompt lang="he">איזו קריאה מוסיפה 1 ל-writable store בשם count?</prompt>
+    <answer correct="true">count.update(n =&gt; n + 1)</answer>
+    <answer correct="false">count.value++</answer>
+    <answer correct="false">count.add(1)</answer>
+    <answer correct="false">count.push(1)</answer>
+    <explanation lang="he">update מקבלת את הערך הנוכחי ושומרת את מה שהפונקציה מחזירה. set מחליפה את הערך ישירות.</explanation>
+  </question>
+  <question id="prog_svelte_057" level="2">
+    <prompt lang="he">ב-SvelteKit, למה משמש +layout.svelte?</prompt>
+    <answer correct="false">להגדרת משתני ה-CSS של האפליקציה</answer>
+    <answer correct="false">לרשימת כל הנתיבים שיש באפליקציה</answer>
+    <answer correct="false">להגדרות הבנייה</answer>
+    <answer correct="true">לממשק משותף לדפים שבתיקייה שלו</answer>
+    <explanation lang="he">layout עוטף כל דף בתיקייה שלו ובתתי-התיקיות, למשל עם סרגל ניווט, ומרנדר את הדף עם {@render children()}.</explanation>
+  </question>
+  <question id="prog_svelte_058" level="2">
+    <prompt lang="he">איזה שם תיקייה יוצר נתיב כמו /blog/hello-world עם חלק דינמי?</prompt>
+    <answer correct="false">src/routes/blog/:slug</answer>
+    <answer correct="true">src/routes/blog/[slug]</answer>
+    <answer correct="false">src/routes/blog/{slug}</answer>
+    <answer correct="false">src/routes/blog/$slug</answer>
+    <explanation lang="he">סוגריים מרובעים מסמנים פרמטר. הערך מהכתובת זמין כ-params.slug בפונקציות load.</explanation>
+  </question>
+  <question id="prog_svelte_059" level="2">
+    <prompt lang="he">פונקציית load ב-+page.js מחזירה { posts }. איך +page.svelte מקבל את posts?</prompt>
+    <answer correct="true">let { data } = $props(), ואז data.posts</answer>
+    <answer correct="false">import { posts } from './+page.js'</answer>
+    <answer correct="false">קורא את window.posts</answer>
+    <answer correct="false">getContext('posts')</answer>
+    <explanation lang="he">מה ש-load מחזירה מועבר לדף כ-prop בשם data.</explanation>
+  </question>
+  <question id="prog_svelte_060" level="2">
+    <prompt lang="he">למה לשים פונקציית load ב-+page.server.js ולא ב-+page.js?</prompt>
+    <answer correct="true">רצה רק בשרת, כך שסודות נשארים מוגנים</answer>
+    <answer correct="false">רצה מהר יותר בדפדפן</answer>
+    <answer correct="false">זה הקובץ היחיד שיכול לשלוף נתונים</answer>
+    <answer correct="false">זה גורם לדף לעבור prerender</answer>
+    <explanation lang="he">load של השרת לא רצה בדפדפן אף פעם, ולכן היא יכולה לפנות למסד נתונים או לקרוא משתני סביבה פרטיים.</explanation>
+  </question>
+  <question id="prog_svelte_061" level="2">
+    <prompt lang="he">יש let user = $state({ name: 'Ada' }). האם user.name = 'Bo' מעדכן את הממשק?</prompt>
+    <answer correct="false">לא, אובייקטים אינם ריאקטיביים</answer>
+    <answer correct="false">לא, חייבים להציב ל-user מחדש</answer>
+    <answer correct="false">רק אם המשתנה user מוגדר עם const ולא עם let</answer>
+    <answer correct="true">כן, $state הופך אובייקטים לריאקטיביים לעומק</answer>
+    <explanation lang="he">$state עוטף אובייקטים ומערכים רגילים ב-proxy, ולכן שינוי של מאפיין מעדכן כל מה שקורא אותו.</explanation>
+  </question>
+  <question id="prog_svelte_062" level="2">
+    <prompt lang="he">יש let items = $state([]). מה עושה items.push('a')?</prompt>
+    <answer correct="false">כלום, עד שכותבים items = items</answer>
+    <answer correct="false">זורק שגיאה, מערכי $state מוקפאים</answer>
+    <answer correct="true">מעדכן את כל מה שקורא את items</answer>
+    <answer correct="false">מחליף את items במערך חדש</answer>
+    <explanation lang="he">ב-Svelte 5 המערך הוא proxy עמוק, ולכן מתודות כמו push גורמות לעדכון. ב-Svelte 4 היה צריך items = items.</explanation>
+  </question>
+  <question id="prog_svelte_063" level="2">
+    <prompt lang="he">איפה אפשר להשתמש ב-runes מחוץ לקומפוננטות .svelte?</prompt>
+    <answer correct="true">בקבצים .svelte.js ו-.svelte.ts</answer>
+    <answer correct="false">בכל קובץ .js</answer>
+    <answer correct="false">רק ב-svelte.config.js</answer>
+    <answer correct="false">בשום מקום, רק בתוך קומפוננטות .svelte</answer>
+    <explanation lang="he">קבצים בשם כמו counter.svelte.js עוברים דרך הקומפיילר, ולכן אפשר ליצור בהם state ריאקטיבי משותף.</explanation>
+  </question>
+  <question id="prog_svelte_064" level="2">
+    <prompt lang="he">מה עושה $inspect(count)?</prompt>
+    <answer correct="false">עוצר ב-debugger בכל רינדור</answer>
+    <answer correct="false">בודק את הטיפוס של count</answer>
+    <answer correct="true">מדפיס את count בכל שינוי, רק בפיתוח</answer>
+    <answer correct="false">שולח את count לשרת devtools מקומי של Svelte</answer>
+    <explanation lang="he">$inspect מדפיס את הערך בכל פעם שהוא משתנה בזמן פיתוח, והוא מוסר ב-build של production.</explanation>
+  </question>
+  <question id="prog_svelte_065" level="2">
+    <prompt lang="he">איזו פונקציה מ-'svelte' מריצה קוד רגע לפני שקומפוננטה מוסרת?</prompt>
+    <answer correct="true">onDestroy</answer>
+    <answer correct="false">onUnload</answer>
+    <answer correct="false">onExit</answer>
+    <answer correct="false">onRemove</answer>
+    <explanation lang="he">onDestroy שימושית לניקוי, למשל לביטול interval. אפשר גם להחזיר פונקציית ניקוי מ-onMount.</explanation>
+  </question>
+  <question id="prog_svelte_066" level="2">
+    <prompt lang="he">איך מאזינים ל-keydown על כל החלון מתוך קומפוננטה?</prompt>
+    <answer correct="false">&lt;window onkeydown={handle}&gt;</answer>
+    <answer correct="true">&lt;svelte:window onkeydown={handle} /&gt;</answer>
+    <answer correct="false">&lt;body onkeydown={handle}&gt;</answer>
+    <answer correct="false">onMount(handle, 'keydown')</answer>
+    <explanation lang="he">&lt;svelte:window&gt; מוסיף את המאזין כשהקומפוננטה עולה ומסיר אותו כשהיא מושמדת.</explanation>
+  </question>
+  <question id="prog_svelte_067" level="2">
+    <prompt lang="he">מה עושה {#key userId}...{/key} כש-userId משתנה?</prompt>
+    <answer correct="false">שומר את userId ב-local storage של הדפדפן</answer>
+    <answer correct="true">משמיד את התוכן שבפנים ויוצר אותו מחדש</answer>
+    <answer correct="false">ממיין את התוכן לפי userId</answer>
+    <answer correct="false">מסתיר את התוכן</answer>
+    <explanation lang="he">בלוק key בונה מחדש את כל מה שבתוכו, וכך מאפס את ה-state של הילדים ומריץ שוב מעברים (transitions).</explanation>
+  </question>
+  <question id="prog_svelte_068" level="2">
+    <prompt lang="he">איך משתמשים באפקט שונה לכניסה וליציאה של אלמנט?</prompt>
+    <answer correct="false">transition:fly|fade</answer>
+    <answer correct="false">animate:fly ו-animate:fade</answer>
+    <answer correct="false">transition:enter ו-transition:leave</answer>
+    <answer correct="true">in:fly ו-out:fade</answer>
+    <explanation lang="he">in: רץ רק כשהאלמנט נוסף, ו-out: רק כשהוא מוסר, ולכן לכל אחד יכול להיות אפקט משלו.</explanation>
+  </question>
+  <question id="prog_svelte_069" level="2">
+    <prompt lang="he">מה זה action, כמו ב-&lt;div use:tooltip&gt;?</prompt>
+    <answer correct="false">handler של שליחת טופס שמגיע מ-SvelteKit</answer>
+    <answer correct="false">אנימציית CSS מוכנה</answer>
+    <answer correct="false">store שעוקב אחרי לחיצות</answer>
+    <answer correct="true">פונקציה שמקבלת את האלמנט כשהוא עולה</answer>
+    <explanation lang="he">tooltip(node, param) רצה כשהאלמנט נוצר, ולכן היא יכולה לחבר לאותו צומת DOM מאזינים או ספריות.</explanation>
+  </question>
+  <question id="prog_svelte_070" level="2">
+    <prompt lang="he">איזו בעיה setContext ו-getContext פותרות?</prompt>
+    <answer correct="false">שמירת נתונים בין טעינות של הדף</answer>
+    <answer correct="false">שיתוף נתונים בין כל הלשוניות הפתוחות בדפדפן</answer>
+    <answer correct="true">העברת נתונים לצאצאים בלי props</answer>
+    <answer correct="false">שליפת נתונים מ-API</answer>
+    <explanation lang="he">קומפוננטה קוראת ל-setContext(key, value), וכל קומפוננטה שמתחתיה יכולה לקרוא את הערך עם getContext(key).</explanation>
+  </question>
+  <question id="prog_svelte_071" level="2">
+    <prompt lang="he">במעבר ל-Svelte 5, מה מחליף את $: doubled = count * 2?</prompt>
+    <answer correct="false">$effect(() =&gt; count * 2)</answer>
+    <answer correct="true">let doubled = $derived(count * 2);</answer>
+    <answer correct="false">let doubled = $state(count * 2);</answer>
+    <answer correct="false">export let doubled = count * 2;</answer>
+    <explanation lang="he">פקודת $: שמחשבת ערך הופכת ל-$derived. בלוקים של $: עם תופעות לוואי הופכים בדרך כלל ל-$effect.</explanation>
+  </question>
+  <question id="prog_svelte_072" level="2">
+    <prompt lang="he">במעבר ל-Svelte 5, מה מחליף את השורה export let title; מ-Svelte 4?</prompt>
+    <answer correct="false">let title = $state();</answer>
+    <answer correct="false">export const title = $props;</answer>
+    <answer correct="true">let { title } = $props();</answer>
+    <answer correct="false">import { title } from 'props';</answer>
+    <explanation lang="he">במצב runes כל ה-props מגיעים מקריאה אחת ל-$props(), ו-export let שם היא שגיאת קומפילציה.</explanation>
+  </question>
+  <question id="prog_svelte_073" level="2">
+    <prompt lang="he">ב-SvelteKit, איך &lt;form method="POST"&gt; שולח נתונים לשרת בלי נתיב API?</prompt>
+    <answer correct="false">דרך פונקציית load ב-+page.js</answer>
+    <answer correct="false">דרך hook ב-app.html</answer>
+    <answer correct="true">דרך actions שמיוצאים מ-+page.server.js</answer>
+    <answer correct="false">דרך משתנה $state</answer>
+    <explanation lang="he">form actions ב-+page.server.js מטפלים בבקשות POST מטפסים, והם עובדים גם בלי JavaScript בדפדפן.</explanation>
+  </question>
+  <question id="prog_svelte_074" level="2">
+    <prompt lang="he">איזה test runner ה-CLI של Svelte מתקין לבדיקות יחידה?</prompt>
+    <answer correct="false">Jasmine</answer>
+    <answer correct="false">Mocha</answer>
+    <answer correct="false">Karma</answer>
+    <answer correct="true">Vitest</answer>
+    <explanation lang="he">Vitest בנוי על Vite, ולכן הוא משתמש באותן הגדרות Svelte של הפרויקט. npx sv add vitest מתקין אותו.</explanation>
+  </question>
+  <question id="prog_svelte_075" level="2">
+    <prompt lang="he">מה מאפשר let { value = $bindable() } = $props()?</prompt>
+    <answer correct="false">אפשר לקרוא את value רק פעם אחת</answer>
+    <answer correct="false">value נשמר ב-local storage</answer>
+    <answer correct="true">ההורה יכול להשתמש עליו ב-bind:value</answer>
+    <answer correct="false">value הופך למשתנה גלובלי שמשותף לכל הדפים</answer>
+    <explanation lang="he">props זורמים כברירת מחדל מההורה לילד. $bindable מסמן prop שההורה יכול לקשור אליו, וכך שינויים בילד חוזרים להורה.</explanation>
+  </question>
+  <question id="prog_svelte_076" level="2">
+    <prompt lang="he">אחרי count = 5, למה לכתוב await tick() לפני שקוראים את ה-DOM?</prompt>
+    <answer correct="false">כדי להאט את האנימציה</answer>
+    <answer correct="false">כדי לחכות לבקשה הבאה שנשלחת לשרת</answer>
+    <answer correct="false">כדי להפעיל את הקומפוננטה מחדש</answer>
+    <answer correct="true">כדי לחכות שה-DOM יציג את השינוי</answer>
+    <explanation lang="he">שינויי state מוחלים על ה-DOM בקבוצה. tick() מחזירה Promise שמתממש כשהעדכונים הממתינים הסתיימו.</explanation>
+  </question>
+  <question id="prog_svelte_077" level="2">
+    <prompt lang="he">ב-SvelteKit, מה מוצג כשפונקציית load קוראת ל-error(404, 'Not found')?</prompt>
+    <answer correct="false">דף ריק</answer>
+    <answer correct="false">דף ה-404 הרגיל של הדפדפן</answer>
+    <answer correct="true">דף ה-+error.svelte הקרוב</answer>
+    <answer correct="false">דף הבית</answer>
+    <explanation lang="he">SvelteKit מרנדר את ה-+error.svelte הקרוב מעל הנתיב, והוא יכול לקרוא את הסטטוס ואת ההודעה מ-page.</explanation>
+  </question>
+  <question id="prog_svelte_078" level="2">
+    <prompt lang="he">מה עושה adapter ב-SvelteKit?</prompt>
+    <answer correct="false">ממיר קוד Svelte 4 ל-Svelte 5</answer>
+    <answer correct="false">מחבר את האפליקציה למסד נתונים</answer>
+    <answer correct="false">מתרגם את כל הטקסטים של האפליקציה לשפות אחרות</answer>
+    <answer correct="true">מכין את ה-build לפלטפורמת פריסה מסוימת</answer>
+    <explanation lang="he">adapters כמו adapter-node, adapter-static או adapter-vercel הופכים את ה-build למה שכל פלטפורמה מצפה לו.</explanation>
+  </question>
+  <question id="prog_svelte_079" level="2">
+    <prompt lang="he">יש let s = '&lt;b&gt;hi&lt;/b&gt;'. מה {s} מציג בדף?</prompt>
+    <answer correct="true">את הטקסט &lt;b&gt;hi&lt;/b&gt;, כולל התגיות</answer>
+    <answer correct="false">את hi בכתב מודגש</answer>
+    <answer correct="false">כלום, כי Svelte מסיר את כל התגיות</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">ביטויי טקסט עוברים escaping, ולכן התגיות מוצגות כטקסט. רק {@html s} ירנדר אותן כ-HTML.</explanation>
+  </question>
+  <question id="prog_svelte_080" level="2">
+    <prompt lang="he">בקומפוננטה במצב runes יש let count = 0 וכפתור שמריץ count++. למה הממשק לא מתעדכן?</prompt>
+    <answer correct="false">כפתורים לא יכולים לשנות משתנים</answer>
+    <answer correct="false">צריך לכתוב count += 1 במקום count++</answer>
+    <answer correct="false">לאלמנט הכפתור חסר bind:count</answer>
+    <answer correct="true">צריך להגדיר את count עם $state(0)</answer>
+    <explanation lang="he">במצב runes רק $state ריאקטיבי. ב-Svelte 4 משתני let רגילים היו ריאקטיביים אוטומטית, אבל כבר לא.</explanation>
+  </question>
+  <question id="prog_svelte_081" level="3">
+    <prompt lang="he">במה $state.raw(list) שונה מ-$state(list)?</prompt>
+    <answer correct="false">אפשר רק לקרוא אותו</answer>
+    <answer correct="true">הוא לא עטוף ב-proxy, ומעדכנים בהצבה מחדש</answer>
+    <answer correct="false">הוא מדלג על רינדור בשרת</answer>
+    <answer correct="false">הוא שומר את הערך ב-local storage</answer>
+    <explanation lang="he">שינויים כמו list.push() לא גורמים לעדכון ב-state גולמי. הוא מתאים לנתונים גדולים שמחליפים, כי אין בו עלות של proxy.</explanation>
+  </question>
+  <question id="prog_svelte_082" level="3">
+    <prompt lang="he">מתי משתמשים ב-$derived.by במקום $derived?</prompt>
+    <answer correct="true">כשהחישוב צריך כמה פקודות</answer>
+    <answer correct="false">כשהערך אסינכרוני</answer>
+    <answer correct="false">כשהערך הוא מחרוזת</answer>
+    <answer correct="false">כשהערך צריך להיות גלובלי בכל האפליקציה</answer>
+    <explanation lang="he">$derived.by(() =&gt; { ...; return total; }) מקבל פונקציה, ללוגיקה שלא נכנסת בביטוי אחד.</explanation>
+  </question>
+  <question id="prog_svelte_083" level="3">
+    <prompt lang="he">האם $effect רץ כש-SvelteKit מרנדר דף בשרת?</prompt>
+    <answer correct="false">כן, לפני שה-HTML נשלח לדפדפן</answer>
+    <answer correct="false">כן, אבל רק פעם אחת</answer>
+    <answer correct="true">לא, effects רצים רק בדפדפן</answer>
+    <answer correct="false">רק $effect.pre רץ שם</answer>
+    <explanation lang="he">effects רצים אחרי העלייה בדפדפן, ולכן בטוח להשתמש בתוכם ב-window או ב-document.</explanation>
+  </question>
+  <question id="prog_svelte_084" level="3">
+    <prompt lang="he">למה משמש $effect.pre?</prompt>
+    <answer correct="false">להרצת קוד לפני שהקומפוננטה נוצרת</answer>
+    <answer correct="true">להרצת קוד לפני שה-DOM מתעדכן</answer>
+    <answer correct="false">לטעינה מוקדמת של תמונות</answer>
+    <answer correct="false">להרצת קוד רק בשרת</answer>
+    <explanation lang="he">$effect.pre רץ לפני עדכוני DOM, למשל כדי למדוד את מיקום הגלילה לפני שהודעות צ'אט חדשות נוספות.</explanation>
+  </question>
+  <question id="prog_svelte_085" level="3">
+    <prompt lang="he">class היא מילה שמורה. איך קוראים prop בשם class לתוך משתנה?</prompt>
+    <answer correct="false">let { class } = $props();</answer>
+    <answer correct="false">let klass = $props.class;</answer>
+    <answer correct="false">let { 'class' } = $props();</answer>
+    <answer correct="true">let { class: klass } = $props();</answer>
+    <explanation lang="he">destructuring מאפשר לשנות שם, ולכן let { class: klass } = $props() שומר את ה-prop בשם class במשתנה klass.</explanation>
+  </question>
+  <question id="prog_svelte_086" level="3">
+    <prompt lang="he">let a = $state({ n: 1 }); let b = a; b.n = 2; מה הערך של a.n?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">נזרקת שגיאה</answer>
+    <explanation lang="he">b מצביע לאותו proxy של state כמו a, ולכן שינוי של b.n משנה גם את a.n.</explanation>
+  </question>
+  <question id="prog_svelte_087" level="3">
+    <prompt lang="he">let s = $state({ count: 1 }); let { count } = s; s.count = 5; מה הערך של count עכשיו?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">proxy</answer>
+    <answer correct="true">1</answer>
+    <explanation lang="he">destructuring מעתיק את הערך באותו רגע. כדי להישאר ריאקטיביים, קוראים את s.count במקום שבו צריך אותו.</explanation>
+  </question>
+  <question id="prog_svelte_088" level="3">
+    <prompt lang="he">למה שינויים ב-Map שבתוך $state(new Map()) לא מעדכנים את הממשק?</prompt>
+    <answer correct="false">אסור להשתמש ב-Map בתוך קומפוננטות של Svelte</answer>
+    <answer correct="true">$state עוטף רק אובייקטים ומערכים רגילים</answer>
+    <answer correct="false">Map צריך את הדירקטיבה bind:</answer>
+    <answer correct="false">Map מתעדכן רק אחרי רענון</answer>
+    <explanation lang="he">מופעים של מחלקות כמו Map נשארים כמו שהם. בשביל Map ריאקטיבי משתמשים ב-SvelteMap מ-svelte/reactivity.</explanation>
+  </question>
+  <question id="prog_svelte_089" level="3">
+    <prompt lang="he">איך הופכים שדה במחלקה לריאקטיבי ב-Svelte 5?</prompt>
+    <answer correct="false">מסמנים את המחלקה ב-decorator בשם @reactive</answer>
+    <answer correct="true">מגדירים אותו כ-count = $state(0)</answer>
+    <answer correct="false">עוטפים את המופע ב-$state()</answer>
+    <answer correct="false">יורשים מ-SvelteComponent</answer>
+    <explanation lang="he">אפשר להשתמש ב-$state בשדות של מחלקה, למשל class Todo { done = $state(false) }. הקומפיילר הופך אותו ל-getter ו-setter.</explanation>
+  </question>
+  <question id="prog_svelte_090" level="3">
+    <prompt lang="he">למה onclick={counter.inc} לא מעדכן כלום כש-inc משתמשת ב-this.count++?</prompt>
+    <answer correct="false">מתודות לא יכולות לשנות $state</answer>
+    <answer correct="false">Svelte קורא ל-handlers פעמיים</answer>
+    <answer correct="true">this הוא הכפתור ולא counter</answer>
+    <answer correct="false">inc חייבת להיות async</answer>
+    <explanation lang="he">העברת המתודה מנתקת אותה מהאובייקט, ו-this הופך לאלמנט. כותבים onclick={() =&gt; counter.inc()}.</explanation>
+  </question>
+  <question id="prog_svelte_091" level="3">
+    <prompt lang="he">למה להעביר ל-structuredClone או לספרייה חיצונית את $state.snapshot(form) ולא את form?</prompt>
+    <answer correct="true">הוא נותן עותק רגיל במקום proxy</answer>
+    <answer correct="false">הוא הופך את העותק לריאקטיבי</answer>
+    <answer correct="false">הוא שומר את הערך בשרת</answer>
+    <answer correct="false">הוא מקפיא לעומק את אובייקט ה-state המקורי</answer>
+    <explanation lang="he">יש APIs שלא מתמודדים עם proxy, ו-structuredClone זורק עליו שגיאה. snapshot מחזיר עותק רגיל ולא ריאקטיבי.</explanation>
+  </question>
+  <question id="prog_svelte_092" level="3">
+    <prompt lang="he">{#each} בלי מפתח של שדות טקסט מאבד את הקשר לטקסט שהוקלד כשפריט מוסר. למה?</prompt>
+    <answer correct="true">צומתי DOM נשמרים לפי מיקום ולא לפי פריט</answer>
+    <answer correct="false">השדות נוצרים מחדש בכל שינוי</answer>
+    <answer correct="false">Svelte ממיין את המערך אוטומטית</answer>
+    <answer correct="false">הטקסט שהוקלד נשמר במערך</answer>
+    <explanation lang="he">בלי מפתח, Svelte מעדכן את האלמנטים לפי אינדקס ומסיר את האחרון. מפתח כמו (item.id) שומר כל אלמנט עם הפריט שלו.</explanation>
+  </question>
+  <question id="prog_svelte_093" level="3">
+    <prompt lang="he">מה קורה ל-{#snippet header()}...{/snippet} שנכתב ישירות בתוך &lt;Table&gt;...&lt;/Table&gt;?</prompt>
+    <answer correct="false">הוא מרונדר מיד באותו מקום</answer>
+    <answer correct="false">מתעלמים ממנו</answer>
+    <answer correct="false">הוא גורם לשגיאת קומפילציה</answer>
+    <answer correct="true">הוא מועבר ל-Table כ-prop בשם header</answer>
+    <explanation lang="he">snippets שמוגדרים ישירות בתוך תגיות של קומפוננטה הופכים ל-props שלה, והיא מרנדרת אותם עם {@render header()}.</explanation>
+  </question>
+  <question id="prog_svelte_094" level="3">
+    <prompt lang="he">Card יכולה לשמש עם תוכן או בלעדיו. איך היא צריכה לרנדר את children בבטחה?</prompt>
+    <answer correct="false">{@render children}</answer>
+    <answer correct="false">{#if children}{children}{/if}</answer>
+    <answer correct="true">{@render children?.()}</answer>
+    <answer correct="false">{@html children()}</answer>
+    <explanation lang="he">children הוא undefined כשלא מעבירים תוכן, ולכן ?. מדלג על הקריאה. גם {#if children} עם {@render children()} עובד.</explanation>
+  </question>
+  <question id="prog_svelte_095" level="3">
+    <prompt lang="he">ב-Svelte 5, מה מחליף named slots מ-Svelte 4 כמו &lt;slot name="footer" /&gt;?</prompt>
+    <answer correct="true">props מסוג snippet, כמו {@render footer()}</answer>
+    <answer correct="false">קומפוננטות בשם Footer.slot.svelte</answer>
+    <answer correct="false">הדירקטיבה footer:slot</answer>
+    <answer correct="false">ערכי context שנקבעים עם setContext('footer')</answer>
+    <explanation lang="he">ההורה מעביר snippet בשם footer כ-prop, והילד מרנדר אותו עם {@render footer?.()}.</explanation>
+  </question>
+  <question id="prog_svelte_096" level="3">
+    <prompt lang="he">ב-Svelte 5, איך מטפלים בלחיצה בשלב ה-capture?</prompt>
+    <answer correct="false">onclick|capture={handle}</answer>
+    <answer correct="true">onclickcapture={handle}</answer>
+    <answer correct="false">oncapture:click={handle}</answer>
+    <answer correct="false">capture:onclick={handle}</answer>
+    <explanation lang="he">הוספת capture לסוף שם מאפיין האירוע רושמת את המאזין לשלב ה-capture.</explanation>
+  </question>
+  <question id="prog_svelte_097" level="3">
+    <prompt lang="he">למה &lt;button onClick={save}&gt; לא מריץ את save בלחיצה?</prompt>
+    <answer correct="true">מאפייני אירועים רגישים לאותיות גדולות וקטנות</answer>
+    <answer correct="false">כפתורים צריכים type="button"</answer>
+    <answer correct="false">save חייבת להיות פונקציית חץ</answer>
+    <answer correct="false">Svelte תומך רק ב-on:click</answer>
+    <explanation lang="he">onclick מאזין ל-click, ואילו onClick מאזין לאירוע בשם Click, שהדפדפן אף פעם לא שולח.</explanation>
+  </question>
+  <question id="prog_svelte_098" level="3">
+    <prompt lang="he">איזה טיפוס מקבל age מ-&lt;input type="number" bind:value={age}&gt; אחרי הקלדת 42?</prompt>
+    <answer correct="false">המחרוזת "42"</answer>
+    <answer correct="false">מערך</answer>
+    <answer correct="true">המספר 42</answer>
+    <answer correct="false">BigInt</answer>
+    <explanation lang="he">בשדות מסוג number ו-range, bind:value ממיר את הטקסט למספר בשבילנו.</explanation>
+  </question>
+  <question id="prog_svelte_099" level="3">
+    <prompt lang="he">יש כמה תיבות סימון עם אותו bind:group={toppings}. מה זה toppings?</prompt>
+    <answer correct="false">הערך האחרון שסומן</answer>
+    <answer correct="false">מספר התיבות שמסומנות</answer>
+    <answer correct="true">מערך של הערכים המסומנים</answer>
+    <answer correct="false">אובייקט של ערכים בוליאניים</answer>
+    <explanation lang="he">בתיבות סימון, bind:group אוסף למערך את ה-value של כל תיבה מסומנת.</explanation>
+  </question>
+  <question id="prog_svelte_100" level="3">
+    <prompt lang="he">מתי רצה פונקציית start של readable(0, start)?</prompt>
+    <answer correct="true">כשה-store מקבל את המנוי הראשון</answer>
+    <answer correct="false">מיד, כש-readable() יוצר את ה-store</answer>
+    <answer correct="false">בכל קריאה של הערך</answer>
+    <answer correct="false">כשהדף נטען</answer>
+    <explanation lang="he">start רצה כשמגיע המנוי הראשון, והפונקציה שהיא מחזירה רצה כשהמנוי האחרון מבטל את ההרשמה.</explanation>
+  </question>
+  <question id="prog_svelte_101" level="3">
+    <prompt lang="he">מה יוצר derived(price, $p =&gt; $p * 1.17)?</prompt>
+    <answer correct="false">עותק writable של price שאפשר לשנות</answer>
+    <answer correct="true">store שהערך שלו עוקב אחרי price</answer>
+    <answer correct="false">צילום חד-פעמי של price</answer>
+    <answer correct="false">rune מסוג $derived</answer>
+    <explanation lang="he">derived בונה store לקריאה בלבד מ-stores אחרים, ומחשב אותו מחדש בכל פעם שהם משתנים.</explanation>
+  </question>
+  <question id="prog_svelte_102" level="3">
+    <prompt lang="he">בקובץ .js רגיל, איך קוראים פעם אחת את הערך הנוכחי של store?</prompt>
+    <answer correct="false">$store</answer>
+    <answer correct="false">store.value</answer>
+    <answer correct="true">get(store) מ-'svelte/store'</answer>
+    <answer correct="false">store.current()</answer>
+    <explanation lang="he">get נרשמת, קוראת את הערך ומבטלת את ההרשמה מיד. התחביר $store עובד רק בקומפוננטות.</explanation>
+  </question>
+  <question id="prog_svelte_103" level="3">
+    <prompt lang="he">ב-let { label, ...rest } = $props(), מה זה rest?</prompt>
+    <answer correct="true">כל שאר ה-props שהועברו</answer>
+    <answer correct="false">ה-props שההורה לא קבע</answer>
+    <answer correct="false">עותק של label</answer>
+    <answer correct="false">ה-props של קומפוננטות הילד</answer>
+    <explanation lang="he">rest אוסף את כל ה-props חוץ מ-label, וכך &lt;button {...rest}&gt; יכול להעביר הלאה מאפיינים כמו disabled או onclick.</explanation>
+  </question>
+  <question id="prog_svelte_104" level="3">
+    <prompt lang="he">ב-Svelte 5, מה מחליף בדרך כלל writable store שמשותף להרבה קומפוננטות?</prompt>
+    <answer correct="true">אובייקט $state במודול .svelte.js</answer>
+    <answer correct="false">משתנה גלובלי על window</answer>
+    <answer correct="false">$derived בכל קומפוננטה</answer>
+    <answer correct="false">cookie בדפדפן שנקרא מחדש בכל רינדור</answer>
+    <explanation lang="he">למשל export const cart = $state({ items: [] }) בקובץ cart.svelte.js. כל מי שמייבא קורא את אותו אובייקט ריאקטיבי.</explanation>
+  </question>
+  <question id="prog_svelte_105" level="3">
+    <prompt lang="he">למה קריאה ל-setContext בתוך handler של לחיצה זורקת שגיאה?</prompt>
+    <answer correct="false">context עובד רק ב-SvelteKit</answer>
+    <answer correct="true">צריך לקרוא לה בזמן האתחול של הקומפוננטה</answer>
+    <answer correct="false">המפתחות חייבים להיות symbols</answer>
+    <answer correct="false">handlers לא יכולים לקרוא לפונקציות מיובאות</answer>
+    <explanation lang="he">setContext ו-getContext חייבות לרוץ באופן סינכרוני ברמה העליונה של הסקריפט, כשהקומפוננטה נוצרת.</explanation>
+  </question>
+  <question id="prog_svelte_106" level="3">
+    <prompt lang="he">setContext('theme', theme) מעביר מחרוזת $state. כש-theme משתנה, מה רואים הילדים?</prompt>
+    <answer correct="false">את הערך החדש מיד</answer>
+    <answer correct="false">שגיאה</answer>
+    <answer correct="true">את הערך הישן, כי ערך פרימיטיבי מועתק</answer>
+    <answer correct="false">undefined</answer>
+    <explanation lang="he">ה-context שומר את הערך של אותו רגע. כדי לשתף עדכונים מעבירים אובייקט $state או פונקציית getter.</explanation>
+  </question>
+  <question id="prog_svelte_107" level="3">
+    <prompt lang="he">onMount(async () =&gt; { ...; return () =&gt; stop(); }). האם stop רצה כשהקומפוננטה מושמדת?</prompt>
+    <answer correct="false">כן, תמיד</answer>
+    <answer correct="true">לא, פונקציה async מחזירה Promise</answer>
+    <answer correct="false">רק בשרת</answer>
+    <answer correct="false">כן, מיד אחרי שהפונקציה האסינכרונית מסתיימת</answer>
+    <explanation lang="he">onMount משתמשת בפונקציה המוחזרת לניקוי רק אם היא מוחזרת באופן סינכרוני. פונקציה async מחזירה Promise.</explanation>
+  </question>
+  <question id="prog_svelte_108" level="3">
+    <prompt lang="he">let el; עם &lt;div bind:this={el}&gt;. מה הערך של el כשה-&lt;script&gt; רץ בפעם הראשונה?</prompt>
+    <answer correct="false">אלמנט ה-&lt;div&gt;</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">אובייקט ריק</answer>
+    <answer correct="true">undefined</answer>
+    <explanation lang="he">האלמנט עדיין לא קיים. el מקבל ערך אחרי העלייה, ולכן משתמשים בו ב-onMount, ב-$effect או ב-handlers.</explanation>
+  </question>
+  <question id="prog_svelte_109" level="3">
+    <prompt lang="he">מה עושה &lt;svelte:boundary&gt; עם snippet בשם failed?</prompt>
+    <answer correct="false">מנסה שוב בקשות fetch שנכשלו עד שהן מצליחות</answer>
+    <answer correct="false">מאמת שדות של טופס</answer>
+    <answer correct="true">מציג ממשק חלופי כשהתוכן שלו זורק שגיאה</answer>
+    <answer correct="false">מגביל CSS לילדים שלו</answer>
+    <explanation lang="he">הוא תופס שגיאות שנזרקות ברינדור או בהרצת effects בתוכו, וה-snippet בשם failed מקבל את error ואת reset.</explanation>
+  </question>
+  <question id="prog_svelte_110" level="3">
+    <prompt lang="he">איך מרנדרים תגית שהשם שלה נמצא במשתנה, כמו h1 או h2?</prompt>
+    <answer correct="true">&lt;svelte:element this={tag}&gt;</answer>
+    <answer correct="false">&lt;{tag}&gt;</answer>
+    <answer correct="false">&lt;tag is={tag}&gt;</answer>
+    <answer correct="false">{@html `&lt;${tag}&gt;`}</answer>
+    <explanation lang="he">&lt;svelte:element this={tag}&gt; יוצר את האלמנט ששמו ב-tag, ומחליף אותו כש-tag משתנה.</explanation>
+  </question>
+  <question id="prog_svelte_111" level="3">
+    <prompt lang="he">איך דואגים שהמשתנה y יהיה תמיד שווה למיקום הגלילה האנכי של הדף?</prompt>
+    <answer correct="false">$effect(() =&gt; y = scrollY)</answer>
+    <answer correct="false">onMount(() =&gt; y = window.scrollY)</answer>
+    <answer correct="true">&lt;svelte:window bind:scrollY={y} /&gt;</answer>
+    <answer correct="false">let y = $state(window.scrollY)</answer>
+    <explanation lang="he">&lt;svelte:window&gt; תומך ב-bindings כמו scrollY, innerWidth ו-online, שמתעדכנים כשהחלון משתנה.</explanation>
+  </question>
+  <question id="prog_svelte_112" level="3">
+    <prompt lang="he">במה transition:fly שונה משימוש ב-in:fly וב-out:fly?</prompt>
+    <answer correct="true">הוא מתהפך בצורה חלקה אם קוטעים אותו</answer>
+    <answer correct="false">הוא רץ רק פעם אחת, ברינדור הראשון של הדף</answer>
+    <answer correct="false">הוא רץ גם בשרת</answer>
+    <answer correct="false">הוא צריך {#each} עם מפתח</answer>
+    <explanation lang="he">transition: הוא דו-כיווני: אם מחליפים את מצב האלמנט באמצע, אותו מעבר מתהפך. in: ו-out: רצים בנפרד.</explanation>
+  </question>
+  <question id="prog_svelte_113" level="3">
+    <prompt lang="he">action משמש כ-use:tooltip={text} ומחזיר { update, destroy }. מה Svelte קורא כש-text משתנה?</prompt>
+    <answer correct="true">update(newText)</answer>
+    <answer correct="false">את ה-action שוב מההתחלה</answer>
+    <answer correct="false">את destroy, ואחר כך כלום</answer>
+    <answer correct="false">כלום, actions מתעלמים משינויים</answer>
+    <explanation lang="he">action רץ פעם אחת. אם הוא החזיר אובייקט עם update, Svelte קורא לו עם הפרמטר החדש, ול-destroy כשהאלמנט מוסר.</explanation>
+  </question>
+  <question id="prog_svelte_114" level="3">
+    <prompt lang="he">איפה רצה פונקציית load שב-+page.js?</prompt>
+    <answer correct="false">רק בדפדפן</answer>
+    <answer correct="true">קודם בשרת, ואחר כך גם בדפדפן</answer>
+    <answer correct="false">רק בשרת</answer>
+    <answer correct="false">רק בזמן הבנייה</answer>
+    <explanation lang="he">load אוניברסלית רצה ב-SSR, שוב בזמן hydration, ובדפדפן בניווטים הבאים.</explanation>
+  </question>
+  <question id="prog_svelte_115" level="3">
+    <prompt lang="he">ב-SvelteKit 2, לאן מפנה ייבוא מ-'$lib/utils'?</prompt>
+    <answer correct="true">src/lib/utils</answer>
+    <answer correct="false">node_modules/lib/utils</answer>
+    <answer correct="false">static/lib/utils</answer>
+    <answer correct="false">לסביבת הריצה של SvelteKit</answer>
+    <explanation lang="he">$lib הוא כינוי מובנה ל-src/lib, וכך אפשר לייבא קוד משותף בלי נתיבים יחסיים ארוכים.</explanation>
+  </question>
+  <question id="prog_svelte_116" level="3">
+    <prompt lang="he">ב-SvelteKit 2, איך מעבירים משתמשים מפונקציית load לכתובת /login?</prompt>
+    <answer correct="false">return { redirect: '/login' }</answer>
+    <answer correct="true">redirect(303, '/login')</answer>
+    <answer correct="false">window.location = '/login'</answer>
+    <answer correct="false">goto('/login') בשרת</answer>
+    <explanation lang="he">redirect מ-@sveltejs/kit זורקת אובייקט מיוחד, ולכן השורה שאחריה לא רצה. אין צורך במילה throw.</explanation>
+  </question>
+  <question id="prog_svelte_117" level="3">
+    <prompt lang="he">ב-form action, מה עושה return fail(400, { email, missing: true })?</prompt>
+    <answer correct="false">מפנה לדף שגיאה</answer>
+    <answer correct="false">זורק שגיאה לא צפויה</answer>
+    <answer correct="true">מחזיר 400 ומעביר את הנתונים ל-prop בשם form</answer>
+    <answer correct="false">רושם את השגיאה רק בשרת</answer>
+    <explanation lang="he">fail מחזיר סטטוס עם נתונים. הדף מקבל אותם כ-form, וכך הוא יכול להציג שגיאות ולשמור את מה שהוקלד.</explanation>
+  </question>
+  <question id="prog_svelte_118" level="3">
+    <prompt lang="he">איזה קובץ ב-SvelteKit יוצר נקודת קצה של API שעונה לבקשות GET ב-JSON?</prompt>
+    <answer correct="false">+page.svelte שמייצא פונקציה בשם get</answer>
+    <answer correct="false">+layout.js עם אפשרות api</answer>
+    <answer correct="false">api.json בתיקייה static</answer>
+    <answer correct="true">+server.js שמייצא פונקציה GET</answer>
+    <explanation lang="he">+server.js מייצא פונקציות בשמות של שיטות HTTP, כמו GET או POST, שמחזירות Response.</explanation>
+  </question>
+  <question id="prog_svelte_119" level="3">
+    <prompt lang="he">מה עושה תיקיית נתיב בשם (admin) ב-SvelteKit?</prompt>
+    <answer correct="false">דורשת התחברות לנתיב</answer>
+    <answer correct="false">מוסיפה /admin לכתובת</answer>
+    <answer correct="true">מקבצת נתיבים בלי להוסיף לכתובת</answer>
+    <answer correct="false">מסתירה את התיקייה מה-build של production</answer>
+    <explanation lang="he">סוגריים יוצרים קבוצת layout: הנתיבים שבתוכה יכולים לשתף +layout.svelte, ושם התיקייה לא מופיע בכתובת.</explanation>
+  </question>
+  <question id="prog_svelte_120" level="3">
+    <prompt lang="he">איזו תיקיית נתיב מתאימה ל-/docs/a, ל-/docs/a/b ול-/docs/a/b/c?</prompt>
+    <answer correct="false">src/routes/docs/[slug]</answer>
+    <answer correct="false">src/routes/docs/*</answer>
+    <answer correct="false">src/routes/docs/[[slug]]</answer>
+    <answer correct="true">src/routes/docs/[...path]</answer>
+    <explanation lang="he">פרמטר rest כמו [...path] מתאים לכל מספר של מקטעים, ו-params.path מכיל אותם, למשל 'a/b/c'.</explanation>
+  </question>
+  <question id="prog_svelte_121" level="4">
+    <prompt lang="he">מה עושה הוספה של use:enhance מ-$app/forms ל-&lt;form&gt; של form action?</prompt>
+    <answer correct="false">מאמתת קודם את כל השדות בדפדפן לפני השליחה</answer>
+    <answer correct="false">מצפינה את נתוני הטופס</answer>
+    <answer correct="false">מאפשרת לטופס לעבוד בלי שרת</answer>
+    <answer correct="true">שולחת עם fetch, בלי טעינה מלאה של הדף</answer>
+    <explanation lang="he">enhance הוא שיפור הדרגתי: בלי JavaScript הטופס עדיין נשלח כרגיל, ועם JavaScript הדף מתעדכן במקום.</explanation>
+  </question>
+  <question id="prog_svelte_122" level="4">
+    <prompt lang="he">+page.server.js מייצא actions = { login, register }. איך טופס קורא ל-register?</prompt>
+    <answer correct="false">&lt;form method="POST" name="register"&gt;</answer>
+    <answer correct="true">&lt;form method="POST" action="?/register"&gt;</answer>
+    <answer correct="false">&lt;form method="GET" action="/register"&gt;</answer>
+    <answer correct="false">&lt;form use:register&gt;</answer>
+    <explanation lang="he">בוחרים action בעל שם עם query string שמתחיל ב-/, כמו ?/register. גם כפתור יכול לבחור action עם formaction.</explanation>
+  </question>
+  <question id="prog_svelte_123" level="4">
+    <prompt lang="he">ב-hooks.server.js, למה משתמשים בדרך כלל בפונקציה handle?</prompt>
+    <answer correct="false">להגדרת כל נתיבי הדפים והניווט של האפליקציה</answer>
+    <answer correct="false">לעיצוב דפי שגיאה</answer>
+    <answer correct="false">לקימפול קומפוננטות</answer>
+    <answer correct="true">להרצת קוד בכל בקשה, למשל אימות משתמשים</answer>
+    <explanation lang="he">handle({ event, resolve }) עוטפת כל בקשה. היא יכולה לקרוא cookie של session, לקבוע event.locals.user ולקרוא ל-resolve(event).</explanation>
+  </question>
+  <question id="prog_svelte_124" level="4">
+    <prompt lang="he">מה עושה export const prerender = true ב-+page.js?</prompt>
+    <answer correct="false">טוען את הדף לפני שלוחצים על קישור אליו</answer>
+    <answer correct="false">מרנדר את הדף רק בדפדפן</answer>
+    <answer correct="false">שומר את הדף ב-local storage</answer>
+    <answer correct="true">בונה את הדף ל-HTML סטטי בזמן הבנייה</answer>
+    <explanation lang="he">דפים שעוברים prerender נוצרים פעם אחת בזמן הבנייה ומוגשים כקבצים. זה מתאים לתוכן שזהה לכל המשתמשים.</explanation>
+  </question>
+  <question id="prog_svelte_125" level="4">
+    <prompt lang="he">מה קורה כשבדף יש export const ssr = false?</prompt>
+    <answer correct="true">הדף מרונדר רק בדפדפן</answer>
+    <answer correct="false">לא נשלח לדף JavaScript</answer>
+    <answer correct="false">הדף נבנה כ-HTML סטטי בזמן הבנייה</answer>
+    <answer correct="false">הדף נשמר ב-CDN</answer>
+    <explanation lang="he">בלי SSR, השרת שולח מעטפת ריקה והדף מרונדר בצד הלקוח. זה שימושי לקוד שצריך APIs של הדפדפן.</explanation>
+  </question>
+  <question id="prog_svelte_126" level="4">
+    <prompt lang="he">$effect(async () =&gt; { await load(); console.log(count); }). האם שינוי של count מריץ אותו שוב?</prompt>
+    <answer correct="false">כן, כל קריאה ב-effect נרשמת כתלות</answer>
+    <answer correct="false">כן, אבל רק פעם אחת</answer>
+    <answer correct="true">לא, קריאות אחרי await לא נרשמות כתלות</answer>
+    <answer correct="false">לא, effects אסינכרוניים אף פעם לא רצים</answer>
+    <explanation lang="he">רק ערכים שנקראים באופן סינכרוני הופכים לתלויות. קוראים את count לפני ה-await אם ה-effect צריך להיות תלוי בו.</explanation>
+  </question>
+  <question id="prog_svelte_127" level="4">
+    <prompt lang="he">מה קורה עם $effect(() =&gt; { count = count + 1; })?</prompt>
+    <answer correct="false">count עולה ב-1 פעם אחת</answer>
+    <answer correct="true">Svelte עוצר אותו עם שגיאת עומק עדכונים</answer>
+    <answer correct="false">כלום, כי effects לא יכולים לכתוב ל-state</answer>
+    <answer correct="false">count מתאפס ל-0</answer>
+    <explanation lang="he">ה-effect קורא וכותב את count, ולכן כל הרצה מתזמנת הרצה נוספת. Svelte עוצר את הלולאה עם effect_update_depth_exceeded.</explanation>
+  </question>
+  <question id="prog_svelte_128" level="4">
+    <prompt lang="he">בתוך effect, איך קוראים את b בלי להפוך אותו לתלות?</prompt>
+    <answer correct="false">$state.raw(b)</answer>
+    <answer correct="true">untrack(() =&gt; b)</answer>
+    <answer correct="false">$derived(b)</answer>
+    <answer correct="false">b.peek()</answer>
+    <explanation lang="he">untrack מ-'svelte' מריצה את הפונקציה בלי לרשום תלויות, ולכן שינויים ב-b לא יריצו את ה-effect שוב.</explanation>
+  </question>
+  <question id="prog_svelte_129" level="4">
+    <prompt lang="he">למה להשתמש ב-$effect.root מחוץ לאתחול של קומפוננטה?</prompt>
+    <answer correct="false">כדי להריץ effects בשרת</answer>
+    <answer correct="false">כדי ש-effect ירוץ ממש לפני עדכון ה-DOM</answer>
+    <answer correct="true">כדי ליצור effects שמנקים ידנית</answer>
+    <answer correct="false">כדי לשתף effect אחד בין קומפוננטות</answer>
+    <explanation lang="he">$effect.root יוצר תחום שלא קשור לקומפוננטה, ומחזיר פונקציה שמשמידה את ה-effects שבו.</explanation>
+  </question>
+  <question id="prog_svelte_130" level="4">
+    <prompt lang="he">count משתנה שלוש פעמים, ואף אחד לא קורא $derived שמבוסס עליו. כמה פעמים ה-derived מחושב?</prompt>
+    <answer correct="true">אף פעם, עד שמישהו קורא אותו</answer>
+    <answer correct="false">שלוש פעמים</answer>
+    <answer correct="false">פעם אחת, בסוף כל batch של עדכונים</answer>
+    <answer correct="false">פעם אחת בכל frame</answer>
+    <explanation lang="he">Svelte משתמש בריאקטיביות push-pull: התלויים מסומנים כלא מעודכנים, אבל derived מחושב מחדש רק כשקוראים אותו.</explanation>
+  </question>
+  <question id="prog_svelte_131" level="4">
+    <prompt lang="he">let odd = $derived(n % 2). n משתנה מ-1 ל-3. האם effects שקוראים רק את odd רצים שוב?</prompt>
+    <answer correct="false">כן, n השתנה</answer>
+    <answer correct="false">כן, deriveds תמיד מודיעים כשהם מחושבים מחדש</answer>
+    <answer correct="false">רק במצב פיתוח</answer>
+    <answer correct="true">לא, odd עדיין 1, כך שדבר לא השתנה</answer>
+    <explanation lang="he">כשהערך החדש של derived זהה לקודם, Svelte מדלג על העדכונים שתלויים בו.</explanation>
+  </question>
+  <question id="prog_svelte_132" level="4">
+    <prompt lang="he">מאז Svelte 5.25, מה קורה כשמציבים ערך ל-let total = $derived(a + b)?</prompt>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">a ו-b מתעדכנים בהתאם</answer>
+    <answer correct="false">מתעלמים מהערך</answer>
+    <answer correct="true">הוא שומר את הערך החדש עד ש-a או b משתנים</answer>
+    <explanation lang="he">אפשר לדרוס deriveds, למשל בממשק אופטימי. השינוי הבא באחת התלויות מחשב את הערך מחדש.</explanation>
+  </question>
+  <question id="prog_svelte_133" level="4">
+    <prompt lang="he">מה עושה bind:value={() =&gt; text, (v) =&gt; text = v.trim()}?</prompt>
+    <answer correct="false">מקשר שני שדות למשתנה אחד</answer>
+    <answer correct="true">משתמש ב-getter וב-setter בשביל ה-binding</answer>
+    <answer correct="false">יוצר binding לקריאה בלבד</answer>
+    <answer correct="false">זורק שגיאה, כי bind: חייב לקבל משתנה רגיל</answer>
+    <explanation lang="he">מאז Svelte 5.9, bind: מקבל זוג get/set, וכך אפשר לשנות או לאמת ערך בזמן שהוא נכתב.</explanation>
+  </question>
+  <question id="prog_svelte_134" level="4">
+    <prompt lang="he">למה משמש $props.id()?</prompt>
+    <answer correct="true">מזהה שזהה בשרת ובלקוח</answer>
+    <answer correct="false">מאפיין ה-id שההורה העביר</answer>
+    <answer correct="false">מזהה אקראי שמשתנה בכל רינדור</answer>
+    <answer correct="false">שם הקובץ של הקומפוננטה</answer>
+    <explanation lang="he">הוא מחזיר מזהה ייחודי למופע של הקומפוננטה, שנשמר גם ב-hydration. נוח לחבר בעזרתו label for ל-id.</explanation>
+  </question>
+  <question id="prog_svelte_135" level="4">
+    <prompt lang="he">effect רץ יותר מדי פעמים. מה מראה $inspect.trace() בתחילתו?</prompt>
+    <answer correct="false">את עץ הקומפוננטות</answer>
+    <answer correct="false">כמה מילישניות לקחה כל הרצה של ה-effect</answer>
+    <answer correct="true">איזה שינוי state גרם לכל הרצה חוזרת</answer>
+    <answer correct="false">את ה-JavaScript המקומפל</answer>
+    <explanation lang="he">בזמן פיתוח, $inspect.trace() מדפיס אילו ערכים ריאקטיביים גרמו ל-effect או ל-derived לרוץ שוב.</explanation>
+  </question>
+  <question id="prog_svelte_136" level="4">
+    <prompt lang="he">איפה אפשר להשתמש ב-rune בשם $host()?</prompt>
+    <answer correct="false">בכל קובץ .svelte.js שקומפוננטה כלשהי מייבאת</answer>
+    <answer correct="false">ב-hooks של SvelteKit</answer>
+    <answer correct="false">רק בקבצי +layout.svelte</answer>
+    <answer correct="true">בקומפוננטות שמקומפלות כ-custom elements</answer>
+    <explanation lang="he">$host() מחזיר את ה-custom element עצמו, למשל כדי לשלוח ממנו אירוע DOM. בכל מקום אחר זו שגיאת קומפילציה.</explanation>
+  </question>
+  <question id="prog_svelte_137" level="4">
+    <prompt lang="he">btn.dispatchEvent(new MouseEvent('click')) לא מפעיל את ה-onclick של הכפתור. למה?</prompt>
+    <answer correct="false">Svelte מתעלם מאירועים סינתטיים</answer>
+    <answer correct="false">onclick צריך דגל capture</answer>
+    <answer correct="true">handlers מואצלים צריכים אירוע שמבעבע</answer>
+    <answer correct="false">צריך לחכות ל-MouseEvent עם await</answer>
+    <explanation lang="he">Svelte 5 מאציל את click למאזין אחד בשורש האפליקציה, ולכן אירוע שנשלח ידנית צריך { bubbles: true }.</explanation>
+  </question>
+  <question id="prog_svelte_138" level="4">
+    <prompt lang="he">מה קורה אם קומפוננטה אחת משתמשת גם ב-&lt;slot /&gt; וגם ב-{@render children()}?</prompt>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <answer correct="false">&lt;slot /&gt; גובר</answer>
+    <answer correct="false">שניהם מציגים את אותו תוכן</answer>
+    <answer correct="false">children מרונדר פעמיים</answer>
+    <explanation lang="he">אסור לערבב בין השניים. Svelte מדווח slot_snippet_conflict ומבקש לעבור לגמרי ל-{@render}.</explanation>
+  </question>
+  <question id="prog_svelte_139" level="4">
+    <prompt lang="he">למה קובץ .svelte.js עם export let count = $state(0) ו-count++ לא מתקמפל?</prompt>
+    <answer correct="false">מודולים לא יכולים להחזיק state ריאקטיבי</answer>
+    <answer correct="false">count חייב להיות מחרוזת</answer>
+    <answer correct="true">אי אפשר לייצא state שמוצב מחדש</answer>
+    <answer correct="false">export let הוא תחביר של Svelte 4</answer>
+    <explanation lang="he">מי שמייבא היה מקבל רק ערך רגיל. מייצאים אובייקט ומשנים את המאפיינים שלו, או מייצאים פונקציות getter.</explanation>
+  </question>
+  <question id="prog_svelte_140" level="4">
+    <prompt lang="he">ב-TypeScript, איך מגדירים טיפוס ל-prop בשם row שהוא snippet שמקבל מחרוזת אחת?</prompt>
+    <answer correct="true">Snippet&lt;[string]&gt;</answer>
+    <answer correct="false">Snippet&lt;string&gt;</answer>
+    <answer correct="false">Component&lt;string&gt;</answer>
+    <answer correct="false">(s: string) =&gt; HTMLElement</answer>
+    <explanation lang="he">Snippet מ-'svelte' מקבל tuple של טיפוסי הפרמטרים, ולכן Snippet&lt;[string]&gt; הוא snippet עם ארגומנט מחרוזת אחד.</explanation>
+  </question>
+  <question id="prog_svelte_141" level="4">
+    <prompt lang="he">ב-&lt;style&gt; של קומפוננטה יש .note { color: red }. למה זה לא חל על .note שבתוך {@html}?</prompt>
+    <answer correct="false">{@html} מוחק שמות מחלקות</answer>
+    <answer correct="false">תוכן {@html} נטען אחרי שהעיצוב כבר הוחל</answer>
+    <answer correct="true">עיצוב מוגבל לא חל על HTML מ-{@html}</answer>
+    <answer correct="false">HTML מוטבע לא יכול להשתמש במחלקות</answer>
+    <explanation lang="he">Svelte מוסיף את מחלקת התחום רק לאלמנטים שבתבנית. כדי לעצב HTML שהוזרק משתמשים ב-:global(.note).</explanation>
+  </question>
+  <question id="prog_svelte_142" level="4">
+    <prompt lang="he">מה עושה :global(body.dark) בתוך &lt;style&gt; של קומפוננטה?</prompt>
+    <answer correct="false">חל רק על קומפוננטות ילד</answer>
+    <answer correct="true">מחיל את הכלל בלי הגבלה לקומפוננטה</answer>
+    <answer correct="false">מעביר את הכלל לקובץ CSS גלובלי של האפליקציה</answer>
+    <answer correct="false">מפעיל מצב כהה</answer>
+    <explanation lang="he">סלקטורים בתוך :global(...) לא מוגבלים לקומפוננטה, ולכן הם מתאימים לאלמנטים בכל הדף.</explanation>
+  </question>
+  <question id="prog_svelte_143" level="4">
+    <prompt lang="he">ב-&lt;style&gt; של קומפוננטה יש כלל ל-.old שלא מתאים לשום דבר ב-markup שלה. מה Svelte עושה?</prompt>
+    <answer correct="true">מזהיר ומשמיט את הכלל</answer>
+    <answer correct="false">מחיל אותו על כל הדף</answer>
+    <answer correct="false">זורק שגיאת קומפילציה</answer>
+    <answer correct="false">משאיר אותו בפלט כמו שהוא, בשקט</answer>
+    <explanation lang="he">הקומפיילר מדווח css_unused_selector והופך את הכלל המיותר להערה ב-CSS שהוא מייצר.</explanation>
+  </question>
+  <question id="prog_svelte_144" level="4">
+    <prompt lang="he">איפה אפשר להשתמש ב-animate:flip?</prompt>
+    <answer correct="false">על כל אלמנט שנמצא בתוך בלוק {#if} בלבד</answer>
+    <answer correct="true">על הילד הישיר של {#each} עם מפתח</answer>
+    <answer correct="false">רק על קומפוננטות</answer>
+    <answer correct="false">רק על &lt;svelte:window&gt;</answer>
+    <explanation lang="he">animate: רץ כשפריטים בבלוק each עם מפתח משנים סדר, ולכן האלמנט חייב להיות הילד הישיר היחיד של הבלוק.</explanation>
+  </question>
+  <question id="prog_svelte_145" level="4">
+    <prompt lang="he">מעבר (transition) מותאם יכול להחזיר css או tick. למה עדיף css כשאפשר?</prompt>
+    <answer correct="false">tick לא עובד עם in:</answer>
+    <answer correct="false">מעברי css רצים בשרת</answer>
+    <answer correct="false">tick מיושן</answer>
+    <answer correct="true">אנימציות CSS יכולות לרוץ מחוץ ל-thread הראשי</answer>
+    <explanation lang="he">Svelte הופך את css(t) לאנימציית web, שנשארת חלקה גם כש-JavaScript עמוס. tick רץ בכל frame.</explanation>
+  </question>
+  <question id="prog_svelte_146" level="4">
+    <prompt lang="he">איזו מחלקה מ-svelte/motion מעבירה ערך ליעד חדש במשך זמן קבוע?</prompt>
+    <answer correct="false">Spring</answer>
+    <answer correct="false">Interval</answer>
+    <answer correct="false">Easing</answer>
+    <answer correct="true">Tween</answer>
+    <explanation lang="he">new Tween(0, { duration: 400 }) מעביר בהדרגה את current לכל יעד חדש. Spring משתמש במקום זה ב-stiffness וב-damping.</explanation>
+  </question>
+  <question id="prog_svelte_147" level="4">
+    <prompt lang="he">מה חייב להיות לאובייקט כדי שהרשמה אוטומטית עם $obj תעבוד בקומפוננטה?</prompt>
+    <answer correct="true">מתודת subscribe שמחזירה פונקציה לביטול</answer>
+    <answer correct="false">מאפיין value ומתודת set</answer>
+    <answer correct="false">שדה $state</answer>
+    <answer correct="false">callback בשם onChange</answer>
+    <explanation lang="he">כל אובייקט שעומד בחוזה של store עובד עם $, גם אם הוא לא מ-svelte/store.</explanation>
+  </question>
+  <question id="prog_svelte_148" level="4">
+    <prompt lang="he">מה מהבאים רץ גם ברינדור בצד השרת?</prompt>
+    <answer correct="false">onMount</answer>
+    <answer correct="false">$effect</answer>
+    <answer correct="false">$effect.pre</answer>
+    <answer correct="true">onDestroy</answer>
+    <explanation lang="he">onMount ו-effects רצים רק בדפדפן. onDestroy רץ גם בשרת, כשהרינדור מסתיים.</explanation>
+  </question>
+  <question id="prog_svelte_149" level="4">
+    <prompt lang="he">ייבוא של beforeUpdate בקומפוננטה במצב runes גורם לשגיאת קומפילציה. מה מחליף אותו?</prompt>
+    <answer correct="false">onMount</answer>
+    <answer correct="false">tick</answer>
+    <answer correct="false">$derived</answer>
+    <answer correct="true">$effect.pre</answer>
+    <explanation lang="he">אי אפשר להשתמש ב-beforeUpdate וב-afterUpdate במצב runes. $effect.pre ו-$effect מחליפים אותם ועוקבים בדיוק אחרי התלויות.</explanation>
+  </question>
+  <question id="prog_svelte_150" level="4">
+    <prompt lang="he">למה &lt;svelte:component this={View} /&gt; מיושן במצב runes?</prompt>
+    <answer correct="false">הוא עבד רק עם מחלקות</answer>
+    <answer correct="true">&lt;View /&gt; כבר מתעדכן כש-View משתנה</answer>
+    <answer correct="false">עכשיו חייבים להציג קומפוננטות עם {@render}</answer>
+    <answer correct="false">הוא שובר רינדור בשרת</answer>
+    <explanation lang="he">במצב runes קומפוננטות הן דינמיות: אם המשתנה View מצביע לקומפוננטה אחרת, &lt;View /&gt; מתרנדר מחדש איתה.</explanation>
+  </question>
+  <question id="prog_svelte_151" level="4">
+    <prompt lang="he">ב-Svelte 5, איך מפעילים אפליקציה על דף בלי SvelteKit?</prompt>
+    <answer correct="false">new App({ target })</answer>
+    <answer correct="false">App.render(target)</answer>
+    <answer correct="true">mount(App, { target })</answer>
+    <answer correct="false">createApp(App).mount(target)</answer>
+    <explanation lang="he">ב-Svelte 5 קומפוננטות הן פונקציות, ולכן mount מ-'svelte' יוצרת את המופע. hydrate משמשת ל-HTML שרונדר בשרת.</explanation>
+  </question>
+  <question id="prog_svelte_152" level="4">
+    <prompt lang="he">&lt;p transition:fade&gt; נמצא בתוך {#if a}, שבתוך {#if b}. אם b הופך ל-false, האם הוא דוהה?</prompt>
+    <answer correct="false">כן, תמיד</answer>
+    <answer correct="false">רק אם גם a הוא false</answer>
+    <answer correct="true">לא, מעברים הם מקומיים אלא אם יש |global</answer>
+    <answer correct="false">רק ברינדור הראשון</answer>
+    <explanation lang="he">מעברים רצים רק כשהבלוק שלהם נוצר או מושמד. מוסיפים |global כדי שירוצו גם כשבלוקי הורה משתנים.</explanation>
+  </question>
+  <question id="prog_svelte_153" level="4">
+    <prompt lang="he">ב-Svelte 4, ‏$: total = sum() התעלם משינויים ב-state שנקרא בתוך sum. למה runes פותרים את זה?</prompt>
+    <answer correct="false">runes מריצים קוד מחדש לפי טיימר</answer>
+    <answer correct="true">runes עוקבים אחרי תלויות בזמן ריצה</answer>
+    <answer correct="false">runes משווים אובייקטים שלמים לעומק בכל פעם</answer>
+    <answer correct="false">runes רצים רק בדפדפן</answer>
+    <explanation lang="he">$: ראה רק את המשתנים שכתובים בפקודה. $derived רושם כל signal שנקרא בזמן ההרצה, גם בתוך פונקציות שנקראות.</explanation>
+  </question>
+  <question id="prog_svelte_154" level="4">
+    <prompt lang="he">איזה ערך פונקציית load ב-+page.server.js לא יכולה להחזיר?</prompt>
+    <answer correct="false">Date</answer>
+    <answer correct="false">Map</answer>
+    <answer correct="true">קומפוננטה של Svelte</answer>
+    <answer correct="false">BigInt</answer>
+    <explanation lang="he">נתונים מ-load של השרת עוברים סריאליזציה עם devalue, שתומך ב-JSON ועוד Date, Map, Set, BigInt ו-RegExp, אבל לא בקומפוננטות.</explanation>
+  </question>
+  <question id="prog_svelte_155" level="4">
+    <prompt lang="he">לנתיב יש load גם ב-+page.server.js וגם ב-+page.js. איך הדף מקבל את נתוני השרת?</prompt>
+    <answer correct="true">דרך הארגומנט data של ה-load ב-+page.js</answer>
+    <answer correct="false">הם מתמזגים אוטומטית עם התוצאה של +page.js</answer>
+    <answer correct="false">דרך prop נוסף בשם serverData</answer>
+    <answer correct="false">אי אפשר, מותר רק load אחד</answer>
+    <explanation lang="he">תוצאת השרת מועברת ל-load האוניברסלית כ-data, והדף מקבל רק את מה ש-+page.js מחזיר.</explanation>
+  </question>
+  <question id="prog_svelte_156" level="4">
+    <prompt lang="he">למה לקרוא ל-await parent() רק אחרי שמתחילים את ה-fetch של ה-load עצמה?</prompt>
+    <answer correct="false">parent() עובד רק בסוף</answer>
+    <answer correct="true">כדי להימנע מ-waterfall של בקשות בזו אחר זו</answer>
+    <answer correct="false">כדי לדלג על ה-load של ההורה</answer>
+    <answer correct="false">כדי שהנתונים יהיו ריאקטיביים</answer>
+    <explanation lang="he">המתנה ל-parent קודם מעכבת את הבקשה שלנו עד שההורה מסיים. מתחילים קודם עבודה עצמאית, ואז await parent().</explanation>
+  </question>
+  <question id="prog_svelte_157" level="4">
+    <prompt lang="he">מה עושה export const csr = false לדף?</prompt>
+    <answer correct="false">הדף מרונדר רק בלקוח, בלי SSR</answer>
+    <answer correct="false">הדף עובר prerender</answer>
+    <answer correct="false">CSS מושבת</answer>
+    <answer correct="true">לא נשלח לדפדפן JavaScript</answer>
+    <explanation lang="he">בלי CSR הדף הוא HTML רגיל שרונדר בשרת: בלי hydration, בלי router בצד הלקוח, וטפסים לא יכולים להשתמש ב-use:enhance.</explanation>
+  </question>
+  <question id="prog_svelte_158" level="4">
+    <prompt lang="he">למה אי אפשר לבצע prerender לדף עם form actions?</prompt>
+    <answer correct="false">בדפי prerender אסור שיהיו טפסים בכלל</answer>
+    <answer correct="false">actions רצים רק בדפדפן</answer>
+    <answer correct="true">צריך שרת שיטפל בבקשות ה-POST</answer>
+    <answer correct="false">actions דורשים לכבות SSR</answer>
+    <explanation lang="he">דף שעבר prerender הוא קובץ סטטי, אבל form actions צריכים שרת פעיל שיקבל את בקשות ה-POST.</explanation>
+  </question>
+  <question id="prog_svelte_159" level="4">
+    <prompt lang="he">ב-SvelteKit 2.12 ומעלה, מה מחליף את ה-store בשם $page מ-$app/stores?</prompt>
+    <answer correct="false">$app/router</answer>
+    <answer correct="false">getContext('page')</answer>
+    <answer correct="false">$props().page</answer>
+    <answer correct="true">page מ-$app/state</answer>
+    <explanation lang="he">page מ-$app/state הוא אובייקט ריאקטיבי שמבוסס על runes, ולכן קוראים את page.url ישירות בלי קידומת $.</explanation>
+  </question>
+  <question id="prog_svelte_160" level="4">
+    <prompt lang="he">מה קורה אם קוד שרץ בדפדפן מייבא מודול SvelteKit בשם db.server.js?</prompt>
+    <answer correct="false">זה עובד, אבל לאט יותר</answer>
+    <answer correct="false">הייבוא מוחלף באובייקט ריק</answer>
+    <answer correct="false">הוא יורד רק לפי דרישה</answer>
+    <answer correct="true">SvelteKit עוצר את זה עם שגיאה</answer>
+    <explanation lang="he">קבצים שמסתיימים ב-.server.js, וגם $lib/server ב-SvelteKit 2, הם לשרת בלבד, וכך סודות לא דולפים ללקוח.</explanation>
+  </question>
+  <question id="prog_svelte_161" level="5">
+    <prompt lang="he">const obj = {}; let list = $state([]); list.push(obj); מה התוצאה של list[0] === obj?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="true">false</answer>
+    <answer correct="false">נזרקת שגיאה</answer>
+    <explanation lang="he">$state עוטף את האובייקט שנדחף ב-proxy משלו, ולכן list[0] הוא proxy ריאקטיבי חדש ולא האובייקט המקורי.</explanation>
+  </question>
+  <question id="prog_svelte_162" level="5">
+    <prompt lang="he">const orig = { v: 1 }; let s = $state(orig); s.v = 2; מה הערך של orig.v?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">נזרקת שגיאה</answer>
+    <explanation lang="he">$state יוצר proxy חדש עם מצב משלו, ולכן שינויים מאוחרים ב-s לא מגיעים לאובייקט orig.</explanation>
+  </question>
+  <question id="prog_svelte_163" level="5">
+    <prompt lang="he">effect קורא משתנה שהוא אובייקט $state, אבל אף מאפיין שלו. מאפיין משתנה. האם ה-effect רץ שוב?</prompt>
+    <answer correct="false">כן, $state עוקב אחרי כל מאפיין מקונן</answer>
+    <answer correct="false">כן, אבל באיחור</answer>
+    <answer correct="false">רק במצב פיתוח</answer>
+    <answer correct="true">לא, רק ההפניה לאובייקט נקראה</answer>
+    <explanation lang="he">effects עוקבים אחרי מה שהם קוראים בפועל. קריאה של האובייקט בלבד רושמת את ההפניה, ולכן שינוי מאפיין לא מריץ אותו.</explanation>
+  </question>
+  <question id="prog_svelte_164" level="5">
+    <prompt lang="he">let copy = $derived({ ...user }). מה עושה copy.name = 'X' לממשק?</prompt>
+    <answer correct="false">הוא מעדכן את כל מה שקורא את copy.name</answer>
+    <answer correct="true">אין שינוי נראה, האובייקט אינו proxy</answer>
+    <answer correct="false">מעדכן גם את user.name</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">בניגוד ל-$state, ה-$derived משאיר את הערך כמו שהוא, ולכן שינוי באובייקט ה-derived לא נרשם. משנים את user במקום.</explanation>
+  </question>
+  <question id="prog_svelte_165" level="5">
+    <prompt lang="he">function f(x, y) { return () =&gt; x + y; } let a = $state(1); const t = f(a, 2); a = 10; מה מחזיר t()?</prompt>
+    <answer correct="true">3</answer>
+    <answer correct="false">12</answer>
+    <answer correct="false">NaN</answer>
+    <answer correct="false">undefined</answer>
+    <explanation lang="he">a מועבר כערך ברגע הקריאה ל-f, ולכן ה-closure שומר את 1. כדי שיישאר עדכני מעבירים getter כמו () =&gt; a.</explanation>
+  </question>
+  <question id="prog_svelte_166" level="5">
+    <prompt lang="he">$effect יוצר בתוכו $effect נוסף. מה קורה לפנימי כשהחיצוני רץ שוב?</prompt>
+    <answer correct="false">ממשיך לרוץ לצד עותק חדש</answer>
+    <answer correct="false">עובר לקומפוננטת ההורה</answer>
+    <answer correct="false">מושהה עד ה-unmount</answer>
+    <answer correct="true">מושמד ונוצר מחדש</answer>
+    <explanation lang="he">effects מקוננים: כשה-effect החיצוני רץ שוב, ה-effects הילדים שלו מנוקים קודם ונוצרים מחדש.</explanation>
+  </question>
+  <question id="prog_svelte_167" level="5">
+    <prompt lang="he">let flags = $derived([n &gt; 0]). n משתנה מ-1 ל-2. האם effects שקוראים את flags רצים שוב?</prompt>
+    <answer correct="false">לא, התוכן של המערך עדיין זהה</answer>
+    <answer correct="true">כן, מערך חדש הוא הפניה חדשה</answer>
+    <answer correct="false">רק אם flags הוא $state.raw</answer>
+    <answer correct="false">לא, deriveds לא יכולים להכיל מערכים</answer>
+    <explanation lang="he">deriveds משווים לפי זהות. החזרה של מערך חדש בכל פעם נחשבת שינוי, גם כשהתוכן שלו זהה.</explanation>
+  </question>
+  <question id="prog_svelte_168" level="5">
+    <prompt lang="he">const s = writable({ a: 1 }); s.update(x =&gt; x); האם המנויים רצים שוב?</prompt>
+    <answer correct="false">לא, הערך הוא עדיין אותו אובייקט בדיוק</answer>
+    <answer correct="true">כן, אובייקטים תמיד נחשבים כמשתנים</answer>
+    <answer correct="false">רק אם a השתנה</answer>
+    <answer correct="false">לא, update צריך ערך חדש</answer>
+    <explanation lang="he">stores לא מודיעים כשערך פרימיטיבי לא השתנה, אבל ערך שהוא אובייקט או פונקציה נחשב כאילו ייתכן שהשתנה.</explanation>
+  </question>
+  <question id="prog_svelte_169" level="5">
+    <prompt lang="he">למה להשתמש ב-on() מ-svelte/events ולא ב-addEventListener על אלמנט הורה?</prompt>
+    <answer correct="true">הוא רץ בסדר הנכון ביחס ל-handlers מואצלים</answer>
+    <answer correct="false">הוא עובד רק בשרת</answer>
+    <answer correct="false">הוא גורם לאירועים לבעבע מהר יותר</answer>
+    <answer correct="false">הוא מייתר את אובייקט האירוע</answer>
+    <explanation lang="he">Svelte מטפל באירועים כמו click בשורש. מאזין רגיל גבוה יותר רץ לפניהם ויכול לעצור אותם עם stopPropagation.</explanation>
+  </question>
+  <question id="prog_svelte_170" level="5">
+    <prompt lang="he">הפונקציה של $derived.by מבצעת גם other++ על $state אחר. מה קורה בזמן ריצה?</prompt>
+    <answer correct="true">Svelte זורק state_unsafe_mutation</answer>
+    <answer correct="false">other מתעדכן אחרי ה-derived</answer>
+    <answer correct="false">ה-derived הופך ל-effect</answer>
+    <answer correct="false">כלום, מותר שיהיו תופעות לוואי ב-derived</answer>
+    <explanation lang="he">deriveds חייבים להיות טהורים. כתיבה ל-state בזמן החישוב חסומה, ולכן מעבירים את הלוגיקה ל-handler או ל-effect.</explanation>
+  </question>
+  <question id="prog_svelte_171" level="5">
+    <prompt lang="he">למה state ברמת המודול, כמו export const user = $state({}), מסוכן עם SSR?</prompt>
+    <answer correct="false">אי אפשר לייבא $state</answer>
+    <answer correct="false">הוא מתאפס לערך ההתחלתי בכל רינדור</answer>
+    <answer correct="true">השרת משתף אותו בין כל הבקשות</answer>
+    <answer correct="false">הוא קיים רק בדפדפן</answer>
+    <explanation lang="he">מודול בשרת נטען פעם אחת לכל המשתמשים, ולכן נתונים מבקשה אחת יכולים לדלוף לאחרת. משתמשים ב-context או ב-event.locals.</explanation>
+  </question>
+  <question id="prog_svelte_172" level="5">
+    <prompt lang="he">פונקציית load קוראת רק את url.pathname, ורק ה-query ‏?sort= משתנה. האם היא רצה שוב?</prompt>
+    <answer correct="false">כן, הכתובת השתנתה</answer>
+    <answer correct="false">כן, כל ניווט בצד הלקוח מריץ load מחדש</answer>
+    <answer correct="false">רק בפונקציות load של השרת</answer>
+    <answer correct="true">לא, search params נעקבים בנפרד</answer>
+    <explanation lang="he">SvelteKit עוקב אחרי החלקים של url ש-load קוראת. search params נעקבים בנפרד מהנתיב, ולכן היא לא רצה.</explanation>
+  </question>
+  <question id="prog_svelte_173" level="5">
+    <prompt lang="he">ב-SvelteKit 2, load של השרת מחזירה { comments: getComments() } בלי await. מה קורה?</prompt>
+    <answer correct="true">ה-Promise מוזרם לדפדפן</answer>
+    <answer correct="false">SvelteKit מחכה לו לפני הרינדור</answer>
+    <answer correct="false">הדף מקבל undefined</answer>
+    <answer correct="false">נזרקת שגיאת סריאליזציה</answer>
+    <explanation lang="he">בניגוד ל-SvelteKit 1, לא מחכים ל-Promises אוטומטית. הדף יכול להציג אותם עם {#await data.comments}.</explanation>
+  </question>
+  <question id="prog_svelte_174" level="5">
+    <prompt lang="he">ב-SvelteKit 2, מה חובה להעביר כשקוראים ל-cookies.set(name, value, options)?</prompt>
+    <answer correct="false">תאריך expires</answer>
+    <answer correct="true">אפשרות path</answer>
+    <answer correct="false">httpOnly: true</answer>
+    <answer correct="false">את ה-domain</answer>
+    <explanation lang="he">SvelteKit 2 הפך את path לחובה, כדי שה-cookie יחול איפה שמצפים. path: '/' הופך אותו לתקף בכל האתר.</explanation>
+  </question>
+  <question id="prog_svelte_175" level="5">
+    <prompt lang="he">ב-SvelteKit 2, מתי נקרא ה-hook בשם handleError?</prompt>
+    <answer correct="true">בשגיאות לא צפויות, לא ב-error(404)</answer>
+    <answer correct="false">בכל קריאה ל-error(...), כולל שגיאות 404</answer>
+    <answer correct="false">רק בשגיאות בדפדפן</answer>
+    <answer correct="false">רק בזמן הבנייה</answer>
+    <explanation lang="he">שגיאות צפויות מ-error() מגיעות ישר ל-+error.svelte. שגיאות לא צפויות עוברות ב-handleError, והמשתמשים רואים הודעה כללית.</explanation>
+  </question>
+  <question id="prog_svelte_176" level="5">
+    <prompt lang="he">למה להשתמש ב-fetch שמועבר ל-load אוניברסלית ולא ב-fetch הגלובלי?</prompt>
+    <answer correct="false">הוא שומר תשובות לתמיד</answer>
+    <answer correct="false">הוא עוקף CORS בדפדפן</answer>
+    <answer correct="true">תשובות מ-SSR מוטמעות ב-HTML ולא נשלפות שוב</answer>
+    <answer correct="false">הוא מנסה שוב בקשות שנכשלו</answer>
+    <explanation lang="he">ב-SSR התשובה נשמרת בתוך ה-HTML, והדפדפן משתמש בה שוב ב-hydration. הוא גם מעביר cookies ומאפשר כתובות יחסיות.</explanation>
+  </question>
+  <question id="prog_svelte_177" level="5">
+    <prompt lang="he">בתוך פונקציית load, למה setHeaders({ 'set-cookie': '...' }) נכשל?</prompt>
+    <answer correct="false">אפשר לקבוע headers רק ב-hooks</answer>
+    <answer correct="false">load לא יכולה לשנות תשובות</answer>
+    <answer correct="false">צריך לקבוע headers לפני await</answer>
+    <answer correct="true">צריך לקבוע cookies עם cookies.set</answer>
+    <explanation lang="he">SvelteKit אוסר set-cookie ב-setHeaders ומבקש להשתמש במקום זה ב-cookies.set(name, value, options).</explanation>
+  </question>
+  <question id="prog_svelte_178" level="5">
+    <prompt lang="he">מה Svelte 5 מרנדר עבור &lt;Slider --track="red" /&gt; כדי להעביר את משתנה ה-CSS?</prompt>
+    <answer correct="false">מאפיין style על השורש של Slider</answer>
+    <answer correct="true">&lt;svelte-css-wrapper&gt; עם display: contents</answer>
+    <answer correct="false">כלל :root ב-CSS של הדף</answer>
+    <answer correct="false">&lt;div&gt; עם display: block</answer>
+    <explanation lang="he">Svelte עוטף את הקומפוננטה באלמנט עם display: contents שנושא את המשתנה, כך שהפריסה לא מושפעת.</explanation>
+  </question>
+  <question id="prog_svelte_179" level="5">
+    <prompt lang="he">&lt;script lang="ts"&gt; מגדיר enum. למה Svelte 5 לא מקמפל את זה בלי preprocessor?</prompt>
+    <answer correct="false">Svelte 5 לא תומך ב-TypeScript</answer>
+    <answer correct="true">הוא רק מסיר טיפוסים, ו-enum מייצר קוד</answer>
+    <answer correct="false">enums חייבים להיות מוגדרים רק בקבצי .d.ts</answer>
+    <answer correct="false">lang="ts" הוא תחביר של Svelte 4</answer>
+    <explanation lang="he">Svelte 5 מטפל בהערות טיפוסים בעצמו, אבל תכונות שמייצרות JavaScript, כמו enum, צריכות את vitePreprocess.</explanation>
+  </question>
+  <question id="prog_svelte_180" level="5">
+    <prompt lang="he">בזמן פיתוח, קובץ utils.js רגיל (לא .svelte.js) משתמש ב-$state. מה קורה כשהוא רץ?</prompt>
+    <answer correct="false">הוא עובד בדיוק כמו בתוך קומפוננטות</answer>
+    <answer correct="false">הוא הופך ל-store</answer>
+    <answer correct="true">נזרקת שגיאת rune_outside_svelte</answer>
+    <answer correct="false">$state מחזיר undefined</answer>
+    <explanation lang="he">runes עובדים רק בקבצים שהקומפיילר מעבד. משנים את שם הקובץ ל-utils.svelte.js.</explanation>
+  </question>
+  <question id="prog_svelte_181" level="5">
+    <prompt lang="he">למה $s לא מתקמפל כש-s = writable(0) נוצר בתוך פונקציה?</prompt>
+    <answer correct="false">אי אפשר בכלל ליצור stores בתוך פונקציות</answer>
+    <answer correct="false">$s צריך import</answer>
+    <answer correct="false">רק readable stores תומכים ב-$</answer>
+    <answer correct="true">$store צריך משתנה store ברמה העליונה</answer>
+    <explanation lang="he">הרשמה אוטומטית עובדת רק ל-stores שמוגדרים ברמה העליונה של הקומפוננטה, כדי ש-Svelte יוכל לבטל אותה בהשמדה.</explanation>
+  </question>
+  <question id="prog_svelte_182" level="5">
+    <prompt lang="he">&lt;Card onclick={open} /&gt; לא עושה כלום כשלוחצים על Card. למה?</prompt>
+    <answer correct="true">Card צריכה להעביר את onclick לאלמנט</answer>
+    <answer correct="false">onclick עובד רק על &lt;button&gt;</answer>
+    <answer correct="false">קומפוננטות צריכות on:click במקום onclick</answer>
+    <answer correct="false">open חייבת להחזיר true</answer>
+    <explanation lang="he">על קומפוננטה, onclick הוא סתם prop. Card צריכה להעביר אותו לאלמנט, למשל &lt;div {...rest}&gt; או &lt;div {onclick}&gt;.</explanation>
+  </question>
+  <question id="prog_svelte_183" level="5">
+    <prompt lang="he">ב-SvelteKit, מה קורה כששולחים &lt;form method="GET" action="/search"&gt;?</prompt>
+    <answer correct="true">ניווט ל-/search?... והרצת ה-load שלו</answer>
+    <answer correct="false">קריאה ל-action ברירת המחדל שמוגדר ב-/search</answer>
+    <answer correct="false">שליחת POST ל-/search</answer>
+    <answer correct="false">כלום בלי use:enhance</answer>
+    <explanation lang="he">טפסי GET מתנהגים כמו קישורים: ה-router בצד הלקוח מנווט עם השדות כפרמטרים בכתובת, ושום action לא רץ.</explanation>
+  </question>
+  <question id="prog_svelte_184" level="5">
+    <prompt lang="he">למה +page.server.js לא יכול לייצא גם action ברירת מחדל וגם actions בעלי שם?</prompt>
+    <answer correct="false">כל ה-actions חייבים להיות async</answer>
+    <answer correct="false">actions בעלי שם עובדים רק עם בקשות GET</answer>
+    <answer correct="false">action ברירת המחדל תמיד גובר</answer>
+    <answer correct="true">ה-query ‏?/name היה נשאר בכתובת</answer>
+    <explanation lang="he">אחרי POST ל-action בעל שם בלי redirect, ‏?/name נשאר בכתובת, ולכן POST רגיל אחר כך היה דו-משמעי.</explanation>
+  </question>
+  <question id="prog_svelte_185" level="5">
+    <prompt lang="he">let { w, h } = $derived(getSize(box)). האם w ו-h ריאקטיביים?</prompt>
+    <answer correct="false">לא, destructuring שובר ריאקטיביות</answer>
+    <answer correct="false">רק w</answer>
+    <answer correct="true">כן, שניהם מתעדכנים עם ה-derived</answer>
+    <answer correct="false">רק בתוך $effect</answer>
+    <explanation lang="he">בניגוד ל-destructuring של אובייקט $state, כל משתנה שמתקבל מ-destructuring בהגדרת $derived נשאר ריאקטיבי.</explanation>
+  </question>
+  <question id="prog_svelte_186" level="5">
+    <prompt lang="he">קובץ Vitest משתמש ב-$state וב-$derived. מה השם שלו חייב לכלול?</prompt>
+    <answer correct="true">.svelte, כמו counter.svelte.test.js</answer>
+    <answer correct="false">spec, כמו counter.spec.js</answer>
+    <answer correct="false">.runes, כמו counter.runes.js</answer>
+    <answer correct="false">שום דבר מיוחד</answer>
+    <explanation lang="he">רק קבצים עם .svelte בשם עוברים דרך הקומפיילר של Svelte, ולכן runes בקבצים אחרים לא מתורגמים.</explanation>
+  </question>
+  <question id="prog_svelte_187" level="5">
+    <prompt lang="he">בדיקת יחידה בודקת קוד שיוצר $effect מחוץ לקומפוננטה. במה הבדיקה צריכה להשתמש?</prompt>
+    <answer correct="false">onMount ו-tick</answer>
+    <answer correct="false">setTimeout סביב expect כדי לחכות ל-effects</answer>
+    <answer correct="false">רק דפדפן אמיתי</answer>
+    <answer correct="true">$effect.root, ועוד flushSync להרצת effects</answer>
+    <explanation lang="he">effects צריכים תחום שורש מחוץ לקומפוננטות, ובדרך כלל הם רצים אחרי microtask. flushSync מריץ את הממתינים מיד.</explanation>
+  </question>
+  <question id="prog_svelte_188" level="5">
+    <prompt lang="he">ב-Child.svelte יש export function reset() {...}. איך ההורה יכול לקרוא לה?</prompt>
+    <answer correct="false">קריאה ל-Child.reset() כמתודה סטטית של המחלקה</answer>
+    <answer correct="true">bind:this={child}, ואז child.reset()</answer>
+    <answer correct="false">getContext('reset')()</answer>
+    <answer correct="false">שליחת אירוע reset ל-Child</answer>
+    <explanation lang="he">פונקציות שמיוצאות מהסקריפט של הקומפוננטה זמינות במופע שההורה מקבל עם bind:this.</explanation>
+  </question>
+  <question id="prog_svelte_189" level="5">
+    <prompt lang="he">class Todo { done = $state(false); title = 'a'; } מה מחזיר JSON.stringify(new Todo())?</prompt>
+    <answer correct="true">{"title":"a"}</answer>
+    <answer correct="false">{"done":false,"title":"a"}</answer>
+    <answer correct="false">{}</answer>
+    <answer correct="false">נזרקת שגיאה</answer>
+    <explanation lang="he">שדות $state מתקמפלים לאחסון פרטי עם accessors על ה-prototype, ולכן הם לא מאפיינים של המופע. מוסיפים מתודת toJSON.</explanation>
+  </question>
+  <question id="prog_svelte_190" level="5">
+    <prompt lang="he">ה-onclick של כפתור בתוך &lt;svelte:boundary&gt; זורק שגיאה. האם ה-snippet בשם failed מוצג?</prompt>
+    <answer correct="false">כן, תמיד</answer>
+    <answer correct="false">רק ב-production</answer>
+    <answer correct="true">לא, שגיאות ב-handlers לא נתפסות</answer>
+    <answer correct="false">רק אם מוגדר עליו handler בשם onerror</answer>
+    <explanation lang="he">boundaries תופסים שגיאות ברינדור וב-effects. שגיאות ב-handlers של אירועים, בטיימרים או בקוד אסינכרוני אחר לא נתפסות.</explanation>
+  </question>
+  <question id="prog_svelte_191" level="5">
+    <prompt lang="he">למה ייצוא snippet מ-&lt;script module&gt; שקורא $state של המופע לא מתקמפל?</prompt>
+    <answer correct="true">הוא יכול להשתמש רק בהגדרות ברמת המודול</answer>
+    <answer correct="false">אף פעם אי אפשר לייצא snippets</answer>
+    <answer correct="false">snippets לא יכולים לקרוא $state</answer>
+    <answer correct="false">ייצוא דורש TypeScript</answer>
+    <explanation lang="he">snippet מיוצא חי מחוץ לכל מופע, ולכן הוא לא יכול לגעת ב-state או ב-props של מופע, שהם שונים בכל מופע.</explanation>
+  </question>
+  <question id="prog_svelte_192" level="5">
+    <prompt lang="he">load קוראת ל-depends('app:cart'). איך מריצים אותה שוב אחרי הוספת פריט?</prompt>
+    <answer correct="false">location.reload()</answer>
+    <answer correct="false">invalidate('/cart')</answer>
+    <answer correct="true">invalidate('app:cart')</answer>
+    <answer correct="false">depends('app:cart', true)</answer>
+    <explanation lang="he">depends רושם מפתח מותאם, ו-invalidate עם אותו מפתח מריץ מחדש כל load שתלויה בו.</explanation>
+  </question>
+  <question id="prog_svelte_193" level="5">
+    <prompt lang="he">src/routes/blog/[slug] עובר prerender, אבל לחלק מהפוסטים אין קישורים. איך כוללים אותם?</prompt>
+    <answer correct="false">קובעים ssr = false</answer>
+    <answer correct="false">מוסיפים אותם ל-static/</answer>
+    <answer correct="false">משתמשים בתיקייה [...slug]</answer>
+    <answer correct="true">מייצאים פונקציית entries שמחזירה את ה-slugs</answer>
+    <explanation lang="he">הסורק מוצא רק דפים מקושרים. entries() מחזירה את הפרמטרים, למשל [{ slug: 'a' }], ו-SvelteKit מבצע להם prerender.</explanation>
+  </question>
+  <question id="prog_svelte_194" level="5">
+    <prompt lang="he">ב-SvelteKit 2, למה משמש ה-hook של השרת בשם handleFetch?</prompt>
+    <answer correct="false">לשמירת דפים במטמון של הדפדפן</answer>
+    <answer correct="true">לשינוי בקשות fetch של load בשרת</answer>
+    <answer correct="false">לחסימת fetch בקומפוננטות</answer>
+    <answer correct="false">להחלפת fetch ב-axios</answer>
+    <explanation lang="he">handleFetch יכול לשנות בקשות של event.fetch בשרת או להוסיף להן headers, למשל כדי לפנות לכתובת API פנימית.</explanation>
+  </question>
+  <question id="prog_svelte_195" level="5">
+    <prompt lang="he">מה מחזירה render(App, { props }) מ-svelte/server?</prompt>
+    <answer correct="false">עץ DOM</answer>
+    <answer correct="true">אובייקט עם מחרוזות HTML בשם body ו-head</answer>
+    <answer correct="false">רק stream לקריאה</answer>
+    <answer correct="false">מודול JavaScript מקומפל שמיועד לרוץ בדפדפן</answer>
+    <explanation lang="he">רינדור בשרת מייצר מחרוזות HTML: body ל-markup, ו-head לכל מה שנוסף עם &lt;svelte:head&gt;.</explanation>
+  </question>
+  <question id="prog_svelte_196" level="5">
+    <prompt lang="he">למה עדיף let full = $derived(first + ' ' + last) על $effect שמעדכן את full?</prompt>
+    <answer correct="true">הוא אף פעם לא מיושן וחוסך עדכון נוסף</answer>
+    <answer correct="false">effects לא יכולים לקרוא מחרוזות</answer>
+    <answer correct="false">$derived רץ רק בשרת</answer>
+    <answer correct="false">effects רצים רק פעם אחת</answer>
+    <explanation lang="he">effect רץ אחרי הרינדור, ולכן full לא מעודכן לרגע וגורם לעדכון נוסף. $derived מחשב את הערך כשקוראים אותו.</explanation>
+  </question>
+  <question id="prog_svelte_197" level="5">
+    <prompt lang="he">מה עושה data-sveltekit-preload-data="hover" על קישור (או על &lt;body&gt;)?</prompt>
+    <answer correct="false">מציג tooltip עם הכתובת</answer>
+    <answer correct="false">טוען מראש רק תמונות</answer>
+    <answer correct="true">מתחיל לטעון קוד ונתונים במעבר עכבר</answer>
+    <answer correct="false">מבטל את הניווט בצד הלקוח עבור הקישור הזה</answer>
+    <explanation lang="he">SvelteKit מתחיל את ה-load של הדף הבא כשהסמן עומד על הקישור, וכך הלחיצה מרגישה מיידית.</explanation>
+  </question>
+  <question id="prog_svelte_198" level="5">
+    <prompt lang="he">מוגדר $inspect(form), וקוד מריץ form.address.city = 'Haifa'. האם מודפס לוג חדש?</prompt>
+    <answer correct="false">לא, רק הצבה מחדש של form נחשבת</answer>
+    <answer correct="false">לא, $inspect מדפיס רק פעם אחת, בהתחלה</answer>
+    <answer correct="false">רק אם city נקרא ב-markup</answer>
+    <answer correct="true">כן, $inspect עוקב אחרי שינויים לעומק</answer>
+    <explanation lang="he">בניגוד ל-effect שקורא רק את form, ‏$inspect עוקב אחרי מאפיינים מקוננים ומדפיס שוב בזמן פיתוח.</explanation>
+  </question>
+  <question id="prog_svelte_199" level="5">
+    <prompt lang="he">ב-SvelteKit 2, איך משלבים כמה פונקציות handle ב-hooks.server.js?</prompt>
+    <answer correct="false">export const handle = [auth, logger]</answer>
+    <answer correct="true">export const handle = sequence(auth, logger)</answer>
+    <answer correct="false">מייצאים כל אחת כ-handle1, handle2</answer>
+    <answer correct="false">קוראים לשתיהן בתוך +layout.server.js</answer>
+    <explanation lang="he">sequence מ-@sveltejs/kit/hooks משרשרת פונקציות handle, כך שכל אחת עוטפת את ה-resolve של הבאה.</explanation>
+  </question>
+  <question id="prog_svelte_200" level="5">
+    <prompt lang="he">ב-Svelte 5, מה מחזירה $effect.tracking() ברמה העליונה של ה-&lt;script&gt; בקומפוננטה?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="true">false</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">נזרקת שגיאה</answer>
+    <explanation lang="he">שלב האתחול של הקומפוננטה אינו הקשר מעקב, ולכן מוחזר false; בתוך $effect או בתבנית מוחזר true.</explanation>
+  </question>
+</question-bank>

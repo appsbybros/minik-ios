@@ -54,7 +54,7 @@
     <answer correct="false">מצרים</answer>
     <answer correct="true">יפן</answer>
     <answer correct="false">מקסיקו</answer>
-    <explanation lang="he">הכינוי קשור למיקומה של יפן ממזרח לאסיה.</explanation>
+    <explanation lang="he">הכינוי נובע ממיקומה של יפן ממזרח ליבשת אסיה, בכיוון שבו השמש זורחת.</explanation>
   </question>
   <question id="general_knowledge_008" level="2">
     <prompt lang="he">מהי בירת קנדה?</prompt>
@@ -86,7 +86,7 @@
     <answer correct="false">כדורעף</answer>
     <answer correct="false">קריקט</answer>
     <answer correct="true">טניס</answer>
-    <explanation lang="he">בטניס Love מציין ניקוד אפס.</explanation>
+    <explanation lang="he">בטניס המילה love מציינת ניקוד אפס.</explanation>
   </question>
   <question id="general_knowledge_012" level="1">
     <prompt lang="he">כמה טבעות יש בסמל האולימפי?</prompt>
@@ -102,7 +102,7 @@
     <answer correct="true">אנטואן דה סנט-אכזופרי</answer>
     <answer correct="false">אלבר קאמי</answer>
     <answer correct="false">ז'ול ורן</answer>
-    <explanation lang="he">סנט-אכזופרי פרסם את הספר ב-1943.</explanation>
+    <explanation lang="he">אנטואן דה סנט-אכזופרי, טייס וסופר צרפתי, פרסם את הספר ב-1943.</explanation>
   </question>
   <question id="general_knowledge_014" level="2">
     <prompt lang="he">איזה חומר טבעי הוא הקשה ביותר בסולם מוס?</prompt>
@@ -113,12 +113,12 @@
     <explanation lang="he">יהלום מדורג 10 בסולם מוס.</explanation>
   </question>
   <question id="general_knowledge_015" level="1">
-    <prompt lang="he">באיזה צד של הכביש נוהגים בבריטניה?</prompt>
-    <answer correct="false">רק במרכז העיר</answer>
-    <answer correct="false">משתנה לפי מחוז</answer>
-    <answer correct="false">ימין</answer>
-    <answer correct="true">שמאל</answer>
-    <explanation lang="he">בבריטניה התנועה נוסעת בצד שמאל.</explanation>
+    <prompt lang="he">באיזו מהמדינות האלה נוהגים בצד שמאל של הכביש?</prompt>
+    <answer correct="false">צרפת</answer>
+    <answer correct="false">גרמניה</answer>
+    <answer correct="false">ארצות הברית</answer>
+    <answer correct="true">בריטניה</answer>
+    <explanation lang="he">בבריטניה נוהגים בצד שמאל, וכך גם באירלנד, ביפן, בהודו ובאוסטרליה.</explanation>
   </question>
   <question id="general_knowledge_016" level="1">
     <prompt lang="he">איזה ים מפריד בין אירופה לאפריקה?</prompt>
@@ -150,7 +150,7 @@
     <answer correct="false">50</answer>
     <answer correct="false">100</answer>
     <answer correct="true">10</answer>
-    <explanation lang="he">X מייצג עשר בספרות רומיות.</explanation>
+    <explanation lang="he">בספרות רומיות האות X מייצגת עשר, ו-V מייצגת חמש.</explanation>
   </question>
   <question id="general_knowledge_020" level="1">
     <prompt lang="he">איזה משחק לוח כולל מלך, מלכה, רצים ופרשים?</prompt>
@@ -158,6 +158,1446 @@
     <answer correct="false">דמקה</answer>
     <answer correct="false">גו</answer>
     <answer correct="false">שש-בש</answer>
-    <explanation lang="he">אלה שמות כלי שחמט.</explanation>
+    <explanation lang="he">כלי השחמט הם מלך, מלכה, צריחים, רצים, פרשים ורגלים.</explanation>
+  </question>
+  <question id="general_knowledge_021" level="1">
+    <prompt lang="he">מהו כוכב הלכת הגדול ביותר במערכת השמש?</prompt>
+    <answer correct="true">צדק</answer>
+    <answer correct="false">כדור הארץ</answer>
+    <answer correct="false">מאדים</answer>
+    <answer correct="false">שבתאי</answer>
+    <explanation lang="he">צדק גדול כל כך שיותר מ-1,300 כדורי ארץ יכולים להיכנס בתוכו.</explanation>
+  </question>
+  <question id="general_knowledge_022" level="1">
+    <prompt lang="he">מהי חיית היבשה המהירה ביותר?</prompt>
+    <answer correct="true">ברדלס</answer>
+    <answer correct="false">אריה</answer>
+    <answer correct="false">זברה</answer>
+    <answer correct="false">סוס</answer>
+    <explanation lang="he">ברדלס מגיע למהירות של יותר מ-90 קילומטר לשעה בריצות קצרות.</explanation>
+  </question>
+  <question id="general_knowledge_023" level="1">
+    <prompt lang="he">מי צייר את המונה ליזה?</prompt>
+    <answer correct="true">לאונרדו דה וינצ'י</answer>
+    <answer correct="false">רפאל</answer>
+    <answer correct="false">מיכלאנג'לו</answer>
+    <answer correct="false">רמברנדט</answer>
+    <explanation lang="he">לאונרדו דה וינצ'י צייר אותה בתחילת המאה ה-16, והיא מוצגת במוזיאון הלובר בפריז.</explanation>
+  </question>
+  <question id="general_knowledge_024" level="1">
+    <prompt lang="he">כמה רגליים יש לעכביש?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="true">8</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">10</answer>
+    <explanation lang="he">עכבישים שייכים לעכבישנים, שלהם שמונה רגליים; לחרקים יש שש.</explanation>
+  </question>
+  <question id="general_knowledge_025" level="1">
+    <prompt lang="he">מהו בעל החיים הגדול ביותר החי כיום?</prompt>
+    <answer correct="false">פיל אפריקני</answer>
+    <answer correct="false">כריש לווייתני</answer>
+    <answer correct="false">ג'ירפה</answer>
+    <answer correct="true">לווייתן כחול</answer>
+    <explanation lang="he">הלווייתן הכחול מגיע לאורך של כ-30 מטר, והוא בעל החיים הגדול ביותר שידוע שחי אי פעם.</explanation>
+  </question>
+  <question id="general_knowledge_026" level="1">
+    <prompt lang="he">איזה איבר מזרים את הדם לכל חלקי הגוף?</prompt>
+    <answer correct="true">הלב</answer>
+    <answer correct="false">הכליות</answer>
+    <answer correct="false">הריאות</answer>
+    <answer correct="false">הכבד</answer>
+    <explanation lang="he">הלב הוא שריר ששואב דם ומזרים אותו בעורקים לכל הגוף.</explanation>
+  </question>
+  <question id="general_knowledge_027" level="1">
+    <prompt lang="he">כמה ימים יש בשנה מעוברת בלוח הגרגוריאני?</prompt>
+    <answer correct="false">367</answer>
+    <answer correct="false">364</answer>
+    <answer correct="true">366</answer>
+    <answer correct="false">365</answer>
+    <explanation lang="he">בשנה מעוברת נוסף 29 בפברואר, ולכן יש בה 366 ימים במקום 365.</explanation>
+  </question>
+  <question id="general_knowledge_028" level="1">
+    <prompt lang="he">בכדורסל, כמה נקודות שווה קליעה מחוץ לקשת?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">1</answer>
+    <explanation lang="he">קליעה מחוץ לקשת (קו השלוש) שווה 3 נקודות, וקליעה מתוך הקשת שווה 2.</explanation>
+  </question>
+  <question id="general_knowledge_029" level="1">
+    <prompt lang="he">כמה שחקנים יש לכל קבוצת כדורסל על המגרש?</prompt>
+    <answer correct="true">5</answer>
+    <answer correct="false">7</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">6</answer>
+    <explanation lang="he">בכל רגע משחקים חמישה שחקנים מכל קבוצה; השאר יושבים על הספסל.</explanation>
+  </question>
+  <question id="general_knowledge_030" level="1">
+    <prompt lang="he">כמה שחקנים יש לקבוצת כדורגל על המגרש?</prompt>
+    <answer correct="false">12</answer>
+    <answer correct="true">11</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">9</answer>
+    <explanation lang="he">בקבוצת כדורגל משחקים 11 שחקנים על המגרש, כולל השוער.</explanation>
+  </question>
+  <question id="general_knowledge_031" level="1">
+    <prompt lang="he">מי כתב את "רומיאו ויוליה"?</prompt>
+    <answer correct="false">צ'ארלס דיקנס</answer>
+    <answer correct="true">ויליאם שייקספיר</answer>
+    <answer correct="false">בן ג'ונסון</answer>
+    <answer correct="false">מארק טוויין</answer>
+    <explanation lang="he">שייקספיר כתב את הטרגדיה בשנות ה-90 של המאה ה-16.</explanation>
+  </question>
+  <question id="general_knowledge_032" level="1">
+    <prompt lang="he">מי היה האדם הראשון שהלך על הירח?</prompt>
+    <answer correct="false">יורי גגארין</answer>
+    <answer correct="true">ניל ארמסטרונג</answer>
+    <answer correct="false">באז אולדרין</answer>
+    <answer correct="false">מייקל קולינס</answer>
+    <explanation lang="he">ניל ארמסטרונג דרך על הירח ביולי 1969, במשימת אפולו 11.</explanation>
+  </question>
+  <question id="general_knowledge_033" level="1">
+    <prompt lang="he">באיזו עיר נמצא מגדל אייפל?</prompt>
+    <answer correct="false">לונדון</answer>
+    <answer correct="false">רומא</answer>
+    <answer correct="false">מדריד</answer>
+    <answer correct="true">פריז</answer>
+    <explanation lang="he">מגדל אייפל נבנה בפריז לקראת התערוכה העולמית של 1889.</explanation>
+  </question>
+  <question id="general_knowledge_034" level="1">
+    <prompt lang="he">ממה ניזונות בעיקר הפנדות הענקיות?</prompt>
+    <answer correct="false">עלי אקליפטוס</answer>
+    <answer correct="true">במבוק</answer>
+    <answer correct="false">דגים</answer>
+    <answer correct="false">פירות יער</answer>
+    <explanation lang="he">במבוק מהווה כ-99% מהתזונה של הפנדה הענקית.</explanation>
+  </question>
+  <question id="general_knowledge_035" level="1">
+    <prompt lang="he">מהו המרכיב העיקרי בגוואקמולי?</prompt>
+    <answer correct="false">עגבנייה</answer>
+    <answer correct="true">אבוקדו</answer>
+    <answer correct="false">חציל</answer>
+    <answer correct="false">גרגירי חומוס</answer>
+    <explanation lang="he">גוואקמולי הוא מטבל מקסיקני שמכינים מאבוקדו מעוך.</explanation>
+  </question>
+  <question id="general_knowledge_036" level="1">
+    <prompt lang="he">פאייה היא מאכל מסורתי מאיזו מדינה?</prompt>
+    <answer correct="false">יוון</answer>
+    <answer correct="true">ספרד</answer>
+    <answer correct="false">פורטוגל</answer>
+    <answer correct="false">איטליה</answer>
+    <explanation lang="he">פאייה היא מאכל אורז שמקורו בוולנסיה שבחוף המזרחי של ספרד.</explanation>
+  </question>
+  <question id="general_knowledge_037" level="1">
+    <prompt lang="he">כמה מעלות יש בזווית ישרה?</prompt>
+    <answer correct="false">45</answer>
+    <answer correct="false">100</answer>
+    <answer correct="false">180</answer>
+    <answer correct="true">90</answer>
+    <explanation lang="he">זווית ישרה היא רבע סיבוב, 90 מעלות. זווית שטוחה, קו ישר, היא 180 מעלות.</explanation>
+  </question>
+  <question id="general_knowledge_038" level="1">
+    <prompt lang="he">כמה אותיות יש באלפבית העברי?</prompt>
+    <answer correct="false">20</answer>
+    <answer correct="false">24</answer>
+    <answer correct="true">22</answer>
+    <answer correct="false">26</answer>
+    <explanation lang="he">באלפבית העברי 22 אותיות, מא' עד ת'; לחמש מהן יש גם צורה סופית.</explanation>
+  </question>
+  <question id="general_knowledge_039" level="1">
+    <prompt lang="he">מה הייתה השפה העיקרית של רומא העתיקה?</prompt>
+    <answer correct="false">איטלקית</answer>
+    <answer correct="false">יוונית</answer>
+    <answer correct="false">עברית</answer>
+    <answer correct="true">לטינית</answer>
+    <explanation lang="he">לטינית הייתה שפת רומא העתיקה; איטלקית, ספרדית וצרפתית התפתחו ממנה.</explanation>
+  </question>
+  <question id="general_knowledge_040" level="1">
+    <prompt lang="he">איזה זוחל מפורסם ביכולתו לשנות את צבע עורו?</prompt>
+    <answer correct="false">צב יבשה</answer>
+    <answer correct="false">קוברה</answer>
+    <answer correct="true">זיקית</answer>
+    <answer correct="false">תנין</answer>
+    <explanation lang="he">זיקיות משנות צבע כדי לאותת לבני מינן ולווסת את חום גופן.</explanation>
+  </question>
+  <question id="general_knowledge_041" level="1">
+    <prompt lang="he">לאיזו משפחת כלים שייכת החצוצרה?</prompt>
+    <answer correct="false">כלי הקשה</answer>
+    <answer correct="true">כלי נשיפה ממתכת</answer>
+    <answer correct="false">כלי נשיפה מעץ</answer>
+    <answer correct="false">כלי מיתר</answer>
+    <explanation lang="he">בחצוצרה מנגנים בזמזום שפתיים לתוך פומית מתכת, כמו בכל כלי הנשיפה ממתכת.</explanation>
+  </question>
+  <question id="general_knowledge_042" level="1">
+    <prompt lang="he">איך נקראת האמנות היפנית של קיפול נייר?</prompt>
+    <answer correct="true">אוריגמי</answer>
+    <answer correct="false">בונסאי</answer>
+    <answer correct="false">מנגה</answer>
+    <answer correct="false">קאבוקי</answer>
+    <explanation lang="he">המילה אוריגמי מורכבת מהמילים היפניות לקיפול (ori) ולנייר (kami).</explanation>
+  </question>
+  <question id="general_knowledge_043" level="1">
+    <prompt lang="he">מהו בערך חום הגוף התקין של אדם?</prompt>
+    <answer correct="false">35 מעלות צלזיוס</answer>
+    <answer correct="false">34 מעלות צלזיוס</answer>
+    <answer correct="true">37 מעלות צלזיוס</answer>
+    <answer correct="false">40 מעלות צלזיוס</answer>
+    <explanation lang="he">גוף בריא שומר על חום של כ-37 מעלות; מ-38 מעלות ומעלה מדובר בחום (קדחת).</explanation>
+  </question>
+  <question id="general_knowledge_044" level="1">
+    <prompt lang="he">באיזו עיר נמצא פסל החירות?</prompt>
+    <answer correct="false">בוסטון</answer>
+    <answer correct="false">שיקגו</answer>
+    <answer correct="true">ניו יורק</answer>
+    <answer correct="false">וושינגטון</answer>
+    <explanation lang="he">הפסל ניצב באי החירות בנמל ניו יורק; צרפת העניקה אותו לארצות הברית ב-1886.</explanation>
+  </question>
+  <question id="general_knowledge_045" level="1">
+    <prompt lang="he">מעל איזה אוקיינוס טסים בטיסה מלונדון לניו יורק?</prompt>
+    <answer correct="false">ההודי</answer>
+    <answer correct="false">השקט</answer>
+    <answer correct="true">האטלנטי</answer>
+    <answer correct="false">הארקטי</answer>
+    <explanation lang="he">האוקיינוס האטלנטי מפריד בין אמריקה לבין אירופה ואפריקה.</explanation>
+  </question>
+  <question id="general_knowledge_046" level="1">
+    <prompt lang="he">איזה מדען מפורסם בזכות המשוואה E = mc²?</prompt>
+    <answer correct="true">אלברט איינשטיין</answer>
+    <answer correct="false">ניקולה טסלה</answer>
+    <answer correct="false">נילס בוהר</answer>
+    <answer correct="false">אייזק ניוטון</answer>
+    <explanation lang="he">המשוואה של איינשטיין מ-1905 מראה שמסה ואנרגיה שקולות זו לזו.</explanation>
+  </question>
+  <question id="general_knowledge_047" level="1">
+    <prompt lang="he">מהי המדינה הגדולה ביותר באמריקה הדרומית?</prompt>
+    <answer correct="true">ברזיל</answer>
+    <answer correct="false">פרו</answer>
+    <answer correct="false">קולומביה</answer>
+    <answer correct="false">ארגנטינה</answer>
+    <explanation lang="he">ברזיל משתרעת על כמעט מחצית משטחה של אמריקה הדרומית.</explanation>
+  </question>
+  <question id="general_knowledge_048" level="1">
+    <prompt lang="he">איזה חג נחגג בתחפושות ב-31 באוקטובר?</prompt>
+    <answer correct="false">חג הפסחא</answer>
+    <answer correct="false">יום ולנטיין</answer>
+    <answer correct="true">הלואין</answer>
+    <answer correct="false">חג ההודיה</answer>
+    <explanation lang="he">בהלואין ילדים מתחפשים ועוברים מבית לבית כדי לאסוף ממתקים.</explanation>
+  </question>
+  <question id="general_knowledge_049" level="1">
+    <prompt lang="he">איזה מבעלי החיים הימיים האלה הוא יונק?</prompt>
+    <answer correct="false">כריש</answer>
+    <answer correct="true">דולפין</answer>
+    <answer correct="false">דיונון</answer>
+    <answer correct="false">טונה</answer>
+    <explanation lang="he">דולפינים נושמים אוויר, הם בעלי דם חם ומיניקים את צאצאיהם בחלב.</explanation>
+  </question>
+  <question id="general_knowledge_050" level="2">
+    <prompt lang="he">כתב ההירוגליפים שימש איזו תרבות עתיקה?</prompt>
+    <answer correct="false">הוויקינגית</answer>
+    <answer correct="true">המצרית</answer>
+    <answer correct="false">הרומית</answer>
+    <answer correct="false">היוונית</answer>
+    <explanation lang="he">המצרים הקדמונים כתבו בהירוגליפים, סימנים ציוריים שנחקקו במקדשים ובקברים.</explanation>
+  </question>
+  <question id="general_knowledge_051" level="2">
+    <prompt lang="he">כמה מדינות יש בארצות הברית?</prompt>
+    <answer correct="false">52</answer>
+    <answer correct="false">51</answer>
+    <answer correct="true">50</answer>
+    <answer correct="false">48</answer>
+    <explanation lang="he">בארצות הברית 50 מדינות; אלסקה והוואי הצטרפו אחרונות, ב-1959.</explanation>
+  </question>
+  <question id="general_knowledge_052" level="2">
+    <prompt lang="he">איזה גוף מים מפריד בין אנגליה לצרפת?</prompt>
+    <answer correct="true">תעלת למאנש</answer>
+    <answer correct="false">מפרץ ביסקאיה</answer>
+    <answer correct="false">הים הצפוני</answer>
+    <answer correct="false">הים האירי</answer>
+    <explanation lang="he">רוחבה של תעלת למאנש הוא כ-33 קילומטר בנקודה הצרה ביותר, מצר דובר.</explanation>
+  </question>
+  <question id="general_knowledge_053" level="2">
+    <prompt lang="he">איזו מהשפות האלה נכתבת מימין לשמאל?</prompt>
+    <answer correct="false">יוונית</answer>
+    <answer correct="false">רוסית</answer>
+    <answer correct="false">הינדי</answer>
+    <answer correct="true">ערבית</answer>
+    <explanation lang="he">ערבית, כמו עברית, נכתבת מימין לשמאל.</explanation>
+  </question>
+  <question id="general_knowledge_054" level="2">
+    <prompt lang="he">הקילט הוא בגד מסורתי מאיזו ארץ?</prompt>
+    <answer correct="false">נורווגיה</answer>
+    <answer correct="false">אירלנד</answer>
+    <answer correct="false">הולנד</answer>
+    <answer correct="true">סקוטלנד</answer>
+    <explanation lang="he">הקילט, חצאית משובצת עד הברך, הוא חלק מהלבוש המסורתי של הרמות בסקוטלנד.</explanation>
+  </question>
+  <question id="general_knowledge_055" level="2">
+    <prompt lang="he">כל כמה שנים מתקיימים משחקי הקיץ האולימפיים?</prompt>
+    <answer correct="true">כל 4 שנים</answer>
+    <answer correct="false">כל 5 שנים</answer>
+    <answer correct="false">כל שנה</answer>
+    <answer correct="false">כל שנתיים</answer>
+    <explanation lang="he">משחקי הקיץ מתקיימים אחת לארבע שנים; משחקי טוקיו 2020 נדחו ל-2021.</explanation>
+  </question>
+  <question id="general_knowledge_056" level="2">
+    <prompt lang="he">איזו ציפור היא סמל מקובל לשלום?</prompt>
+    <answer correct="true">יונה</answer>
+    <answer correct="false">עורב</answer>
+    <answer correct="false">ינשוף</answer>
+    <answer correct="false">נשר</answer>
+    <explanation lang="he">יונה לבנה, לעיתים עם עלה זית במקורה, מסמלת שלום.</explanation>
+  </question>
+  <question id="general_knowledge_057" level="2">
+    <prompt lang="he">באיזה ענף ספורט משחקים עם דסקית (פאק)?</prompt>
+    <answer correct="false">לקרוס</answer>
+    <answer correct="true">הוקי קרח</answer>
+    <answer correct="false">קרלינג</answer>
+    <answer correct="false">פולו</answer>
+    <explanation lang="he">שחקני הוקי קרח משתמשים במקלות כדי לשגר דסקית גומי קשה אל השער.</explanation>
+  </question>
+  <question id="general_knowledge_058" level="2">
+    <prompt lang="he">טור דה פראנס הוא מרוץ מפורסם באיזה ענף?</prompt>
+    <answer correct="true">אופניים</answer>
+    <answer correct="false">מרוצי מכוניות</answer>
+    <answer correct="false">שיט</answer>
+    <answer correct="false">ריצה</answer>
+    <explanation lang="he">טור דה פראנס הוא מרוץ אופניים בן שלושה שבועות; הוא נערך לראשונה ב-1903.</explanation>
+  </question>
+  <question id="general_knowledge_059" level="2">
+    <prompt lang="he">באיזה ענף ספורט אפשר להשיג "הול אין וואן"?</prompt>
+    <answer correct="false">קריקט</answer>
+    <answer correct="false">באולינג</answer>
+    <answer correct="true">גולף</answer>
+    <answer correct="false">טניס</answer>
+    <explanation lang="he">הול אין וואן פירושו שהכדור נכנס לגומה במכה אחת מנקודת הפתיחה.</explanation>
+  </question>
+  <question id="general_knowledge_060" level="2">
+    <prompt lang="he">מהו האיבר הגדול ביותר בגוף האדם?</prompt>
+    <answer correct="true">העור</answer>
+    <answer correct="false">הריאות</answer>
+    <answer correct="false">הכבד</answer>
+    <answer correct="false">המוח</answer>
+    <explanation lang="he">העור מכסה את כל הגוף, ומשקלו אצל אדם בוגר הוא כמה קילוגרמים.</explanation>
+  </question>
+  <question id="general_knowledge_061" level="2">
+    <prompt lang="he">כמה עצמות יש בגוף של אדם בוגר?</prompt>
+    <answer correct="false">306</answer>
+    <answer correct="true">206</answer>
+    <answer correct="false">226</answer>
+    <answer correct="false">186</answer>
+    <explanation lang="he">תינוקות נולדים עם כ-300 עצמות; רבות מהן מתאחות, ואצל מבוגרים נשארות 206.</explanation>
+  </question>
+  <question id="general_knowledge_062" level="2">
+    <prompt lang="he">מי צייר את "ליל כוכבים"?</prompt>
+    <answer correct="false">קלוד מונה</answer>
+    <answer correct="false">פבלו פיקאסו</answer>
+    <answer correct="false">פול סזאן</answer>
+    <answer correct="true">וינסנט ואן גוך</answer>
+    <explanation lang="he">ואן גוך צייר את "ליל כוכבים" ב-1889, בזמן אשפוזו בדרום צרפת.</explanation>
+  </question>
+  <question id="general_knowledge_063" level="2">
+    <prompt lang="he">מי כתב את הרומן "1984"?</prompt>
+    <answer correct="false">ז'ול ורן</answer>
+    <answer correct="false">ה. ג. ולס</answer>
+    <answer correct="true">ג'ורג' אורוול</answer>
+    <answer correct="false">ריי ברדבורי</answer>
+    <explanation lang="he">ברומן של ג'ורג' אורוול מ-1949 הופיעו לראשונה "האח הגדול" ומשטרת המחשבות.</explanation>
+  </question>
+  <question id="general_knowledge_064" level="2">
+    <prompt lang="he">על ידי מי נכתבו ספרי הארי פוטר?</prompt>
+    <answer correct="false">ג'.ר.ר. טולקין</answer>
+    <answer correct="true">ג'יי קיי רולינג</answer>
+    <answer correct="false">סי. אס. לואיס</answer>
+    <answer correct="false">רואלד דאל</answer>
+    <explanation lang="he">ג'יי קיי רולינג פרסמה את ספר הארי פוטר הראשון ב-1997.</explanation>
+  </question>
+  <question id="general_knowledge_065" level="2">
+    <prompt lang="he">בספריו של מי מופיע הבלש שרלוק הולמס?</prompt>
+    <answer correct="true">ארתור קונן דויל</answer>
+    <answer correct="false">אגתה כריסטי</answer>
+    <answer correct="false">אדגר אלן פו</answer>
+    <answer correct="false">צ'ארלס דיקנס</answer>
+    <explanation lang="he">ארתור קונן דויל פרסם את סיפור שרלוק הולמס הראשון ב-1887.</explanation>
+  </question>
+  <question id="general_knowledge_066" level="2">
+    <prompt lang="he">מי האדם הראשון שהגיע לחלל?</prompt>
+    <answer correct="false">אלן שפרד</answer>
+    <answer correct="true">יורי גגארין</answer>
+    <answer correct="false">ג'ון גלן</answer>
+    <answer correct="false">ניל ארמסטרונג</answer>
+    <explanation lang="he">הקוסמונאוט הסובייטי יורי גגארין הקיף את כדור הארץ ב-12 באפריל 1961.</explanation>
+  </question>
+  <question id="general_knowledge_067" level="2">
+    <prompt lang="he">איזה כוכב לכת לשעבר הוגדר ב-2006 ככוכב לכת ננסי?</prompt>
+    <answer correct="true">פלוטו</answer>
+    <answer correct="false">נפטון</answer>
+    <answer correct="false">אורנוס</answer>
+    <answer correct="false">כוכב חמה</answer>
+    <explanation lang="he">ב-2006 קבע האיגוד האסטרונומי הבין-לאומי הגדרה לכוכב לכת, ולפיה פלוטו הוא כוכב לכת ננסי.</explanation>
+  </question>
+  <question id="general_knowledge_068" level="2">
+    <prompt lang="he">לזכות מי נזקפת הטיסה הממונעת הראשונה במטוס, ב-1903?</prompt>
+    <answer correct="false">צ'ארלס לינדברג</answer>
+    <answer correct="false">האחים מונגולפייה</answer>
+    <answer correct="true">האחים רייט</answer>
+    <answer correct="false">אמיליה ארהארט</answer>
+    <explanation lang="he">אורוויל ווילבר רייט טסו בקיטי הוק שבצפון קרוליינה ב-17 בדצמבר 1903.</explanation>
+  </question>
+  <question id="general_knowledge_069" level="2">
+    <prompt lang="he">מהו היונק היחיד שמסוגל לעוף באמת?</prompt>
+    <answer correct="false">סנאי מעופף</answer>
+    <answer correct="false">למור מעופף</answer>
+    <answer correct="false">דג מעופף</answer>
+    <answer correct="true">עטלף</answer>
+    <explanation lang="he">עטלפים עפים בניפוף כנפיים; סנאים מעופפים ולמורים מעופפים רק דואים.</explanation>
+  </question>
+  <question id="general_knowledge_070" level="2">
+    <prompt lang="he">אילו איברים מסננים את הדם ומייצרים שתן?</prompt>
+    <answer correct="false">הריאות</answer>
+    <answer correct="false">הכבד</answer>
+    <answer correct="false">הטחול</answer>
+    <answer correct="true">הכליות</answer>
+    <explanation lang="he">הכליות מסלקות פסולת ועודפי מים מהדם והופכות אותם לשתן.</explanation>
+  </question>
+  <question id="general_knowledge_071" level="2">
+    <prompt lang="he">מכמה חללים (עליות וחדרים) בנוי לב האדם?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="true">4</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">6</answer>
+    <explanation lang="he">בלב שתי עליות בחלק העליון ושני חדרים בחלק התחתון.</explanation>
+  </question>
+  <question id="general_knowledge_072" level="2">
+    <prompt lang="he">מהו המדבר החם הגדול בעולם?</prompt>
+    <answer correct="false">קלהרי</answer>
+    <answer correct="true">סהרה</answer>
+    <answer correct="false">גובי</answer>
+    <answer correct="false">המדבר הערבי</answer>
+    <explanation lang="he">הסהרה משתרעת על כ-9 מיליון קילומטר רבוע בצפון אפריקה; רק מדבריות קוטביים גדולים ממנה.</explanation>
+  </question>
+  <question id="general_knowledge_073" level="2">
+    <prompt lang="he">היכן נמצאת הנקודה הנמוכה ביותר ביבשה על פני כדור הארץ?</prompt>
+    <answer correct="false">עמק המוות</answer>
+    <answer correct="false">אגם עסל</answer>
+    <answer correct="false">אגם אייר</answer>
+    <answer correct="true">חוף ים המלח</answer>
+    <explanation lang="he">חוף ים המלח נמצא יותר מ-430 מטר מתחת לפני הים, והוא ממשיך לרדת.</explanation>
+  </question>
+  <question id="general_knowledge_074" level="2">
+    <prompt lang="he">מהו האי הגדול בעולם (בלי למנות יבשות)?</prompt>
+    <answer correct="true">גרינלנד</answer>
+    <answer correct="false">בורנאו</answer>
+    <answer correct="false">מדגסקר</answer>
+    <answer correct="false">גינאה החדשה</answer>
+    <explanation lang="he">שטחה של גרינלנד כ-2.1 מיליון קילומטר רבוע; אוסטרליה נחשבת יבשת.</explanation>
+  </question>
+  <question id="general_knowledge_075" level="2">
+    <prompt lang="he">מהי המדינה הקטנה בעולם בשטחה?</prompt>
+    <answer correct="false">סן מרינו</answer>
+    <answer correct="false">מונקו</answer>
+    <answer correct="true">הוותיקן</answer>
+    <answer correct="false">ליכטנשטיין</answer>
+    <explanation lang="he">הוותיקן, השוכן בתוך רומא, משתרע על פחות מחצי קילומטר רבוע.</explanation>
+  </question>
+  <question id="general_knowledge_076" level="2">
+    <prompt lang="he">איזו מדינה בארצות הברית היא הגדולה ביותר בשטחה?</prompt>
+    <answer correct="false">טקסס</answer>
+    <answer correct="false">קליפורניה</answer>
+    <answer correct="true">אלסקה</answer>
+    <answer correct="false">מונטנה</answer>
+    <explanation lang="he">אלסקה גדולה פי יותר משניים מטקסס, המדינה השנייה בגודלה.</explanation>
+  </question>
+  <question id="general_knowledge_077" level="2">
+    <prompt lang="he">באיזו מדינה נמצא הטאג' מהאל?</prompt>
+    <answer correct="false">בנגלדש</answer>
+    <answer correct="false">פקיסטן</answer>
+    <answer correct="false">איראן</answer>
+    <answer correct="true">הודו</answer>
+    <explanation lang="he">הטאג' מהאל באגרה שבהודו הוא מאוזוליאום משיש שבנה שאה ג'האן לזכר אשתו.</explanation>
+  </question>
+  <question id="general_knowledge_078" level="2">
+    <prompt lang="he">מעל איזו עיר מתנשא פסל ישו הגואל?</prompt>
+    <answer correct="false">לימה</answer>
+    <answer correct="true">ריו דה ז'ניירו</answer>
+    <answer correct="false">בואנוס איירס</answer>
+    <answer correct="false">סאו פאולו</answer>
+    <explanation lang="he">הפסל ניצב על הר קורקובדו מעל ריו דה ז'ניירו שבברזיל.</explanation>
+  </question>
+  <question id="general_knowledge_079" level="2">
+    <prompt lang="he">שוקולד מכינים מהפולים של איזה צמח?</prompt>
+    <answer correct="false">חרוב</answer>
+    <answer correct="false">וניל</answer>
+    <answer correct="true">קקאו</answer>
+    <answer correct="false">קפה</answer>
+    <explanation lang="he">את פולי הקקאו מתסיסים, קולים וטוחנים כדי להכין שוקולד.</explanation>
+  </question>
+  <question id="general_knowledge_080" level="2">
+    <prompt lang="he">כמה משבצות יש בלוח שחמט?</prompt>
+    <answer correct="true">64</answer>
+    <answer correct="false">81</answer>
+    <answer correct="false">48</answer>
+    <answer correct="false">100</answer>
+    <explanation lang="he">בלוח שחמט 8 שורות של 8 משבצות, בהירות וכהות לסירוגין.</explanation>
+  </question>
+  <question id="general_knowledge_081" level="2">
+    <prompt lang="he">בכדורסל, כמה נקודות שווה קליעה מקו העונשין?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="he">כל זריקת עונשין מוצלחת, מקו העונשין, שווה נקודה אחת.</explanation>
+  </question>
+  <question id="general_knowledge_082" level="2">
+    <prompt lang="he">בכדורגל, מהו "הטריק"?</prompt>
+    <answer correct="true">שלושה שערים של שחקן אחד</answer>
+    <answer correct="false">שער ישיר מבעיטת קרן</answer>
+    <answer correct="false">שלושה ניצחונות ברצף</answer>
+    <answer correct="false">שער שהובקע בנגיחה</answer>
+    <explanation lang="he">הטריק הוא כששחקן אחד כובש שלושה שערים במשחק אחד.</explanation>
+  </question>
+  <question id="general_knowledge_083" level="3">
+    <prompt lang="he">מי צייר את תקרת הקפלה הסיסטינית?</prompt>
+    <answer correct="false">דונטלו</answer>
+    <answer correct="true">מיכלאנג'לו</answer>
+    <answer correct="false">לאונרדו דה וינצ'י</answer>
+    <answer correct="false">רפאל</answer>
+    <explanation lang="he">מיכלאנג'לו צייר את התקרה בין 1508 ל-1512, כולל את "בריאת אדם".</explanation>
+  </question>
+  <question id="general_knowledge_084" level="3">
+    <prompt lang="he">לאיזה משורר יווני עתיק מיוחסת האודיסאה?</prompt>
+    <answer correct="false">סופוקלס</answer>
+    <answer correct="false">סאפפו</answer>
+    <answer correct="true">הומרוס</answer>
+    <answer correct="false">איזופוס</answer>
+    <explanation lang="he">לפי המסורת, האיליאדה והאודיסאה חוברו בידי הומרוס, בערך במאה ה-8 לפני הספירה.</explanation>
+  </question>
+  <question id="general_knowledge_085" level="3">
+    <prompt lang="he">באיזה אלפבית כותבים רוסית?</prompt>
+    <answer correct="false">יווני</answer>
+    <answer correct="false">ארמני</answer>
+    <answer correct="true">קירילי</answer>
+    <answer correct="false">לטיני</answer>
+    <explanation lang="he">רוסית נכתבת באלפבית הקירילי, שהתבסס במידה רבה על האותיות היווניות.</explanation>
+  </question>
+  <question id="general_knowledge_086" level="3">
+    <prompt lang="he">איזה מלחין המשיך להלחין גם אחרי שאיבד את שמיעתו?</prompt>
+    <answer correct="true">לודוויג ואן בטהובן</answer>
+    <answer correct="false">וולפגנג אמדאוס מוצרט</answer>
+    <answer correct="false">יוהאן סבסטיאן באך</answer>
+    <answer correct="false">פרדריק שופן</answer>
+    <explanation lang="he">בטהובן היה חירש כמעט לגמרי כשכתב את הסימפוניה התשיעית שלו.</explanation>
+  </question>
+  <question id="general_knowledge_087" level="3">
+    <prompt lang="he">מאיזו עיר באנגליה הגיעה להקת הביטלס?</prompt>
+    <answer correct="false">לונדון</answer>
+    <answer correct="false">מנצ'סטר</answer>
+    <answer correct="false">ברמינגהם</answer>
+    <answer correct="true">ליברפול</answer>
+    <explanation lang="he">ג'ון, פול, ג'ורג' ורינגו הקימו את הלהקה בליברפול בתחילת שנות ה-60.</explanation>
+  </question>
+  <question id="general_knowledge_088" level="3">
+    <prompt lang="he">איזה ויטמין העור מייצר בחשיפה לשמש?</prompt>
+    <answer correct="false">ויטמין B12</answer>
+    <answer correct="true">ויטמין D</answer>
+    <answer correct="false">ויטמין A</answer>
+    <answer correct="false">ויטמין C</answer>
+    <explanation lang="he">קרינת UVB מהשמש מאפשרת לעור לייצר ויטמין D, החיוני לעצמות חזקות.</explanation>
+  </question>
+  <question id="general_knowledge_089" level="3">
+    <prompt lang="he">מהו המקום העמוק ביותר הידוע באוקיינוסים?</prompt>
+    <answer correct="false">שקע יאווה</answer>
+    <answer correct="false">שקע טונגה</answer>
+    <answer correct="true">שקע מריאנה</answer>
+    <answer correct="false">שקע פוארטו ריקו</answer>
+    <explanation lang="he">מעמקי צ'לנג'ר בשקע מריאנה מגיעים לעומק של כמעט 11 קילומטר.</explanation>
+  </question>
+  <question id="general_knowledge_090" level="3">
+    <prompt lang="he">מה פירוש הביטוי הלטיני carpe diem?</prompt>
+    <answer correct="false">להכיר את עצמך</answer>
+    <answer correct="true">לנצל את היום</answer>
+    <answer correct="false">הזמן טס</answer>
+    <answer correct="false">האהבה מנצחת הכול</answer>
+    <explanation lang="he">את הביטוי טבע המשורר הרומי הורטיוס: לנצל את היום ואת ההווה.</explanation>
+  </question>
+  <question id="general_knowledge_091" level="3">
+    <prompt lang="he">איזו מדינה נקראת על שם קו המשווה?</prompt>
+    <answer correct="false">גבון</answer>
+    <answer correct="false">קניה</answer>
+    <answer correct="false">קולומביה</answer>
+    <answer correct="true">אקוודור</answer>
+    <explanation lang="he">בספרדית אקוודור פירושו קו המשווה; הקו עובר במדינה ממש מצפון לבירה קיטו.</explanation>
+  </question>
+  <question id="general_knowledge_092" level="3">
+    <prompt lang="he">באיזו מדינה נמצאת העיר העתיקה פטרה?</prompt>
+    <answer correct="true">ירדן</answer>
+    <answer correct="false">לבנון</answer>
+    <answer correct="false">מצרים</answer>
+    <answer correct="false">סוריה</answer>
+    <explanation lang="he">פטרה, החצובה בצוקי אבן חול אדמדמה, נמצאת בדרום ירדן.</explanation>
+  </question>
+  <question id="general_knowledge_093" level="3">
+    <prompt lang="he">איזו עיר גדולה שוכנת גם באירופה וגם באסיה?</prompt>
+    <answer correct="false">מוסקבה</answer>
+    <answer correct="false">אתונה</answer>
+    <answer correct="true">איסטנבול</answer>
+    <answer correct="false">קהיר</answer>
+    <explanation lang="he">איסטנבול משתרעת משני צידי מצר הבוספורוס, המפריד בין אירופה לאסיה.</explanation>
+  </question>
+  <question id="general_knowledge_094" level="3">
+    <prompt lang="he">קימצ'י, כרוב חריף מותסס, הוא מאכל יסוד במטבח של איזו מדינה?</prompt>
+    <answer correct="false">תאילנד</answer>
+    <answer correct="false">יפן</answer>
+    <answer correct="true">קוריאה</answer>
+    <answer correct="false">וייטנאם</answer>
+    <explanation lang="he">בקוריאה מגישים קימצ'י כתוספת כמעט בכל ארוחה.</explanation>
+  </question>
+  <question id="general_knowledge_095" level="3">
+    <prompt lang="he">בכדורסל, מהי עבירת "הליכה" (traveling)?</prompt>
+    <answer correct="false">נגיעה בכדור בדרכו מטה לסל</answer>
+    <answer correct="false">החזקת הכדור יותר מ-5 שניות</answer>
+    <answer correct="true">צעדים עם הכדור ביד בלי לכדרר</answer>
+    <answer correct="false">יציאה מחוץ לקווי המגרש</answer>
+    <explanation lang="he">צעדים רבים מדי כשהכדור ביד, בלי כדרור, הם עבירת הליכה, והכדור עובר ליריבה.</explanation>
+  </question>
+  <question id="general_knowledge_096" level="3">
+    <prompt lang="he">מהי בירת טורקיה?</prompt>
+    <answer correct="true">אנקרה</answer>
+    <answer correct="false">איסטנבול</answer>
+    <answer correct="false">איזמיר</answer>
+    <answer correct="false">אנטליה</answer>
+    <explanation lang="he">אנקרה הפכה לבירה ב-1923; איסטנבול גדולה ממנה אך אינה הבירה.</explanation>
+  </question>
+  <question id="general_knowledge_097" level="3">
+    <prompt lang="he">מהי בירת ברזיל?</prompt>
+    <answer correct="false">סלבדור</answer>
+    <answer correct="true">ברזיליה</answer>
+    <answer correct="false">סאו פאולו</answer>
+    <answer correct="false">ריו דה ז'ניירו</answer>
+    <explanation lang="he">ברזיליה נבנתה מאפס והחליפה את ריו דה ז'ניירו כבירה ב-1960.</explanation>
+  </question>
+  <question id="general_knowledge_098" level="3">
+    <prompt lang="he">באיזה אזור של אפריקה מדברים סוואהילי באופן נרחב?</prompt>
+    <answer correct="true">מזרח היבשת</answer>
+    <answer correct="false">מערב היבשת</answer>
+    <answer correct="false">מרכז הסהרה</answer>
+    <answer correct="false">צפון היבשת</answer>
+    <explanation lang="he">סוואהילי היא שפה רשמית בטנזניה ובקניה ושפה משותפת ברחבי מזרח אפריקה.</explanation>
+  </question>
+  <question id="general_knowledge_099" level="3">
+    <prompt lang="he">מהי בירת קניה?</prompt>
+    <answer correct="false">קמפלה</answer>
+    <answer correct="false">מומבסה</answer>
+    <answer correct="false">אדיס אבבה</answer>
+    <answer correct="true">ניירובי</answer>
+    <explanation lang="he">ניירובי היא בירת קניה והעיר הגדולה בה; קמפלה ואדיס אבבה הן בירות של אוגנדה ואתיופיה.</explanation>
+  </question>
+  <question id="general_knowledge_100" level="3">
+    <prompt lang="he">מהו האגם הגדול בעולם בשטחו?</prompt>
+    <answer correct="false">אגם באיקל</answer>
+    <answer correct="true">הים הכספי</answer>
+    <answer correct="false">אגם סופיריור</answer>
+    <answer correct="false">אגם ויקטוריה</answer>
+    <explanation lang="he">למרות שמו, הים הכספי המלוח הוא אגם, ולחופיו שוכנות חמש מדינות.</explanation>
+  </question>
+  <question id="general_knowledge_101" level="3">
+    <prompt lang="he">"טבעת האש", חגורה של הרי געש ורעידות אדמה, מקיפה איזה אוקיינוס?</prompt>
+    <answer correct="false">ההודי</answer>
+    <answer correct="false">הארקטי</answer>
+    <answer correct="true">השקט</answer>
+    <answer correct="false">האטלנטי</answer>
+    <explanation lang="he">רוב הרי הגעש הפעילים בעולם נמצאים לאורך שולי האוקיינוס השקט.</explanation>
+  </question>
+  <question id="general_knowledge_102" level="3">
+    <prompt lang="he">באיזו מדינה נמצא הר קילימנג'רו?</prompt>
+    <answer correct="true">טנזניה</answer>
+    <answer correct="false">אוגנדה</answer>
+    <answer correct="false">אתיופיה</answer>
+    <answer correct="false">קניה</answer>
+    <explanation lang="he">קילימנג'רו, ההר הגבוה באפריקה, נמצא בצפון טנזניה סמוך לגבול קניה.</explanation>
+  </question>
+  <question id="general_knowledge_103" level="3">
+    <prompt lang="he">על הגבול בין אילו שתי מדינות נמצא הר האוורסט?</prompt>
+    <answer correct="false">הודו ונפאל</answer>
+    <answer correct="false">נפאל ופקיסטן</answer>
+    <answer correct="false">בהוטן וסין</answer>
+    <answer correct="true">נפאל וסין</answer>
+    <explanation lang="he">הפסגה נמצאת על הגבול בין נפאל לבין חבל טיבט שבסין.</explanation>
+  </question>
+  <question id="general_knowledge_104" level="3">
+    <prompt lang="he">ב"שר הטבעות", היכן יש להשמיד את הטבעת האחת?</prompt>
+    <answer correct="false">ריוונדל</answer>
+    <answer correct="false">הפלך</answer>
+    <answer correct="true">הר האבדון</answer>
+    <answer correct="false">מינאס טירית</answer>
+    <explanation lang="he">פרודו נושא את הטבעת אל הר האבדון במורדור, האש היחידה שיכולה להשמיד אותה.</explanation>
+  </question>
+  <question id="general_knowledge_105" level="3">
+    <prompt lang="he">מי כתבה את "גאווה ודעה קדומה"?</prompt>
+    <answer correct="false">וירג'יניה וולף</answer>
+    <answer correct="true">ג'יין אוסטן</answer>
+    <answer correct="false">אמילי ברונטה</answer>
+    <answer correct="false">שרלוט ברונטה</answer>
+    <explanation lang="he">ג'יין אוסטן פרסמה את "גאווה ודעה קדומה" ב-1813.</explanation>
+  </question>
+  <question id="general_knowledge_106" level="3">
+    <prompt lang="he">על ידי מי נכתב הרומן "פרנקנשטיין"?</prompt>
+    <answer correct="false">ה. ג. ולס</answer>
+    <answer correct="true">מרי שלי</answer>
+    <answer correct="false">לורד ביירון</answer>
+    <answer correct="false">בראם סטוקר</answer>
+    <explanation lang="he">מרי שלי פרסמה את "פרנקנשטיין" ב-1818, כשהייתה בת 20.</explanation>
+  </question>
+  <question id="general_knowledge_107" level="3">
+    <prompt lang="he">המלט הוא נסיך של איזו ממלכה?</prompt>
+    <answer correct="false">שוודיה</answer>
+    <answer correct="false">נורווגיה</answer>
+    <answer correct="false">אנגליה</answer>
+    <answer correct="true">דנמרק</answer>
+    <explanation lang="he">שייקספיר מיקם את "המלט" בטירת אלסינור שבדנמרק.</explanation>
+  </question>
+  <question id="general_knowledge_108" level="3">
+    <prompt lang="he">מי צייר את "גרניקה", מחאה נגד הפצצת עיירה בספרד?</prompt>
+    <answer correct="false">חואן מירו</answer>
+    <answer correct="false">אל גרקו</answer>
+    <answer correct="false">חואן גריס</answer>
+    <answer correct="true">פבלו פיקאסו</answer>
+    <explanation lang="he">פיקאסו צייר את "גרניקה" ב-1937, אחרי הפצצת העיירה במלחמת האזרחים בספרד.</explanation>
+  </question>
+  <question id="general_knowledge_109" level="3">
+    <prompt lang="he">עם איזו תנועה באמנות מזוהה בעיקר קלוד מונה?</prompt>
+    <answer correct="false">בארוק</answer>
+    <answer correct="false">סוריאליזם</answer>
+    <answer correct="false">קוביזם</answer>
+    <answer correct="true">אימפרסיוניזם</answer>
+    <explanation lang="he">שם התנועה נגזר מציורו של מונה "אימפרסיה, זריחה" מ-1872.</explanation>
+  </question>
+  <question id="general_knowledge_110" level="3">
+    <prompt lang="he">איזו צורת שיר יפנית בנויה משלוש שורות של 5, 7 ו-5 הברות?</prompt>
+    <answer correct="false">טנקה</answer>
+    <answer correct="true">הייקו</answer>
+    <answer correct="false">לימריק</answer>
+    <answer correct="false">סונטה</answer>
+    <explanation lang="he">הייקו מסורתי מונה 17 הברות בתבנית של 5, 7 ו-5, ולעיתים קרובות רומז לעונה.</explanation>
+  </question>
+  <question id="general_knowledge_111" level="3">
+    <prompt lang="he">היכן נערכו המשחקים האולימפיים המודרניים הראשונים, ב-1896?</prompt>
+    <answer correct="false">רומא</answer>
+    <answer correct="false">פריז</answer>
+    <answer correct="false">לונדון</answer>
+    <answer correct="true">אתונה</answer>
+    <explanation lang="he">המשחקים המודרניים החלו באתונה ב-1896, לכבוד המשחקים האולימפיים של יוון העתיקה.</explanation>
+  </question>
+  <question id="general_knowledge_112" level="3">
+    <prompt lang="he">כמה שחקנים מכל קבוצה נמצאים על מגרש הכדורעף?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">7</answer>
+    <answer correct="true">6</answer>
+    <explanation lang="he">בכדורעף אולמות משחקים שישה שחקנים בכל צד; בכדורעף חופים, שניים.</explanation>
+  </question>
+  <question id="general_knowledge_113" level="3">
+    <prompt lang="he">כמה זמן נמשך משחק NBA רגיל, בלי הארכות?</prompt>
+    <answer correct="false">45 דקות</answer>
+    <answer correct="false">40 דקות</answer>
+    <answer correct="true">48 דקות</answer>
+    <answer correct="false">60 דקות</answer>
+    <explanation lang="he">משחק NBA בנוי מארבעה רבעים של 12 דקות; במשחקי FIBA הרבעים בני 10 דקות.</explanation>
+  </question>
+  <question id="general_knowledge_114" level="3">
+    <prompt lang="he">איזה גז מהווה את רוב האטמוספירה של כדור הארץ?</prompt>
+    <answer correct="true">חנקן</answer>
+    <answer correct="false">חמצן</answer>
+    <answer correct="false">ארגון</answer>
+    <answer correct="false">פחמן דו-חמצני</answer>
+    <explanation lang="he">האוויר מורכב מכ-78% חנקן ומכ-21% חמצן.</explanation>
+  </question>
+  <question id="general_knowledge_115" level="3">
+    <prompt lang="he">בערך כמה זמן לוקח לאור השמש להגיע לכדור הארץ?</prompt>
+    <answer correct="true">8 דקות</answer>
+    <answer correct="false">8 שעות</answer>
+    <answer correct="false">8 שניות</answer>
+    <answer correct="false">דקה אחת</answer>
+    <explanation lang="he">האור עובר את 150 מיליון הקילומטרים מהשמש בכ-8 דקות ו-20 שניות.</explanation>
+  </question>
+  <question id="general_knowledge_116" level="3">
+    <prompt lang="he">על פני איזה כוכב לכת שורר החום הגבוה ביותר?</prompt>
+    <answer correct="true">נוגה</answer>
+    <answer correct="false">כוכב חמה</answer>
+    <answer correct="false">מאדים</answer>
+    <answer correct="false">צדק</answer>
+    <explanation lang="he">האטמוספירה הסמיכה של נוגה לוכדת חום, ולכן הוא חם אפילו מכוכב חמה הקרוב יותר לשמש.</explanation>
+  </question>
+  <question id="general_knowledge_117" level="3">
+    <prompt lang="he">מי גילה את הפניצילין ב-1928?</prompt>
+    <answer correct="false">ג'ונאס סאלק</answer>
+    <answer correct="true">אלכסנדר פלמינג</answer>
+    <answer correct="false">רוברט קוך</answer>
+    <answer correct="false">לואי פסטר</answer>
+    <explanation lang="he">פלמינג הבחין שעובש הרג את החיידקים סביבו, וכך נפתחה הדרך לאנטיביוטיקה הראשונה.</explanation>
+  </question>
+  <question id="general_knowledge_118" level="3">
+    <prompt lang="he">מי המציא את הרשת העולמית (World Wide Web)?</prompt>
+    <answer correct="false">ביל גייטס</answer>
+    <answer correct="false">סטיב ג'ובס</answer>
+    <answer correct="true">טים ברנרס-לי</answer>
+    <answer correct="false">וינט סרף</answer>
+    <explanation lang="he">טים ברנרס-לי הציע את הרשת העולמית ב-1989, כשעבד במעבדת CERN.</explanation>
+  </question>
+  <question id="general_knowledge_119" level="3">
+    <prompt lang="he">מהי העצם הארוכה ביותר בגוף האדם?</prompt>
+    <answer correct="true">עצם הירך</answer>
+    <answer correct="false">עצם הזרוע</answer>
+    <answer correct="false">השוקית</answer>
+    <answer correct="false">השוקה</answer>
+    <explanation lang="he">עצם הירך מהווה כרבע מגובהו של אדם.</explanation>
+  </question>
+  <question id="general_knowledge_120" level="3">
+    <prompt lang="he">כמה לבבות יש לתמנון?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">4</answer>
+    <explanation lang="he">שני לבבות מזרימים דם דרך הזימים, והשלישי מזרים אותו לשאר הגוף.</explanation>
+  </question>
+  <question id="general_knowledge_121" level="4">
+    <prompt lang="he">מהי בירת מרוקו?</prompt>
+    <answer correct="false">מרקש</answer>
+    <answer correct="false">קזבלנקה</answer>
+    <answer correct="false">פאס</answer>
+    <answer correct="true">רבאט</answer>
+    <explanation lang="he">רבאט היא הבירה; קזבלנקה היא העיר הגדולה ביותר במרוקו.</explanation>
+  </question>
+  <question id="general_knowledge_122" level="4">
+    <prompt lang="he">מהי בירת ניגריה?</prompt>
+    <answer correct="true">אבוג'ה</answer>
+    <answer correct="false">איבדן</answer>
+    <answer correct="false">לאגוס</answer>
+    <answer correct="false">קאנו</answer>
+    <explanation lang="he">אבוג'ה, עיר מתוכננת במרכז המדינה, החליפה את לאגוס כבירה ב-1991.</explanation>
+  </question>
+  <question id="general_knowledge_123" level="4">
+    <prompt lang="he">איזו מדינה מוקפת כולה בשטחה של דרום אפריקה?</prompt>
+    <answer correct="true">לסוטו</answer>
+    <answer correct="false">אסוואטיני</answer>
+    <answer correct="false">נמיביה</answer>
+    <answer correct="false">בוטסואנה</answer>
+    <explanation lang="he">לסוטו היא ממלכה הררית המוקפת לגמרי בדרום אפריקה; אסוואטיני גובלת גם במוזמביק.</explanation>
+  </question>
+  <question id="general_knowledge_124" level="4">
+    <prompt lang="he">כמה ערי בירה יש לדרום אפריקה?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">2</answer>
+    <explanation lang="he">פרטוריה היא בירת הממשלה, קייפטאון בירת הפרלמנט ובלומפונטיין בירת מערכת המשפט.</explanation>
+  </question>
+  <question id="general_knowledge_125" level="4">
+    <prompt lang="he">מהי עיר הבירה הצפונית ביותר של מדינה ריבונית?</prompt>
+    <answer correct="true">רייקיאוויק</answer>
+    <answer correct="false">הלסינקי</answer>
+    <answer correct="false">אוסלו</answer>
+    <answer correct="false">שטוקהולם</answer>
+    <explanation lang="he">רייקיאוויק, בירת איסלנד, שוכנת בקו רוחב 64 מעלות צפון, מעט מדרום לחוג הקוטב הצפוני.</explanation>
+  </question>
+  <question id="general_knowledge_126" level="4">
+    <prompt lang="he">מהו האגם העמוק ביותר בעולם?</prompt>
+    <answer correct="false">אגם טנגניקה</answer>
+    <answer correct="false">הים הכספי</answer>
+    <answer correct="false">אגם סופיריור</answer>
+    <answer correct="true">אגם באיקל</answer>
+    <explanation lang="he">אגם באיקל בסיביר עמוק מ-1,600 מטר ומכיל כחמישית מהמים המתוקים הלא קפואים שעל פני כדור הארץ.</explanation>
+  </question>
+  <question id="general_knowledge_127" level="4">
+    <prompt lang="he">מהו ההר השני בגובהו בעולם?</prompt>
+    <answer correct="true">הר K2</answer>
+    <answer correct="false">הר לוטסה</answer>
+    <answer correct="false">הר מקאלו</answer>
+    <answer correct="false">הר קנצ'נג'ונגה</answer>
+    <explanation lang="he">הר K2, על גבול פקיסטן וסין, מתנשא לגובה של כ-8,611 מטר, שני רק לאוורסט.</explanation>
+  </question>
+  <question id="general_knowledge_128" level="4">
+    <prompt lang="he">במדויק, מהו "ביג בן" בלונדון?</prompt>
+    <answer correct="false">מחוג הדקות של השעון</answer>
+    <answer correct="false">מגדל השעון עצמו</answer>
+    <answer correct="false">בניין הפרלמנט</answer>
+    <answer correct="true">הפעמון הגדול שבמגדל השעון</answer>
+    <explanation lang="he">ביג בן הוא כינוי הפעמון הגדול; המגדל נקרא מאז 2012 "מגדל אליזבת".</explanation>
+  </question>
+  <question id="general_knowledge_129" level="4">
+    <prompt lang="he">ליד איזו עיר בסין התגלה צבא הטרקוטה?</prompt>
+    <answer correct="false">שנגחאי</answer>
+    <answer correct="false">נאנג'ינג</answer>
+    <answer correct="false">בייג'ינג</answer>
+    <answer correct="true">שיאן</answer>
+    <explanation lang="he">חקלאים גילו את חיילי החימר ב-1974 ליד שיאן; הם שומרים על קבר הקיסר הראשון של סין.</explanation>
+  </question>
+  <question id="general_knowledge_130" level="4">
+    <prompt lang="he">אי הפסחא, שבו ניצבים פסלי המואי, שייך לאיזו מדינה?</prompt>
+    <answer correct="false">אקוודור</answer>
+    <answer correct="false">פרו</answer>
+    <answer correct="true">צ'ילה</answer>
+    <answer correct="false">ניו זילנד</answer>
+    <explanation lang="he">אי הפסחא (ראפה נוי) שבאוקיינוס השקט שייך לצ'ילה מאז 1888.</explanation>
+  </question>
+  <question id="general_knowledge_131" level="4">
+    <prompt lang="he">מי צייר את "הנערה עם עגיל הפנינה"?</prompt>
+    <answer correct="false">רמברנדט</answer>
+    <answer correct="false">פרנס האלס</answer>
+    <answer correct="false">יאן סטן</answer>
+    <answer correct="true">יוהנס ורמיר</answer>
+    <explanation lang="he">הצייר ההולנדי יוהנס ורמיר צייר אותה בסביבות 1665.</explanation>
+  </question>
+  <question id="general_knowledge_132" level="4">
+    <prompt lang="he">מי צייר את "הולדת ונוס"?</prompt>
+    <answer correct="false">קאראווג'ו</answer>
+    <answer correct="false">טיציאן</answer>
+    <answer correct="false">רפאל</answer>
+    <answer correct="true">סנדרו בוטיצ'לי</answer>
+    <explanation lang="he">בוטיצ'לי צייר אותה בשנות ה-80 של המאה ה-15; היא מוצגת בגלריית אופיצי בפירנצה.</explanation>
+  </question>
+  <question id="general_knowledge_133" level="4">
+    <prompt lang="he">מי פיסל את "החושב"?</prompt>
+    <answer correct="false">דונטלו</answer>
+    <answer correct="false">ג'אן לורנצו ברניני</answer>
+    <answer correct="false">מיכלאנג'לו</answer>
+    <answer correct="true">אוגוסט רודן</answer>
+    <explanation lang="he">הפסל הצרפתי אוגוסט רודן עיצב את "החושב" בסביבות 1880, כחלק מ"שערי הגיהינום".</explanation>
+  </question>
+  <question id="general_knowledge_134" level="4">
+    <prompt lang="he">מי הלחין את "ארבע העונות"?</prompt>
+    <answer correct="true">אנטוניו ויואלדי</answer>
+    <answer correct="false">יוזף היידן</answer>
+    <answer correct="false">גאורג פרידריך הנדל</answer>
+    <answer correct="false">יוהאן סבסטיאן באך</answer>
+    <explanation lang="he">ארבעת קונצ'רטי הכינור של ויואלדי, שראו אור ב-1725, מתארים כל אחד עונה בשנה.</explanation>
+  </question>
+  <question id="general_knowledge_135" level="4">
+    <prompt lang="he">מי הלחין את הבלט "אגם הברבורים"?</prompt>
+    <answer correct="false">פרדריק שופן</answer>
+    <answer correct="true">פיוטר איליץ' צ'ייקובסקי</answer>
+    <answer correct="false">סרגיי פרוקופייב</answer>
+    <answer correct="false">איגור סטרווינסקי</answer>
+    <explanation lang="he">"אגם הברבורים" של צ'ייקובסקי הוצג לראשונה בתיאטרון הבולשוי במוסקבה ב-1877.</explanation>
+  </question>
+  <question id="general_knowledge_136" level="4">
+    <prompt lang="he">במוזיקה, מה פירוש סימון הטמפו allegro?</prompt>
+    <answer correct="false">חלש מאוד</answer>
+    <answer correct="true">מהיר ועליז</answer>
+    <answer correct="false">מתחזק</answer>
+    <answer correct="false">איטי ורגוע</answer>
+    <explanation lang="he">אלגרו פירושו עליז באיטלקית; במוזיקה זה טמפו מהיר ונמרץ.</explanation>
+  </question>
+  <question id="general_knowledge_137" level="4">
+    <prompt lang="he">מי כתב את "החטא ועונשו"?</prompt>
+    <answer correct="false">ניקולאי גוגול</answer>
+    <answer correct="false">איוואן טורגנייב</answer>
+    <answer correct="true">פיודור דוסטויבסקי</answer>
+    <answer correct="false">לב טולסטוי</answer>
+    <explanation lang="he">הרומן של דוסטויבסקי מ-1866 עוקב אחר רסקולניקוב, סטודנט שמבצע רצח.</explanation>
+  </question>
+  <question id="general_knowledge_138" level="4">
+    <prompt lang="he">בסיפור "הגלגול" של קפקא, למה הופך גרגור סמסא?</prompt>
+    <answer correct="false">לילד קטן</answer>
+    <answer correct="false">לזאב</answer>
+    <answer correct="false">לפסל אבן</answer>
+    <answer correct="true">לחרק ענק</answer>
+    <explanation lang="he">גרגור סמסא מתעורר ומגלה שהפך לחרק ענק, ומשפחתו מתרחקת ממנו.</explanation>
+  </question>
+  <question id="general_knowledge_139" level="4">
+    <prompt lang="he">מי כתב את "מאה שנים של בדידות"?</prompt>
+    <answer correct="false">חוליו קורטסר</answer>
+    <answer correct="false">חורחה לואיס בורחס</answer>
+    <answer correct="true">גבריאל גרסיה מרקס</answer>
+    <answer correct="false">מריו ורגס יוסה</answer>
+    <explanation lang="he">הרומן של גרסיה מרקס מ-1967 מספר על משפחת בואנדיה בעיירה מקונדו.</explanation>
+  </question>
+  <question id="general_knowledge_140" level="4">
+    <prompt lang="he">איזה סופר עברי זכה בפרס נובל לספרות ב-1966?</prompt>
+    <answer correct="false">חיים נחמן ביאליק</answer>
+    <answer correct="false">יהודה עמיחי</answer>
+    <answer correct="false">עמוס עוז</answer>
+    <answer correct="true">ש"י עגנון</answer>
+    <explanation lang="he">עגנון חלק את פרס נובל לספרות של 1966 עם המשוררת נלי זקס.</explanation>
+  </question>
+  <question id="general_knowledge_141" level="4">
+    <prompt lang="he">מי כתב את "הקומדיה האלוהית"?</prompt>
+    <answer correct="false">ניקולו מקיאוולי</answer>
+    <answer correct="false">ג'ובאני בוקאצ'ו</answer>
+    <answer correct="false">פטררקה</answer>
+    <answer correct="true">דנטה אליגיירי</answer>
+    <explanation lang="he">הפואמה של דנטה, שהושלמה בסביבות 1320, מובילה דרך הגיהינום, כור המצרף וגן העדן.</explanation>
+  </question>
+  <question id="general_knowledge_142" level="4">
+    <prompt lang="he">ב-NBA, כמה עבירות אישיות מוציאות שחקן מהמשחק?</prompt>
+    <answer correct="true">6</answer>
+    <answer correct="false">7</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">5</answer>
+    <explanation lang="he">ב-NBA שחקן נפסל אחרי שש עבירות אישיות; לפי חוקי FIBA המגבלה היא חמש.</explanation>
+  </question>
+  <question id="general_knowledge_143" level="4">
+    <prompt lang="he">מי המציא את משחק הכדורסל ב-1891?</prompt>
+    <answer correct="false">ויליאם ג'. מורגן</answer>
+    <answer correct="false">אבנר דאבלדיי</answer>
+    <answer correct="true">ג'יימס נייסמית'</answer>
+    <answer correct="false">וולטר קמפ</answer>
+    <explanation lang="he">נייסמית', מורה בספרינגפילד שבמסצ'וסטס, המציא את המשחק כדי להעסיק תלמידים בחורף.</explanation>
+  </question>
+  <question id="general_knowledge_144" level="4">
+    <prompt lang="he">איזו מדינה אירחה את מונדיאל הכדורגל הראשון, ב-1930?</prompt>
+    <answer correct="false">איטליה</answer>
+    <answer correct="true">אורוגוואי</answer>
+    <answer correct="false">ברזיל</answer>
+    <answer correct="false">ספרד</answer>
+    <explanation lang="he">אורוגוואי אירחה את המונדיאל הראשון ב-1930, וגם זכתה בו.</explanation>
+  </question>
+  <question id="general_knowledge_145" level="4">
+    <prompt lang="he">היכן מודלקת האש האולימפית לפני כל משחקים אולימפיים?</prompt>
+    <answer correct="true">אולימפיה, יוון</answer>
+    <answer correct="false">רומא, איטליה</answer>
+    <answer correct="false">לוזאן, שווייץ</answer>
+    <answer correct="false">אתונה, יוון</answer>
+    <explanation lang="he">האש מודלקת באולימפיה העתיקה בעזרת קרני השמש ומראה קעורה, ומשם עוברת במרוץ שליחים.</explanation>
+  </question>
+  <question id="general_knowledge_146" level="4">
+    <prompt lang="he">שמה של איזו אמנות לחימה פירושו "הדרך העדינה"?</prompt>
+    <answer correct="false">אייקידו</answer>
+    <answer correct="false">קנדו</answer>
+    <answer correct="true">ג'ודו</answer>
+    <answer correct="false">קראטה</answer>
+    <explanation lang="he">ביפנית ג'ו פירושו עדין ודו פירושו דרך; בג'ודו מנצלים את כוחו של היריב נגדו.</explanation>
+  </question>
+  <question id="general_knowledge_147" level="4">
+    <prompt lang="he">בכדורסל, כמה זמן מותר לשחקן התקפה לשהות באזור הצבוע?</prompt>
+    <answer correct="false">8 שניות</answer>
+    <answer correct="false">10 שניות</answer>
+    <answer correct="false">5 שניות</answer>
+    <answer correct="true">3 שניות</answer>
+    <explanation lang="he">שחקן התקפה רשאי לשהות באזור הצבוע שליד הסל לכל היותר שלוש שניות ברציפות.</explanation>
+  </question>
+  <question id="general_knowledge_148" level="4">
+    <prompt lang="he">מהי העצם הקטנה ביותר בגוף האדם?</prompt>
+    <answer correct="false">עצם בבוהן</answer>
+    <answer correct="true">הארכוף שבאוזן</answer>
+    <answer correct="false">פיקת הברך</answer>
+    <answer correct="false">עצם הזנב</answer>
+    <explanation lang="he">הארכוף, באוזן התיכונה, אורכו כ-3 מילימטרים בלבד.</explanation>
+  </question>
+  <question id="general_knowledge_149" level="4">
+    <prompt lang="he">איזה חלק במוח אחראי בעיקר על שיווי משקל ותיאום תנועות?</prompt>
+    <answer correct="false">גזע המוח</answer>
+    <answer correct="false">ההיפוקמפוס</answer>
+    <answer correct="false">האונה המצחית</answer>
+    <answer correct="true">המוחון</answer>
+    <explanation lang="he">המוחון, בחלקו האחורי של המוח, מכוונן תנועה, יציבה ושיווי משקל.</explanation>
+  </question>
+  <question id="general_knowledge_150" level="4">
+    <prompt lang="he">איזה סוג דם הוא "התורם האוניברסלי" של תאי דם אדומים?</prompt>
+    <answer correct="false">סוג AB חיובי</answer>
+    <answer correct="false">סוג A שלילי</answer>
+    <answer correct="false">סוג B חיובי</answer>
+    <answer correct="true">סוג O שלילי</answer>
+    <explanation lang="he">בתאים אדומים מסוג O שלילי אין סמני A, B ו-Rh, ולכן כמעט כולם יכולים לקבל אותם.</explanation>
+  </question>
+  <question id="general_knowledge_151" level="4">
+    <prompt lang="he">איזה כוכב לכת מסתובב "על הצד", עם ציר נטוי בכ-98 מעלות?</prompt>
+    <answer correct="false">שבתאי</answer>
+    <answer correct="false">נוגה</answer>
+    <answer correct="true">אורנוס</answer>
+    <answer correct="false">נפטון</answer>
+    <explanation lang="he">אורנוס נטוי כל כך שהוא כמו מתגלגל במסלולו, כנראה בעקבות התנגשות קדומה.</explanation>
+  </question>
+  <question id="general_knowledge_152" level="4">
+    <prompt lang="he">מהו הכוכב הקרוב ביותר לשמש?</prompt>
+    <answer correct="false">בטלגז</answer>
+    <answer correct="false">סיריוס</answer>
+    <answer correct="true">פרוקסימה קנטאורי</answer>
+    <answer correct="false">הכוכב של ברנרד</answer>
+    <explanation lang="he">פרוקסימה קנטאורי נמצא במרחק של כ-4.2 שנות אור, והוא חלק ממערכת אלפא קנטאורי.</explanation>
+  </question>
+  <question id="general_knowledge_153" level="4">
+    <prompt lang="he">מי פיתח ב-1796 את החיסון הראשון, נגד אבעבועות שחורות?</prompt>
+    <answer correct="false">ג'ונאס סאלק</answer>
+    <answer correct="false">פאול ארליך</answer>
+    <answer correct="false">רוברט קוך</answer>
+    <answer correct="true">אדוארד ג'נר</answer>
+    <explanation lang="he">ג'נר הראה שחומר מפצעי אבעבועות הפרות מגן על בני אדם מפני אבעבועות שחורות.</explanation>
+  </question>
+  <question id="general_knowledge_154" level="4">
+    <prompt lang="he">מי גילה את קרני ה-X ב-1895?</prompt>
+    <answer correct="false">ניקולה טסלה</answer>
+    <answer correct="false">מארי קירי</answer>
+    <answer correct="true">וילהלם רנטגן</answer>
+    <answer correct="false">תומאס אדיסון</answer>
+    <explanation lang="he">על התגלית זכה רנטגן בפרס נובל הראשון לפיזיקה, ב-1901; בעברית הקרניים קרויות על שמו.</explanation>
+  </question>
+  <question id="general_knowledge_155" level="4">
+    <prompt lang="he">מי היה האדם הראשון שזכה בשני פרסי נובל?</prompt>
+    <answer correct="false">לינוס פאולינג</answer>
+    <answer correct="false">אלברט איינשטיין</answer>
+    <answer correct="false">נילס בוהר</answer>
+    <answer correct="true">מארי קירי</answer>
+    <explanation lang="he">מארי קירי זכתה בפרס לפיזיקה ב-1903 ובפרס לכימיה ב-1911.</explanation>
+  </question>
+  <question id="general_knowledge_156" level="4">
+    <prompt lang="he">איזה מהיונקים האלה מטיל ביצים?</prompt>
+    <answer correct="true">ברווזן</answer>
+    <answer correct="false">ארמדילו</answer>
+    <answer correct="false">קואלה</answer>
+    <answer correct="false">קנגורו</answer>
+    <explanation lang="he">הברווזן והקיפודנים הם מונוטרמים, היונקים היחידים שמטילים ביצים.</explanation>
+  </question>
+  <question id="general_knowledge_157" level="4">
+    <prompt lang="he">מהו הטעם הבסיסי החמישי, לצד מתוק, חמוץ, מלוח ומר?</prompt>
+    <answer correct="false">מתכתי</answer>
+    <answer correct="true">אומאמי</answer>
+    <answer correct="false">חריף</answer>
+    <answer correct="false">עפיץ</answer>
+    <explanation lang="he">אומאמי, טעם עשיר שמקורו בגלוטמט, קיבל את שמו מהכימאי היפני קיקונאה איקדה ב-1908.</explanation>
+  </question>
+  <question id="general_knowledge_158" level="4">
+    <prompt lang="he">איך נקרא האלפבית הקוריאני?</prompt>
+    <answer correct="false">קאנג'י</answer>
+    <answer correct="false">הירגנה</answer>
+    <answer correct="true">האנגול</answer>
+    <answer correct="false">קטקנה</answer>
+    <explanation lang="he">האנגול נוצר במאה ה-15 ביוזמת המלך סג'ונג, כדי שכולם יוכלו ללמוד לקרוא בקלות.</explanation>
+  </question>
+  <question id="general_knowledge_159" level="4">
+    <prompt lang="he">כמה שפות לאומיות יש בשווייץ?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">3</answer>
+    <answer correct="true">4</answer>
+    <answer correct="false">5</answer>
+    <explanation lang="he">השפות הלאומיות של שווייץ הן גרמנית, צרפתית, איטלקית ורומאנש.</explanation>
+  </question>
+  <question id="general_knowledge_160" level="4">
+    <prompt lang="he">מי הביא לאירופה את הדפוס באותיות נעות, בסביבות 1450?</prompt>
+    <answer correct="false">ויליאם קקסטון</answer>
+    <answer correct="true">יוהאנס גוטנברג</answer>
+    <answer correct="false">לאונרדו דה וינצ'י</answer>
+    <answer correct="false">מרטין לותר</answer>
+    <explanation lang="he">בית הדפוס של גוטנברג במיינץ הוזיל מאוד את הספרים והפיץ את הקריאה ברחבי אירופה.</explanation>
+  </question>
+  <question id="general_knowledge_161" level="5">
+    <prompt lang="he">מהי בירת מיאנמר?</prompt>
+    <answer correct="false">באגו</answer>
+    <answer correct="true">ניפידו</answer>
+    <answer correct="false">מנדליי</answer>
+    <answer correct="false">יאנגון</answer>
+    <explanation lang="he">ב-2005 הועברה הבירה מיאנגון לעיר החדשה ניפידו, שנבנתה במיוחד לשם כך.</explanation>
+  </question>
+  <question id="general_knowledge_162" level="5">
+    <prompt lang="he">מהי הבירה החוקתית של בוליביה?</prompt>
+    <answer correct="false">לה פאס</answer>
+    <answer correct="true">סוקרה</answer>
+    <answer correct="false">סנטה קרוס</answer>
+    <answer correct="false">קוצ'במבה</answer>
+    <explanation lang="he">סוקרה היא הבירה לפי החוקה ומושב מערכת המשפט; הממשלה יושבת בלה פאס.</explanation>
+  </question>
+  <question id="general_knowledge_163" level="5">
+    <prompt lang="he">אילו שתי מדינות מוקפות כולן במדינות שאין להן מוצא לים?</prompt>
+    <answer correct="false">אוסטריה וטורקמניסטן</answer>
+    <answer correct="true">ליכטנשטיין ואוזבקיסטן</answer>
+    <answer correct="false">לוקסמבורג וקירגיזסטן</answer>
+    <answer correct="false">אנדורה ואפגניסטן</answer>
+    <explanation lang="he">רק לשתי מדינות אלה אין מוצא לים "כפול": כל שכנותיהן חסרות מוצא לים בעצמן.</explanation>
+  </question>
+  <question id="general_knowledge_164" level="5">
+    <prompt lang="he">מהי עיר הבירה הדרומית ביותר של מדינה ריבונית?</prompt>
+    <answer correct="false">מונטווידאו</answer>
+    <answer correct="true">ולינגטון</answer>
+    <answer correct="false">קנברה</answer>
+    <answer correct="false">בואנוס איירס</answer>
+    <explanation lang="he">ולינגטון, בירת ניו זילנד, שוכנת בקו רוחב 41 מעלות דרום, דרומה מכל בירה לאומית אחרת.</explanation>
+  </question>
+  <question id="general_knowledge_165" level="5">
+    <prompt lang="he">כולל השטחים שמעבר לים, איזו מדינה משתרעת על הכי הרבה אזורי זמן?</prompt>
+    <answer correct="false">בריטניה</answer>
+    <answer correct="false">רוסיה</answer>
+    <answer correct="true">צרפת</answer>
+    <answer correct="false">ארצות הברית</answer>
+    <explanation lang="he">בזכות שטחיה מהאוקיינוס השקט ועד האוקיינוס ההודי, צרפת משתמשת ב-12 אזורי זמן, יותר מכל מדינה אחרת.</explanation>
+  </question>
+  <question id="general_knowledge_166" level="5">
+    <prompt lang="he">איזה ים הוא היחיד שאין לו קו חוף יבשתי?</prompt>
+    <answer correct="false">ים האלמוגים</answer>
+    <answer correct="false">ים טסמן</answer>
+    <answer correct="true">ים סרגסו</answer>
+    <answer correct="false">הים הערבי</answer>
+    <explanation lang="he">ים סרגסו שבצפון האוקיינוס האטלנטי תחום רק בזרמי ים.</explanation>
+  </question>
+  <question id="general_knowledge_167" level="5">
+    <prompt lang="he">כמה מדינות באמריקה הדרומית הן ללא מוצא לים?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">3</answer>
+    <answer correct="true">2</answer>
+    <explanation lang="he">באמריקה הדרומית רק לבוליביה ולפרגוואי אין חוף ים.</explanation>
+  </question>
+  <question id="general_knowledge_168" level="5">
+    <prompt lang="he">מהי עיר הבירה הגבוהה ביותר באירופה?</prompt>
+    <answer correct="false">ואדוץ</answer>
+    <answer correct="false">מדריד</answer>
+    <answer correct="true">אנדורה לה ולה</answer>
+    <answer correct="false">ברן</answer>
+    <explanation lang="he">אנדורה לה ולה, בהרי הפירנאים, שוכנת בגובה של כ-1,023 מטר מעל פני הים.</explanation>
+  </question>
+  <question id="general_knowledge_169" level="5">
+    <prompt lang="he">איזו שפה אירופית אינה קשורה לשום שפה מוכרת אחרת?</prompt>
+    <answer correct="false">הונגרית</answer>
+    <answer correct="false">מלטזית</answer>
+    <answer correct="false">פינית</answer>
+    <answer correct="true">באסקית</answer>
+    <explanation lang="he">באסקית, המדוברת בספרד ובצרפת, היא שפה מבודדת שקדמה לשפות ההודו-אירופיות שסביבה.</explanation>
+  </question>
+  <question id="general_knowledge_170" level="5">
+    <prompt lang="he">מי יצר ב-1887 את השפה המתוכננת אספרנטו?</prompt>
+    <answer correct="false">נועם חומסקי</answer>
+    <answer correct="true">לודוויק זמנהוף</answer>
+    <answer correct="false">אליעזר בן-יהודה</answer>
+    <answer correct="false">ג'.ר.ר. טולקין</answer>
+    <explanation lang="he">לודוויק לייזר זמנהוף, רופא עיניים מביאליסטוק, קיווה שאספרנטו תקרב בין בני אדם.</explanation>
+  </question>
+  <question id="general_knowledge_171" level="5">
+    <prompt lang="he">באיזה כתב כותבים הינדי?</prompt>
+    <answer correct="true">דוונאגרי</answer>
+    <answer correct="false">כתב טמילי</answer>
+    <answer correct="false">גורמוקהי</answer>
+    <answer correct="false">נסתעליק</answer>
+    <explanation lang="he">הינדי נכתבת משמאל לימין בכתב דוונאגרי, שבו נכתבות גם סנסקריט, מראטהית ונפאלית.</explanation>
+  </question>
+  <question id="general_knowledge_172" level="5">
+    <prompt lang="he">מאיזה אזור עתיק מגיע האפוס "עלילות גלגמש"?</prompt>
+    <answer correct="true">מסופוטמיה</answer>
+    <answer correct="false">יוון</answer>
+    <answer correct="false">הודו</answer>
+    <answer correct="false">מצרים</answer>
+    <explanation lang="he">האפוס ממסופוטמיה, שנכתב על לוחות חרס, הוא מהיצירות הספרותיות העתיקות ביותר ששרדו.</explanation>
+  </question>
+  <question id="general_knowledge_173" level="5">
+    <prompt lang="he">איזה רומן נפתח במשפט "קראו לי ישמעאל"?</prompt>
+    <answer correct="true">מובי דיק</answer>
+    <answer correct="false">הזקן והים</answer>
+    <answer correct="false">אי המטמון</answer>
+    <answer correct="false">רובינזון קרוזו</answer>
+    <explanation lang="he">"מובי דיק" של הרמן מלוויל (1851) נפתח בשלוש המילים האלה.</explanation>
+  </question>
+  <question id="general_knowledge_174" level="5">
+    <prompt lang="he">מי כתב את "סיפורי קנטרברי"?</prompt>
+    <answer correct="false">תומאס מלורי</answer>
+    <answer correct="true">ג'פרי צ'וסר</answer>
+    <answer correct="false">ג'ון מילטון</answer>
+    <answer correct="false">תומאס מור</answer>
+    <explanation lang="he">צ'וסר כתב באנגלית תיכונה, בסוף המאה ה-14, את סיפוריהם של עולי רגל בדרכם לקנטרברי.</explanation>
+  </question>
+  <question id="general_knowledge_175" level="5">
+    <prompt lang="he">מי כתב את "בעקבות הזמן האבוד"?</prompt>
+    <answer correct="false">אלבר קאמי</answer>
+    <answer correct="false">אמיל זולא</answer>
+    <answer correct="true">מרסל פרוסט</answer>
+    <answer correct="false">ויקטור הוגו</answer>
+    <explanation lang="he">הרומן של פרוסט בשבעה כרכים, הידוע בסצנת עוגיית המדלן, יצא לאור בין 1913 ל-1927.</explanation>
+  </question>
+  <question id="general_knowledge_176" level="5">
+    <prompt lang="he">באיזו עיר מתרחש הרומן "יוליסס" של ג'יימס ג'ויס?</prompt>
+    <answer correct="false">פריז</answer>
+    <answer correct="false">לונדון</answer>
+    <answer correct="true">דבלין</answer>
+    <answer correct="false">טריאסטה</answer>
+    <explanation lang="he">"יוליסס" מלווה את לאופולד בלום בדבלין ביום אחד, 16 ביוני 1904, הנחגג היום כ"בלומסדיי".</explanation>
+  </question>
+  <question id="general_knowledge_177" level="5">
+    <prompt lang="he">מי הלחין את מחזור האופרות "טבעת הניבלונג"?</prompt>
+    <answer correct="false">גוסטב מאהלר</answer>
+    <answer correct="true">ריכרד וגנר</answer>
+    <answer correct="false">פרנץ ליסט</answer>
+    <answer correct="false">קרל אורף</answer>
+    <explanation lang="he">מחזור "הטבעת" של וגנר נמשך כ-15 שעות והוצג במלואו לראשונה בבאירויט ב-1876.</explanation>
+  </question>
+  <question id="general_knowledge_178" level="5">
+    <prompt lang="he">מי הלחין את "בולרו", הבנוי על מנגינה אחת שמתחזקת בהדרגה?</prompt>
+    <answer correct="false">קלוד דביסי</answer>
+    <answer correct="false">קמיל סן-סאנס</answer>
+    <answer correct="false">אריק סאטי</answer>
+    <answer correct="true">מוריס ראוול</answer>
+    <explanation lang="he">ראוול כתב את "בולרו" ב-1928 כיצירה לבלט; מקצב תוף סנר אחד חוזר לאורך כולה.</explanation>
+  </question>
+  <question id="general_knowledge_179" level="5">
+    <prompt lang="he">איזה צייר הוא הדמות המרכזית בפואנטיליזם, ציור בנקודות זעירות?</prompt>
+    <answer correct="true">ז'ורז' סרה</answer>
+    <answer correct="false">פול גוגן</answer>
+    <answer correct="false">אנרי מאטיס</answer>
+    <answer correct="false">אדגר דגה</answer>
+    <explanation lang="he">"יום ראשון באי לה גרנד ז'אט" של סרה בנוי מאינספור נקודות קטנות של צבע טהור.</explanation>
+  </question>
+  <question id="general_knowledge_180" level="5">
+    <prompt lang="he">מה מיוחד בעצם הלשון (hyoid) שבצוואר?</prompt>
+    <answer correct="true">אינה מחוברת לאף עצם אחרת</answer>
+    <answer correct="false">היא עשויה סחוס בלבד</answer>
+    <answer correct="false">היא העצם הקשה ביותר</answer>
+    <answer correct="false">היא נוצרת רק אחרי גיל 30</answer>
+    <explanation lang="he">עצם הלשון תומכת בלשון ומוחזקת רק בשרירים וברצועות, בלי חיבור לעצם אחרת.</explanation>
+  </question>
+  <question id="general_knowledge_181" level="5">
+    <prompt lang="he">מהו העצב הארוך ביותר בגוף האדם?</prompt>
+    <answer correct="false">עצב הראייה</answer>
+    <answer correct="false">העצב התועה</answer>
+    <answer correct="false">עצב הפנים</answer>
+    <answer correct="true">עצב הנשה</answer>
+    <explanation lang="he">עצב הנשה (העצב הסיאטי) עובר מהגב התחתון לאורך כל רגל עד כף הרגל.</explanation>
+  </question>
+  <question id="general_knowledge_182" level="5">
+    <prompt lang="he">איזה עם קדום חצב את העיר פטרה?</prompt>
+    <answer correct="true">הנבטים</answer>
+    <answer correct="false">החיתים</answer>
+    <answer correct="false">האשורים</answer>
+    <answer correct="false">הפיניקים</answer>
+    <explanation lang="he">הנבטים, סוחרים ערבים, הפכו את פטרה לבירתם והתעשרו מדרכי הבשמים.</explanation>
+  </question>
+  <question id="general_knowledge_183" level="5">
+    <prompt lang="he">באיזו מדינה נמצא המקדש הבודהיסטי בורובודור?</prompt>
+    <answer correct="false">תאילנד</answer>
+    <answer correct="true">אינדונזיה</answer>
+    <answer correct="false">מיאנמר</answer>
+    <answer correct="false">קמבודיה</answer>
+    <explanation lang="he">בורובודור, באי ג'אווה, נבנה במאה ה-9 ומעוטר ביותר מ-2,600 תבליטים.</explanation>
+  </question>
+  <question id="general_knowledge_184" level="5">
+    <prompt lang="he">גשר קארל בפראג חוצה איזה נהר?</prompt>
+    <answer correct="false">דנובה</answer>
+    <answer correct="false">אודר</answer>
+    <answer correct="false">אלבה</answer>
+    <answer correct="true">ולטאבה</answer>
+    <explanation lang="he">הוולטאבה זורם דרך פראג ומאוחר יותר נשפך לאלבה; בניית הגשר החלה ב-1357.</explanation>
+  </question>
+  <question id="general_knowledge_185" level="5">
+    <prompt lang="he">איזה עם פיתח את כתב היתדות, מהכתבים הראשונים בעולם?</prompt>
+    <answer correct="true">השומרים</answer>
+    <answer correct="false">המינואים</answer>
+    <answer correct="false">היוונים</answer>
+    <answer correct="false">הפרסים</answer>
+    <explanation lang="he">השומרים במסופוטמיה לחצו סימנים דמויי יתד על לוחות חרס לפני יותר מ-5,000 שנה.</explanation>
+  </question>
+  <question id="general_knowledge_186" level="5">
+    <prompt lang="he">איזה קיסר ביזנטי הקים את מבנה איה סופיה העומד כיום?</prompt>
+    <answer correct="false">תאודוסיוס השני</answer>
+    <answer correct="false">בסיליוס השני</answer>
+    <answer correct="true">יוסטיניאנוס הראשון</answer>
+    <answer correct="false">קונסטנטינוס הגדול</answer>
+    <explanation lang="he">יוסטיניאנוס הראשון הקים את הכנסייה הגדולה בקונסטנטינופול; היא הושלמה ב-537.</explanation>
+  </question>
+  <question id="general_knowledge_187" level="5">
+    <prompt lang="he">ספרו של איזה מתמטיקאי מ-1202 עזר להפיץ באירופה את הספרות ההודיות-ערביות?</prompt>
+    <answer correct="false">אל-ח'ואריזמי</answer>
+    <answer correct="false">רנה דקארט</answer>
+    <answer correct="false">אוקלידס</answer>
+    <answer correct="true">פיבונאצ'י</answer>
+    <explanation lang="he">בספר Liber Abaci הציג פיבונאצ'י לסוחרי אירופה את הספרות 0 עד 9, ואת הסדרה הקרויה על שמו.</explanation>
+  </question>
+  <question id="general_knowledge_188" level="5">
+    <prompt lang="he">באיזו עיר באיטליה בנה אנטוניו סטרדיווארי את כינורותיו המפורסמים?</prompt>
+    <answer correct="false">ונציה</answer>
+    <answer correct="false">נאפולי</answer>
+    <answer correct="true">קרמונה</answer>
+    <answer correct="false">מילאנו</answer>
+    <explanation lang="he">סטרדיווארי עבד בקרמונה, עיר שבה פעלו גם בוני הכינורות אמאטי וגוארנרי.</explanation>
+  </question>
+  <question id="general_knowledge_189" level="5">
+    <prompt lang="he">בגולף, מהו "אלבטרוס"?</prompt>
+    <answer correct="true">שלוש חבטות פחות מהפאר בגומה</answer>
+    <answer correct="false">הול אין וואן בגומת פאר 3</answer>
+    <answer correct="false">שתי חבטות פחות מהפאר בגומה</answer>
+    <answer correct="false">חבטה אחת יותר מהפאר בגומה</answer>
+    <explanation lang="he">בירדי הוא אחת פחות מהפאר, איגל שתיים פחות ואלבטרוס, המכונה גם דאבל איגל, שלוש פחות.</explanation>
+  </question>
+  <question id="general_knowledge_190" level="5">
+    <prompt lang="he">איזה מהלך בשחמט מאפשר לרגלי להכות רגלי יריב שזה עתה עבר שתי משבצות לידו?</prompt>
+    <answer correct="false">הצרחה</answer>
+    <answer correct="true">אן פסאן</answer>
+    <answer correct="false">צוגצוואנג</answer>
+    <answer correct="false">הכתרה</answer>
+    <explanation lang="he">מותר לבצע אן פסאן רק במהלך שמיד אחרי צעד הרגלי של היריב, אחרת ההזדמנות אובדת.</explanation>
+  </question>
+  <question id="general_knowledge_191" level="5">
+    <prompt lang="he">לפי חוקי FIBA, מה המרחק בין קו השלוש לסל?</prompt>
+    <answer correct="false">7.00 מטר</answer>
+    <answer correct="false">6.25 מטר</answer>
+    <answer correct="false">7.24 מטר</answer>
+    <answer correct="true">6.75 מטר</answer>
+    <explanation lang="he">מאז 2010 קו השלוש של FIBA נמצא 6.75 מטר מהסל; ב-NBA הקו בראש הקשת רחוק 7.24 מטר.</explanation>
+  </question>
+  <question id="general_knowledge_192" level="5">
+    <prompt lang="he">את איזה אל יווני תיאר הקולוסוס של רודוס?</prompt>
+    <answer correct="false">פוסידון</answer>
+    <answer correct="false">אפולו</answer>
+    <answer correct="true">הליוס</answer>
+    <answer correct="false">זאוס</answer>
+    <explanation lang="he">פסל הברונזה של אל השמש הליוס, בגובה של כ-33 מטר, היה אחד משבעת פלאי תבל.</explanation>
+  </question>
+  <question id="general_knowledge_193" level="5">
+    <prompt lang="he">מהו האפס המוחלט בסולם צלזיוס?</prompt>
+    <answer correct="false">מינוס 100 מעלות</answer>
+    <answer correct="false">מינוס 373.15 מעלות</answer>
+    <answer correct="false">מינוס 459.67 מעלות</answer>
+    <answer correct="true">מינוס 273.15 מעלות</answer>
+    <explanation lang="he">האפס המוחלט, 0 קלווין, הוא הטמפרטורה הנמוכה ביותר האפשרית; מינוס 459.67 הוא ערכו בפרנהייט.</explanation>
+  </question>
+  <question id="general_knowledge_194" level="5">
+    <prompt lang="he">כמה מיתרים יש לנבל פדלים קונצרטי רגיל?</prompt>
+    <answer correct="false">36</answer>
+    <answer correct="false">40</answer>
+    <answer correct="false">52</answer>
+    <answer correct="true">47</answer>
+    <explanation lang="he">לנבל קונצרטי 47 מיתרים, ושבעה פדלים מאפשרים לשנות את גובה הצליל שלהם.</explanation>
+  </question>
+  <question id="general_knowledge_195" level="5">
+    <prompt lang="he">מדוע נעדרה המונה ליזה מהלובר בין 1911 ל-1913?</prompt>
+    <answer correct="false">היא עברה שיקום</answer>
+    <answer correct="false">היא יצאה לסיור עולמי</answer>
+    <answer correct="true">היא נגנבה</answer>
+    <answer correct="false">היא הוסתרה בזמן מלחמה</answer>
+    <explanation lang="he">פועל איטלקי, וינצ'נצו פרוג'ה, גנב אותה ב-1911; היא נמצאה בפירנצה ב-1913.</explanation>
+  </question>
+  <question id="general_knowledge_196" level="5">
+    <prompt lang="he">איזו אות באלפבית האנגלי אינה מופיעה בשמה של אף מדינה בארצות הברית?</prompt>
+    <answer correct="false">Z</answer>
+    <answer correct="false">J</answer>
+    <answer correct="false">X</answer>
+    <answer correct="true">Q</answer>
+    <explanation lang="he">האות J מופיעה ב-New Jersey, האות Z ב-Arizona והאות X ב-Texas, אך Q אינה מופיעה באף שם.</explanation>
+  </question>
+  <question id="general_knowledge_197" level="5">
+    <prompt lang="he">כמה שפות רשמיות יש לאו"ם?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">8</answer>
+    <answer correct="true">6</answer>
+    <answer correct="false">4</answer>
+    <explanation lang="he">השפות הרשמיות הן ערבית, סינית, אנגלית, צרפתית, רוסית וספרדית.</explanation>
+  </question>
+  <question id="general_knowledge_198" level="5">
+    <prompt lang="he">בערך כמה זמן נמשך היריון של פילה אפריקנית?</prompt>
+    <answer correct="false">9 חודשים</answer>
+    <answer correct="true">22 חודשים</answer>
+    <answer correct="false">15 חודשים</answer>
+    <answer correct="false">30 חודשים</answer>
+    <explanation lang="he">היריון של כ-22 חודשים הוא הארוך ביותר מבין היונקים היבשתיים החיים כיום.</explanation>
+  </question>
+  <question id="general_knowledge_199" level="5">
+    <prompt lang="he">באיזו מדינה נמצאת העיר ההיסטורית טימבוקטו?</prompt>
+    <answer correct="true">מאלי</answer>
+    <answer correct="false">צ'אד</answer>
+    <answer correct="false">ניז'ר</answer>
+    <answer correct="false">מאוריטניה</answer>
+    <explanation lang="he">טימבוקטו, בשולי הסהרה במאלי, הייתה מרכז חשוב ללימוד האסלאם במאות ה-15 וה-16.</explanation>
+  </question>
+  <question id="general_knowledge_200" level="5">
+    <prompt lang="he">מקדש הזהב באמריטסר הוא האתר הקדוש ביותר לאיזו דת?</prompt>
+    <answer correct="false">הג'ייניזם</answer>
+    <answer correct="true">הסיקיזם</answer>
+    <answer correct="false">ההינדואיזם</answer>
+    <answer correct="false">הבודהיזם</answer>
+    <explanation lang="he">ההרמנדיר סאהיב, מקדש הזהב שבפנג'אב בהודו, הוא המקדש המרכזי של הסיקיזם.</explanation>
   </question>
 </question-bank>

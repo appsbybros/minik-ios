@@ -1,7 +1,7 @@
 import XCTest
 @testable import MinikMultiPingPong
 
-// Android cross/CrossRefereeTest.kt (MinikCrossPong 828c6fc).
+// Android cross/CrossRefereeTest.kt (MinikCrossPong 828c6fc; v36 sender scoring 0a88c47).
 
 private let away = CrossBallEvent.landed(point: MPPoint(3, 3))
 
@@ -132,31 +132,37 @@ final class CrossRefereeTests: XCTestCase {
         XCTAssertTrue(o.floored)
     }
 
-    // Kotlin: aFaultCostsOnlyTheFaultingPlayer
-    func testAFaultCostsOnlyTheFaultingPlayer() {
+    /// Owner report v36 item 1: a return that goes out (or into the net, or onto the striker's own side) is a failed return of
+    /// the sender's legal shot, so the sender scores exactly as if the ball had been missed.
+    // Kotlin: aBadReturnGivesTheSenderAPointAndCostsTheStrikerOne
+    func testABadReturnGivesTheSenderAPointAndCostsTheStrikerOne() {
         let r = CrossReferee(four, target: 11)
         for _ in 0..<4 { r.play { $0.missedBy(self.c, self.a) } }
         for _ in 0..<2 { r.play { $0.missedBy(self.d, self.b) } }
-        let o = r.play { $0.outBy(self.a) }
+        XCTAssertEqual(c, r.server)
+        let o = r.play { $0.outBy(self.a) } // C serves to A, A's return goes off the table
         XCTAssertEqual(CrossRallyKind.out, o.kind)
         XCTAssertEqual(a, o.faultOwner)
         XCTAssertEqual(a, o.striker)
         XCTAssertNil(o.receiver)
-        XCTAssertEqual([-1, 0, 0, 0], o.deltas)
-        XCTAssertEqual([3, 2, 0, 0], r.scores)
+        XCTAssertEqual(a, o.loser)
+        XCTAssertEqual([-1, 0, 1, 0], o.deltas)
+        XCTAssertEqual([3, 2, 1, 0], r.scores)
         XCTAssertFalse(o.floored)
         XCTAssertEqual(1, r.faults[a])
+        XCTAssertEqual([0, 0, 4, 2], r.misses)
+        XCTAssertEqual([4, 2, 1, 0], r.pointsWon)
     }
 
-    // Kotlin: aFaultAtZeroChangesNoScoreButStillEndsTheRally
-    func testAFaultAtZeroChangesNoScoreButStillEndsTheRally() {
+    // Kotlin: aBadReturnAtZeroCostsNothingButStillScoresForTheSender
+    func testABadReturnAtZeroCostsNothingButStillScoresForTheSender() throws {
         let r = CrossReferee(four, target: 11)
         let server = r.server
-        let o = r.outBy(a)
+        let o = r.outBy(a) // A serves to B, B returns to A, A's return goes off the table
         XCTAssertEqual(CrossRallyPhase.resolved, r.phase)
         XCTAssertTrue(r.resolved)
-        XCTAssertEqual([0, 0, 0, 0], o.deltas)
-        XCTAssertEqual([0, 0, 0, 0], r.scores)
+        XCTAssertEqual([0, 1, 0, 0], o.deltas)
+        XCTAssertEqual([0, 1, 0, 0], r.scores)
         XCTAssertTrue(o.floored)
         XCTAssertEqual(1, o.rallyId)
         XCTAssertEqual(1, r.ralliesPlayed)
@@ -167,6 +173,11 @@ final class CrossRefereeTests: XCTestCase {
         XCTAssertEqual(four.wrap(server + 1), r.server)
         XCTAssertEqual(CrossRallyPhase.awaitingServe, r.phase)
         XCTAssertFalse(r.nextRally())
+        // A bad serve at 0 is the one error that gives nobody anything.
+        let bad = try XCTUnwrap(CrossReferee(four, target: 11).serveFault(a))
+        XCTAssertEqual(CrossRallyKind.badServe, bad.kind)
+        XCTAssertEqual([0, 0, 0, 0], bad.deltas)
+        XCTAssertTrue(bad.floored)
     }
 
     // Kotlin: anOwnSideBounceAfterAReturnIsTheStrikersFault
@@ -180,8 +191,8 @@ final class CrossRefereeTests: XCTestCase {
         XCTAssertEqual(CrossRallyKind.ownSide, o.kind)
         XCTAssertEqual(a, o.faultOwner)
         XCTAssertNil(o.receiver)
-        XCTAssertEqual([-1, 0, 0, 0], o.deltas)
-        XCTAssertEqual([1, 3, 0, 1], r.scores)
+        XCTAssertEqual([-1, 1, 0, 0], o.deltas)
+        XCTAssertEqual([1, 4, 0, 1], r.scores)
     }
 
     // Kotlin: aNetBeforeTheReceivingBounceIsTheStrikersFault
@@ -192,7 +203,7 @@ final class CrossRefereeTests: XCTestCase {
         let o = required(r.ball(.net(point: MPPoint(-0.2, -0.2), height: 0.04)))
         XCTAssertEqual(CrossRallyKind.net, o.kind)
         XCTAssertEqual(c, o.faultOwner)
-        XCTAssertEqual([0, 0, -1, 0], o.deltas)
+        XCTAssertEqual([1, 0, -1, 0], o.deltas)
     }
 
     // Kotlin: badServesCostOnlyTheServer
@@ -253,14 +264,14 @@ final class CrossRefereeTests: XCTestCase {
             let o = required(r.ball(fault))
             XCTAssertEqual(b, o.faultOwner)
             XCTAssertEqual(b, o.striker)
-            XCTAssertEqual([0, -1, 0, 0], o.deltas)
+            XCTAssertEqual([1, -1, 0, 0], o.deltas)
         }
         // The receiver's own side after its return.
         let r = CrossReferee(four, target: 11).withScores(2, 2, 2, 2)
         r.legalServe(b)
         XCTAssertTrue(r.strike(b))
         XCTAssertEqual(CrossRallyKind.ownSide, r.ball(r.bounceAt(b, -0.1, 0.7))?.kind)
-        XCTAssertEqual([2, 1, 2, 2], r.scores)
+        XCTAssertEqual([3, 1, 2, 2], r.scores)
     }
 
     // Kotlin: theReceiverChangesWithEveryLegalBounce
@@ -367,21 +378,22 @@ final class CrossRefereeTests: XCTestCase {
         r.play { $0.missedBy(self.d, self.b) }
         XCTAssertEqual([2, 2, 0, 0], r.scores)
         XCTAssertNil(r.winner)
-        // Faults never lift anybody to the target (rally 6 is served by B, whose bad serve costs B a point).
-        r.play { $0.outBy(self.c) }
-        XCTAssertEqual(b, r.server)
+        // A bad serve never lifts anybody (rally 5 is served by A, whose bad serve costs A a point) ...
+        XCTAssertEqual(a, r.server)
         r.play { required($0.serveFault($0.server)) }
-        XCTAssertEqual([2, 1, 0, 0], r.scores)
+        XCTAssertEqual([1, 2, 0, 0], r.scores)
         XCTAssertNil(r.winner)
-        let o = r.missedBy(d, a)
-        XCTAssertEqual(a, o.winner)
-        XCTAssertEqual(a, r.winner)
-        XCTAssertEqual([3, 1, 0, 0], o.scoresAfter)
+        // ... but a bad return lifts its sender: B serves to C, whose return goes out, and B reaches the target.
+        let o = r.outBy(c)
+        XCTAssertEqual(CrossRallyKind.out, o.kind)
+        XCTAssertEqual(b, o.winner)
+        XCTAssertEqual(b, r.winner)
+        XCTAssertEqual([1, 3, 0, 0], o.scoresAfter)
         XCTAssertFalse(r.nextRally())
         XCTAssertFalse(r.serve(r.server))
         XCTAssertNil(r.serveFault(r.server))
         XCTAssertNil(r.ball(away))
-        XCTAssertEqual(a, r.winner)
+        XCTAssertEqual(b, r.winner)
         XCTAssertEqual(o, r.lastOutcome)
     }
 
@@ -532,7 +544,16 @@ final class CrossRefereeTests: XCTestCase {
                         XCTAssertNotEqual(CrossRallyPhase.resolved, before.phase)
                         XCTAssertEqual(before.rallyId, outcome.rallyId)
                         XCTAssertEqual(before.ralliesPlayed + 1, r.ralliesPlayed)
-                        XCTAssertEqual(outcome.kind == .missed ? 1 : 0, outcome.deltas.filter { $0 > 0 }.count)
+                        // Every rally but a bad serve gives exactly one point: to the striker of a missed ball, or to the
+                        // sender of a ball returned badly.
+                        XCTAssertEqual(outcome.kind == .badServe ? 0 : 1, outcome.deltas.filter { $0 > 0 }.count)
+                        let gainer = outcome.deltas.indices.first { outcome.deltas[$0] > 0 }
+                        if outcome.kind == .missed {
+                            XCTAssertEqual(outcome.striker, gainer)
+                        } else if outcome.kind != .badServe {
+                            XCTAssertEqual(before.sender, gainer)
+                            XCTAssertNotEqual(outcome.striker, gainer)
+                        }
                         XCTAssertTrue(outcome.deltas.allSatisfy { (-1...1).contains($0) } && outcome.deltas.filter { $0 < 0 }.count <= 1)
                         XCTAssertEqual(zip(before.scores, outcome.deltas).map { $0 + $1 }, outcome.scoresAfter)
                         if let loser = outcome.loser { XCTAssertEqual(before.scores[loser] == 0, outcome.floored) } else { XCTFail("no loser") }
@@ -540,6 +561,14 @@ final class CrossRefereeTests: XCTestCase {
                         XCTAssertEqual(outcome, r.lastOutcome)
                     } else if before.phase == .resolved && r.phase == .resolved {
                         XCTAssertEqual(before, r.exportState())
+                    }
+                    if r.phase != .resolved {
+                        if r.hits == 0 {
+                            XCTAssertNil(r.sender)
+                        } else {
+                            XCTAssertNotNil(r.sender)
+                            XCTAssertNotEqual(r.striker, r.sender)
+                        }
                     }
                     XCTAssertTrue(r.scores.allSatisfy { (0...target).contains($0) })
                     if r.phase != .resolved {
@@ -558,6 +587,67 @@ final class CrossRefereeTests: XCTestCase {
             }
         }
         XCTAssertTrue(resolutions > 2000 && misses > 200, "The random walk must exercise real rallies: \(resolutions) / \(misses)")
+    }
+
+    // Kotlin: theSenderIsWhoeverHitTheBallTheStrikerReturned
+    func testTheSenderIsWhoeverHitTheBallTheStrikerReturned() throws {
+        let r = CrossReferee(three, target: 11)
+        r.legalServe(b)
+        XCTAssertNil(r.sender)
+        XCTAssertTrue(r.strike(b))
+        XCTAssertEqual(a, r.sender)
+        XCTAssertNil(r.ball(r.bounceAt(c)))
+        XCTAssertTrue(r.strike(c))
+        XCTAssertEqual(b, r.sender)
+        // Exported with the state; an older checkpoint without it gives nobody the point.
+        let state = r.exportState()
+        XCTAssertEqual(b, state.sender)
+        let copy = CrossReferee(three, target: 11)
+        try copy.restore(state)
+        XCTAssertEqual([0, 1, 0], try XCTUnwrap(copy.ball(away)).deltas)
+        var withoutSender = state
+        withoutSender.sender = nil
+        let old = CrossReferee(three, target: 11)
+        try old.restore(withoutSender)
+        XCTAssertEqual([0, 0, 0], try XCTUnwrap(old.ball(away)).deltas)
+        XCTAssertEqual(b, try CrossRefereeState.read(state.wire()).sender)
+        var oldWire = state.wire()
+        oldWire.removeValue(forKey: "sender")
+        XCTAssertNil(try CrossRefereeState.read(oldWire).sender)
+        XCTAssertNotNil(r.ball(away))
+        XCTAssertTrue(r.nextRally())
+        XCTAssertNil(r.sender)
+    }
+
+    // Kotlin: aBadReturnScoresForTheSenderUnderEveryScoring
+    func testABadReturnScoresForTheSenderUnderEveryScoring() throws {
+        // ELIMINATION: the sender scores and a returner at 0 is out.
+        let e = CrossReferee(three, target: 5, scoring: .elimination)
+        e.legalServe(b)
+        XCTAssertTrue(e.strike(b))
+        let out = try XCTUnwrap(e.ball(.net(point: MPPoint(0.1, 0.1), height: 0.02)))
+        XCTAssertEqual([1, 0, 0], out.deltas)
+        XCTAssertEqual(b, out.eliminated)
+        let e2 = CrossReferee(three, target: 5, scoring: .elimination, startScores: [1, 2, 1])
+        e2.legalServe(c)
+        XCTAssertTrue(e2.strike(c))
+        let kept = try XCTUnwrap(e2.ball(away))
+        XCTAssertEqual([1, 0, -1], kept.deltas)
+        XCTAssertNil(kept.eliminated)
+        // CLASSIC (two players, the elimination final duel): the opponent scores and nobody loses a point.
+        let two = CrossGeometry(2)
+        let cl = CrossReferee(two, target: 5, scoring: .classic, startScores: [2, 2])
+        XCTAssertTrue(cl.serve(0))
+        XCTAssertNil(cl.ball(.bounce(point: two.fromLocal(0, 0.0, 0.75), owner: 0)))
+        XCTAssertNil(cl.ball(.bounce(point: two.fromLocal(1, 0.0, 0.85), owner: 1)))
+        XCTAssertTrue(cl.strike(1))
+        XCTAssertEqual([1, 0], try XCTUnwrap(cl.ball(away)).deltas)
+        XCTAssertEqual([0, 1], try XCTUnwrap(CrossReferee(two, target: 5, scoring: .classic).serveFault(0)).deltas)
+        // Teams: the whole other team scores, as before.
+        let t = CrossReferee(four, target: 7, teams: CrossTeams([0, 1, 0, 1])!)
+        t.legalServe(b)
+        XCTAssertTrue(t.strike(b))
+        XCTAssertEqual([1, 0, 1, 0], try XCTUnwrap(t.ball(away)).deltas)
     }
 
     // Kotlin: outcomesCompareByContent

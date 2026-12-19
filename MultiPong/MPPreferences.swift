@@ -1,5 +1,8 @@
 import Foundation
 
+/// Android `Nicknames`: curated names only. A character avatar uses its localized name as one word
+/// (`MPHousePlayer.nicknameName`, Android 711a4c7). Every name here must be in the online rules' fixed list
+/// (Tests/MultiPongFirebase/rules/crosspong.fragment.json `nicknames`; NicknameRulesTests).
 enum MPNames {
     static let icons = ["🐱", "🦊", "🐼", "🐸", "🐯", "🐧"]
     static func candidate(_ index: Int, hebrew: Bool, suffix: Int = 0, character: String = "") -> String {
@@ -8,7 +11,8 @@ enum MPNames {
             let en = ["Best", "Happy", "Human", "Summer", "Winter", "Green", "Blue", "Sunny", "Super", "Brave"]
             let he = ["בכתר", "בכיף", "בקצב", "בקיץ", "בחורף", "בירוק", "בכחול", "בשמש", "בזהב", "בנצנוץ"]
             let word = character == "moshiko" && i % 10 == 3 ? "Beach" : character == "moshiko" && i % 10 == 4 ? "Snowy" : en[i % 10]
-            return (hebrew ? player.hebrew + " " + he[i % 10] : word + player.english.replacingOccurrences(of: " ", with: "")) + extra
+            // The nickname's own character name ("Flare בכתר"), which the online rules accept; not always the shown name.
+            return (hebrew ? player.nicknameName(hebrew: true) + " " + he[i % 10] : word + player.english.replacingOccurrences(of: " ", with: "")) + extra
         }
         let adjectives = ["Green", "Blue", "Pink", "Sunny", "Happy", "Brave", "Sweet", "Lucky", "Playful", "Gentle"]
         let animals = ["Frog", "Panda", "Bunny", "Fox", "Koala", "Otter", "Tiger", "Bear", "Duck", "Owl"]
@@ -26,13 +30,16 @@ final class MPPreferences {
     func save<T: Encodable>(_ key: String, _ value: T) { defaults.set(try? JSONEncoder().encode(value), forKey: prefix + key) }
     var identity: MPIdentity? { get { load("identity", MPIdentity.self) } set { save("identity", newValue) } }
     /// Beginner / Starter / Standard / Pro (Android `controlDifficulty` 4 / 1 / 0 / 3, read through `ControlChoice.normalize` as
-    /// Android b0cdeb3 does: a saved 1 is Starter, a saved 2 Standard). Beginner is the default without a saved choice (default 4);
-    /// an earlier saved Standard/Pro choice keeps its meaning.
+    /// Android b0cdeb3 does: a saved 1 is Starter, a saved 2 Standard). Android 0b03418 (`ControlSetting`): one app-wide level
+    /// that every selector (Settings, the Minik tutorial, the daily challenge, the team page, new game and new tournament) shows
+    /// and changes; Starter without a saved choice (`ControlChoice.DEFAULT`, owner's v36 report items 5 and 10). An earlier saved
+    /// choice keeps its meaning. Rooms keep the level they were created with.
     var control: MPLevel {
         get {
-            if let value = defaults.object(forKey: prefix + "control") as? Int { return MPLevel.control(value) }
-            if defaults.object(forKey: prefix + "pro") != nil { return defaults.bool(forKey: prefix + "pro") ? .superHard : .easy }
-            return .beginner
+            let saved = defaults.object(forKey: prefix + "control") as? Int
+            if saved == nil && defaults.object(forKey: prefix + "pro") != nil { return defaults.bool(forKey: prefix + "pro") ? .superHard : .easy }
+            // Android `ControlChoice.stored(saved)`: Starter (`MPControlChoice.defaultValue`) when nothing is stored.
+            return MPLevel.control(MPControlChoice.stored(saved))
         }
         set { defaults.set(MPLevel.control(newValue.rawValue).rawValue, forKey: prefix + "control") }
     }
@@ -73,6 +80,11 @@ final class MPPreferences {
         get { let value = defaults.integer(forKey: prefix + "cross.target"); return [3, 5, 7].contains(value) ? value : 5 }
         set { defaults.set([3, 5, 7].contains(newValue) ? newValue : 5, forKey: prefix + "cross.target") }
     }
+    /// Android CrossActivity `prefs.getString("opponents", "kyra,mia,minik")`: the saved house players as stored (unknown or
+    /// repeated ids included), for `CrossHouse.opponents(saved:me:count:)`, which swaps out the player's own character (0b03418).
+    var crossOpponentsSaved: [String] {
+        (defaults.string(forKey: prefix + "cross.opponents") ?? "kyra,mia,minik").split(separator: ",").map(String.init)
+    }
     var crossOpponents: [String] {
         get {
             let saved = (defaults.string(forKey: prefix + "cross.opponents") ?? "kyra,mia,minik").split(separator: ",").map(String.init)
@@ -95,6 +107,20 @@ final class MPPreferences {
     var receptionZoom: Bool { get { defaults.bool(forKey: prefix + "reception.zoom") } set { defaults.set(newValue, forKey: prefix + "reception.zoom") } }
     var receptionSlow: Bool { get { defaults.bool(forKey: prefix + "reception.slow") } set { defaults.set(newValue, forKey: prefix + "reception.slow") } }
     var receptionFollow: Bool { get { defaults.bool(forKey: prefix + "reception.follow") } set { defaults.set(newValue, forKey: prefix + "reception.follow") } }
+    /// Android e7fb968 `pong_orientation/game` (OrientationChoice): 0 = the game screens follow the phone, 1 = landscape, 2 =
+    /// portrait, chosen with the rotate button and kept for every game.
+    var gameOrientation: Int {
+        get { let value = defaults.integer(forKey: prefix + "orientation.game"); return (0...2).contains(value) ? value : 0 }
+        set { defaults.set(newValue, forKey: prefix + "orientation.game") }
+    }
+    /// Android e7fb968 `pong_game_tips` (GameTips): how often each in-game tip was shown (by Android's `Tip.name`) and the last
+    /// one's ordinal (-1 = none yet).
+    func gameTipShows(_ name: String) -> Int { max(0, defaults.integer(forKey: prefix + "gameTips." + name)) }
+    func setGameTipShows(_ name: String, _ value: Int) { defaults.set(value, forKey: prefix + "gameTips." + name) }
+    var lastGameTip: Int {
+        get { defaults.object(forKey: prefix + "gameTips.last") == nil ? -1 : defaults.integer(forKey: prefix + "gameTips.last") }
+        set { defaults.set(newValue, forKey: prefix + "gameTips.last") }
+    }
     /// Android `pong_music/enabled`: the quiet menu music, default on.
     var menuMusic: Bool {
         get { defaults.object(forKey: prefix + "menuMusic") == nil ? true : defaults.bool(forKey: prefix + "menuMusic") }

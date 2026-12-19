@@ -1,8 +1,8 @@
 import XCTest
 @testable import MinikMultiPingPong
 
-// Android app/src/test/.../BotRosterTest.kt (MinikCrossPong 828c6fc): the house-player roster (MPRoster), localized names,
-// the bot codec, per-character tuning and seeded play with the classic engine.
+// Android app/src/test/.../BotRosterTest.kt (MinikCrossPong 828c6fc; 711a4c7: Flare is ברק in Hebrew): the house-player roster
+// (MPRoster), localized names, the bot codec, per-character tuning and seeded play with the classic engine.
 //
 // Name map: Kotlin `BotRoster.selected(id)` -> `MPRoster.find(id) ?? MPRoster.all[0]`; `Participant.displayName(he)` ->
 // `MPParticipant.name(hebrew:)`; `BotProfile.tuning(d)` -> `MPBot.tuning(d, houseControls: false)`; Difficulty
@@ -92,7 +92,8 @@ final class BotRosterTests: XCTestCase {
         XCTAssertEqual("minik", (MPRoster.find("deleted_character") ?? MPRoster.all[0]).id)
         // Not ported: assertNull(BotRoster.localProfile("minik")) — Swift has no localProfile.
         XCTAssertEqual(11, Set(MPRoster.all.map { $0.id }).count)
-        XCTAssertEqual("Flare", MPRoster.find("flare")?.name(hebrew: true))
+        XCTAssertEqual("ברק", MPRoster.find("flare")?.name(hebrew: true))   // owner, 2026-12-07 (Android 711a4c7)
+        XCTAssertEqual("Flare", MPRoster.find("flare")?.name(hebrew: false))
         XCTAssertEqual("ספיר", MPRoster.find("kyra")?.name(hebrew: true))
         XCTAssertEqual("Kyra", MPRoster.find("kyra")?.name(hebrew: false))
         let p = MPParticipant(identity: MPIdentity(id: "bot_a", name: "Old host-language name"), bot: MPRoster.find("gaya")?.profile)

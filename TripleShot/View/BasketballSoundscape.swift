@@ -1,6 +1,6 @@
 import Foundation
 
-// Port of view/BasketballSoundscape.kt (Android 6c38131), statement by statement.
+// Port of view/BasketballSoundscape.kt (Android f5bc7f9), statement by statement.
 // Kotlin `object ... : Application.ActivityLifecycleCallbacks` -> an enum with static state (DESIGN 2.1) plus the
 // `Callbacks` object registered with AApplication (the Kotlin object registers itself).
 // * `WeakHashMap<Activity, Scene>` -> `scenes`, weak keys compared by identity; `WeakReference<Activity>` -> `weak`.
@@ -167,10 +167,18 @@ enum BasketballSoundscape {
         }
     }
 
+    /** Owner (2026-11-30): clapping after every game, won or lost. A challenge first plays its win/lose tune. */
     static func result(activity: AActivity, won: Bool, gap: Int = 0, challenge: Bool = false) {
         scene(activity: activity, value: .SILENT)
-        effect(context: activity, kind: challenge ? (won ? .WIN : .LOSE) : won ? .APPLAUSE : gap >= 4 ? .DISAPPOINT : .CLAPS)
+        if challenge {
+            effect(context: activity, kind: won ? .WIN : .LOSE)
+            // The activity is held weakly (Kotlin's lambda holds it; a gone activity is never `active`).
+            handler.postDelayed({ [weak activity] in
+                if let activity = activity, active === activity { effect(context: activity, kind: .CLAPS) }
+            }, RESULT_CLAPS_AFTER_TUNE_MS)
+        } else { effect(context: activity, kind: .CLAPS) }
     }
+    private static let RESULT_CLAPS_AFTER_TUNE_MS: Int64 = 1200
 
     static func onActivityResumed(_ a: AActivity) { if scenes.contains(a) { active = a; sync() } }
 

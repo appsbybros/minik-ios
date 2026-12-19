@@ -1,6 +1,7 @@
 import Foundation
 
-// Android cross/CrossEngine.kt (MinikCrossPong 5c1aa4d).
+// Android cross/CrossEngine.kt (MinikCrossPong 5c1aa4d; v36 aefb7b4, 0b03418 and 2039041: house targets, planned local contacts
+// at arm's length with forehand and backhand, the level's timing window, full-width footwork).
 
 enum CrossSeatKind { case local, remote, house }
 
@@ -111,14 +112,18 @@ final class CrossEngine {
     static let touchLimit = 100.0
     /// Android publishes a strike when the engine's last local strike is a new object (`!==`); iOS numbers them instead.
     private static var strikeCounter = 0
-    /// Android b0cdeb3: Starter's stroke keeps its window open much longer (0.85 / 1.10 / 1.50); Beginner and Standard end at 0.65.
+    /// Android 0b03418: Pro's swipe is the swing. The other levels swing `localWindup` before their planned contact; how long a
+    /// tap may come before or after it is `CrossTiming`'s, not the stroke's.
     static func localStroke(_ control: CrossControl) -> MPStroke {
         switch control {
         case .pro: return MPStroke()
-        case .starter: return MPStroke(contactAt: 0.10, windowEnd: 0.85, followEnd: 1.10, total: 1.50)
-        case .beginner, .standard: return MPStroke(contactAt: 0.10, windowEnd: 0.40, followEnd: 0.50, total: 0.65)
+        case .beginner, .standard, .starter: return MPStroke(contactAt: localWindup, windowEnd: 0.23, followEnd: 0.44, total: 0.68)
         }
     }
+    static let localWindup = 0.16
+    static let localWindupTicks = Int64(ceil(localWindup / step - 1e-9))
+    /// Android aefb7b4 `SET_SHARE`: share of a house team player's good returns that are sets to its partner.
+    static let setShare = 1.0 / 3
     static func actorStroke() -> MPStroke { MPStroke(contactAt: CrossActor.windup, windowEnd: 0.27, followEnd: CrossActor.followEnd, total: CrossActor.total) }
 
     let seats: [CrossSeat]
@@ -135,10 +140,13 @@ final class CrossEngine {
     let teamLesson: Int?
     /// Android 1fc4bc2: an elimination final played on the cross table keeps the classic two-point lead of its control level.
     let classicWinByTwo: Bool
-    /// Android 6fcb446/971e958 `localFootworkRight`: how far right (local u) the learner's own player may walk. Walking beside the
-    /// table is distinct from where a ball may be struck: a learning court (`tapTargets`) whose local player has a character gets
-    /// 0.50 more than the strike zone's half width, for the right-handed rear poses' body; ball and rule boundaries stay intact.
+    /// Android 6fcb446/971e958 `localFootworkRight`: how far right (local u) the local player's forehand anchor may walk. Walking
+    /// beside the table is distinct from where a ball may be struck; ball and rule boundaries stay intact. Android 0b03418: every
+    /// court defaults to `CrossStance.anchorRight`, so the body reaches the arm's right edge (full-width movement).
     let localFootworkRight: Double
+    /// Android aefb7b4 `variedTargets`: false keeps the journey's practice stages on their scripted house rotation (no v36 item
+    /// 21.5 changes).
+    let variedTargets: Bool
     let players: Int
     let geometry: CrossGeometry
     let aims: CrossAimMap
@@ -163,6 +171,10 @@ final class CrossEngine {
     private var strokes: [MPStroke]
     private let motions: [CrossMotion]
     private let variation = CrossVariation()
+    /// Owner report v36 item 21.5: the hard limit on hits that go past every human at the table.
+    private let targets: CrossHouseTargets
+    /// Lessons, drills and practice stages script their own targets.
+    private var freeTargets: Bool { exercise == nil && teamLesson == nil && variedTargets }
     private var events: [CrossEvent] = []
     /// Android `onEvent`: hears every event as it is added (sounds of screens whose practice drains the engine itself).
     var onEvent: ((CrossEvent) -> Void)?
@@ -199,6 +211,10 @@ final class CrossEngine {
     private(set) var localStrikeID = 0
     private var pendingServe: CrossServe?
     private var pendingTap: MPPoint?
+    /// The local player's planned contact for the ball now coming to it (`CrossForecast.local`); nil otherwise.
+    private var localPlan: CrossIntercept?
+    /// The swing for `localPlan` has started: one swing per plan.
+    private var localSwing = false
     /// Android 5375378: the decided ball's free motion after a point (drawing only; the simulated ball stays where the point was
     /// decided, which is what a checkpoint carries), and the ball state before the latest substep (the motion of a ball that
     /// stopped on its deciding substep).
@@ -232,7 +248,8 @@ final class CrossEngine {
     /// renumbered by position here, so a stray index can never break the arrays.
     init(seats input: [CrossSeat], control: CrossControl, target: Int, seed: Int64, networked: Bool = false, firstServer: Int = 0,
          exercise: CrossExercise? = nil, scoring: CrossScoring = .multi, startScores: [Int]? = nil, teams: CrossTeams? = nil,
-         tapTargets: Bool = false, teamLesson: Int? = nil, classicWinByTwo: Bool = false, localFootworkRight: Double? = nil) {
+         tapTargets: Bool = false, teamLesson: Int? = nil, classicWinByTwo: Bool = false, localFootworkRight: Double? = nil,
+         variedTargets: Bool = true) {
         let numbered = input.enumerated().map { item -> CrossSeat in
             var seat = item.element
             seat.index = item.offset
@@ -247,9 +264,10 @@ final class CrossEngine {
         var membership: CrossTeams?
         if let teams, teams.seats.count == n { membership = teams }
         self.teams = membership; self.tapTargets = tapTargets; self.teamLesson = teamLesson; self.classicWinByTwo = classicWinByTwo
-        // Android default: STRIKE_HALF + (tapTargets && a LOCAL seat whose characterId is not blank ? 0.50 : 0).
-        let character = numbered.contains { $0.kind == .local && !$0.characterId.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
-        self.localFootworkRight = localFootworkRight ?? CrossGeometry.strikeHalf + (tapTargets && character ? 0.50 : 0)
+        // Android 0b03418 default: CrossStance.ANCHOR_RIGHT.
+        self.localFootworkRight = localFootworkRight ?? CrossStance.anchorRight
+        self.variedTargets = variedTargets
+        targets = CrossHouseTargets(players: n, humans: Set(numbered.filter { $0.kind != .house }.map { $0.index }))
         teamFlight = membership.map { CrossTeamFlight(members: $0.seats) }
         let g = CrossGeometry(n)
         geometry = g
@@ -356,7 +374,7 @@ final class CrossEngine {
         referee = CrossReferee(geometry, target: referee.target, firstServer: opening, scoring: scoring, startScores: startScores, teams: teams,
                                winByTwo: classicWinByTwo)
         stopAfterRally = false
-        paused = false; teamFlight = teams.map { CrossTeamFlight(members: $0.seats) }; events.removeAll(); release()
+        paused = false; teamFlight = teams.map { CrossTeamFlight(members: $0.seats) }; events.removeAll(); release(); targets.reset()
         for i in strokes.indices { strokes[i].cancel() }
         motions.forEach { $0.reset() }
         houses.values.forEach { $0.reset() }
@@ -371,6 +389,7 @@ final class CrossEngine {
         teamLift = false; teamPass = false; teamHoldUntil = 0
         setTapPending = false; tappedAim = nil; pointDelay = nil; grace = nil; serveAt = nil; serveSwing = false; pendingServe = nil; pendingTap = nil
         serveArmed = false; settled = false; predicted = nil; trainingResult = nil; trainingTime = 0; gestureAnchor = nil
+        localPlan = nil; localSwing = false
         variation.reset()
         houses.values.forEach { $0.newRally() }
         let server = referee.server
@@ -443,7 +462,8 @@ final class CrossEngine {
     private func serving() {
         idle(except: referee.server)
         if let plan = pendingServe {
-            if strokes[plan.server].age >= strokes[plan.server].contactAt { launchServe(plan) }
+            // Android 0b03418: Stroke.CONTACT_AT (0.10 s), whatever the local stroke's own wind-up.
+            if strokes[plan.server].age >= MPStroke().contactAt { launchServe(plan) }
             return
         }
         let server = referee.server
@@ -462,18 +482,31 @@ final class CrossEngine {
         let drill = exercise?.drill
         if let feed = exercise, feed.drill == .returning, feed.feedWidth > 0 || feed.feedSide != 0 || feed.paceMultiplier != 1, let local = localSeat {
             let u = (feed.feedSide + house.random.nextDouble(-1, 1) * feed.feedWidth).mpClamp(-0.35, 0.35)
-            launchServe(CrossShots.serve(geometry, physics, server: server, start: serveSpot(server), first: geometry.fromLocal(server, 0, 0.78),
-                                         second: geometry.fromLocal(local, u, 0.83), pace: CrossShots.basePace(physics) * feed.paceMultiplier))
+            let spot = geometry.fromLocal(local, u, 0.83)
+            // Android aefb7b4: the own bounce lies on the way to the receiving bounce (no swerve at it).
+            launchServe(CrossShots.serve(geometry, physics, server: server, start: serveSpot(server),
+                                         first: CrossShots.serveBounce(geometry, server: server, start: serveSpot(server), second: spot),
+                                         second: spot, pace: CrossShots.basePace(physics) * feed.paceMultiplier))
             return
         }
         if let lesson = teamLesson, let teams, !teams.same(server, lesson), let mate = teammate(lesson) {
-            launchServe(CrossShots.serve(geometry, physics, server: server, start: serveSpot(server), first: geometry.fromLocal(server, 0, 0.78),
-                                         second: geometry.fromLocal(mate, 0, 0.83), pace: CrossShots.basePace(physics)))
+            let to = geometry.fromLocal(mate, 0, 0.83)
+            launchServe(CrossShots.serve(geometry, physics, server: server, start: serveSpot(server),
+                                         first: CrossShots.serveBounce(geometry, server: server, start: serveSpot(server), second: to),
+                                         second: to, pace: CrossShots.basePace(physics)))
             return
         }
+        // Android aefb7b4: a human past the target limit gets the serve (HouseTargets); team tables choose the opponent freely
+        // instead of a fixed rotation, except in lessons and practice stages.
+        let candidates = teams?.opponents(server) ?? geometry.seats.filter { $0 != server }
+        let due = freeTargets ? targets.due(candidates) : nil
         var target: Int?
         if exercise != nil { target = localSeat }
-        else if let others = teams?.opponents(server), !others.isEmpty { target = others[(referee.rallyId + server) % others.count] }
+        else if let due { target = due }
+        else if teams != nil && !candidates.isEmpty {
+            if freeTargets { target = house.strategy.target(nil, random: &house.random, candidates: candidates) }
+            else { target = candidates[(referee.rallyId + server) % candidates.count] }
+        }
         launchServe(house.serve(serveSpot(server), target: target, allowFault: exercise == nil, middle: drill == .returning))
     }
     private func launchServe(_ plan: CrossServe) {
@@ -531,12 +564,12 @@ final class CrossEngine {
         coastBall()
         emit(.rally(outcome))
         if let winner = outcome.winner { emit(.victory(seat: winner)) }
-        tappedAim = nil; pointDelay = CrossEngine.pointDelayTime; grace = nil; serveAt = nil; pendingServe = nil; pendingTap = nil
+        tappedAim = nil; pointDelay = CrossEngine.pointDelayTime; grace = nil; serveAt = nil; pendingServe = nil; pendingTap = nil; localPlan = nil
         houses.values.forEach { $0.plan = nil }
     }
     private func finish(_ success: Bool, _ kind: CrossRallyKind?, receiver: Int? = nil, fault: CrossServeFault? = nil) {
         trainingResult = CrossTrainingResult(success: success, kind: kind, receiver: receiver, serveFault: fault)
-        pendingTap = nil; pendingServe = nil; serveAt = nil; grace = nil
+        pendingTap = nil; localPlan = nil; pendingServe = nil; serveAt = nil; grace = nil
         houses.values.forEach { $0.plan = nil }
     }
     private func houseContacts() {
@@ -562,21 +595,44 @@ final class CrossEngine {
         let h = max(s.height, CrossShots.contactHeight)
         let lateral = geometry.toLocal(seat, s.position).u
         let lanes = variation
-        let normal = house.shot(c, from: s.position, height: h, sender: referee.striker) { lanes.due(seat, $0, lateral) }
-        // Team play: a good contact goes to the chosen opponent; every third rally hit (or a lesson's teammate) is raised to the
-        // partner, who smashes it.
+        let lane: (Int) -> Bool = { lanes.due(seat, $0, lateral) }
         let mate = teammate(seat)
         let isSet = teamFlight?.setReceiver == seat
-        let rhythm = (referee.rallyId + referee.hits) % 3 == 0 || (mate != nil && mate == teamLesson)
-        let shouldSet = c.quality >= CrossHouse.good && teams != nil && !isSet && mate != nil && teamFlight?.friendlyHits == 0 && rhythm
-        var receiver: Int?
-        if shouldSet { receiver = mate }
-        else if let others = teams?.opponents(seat), !others.isEmpty { receiver = others[(referee.rallyId + referee.hits) % others.count] }
-        let point = receiver.map { geometry.fromLocal($0, (house.random.nextDouble() - 0.5) * (shouldSet ? 0.16 : 0.45), shouldSet ? CrossShots.setDepth : 0.88) }
+        let canSet = c.quality >= CrossHouse.good && teams != nil && !isSet && mate != nil && teamFlight?.friendlyHits == 0
+        let opponents = teams?.opponents(seat) ?? geometry.seats.filter { $0 != seat }
+        // A human past the limit gets this ball: from an opponent a shot, from a teammate a set (v36 item 21.5).
+        var allowed = opponents
+        if canSet, let mate { allowed.append(mate) }
+        let due = freeTargets ? targets.due(allowed) : nil
+        // Team tables: a set about one time in three and a free choice of opponent, no fixed rotation (v36 item 21.5). Lessons and
+        // practice stages keep their script: every third rally hit (or a lesson's teammate) is raised to the partner.
+        let scripted = !freeTargets
+        var shouldSet = false
+        if canSet {
+            if scripted { shouldSet = (referee.rallyId + referee.hits) % 3 == 0 || mate == teamLesson }
+            else if let due { shouldSet = due == mate }
+            else { shouldSet = house.random.nextDouble() < CrossEngine.setShare }
+        }
+        var target: Int?
+        if teams == nil { target = due }
+        else if shouldSet { target = mate }
+        else if scripted { target = opponents.isEmpty ? nil : opponents[(referee.rallyId + referee.hits) % opponents.count] }
+        else if let due { target = due }
+        else { target = house.strategy.target(referee.striker, random: &house.random, candidates: opponents, lane: lane) }
+        let normal: CrossHouseShot
+        if scripted { normal = house.shot(c, from: s.position, height: h, sender: referee.striker, lane: lane) }
+        else { normal = house.shot(c, from: s.position, height: h, sender: referee.striker, lane: lane, chosen: target, aimFault: due != nil && target == due) }
+        // Team tables place their own ball; elsewhere the house shot (to its own or the due target) stands.
+        var point: MPPoint?
+        if teams != nil, let target {
+            point = geometry.fromLocal(target, (house.random.nextDouble() - 0.5) * (shouldSet ? 0.16 : 0.45), shouldSet ? CrossShots.setDepth : 0.88)
+        }
         var shot = normal
         if let point, c.quality >= CrossHouse.good {
+            // Android aefb7b4: a set from one house player to another flies like an ordinary return (owner report v36 item 21.7).
+            let quick = shouldSet && mate.map { kind($0) == .house } == true
             shot.launch = teamShot(s.position, h, point, lob: shouldSet, power: isSet ? 1.65 : 1,
-                                   contactPace: max(normal.launch.velocity.length, CrossShots.basePace(physics)))
+                                   contactPace: max(normal.launch.velocity.length, CrossShots.basePace(physics)), quick: quick)
         }
         if shouldSet { teamLift = true }
         if !referee.strike(seat, s.position) { return }
@@ -599,6 +655,7 @@ final class CrossEngine {
         forecast(seat)
         updateTeamFlight(strike)
         if !serve { variation.hit(seat, predicted ?? -1, geometry.toLocal(seat, point).u) }
+        if exercise == nil { targets.hit(predicted) }
     }
     /// The same team transition runs for an accepted remote contact and a local contact. A raise counts only when the physical
     /// flight reaches this striker's teammate.
@@ -620,6 +677,7 @@ final class CrossEngine {
     private func forecast(_ striker: Int) {
         let found = CrossForecast.receiving(geometry, ball, striker: striker)
         predicted = found?.owner
+        planLocal(found)
         guard let r = found, authoritative, exercise == nil, let house = houses[r.owner] else { return }
         house.makePlan(CrossForecast.intercept(geometry, seat: r.owner, r, earliest: house.reactionTicks), now: ticks, motion: motions[r.owner])
     }
@@ -629,14 +687,35 @@ final class CrossEngine {
         case .serveOwn, .toReceiver: forecast(referee.striker)
         case .receivable:
             predicted = nil
-            guard let r = referee.receiver, let house = houses[r] else { return }
+            guard let r = referee.receiver else { planLocal(nil); return }
+            planLocal(CrossReceiving(owner: r, point: ball.position, ticks: 0, probe: ball.copy()))
+            guard let house = houses[r] else { return }
             if !authoritative || exercise != nil { return }
             // The live ball's next substep is the earliest one a plan can meet.
             let receiving = CrossReceiving(owner: r, point: ball.position, ticks: 0, probe: ball.copy())
             house.makePlan(CrossForecast.intercept(geometry, seat: r, receiving, earliest: 1), now: ticks, motion: motions[r])
-        default: predicted = nil
+        default: predicted = nil; planLocal(nil)
         }
     }
+    /// Android 0b03418 `planLocal`: every device plans its own player's contact from its own ball (the authority plans only house
+    /// players).
+    private func planLocal(_ r: CrossReceiving?) {
+        let old = localPlan
+        var plan: CrossIntercept?
+        if let r, let local = localSeat, r.owner == local, let reach = CrossForecast.local(geometry, seat: local, r) {
+            plan = CrossIntercept(tick: ticks + Int64(reach.ticks), point: reach.state.position, height: reach.state.height, left: false, reachable: reach.inZone)
+        }
+        // A checkpoint that confirms the same flight keeps a swing that has already started.
+        if let old, let plan { localSwing = localSwing && abs(old.tick - plan.tick) <= 2 } else { localSwing = false }
+        localPlan = plan
+    }
+    /// Where the local player's planned contact is (world); nil without a plan.
+    var localContactPoint: MPPoint? { localPlan?.point }
+    /// Seconds from now to the local player's planned contact (negative once it has passed); nil without a plan.
+    var localWait: Double? { localPlan.map { Double($0.tick - ticks) * CrossEngine.step } }
+    /// Where the local player's body stands (seat frame u): the forehand anchor less the hand's reach.
+    func localBody() -> Double { CrossStance.body(geometry.toLocal(localSeat ?? 0, restingPaddle).u) }
+    private func localTolerance() -> Double { CrossTiming.tolerance(control, physics.tapSpatialTolerance) }
     /// Android d0bed3b: a swing or a contact no longer moves the local player's resting position (contact is an animation
     /// excursion, `CrossPaddlePose`, never new footwork).
     private func begin(_ seat: Int, _ point: MPPoint, _ height: Double, left: Bool) {
@@ -703,10 +782,12 @@ final class CrossEngine {
         case .beginner: break // position alone arms the automatic contact
         case .standard, .starter:
             // Android b0cdeb3: a swipe begun early can arm when it reaches the receiving window; movement alone, without a
-            // deliberate finger gesture, cannot hit.
-            if let point, geometry.inStrikeZone(local, point) {
+            // deliberate finger gesture, cannot hit. Android 0b03418: the footwork anchor may stand right of the strike zone
+            // (CrossStance): a tap there is still a tap; the previous return's finished stroke stays "contacted", so only this
+            // ball's own swing counts.
+            if let point, geometry.inStrikeZone(local, point) || inFootworkZone(local, point) {
                 if down { tap(local, point) }
-                else if !strokes[local].contacted {
+                else if !(localSwing && strokes[local].contacted) {
                     if pendingTap != nil { pendingTap = point }
                     else if velocity.length > 0.08 && predictedReceiver == local { tap(local, point) }
                 }
@@ -745,14 +826,22 @@ final class CrossEngine {
         guard let local = localSeat else { return }
         if playable() && inFootworkZone(local, point) { movePaddle(local, point) }
     }
-    /// Android fcfd6b2 `canAimReturn`: a reachable incoming ball (Starter from depth 0.25, Standard 0.55, within the sideways tap
-    /// tolerance of the resting paddle) changes a sideways gesture from footwork to aim.
+    /// Android 2039041 `aimOver`: the ball an aiming drag was for has gone (returned, missed or the point over) and the local
+    /// swing has finished: the same drag moves the player again (v36 report item 6.1).
+    var aimOver: Bool {
+        guard let local = localSeat else { return true }
+        return predictedReceiver != local && !stroke(local).active
+    }
+    /// Android fcfd6b2 `canAimReturn`: a reachable incoming ball changes a sideways gesture from footwork to aim. Android 0b03418:
+    /// the switch waits until the ball is close in TIME (its planned contact, measured on the real table and ball), never from a
+    /// fixed depth, so a long 2-player arm no longer switches at mid-table; the planned contact must be within the body's reach.
     func canAimReturn() -> Bool {
         guard let local = localSeat else { return false }
         if !playable() || (control != .starter && control != .standard) || predictedReceiver != local || receivingSet { return false }
-        let at = geometry.toLocal(local, ball.position)
-        return at.v >= (control == .starter ? 0.25 : 0.55) &&
-            abs(at.u - geometry.toLocal(local, restingPaddle).u) <= physics.tapSpatialTolerance
+        guard let plan = localPlan else { return false }
+        return CrossTiming.armable(control, wait: Double(plan.tick - ticks) * CrossEngine.step, distance: ball.position.distance(plan.point),
+                                   bounced: referee.mayStrike(local)) &&
+            CrossStance.reaches(localBody(), geometry.toLocal(local, plan.point).u, localTolerance())
     }
     /// Android fcfd6b2/d0bed3b `aimReturn`: binds the reachable paddle position once (a tap at the resting paddle); aiming never
     /// drags the player sideways. `drag` is the sideways finger travel in points, `speed` the gesture speed (world units/s);
@@ -765,7 +854,8 @@ final class CrossEngine {
             aimDp = 0; gestureSpeed = 0
             tap(local, restingPaddle)
         }
-        if pendingTap == nil || strokes[local].contacted { return false }
+        // The previous return's finished stroke stays "contacted"; only this ball's own swing counts.
+        if pendingTap == nil || (localSwing && strokes[local].contacted) { return false }
         if drag.isFinite { aimDp = drag; if abs(drag) > 12 { tappedAim = nil } }
         if speed.isFinite { gestureSpeed = max(gestureSpeed, speed) }
         return true
@@ -825,16 +915,14 @@ final class CrossEngine {
         let toward = geometry.toView(plan.server, plan.second ?? plan.first).x
         begin(plan.server, plan.start, plan.height, left: toward < geometry.toView(plan.server, plan.start).x)
     }
-    /// Standard/Starter: a tap in the strike zone starts a stroke; it can make contact only when this seat is (or is about to be)
-    /// the receiver and a travelling ball is already deep enough (Android 5375378: 0.55; b0cdeb3: 0.25 for Starter). Footwork while
-    /// the ball is away must not animate a swing (Android fcfd6b2).
+    /// Standard/Starter: a tap can make contact only when this seat is (or is about to be) the receiver. Android 0b03418: a tap arms
+    /// the return only inside the level's window around the planned contact (`CrossTiming`). The swing itself starts a short
+    /// wind-up before that contact (`localContact`), not at the tap, so a ball still far away never shows one.
     private func tap(_ local: Int, _ point: MPPoint) {
-        let s = strokes[local]
-        if s.active && !s.contacted && s.age < CrossEngine.retap { return }
         let travelling = referee.phase == .serveOwn || referee.phase == .toReceiver
-        let depth = control == .starter ? 0.25 : 0.55
-        pendingTap = !settled && (referee.mayStrike(local) || (travelling && predicted == local && geometry.toLocal(local, ball.position).v >= depth)) ? point : nil
-        if pendingTap != nil { begin(local, point, ball.height, left: geometry.toLocal(local, point).u < 0) }
+        guard !settled, let plan = localPlan, referee.mayStrike(local) || (travelling && predicted == local) else { pendingTap = nil; return }
+        let wait = Double(plan.tick - ticks) * CrossEngine.step
+        pendingTap = CrossTiming.armable(control, wait: wait, distance: ball.position.distance(plan.point), bounced: referee.mayStrike(local)) ? point : nil
     }
     /// Pro: the gesture IS the swing. Segments are swept so a fast stroke cannot tunnel through the ball; the motion must run
     /// from outward to inward (toward the centre) and pass within swipeCollisionForgiveness of the ball.
@@ -842,7 +930,8 @@ final class CrossEngine {
         let previous = gestureLast ?? point
         gestureTravel += previous.distance(point); gestureLast = point
         if settled || !referee.mayStrike(local) || gestureTravel < CrossEngine.swingTravel { return }
-        if !strokes[local].active { begin(local, point, ball.height, left: velocity.x < 0) }
+        // Android 0b03418: a ball on the body's left is a backhand (CrossStance).
+        if !strokes[local].active { begin(local, point, ball.height, left: CrossStance.backhand(localBody(), geometry.toLocal(local, ball.position).u)) }
         let at = ball.position
         let miss = CrossEngine.segmentDistance(previous, point, at)
         if strokes[local].contacted || ball.stopped || !geometry.inStrikeZone(local, at) || velocity.y >= -CrossEngine.forward ||
@@ -875,13 +964,25 @@ final class CrossEngine {
     }
     private func localContact() {
         guard let local = localSeat else { return }
-        let s = strokes[local]
-        // A journey waits until the player has placed the paddle; a raised pass needs a swipe; a team touch may still become a
-        // double tap.
+        // A journey waits until the player has placed the paddle; a raised pass needs a swipe.
         if tapTargets && !practicePaddlePlaced { return }
-        if receivingSet || (teams != nil && ticks < teamHoldUntil && !teamLift) { return }
-        // Android 5375378 / fcfd6b2: a pending tap lasts the whole stroke, so one tap returns a ball that arrives a little later.
-        if pendingTap != nil && s.age >= s.total && !s.contacted { pendingTap = nil; tappedAim = nil }
+        if receivingSet { return }
+        let plan = localPlan
+        // Android 0b03418: after a tap in a team game the engine waits a moment for a second tap (a set to the teammate). At
+        // Beginner that wait holds the automatic return. At Starter and Standard the tap itself is the return, so the wait never
+        // delays it past the planned contact: a second tap has to come before the ball arrives.
+        if teams != nil && ticks < teamHoldUntil && !teamLift {
+            let waits: Bool
+            if let plan { waits = control == .beginner || ticks < plan.tick } else { waits = true }
+            if waits {
+                if control != .beginner, let plan { windUp(local, plan) }
+                return
+            }
+        }
+        let late = Int64((CrossTiming.late(control) / CrossEngine.step).rounded())
+        // A tap is good for one planned contact: it lapses once that chance has passed.
+        if pendingTap != nil, plan.map({ ticks > $0.tick + late }) ?? true { pendingTap = nil; tappedAim = nil }
+        if control != .pro && !teamLift { windUp(local, plan) }
         if settled || !referee.mayStrike(local) || ball.stopped || !geometry.inStrikeZone(local, ball.position) { return }
         let at = ball.position
         if teamLift && (paddle ?? restingPaddle).distance(at) <= CrossEngine.autoReach {
@@ -890,23 +991,26 @@ final class CrossEngine {
             return
         }
         switch control {
-        case .beginner:
-            // Position alone arms Beginner: a held or released paddle meets the legal ball exactly once.
-            let anchor = gestureAnchor.map { $0.distance(at) } ?? Double.greatestFiniteMagnitude
-            if min((paddle ?? restingPaddle).distance(at), anchor) <= CrossEngine.autoReach {
-                begin(local, at, ball.height, left: geometry.toLocal(local, at).u < 0)
-                strike(local, assisted(local, power: 0))
-            }
-        case .standard, .starter:
-            // Android 5375378: contact from 0.04 s until the stroke ends; b0cdeb3: only the sideways distance counts.
-            guard let tap = pendingTap, !s.contacted, s.age >= 0.04, s.age <= s.total else { return }
-            let depth = geometry.toLocal(local, at).v
-            let timing = (depth - CrossEngine.idealDepth) / max(abs(geometry.toLocal(local, ball.velocity).v), CrossEngine.minTimingSpeed)
-            if abs(geometry.toLocal(local, tap).u - geometry.toLocal(local, at).u) <= physics.tapSpatialTolerance && abs(timing) <= physics.tapTimingWindow {
-                strike(local, assisted(local, power: gesturePower()))
-            }
+        case .beginner, .standard, .starter:
+            // Every level but Pro meets the ball at its planned contact, beside the drawn racket: Beginner by itself when in reach,
+            // Starter and Standard only after a tap or swipe in their window. Either hand returns (CrossStance).
+            guard let p = plan, ticks >= p.tick, ticks <= p.tick + late else { return }
+            if control != .beginner && pendingTap == nil { return }
+            let body = localBody(), u = geometry.toLocal(local, at).u
+            if !CrossStance.reaches(body, u, localTolerance()) { return }
+            if !localSwing { localSwing = true; begin(local, at, ball.height, left: CrossStance.backhand(body, u)) }
+            strike(local, assisted(local, power: automaticContact ? 0 : gesturePower()))
         case .pro: break // the swipe itself makes contact
         }
+    }
+    /// Android 0b03418 `windUp`: the swing starts `localWindup` before the planned contact, with the hand the ball's side calls for.
+    private func windUp(_ local: Int, _ plan: CrossIntercept?) {
+        guard let plan, !localSwing, ticks >= plan.tick - CrossEngine.localWindupTicks, ticks <= plan.tick else { return }
+        if control != .beginner && pendingTap == nil { return }
+        let body = localBody(), u = geometry.toLocal(local, plan.point).u
+        if !CrossStance.reaches(body, u, localTolerance()) { return }
+        localSwing = true
+        begin(local, plan.point, plan.height, left: CrossStance.backhand(body, u))
     }
     /// The local return: exactly one contact event and one committed strike per contact.
     private func strike(_ local: Int, _ shot: CrossLaunch) {
@@ -960,10 +1064,12 @@ final class CrossEngine {
         return true
     }
     /// A team shot to `to`: a normal targeted shot, or (`lob`) the slower raised pass (Android 971e958 `CrossShots.raisedPass`).
-    private func teamShot(_ from: MPPoint, _ height: Double, _ to: MPPoint, lob: Bool, power: Double = 1, contactPace: Double? = nil) -> CrossLaunch {
+    /// `quick` (aefb7b4): a set from one house player to another (owner report v36 item 21.7).
+    private func teamShot(_ from: MPPoint, _ height: Double, _ to: MPPoint, lob: Bool, power: Double = 1, contactPace: Double? = nil,
+                          quick: Bool = false) -> CrossLaunch {
         let pace = (contactPace ?? CrossShots.basePace(physics)) * power
         if !lob { return CrossShots.targeted(geometry, physics, from: from, height: height, target: to, pace: pace) }
-        return CrossShots.raisedPass(geometry, physics, from: from, height: height, target: to, pace: pace)
+        return CrossShots.raisedPass(geometry, physics, from: from, height: height, target: to, pace: pace, quick: quick)
     }
     /// Alternating side for assisted placements: consecutive human returns never repeat one spot.
     private func sway() -> Double { (referee.rallyId + referee.hits) % 2 == 0 ? 1 : -1 }
@@ -972,7 +1078,8 @@ final class CrossEngine {
         let delay: Double? = serveAt.map { max(0, Double($0 - ticks) * CrossEngine.step) }
         return CrossState(referee: referee.exportState(), ball: ball.state, pointDelay: pointDelay, serveDelay: delay, grace: grace, strike: lastStrike,
                           motions: motions.map { CrossMotionState(u: $0.racket.u, v: $0.racket.v, toU: $0.destination.u, toV: $0.destination.v, remaining: $0.remaining, left: $0.left) },
-                          team: teamFlight, practiceAim: selectedAim, paddlePlaced: practicePaddlePlaced, reception: CrossWireBox(reception.wire()))
+                          team: teamFlight, practiceAim: selectedAim, paddlePlaced: practicePaddlePlaced, reception: CrossWireBox(reception.wire()),
+                          houseTargets: targets.counts)
     }
     /// Adopts a checkpoint. With `preserveInput` (live following) a checkpoint that only acknowledges this seat's own predicted
     /// strike never rewinds the ball, a new strike by another seat is animated once, a new outcome is announced and the held
@@ -988,6 +1095,8 @@ final class CrossEngine {
         guard timers.allSatisfy({ $0.isFinite }), motionsFinite, strikeSeat else { throw CrossStateError.invalid("Invalid timers, motions or strike") }
         guard state.motions.isEmpty || state.motions.count == players else { throw CrossStateError.invalid("Seat count mismatch") }
         try reception.restore(state.reception.value)
+        // An older checkpoint without the counts keeps this device's own.
+        if let counts = state.houseTargets { targets.restore(counts) }
         let before = renderBallPosition
         let old = referee.exportState()
         let next = state.referee
@@ -1082,6 +1191,7 @@ final class CrossEngine {
         forecast(seat)
         updateTeamFlight(strike)
         if !strike.serve { variation.hit(seat, predicted ?? -1, geometry.toLocal(seat, strike.point).u) }
+        if exercise == nil { targets.hit(predicted) }
         reconciliation = before - ball.position
         reconciliationAge = reconciliation.length < 0.4 ? CrossEngine.blend : 0
         return true
