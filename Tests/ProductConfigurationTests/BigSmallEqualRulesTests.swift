@@ -179,7 +179,7 @@ final class BigSmallEqualRulesTests: XCTestCase {
         let triples = Set(stride(from: 0, to: answers.count, by: 3).map { answers[$0..<min($0 + 3, answers.count)].map(\.rawValue).joined(separator: ",") })
         XCTAssertNotEqual(1, triples.count)
         let firstSix = Set((0..<30).map { seed in
-            run(BigSmallEqualProgress(stage: 2, correct: 0), 6, seed: seed).map(\.rawValue).joined(separator: ",")
+            run(BigSmallEqualProgress(stage: 2, correct: 0), 6, seed: seed).map(\.answer.rawValue).joined(separator: ",")
         })
         XCTAssertGreaterThan(firstSix.count, 10, "different children get different orders")
     }
