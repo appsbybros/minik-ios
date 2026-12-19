@@ -55,12 +55,15 @@ struct GameScreen: View {
 struct StatusCard: View {
     @ObservedObject var model: AppModel
     let rows: [StatusRow]
+    /// The list's own height: the dialog wraps it (Android `wrap_content`) up to the room there is.
+    @State private var listHeight: CGFloat = 0
 
     var body: some View {
         GeometryReader { geo in
             let landscape = geo.size.width > geo.size.height
             let width = landscape ? min(geo.size.width - 32, 820) : 0
             let columns = landscape ? min(max(Int(width / 250), 2), 3) : 1
+            let limit = landscape ? max(geo.size.height - 230, 120) : 360
             SpudDialogPanel(title: RuleText["status"], allowClose: true, maxWidth: landscape ? width : 460,
                             onClose: { model.closeScores() }) {
                 ScrollView {
@@ -85,8 +88,14 @@ struct StatusCard: View {
                     .padding(.horizontal, 12)
                     .padding(.top, 4)
                     .padding(.bottom, 8)
+                    .background(GeometryReader { list in
+                        Color.clear
+                            .onAppear { listHeight = list.size.height }
+                            .onChange(of: list.size.height) { _, height in listHeight = height }
+                    })
                 }
-                .frame(maxHeight: landscape ? max(geo.size.height - 230, 120) : 360)
+                // A short list leaves no empty band above Continue (2026-12-19: iPad landscape).
+                .frame(height: listHeight > 0 ? min(listHeight, limit) : limit)
                 DialogTextButton(title: model.tr("Continue", "המשך")) { model.closeScores() }
             }
             .frame(width: geo.size.width, height: geo.size.height)

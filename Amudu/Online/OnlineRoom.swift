@@ -671,7 +671,6 @@ private final class SharedFlag: @unchecked Sendable {
         }
     }
 
-    /// Android `applyDepartures`: members who left a started game stop playing.
     // MARK: The Ready step (Android 5925fa6, `ReadyGate`): the game waits until every player taps Ready; the host may
     // start without them.
 
@@ -839,6 +838,7 @@ private final class SharedFlag: @unchecked Sendable {
         })
     }
 
+    /// Android `applyDepartures`: members who left a started game stop playing.
     private func applyDepartures() {
         for (id, value) in members where node(value).flag("left") { world?.depart(id) }
     }
