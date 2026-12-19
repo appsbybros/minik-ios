@@ -202,10 +202,21 @@ final class MagicLabVoice: NSObject, AVAudioPlayerDelegate {
         if locale == .hebrew {
             return [.utterance(text: hebrewSpeech(line.text), languageTag: "he-IL", clipKeys: [line.text])]
         }
-        if LetterBridgeSpeech.voice(for: locale) != nil {
+        if hasVoice(locale) {
             return [.utterance(text: line.text, languageTag: locale.rawValue, clipKeys: nil)]
         }
         return [.utterance(text: line.english, languageTag: "en-US", clipKeys: nil)]
+    }
+
+    /// Whether the device has a voice for the interface language, asked once per language: the look-up goes through
+    /// every installed voice of the language (English has dozens), and each task's instruction needs the answer.
+    private static var voiceFound: [InterfaceLocaleID: Bool] = [:]
+
+    private static func hasVoice(_ locale: InterfaceLocaleID) -> Bool {
+        if let known = voiceFound[locale] { return known }
+        let found = LetterBridgeSpeech.voice(for: locale) != nil
+        voiceFound[locale] = found
+        return found
     }
 }
 

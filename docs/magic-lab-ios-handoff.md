@@ -137,6 +137,11 @@ or changed): `entry`, `start`, `book`, `teach`, `teachShin`, `sound`, `alone`, `
 
 A scene is set in the lab's first layout (`MagicLabGame.startForQA`, QA only; nil in the app), not after it: a scene
 that set its state after a wait was caught on the entry by the 8-second captures (runs 50444390717, 50455047682).
+Those English captures were late because each task looked up the device's voices before it knew it had nothing to
+say (seconds per task on the CI simulators, English having dozens of voices); a quiet screen now builds no speech,
+and the lab asks once per language whether the device has a voice for it (`MagicLabVoice.hasVoice`). Every spoken
+line still picks its voice through the shared `MinikSpeechVoice.voice(for:)`, which scans the installed voices
+each time.
 
 ## Recorded Hebrew (Hila)
 

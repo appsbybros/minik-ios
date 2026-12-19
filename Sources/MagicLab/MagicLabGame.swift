@@ -1333,11 +1333,13 @@ final class MagicLabGame: ObservableObject {
         guard let t = task, !voiceHeld else { return }
         let mixed = (practice && practiceTopic == nil) || t.topic == course.challengeTopic
         let full = byButton || memory.sayFull(topic: t.topic, instruction: t.instruction, mixed: mixed)
+        if byButton && t.buttonHelps && !solved { helped = true }
+        // A quiet screen (the QA scenes) has nothing to say: no parts, so no look-up of the device's voices.
+        guard let voice else { return }
         var parts: [LabVoicePart] = []
         if full { parts += hostParts(hostLine(t.instruction)) }
         if let content = byButton ? t.buttonContent : t.autoContent { parts += MagicLabVoice.parts(content) }
-        if byButton && t.buttonHelps && !solved { helped = true }
-        if parts.isEmpty { voice?.stop() } else { voice?.play(parts, onDone: nil) }
+        if parts.isEmpty { voice.stop() } else { voice.play(parts, onDone: nil) }
     }
 
     func speakerPressed() {
