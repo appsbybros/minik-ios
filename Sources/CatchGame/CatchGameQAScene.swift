@@ -125,7 +125,15 @@ struct CatchGameQAScreen: View {
             resumes: scene.state == .resume,
             autoAdvance: false
         )
-        model.onReady = { game in apply(scene, to: game) }
+        model.onReady = { game in
+            apply(scene, to: game)
+            // Every state is set within about 2.5 s (a tap after 1.2 s, its sparkles and the bar); the capture
+            // comes later. Then the scene holds still (CatchGame.stillForQA).
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 4_000_000_000)
+                game.qaHoldStill()
+            }
+        }
         return model
     }
 
