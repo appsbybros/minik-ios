@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_nodejs_001" level="1">
+    <prompt lang="en">Which command runs the file app.js with Node.js?</prompt>
+    <answer correct="false">npm app.js</answer>
+    <answer correct="false">run app.js</answer>
+    <answer correct="false">open app.js</answer>
+    <answer correct="true">node app.js</answer>
+    <explanation lang="en">The node command followed by a file name runs that file. npm is for managing packages and running scripts.</explanation>
+  </question>
+  <question id="prog_nodejs_002" level="1">
+    <prompt lang="en">Which command shows the installed Node.js version?</prompt>
+    <answer correct="true">node --version</answer>
+    <answer correct="false">node --about</answer>
+    <answer correct="false">npm --node-info</answer>
+    <answer correct="false">node --installed</answer>
+    <explanation lang="en">node --version, or the short form node -v, prints the version, for example v24.1.0.</explanation>
+  </question>
+  <question id="prog_nodejs_003" level="1">
+    <prompt lang="en">Which file describes a Node.js project, its scripts and its dependencies?</prompt>
+    <answer correct="false">node.config</answer>
+    <answer correct="true">package.json</answer>
+    <answer correct="false">project.xml</answer>
+    <answer correct="false">modules.txt</answer>
+    <explanation lang="en">package.json holds the project's name, version, scripts and the packages it needs.</explanation>
+  </question>
+  <question id="prog_nodejs_004" level="1">
+    <prompt lang="en">Which command creates a package.json file with default values?</prompt>
+    <answer correct="false">npm make</answer>
+    <answer correct="true">npm init -y</answer>
+    <answer correct="false">node --init-project</answer>
+    <answer correct="false">npm start -y</answer>
+    <explanation lang="en">npm init asks questions about the project, and the -y flag skips them and writes a default package.json.</explanation>
+  </question>
+  <question id="prog_nodejs_005" level="1">
+    <prompt lang="en">In which folder does npm put a project's installed packages?</prompt>
+    <answer correct="false">packages</answer>
+    <answer correct="false">lib</answer>
+    <answer correct="true">node_modules</answer>
+    <answer correct="false">npm_cache</answer>
+    <explanation lang="en">npm install downloads packages into the node_modules folder in the project, where require and import find them.</explanation>
+  </question>
+  <question id="prog_nodejs_006" level="1">
+    <prompt lang="en">Which command adds the express package to a project?</prompt>
+    <answer correct="false">node install express</answer>
+    <answer correct="false">npm download express</answer>
+    <answer correct="false">npm require express</answer>
+    <answer correct="true">npm install express</answer>
+    <explanation lang="en">npm install express downloads the package into node_modules and adds it to dependencies in package.json.</explanation>
+  </question>
+  <question id="prog_nodejs_007" level="1">
+    <prompt lang="en">Which object holds the environment variables in Node.js?</prompt>
+    <answer correct="false">window.env</answer>
+    <answer correct="true">process.env</answer>
+    <answer correct="false">os.vars</answer>
+    <answer correct="false">node.env</answer>
+    <explanation lang="en">process.env is an object with all of the process's environment variables, for example process.env.PORT.</explanation>
+  </question>
+  <question id="prog_nodejs_008" level="1">
+    <prompt lang="en">What happens when you type node in a terminal without a file name?</prompt>
+    <answer correct="false">An error about the missing file is shown</answer>
+    <answer correct="false">The npm website opens in a browser</answer>
+    <answer correct="false">Node.js checks for and installs updates</answer>
+    <answer correct="true">An interactive prompt (REPL) opens</answer>
+    <explanation lang="en">Without a file, node opens a REPL that runs each line of JavaScript right away. Leave it with .exit or Ctrl+C twice.</explanation>
+  </question>
+  <question id="prog_nodejs_009" level="1">
+    <prompt lang="en">Which built-in module reads and writes files?</prompt>
+    <answer correct="false">http</answer>
+    <answer correct="false">path</answer>
+    <answer correct="true">fs</answer>
+    <answer correct="false">events</answer>
+    <explanation lang="en">fs (short for file system) has functions such as readFile and writeFile for working with files and folders.</explanation>
+  </question>
+  <question id="prog_nodejs_010" level="1">
+    <prompt lang="en">Which built-in module creates a web server without extra packages?</prompt>
+    <answer correct="true">http</answer>
+    <answer correct="false">fs</answer>
+    <answer correct="false">crypto</answer>
+    <answer correct="false">events</answer>
+    <explanation lang="en">http.createServer creates a server that receives HTTP requests and sends responses, with nothing to install.</explanation>
+  </question>
+  <question id="prog_nodejs_011" level="1">
+    <prompt lang="en">Which command runs the "start" script from package.json?</prompt>
+    <answer correct="false">node start</answer>
+    <answer correct="false">npm launch</answer>
+    <answer correct="true">npm start</answer>
+    <answer correct="false">npm run-server</answer>
+    <explanation lang="en">npm start runs scripts.start. start and test have shortcuts like this, and other scripts run with npm run.</explanation>
+  </question>
+  <question id="prog_nodejs_012" level="1">
+    <prompt lang="en">Which command runs a package.json script named "build"?</prompt>
+    <answer correct="false">npm build-script</answer>
+    <answer correct="false">node build</answer>
+    <answer correct="true">npm run build</answer>
+    <answer correct="false">npm exec-build</answer>
+    <explanation lang="en">npm run followed by a script name runs the command defined for it in the scripts field of package.json.</explanation>
+  </question>
+  <question id="prog_nodejs_013" level="1">
+    <prompt lang="en">Should the node_modules folder be committed to git?</prompt>
+    <answer correct="false">Yes, always</answer>
+    <answer correct="true">No, npm install rebuilds it</answer>
+    <answer correct="false">Only on Windows</answer>
+    <answer correct="false">Only its .bin folder</answer>
+    <explanation lang="en">node_modules is large and is rebuilt from package.json and the lock file, so it goes in .gitignore.</explanation>
+  </question>
+  <question id="prog_nodejs_014" level="1">
+    <prompt lang="en">Which command installs all the dependencies listed in package.json?</prompt>
+    <answer correct="false">npm restore</answer>
+    <answer correct="false">node install</answer>
+    <answer correct="true">npm install</answer>
+    <answer correct="false">npm update-all</answer>
+    <explanation lang="en">npm install with no package name reads package.json and the lock file and installs everything listed there.</explanation>
+  </question>
+  <question id="prog_nodejs_015" level="1">
+    <prompt lang="en">When running node app.js, where does console.log output appear?</prompt>
+    <answer correct="false">In a browser window</answer>
+    <answer correct="false">In a log file</answer>
+    <answer correct="false">In package.json</answer>
+    <answer correct="true">In the terminal</answer>
+    <explanation lang="en">Node.js has no browser window, so console.log writes to standard output (stdout), which the terminal shows.</explanation>
+  </question>
+  <question id="prog_nodejs_016" level="1">
+    <prompt lang="en">How do you stop a Node.js server running in the terminal?</prompt>
+    <answer correct="false">Ctrl+S</answer>
+    <answer correct="true">Ctrl+C</answer>
+    <answer correct="false">Ctrl+V</answer>
+    <answer correct="false">Esc</answer>
+    <explanation lang="en">Ctrl+C sends the process an interrupt signal (SIGINT), and Node.js exits unless the code handles that signal.</explanation>
+  </question>
+  <question id="prog_nodejs_017" level="1">
+    <prompt lang="en">What does process.exit() do?</prompt>
+    <answer correct="false">Closes only the open files</answer>
+    <answer correct="false">Restarts the script from the top</answer>
+    <answer correct="false">Prints the exit code</answer>
+    <answer correct="true">Ends the Node.js process</answer>
+    <explanation lang="en">process.exit ends the process right away. It can take an exit code: 0 for success, another number for failure.</explanation>
+  </question>
+  <question id="prog_nodejs_018" level="1">
+    <prompt lang="en">What does LTS mean in "Node.js 24 LTS"?</prompt>
+    <answer correct="false">Latest Test Snapshot</answer>
+    <answer correct="true">Long-Term Support</answer>
+    <answer correct="false">Low-Traffic Server</answer>
+    <answer correct="false">Linked Type System</answer>
+    <explanation lang="en">An LTS release gets bug and security fixes for a long time, which is why it is recommended for production.</explanation>
+  </question>
+  <question id="prog_nodejs_019" level="1">
+    <prompt lang="en">Which package.json field lists the packages an app needs to run?</prompt>
+    <answer correct="false">requirements</answer>
+    <answer correct="false">modules</answer>
+    <answer correct="true">dependencies</answer>
+    <answer correct="false">installs</answer>
+    <explanation lang="en">dependencies lists the packages and versions the code needs at run time. npm install adds new packages there.</explanation>
+  </question>
+  <question id="prog_nodejs_020" level="1">
+    <prompt lang="en">const text = fs.readFileSync("a.txt", "utf8"); What is text?</prompt>
+    <answer correct="true">The file's contents as a string</answer>
+    <answer correct="false">The file's size in bytes</answer>
+    <answer correct="false">A promise of the file's contents</answer>
+    <answer correct="false">The file's full path as a string</answer>
+    <explanation lang="en">readFileSync reads the whole file and returns it. With the "utf8" encoding the result is a string, not a Buffer.</explanation>
+  </question>
+  <question id="prog_nodejs_021" level="1">
+    <prompt lang="en">What does fs.writeFileSync("a.txt", "hi") do if a.txt already exists?</prompt>
+    <answer correct="true">Replaces its contents with hi</answer>
+    <answer correct="false">Adds hi at the end of the file</answer>
+    <answer correct="false">Throws an error: the file exists</answer>
+    <answer correct="false">Creates a second a.txt next to it</answer>
+    <explanation lang="en">writeFileSync creates the file if it is missing, and if it exists, overwrites all of its old contents.</explanation>
+  </question>
+  <question id="prog_nodejs_022" level="1">
+    <prompt lang="en">Which fs function adds text to the end of a file?</prompt>
+    <answer correct="false">fs.writeFileSync</answer>
+    <answer correct="true">fs.appendFileSync</answer>
+    <answer correct="false">fs.pushFileSync</answer>
+    <answer correct="false">fs.extendFileSync</answer>
+    <explanation lang="en">appendFileSync writes at the end of the file without erasing what is there, and creates the file if needed.</explanation>
+  </question>
+  <question id="prog_nodejs_023" level="1">
+    <prompt lang="en">Which fs function checks whether a path exists and returns true or false?</prompt>
+    <answer correct="true">fs.existsSync</answer>
+    <answer correct="false">fs.isThereSync</answer>
+    <answer correct="false">fs.checkPathSync</answer>
+    <answer correct="false">fs.findSync</answer>
+    <explanation lang="en">fs.existsSync(path) returns true if a file or folder exists at that path, and false if not.</explanation>
+  </question>
+  <question id="prog_nodejs_024" level="1">
+    <prompt lang="en">A server listens on port 3000 on your own computer. Which address opens it in a browser?</prompt>
+    <answer correct="false">http://3000.local</answer>
+    <answer correct="false">http://node:3000</answer>
+    <answer correct="false">file://3000</answer>
+    <answer correct="true">http://localhost:3000</answer>
+    <explanation lang="en">localhost is the name of your own computer, and the number after the colon is the port the server listens on.</explanation>
+  </question>
+  <question id="prog_nodejs_025" level="1">
+    <prompt lang="en">Which method makes an http server start accepting connections?</prompt>
+    <answer correct="false">server.start(3000)</answer>
+    <answer correct="false">server.open(3000)</answer>
+    <answer correct="false">server.run(3000)</answer>
+    <answer correct="true">server.listen(3000)</answer>
+    <explanation lang="en">listen binds the server to a port and starts accepting requests. While it listens, the process keeps running.</explanation>
+  </question>
+  <question id="prog_nodejs_026" level="1">
+    <prompt lang="en">In an http server handler, what does res.end("Hello") do?</prompt>
+    <answer correct="true">Sends Hello and finishes the response</answer>
+    <answer correct="false">Closes the whole server after Hello</answer>
+    <answer correct="false">Prints Hello in the server's terminal</answer>
+    <answer correct="false">Ends the request without sending data</answer>
+    <explanation lang="en">res.end sends the last data and marks the response as finished. Without calling end, the client keeps waiting.</explanation>
+  </question>
+  <question id="prog_nodejs_027" level="1">
+    <prompt lang="en">Which built-in module gives information about the operating system?</prompt>
+    <answer correct="false">fs</answer>
+    <answer correct="false">http</answer>
+    <answer correct="false">events</answer>
+    <answer correct="true">os</answer>
+    <explanation lang="en">The os module gives details such as os.platform(), os.cpus() and os.homedir() about the machine running the code.</explanation>
+  </question>
+  <question id="prog_nodejs_028" level="1">
+    <prompt lang="en">What does the npm registry hold?</prompt>
+    <answer correct="true">Public packages that npm can install</answer>
+    <answer correct="false">A backup of your project's source code</answer>
+    <answer correct="false">Only Node.js installers for each OS</answer>
+    <answer correct="false">Your computer's environment variables</answer>
+    <explanation lang="en">The registry is an online store of packages. npm install downloads from it, and npm publish uploads to it.</explanation>
+  </question>
+  <question id="prog_nodejs_029" level="1">
+    <prompt lang="en">In a CommonJS file, which variable holds the folder of the current file?</prompt>
+    <answer correct="false">__folder</answer>
+    <answer correct="false">__path</answer>
+    <answer correct="true">__dirname</answer>
+    <answer correct="false">this.dir</answer>
+    <explanation lang="en">__dirname is the full path of the folder that contains the file, and __filename is the path of the file itself.</explanation>
+  </question>
+  <question id="prog_nodejs_030" level="1">
+    <prompt lang="en">What happens when a Node.js script has nothing left to do (no timers, servers or pending work)?</prompt>
+    <answer correct="true">The process exits by itself</answer>
+    <answer correct="false">It waits for Ctrl+C</answer>
+    <answer correct="false">It runs again from the top</answer>
+    <answer correct="false">It throws an error</answer>
+    <explanation lang="en">Node.js keeps running only while the event loop has work. When nothing is left, the process exits on its own.</explanation>
+  </question>
+  <question id="prog_nodejs_031" level="1">
+    <prompt lang="en">Which command removes the lodash package from a project?</prompt>
+    <answer correct="false">npm delete lodash --save</answer>
+    <answer correct="false">node uninstall lodash</answer>
+    <answer correct="true">npm uninstall lodash</answer>
+    <answer correct="false">npm drop lodash --save</answer>
+    <explanation lang="en">npm uninstall deletes the package from node_modules and removes it from package.json and the lock file.</explanation>
+  </question>
+  <question id="prog_nodejs_032" level="1">
+    <prompt lang="en">Which file records the exact package versions npm installed?</prompt>
+    <answer correct="true">package-lock.json</answer>
+    <answer correct="false">package.json</answer>
+    <answer correct="false">versions.txt</answer>
+    <answer correct="false">node_modules.json</answer>
+    <explanation lang="en">package.json holds version ranges, while package-lock.json records the exact version installed for each package.</explanation>
+  </question>
+  <question id="prog_nodejs_033" level="1">
+    <prompt lang="en">Which path method joins folder and file names into one path?</prompt>
+    <answer correct="false">path.concat</answer>
+    <answer correct="true">path.join</answer>
+    <answer correct="false">path.append</answer>
+    <answer correct="false">path.merge</answer>
+    <explanation lang="en">path.join puts the parts together with the right separator for the OS, / or \, and tidies dots and double slashes.</explanation>
+  </question>
+  <question id="prog_nodejs_034" level="1">
+    <prompt lang="en">Which JavaScript engine runs the code in Node.js?</prompt>
+    <answer correct="true">V8</answer>
+    <answer correct="false">SpiderMonkey</answer>
+    <answer correct="false">JavaScriptCore</answer>
+    <answer correct="false">Chakra</answer>
+    <explanation lang="en">Node.js is built on V8, the Google engine that also runs JavaScript in the Chrome browser.</explanation>
+  </question>
+  <question id="prog_nodejs_035" level="1">
+    <prompt lang="en">Which browser object does Node.js not have?</prompt>
+    <answer correct="false">console</answer>
+    <answer correct="false">JSON</answer>
+    <answer correct="true">document</answer>
+    <answer correct="false">Math</answer>
+    <explanation lang="en">Node.js has no web page, so there is no DOM and no document. console, JSON and Math exist in both.</explanation>
+  </question>
+  <question id="prog_nodejs_036" level="1">
+    <prompt lang="en">What does path.extname("photo.jpg") return?</prompt>
+    <answer correct="false">"jpg"</answer>
+    <answer correct="true">".jpg"</answer>
+    <answer correct="false">"photo"</answer>
+    <answer correct="false">"photo.jpg"</answer>
+    <explanation lang="en">extname returns the file's extension including the dot. If there is no extension, it returns an empty string.</explanation>
+  </question>
+  <question id="prog_nodejs_037" level="1">
+    <prompt lang="en">What does fs.mkdirSync("logs") do?</prompt>
+    <answer correct="false">Creates a file named logs</answer>
+    <answer correct="false">Opens the logs folder</answer>
+    <answer correct="true">Creates a folder named logs</answer>
+    <answer correct="false">Deletes the logs folder</answer>
+    <explanation lang="en">mkdir is short for make directory. With { recursive: true } it also creates any missing parent folders.</explanation>
+  </question>
+  <question id="prog_nodejs_038" level="1">
+    <prompt lang="en">What does fs.readdirSync(".") return?</prompt>
+    <answer correct="false">The text of every file</answer>
+    <answer correct="true">An array of the names in the folder</answer>
+    <answer correct="false">The number of files in the folder</answer>
+    <answer correct="false">The folder's size</answer>
+    <explanation lang="en">readdirSync returns an array with the names of the files and folders inside, and "." is the current working folder.</explanation>
+  </question>
+  <question id="prog_nodejs_039" level="1">
+    <prompt lang="en">What does fs.unlinkSync("old.txt") do?</prompt>
+    <answer correct="false">Empties the file</answer>
+    <answer correct="false">Moves it to the recycle bin</answer>
+    <answer correct="false">Unlinks it from git</answer>
+    <answer correct="true">Deletes the file</answer>
+    <explanation lang="en">unlink deletes a file for good, without going through the recycle bin. For folders, use fs.rmSync.</explanation>
+  </question>
+  <question id="prog_nodejs_040" level="1">
+    <prompt lang="en">Which built-in module creates hashes and random IDs?</prompt>
+    <answer correct="false">os</answer>
+    <answer correct="false">path</answer>
+    <answer correct="false">util</answer>
+    <answer correct="true">crypto</answer>
+    <explanation lang="en">crypto has functions such as createHash and randomUUID for hashing, encryption and secure random values.</explanation>
+  </question>
+  <question id="prog_nodejs_041" level="2">
+    <prompt lang="en">You run node app.js hello. How does the code in app.js read hello?</prompt>
+    <answer correct="false">process.argv[0]</answer>
+    <answer correct="false">process.argv[1]</answer>
+    <answer correct="true">process.argv[2]</answer>
+    <answer correct="false">process.args.first</answer>
+    <explanation lang="en">argv[0] is the path of node and argv[1] is the script's path, so the first argument you pass is argv[2].</explanation>
+  </question>
+  <question id="prog_nodejs_042" level="2">
+    <prompt lang="en">What does "type": "module" in package.json do?</prompt>
+    <answer correct="true">Makes .js files load as ES modules</answer>
+    <answer correct="false">Turns on TypeScript type checks</answer>
+    <answer correct="false">Marks the package as a private module</answer>
+    <answer correct="false">Bundles all files into one big module</answer>
+    <explanation lang="en">With "type": "module", .js files in the package are ES modules that use import. Without it they are CommonJS.</explanation>
+  </question>
+  <question id="prog_nodejs_043" level="2">
+    <prompt lang="en">Which file extension always loads as an ES module in Node.js?</prompt>
+    <answer correct="false">.cjs</answer>
+    <answer correct="true">.mjs</answer>
+    <answer correct="false">.jsx</answer>
+    <answer correct="false">.node</answer>
+    <explanation lang="en">A .mjs file is always an ES module and a .cjs file is always CommonJS, whatever the type field in package.json says.</explanation>
+  </question>
+  <question id="prog_nodejs_044" level="2">
+    <prompt lang="en">What usually goes in devDependencies?</prompt>
+    <answer correct="false">The web framework of the server</answer>
+    <answer correct="false">The database driver</answer>
+    <answer correct="true">Test and build tools, like a linter</answer>
+    <answer correct="false">Packages to install before all else</answer>
+    <explanation lang="en">devDependencies are packages needed only while developing, such as test tools and linters. Production installs can skip them.</explanation>
+  </question>
+  <question id="prog_nodejs_045" level="2">
+    <prompt lang="en">Which command adds the vitest package to devDependencies?</prompt>
+    <answer correct="true">npm install -D vitest</answer>
+    <answer correct="false">npm install -g vitest</answer>
+    <answer correct="false">npm dev vitest</answer>
+    <answer correct="false">npm save vitest</answer>
+    <explanation lang="en">The -D flag, or its long form --save-dev, saves the package under devDependencies instead of dependencies.</explanation>
+  </question>
+  <question id="prog_nodejs_046" level="2">
+    <prompt lang="en">What does npx do?</prompt>
+    <answer correct="false">Updates npm itself to the latest version</answer>
+    <answer correct="false">Publishes a package to the npm registry</answer>
+    <answer correct="true">Runs a package command, no global install</answer>
+    <answer correct="false">Deletes unused packages from node_modules</answer>
+    <explanation lang="en">npx runs a command from a package, such as npx prettier. If the package isn't in the project, it fetches it temporarily.</explanation>
+  </question>
+  <question id="prog_nodejs_047" level="2">
+    <prompt lang="en">What does npm install -g typescript do?</prompt>
+    <answer correct="true">Installs it globally, as a command</answer>
+    <answer correct="false">Adds it to the project's devDependencies</answer>
+    <answer correct="false">Installs it only for the current folder</answer>
+    <answer correct="false">Also installs the newest Node.js</answer>
+    <explanation lang="en">A global install puts the package outside any project, so its command, here tsc, works in every folder.</explanation>
+  </question>
+  <question id="prog_nodejs_048" level="2">
+    <prompt lang="en">What does the command node -p "2 + 3" print?</prompt>
+    <answer correct="false">2 + 3</answer>
+    <answer correct="false">23</answer>
+    <answer correct="false">Nothing</answer>
+    <answer correct="true">5</answer>
+    <explanation lang="en">The -p flag runs the code and prints its result, and 2 + 3 is 5. The -e flag runs code without printing the result.</explanation>
+  </question>
+  <question id="prog_nodejs_049" level="2">
+    <prompt lang="en">How does Node.js run an app's JavaScript code?</prompt>
+    <answer correct="false">On many threads at once, one per request</answer>
+    <answer correct="false">In a separate OS process for each function</answer>
+    <answer correct="true">On one main thread with an event loop</answer>
+    <answer correct="false">Inside a hidden browser</answer>
+    <explanation lang="en">The code runs on one thread, and the event loop runs callbacks when I/O operations finish, instead of waiting for them.</explanation>
+  </question>
+  <question id="prog_nodejs_050" level="2">
+    <prompt lang="en">While fs.readFile waits for the disk, what does Node.js do?</prompt>
+    <answer correct="false">Stops all code until the file arrives</answer>
+    <answer correct="true">Keeps running other code and events</answer>
+    <answer correct="false">Starts a new process</answer>
+    <answer correct="false">Restarts the event loop</answer>
+    <explanation lang="en">readFile does not block: the disk read happens in the background, and other code and requests run until the callback is called.</explanation>
+  </question>
+  <question id="prog_nodejs_051" level="2">
+    <prompt lang="en">fs.readFile("a.txt", "utf8", (err, data) =&gt; {}); What is err when the read succeeds?</prompt>
+    <answer correct="false">undefined</answer>
+    <answer correct="true">null</answer>
+    <answer correct="false">false</answer>
+    <answer correct="false">An empty Error</answer>
+    <explanation lang="en">In an error-first callback, the first argument is the error. On success it is null, and the data comes second.</explanation>
+  </question>
+  <question id="prog_nodejs_052" level="2">
+    <prompt lang="en">Which module gives the promise-based versions of the fs functions?</prompt>
+    <answer correct="false">node:fs/async</answer>
+    <answer correct="false">node:promises/fs</answer>
+    <answer correct="false">node:fs-promise</answer>
+    <answer correct="true">node:fs/promises</answer>
+    <explanation lang="en">In node:fs/promises every function returns a promise, so you can write await readFile(path, "utf8").</explanation>
+  </question>
+  <question id="prog_nodejs_053" level="2">
+    <prompt lang="en">What does the node: prefix mean in import fs from "node:fs"?</prompt>
+    <answer correct="false">fs is loaded from npm</answer>
+    <answer correct="false">The newest fs version is loaded from npm</answer>
+    <answer correct="true">The built-in module is always loaded</answer>
+    <answer correct="false">fs is loaded only when it is first used</answer>
+    <explanation lang="en">The node: prefix makes sure the Node.js built-in module loads, never a package in node_modules with a similar name.</explanation>
+  </question>
+  <question id="prog_nodejs_054" level="2">
+    <prompt lang="en">What does path.basename("/a/b/c.txt") return?</prompt>
+    <answer correct="false">"/a/b"</answer>
+    <answer correct="true">"c.txt"</answer>
+    <answer correct="false">"c"</answer>
+    <answer correct="false">"txt"</answer>
+    <explanation lang="en">basename returns the last part of the path, the file name with its extension. path.dirname returns "/a/b".</explanation>
+  </question>
+  <question id="prog_nodejs_055" level="2">
+    <prompt lang="en">Which EventEmitter method calls all the listeners of an event?</prompt>
+    <answer correct="false">broadcast</answer>
+    <answer correct="false">listen</answer>
+    <answer correct="false">trigger</answer>
+    <answer correct="true">emit</answer>
+    <explanation lang="en">emitter.on("x", fn) registers a listener, and emitter.emit("x", data) calls every listener of x in order.</explanation>
+  </question>
+  <question id="prog_nodejs_056" level="2">
+    <prompt lang="en">Where does console.error write its output?</prompt>
+    <answer correct="false">To an error.log file in the project</answer>
+    <answer correct="false">To standard output (stdout)</answer>
+    <answer correct="true">To standard error (stderr)</answer>
+    <answer correct="false">To the browser console</answer>
+    <explanation lang="en">console.log writes to stdout and console.error writes to stderr, so error messages can be redirected separately.</explanation>
+  </question>
+  <question id="prog_nodejs_057" level="2">
+    <prompt lang="en">What does node --watch server.js do?</prompt>
+    <answer correct="false">Runs it once with extra debug logs</answer>
+    <answer correct="true">Restarts it when its files change</answer>
+    <answer correct="false">Runs it in the background</answer>
+    <answer correct="false">Shows its memory use live in the terminal</answer>
+    <explanation lang="en">In watch mode, Node.js tracks the file and the files it imports and restarts the process on each change, no nodemon needed.</explanation>
+  </question>
+  <question id="prog_nodejs_058" level="2">
+    <prompt lang="en">Which command loads variables from the .env file when starting app.js?</prompt>
+    <answer correct="false">node app.js .env</answer>
+    <answer correct="false">node --dotenv=.env app.js</answer>
+    <answer correct="false">node --load-env=.env app.js</answer>
+    <answer correct="true">node --env-file=.env app.js</answer>
+    <explanation lang="en">Since Node.js 20.6, the --env-file flag reads KEY=value lines into process.env, with no need for the dotenv package.</explanation>
+  </question>
+  <question id="prog_nodejs_059" level="2">
+    <prompt lang="en">Which HTTP status code means "Not Found"?</prompt>
+    <answer correct="true">404</answer>
+    <answer correct="false">500</answer>
+    <answer correct="false">200</answer>
+    <answer correct="false">301</answer>
+    <explanation lang="en">404 Not Found means the server found nothing at the requested address, for example a path that doesn't exist.</explanation>
+  </question>
+  <question id="prog_nodejs_060" level="2">
+    <prompt lang="en">Which status code means an unexpected error on the server?</prompt>
+    <answer correct="false">404</answer>
+    <answer correct="false">201</answer>
+    <answer correct="false">302</answer>
+    <answer correct="true">500</answer>
+    <explanation lang="en">500 Internal Server Error means something failed on the server side, such as an unhandled exception, not a bad request.</explanation>
+  </question>
+  <question id="prog_nodejs_061" level="2">
+    <prompt lang="en">In a REST API, which HTTP method usually creates a new item?</prompt>
+    <answer correct="true">POST</answer>
+    <answer correct="false">GET</answer>
+    <answer correct="false">DELETE</answer>
+    <answer correct="false">HEAD</answer>
+    <explanation lang="en">POST sends data to create a new resource, for example POST /users. GET reads, PUT and PATCH update, DELETE removes.</explanation>
+  </question>
+  <question id="prog_nodejs_062" level="2">
+    <prompt lang="en">Which HTTP method should only read data without changing it?</prompt>
+    <answer correct="false">POST</answer>
+    <answer correct="false">PATCH</answer>
+    <answer correct="false">DELETE</answer>
+    <answer correct="true">GET</answer>
+    <explanation lang="en">GET is a "safe" method: it asks for data and should not change anything on the server.</explanation>
+  </question>
+  <question id="prog_nodejs_063" level="2">
+    <prompt lang="en">What is Express?</prompt>
+    <answer correct="false">A database engine built just for Node.js</answer>
+    <answer correct="false">A JavaScript engine</answer>
+    <answer correct="true">A minimal web framework for Node.js</answer>
+    <answer correct="false">A package manager like npm</answer>
+    <explanation lang="en">Express adds routing by path and method, middleware, and helpers such as res.json on top of the http module.</explanation>
+  </question>
+  <question id="prog_nodejs_064" level="2">
+    <prompt lang="en">app.get("/hi", (req, res) =&gt; res.send("Hello")); What does a GET /hi request receive?</prompt>
+    <answer correct="false">The text hi</answer>
+    <answer correct="true">The text Hello</answer>
+    <answer correct="false">An empty page</answer>
+    <answer correct="false">A 404 Not Found</answer>
+    <explanation lang="en">GET on the /hi path matches the route, and the handler sends Hello as the response body with status 200.</explanation>
+  </question>
+  <question id="prog_nodejs_065" level="2">
+    <prompt lang="en">Which Express method sends a JavaScript object as a JSON response?</prompt>
+    <answer correct="false">res.write(obj)</answer>
+    <answer correct="true">res.json(obj)</answer>
+    <answer correct="false">res.object(obj)</answer>
+    <answer correct="false">res.end(obj)</answer>
+    <explanation lang="en">res.json turns the object into JSON, sets Content-Type: application/json and sends the response.</explanation>
+  </question>
+  <question id="prog_nodejs_066" level="2">
+    <prompt lang="en">Why should a server store password hashes instead of the passwords?</prompt>
+    <answer correct="false">Hashes take less space in the database</answer>
+    <answer correct="false">Hashes make each login check faster</answer>
+    <answer correct="false">Browsers require it on login forms</answer>
+    <answer correct="true">A leak won't expose the passwords</answer>
+    <explanation lang="en">A hash can't be turned back into the password. At login, the typed password is hashed and compared to the stored hash.</explanation>
+  </question>
+  <question id="prog_nodejs_067" level="2">
+    <prompt lang="en">Why keep a database password in an environment variable?</prompt>
+    <answer correct="true">It keeps secrets out of code and git</answer>
+    <answer correct="false">It makes the database queries faster</answer>
+    <answer correct="false">Node.js requires it for every password</answer>
+    <answer correct="false">It encrypts the database connection</answer>
+    <explanation lang="en">Environment variables separate settings from code: the same code runs everywhere, and passwords stay out of the repository.</explanation>
+  </question>
+  <question id="prog_nodejs_068" level="2">
+    <prompt lang="en">Which line deletes the build folder and everything inside it?</prompt>
+    <answer correct="false">fs.unlinkSync("build", { recursive: true })</answer>
+    <answer correct="true">fs.rmSync("build", { recursive: true })</answer>
+    <answer correct="false">fs.clearSync("build")</answer>
+    <answer correct="false">fs.rmdirSync("build", { all: true })</answer>
+    <explanation lang="en">fs.rmSync with recursive: true deletes a folder and everything in it. Adding force: true also ignores a missing folder.</explanation>
+  </question>
+  <question id="prog_nodejs_069" level="2">
+    <prompt lang="en">What is a Buffer in Node.js?</prompt>
+    <answer correct="true">A fixed-size chunk of raw bytes</answer>
+    <answer correct="false">A cache of downloaded web pages</answer>
+    <answer correct="false">A queue of pending events</answer>
+    <answer correct="false">A special kind of promise</answer>
+    <explanation lang="en">A Buffer holds binary data, such as file contents or a chunk from the network. It is a subclass of Uint8Array.</explanation>
+  </question>
+  <question id="prog_nodejs_070" level="2">
+    <prompt lang="en">What does Buffer.from("hello").length return?</prompt>
+    <answer correct="false">10</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">40</answer>
+    <answer correct="true">5</answer>
+    <explanation lang="en">A Buffer's length is its number of bytes. Each English letter takes one byte in UTF-8, so hello is 5 bytes.</explanation>
+  </question>
+  <question id="prog_nodejs_071" level="2">
+    <prompt lang="en">Which built-in module provides the EventEmitter class?</prompt>
+    <answer correct="true">node:events</answer>
+    <answer correct="false">node:emitter</answer>
+    <answer correct="false">node:util</answer>
+    <answer correct="false">node:signals</answer>
+    <explanation lang="en">require("node:events") gives the class, and servers, streams and many other objects inherit from it.</explanation>
+  </question>
+  <question id="prog_nodejs_072" level="2">
+    <prompt lang="en">Which built-in module runs other programs, such as git, from Node.js?</prompt>
+    <answer correct="false">os</answer>
+    <answer correct="false">readline</answer>
+    <answer correct="true">child_process</answer>
+    <answer correct="false">cluster</answer>
+    <explanation lang="en">child_process provides spawn, exec and execFile, which start an outside program as a separate process and return its output.</explanation>
+  </question>
+  <question id="prog_nodejs_073" level="2">
+    <prompt lang="en">In Node.js 22, how can code send an HTTP request without installing packages?</prompt>
+    <answer correct="false">With the global XMLHttpRequest</answer>
+    <answer correct="false">With require("ajax")</answer>
+    <answer correct="false">With window.request</answer>
+    <answer correct="true">With the global fetch function</answer>
+    <explanation lang="en">fetch has been global since Node.js 18 and works as in the browser. XMLHttpRequest and window don't exist in Node.js.</explanation>
+  </question>
+  <question id="prog_nodejs_074" level="2">
+    <prompt lang="en">What does os.platform() return on Windows?</prompt>
+    <answer correct="false">"windows"</answer>
+    <answer correct="false">"win64"</answer>
+    <answer correct="true">"win32"</answer>
+    <answer correct="false">"nt"</answer>
+    <explanation lang="en">os.platform() returns "win32" on every Windows, even 64-bit. On Linux it returns "linux" and on macOS "darwin".</explanation>
+  </question>
+  <question id="prog_nodejs_075" level="2">
+    <prompt lang="en">In a CommonJS file, what decides what require() returns for it?</prompt>
+    <answer correct="false">The export keyword</answer>
+    <answer correct="true">module.exports</answer>
+    <answer correct="false">The last function in the file</answer>
+    <answer correct="false">The file's name</answer>
+    <explanation lang="en">require returns the file's module.exports value. It can be set to an object, a function or any other value.</explanation>
+  </question>
+  <question id="prog_nodejs_076" level="2">
+    <prompt lang="en">In the semver version 2.5.1, which number goes up for a breaking change?</prompt>
+    <answer correct="true">2 (major)</answer>
+    <answer correct="false">5 (minor)</answer>
+    <answer correct="false">1 (patch)</answer>
+    <answer correct="false">None, a suffix is added</answer>
+    <explanation lang="en">In MAJOR.MINOR.PATCH, a breaking change bumps major, a compatible new feature bumps minor, and a bug fix bumps patch.</explanation>
+  </question>
+  <question id="prog_nodejs_077" level="2">
+    <prompt lang="en">What is middleware in Express?</prompt>
+    <answer correct="false">A database layer that stores each request</answer>
+    <answer correct="true">A function between request and response</answer>
+    <answer correct="false">A template engine that renders HTML pages</answer>
+    <answer correct="false">A separate server process</answer>
+    <explanation lang="en">Middleware gets req, res and next. It can read or change the request, send a response, or pass it on with next().</explanation>
+  </question>
+  <question id="prog_nodejs_078" level="2">
+    <prompt lang="en">The route is app.get("/users/:id"). For GET /users/7, where is "7"?</prompt>
+    <answer correct="true">req.params.id</answer>
+    <answer correct="false">req.query.id</answer>
+    <answer correct="false">req.body.id</answer>
+    <answer correct="false">req.route.id</answer>
+    <explanation lang="en">A path segment that starts with a colon is a parameter, and Express puts its value in req.params as a string.</explanation>
+  </question>
+  <question id="prog_nodejs_079" level="2">
+    <prompt lang="en">For GET /search?q=node in Express, where is "node"?</prompt>
+    <answer correct="false">req.params.q</answer>
+    <answer correct="false">req.cookies.q</answer>
+    <answer correct="true">req.query.q</answer>
+    <answer correct="false">req.headers.q</answer>
+    <explanation lang="en">The parameters after the ? in the URL go into req.query, each under its name as a string.</explanation>
+  </question>
+  <question id="prog_nodejs_080" level="2">
+    <prompt lang="en">What does process.cwd() return?</prompt>
+    <answer correct="false">The folder where Node.js is installed</answer>
+    <answer correct="false">The folder that contains the current file</answer>
+    <answer correct="false">The home folder</answer>
+    <answer correct="true">The folder the process started in</answer>
+    <explanation lang="en">cwd is the working directory, the folder node was started from. It can differ from __dirname, the file's own folder.</explanation>
+  </question>
+  <question id="prog_nodejs_081" level="3">
+    <prompt lang="en">What does the libuv library provide to Node.js?</prompt>
+    <answer correct="false">The JavaScript parser</answer>
+    <answer correct="true">The event loop and async I/O</answer>
+    <answer correct="false">The npm registry</answer>
+    <answer correct="false">The type checker</answer>
+    <explanation lang="en">libuv is a C library that runs the event loop, talks to the OS about files and network, and keeps a thread pool.</explanation>
+  </question>
+  <question id="prog_nodejs_082" level="3">
+    <prompt lang="en">In which event loop phase do setImmediate callbacks run?</prompt>
+    <answer correct="false">timers</answer>
+    <answer correct="false">poll</answer>
+    <answer correct="true">check</answer>
+    <answer correct="false">close callbacks</answer>
+    <explanation lang="en">The check phase comes right after poll and runs setImmediate callbacks. setTimeout callbacks run in the timers phase.</explanation>
+  </question>
+  <question id="prog_nodejs_083" level="3">
+    <prompt lang="en">setImmediate(() =&gt; log("i")); process.nextTick(() =&gt; log("t")); log("s"); What is the order?</prompt>
+    <answer correct="false">i t s</answer>
+    <answer correct="false">s i t</answer>
+    <answer correct="true">s t i</answer>
+    <answer correct="false">t s i</answer>
+    <explanation lang="en">Synchronous code runs first. nextTick runs as soon as the current code ends, and setImmediate only in the loop's check phase.</explanation>
+  </question>
+  <question id="prog_nodejs_084" level="3">
+    <prompt lang="en">In a package with "type": "module", how can one file be loaded as CommonJS?</prompt>
+    <answer correct="true">Give it the .cjs extension</answer>
+    <answer correct="false">Add "use commonjs" at the top</answer>
+    <answer correct="false">Rename it to end in .js</answer>
+    <answer correct="false">Install require from npm</answer>
+    <explanation lang="en">The extension wins over the type field: a .cjs file always loads as CommonJS and can use require and module.exports.</explanation>
+  </question>
+  <question id="prog_nodejs_085" level="3">
+    <prompt lang="en">In an ES module on Node.js 22, what gives the current file's folder?</prompt>
+    <answer correct="false">__dirname</answer>
+    <answer correct="false">process.cwd()</answer>
+    <answer correct="false">import.meta.folder</answer>
+    <answer correct="true">import.meta.dirname</answer>
+    <explanation lang="en">ES modules have no __dirname. Since Node.js 20.11, import.meta.dirname and import.meta.filename take its place.</explanation>
+  </question>
+  <question id="prog_nodejs_086" level="3">
+    <prompt lang="en">In package.json, which versions does "~1.4.2" allow?</prompt>
+    <answer correct="true">&gt;=1.4.2 and &lt;1.5.0</answer>
+    <answer correct="false">&gt;=1.4.2 and &lt;2.0.0</answer>
+    <answer correct="false">Only 1.4.2</answer>
+    <answer correct="false">Any version</answer>
+    <explanation lang="en">~ allows only patch updates within the same minor version. ^ also allows minor updates within the same major.</explanation>
+  </question>
+  <question id="prog_nodejs_087" level="3">
+    <prompt lang="en">How does npm ci differ from npm install?</prompt>
+    <answer correct="false">It installs the newest versions in range</answer>
+    <answer correct="false">It also rewrites package-lock.json first</answer>
+    <answer correct="true">It installs exactly from the lock file</answer>
+    <answer correct="false">It installs every package globally</answer>
+    <explanation lang="en">npm ci deletes node_modules, installs exactly what the lock file says, and fails if it doesn't match package.json. Ideal for CI.</explanation>
+  </question>
+  <question id="prog_nodejs_088" level="3">
+    <prompt lang="en">A server fails to start with the error EADDRINUSE. What is the cause?</prompt>
+    <answer correct="false">No permission for the files</answer>
+    <answer correct="false">The address isn't in DNS</answer>
+    <answer correct="false">There is no internet connection</answer>
+    <answer correct="true">Another process already uses the port</answer>
+    <explanation lang="en">EADDRINUSE means address already in use: only one server can listen on a port, often an old copy of the app still running.</explanation>
+  </question>
+  <question id="prog_nodejs_089" level="3">
+    <prompt lang="en">fs.readFile("a.png", (err, data) =&gt; {}); With no encoding, what is data?</prompt>
+    <answer correct="false">A string</answer>
+    <answer correct="false">An array of numbers</answer>
+    <answer correct="true">A Buffer</answer>
+    <answer correct="false">A promise</answer>
+    <explanation lang="en">Without an encoding, Node.js doesn't know how to decode the bytes, so it gives a Buffer. With "utf8" you get a string.</explanation>
+  </question>
+  <question id="prog_nodejs_090" level="3">
+    <prompt lang="en">What does util.promisify(fs.readFile) return?</prompt>
+    <answer correct="false">A promise with the file's contents</answer>
+    <answer correct="false">A synchronous version of readFile</answer>
+    <answer correct="false">A stream</answer>
+    <answer correct="true">A function that returns a promise</answer>
+    <explanation lang="en">promisify wraps a function that takes an error-first callback and returns a new function that returns a promise instead.</explanation>
+  </question>
+  <question id="prog_nodejs_091" level="3">
+    <prompt lang="en">e.on("x", () =&gt; log("a")); log("b"); e.emit("x"); log("c"); What is the order?</prompt>
+    <answer correct="false">b c a</answer>
+    <answer correct="false">a b c</answer>
+    <answer correct="false">c b a</answer>
+    <answer correct="true">b a c</answer>
+    <explanation lang="en">emit calls the listeners synchronously, right away and in the order they were added, not as a later task.</explanation>
+  </question>
+  <question id="prog_nodejs_092" level="3">
+    <prompt lang="en">What are the four basic stream types in Node.js?</prompt>
+    <answer correct="true">Readable, Writable, Duplex, Transform</answer>
+    <answer correct="false">Input, Output, Error, Pipe</answer>
+    <answer correct="false">File, Socket, HTTP, Zip</answer>
+    <answer correct="false">Reader, Writer, Bidirectional, Mapper</answer>
+    <explanation lang="en">Readable gives data, Writable takes it, Duplex does both like a socket, and Transform changes data on the way through.</explanation>
+  </question>
+  <question id="prog_nodejs_093" level="3">
+    <prompt lang="en">Why stream a big file into the response instead of reading it all with readFile?</prompt>
+    <answer correct="true">It uses much less memory</answer>
+    <answer correct="false">Streams compress the file</answer>
+    <answer correct="false">readFile can't read files over 1 MB</answer>
+    <answer correct="false">Browsers require streams</answer>
+    <explanation lang="en">A stream reads and sends the file in small chunks, so even a file of several GB is never fully loaded into memory.</explanation>
+  </question>
+  <question id="prog_nodejs_094" level="3">
+    <prompt lang="en">What does Buffer.from("שלום").length return?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">16</answer>
+    <answer correct="true">8</answer>
+    <answer correct="false">2</answer>
+    <explanation lang="en">In UTF-8 each Hebrew letter takes 2 bytes, so the 4 letters make 8 bytes, even though the string's length is 4.</explanation>
+  </question>
+  <question id="prog_nodejs_095" level="3">
+    <prompt lang="en">process.env.PORT = 3000; What does typeof process.env.PORT return?</prompt>
+    <answer correct="false">"number"</answer>
+    <answer correct="true">"string"</answer>
+    <answer correct="false">"undefined"</answer>
+    <answer correct="false">"object"</answer>
+    <explanation lang="en">Every value in process.env is a string. An assigned value is turned into a string, so use Number(process.env.PORT).</explanation>
+  </question>
+  <question id="prog_nodejs_096" level="3">
+    <prompt lang="en">A file calls require("./db") twice. What happens?</prompt>
+    <answer correct="false">The db code runs twice</answer>
+    <answer correct="false">The second call throws</answer>
+    <answer correct="true">The code runs once and is cached</answer>
+    <answer correct="false">The file is read from disk on every require</answer>
+    <explanation lang="en">require caches each module by its path, so every call gets the same exports object.</explanation>
+  </question>
+  <question id="prog_nodejs_097" level="3">
+    <prompt lang="en">Which status code fits a successful POST that created a new item?</prompt>
+    <answer correct="false">200</answer>
+    <answer correct="true">201</answer>
+    <answer correct="false">204</answer>
+    <answer correct="false">302</answer>
+    <explanation lang="en">201 Created means a new resource was made. It usually comes with the new item or its address in a Location header.</explanation>
+  </question>
+  <question id="prog_nodejs_098" level="3">
+    <prompt lang="en">A logged-in user asks for a page they have no permission to see. Which status fits?</prompt>
+    <answer correct="false">401</answer>
+    <answer correct="true">403</answer>
+    <answer correct="false">400</answer>
+    <answer correct="false">404</answer>
+    <explanation lang="en">401 means no identity was proven, that is, not logged in. 403 means the identity is known but lacks permission.</explanation>
+  </question>
+  <question id="prog_nodejs_099" level="3">
+    <prompt lang="en">How does PATCH differ from PUT?</prompt>
+    <answer correct="true">PATCH changes only part of an item</answer>
+    <answer correct="false">PATCH deletes the item and creates it again</answer>
+    <answer correct="false">PATCH only reads data, like GET</answer>
+    <answer correct="false">PATCH creates several items at once</answer>
+    <explanation lang="en">PUT replaces the whole resource with the version sent, while PATCH sends only the fields that should change.</explanation>
+  </question>
+  <question id="prog_nodejs_100" level="3">
+    <prompt lang="en">What does app.use(express.json()) do?</prompt>
+    <answer correct="false">Sends every response body as JSON</answer>
+    <answer correct="true">Parses JSON request bodies into req.body</answer>
+    <answer correct="false">Validates request bodies against a schema</answer>
+    <answer correct="false">Logs every request as a JSON line</answer>
+    <explanation lang="en">express.json is middleware that reads a request body with a JSON Content-Type, parses it and puts it in req.body.</explanation>
+  </question>
+  <question id="prog_nodejs_101" level="3">
+    <prompt lang="en">What does calling next() inside Express middleware do?</prompt>
+    <answer correct="true">Passes the request to the next handler</answer>
+    <answer correct="false">Ends the response</answer>
+    <answer correct="false">Restarts the request</answer>
+    <answer correct="false">Skips straight to the error middleware</answer>
+    <explanation lang="en">next() hands the request to the next matching middleware or route. With no next() and no response, the request hangs.</explanation>
+  </question>
+  <question id="prog_nodejs_102" level="3">
+    <prompt lang="en">app.get("/", (req, res) =&gt; res.send("hi")); app.use(logger); Does logger run for GET /?</prompt>
+    <answer correct="false">Yes, middleware always runs before routes</answer>
+    <answer correct="false">Yes, after the response is sent</answer>
+    <answer correct="false">Only if logger is async</answer>
+    <answer correct="true">No, the route answered without next()</answer>
+    <explanation lang="en">Express runs handlers in the order they were added. The route comes first, responds and never calls next, so logger never runs.</explanation>
+  </question>
+  <question id="prog_nodejs_103" level="3">
+    <prompt lang="en">How does Express recognize error-handling middleware?</prompt>
+    <answer correct="true">Four parameters: err, req, res, next</answer>
+    <answer correct="false">Its name starts with the word error</answer>
+    <answer correct="false">It is added with app.error() instead of use</answer>
+    <answer correct="false">It returns false to signal an error</answer>
+    <explanation lang="en">Express checks how many parameters the function has. A four-parameter function only receives requests that hit an error.</explanation>
+  </question>
+  <question id="prog_nodejs_104" level="3">
+    <prompt lang="en">What is the main defense against SQL injection in Node.js code?</prompt>
+    <answer correct="false">Escaping quotes in the input by hand</answer>
+    <answer correct="false">Sending all the queries with POST, not GET</answer>
+    <answer correct="true">Parameterized queries with placeholders</answer>
+    <answer correct="false">Hiding the database port behind a firewall</answer>
+    <explanation lang="en">In a parameterized query such as WHERE id = $1, the driver sends the value separately, so input can't change the SQL command.</explanation>
+  </question>
+  <question id="prog_nodejs_105" level="3">
+    <prompt lang="en">What does the helmet package do in an Express app?</prompt>
+    <answer correct="false">Encrypts the database</answer>
+    <answer correct="true">Sets HTTP security headers</answer>
+    <answer correct="false">Hashes passwords</answer>
+    <answer correct="false">Limits the request rate</answer>
+    <explanation lang="en">helmet adds headers such as Content-Security-Policy and Strict-Transport-Security that make browser attacks harder.</explanation>
+  </question>
+  <question id="prog_nodejs_106" level="3">
+    <prompt lang="en">What does CORS decide?</prompt>
+    <answer correct="false">How responses are compressed</answer>
+    <answer correct="true">Which sites can read your API in a browser</answer>
+    <answer correct="false">How long browsers cache your API responses</answer>
+    <answer correct="false">Which route handles each API request</answer>
+    <explanation lang="en">A browser blocks reading a response from another origin unless the server allows it with headers like Access-Control-Allow-Origin.</explanation>
+  </question>
+  <question id="prog_nodejs_107" level="3">
+    <prompt lang="en">A form already checks input in the browser. Why check it again on the server?</prompt>
+    <answer correct="false">Browsers often skip the check</answer>
+    <answer correct="false">JavaScript runs faster on the server side</answer>
+    <answer correct="true">Requests can be sent without the form</answer>
+    <answer correct="false">HTTPS requires it</answer>
+    <explanation lang="en">Anyone can send a request directly with curl or a script, so the server can't trust any input that comes from outside.</explanation>
+  </question>
+  <question id="prog_nodejs_108" level="3">
+    <prompt lang="en">What are the three parts of a JWT?</prompt>
+    <answer correct="false">User, password, salt</answer>
+    <answer correct="false">Key, value, expiry</answer>
+    <answer correct="false">Request, response, token</answer>
+    <answer correct="true">Header, payload, signature</answer>
+    <explanation lang="en">A JWT is three Base64url parts joined by dots: a header, a payload with the data, and a signature.</explanation>
+  </question>
+  <question id="prog_nodejs_109" level="3">
+    <prompt lang="en">Can anyone read the payload of a signed JWT?</prompt>
+    <answer correct="false">No, it is encrypted</answer>
+    <answer correct="true">Yes, it is only Base64url-encoded</answer>
+    <answer correct="false">Only the server that made it</answer>
+    <answer correct="false">Only with the public key</answer>
+    <explanation lang="en">The signature stops changes to the payload but doesn't hide it, so never put passwords or secrets in a JWT.</explanation>
+  </question>
+  <question id="prog_nodejs_110" level="3">
+    <prompt lang="en">What does bcrypt.compare(password, hash) do?</prompt>
+    <answer correct="true">Checks the password against the hash</answer>
+    <answer correct="false">Decrypts the hash back to the password</answer>
+    <answer correct="false">Hashes two passwords and compares them</answer>
+    <answer correct="false">Compares the lengths of two hashes</answer>
+    <explanation lang="en">compare hashes the password with the salt stored inside the hash and returns true if they match. A hash can't be decrypted.</explanation>
+  </question>
+  <question id="prog_nodejs_111" level="3">
+    <prompt lang="en">Why is a long computing loop inside a request handler a problem?</prompt>
+    <answer correct="false">It opens too many threads in the pool</answer>
+    <answer correct="false">It slows down only that one request</answer>
+    <answer correct="true">It blocks all other requests</answer>
+    <answer correct="false">Node.js stops it after a second</answer>
+    <explanation lang="en">JavaScript runs on one thread. While the loop runs, the event loop can't handle any other request.</explanation>
+  </question>
+  <question id="prog_nodejs_112" level="3">
+    <prompt lang="en">What is a database connection pool?</prompt>
+    <answer correct="false">A backup copy of the database on disk</answer>
+    <answer correct="true">A set of reusable open connections</answer>
+    <answer correct="false">A list of all tables and their columns</answer>
+    <answer correct="false">A cache of recent query results</answer>
+    <explanation lang="en">Opening a connection is slow. A pool keeps a few open, lends a free one to each query and takes it back afterwards.</explanation>
+  </question>
+  <question id="prog_nodejs_113" level="3">
+    <prompt lang="en">What does a WebSocket give that plain HTTP requests do not?</prompt>
+    <answer correct="false">Faster file downloads</answer>
+    <answer correct="false">Automatic encryption</answer>
+    <answer correct="false">Better search engine ranking</answer>
+    <answer correct="true">A lasting two-way connection</answer>
+    <explanation lang="en">A WebSocket keeps one connection open, and both sides send messages whenever they want, as in chat or live updates.</explanation>
+  </question>
+  <question id="prog_nodejs_114" level="3">
+    <prompt lang="en">Which command runs tests with Node.js's built-in test runner?</prompt>
+    <answer correct="true">node --test</answer>
+    <answer correct="false">node --run-tests</answer>
+    <answer correct="false">node test.run</answer>
+    <answer correct="false">node --check</answer>
+    <explanation lang="en">node --test finds test files, such as names ending in .test.js, and runs the tests written with node:test.</explanation>
+  </question>
+  <question id="prog_nodejs_115" level="3">
+    <prompt lang="en">What does PM2 do on a production server?</prompt>
+    <answer correct="true">Restarts the app when it crashes</answer>
+    <answer correct="false">Compiles TypeScript before each start</answer>
+    <answer correct="false">Manages database migrations</answer>
+    <answer correct="false">Checks the code before every commit</answer>
+    <explanation lang="en">PM2 is a process manager: it restarts the app after a crash, collects logs, and can run several copies in cluster mode.</explanation>
+  </question>
+  <question id="prog_nodejs_116" level="3">
+    <prompt lang="en">What is Prisma?</prompt>
+    <answer correct="false">A web framework with routing and middleware</answer>
+    <answer correct="true">An ORM with a schema file and typed client</answer>
+    <answer correct="false">A package manager that replaces npm</answer>
+    <answer correct="false">A test library with built-in mocks and spies</answer>
+    <explanation lang="en">In Prisma you define models in schema.prisma, and it generates a typed client, for example prisma.user.findMany().</explanation>
+  </question>
+  <question id="prog_nodejs_117" level="3">
+    <prompt lang="en">Can Node.js 24 run the file app.ts directly?</prompt>
+    <answer correct="false">No, tsc must always compile it first</answer>
+    <answer correct="false">Only with the ts-node package installed</answer>
+    <answer correct="false">Only if it has no types</answer>
+    <answer correct="true">Yes, it strips the types and runs it</answer>
+    <explanation lang="en">Node.js 24 erases the type annotations and runs the JavaScript left over. It doesn't check types; tsc is still needed for that.</explanation>
+  </question>
+  <question id="prog_nodejs_118" level="3">
+    <prompt lang="en">What is the worker_threads module for?</prompt>
+    <answer correct="false">Running many HTTP servers on one port</answer>
+    <answer correct="false">Reading files without blocking</answer>
+    <answer correct="true">Heavy computing beside the main thread</answer>
+    <answer correct="false">Scheduling jobs by the clock</answer>
+    <explanation lang="en">A Worker runs JavaScript on a separate thread with its own event loop, so heavy work doesn't block the main thread.</explanation>
+  </question>
+  <question id="prog_nodejs_119" level="3">
+    <prompt lang="en">What does NODE_ENV=production usually do?</prompt>
+    <answer correct="false">Installs a production build of Node.js</answer>
+    <answer correct="false">Encrypts all the environment variables</answer>
+    <answer correct="false">Turns off every console.log call</answer>
+    <answer correct="true">Tells libraries to use production mode</answer>
+    <explanation lang="en">It is just an environment variable, but libraries such as Express check it to turn on caching and hide error details.</explanation>
+  </question>
+  <question id="prog_nodejs_120" level="3">
+    <prompt lang="en">What is the main benefit of a structured logger like pino over console.log?</prompt>
+    <answer correct="false">It prints colored logs in the terminal</answer>
+    <answer correct="false">It saves logs in the browser</answer>
+    <answer correct="false">It deletes old log files</answer>
+    <answer correct="true">Searchable JSON lines with levels</answer>
+    <explanation lang="en">Each pino line is JSON with a level, time and fields. Log systems can filter and search them, and it is very fast.</explanation>
+  </question>
+  <question id="prog_nodejs_121" level="4">
+    <prompt lang="en">Inside an fs.readFile callback: setTimeout(() =&gt; log("t"), 0); setImmediate(() =&gt; log("i")); Order?</prompt>
+    <answer correct="false">t i</answer>
+    <answer correct="true">i t</answer>
+    <answer correct="false">It varies from run to run</answer>
+    <answer correct="false">Only i</answer>
+    <explanation lang="en">An I/O callback runs in the poll phase. check, with setImmediate, comes next, and the timer waits for the next timers phase.</explanation>
+  </question>
+  <question id="prog_nodejs_122" level="4">
+    <prompt lang="en">In a script's main code, what is known about the order of setTimeout(f, 0) and setImmediate(g)?</prompt>
+    <answer correct="true">It can change from run to run</answer>
+    <answer correct="false">f always runs first</answer>
+    <answer correct="false">g always runs first</answer>
+    <answer correct="false">Both run at the same moment</answer>
+    <explanation lang="en">It depends on whether a millisecond has passed when the loop starts, so the order isn't guaranteed outside an I/O callback.</explanation>
+  </question>
+  <question id="prog_nodejs_123" level="4">
+    <prompt lang="en">In CommonJS: Promise.resolve().then(() =&gt; log("p")); process.nextTick(() =&gt; log("t")); Order?</prompt>
+    <answer correct="false">p t</answer>
+    <answer correct="false">Only p</answer>
+    <answer correct="true">t p</answer>
+    <answer correct="false">It varies from run to run</answer>
+    <explanation lang="en">Node.js empties the nextTick queue before the promise microtask queue, so t prints before p.</explanation>
+  </question>
+  <question id="prog_nodejs_124" level="4">
+    <prompt lang="en">In which phase does the event loop wait for new I/O events and run their callbacks?</prompt>
+    <answer correct="true">poll</answer>
+    <answer correct="false">timers</answer>
+    <answer correct="false">check</answer>
+    <answer correct="false">close callbacks</answer>
+    <explanation lang="en">In the poll phase the loop collects finished I/O events and runs their callbacks, and it waits there when nothing else is due.</explanation>
+  </question>
+  <question id="prog_nodejs_125" level="4">
+    <prompt lang="en">Which of these tasks runs on libuv's thread pool?</prompt>
+    <answer correct="false">Waiting for data on a TCP socket</answer>
+    <answer correct="true">Computing crypto.pbkdf2</answer>
+    <answer correct="false">Running a setTimeout callback</answer>
+    <answer correct="false">Running a promise callback</answer>
+    <explanation lang="en">File operations, dns.lookup, zlib and heavy crypto run on the thread pool. Network sockets are handled directly with the OS.</explanation>
+  </question>
+  <question id="prog_nodejs_126" level="4">
+    <prompt lang="en">Node.js 22 has a global WebSocket. What does it let code do?</prompt>
+    <answer correct="false">Run a WebSocket server</answer>
+    <answer correct="false">Open raw TCP sockets</answer>
+    <answer correct="false">Nothing without a flag</answer>
+    <answer correct="true">Act as a WebSocket client</answer>
+    <explanation lang="en">The global WebSocket is a client, as in browsers. Node.js has no built-in WebSocket server, so servers use a package like ws.</explanation>
+  </question>
+  <question id="prog_nodejs_127" level="4">
+    <prompt lang="en">A CommonJS file contains only exports = { a: 1 }; What does require return for it?</prompt>
+    <answer correct="true">{}</answer>
+    <answer correct="false">{ a: 1 }</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">A TypeError</answer>
+    <explanation lang="en">exports is just a variable pointing at module.exports. Reassigning it breaks the link, so require returns the empty module.exports.</explanation>
+  </question>
+  <question id="prog_nodejs_128" level="4">
+    <prompt lang="en">In a Node.js ES module, why does import { x } from "./utils" fail when the file is utils.js?</prompt>
+    <answer correct="false">Because require is needed</answer>
+    <answer correct="false">Because x must be the file's default export</answer>
+    <answer correct="false">Because paths must start with /</answer>
+    <answer correct="true">ESM requires the file extension</answer>
+    <explanation lang="en">In ES modules Node.js doesn't guess extensions or look for index.js, so a relative path must be complete, like "./utils.js".</explanation>
+  </question>
+  <question id="prog_nodejs_129" level="4">
+    <prompt lang="en">In a Node.js 22 ES module, what must be added to an import of a JSON file?</prompt>
+    <answer correct="true">with { type: "json" }</answer>
+    <answer correct="false">as json</answer>
+    <answer correct="false">with { as: "json" }</answer>
+    <answer correct="false">using json</answer>
+    <explanation lang="en">Without this attribute Node.js throws ERR_IMPORT_ATTRIBUTE_MISSING. Example: import d from "./d.json" with { type: "json" }.</explanation>
+  </question>
+  <question id="prog_nodejs_130" level="4">
+    <prompt lang="en">Where can await be used at the top level of a file, outside any function?</prompt>
+    <answer correct="false">In any file, CommonJS too</answer>
+    <answer correct="false">Only in .cjs files</answer>
+    <answer correct="false">Only inside a try block</answer>
+    <answer correct="true">Only in ES modules</answer>
+    <explanation lang="en">Top-level await works only in ES modules. In a CommonJS file it is a syntax error, since require must load files synchronously.</explanation>
+  </question>
+  <question id="prog_nodejs_131" level="4">
+    <prompt lang="en">In package.json, which versions does "^0.3.1" allow?</prompt>
+    <answer correct="false">&gt;=0.3.1 and &lt;1.0.0</answer>
+    <answer correct="false">Any version from 0.3.1 up</answer>
+    <answer correct="false">Only 0.3.1</answer>
+    <answer correct="true">&gt;=0.3.1 and &lt;0.4.0</answer>
+    <explanation lang="en">When major is 0, ^ treats the minor number as breaking, so it allows only patch updates within 0.3.</explanation>
+  </question>
+  <question id="prog_nodejs_132" level="4">
+    <prompt lang="en">What do peerDependencies in a plugin's package.json mean?</prompt>
+    <answer correct="false">Packages installed only for development</answer>
+    <answer correct="true">The plugin uses the host's copy of them</answer>
+    <answer correct="false">Packages the plugin hides from users</answer>
+    <answer correct="false">Packages loaded only in the browser</answer>
+    <explanation lang="en">A React plugin, for example, lists react as a peer dependency so it uses the project's copy instead of bringing its own.</explanation>
+  </question>
+  <question id="prog_nodejs_133" level="4">
+    <prompt lang="en">What does node --run build do in Node.js 22?</prompt>
+    <answer correct="false">Compiles build.js into one Node.js binary</answer>
+    <answer correct="false">Builds Node.js from source</answer>
+    <answer correct="true">Runs the package.json script named build</answer>
+    <answer correct="false">Runs build in watch mode</answer>
+    <explanation lang="en">node --run runs a script from package.json without loading npm, so it starts faster than npm run.</explanation>
+  </question>
+  <question id="prog_nodejs_134" level="4">
+    <prompt lang="en">Which built-in module can be loaded only with the node: prefix?</prompt>
+    <answer correct="false">fs</answer>
+    <answer correct="false">path</answer>
+    <answer correct="true">test</answer>
+    <answer correct="false">events</answer>
+    <explanation lang="en">require("node:test") works, but require("test") looks for an npm package named test. fs, path and events work both ways.</explanation>
+  </question>
+  <question id="prog_nodejs_135" level="4">
+    <prompt lang="en">How does pnpm's node_modules differ from npm's?</prompt>
+    <answer correct="true">Code can import only packages it declares</answer>
+    <answer correct="false">It must be committed to git with the code</answer>
+    <answer correct="false">It has no symbolic links at all</answer>
+    <answer correct="false">It holds only the devDependencies</answer>
+    <explanation lang="en">npm puts nested dependencies at the top of node_modules, so they can be imported by mistake. pnpm hides them and links a shared store.</explanation>
+  </question>
+  <question id="prog_nodejs_136" level="4">
+    <prompt lang="en">writable.write(chunk) returned false. What should the code do?</prompt>
+    <answer correct="false">Write the same chunk again right away</answer>
+    <answer correct="false">Close the stream and open a new one</answer>
+    <answer correct="false">Nothing, the chunk was lost for good</answer>
+    <answer correct="true">Stop writing until the drain event</answer>
+    <explanation lang="en">false means the internal buffer is full. The data isn't lost, but writing should wait for drain. This is backpressure.</explanation>
+  </question>
+  <question id="prog_nodejs_137" level="4">
+    <prompt lang="en">What is the advantage of stream.pipeline over chaining .pipe()?</prompt>
+    <answer correct="false">It copies the data faster with less memory</answer>
+    <answer correct="true">It handles errors and closes every stream</answer>
+    <answer correct="false">It compresses the data</answer>
+    <answer correct="false">It only works with files</answer>
+    <explanation lang="en">With .pipe() an error doesn't travel on and streams aren't closed, which leaks. pipeline handles that and reports at the end.</explanation>
+  </question>
+  <question id="prog_nodejs_138" level="4">
+    <prompt lang="en">emitter.emit("error", err) is called and nothing listens for error. What happens?</prompt>
+    <answer correct="true">It's thrown and can crash the app</answer>
+    <answer correct="false">Nothing, the event is silently ignored</answer>
+    <answer correct="false">Only a warning is printed</answer>
+    <answer correct="false">The event waits for a listener</answer>
+    <explanation lang="en">The error event is special: with no listener, emit throws the error. That is why streams and servers get error listeners.</explanation>
+  </question>
+  <question id="prog_nodejs_139" level="4">
+    <prompt lang="en">11 listeners are added to the same event of an EventEmitter. What happens?</prompt>
+    <answer correct="false">An error is thrown when the 11th is added</answer>
+    <answer correct="false">The 11th listener is silently not added</answer>
+    <answer correct="false">Only the first 10 listeners will be run</answer>
+    <answer correct="true">A warning prints, and all still work</answer>
+    <explanation lang="en">The default maxListeners is 10. Past it, Node.js prints MaxListenersExceededWarning as a hint of a possible memory leak.</explanation>
+  </question>
+  <question id="prog_nodejs_140" level="4">
+    <prompt lang="en">try { fs.readFile(f, () =&gt; { throw new Error() }) } catch { log("caught") } What happens?</prompt>
+    <answer correct="false">caught is printed</answer>
+    <answer correct="false">The error is silently ignored by readFile</answer>
+    <answer correct="true">The process crashes; caught never prints</answer>
+    <answer correct="false">readFile returns the error</answer>
+    <explanation lang="en">The try block is over before the callback runs, so it can't catch the error. It becomes an uncaught exception and the process exits.</explanation>
+  </question>
+  <question id="prog_nodejs_141" level="4">
+    <prompt lang="en">What is the right way to use process.on("uncaughtException")?</prompt>
+    <answer correct="false">Ignore the error and continue</answer>
+    <answer correct="false">Restart the server in the same process</answer>
+    <answer correct="false">Use it instead of all try/catch</answer>
+    <answer correct="true">Log the error, then exit the process</answer>
+    <explanation lang="en">After an uncaught error the app's state is unknown. The docs advise only cleanup, logging and exit, and let PM2 or Docker restart.</explanation>
+  </question>
+  <question id="prog_nodejs_142" level="4">
+    <prompt lang="en">In an http server, how do you read the Content-Type header of the request?</prompt>
+    <answer correct="true">req.headers["content-type"]</answer>
+    <answer correct="false">req.headers["Content-Type"]</answer>
+    <answer correct="false">req.contentType</answer>
+    <answer correct="false">req.getHeader("type")</answer>
+    <explanation lang="en">Node.js lowercases the header names in req.headers, so req.headers["Content-Type"] is undefined.</explanation>
+  </question>
+  <question id="prog_nodejs_143" level="4">
+    <prompt lang="en">What is the main difference between exec and spawn in child_process?</prompt>
+    <answer correct="false">exec is always faster</answer>
+    <answer correct="false">spawn works only on Linux and macOS</answer>
+    <answer correct="true">exec buffers all output, spawn streams it</answer>
+    <answer correct="false">spawn can't pass arguments to the program</answer>
+    <explanation lang="en">exec runs a command in a shell and hands over all output at the end, with a size limit. spawn gives streams, good for big output.</explanation>
+  </question>
+  <question id="prog_nodejs_144" level="4">
+    <prompt lang="en">In Express, a handler calls res.send("a") and then res.send("b"). What happens?</prompt>
+    <answer correct="false">The client receives ab</answer>
+    <answer correct="true">It throws ERR_HTTP_HEADERS_SENT</answer>
+    <answer correct="false">The client receives only b</answer>
+    <answer correct="false">The server sends two separate responses</answer>
+    <explanation lang="en">Once a response is sent, headers can't change and nothing more goes out. The second call throws Cannot set headers after they are sent.</explanation>
+  </question>
+  <question id="prog_nodejs_145" level="4">
+    <prompt lang="en">app.get("/users/:id", a) is added before app.get("/users/me", b). What handles GET /users/me?</prompt>
+    <answer correct="false">b, because a fixed path is more specific</answer>
+    <answer correct="false">Both handlers run, first a and then b</answer>
+    <answer correct="false">A 404 error, since no route is exact</answer>
+    <answer correct="true">a, with req.params.id equal to "me"</answer>
+    <explanation lang="en">Express tries routes in the order they were added, not by how specific they are. So add fixed paths like /users/me before /users/:id.</explanation>
+  </question>
+  <question id="prog_nodejs_146" level="4">
+    <prompt lang="en">What happens when middleware calls next(err) with an error?</prompt>
+    <answer correct="false">The request goes on to the next route</answer>
+    <answer correct="false">The server shuts down</answer>
+    <answer correct="true">Express skips to the error middleware</answer>
+    <answer correct="false">The error is sent as JSON</answer>
+    <explanation lang="en">next with an argument, other than "route" or "router", skips every normal handler and goes to the four-parameter middleware.</explanation>
+  </question>
+  <question id="prog_nodejs_147" level="4">
+    <prompt lang="en">In Express 5, an async handler throws an error. What happens?</prompt>
+    <answer correct="false">It crashes with an unhandled rejection</answer>
+    <answer correct="false">The request hangs until it times out</answer>
+    <answer correct="false">Express ignores it and never replies</answer>
+    <answer correct="true">It goes to the error middleware</answer>
+    <explanation lang="en">Express 5 catches a rejected promise from a handler and passes it to next(err). Express 4 needed try/catch or a wrapper.</explanation>
+  </question>
+  <question id="prog_nodejs_148" level="4">
+    <prompt lang="en">A server sends the file path.join("uploads", req.query.file). How do you block "../../.env"?</prompt>
+    <answer correct="false">Convert the name to lowercase before joining</answer>
+    <answer correct="true">Check the full path stays inside uploads</answer>
+    <answer correct="false">Use POST instead</answer>
+    <answer correct="false">Append .txt to the end of every file name</answer>
+    <explanation lang="en">path.join follows ../ out of the folder. Resolve the path with path.resolve and check it starts with the full uploads path.</explanation>
+  </question>
+  <question id="prog_nodejs_149" level="4">
+    <prompt lang="en">exec(`convert ${name}.png out.jpg`) gets name from request input. What is wrong, and the fix?</prompt>
+    <answer correct="false">Nothing; exec escapes its input by itself</answer>
+    <answer correct="false">It's slow; use execSync</answer>
+    <answer correct="true">Command injection; use execFile with args</answer>
+    <answer correct="false">Bad encoding; add utf8</answer>
+    <explanation lang="en">exec hands the string to a shell, so a name like "a; rm -rf ~" runs an extra command. execFile and spawn don't start a shell.</explanation>
+  </question>
+  <question id="prog_nodejs_150" level="4">
+    <prompt lang="en">Before a cross-origin PUT request with JSON, what does the browser send first?</prompt>
+    <answer correct="true">An OPTIONS request (preflight)</answer>
+    <answer correct="false">A HEAD request</answer>
+    <answer correct="false">A preliminary GET to the same URL</answer>
+    <answer correct="false">Nothing, it sends it right away</answer>
+    <explanation lang="en">For non-simple requests, such as PUT or Content-Type: application/json, the browser first asks with OPTIONS whether the server allows it.</explanation>
+  </question>
+  <question id="prog_nodejs_151" level="4">
+    <prompt lang="en">Which process event lets code log a rejected promise that nobody handled?</prompt>
+    <answer correct="false">"error"</answer>
+    <answer correct="false">"rejectionHandled"</answer>
+    <answer correct="true">"unhandledRejection"</answer>
+    <answer correct="false">"rejectionUnhandled"</answer>
+    <explanation lang="en">process.on("unhandledRejection", (reason) =&gt; ...) fires when a promise rejects with no catch, so the code can log it and exit.</explanation>
+  </question>
+  <question id="prog_nodejs_152" level="4">
+    <prompt lang="en">Why is bcrypt better than SHA-256 for storing passwords?</prompt>
+    <answer correct="false">bcrypt makes shorter hashes to store</answer>
+    <answer correct="false">SHA-256 can be decrypted with the key</answer>
+    <answer correct="false">bcrypt is faster</answer>
+    <answer correct="true">bcrypt is slow on purpose and salted</answer>
+    <explanation lang="en">SHA-256 is fast, so attackers can try billions of guesses. bcrypt has a cost factor that slows each try, and a unique salt per password.</explanation>
+  </question>
+  <question id="prog_nodejs_153" level="4">
+    <prompt lang="en">What is a drawback of a stateless JWT compared with a server-side session?</prompt>
+    <answer correct="true">It is hard to revoke before it expires</answer>
+    <answer correct="false">It is always encrypted</answer>
+    <answer correct="false">It only works with cookies</answer>
+    <answer correct="false">It can't be used on mobile</answer>
+    <explanation lang="en">The server checks a JWT only by its signature, with no stored list. Early revoking needs a blocklist, or short expiry with refresh tokens.</explanation>
+  </question>
+  <question id="prog_nodejs_154" level="4">
+    <prompt lang="en">What does the cluster module let a Node.js server do?</prompt>
+    <answer correct="false">Split one database across several servers</answer>
+    <answer correct="true">Run several processes sharing one port</answer>
+    <answer correct="false">Run the server's JavaScript in the browser</answer>
+    <answer correct="false">Keep all user sessions in shared memory</answer>
+    <explanation lang="en">cluster starts several worker processes, usually one per core, all taking connections on the same port, so the server uses the whole CPU.</explanation>
+  </question>
+  <question id="prog_nodejs_155" level="4">
+    <prompt lang="en">What is the right order for a graceful shutdown on SIGTERM?</prompt>
+    <answer correct="false">Call process.exit() at once</answer>
+    <answer correct="true">Stop new requests, finish, close DB, exit</answer>
+    <answer correct="false">Close the DB first, then wait for requests</answer>
+    <answer correct="false">Ignore SIGTERM</answer>
+    <explanation lang="en">server.close stops new connections and waits for requests in progress. Then close the database pool and exit.</explanation>
+  </question>
+  <question id="prog_nodejs_156" level="4">
+    <prompt lang="en">In a Dockerfile, why copy package*.json and run npm ci before copying the code?</prompt>
+    <answer correct="false">Because npm ci would delete the code</answer>
+    <answer correct="false">To make the final image smaller</answer>
+    <answer correct="true">So Docker caches the install layer</answer>
+    <answer correct="false">Docker requires this order</answer>
+    <explanation lang="en">Docker caches each layer. If package.json didn't change, the npm ci layer comes from cache and only the code copy runs again.</explanation>
+  </question>
+  <question id="prog_nodejs_157" level="4">
+    <prompt lang="en">In Node.js 24, a.ts contains const n: number = "x"; What happens with node a.ts?</prompt>
+    <answer correct="false">A type error is shown and nothing runs</answer>
+    <answer correct="true">It runs; Node.js doesn't check types</answer>
+    <answer correct="false">Node.js fixes the type</answer>
+    <answer correct="false">A warning prints and it stops</answer>
+    <explanation lang="en">Node.js only strips the types and runs the code. To catch type errors, run tsc --noEmit separately.</explanation>
+  </question>
+  <question id="prog_nodejs_158" level="4">
+    <prompt lang="en">In Node.js 24, what happens when running a .ts file with enum Color { Red, Green }?</prompt>
+    <answer correct="true">An error: strip-only mode has no enum</answer>
+    <answer correct="false">The enum is removed and the rest runs</answer>
+    <answer correct="false">The enum becomes an empty object</answer>
+    <answer correct="false">Node.js runs tsc automatically</answer>
+    <explanation lang="en">An enum produces runtime code, so it can't just be erased. It needs the --experimental-transform-types flag or tsc.</explanation>
+  </question>
+  <question id="prog_nodejs_159" level="4">
+    <prompt lang="en">Code loads 100 posts, then sends one more query per post for its author. What is this called?</prompt>
+    <answer correct="false">SQL injection</answer>
+    <answer correct="true">The N+1 query problem</answer>
+    <answer correct="false">A deadlock</answer>
+    <answer correct="false">A race condition</answer>
+    <explanation lang="en">One query for the list plus N queries for details is very slow. Fix it with a JOIN or an include in an ORM such as Prisma.</explanation>
+  </question>
+  <question id="prog_nodejs_160" level="4">
+    <prompt lang="en">How does a WebSocket connection start?</prompt>
+    <answer correct="false">With a new UDP connection</answer>
+    <answer correct="false">A POST request carrying JSON, then 201</answer>
+    <answer correct="true">An HTTP request with Upgrade, then 101</answer>
+    <answer correct="false">With a special DNS message</answer>
+    <explanation lang="en">The client sends an HTTP request with Upgrade: websocket, and the server answers 101 Switching Protocols. That link then carries WebSocket.</explanation>
+  </question>
+  <question id="prog_nodejs_161" level="5">
+    <prompt lang="en">A process.nextTick callback always schedules another nextTick. What happens to the rest of the app?</prompt>
+    <answer correct="true">I/O and timers never run</answer>
+    <answer correct="false">Node.js stops it after 1000 rounds</answer>
+    <answer correct="false">The loop goes on as normal</answer>
+    <answer correct="false">A RangeError is thrown</answer>
+    <explanation lang="en">The nextTick queue is emptied fully, new items included, before the loop moves on. A queue that never ends starves all I/O.</explanation>
+  </question>
+  <question id="prog_nodejs_162" level="5">
+    <prompt lang="en">What does node --permission app.js do in Node.js 24?</prompt>
+    <answer correct="false">Asks for approval before each network request</answer>
+    <answer correct="false">Runs the code as an administrator</answer>
+    <answer correct="true">Blocks file and process access unless allowed</answer>
+    <answer correct="false">Checks package licenses</answer>
+    <explanation lang="en">The permission model blocks file reads and writes, child_process and workers unless allowed by flags such as --allow-fs-read.</explanation>
+  </question>
+  <question id="prog_nodejs_163" level="5">
+    <prompt lang="en">setImmediate(() =&gt; { log(1); process.nextTick(() =&gt; log(2)) }); setImmediate(() =&gt; log(3)); Order?</prompt>
+    <answer correct="false">1 3 2</answer>
+    <answer correct="true">1 2 3</answer>
+    <answer correct="false">3 1 2</answer>
+    <answer correct="false">2 1 3</answer>
+    <explanation lang="en">Since Node.js 11, the nextTick and microtask queues are emptied after each setImmediate callback, not only at the end of the phase.</explanation>
+  </question>
+  <question id="prog_nodejs_164" level="5">
+    <prompt lang="en">A script contains only setTimeout(() =&gt; log("x"), 100).unref(); What happens?</prompt>
+    <answer correct="false">x prints after 100 ms</answer>
+    <answer correct="false">x prints at once</answer>
+    <answer correct="false">An error is thrown</answer>
+    <answer correct="true">The process exits without printing</answer>
+    <explanation lang="en">unref tells the loop not to stay alive for this timer. With no other work, the process exits before the timer is due.</explanation>
+  </question>
+  <question id="prog_nodejs_165" level="5">
+    <prompt lang="en">process.on("exit", () =&gt; setTimeout(() =&gt; log("late"), 0)); Will late print?</prompt>
+    <answer correct="false">Yes, right at exit</answer>
+    <answer correct="false">Yes, after 0 ms</answer>
+    <answer correct="true">No, exit handlers run only sync code</answer>
+    <answer correct="false">Only if process.exit() is called first</answer>
+    <explanation lang="en">When exit fires, the event loop is already done. Sync code in the listener runs, but timers or I/O scheduled there never run.</explanation>
+  </question>
+  <question id="prog_nodejs_166" level="5">
+    <prompt lang="en">In Node.js 24, CommonJS code calls require on a .mjs file that uses top-level await. What happens?</prompt>
+    <answer correct="true">It throws ERR_REQUIRE_ASYNC_MODULE</answer>
+    <answer correct="false">require returns a promise</answer>
+    <answer correct="false">It loads without the await</answer>
+    <answer correct="false">require waits for the await</answer>
+    <explanation lang="en">Since Node.js 22.12, require can load an ES module, but only a synchronous one. A module with top-level await needs import().</explanation>
+  </question>
+  <question id="prog_nodejs_167" level="5">
+    <prompt lang="en">a.js requires b.js, and b.js requires a.js. What does b.js get from a.js?</prompt>
+    <answer correct="true">a's exports as filled so far</answer>
+    <answer correct="false">An error about a circular dependency</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">A fresh copy of a.js run from the top</answer>
+    <explanation lang="en">require returns a's exports object as it is mid-run, so anything a.js sets later is still missing there.</explanation>
+  </question>
+  <question id="prog_nodejs_168" level="5">
+    <prompt lang="en">Package lib has "exports": { ".": "./src/index.js" }. What does require("lib/src/internal.js") do?</prompt>
+    <answer correct="false">Loads the file as usual, ignoring exports</answer>
+    <answer correct="false">Loads index.js instead</answer>
+    <answer correct="false">Returns undefined</answer>
+    <answer correct="true">Throws ERR_PACKAGE_PATH_NOT_EXPORTED</answer>
+    <explanation lang="en">The exports field defines the package's only public paths. Any other internal path is blocked, even if the file exists.</explanation>
+  </question>
+  <question id="prog_nodejs_169" level="5">
+    <prompt lang="en">An app's package.json has "imports": { "#utils": "./src/utils.js" }. What does this allow?</prompt>
+    <answer correct="false">Installing utils from npm</answer>
+    <answer correct="false">Exporting utils to all other npm packages</answer>
+    <answer correct="true">Importing "#utils" from any file in it</answer>
+    <answer correct="false">Hiding utils from git</answer>
+    <explanation lang="en">The imports field defines private aliases that start with #. They work only inside the package, with both require and import.</explanation>
+  </question>
+  <question id="prog_nodejs_170" level="5">
+    <prompt lang="en">Why can npm install of an unknown package be risky even if its code is never used?</prompt>
+    <answer correct="true">Scripts like postinstall run during install</answer>
+    <answer correct="false">npm uploads all your project code to npm</answer>
+    <answer correct="false">Install changes the Node.js version</answer>
+    <answer correct="false">npm turns off the antivirus</answer>
+    <explanation lang="en">A package can define scripts such as postinstall that npm runs automatically. The --ignore-scripts flag stops that.</explanation>
+  </question>
+  <question id="prog_nodejs_171" level="5">
+    <prompt lang="en">8 crypto.pbkdf2 calls start at once with default settings. What happens?</prompt>
+    <answer correct="false">All 8 finish together</answer>
+    <answer correct="false">They run strictly one by one, in order</answer>
+    <answer correct="true">4 run while 4 wait for a free thread</answer>
+    <answer correct="false">Node.js opens 8 new threads, one for each</answer>
+    <explanation lang="en">The thread pool has 4 threads by default, so 4 calls wait and finish about twice as late. UV_THREADPOOL_SIZE changes this.</explanation>
+  </question>
+  <question id="prog_nodejs_172" level="5">
+    <prompt lang="en">How does libuv handle thousands of open TCP connections without thousands of threads?</prompt>
+    <answer correct="false">Each connection gets its own pool thread</answer>
+    <answer correct="true">OS event APIs: epoll, kqueue, IOCP</answer>
+    <answer correct="false">It serves only one connection at a time</answer>
+    <answer correct="false">It hands them to V8</answer>
+    <explanation lang="en">For network I/O, libuv asks the OS which sockets are ready and handles them on the main thread. The pool is mainly for files.</explanation>
+  </question>
+  <question id="prog_nodejs_173" level="5">
+    <prompt lang="en">How does dns.lookup differ from dns.resolve4?</prompt>
+    <answer correct="true">Only lookup uses the thread pool</answer>
+    <answer correct="false">No difference; resolve4 is an alias</answer>
+    <answer correct="false">resolve4 works only on Windows servers</answer>
+    <answer correct="false">lookup works only with IPv6 addresses</answer>
+    <explanation lang="en">lookup calls the OS getaddrinfo, hosts file included, and takes a pool thread. resolve4 sends a DNS query over the network itself.</explanation>
+  </question>
+  <question id="prog_nodejs_174" level="5">
+    <prompt lang="en">What does JSON.stringify(Buffer.from("hi")) return?</prompt>
+    <answer correct="false">"hi"</answer>
+    <answer correct="false">{"type":"Buffer","data":"aGk="}</answer>
+    <answer correct="false">{"type":"Uint8Array","data":[104,105]}</answer>
+    <answer correct="true">{"type":"Buffer","data":[104,105]}</answer>
+    <explanation lang="en">Buffer has a toJSON method that returns an object with type and the byte array, and 104 and 105 are the codes of h and i.</explanation>
+  </question>
+  <question id="prog_nodejs_175" level="5">
+    <prompt lang="en">Which HTTP method is not idempotent, so sending it twice can change the result?</prompt>
+    <answer correct="true">POST</answer>
+    <answer correct="false">PUT</answer>
+    <answer correct="false">DELETE</answer>
+    <answer correct="false">GET</answer>
+    <explanation lang="en">Sending PUT or DELETE twice leaves the same state. Two POSTs can create two items, so it isn't safe to simply retry it.</explanation>
+  </question>
+  <question id="prog_nodejs_176" level="5">
+    <prompt lang="en">A new Readable stream starts paused. What switches it to flowing mode?</prompt>
+    <answer correct="false">Calling stream.read() one time</answer>
+    <answer correct="false">Creating a second stream</answer>
+    <answer correct="false">The end event</answer>
+    <answer correct="true">Adding a data event listener</answer>
+    <explanation lang="en">Adding a data listener, calling resume() or pipe() makes data flow on its own. Without one of them, data waits in the buffer.</explanation>
+  </question>
+  <question id="prog_nodejs_177" level="5">
+    <prompt lang="en">In pipeline from node:stream/promises, what can be a middle step instead of a Transform stream?</prompt>
+    <answer correct="false">Only a promise that resolves to data</answer>
+    <answer correct="false">A Buffer with the whole content</answer>
+    <answer correct="false">An array of strings</answer>
+    <answer correct="true">An async generator over the source</answer>
+    <explanation lang="en">pipeline accepts async function* (source) that loops over the source with for await and yields each processed chunk.</explanation>
+  </question>
+  <question id="prog_nodejs_178" level="5">
+    <prompt lang="en">In Node.js, a fetch response.body is a web ReadableStream. How do you make it a Node.js stream?</prompt>
+    <answer correct="false">response.body.toNode()</answer>
+    <answer correct="true">Readable.fromWeb(response.body)</answer>
+    <answer correct="false">Buffer.from(await response.arrayBuffer())</answer>
+    <answer correct="false">fs.createReadStream(response.body)</answer>
+    <explanation lang="en">Node.js fetch returns web-standard streams. Readable.fromWeb from node:stream converts one, for example to pipeline it to a file.</explanation>
+  </question>
+  <question id="prog_nodejs_179" level="5">
+    <prompt lang="en">GREETING=shell node --env-file=.env app.js; .env has GREETING=file. What is process.env.GREETING?</prompt>
+    <answer correct="false">"file"</answer>
+    <answer correct="false">"shell,file"</answer>
+    <answer correct="true">"shell"</answer>
+    <answer correct="false">An error for a duplicate</answer>
+    <explanation lang="en">--env-file doesn't overwrite variables already in the environment. The shell value wins, and .env only fills in what is missing.</explanation>
+  </question>
+  <question id="prog_nodejs_180" level="5">
+    <prompt lang="en">In Node.js 24, a.ts has import { User } from "./types.ts", and User is only an interface. Result?</prompt>
+    <answer correct="false">Everything works</answer>
+    <answer correct="true">SyntaxError: no export named User</answer>
+    <answer correct="false">User becomes undefined at run time</answer>
+    <answer correct="false">Node.js runs tsc</answer>
+    <explanation lang="en">Type stripping can't tell that User is only a type, so it keeps the import. Write import type { User } so it is removed.</explanation>
+  </question>
+  <question id="prog_nodejs_181" level="5">
+    <prompt lang="en">In Node.js 24, a .ts file imports the util.ts file next to it. Which path works?</prompt>
+    <answer correct="false">"./util"</answer>
+    <answer correct="false">"./util.js"</answer>
+    <answer correct="false">"util.ts"</answer>
+    <answer correct="true">"./util.ts"</answer>
+    <explanation lang="en">Node.js doesn't map .js to .ts or guess extensions, so write the real extension. tsc allows this with allowImportingTsExtensions.</explanation>
+  </question>
+  <question id="prog_nodejs_182" level="5">
+    <prompt lang="en">Node.js runs as PID 1 in a container with no SIGTERM handler. What happens on docker stop?</prompt>
+    <answer correct="false">It exits at once and cleanly by default</answer>
+    <answer correct="true">SIGTERM is ignored; SIGKILL comes later</answer>
+    <answer correct="false">Docker restarts it</answer>
+    <answer correct="false">The container is deleted with its data</answer>
+    <explanation lang="en">PID 1 gets no default signal actions. Use docker run --init or tini, or handle SIGTERM in the code.</explanation>
+  </question>
+  <question id="prog_nodejs_183" level="5">
+    <prompt lang="en">How can a request ID reach every log line, through every await, without passing it as a parameter?</prompt>
+    <answer correct="false">In a global variable</answer>
+    <answer correct="true">With AsyncLocalStorage</answer>
+    <answer correct="false">In process.env</answer>
+    <answer correct="false">In require.cache</answer>
+    <explanation lang="en">AsyncLocalStorage from node:async_hooks keeps a value visible to all async code of one request, never mixing parallel requests.</explanation>
+  </question>
+  <question id="prog_nodejs_184" level="5">
+    <prompt lang="en">Why compare a secret token with crypto.timingSafeEqual instead of ===?</prompt>
+    <answer correct="false">=== fails on long strings</answer>
+    <answer correct="false">timingSafeEqual encrypts both tokens first</answer>
+    <answer correct="false">=== is too slow</answer>
+    <answer correct="true">Its timing doesn't leak how much matched</answer>
+    <explanation lang="en">=== stops at the first different character, so timing can reveal the secret bit by bit. timingSafeEqual takes constant time.</explanation>
+  </question>
+  <question id="prog_nodejs_185" level="5">
+    <prompt lang="en">What is a known limit of bcrypt with long passwords?</prompt>
+    <answer correct="false">It throws on passwords over 16 characters</answer>
+    <answer correct="false">It gets twice as slow with each character</answer>
+    <answer correct="false">It returns a longer hash for long passwords</answer>
+    <answer correct="true">Only the first 72 bytes affect the hash</answer>
+    <explanation lang="en">The algorithm uses only the first 72 bytes, so two long passwords that share that start get the same result.</explanation>
+  </question>
+  <question id="prog_nodejs_186" level="5">
+    <prompt lang="en">What protects against a forged JWT with "alg": "none" in its header?</prompt>
+    <answer correct="false">Reject tokens with an empty payload</answer>
+    <answer correct="true">Pin the allowed algorithms in verify</answer>
+    <answer correct="false">Re-encode the whole JWT in Base64 first</answer>
+    <answer correct="false">Use a shorter expiry</answer>
+    <explanation lang="en">Never trust the algorithm the token claims. Pass the verify function a fixed list, for example algorithms: ["HS256"].</explanation>
+  </question>
+  <question id="prog_nodejs_187" level="5">
+    <prompt lang="en">An API sends Access-Control-Allow-Origin: *, and a browser request includes credentials. Result?</prompt>
+    <answer correct="true">The browser blocks reading the response</answer>
+    <answer correct="false">The request works as usual with cookies</answer>
+    <answer correct="false">The server deletes the cookies</answer>
+    <answer correct="false">The browser sends it twice</answer>
+    <explanation lang="en">With credentials, the browser needs an exact origin plus Access-Control-Allow-Credentials: true. The * value is rejected.</explanation>
+  </question>
+  <question id="prog_nodejs_188" level="5">
+    <prompt lang="en">Why is a regex like /^(a+)+$/ on outside input dangerous in a Node.js server?</prompt>
+    <answer correct="false">It fails on Unicode input</answer>
+    <answer correct="false">It slowly leaks memory on each request</answer>
+    <answer correct="false">It changes the input</answer>
+    <answer correct="true">Backtracking can hang the whole server</answer>
+    <explanation lang="en">On input like aaaa...a! the regex engine tries an exponential number of splits. This is ReDoS: the one thread is stuck, the server silent.</explanation>
+  </question>
+  <question id="prog_nodejs_189" level="5">
+    <prompt lang="en">A long computation must run on the main thread. How can I/O still run meanwhile?</prompt>
+    <answer correct="false">Split it into chunks with process.nextTick</answer>
+    <answer correct="true">Split it into chunks with setImmediate</answer>
+    <answer correct="false">Wrap the whole loop in an async function</answer>
+    <answer correct="false">Wrap each chunk of work in Promise.resolve</answer>
+    <explanation lang="en">setImmediate lets the loop pass through poll between chunks. nextTick and promises run before I/O, so they still block.</explanation>
+  </question>
+  <question id="prog_nodejs_190" level="5">
+    <prompt lang="en">worker.postMessage(buf, [buf]) where buf is an ArrayBuffer. What happens to buf on the main thread?</prompt>
+    <answer correct="false">It is copied and both copies work</answer>
+    <answer correct="false">It stays shared by both</answer>
+    <answer correct="true">It is detached, with byteLength 0</answer>
+    <answer correct="false">An error is thrown</answer>
+    <explanation lang="en">The transfer list moves the memory to the worker without copying, and the sender's buffer is emptied. To share, use SharedArrayBuffer.</explanation>
+  </question>
+  <question id="prog_nodejs_191" level="5">
+    <prompt lang="en">A WebSocket server runs as three instances. How does a message reach clients on the other ones?</prompt>
+    <answer correct="true">Through shared pub/sub, such as Redis</answer>
+    <answer correct="false">WebSocket syncs instances itself</answer>
+    <answer correct="false">The browser forwards it</answer>
+    <answer correct="false">It can't; use one instance</answer>
+    <explanation lang="en">Each instance knows only its own connections. Each message is published on a shared channel, and every instance sends it to its clients.</explanation>
+  </question>
+  <question id="prog_nodejs_192" level="5">
+    <prompt lang="en">By default, how does node --test run several test files?</prompt>
+    <answer correct="true">Each file in its own process</answer>
+    <answer correct="false">All in one process</answer>
+    <answer correct="false">Each file in a browser</answer>
+    <answer correct="false">Only the first file</answer>
+    <explanation lang="en">The test runner runs each file in its own child process, so globals and cached modules don't leak from one file to another.</explanation>
+  </question>
+  <question id="prog_nodejs_193" level="5">
+    <prompt lang="en">In an http server: res.write("a"); res.end("b"); with no Content-Length. How is the body sent?</prompt>
+    <answer correct="false">With Content-Length: 2, computed first</answer>
+    <answer correct="false">As two separate responses</answer>
+    <answer correct="true">With Transfer-Encoding: chunked</answer>
+    <answer correct="false">The connection closes with no body</answer>
+    <explanation lang="en">If the length isn't known up front, Node.js sends the body in chunks with Transfer-Encoding: chunked. With end alone it sets Content-Length.</explanation>
+  </question>
+  <question id="prog_nodejs_194" level="5">
+    <prompt lang="en">package.json has scripts named test and pretest. How does npm test differ from node --run test?</prompt>
+    <answer correct="false">No difference</answer>
+    <answer correct="false">node --run runs only pretest, not test</answer>
+    <answer correct="false">npm test skips pretest</answer>
+    <answer correct="true">node --run doesn't run pretest</answer>
+    <explanation lang="en">npm runs pre and post scripts automatically. node --run runs only the script asked for, which keeps it fast and simple.</explanation>
+  </question>
+  <question id="prog_nodejs_195" level="5">
+    <prompt lang="en">A route takes a client with pool.connect() and forgets client.release(). What happens over time?</prompt>
+    <answer correct="false">It closes by itself at the end of the request</answer>
+    <answer correct="true">The pool runs dry and new requests hang</answer>
+    <answer correct="false">The database drops it after a few seconds</answer>
+    <answer correct="false">New connections keep opening without limit</answer>
+    <explanation lang="en">Each request takes a connection and never gives it back. Once all are taken, every new query waits for one that never comes.</explanation>
+  </question>
+  <question id="prog_nodejs_196" level="5">
+    <prompt lang="en">Folder src has four files. Which one does node --test find and run with no arguments?</prompt>
+    <answer correct="false">math.spec.js</answer>
+    <answer correct="false">mathTests.js</answer>
+    <answer correct="true">math.test.js</answer>
+    <answer correct="false">check-math.js</answer>
+    <explanation lang="en">The patterns include names like *.test.js, *-test.js, *_test.js and test-*.js, plus files in a test folder. .spec.js isn't included.</explanation>
+  </question>
+  <question id="prog_nodejs_197" level="5">
+    <prompt lang="en">Which signal can't get a listener with process.on?</prompt>
+    <answer correct="false">SIGTERM</answer>
+    <answer correct="false">SIGINT</answer>
+    <answer correct="true">SIGKILL</answer>
+    <answer correct="false">SIGHUP</answer>
+    <explanation lang="en">SIGKILL (and SIGSTOP) ends the process at once at the OS level. That is why graceful shutdown uses SIGTERM, which can be handled.</explanation>
+  </question>
+  <question id="prog_nodejs_198" level="5">
+    <prompt lang="en">How does Buffer.allocUnsafe(10) differ from Buffer.alloc(10)?</prompt>
+    <answer correct="false">Its size can change</answer>
+    <answer correct="true">It isn't zeroed and may hold old data</answer>
+    <answer correct="false">It is never freed by garbage collection</answer>
+    <answer correct="false">It is read-only</answer>
+    <explanation lang="en">allocUnsafe is faster because it skips zero-filling, but it must be filled before use, or sensitive old data may leak.</explanation>
+  </question>
+  <question id="prog_nodejs_199" level="5">
+    <prompt lang="en">What does console.log({ a: { b: { c: { d: 1 } } } }) print in Node.js?</prompt>
+    <answer correct="true">{ a: { b: { c: [Object] } } }</answer>
+    <answer correct="false">{ a: { b: { c: { d: 1 } } } }</answer>
+    <answer correct="false">[object Object]</answer>
+    <answer correct="false">{ a: [Object] }</answer>
+    <explanation lang="en">console.log uses util.inspect with a default depth of 2, so anything nested deeper shows as [Object].</explanation>
+  </question>
+  <question id="prog_nodejs_200" level="5">
+    <prompt lang="en">An Express app runs behind a reverse proxy, and req.ip always shows the proxy's address. The fix?</prompt>
+    <answer correct="false">Adding helmet</answer>
+    <answer correct="false">Reading req.socket.remoteAddress instead</answer>
+    <answer correct="true">Setting app.set("trust proxy", ...)</answer>
+    <answer correct="false">Switching to HTTPS</answer>
+    <explanation lang="en">With trust proxy set, Express reads X-Forwarded-For from the trusted proxy and puts the real client address in req.ip.</explanation>
+  </question>
+</question-bank>

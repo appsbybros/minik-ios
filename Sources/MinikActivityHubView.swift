@@ -6,6 +6,10 @@ struct MinikActivityHubView: View {
         case language(LanguageActivityKind, LanguageIdentifier, UUID)
         case math(MathProductionActivityID, MathCurriculumLevelID, UUID)
         case ticTacToe(UUID)
+        /// Android LetterBridgeFragment, a Plus game (ProductConfiguration.showsLetterBridge).
+        case letterBridge(LanguageIdentifier, UUID)
+        /// Android ToyStoreFragment, a Plus game (ProductConfiguration.showsToyStore).
+        case toyStore(UUID)
         case pingPong(UUID)
         case parentArea
         case progress
@@ -169,6 +173,11 @@ struct MinikActivityHubView: View {
                 }
                 if let rewardEvent = LanguagePictureMemoryRewardMapper.rewardEvent(for: event) {
                     _ = try rewardService.process(rewardEvent, policy: .androidPictureMemoryReference)
+                }
+                // Letter Bridge: +1 point for a brick in its place, 0 and the streak ended for a
+                // wrong one (Android scoreCorrect and scoreWrong).
+                if let rewardEvent = LetterBridgeRewardMapper.rewardEvent(for: event) {
+                    _ = try rewardService.process(rewardEvent, policy: .androidLetterBridgeReference)
                 }
                 try wordRewardService.processAttempt(event)
             },
@@ -392,9 +401,9 @@ struct MinikActivityHubView: View {
             // App Store screenshot captures only.
             parentAreaVisit.grownUpCheckPassed()
             route = .parentArea
-        } else if scene == "menu" || scene == "menu.games" {
-            // The Language activity menu; "menu.games" scrolls it to its end
-            // (LanguageMenuView.applyStoreScreenshotScroll).
+        } else if scene == "menu" || scene == "menu.games" || LanguageMenuQAScene.opensMenu(scene) {
+            // The Language activity menu; "menu.games" scrolls it to its end and
+            // "minikqa.menu.<category>" to that category (LanguageMenuView.applyStoreScreenshotScroll).
             languageMenuIsPresented = true
         }
     }
@@ -458,6 +467,16 @@ struct MinikActivityHubView: View {
                 onExit: returnToHub
             )
                 .id(launchID)
+        case .letterBridge(let language, let launchID):
+            LetterBridgeView(
+                language: language,
+                onAttempt: recordLetterBridgeAttempt,
+                onExit: returnToHub
+            )
+                .id(launchID)
+        case .toyStore(let launchID):
+            ToyStoreView(learnsHebrew: toyStoreLearnsHebrew, onAnswer: recordToyStoreAnswer, onExit: returnToHub)
+                .id(launchID)
         case .pingPong(let launchID):
             MathPingPongChooser(
                 commerce: commerceController,
@@ -519,7 +538,7 @@ struct MinikActivityHubView: View {
     private var practiceIsOnScreen: Bool {
         guard scenePhase == .active else { return false }
         switch route {
-        case .language, .math, .ticTacToe, .pingPong: return true
+        case .language, .math, .ticTacToe, .letterBridge, .toyStore, .pingPong: return true
         case .parentArea, .progress, .records, .recordsLeaderboard, .mathDaily, .mathLearningProgress, .none:
             return false
         }
@@ -637,13 +656,32 @@ struct MinikActivityHubView: View {
 
     private func launchLanguageActivity(_ activity: LanguageActivityKind) {
         guard activitiesAreUnlocked() else { return }
+        // A game whose flag is off in this product opens nothing (ActivityCatalog.isLanguageActivity).
+        guard ActivityCatalog.isLanguageActivity(activity, availableIn: configuration) else { return }
+        // Android's gameIsShown guard: a second tap while a new game opens does not open it again.
+        guard !newPlusGameIsOpen else { return }
         languageActivitySessionID = ActivitySessionID()
         try? wordRewardService.beginSession(languageActivitySessionID, product: configuration.variant)
         languageWordBonusRun = wordRewardService.cleanWordRun
-        if activity == .ticTacToe {
+        switch activity {
+        case .ticTacToe:
             route = .ticTacToe(UUID())
-        } else {
+        case .letterBridge:
+            // English Only always plays the English words (Android englishOnly).
+            route = .letterBridge(configuration.fixedLearnedLanguage ?? selectedLanguage, UUID())
+        case .toyStore:
+            // The store's screen follows the interface language; what it says follows the learned
+            // language (toyStoreLearnsHebrew, Android f885564).
+            route = .toyStore(UUID())
+        default:
             route = .language(activity, selectedLanguage, UUID())
+        }
+    }
+
+    private var newPlusGameIsOpen: Bool {
+        switch route {
+        case .letterBridge, .toyStore: return true
+        default: return false
         }
     }
 
@@ -1502,7 +1540,31 @@ struct MinikActivityHubView: View {
                 onCompletedRound: { recordLanguageAdOpportunity(.languageTicTacToe) },
                 onExit: returnToHub
             )
+        case .letterBridge, .toyStore:
+            // Defensive destination for direct callers. Normal hub routing uses Route.letterBridge
+            // and Route.toyStore, and only when the product's flag is on.
+            if !ActivityCatalog.isLanguageActivity(activity, availableIn: configuration) {
+                unavailableActivityView(title: activity.title)
+            } else if activity == .letterBridge {
+                LetterBridgeView(
+                    language: configuration.fixedLearnedLanguage ?? language,
+                    onAttempt: recordLetterBridgeAttempt,
+                    onExit: returnToHub
+                )
+            } else {
+                ToyStoreView(learnsHebrew: toyStoreLearnsHebrew, onAnswer: recordToyStoreAnswer, onExit: returnToHub)
+            }
+        case .rhymes, .opposites, .oddOneOut, .syllables:
+            // PLUS-MENU-WIRING: replaced by the games' views when their ports are merged in.
+            unavailableActivityView(title: activity.title)
         }
+    }
+
+    /// Android GameVoice.learnsHebrew: the Toy Store speaks Hebrew to a child who learns Hebrew
+    /// (never in Minik Plus English) and English to every other child (f885564).
+    private var toyStoreLearnsHebrew: Bool {
+        configuration.variant != .minikPlusEnglish
+            && (configuration.fixedLearnedLanguage ?? selectedLanguage) == .hebrew
     }
 
     @ViewBuilder
@@ -1676,7 +1738,8 @@ struct MinikActivityHubView: View {
         if configuration.contentDomain == .language {
             languageMenuIsPresented = true
             switch route {
-            case .language, .ticTacToe:
+            // Android checkRecordsBeforeClosing: Letter Bridge and the Toy Store run it on Close too.
+            case .language, .ticTacToe, .letterBridge, .toyStore:
                 submitLanguageRewardRecordCandidate()
             default:
                 break
@@ -2216,6 +2279,29 @@ struct MinikActivityHubView: View {
             occurredAt: occurredAt
         ) {
             _ = try? rewardService.process(reward, policy: .androidSoccerReference)
+        }
+        refreshLanguageRewardsAfterPlay()
+    }
+
+    /// A brick dropped on a slot, right or wrong: progress (language.letterBridge, as Android's
+    /// incDailyOutcome counts it) and, through the dispatcher's reward handler, points and streak.
+    /// No ad opportunity: Android's LetterBridgeFragment has none, and the Plus apps show no ads.
+    private func recordLetterBridgeAttempt(_ attempt: LetterBridgeAttempt) {
+        if let data = LetterBridgeProgressReporting.attemptData(for: attempt) {
+            recordLanguageAttempt(data, activity: .letterBridge)
+        }
+    }
+
+    /// Every Done and Pay in the Toy Store: +1 point and +1 streak when right, 0 and the streak
+    /// reset when wrong (Android scoreCorrect and scoreWrong). No ad opportunity, as on Android.
+    private func recordToyStoreAnswer(_ answer: ToyStoreAnswer) {
+        if let reward = ToyStoreRewardMapper.rewardEvent(
+            sourceEventID: UUID(),
+            product: configuration.variant,
+            answer: answer,
+            occurredAt: Date()
+        ) {
+            _ = try? rewardService.process(reward, policy: .androidToyStoreReference)
         }
         refreshLanguageRewardsAfterPlay()
     }

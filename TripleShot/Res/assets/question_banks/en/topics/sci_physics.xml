@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="SCIENCE" language="en">
+  <question id="sci_physics_001" level="1">
+    <prompt lang="en">What is the SI base unit of mass?</prompt>
+    <answer correct="false">Gram</answer>
+    <answer correct="true">Kilogram</answer>
+    <answer correct="false">Newton</answer>
+    <answer correct="false">Pound</answer>
+    <explanation lang="en">The kilogram (kg) is the SI base unit of mass. The newton is a unit of force, not of mass.</explanation>
+  </question>
+  <question id="sci_physics_002" level="1">
+    <prompt lang="en">How many meters are in one kilometer?</prompt>
+    <answer correct="false">100</answer>
+    <answer correct="false">10,000</answer>
+    <answer correct="false">10</answer>
+    <answer correct="true">1,000</answer>
+    <explanation lang="en">The prefix kilo- means one thousand, so one kilometer is 1,000 meters.</explanation>
+  </question>
+  <question id="sci_physics_003" level="1">
+    <prompt lang="en">What does the prefix milli- mean, as in millimeter?</prompt>
+    <answer correct="false">One million times</answer>
+    <answer correct="false">One hundredth</answer>
+    <answer correct="true">One thousandth</answer>
+    <answer correct="false">One thousand times</answer>
+    <explanation lang="en">Milli- means one thousandth: a millimeter is 0.001 m. Mega- means a million, and kilo- means a thousand.</explanation>
+  </question>
+  <question id="sci_physics_004" level="1">
+    <prompt lang="en">What is the SI unit of energy?</prompt>
+    <answer correct="false">Watt</answer>
+    <answer correct="false">Newton</answer>
+    <answer correct="true">Joule</answer>
+    <answer correct="false">Pascal</answer>
+    <explanation lang="en">The joule (J) measures energy and work. The watt measures power: one joule per second.</explanation>
+  </question>
+  <question id="sci_physics_005" level="1">
+    <prompt lang="en">Astronauts fly from the Earth to the Moon. What happens to their mass?</prompt>
+    <answer correct="false">It gets about six times smaller</answer>
+    <answer correct="false">It drops to zero</answer>
+    <answer correct="false">It doubles</answer>
+    <answer correct="true">It stays the same</answer>
+    <explanation lang="en">Mass is the amount of matter and does not depend on place. Weight, the pull of gravity, is about six times smaller on the Moon.</explanation>
+  </question>
+  <question id="sci_physics_006" level="1">
+    <prompt lang="en">A book slides across a table and slows down. Which force slows it?</prompt>
+    <answer correct="false">Gravity</answer>
+    <answer correct="false">Magnetism</answer>
+    <answer correct="false">Buoyancy</answer>
+    <answer correct="true">Friction</answer>
+    <explanation lang="en">Friction between the book and the table acts against the motion and turns the book's kinetic energy into heat.</explanation>
+  </question>
+  <question id="sci_physics_007" level="1">
+    <prompt lang="en">Which unit measures electric current?</prompt>
+    <answer correct="true">Ampere</answer>
+    <answer correct="false">Volt</answer>
+    <answer correct="false">Ohm</answer>
+    <answer correct="false">Watt</answer>
+    <explanation lang="en">Current is measured in amperes (A): one ampere is one coulomb of charge passing a point each second.</explanation>
+  </question>
+  <question id="sci_physics_008" level="1">
+    <prompt lang="en">Which unit measures electrical resistance?</prompt>
+    <answer correct="true">Ohm</answer>
+    <answer correct="false">Ampere</answer>
+    <answer correct="false">Tesla</answer>
+    <answer correct="false">Joule</answer>
+    <explanation lang="en">Resistance is measured in ohms (Ω). A 1 Ω resistance lets 1 A flow through it when 1 V is applied.</explanation>
+  </question>
+  <question id="sci_physics_009" level="1">
+    <prompt lang="en">Can sound travel through empty space?</prompt>
+    <answer correct="false">Yes, and faster than it does in air</answer>
+    <answer correct="true">No, it needs a material to travel in</answer>
+    <answer correct="false">Yes, but only the high-pitched sounds</answer>
+    <answer correct="false">Only when the sound is very loud</answer>
+    <explanation lang="en">Sound is a vibration of matter, so it cannot cross a vacuum. In space, voices are carried by radio waves instead.</explanation>
+  </question>
+  <question id="sci_physics_010" level="1">
+    <prompt lang="en">At what temperature does pure water freeze at normal air pressure?</prompt>
+    <answer correct="true">0 °C</answer>
+    <answer correct="false">4 °C</answer>
+    <answer correct="false">100 °C</answer>
+    <answer correct="false">32 °C</answer>
+    <explanation lang="en">Pure water freezes at 0 °C (32 °F) and boils at 100 °C at sea-level air pressure.</explanation>
+  </question>
+  <question id="sci_physics_011" level="1">
+    <prompt lang="en">What does a glass prism do to white light?</prompt>
+    <answer correct="true">Splits it into colors</answer>
+    <answer correct="false">Turns it into heat</answer>
+    <answer correct="false">Makes it brighter</answer>
+    <answer correct="false">Absorbs all of it</answer>
+    <explanation lang="en">Each color bends by a slightly different angle in glass, so white light spreads into a spectrum, as in a rainbow.</explanation>
+  </question>
+  <question id="sci_physics_012" level="1">
+    <prompt lang="en">Which two magnet poles attract each other?</prompt>
+    <answer correct="false">North and north</answer>
+    <answer correct="false">South and south</answer>
+    <answer correct="false">Any two poles</answer>
+    <answer correct="true">North and south</answer>
+    <explanation lang="en">Opposite poles attract each other, and like poles repel each other.</explanation>
+  </question>
+  <question id="sci_physics_013" level="1">
+    <prompt lang="en">Which material conducts electricity best?</prompt>
+    <answer correct="false">Rubber</answer>
+    <answer correct="true">Copper</answer>
+    <answer correct="false">Glass</answer>
+    <answer correct="false">Dry wood</answer>
+    <explanation lang="en">Metals like copper have free electrons that move easily, which is why electric wires are made of copper.</explanation>
+  </question>
+  <question id="sci_physics_014" level="1">
+    <prompt lang="en">What is the tiny, heavy center of an atom called?</prompt>
+    <answer correct="false">Electron cloud</answer>
+    <answer correct="false">Molecule</answer>
+    <answer correct="true">Nucleus</answer>
+    <answer correct="false">Ion</answer>
+    <explanation lang="en">The nucleus holds the protons and neutrons, and almost all of the atom's mass.</explanation>
+  </question>
+  <question id="sci_physics_015" level="1">
+    <prompt lang="en">Which particle in the nucleus has no electric charge?</prompt>
+    <answer correct="false">Proton</answer>
+    <answer correct="false">Electron</answer>
+    <answer correct="false">Positron</answer>
+    <answer correct="true">Neutron</answer>
+    <explanation lang="en">The proton is positive, the electron is negative, and the neutron is neutral.</explanation>
+  </question>
+  <question id="sci_physics_016" level="1">
+    <prompt lang="en">Why can we see the Moon at night?</prompt>
+    <answer correct="false">It makes its own light</answer>
+    <answer correct="true">It reflects light from the Sun</answer>
+    <answer correct="false">It glows because it is hot</answer>
+    <answer correct="false">It reflects city lights</answer>
+    <explanation lang="en">The Moon gives off no visible light of its own. We see sunlight that bounces off its surface.</explanation>
+  </question>
+  <question id="sci_physics_017" level="1">
+    <prompt lang="en">Which quantity tells both how fast and in which direction something moves?</prompt>
+    <answer correct="false">Distance</answer>
+    <answer correct="false">Mass</answer>
+    <answer correct="true">Velocity</answer>
+    <answer correct="false">Time</answer>
+    <explanation lang="en">Velocity is a vector: it has a size, the speed, and a direction. Speed alone is a scalar.</explanation>
+  </question>
+  <question id="sci_physics_018" level="1">
+    <prompt lang="en">A car travels 100 km in 2 hours. What is its average speed?</prompt>
+    <answer correct="true">50 km/h</answer>
+    <answer correct="false">200 km/h</answer>
+    <answer correct="false">100 km/h</answer>
+    <answer correct="false">25 km/h</answer>
+    <explanation lang="en">Average speed is distance divided by time: 100 km ÷ 2 h = 50 km/h.</explanation>
+  </question>
+  <question id="sci_physics_019" level="1">
+    <prompt lang="en">Which unit measures power?</prompt>
+    <answer correct="false">Joule</answer>
+    <answer correct="true">Watt</answer>
+    <answer correct="false">Newton</answer>
+    <answer correct="false">Volt</answer>
+    <explanation lang="en">One watt is one joule per second. A 60 W bulb uses 60 joules of energy every second.</explanation>
+  </question>
+  <question id="sci_physics_020" level="1">
+    <prompt lang="en">Which unit measures frequency, the number of cycles per second?</prompt>
+    <answer correct="false">Decibel</answer>
+    <answer correct="false">Meter</answer>
+    <answer correct="true">Hertz</answer>
+    <answer correct="false">Newton</answer>
+    <explanation lang="en">One hertz (Hz) is one cycle per second. It is named after Heinrich Hertz, who first made radio waves in a lab.</explanation>
+  </question>
+  <question id="sci_physics_021" level="1">
+    <prompt lang="en">Which force keeps the Moon in orbit around the Earth?</prompt>
+    <answer correct="false">Magnetism</answer>
+    <answer correct="false">Air friction</answer>
+    <answer correct="true">Gravity</answer>
+    <answer correct="false">Sunlight pressure</answer>
+    <explanation lang="en">Earth's gravity keeps pulling the Moon toward it and bends its path into an orbit instead of a straight line.</explanation>
+  </question>
+  <question id="sci_physics_022" level="1">
+    <prompt lang="en">How does heat from the Sun reach the Earth through space?</prompt>
+    <answer correct="false">By conduction</answer>
+    <answer correct="true">By radiation</answer>
+    <answer correct="false">By convection</answer>
+    <answer correct="false">By sound waves</answer>
+    <explanation lang="en">Space is nearly empty, so heat cannot be conducted or carried by moving air. It arrives as electromagnetic radiation.</explanation>
+  </question>
+  <question id="sci_physics_023" level="1">
+    <prompt lang="en">Which state of matter keeps its own shape?</prompt>
+    <answer correct="true">Solid</answer>
+    <answer correct="false">Liquid</answer>
+    <answer correct="false">Gas</answer>
+    <answer correct="false">Plasma</answer>
+    <explanation lang="en">In a solid the particles are locked in place. A liquid takes the shape of its container, and a gas fills it.</explanation>
+  </question>
+  <question id="sci_physics_024" level="1">
+    <prompt lang="en">What happens to most materials when they are heated?</prompt>
+    <answer correct="true">They expand</answer>
+    <answer correct="false">They shrink</answer>
+    <answer correct="false">They get heavier</answer>
+    <answer correct="false">They lose mass</answer>
+    <explanation lang="en">Heat makes particles move faster and spread apart, so most materials expand. That is why bridges have gaps.</explanation>
+  </question>
+  <question id="sci_physics_025" level="1">
+    <prompt lang="en">What kind of energy does an object have because it is moving?</prompt>
+    <answer correct="false">Potential energy</answer>
+    <answer correct="false">Nuclear energy</answer>
+    <answer correct="false">Chemical energy</answer>
+    <answer correct="true">Kinetic energy</answer>
+    <explanation lang="en">Kinetic energy is the energy of motion. It grows with mass and with the square of speed.</explanation>
+  </question>
+  <question id="sci_physics_026" level="1">
+    <prompt lang="en">What energy does a book on a high shelf have because of its height?</prompt>
+    <answer correct="true">Gravitational potential energy</answer>
+    <answer correct="false">Kinetic energy</answer>
+    <answer correct="false">Thermal energy</answer>
+    <answer correct="false">Sound energy</answer>
+    <explanation lang="en">Gravitational potential energy is mgh: it grows with mass and height and turns into kinetic energy if the book falls.</explanation>
+  </question>
+  <question id="sci_physics_027" level="1">
+    <prompt lang="en">Who published the three laws of motion and the law of universal gravitation in 1687?</prompt>
+    <answer correct="false">Galileo Galilei</answer>
+    <answer correct="true">Isaac Newton</answer>
+    <answer correct="false">Albert Einstein</answer>
+    <answer correct="false">Johannes Kepler</answer>
+    <explanation lang="en">Newton set them out in his book Principia in 1687. The SI unit of force, the newton, is named after him.</explanation>
+  </question>
+  <question id="sci_physics_028" level="1">
+    <prompt lang="en">What is an echo?</prompt>
+    <answer correct="false">Sound that gets louder with distance</answer>
+    <answer correct="false">Sound that turns into light</answer>
+    <answer correct="true">Sound that bounces back off a surface</answer>
+    <answer correct="false">Sound that a soft wall absorbs</answer>
+    <explanation lang="en">An echo is reflected sound. Bats and ship sonar use echoes to measure distance.</explanation>
+  </question>
+  <question id="sci_physics_029" level="1">
+    <prompt lang="en">Which unit is used to measure how loud a sound is?</prompt>
+    <answer correct="false">Hertz</answer>
+    <answer correct="false">Watt</answer>
+    <answer correct="true">Decibel</answer>
+    <answer correct="false">Kelvin</answer>
+    <explanation lang="en">Loudness is measured in decibels (dB). It is a log scale: every 10 dB means ten times the sound intensity.</explanation>
+  </question>
+  <question id="sci_physics_030" level="1">
+    <prompt lang="en">With no air, a heavy ball and a light ball are dropped together. Which lands first?</prompt>
+    <answer correct="false">The heavy ball</answer>
+    <answer correct="true">They land at the same time</answer>
+    <answer correct="false">The light ball</answer>
+    <answer correct="false">It depends on their size</answer>
+    <explanation lang="en">Without air resistance every object falls with the same acceleration g. An astronaut showed it on the Moon with a hammer and a feather.</explanation>
+  </question>
+  <question id="sci_physics_031" level="1">
+    <prompt lang="en">What do we call a material that hardly lets electric current pass through it?</prompt>
+    <answer correct="false">Conductor</answer>
+    <answer correct="false">Magnet</answer>
+    <answer correct="true">Insulator</answer>
+    <answer correct="false">Battery</answer>
+    <explanation lang="en">Insulators such as rubber and plastic have almost no free charges. They coat electric wires to keep us safe.</explanation>
+  </question>
+  <question id="sci_physics_032" level="1">
+    <prompt lang="en">Which simple machine is a seesaw?</prompt>
+    <answer correct="false">Pulley</answer>
+    <answer correct="true">Lever</answer>
+    <answer correct="false">Wedge</answer>
+    <answer correct="false">Screw</answer>
+    <explanation lang="en">A lever is a rigid bar that turns on a pivot. A lighter person sitting farther from the pivot can balance a heavier one.</explanation>
+  </question>
+  <question id="sci_physics_033" level="1">
+    <prompt lang="en">How many seconds are in one hour?</prompt>
+    <answer correct="false">60</answer>
+    <answer correct="false">360</answer>
+    <answer correct="false">600</answer>
+    <answer correct="true">3,600</answer>
+    <explanation lang="en">An hour has 60 minutes of 60 seconds each: 60 × 60 = 3,600 seconds.</explanation>
+  </question>
+  <question id="sci_physics_034" level="1">
+    <prompt lang="en">Which way does the north end of a compass needle point?</prompt>
+    <answer correct="false">Toward wherever the Sun is</answer>
+    <answer correct="false">Straight down into the ground</answer>
+    <answer correct="true">Roughly toward the North Pole</answer>
+    <answer correct="false">Always toward the east</answer>
+    <explanation lang="en">The Earth acts like a giant magnet. The needle lines up with its field and points near the geographic North Pole.</explanation>
+  </question>
+  <question id="sci_physics_035" level="1">
+    <prompt lang="en">A red apple looks red in white light. Why?</prompt>
+    <answer correct="false">It absorbs only red light</answer>
+    <answer correct="true">It reflects mostly red light</answer>
+    <answer correct="false">It makes red light itself</answer>
+    <answer correct="false">It turns all light red</answer>
+    <explanation lang="en">The apple absorbs most of the other colors and reflects mostly red light, which reaches our eyes.</explanation>
+  </question>
+  <question id="sci_physics_036" level="1">
+    <prompt lang="en">A battery is labeled 1.5 V. What does this number measure?</prompt>
+    <answer correct="true">Voltage</answer>
+    <answer correct="false">Current</answer>
+    <answer correct="false">Resistance</answer>
+    <answer correct="false">Power</answer>
+    <explanation lang="en">V stands for volt, the unit of voltage: the energy the battery gives each coulomb of charge, here 1.5 J per C.</explanation>
+  </question>
+  <question id="sci_physics_037" level="1">
+    <prompt lang="en">Why does an object standing in sunlight cast a shadow?</prompt>
+    <answer correct="false">Light bends around the edges of objects</answer>
+    <answer correct="false">The object pulls the light into itself</answer>
+    <answer correct="true">Light travels in straight lines</answer>
+    <answer correct="false">The air behind the object gets darker</answer>
+    <explanation lang="en">Light travels in straight lines, so an opaque object blocks it and leaves a dark area behind itself.</explanation>
+  </question>
+  <question id="sci_physics_038" level="1">
+    <prompt lang="en">Why do we see lightning before we hear its thunder?</prompt>
+    <answer correct="false">Thunder is made a few seconds later</answer>
+    <answer correct="false">Sound slows down a lot in the rain</answer>
+    <answer correct="false">Our eyes react faster than our ears</answer>
+    <answer correct="true">Light travels much faster than sound</answer>
+    <explanation lang="en">Both happen at once, but the light arrives almost instantly, while sound in air travels only about 343 m/s.</explanation>
+  </question>
+  <question id="sci_physics_039" level="1">
+    <prompt lang="en">What is the lowest possible temperature called?</prompt>
+    <answer correct="false">Freezing point</answer>
+    <answer correct="true">Absolute zero</answer>
+    <answer correct="false">Dew point</answer>
+    <answer correct="false">Triple point</answer>
+    <explanation lang="en">Absolute zero is 0 K, about −273 °C. At this point particles have the lowest possible energy.</explanation>
+  </question>
+  <question id="sci_physics_040" level="1">
+    <prompt lang="en">What does a photovoltaic solar panel turn sunlight into?</prompt>
+    <answer correct="false">Sound</answer>
+    <answer correct="false">Magnetism</answer>
+    <answer correct="false">Liquid fuel</answer>
+    <answer correct="true">Electricity</answer>
+    <explanation lang="en">Light knocks electrons loose in the panel's silicon cells, and this produces an electric current.</explanation>
+  </question>
+  <question id="sci_physics_041" level="2">
+    <prompt lang="en">What is 27 °C in kelvin?</prompt>
+    <answer correct="false">27 K</answer>
+    <answer correct="true">300 K</answer>
+    <answer correct="false">246 K</answer>
+    <answer correct="false">327 K</answer>
+    <explanation lang="en">To convert Celsius to kelvin, add about 273: 27 + 273 = 300 K.</explanation>
+  </question>
+  <question id="sci_physics_042" level="2">
+    <prompt lang="en">What is the acceleration of a freely falling object near Earth's surface?</prompt>
+    <answer correct="false">About 1 m/s²</answer>
+    <answer correct="false">About 98 m/s²</answer>
+    <answer correct="false">About 3 m/s²</answer>
+    <answer correct="true">About 9.8 m/s²</answer>
+    <explanation lang="en">Ignoring air, a falling object gains about 9.8 m/s of speed every second. This value is called g.</explanation>
+  </question>
+  <question id="sci_physics_043" level="2">
+    <prompt lang="en">Which of these quantities is a vector?</prompt>
+    <answer correct="false">Mass</answer>
+    <answer correct="true">Force</answer>
+    <answer correct="false">Temperature</answer>
+    <answer correct="false">Energy</answer>
+    <explanation lang="en">A force has both a size and a direction. Mass, temperature and energy have only a size, so they are scalars.</explanation>
+  </question>
+  <question id="sci_physics_044" level="2">
+    <prompt lang="en">Using g = 9.8 m/s², what is the weight of a 60 kg person?</prompt>
+    <answer correct="false">60 N</answer>
+    <answer correct="false">6 N</answer>
+    <answer correct="true">588 N</answer>
+    <answer correct="false">5,880 N</answer>
+    <explanation lang="en">Weight is mass times g: 60 kg × 9.8 m/s² = 588 N. The kilogram measures mass, not weight.</explanation>
+  </question>
+  <question id="sci_physics_045" level="2">
+    <prompt lang="en">A puck slides on ice with no friction and no net force. What does it do?</prompt>
+    <answer correct="false">Slows down gradually and stops</answer>
+    <answer correct="true">Keeps moving at a constant velocity</answer>
+    <answer correct="false">Speeds up a little every second</answer>
+    <answer correct="false">Starts moving in a circle</answer>
+    <explanation lang="en">Newton's first law: with no net force, an object keeps its velocity, the same speed in a straight line.</explanation>
+  </question>
+  <question id="sci_physics_046" level="2">
+    <prompt lang="en">You push on a wall with a force of 50 N. What does the wall do?</prompt>
+    <answer correct="false">Pushes back with less force</answer>
+    <answer correct="false">Exerts no force, since it is still</answer>
+    <answer correct="false">Pulls you toward it</answer>
+    <answer correct="true">Pushes back on you with 50 N</answer>
+    <explanation lang="en">Newton's third law: forces come in pairs, equal in size and opposite in direction, acting on different objects.</explanation>
+  </question>
+  <question id="sci_physics_047" level="2">
+    <prompt lang="en">What net force gives a 2 kg cart an acceleration of 3 m/s²?</prompt>
+    <answer correct="true">6 N</answer>
+    <answer correct="false">1.5 N</answer>
+    <answer correct="false">5 N</answer>
+    <answer correct="false">0.67 N</answer>
+    <explanation lang="en">Newton's second law: F = ma = 2 kg × 3 m/s² = 6 N.</explanation>
+  </question>
+  <question id="sci_physics_048" level="2">
+    <prompt lang="en">What is the approximate density of liquid water?</prompt>
+    <answer correct="false">1 kg/m³</answer>
+    <answer correct="false">100 kg/m³</answer>
+    <answer correct="false">10,000 kg/m³</answer>
+    <answer correct="true">1,000 kg/m³</answer>
+    <explanation lang="en">Water's density is about 1,000 kg/m³, or 1 g/cm³: one liter of water has a mass of about 1 kg.</explanation>
+  </question>
+  <question id="sci_physics_049" level="2">
+    <prompt lang="en">Why does a huge steel ship float?</prompt>
+    <answer correct="false">Steel is less dense than seawater</answer>
+    <answer correct="false">Its engines keep pushing it upward</answer>
+    <answer correct="true">Its hull pushes aside its weight in water</answer>
+    <answer correct="false">Air above the sea holds it up</answer>
+    <explanation lang="en">The hollow hull displaces a large volume of water, and the buoyant force equals the weight of that water (Archimedes).</explanation>
+  </question>
+  <question id="sci_physics_050" level="2">
+    <prompt lang="en">Why is the clear daytime sky blue?</prompt>
+    <answer correct="true">Air scatters blue light more than red</answer>
+    <answer correct="false">The sky reflects the color of the oceans</answer>
+    <answer correct="false">Air molecules are colored blue</answer>
+    <answer correct="false">The Sun gives off mostly blue light</answer>
+    <explanation lang="en">Air molecules scatter short wavelengths, like blue, much more strongly than long ones like red (Rayleigh scattering).</explanation>
+  </question>
+  <question id="sci_physics_051" level="2">
+    <prompt lang="en">About how long does sunlight take to reach the Earth?</prompt>
+    <answer correct="false">About 8 seconds</answer>
+    <answer correct="true">About 8 minutes</answer>
+    <answer correct="false">About 8 hours</answer>
+    <answer correct="false">About 8 days</answer>
+    <explanation lang="en">The Sun is about 150 million km away. At about 300,000 km/s, light needs about 500 s, a bit over 8 minutes.</explanation>
+  </question>
+  <question id="sci_physics_052" level="2">
+    <prompt lang="en">Why does ice float on liquid water?</prompt>
+    <answer correct="false">Frozen water has no weight</answer>
+    <answer correct="true">Ice is less dense than liquid water</answer>
+    <answer correct="false">Cold objects always float</answer>
+    <answer correct="false">Water pushes up only on solid things</answer>
+    <explanation lang="en">When water freezes, its molecules form an open crystal, so ice takes about 9% more space and is less dense.</explanation>
+  </question>
+  <question id="sci_physics_053" level="2">
+    <prompt lang="en">Two bulbs are connected in series. One burns out. What happens to the other?</prompt>
+    <answer correct="true">It goes out too</answer>
+    <answer correct="false">It gets brighter</answer>
+    <answer correct="false">It keeps shining as before</answer>
+    <answer correct="false">It starts to flicker</answer>
+    <explanation lang="en">In series there is only one path for the current. A broken bulb opens the circuit, so no current flows anywhere.</explanation>
+  </question>
+  <question id="sci_physics_054" level="2">
+    <prompt lang="en">What kind of current do ordinary wall outlets at home supply?</prompt>
+    <answer correct="false">Direct current (DC)</answer>
+    <answer correct="false">Static charge</answer>
+    <answer correct="false">Pulsed DC from a battery</answer>
+    <answer correct="true">Alternating current (AC)</answer>
+    <explanation lang="en">Mains electricity changes direction many times a second: 50 Hz in Israel and Europe, 60 Hz in the US.</explanation>
+  </question>
+  <question id="sci_physics_055" level="2">
+    <prompt lang="en">A 12 V battery is connected to a 4 Ω resistor. What current flows?</prompt>
+    <answer correct="false">48 A</answer>
+    <answer correct="true">3 A</answer>
+    <answer correct="false">0.33 A</answer>
+    <answer correct="false">16 A</answer>
+    <explanation lang="en">Ohm's law: I = V / R = 12 V ÷ 4 Ω = 3 A.</explanation>
+  </question>
+  <question id="sci_physics_056" level="2">
+    <prompt lang="en">A device on 230 V draws a current of 2 A. What is its power?</prompt>
+    <answer correct="true">460 W</answer>
+    <answer correct="false">115 W</answer>
+    <answer correct="false">232 W</answer>
+    <answer correct="false">920 W</answer>
+    <explanation lang="en">Electric power is voltage times current: P = VI = 230 V × 2 A = 460 W.</explanation>
+  </question>
+  <question id="sci_physics_057" level="2">
+    <prompt lang="en">A metal spoon in hot tea gets hot at the handle. How does the heat travel?</prompt>
+    <answer correct="false">Convection</answer>
+    <answer correct="false">Radiation</answer>
+    <answer correct="false">Evaporation</answer>
+    <answer correct="true">Conduction</answer>
+    <explanation lang="en">In conduction, heat passes through a solid as fast-moving particles and free electrons bump into their neighbors.</explanation>
+  </question>
+  <question id="sci_physics_058" level="2">
+    <prompt lang="en">Which property of a sound wave mostly sets its pitch, how high or low it sounds?</prompt>
+    <answer correct="false">Amplitude</answer>
+    <answer correct="true">Frequency</answer>
+    <answer correct="false">Speed</answer>
+    <answer correct="false">Duration</answer>
+    <explanation lang="en">A higher frequency means a higher pitch. Amplitude sets the loudness, not the pitch.</explanation>
+  </question>
+  <question id="sci_physics_059" level="2">
+    <prompt lang="en">A wave has a frequency of 2 Hz and a wavelength of 3 m. What is its speed?</prompt>
+    <answer correct="false">1.5 m/s</answer>
+    <answer correct="false">5 m/s</answer>
+    <answer correct="true">6 m/s</answer>
+    <answer correct="false">0.67 m/s</answer>
+    <explanation lang="en">Wave speed is frequency times wavelength: v = fλ = 2 Hz × 3 m = 6 m/s.</explanation>
+  </question>
+  <question id="sci_physics_060" level="2">
+    <prompt lang="en">Which color of visible light has the longest wavelength?</prompt>
+    <answer correct="true">Red</answer>
+    <answer correct="false">Green</answer>
+    <answer correct="false">Blue</answer>
+    <answer correct="false">Violet</answer>
+    <explanation lang="en">Visible light runs from violet, about 400 nm, to red, about 700 nm. Red has the longest wavelength and lowest frequency.</explanation>
+  </question>
+  <question id="sci_physics_061" level="2">
+    <prompt lang="en">What does a magnifying glass, a convex lens, do to parallel rays of light?</prompt>
+    <answer correct="false">Spreads them apart</answer>
+    <answer correct="true">Brings them together at a focus</answer>
+    <answer correct="false">Reflects them back</answer>
+    <answer correct="false">Leaves them unchanged</answer>
+    <explanation lang="en">A convex lens bends parallel rays toward each other so they meet at the focal point. That is how it focuses sunlight.</explanation>
+  </question>
+  <question id="sci_physics_062" level="2">
+    <prompt lang="en">A light ray hits a flat mirror at 30° from the normal. At what angle does it reflect?</prompt>
+    <answer correct="false">60° from the normal</answer>
+    <answer correct="false">15° from the normal</answer>
+    <answer correct="true">30° from the normal</answer>
+    <answer correct="false">90° from the normal</answer>
+    <explanation lang="en">The law of reflection: the angle of reflection equals the angle of incidence, both measured from the normal.</explanation>
+  </question>
+  <question id="sci_physics_063" level="2">
+    <prompt lang="en">Which body is mainly responsible for the ocean tides on Earth?</prompt>
+    <answer correct="false">The Sun</answer>
+    <answer correct="false">Jupiter</answer>
+    <answer correct="true">The Moon</answer>
+    <answer correct="false">Earth's core</answer>
+    <explanation lang="en">The Moon pulls harder on Earth's near side than on its far side, raising two bulges of water. The Sun adds a smaller effect.</explanation>
+  </question>
+  <question id="sci_physics_064" level="2">
+    <prompt lang="en">A force of 100 N presses evenly on an area of 2 m². What is the pressure?</prompt>
+    <answer correct="false">200 Pa</answer>
+    <answer correct="false">102 Pa</answer>
+    <answer correct="false">0.02 Pa</answer>
+    <answer correct="true">50 Pa</answer>
+    <explanation lang="en">Pressure is force divided by area: P = F / A = 100 N ÷ 2 m² = 50 Pa.</explanation>
+  </question>
+  <question id="sci_physics_065" level="2">
+    <prompt lang="en">Why does a sharp knife cut better than a blunt one?</prompt>
+    <answer correct="false">It is made of a harder metal</answer>
+    <answer correct="true">Its thin edge gives higher pressure</answer>
+    <answer correct="false">It is heavier at the tip</answer>
+    <answer correct="false">Its blade slides with much less friction</answer>
+    <explanation lang="en">The same force on a much smaller area gives a much higher pressure, since P = F / A.</explanation>
+  </question>
+  <question id="sci_physics_066" level="2">
+    <prompt lang="en">If a car's speed doubles, what happens to its kinetic energy?</prompt>
+    <answer correct="true">It becomes four times larger</answer>
+    <answer correct="false">It doubles</answer>
+    <answer correct="false">It stays the same</answer>
+    <answer correct="false">It becomes eight times larger</answer>
+    <explanation lang="en">Kinetic energy is ½mv², so it grows with the square of speed: 2² = 4. That is why braking distance grows so fast.</explanation>
+  </question>
+  <question id="sci_physics_067" level="2">
+    <prompt lang="en">A 10 N force pushes a box 5 m in the direction of the force. How much work is done?</prompt>
+    <answer correct="false">2 J</answer>
+    <answer correct="false">15 J</answer>
+    <answer correct="false">0.5 J</answer>
+    <answer correct="true">50 J</answer>
+    <explanation lang="en">Work is force times the distance along the force: W = Fd = 10 N × 5 m = 50 J.</explanation>
+  </question>
+  <question id="sci_physics_068" level="2">
+    <prompt lang="en">Two balloons both carry a negative charge. What happens when they are brought close?</prompt>
+    <answer correct="false">They attract each other</answer>
+    <answer correct="true">They repel each other</answer>
+    <answer correct="false">Nothing happens</answer>
+    <answer correct="false">They lose their charge</answer>
+    <explanation lang="en">Like charges repel and opposite charges attract. The force grows quickly as the balloons get closer.</explanation>
+  </question>
+  <question id="sci_physics_069" level="2">
+    <prompt lang="en">Which particles actually move through a copper wire to carry an electric current?</prompt>
+    <answer correct="false">Protons</answer>
+    <answer correct="false">Neutrons</answer>
+    <answer correct="false">Copper atoms</answer>
+    <answer correct="true">Electrons</answer>
+    <explanation lang="en">In metals the outer electrons are free to move. The protons stay in the nuclei of the atoms, which are fixed in place.</explanation>
+  </question>
+  <question id="sci_physics_070" level="2">
+    <prompt lang="en">A wire coil is wrapped around an iron nail. What will make it act as a magnet?</prompt>
+    <answer correct="true">Passing a current through the coil</answer>
+    <answer correct="false">Heating the nail in a flame</answer>
+    <answer correct="false">Dipping the whole wire in salt water</answer>
+    <answer correct="false">Painting the nail black</answer>
+    <explanation lang="en">A current in the coil makes a magnetic field, and the iron core makes it much stronger. Switch off the current and it mostly fades.</explanation>
+  </question>
+  <question id="sci_physics_071" level="2">
+    <prompt lang="en">You see lightning and hear the thunder 3 seconds later. About how far away was it?</prompt>
+    <answer correct="false">About 100 m</answer>
+    <answer correct="false">About 3 km</answer>
+    <answer correct="false">About 10 km</answer>
+    <answer correct="true">About 1 km</answer>
+    <explanation lang="en">Sound travels about 343 m/s in air, so in 3 s it covers about 1,030 m, roughly 1 km. The light arrives almost at once.</explanation>
+  </question>
+  <question id="sci_physics_072" level="2">
+    <prompt lang="en">Which of these electromagnetic waves has the highest frequency?</prompt>
+    <answer correct="false">Radio waves</answer>
+    <answer correct="false">Visible light</answer>
+    <answer correct="false">Microwaves</answer>
+    <answer correct="true">Gamma rays</answer>
+    <explanation lang="en">From low to high frequency: radio, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays.</explanation>
+  </question>
+  <question id="sci_physics_073" level="2">
+    <prompt lang="en">What mainly sets the period of a simple pendulum?</prompt>
+    <answer correct="false">The mass of the bob</answer>
+    <answer correct="true">The length of the string</answer>
+    <answer correct="false">How hard it is pushed</answer>
+    <answer correct="false">What the string is made of</answer>
+    <explanation lang="en">For small swings, T = 2π√(L/g): the period depends on length and gravity, not on the mass or the size of the swing.</explanation>
+  </question>
+  <question id="sci_physics_074" level="2">
+    <prompt lang="en">What is it called when a solid turns straight into a gas, as dry ice does?</prompt>
+    <answer correct="true">Sublimation</answer>
+    <answer correct="false">Evaporation</answer>
+    <answer correct="false">Condensation</answer>
+    <answer correct="false">Melting</answer>
+    <explanation lang="en">Sublimation skips the liquid phase. Dry ice, solid carbon dioxide, sublimates at about −78 °C.</explanation>
+  </question>
+  <question id="sci_physics_075" level="2">
+    <prompt lang="en">Who discovered four large moons of Jupiter with a telescope in 1610?</prompt>
+    <answer correct="true">Galileo Galilei</answer>
+    <answer correct="false">Isaac Newton</answer>
+    <answer correct="false">Nicolaus Copernicus</answer>
+    <answer correct="false">Tycho Brahe</answer>
+    <explanation lang="en">Galileo's discovery showed that not everything orbits the Earth, which supported the Sun-centered model.</explanation>
+  </question>
+  <question id="sci_physics_076" level="2">
+    <prompt lang="en">Why does a straw look broken where it enters a glass of water?</prompt>
+    <answer correct="false">The water bends the straw</answer>
+    <answer correct="false">Light reflects off the glass</answer>
+    <answer correct="false">Our eyes lose focus near water</answer>
+    <answer correct="true">Light changes direction as it leaves water</answer>
+    <explanation lang="en">This is refraction: light changes speed and direction as it passes from water into air, so the part in the water seems shifted.</explanation>
+  </question>
+  <question id="sci_physics_077" level="2">
+    <prompt lang="en">What is the momentum of a 2 kg ball moving at 3 m/s?</prompt>
+    <answer correct="true">6 kg·m/s</answer>
+    <answer correct="false">1.5 kg·m/s</answer>
+    <answer correct="false">9 kg·m/s</answer>
+    <answer correct="false">5 kg·m/s</answer>
+    <explanation lang="en">Momentum is mass times velocity: p = mv = 2 kg × 3 m/s = 6 kg·m/s. Like velocity, it is a vector.</explanation>
+  </question>
+  <question id="sci_physics_078" level="2">
+    <prompt lang="en">What do two isotopes of the same element differ in?</prompt>
+    <answer correct="false">The number of protons</answer>
+    <answer correct="false">The number of electrons</answer>
+    <answer correct="false">The chemical symbol</answer>
+    <answer correct="true">The number of neutrons</answer>
+    <explanation lang="en">Isotopes have the same number of protons, so they are the same element, but different numbers of neutrons, like carbon-12 and carbon-14.</explanation>
+  </question>
+  <question id="sci_physics_079" level="2">
+    <prompt lang="en">Who discovered polonium and radium and won Nobel Prizes in both physics and chemistry?</prompt>
+    <answer correct="false">Lise Meitner</answer>
+    <answer correct="true">Marie Curie</answer>
+    <answer correct="false">Rosalind Franklin</answer>
+    <answer correct="false">Chien-Shiung Wu</answer>
+    <explanation lang="en">Marie Curie shared the 1903 physics prize for research on radioactivity and won the 1911 chemistry prize alone.</explanation>
+  </question>
+  <question id="sci_physics_080" level="2">
+    <prompt lang="en">Why does a heater placed near the floor warm the whole room?</prompt>
+    <answer correct="false">Heat sinks down toward the floor</answer>
+    <answer correct="false">Cold air rises up to the ceiling</answer>
+    <answer correct="true">Warm air rises and cool air sinks</answer>
+    <answer correct="false">The walls reflect all of the heat</answer>
+    <explanation lang="en">This is convection: warm air is less dense, so it rises, cooler air sinks to take its place, and a current circulates.</explanation>
+  </question>
+  <question id="sci_physics_081" level="3">
+    <prompt lang="en">A ball rolls off a table. Ignoring air, what happens to its horizontal speed as it falls?</prompt>
+    <answer correct="false">It slowly decreases</answer>
+    <answer correct="true">It stays the same all the way down</answer>
+    <answer correct="false">It grows by 9.8 m/s each second</answer>
+    <answer correct="false">It drops to zero right away</answer>
+    <explanation lang="en">Gravity acts only vertically, so there is no horizontal force. The horizontal velocity stays constant while the vertical one grows.</explanation>
+  </question>
+  <question id="sci_physics_082" level="3">
+    <prompt lang="en">A ball is thrown straight up. At its highest point, what are its velocity and acceleration?</prompt>
+    <answer correct="false">Both are zero</answer>
+    <answer correct="false">Velocity g, acceleration zero</answer>
+    <answer correct="true">Velocity zero, acceleration g downward</answer>
+    <answer correct="false">Velocity zero, acceleration g upward</answer>
+    <explanation lang="en">For an instant the ball stops, but gravity still pulls on it, so its acceleration is g, about 9.8 m/s² downward.</explanation>
+  </question>
+  <question id="sci_physics_083" level="3">
+    <prompt lang="en">A stone is dropped from rest. Using g = 9.8 m/s² and no air, how far does it fall in 2 s?</prompt>
+    <answer correct="false">9.8 m</answer>
+    <answer correct="true">19.6 m</answer>
+    <answer correct="false">39.2 m</answer>
+    <answer correct="false">4.9 m</answer>
+    <explanation lang="en">The distance fallen from rest is d = ½gt² = ½ × 9.8 × 2² = 19.6 m.</explanation>
+  </question>
+  <question id="sci_physics_084" level="3">
+    <prompt lang="en">How does an airbag reduce the force on passengers in a crash?</prompt>
+    <answer correct="false">It reduces their change in momentum</answer>
+    <answer correct="false">It adds mass to them</answer>
+    <answer correct="true">It makes the stop last longer</answer>
+    <answer correct="false">It bounces them back</answer>
+    <explanation lang="en">The change in momentum is fixed, and impulse is F·Δt. Stretching the stopping time makes the average force much smaller.</explanation>
+  </question>
+  <question id="sci_physics_085" level="3">
+    <prompt lang="en">A 10 N force acts on a cart for 0.5 s. By how much does the cart's momentum change?</prompt>
+    <answer correct="true">5 kg·m/s</answer>
+    <answer correct="false">20 kg·m/s</answer>
+    <answer correct="false">10.5 kg·m/s</answer>
+    <answer correct="false">0.05 kg·m/s</answer>
+    <explanation lang="en">Impulse equals the change in momentum: J = FΔt = 10 N × 0.5 s = 5 N·s, which is 5 kg·m/s.</explanation>
+  </question>
+  <question id="sci_physics_086" level="3">
+    <prompt lang="en">What is conserved in a perfectly elastic collision?</prompt>
+    <answer correct="false">Only momentum</answer>
+    <answer correct="true">Both momentum and kinetic energy</answer>
+    <answer correct="false">Only kinetic energy</answer>
+    <answer correct="false">Neither of them</answer>
+    <explanation lang="en">Momentum is conserved in every collision. In an elastic one, the total kinetic energy is also the same before and after.</explanation>
+  </question>
+  <question id="sci_physics_087" level="3">
+    <prompt lang="en">A 2 kg cart at 3 m/s hits a 1 kg cart at rest, and they stick together. What is their speed?</prompt>
+    <answer correct="false">3 m/s</answer>
+    <answer correct="false">1 m/s</answer>
+    <answer correct="true">2 m/s</answer>
+    <answer correct="false">1.5 m/s</answer>
+    <explanation lang="en">Momentum is conserved: 2 × 3 = 6 kg·m/s, now shared by 3 kg, so v = 6 ÷ 3 = 2 m/s. Some kinetic energy is lost.</explanation>
+  </question>
+  <question id="sci_physics_088" level="3">
+    <prompt lang="en">A crane lifts 50 kg by 2 m in 2 s at steady speed. With g = 9.8 m/s², what is its power?</prompt>
+    <answer correct="false">50 W</answer>
+    <answer correct="true">490 W</answer>
+    <answer correct="false">980 W</answer>
+    <answer correct="false">200 W</answer>
+    <explanation lang="en">Work = mgh = 50 × 9.8 × 2 = 980 J. Power is work per unit time: 980 J ÷ 2 s = 490 W.</explanation>
+  </question>
+  <question id="sci_physics_089" level="3">
+    <prompt lang="en">A 2 kW heater runs for 3 hours. How much energy does it use?</prompt>
+    <answer correct="false">0.67 kWh</answer>
+    <answer correct="false">5 kWh</answer>
+    <answer correct="true">6 kWh</answer>
+    <answer correct="false">1.5 kWh</answer>
+    <explanation lang="en">Energy is power times time: 2 kW × 3 h = 6 kWh. One kilowatt-hour is 3.6 million joules.</explanation>
+  </question>
+  <question id="sci_physics_090" level="3">
+    <prompt lang="en">A ball whirled on a string flies off when the string breaks. Seen from above, how does it move?</prompt>
+    <answer correct="true">In a straight line along the tangent</answer>
+    <answer correct="false">Straight outward, away from the center</answer>
+    <answer correct="false">Straight in toward the center</answer>
+    <answer correct="false">Around the same circle for a while</answer>
+    <explanation lang="en">Once the string stops pulling, no centripetal force acts, so by inertia the ball moves straight along the tangent.</explanation>
+  </question>
+  <question id="sci_physics_091" level="3">
+    <prompt lang="en">A car takes a curve of radius 50 m at 10 m/s. What is its centripetal acceleration?</prompt>
+    <answer correct="false">0.2 m/s²</answer>
+    <answer correct="true">2 m/s²</answer>
+    <answer correct="false">5 m/s²</answer>
+    <answer correct="false">500 m/s²</answer>
+    <explanation lang="en">Centripetal acceleration is a = v² / r = 10² ÷ 50 = 2 m/s², pointing toward the center of the curve.</explanation>
+  </question>
+  <question id="sci_physics_092" level="3">
+    <prompt lang="en">According to Kepler's second law, where does a planet move fastest in its orbit?</prompt>
+    <answer correct="false">Farthest from the Sun</answer>
+    <answer correct="false">Halfway around the orbit</answer>
+    <answer correct="true">Closest to the Sun</answer>
+    <answer correct="false">It always moves at the same speed</answer>
+    <explanation lang="en">The line from the Sun to the planet sweeps equal areas in equal times, so the planet speeds up when it is closer to the Sun.</explanation>
+  </question>
+  <question id="sci_physics_093" level="3">
+    <prompt lang="en">What happens to the gravitational force between two masses if their distance doubles?</prompt>
+    <answer correct="true">It becomes a quarter</answer>
+    <answer correct="false">It becomes half</answer>
+    <answer correct="false">It stays the same</answer>
+    <answer correct="false">It doubles</answer>
+    <explanation lang="en">Newton's law of gravity is an inverse-square law, F = Gm₁m₂/r². Doubling r divides the force by 2² = 4.</explanation>
+  </question>
+  <question id="sci_physics_094" level="3">
+    <prompt lang="en">In a hydraulic press, 10 N acts on a 1 cm² piston. What force does the 100 cm² piston give?</prompt>
+    <answer correct="false">10 N</answer>
+    <answer correct="true">1,000 N</answer>
+    <answer correct="false">100 N</answer>
+    <answer correct="false">0.1 N</answer>
+    <explanation lang="en">Pascal's principle: the pressure is the same throughout the fluid, so 100 times the area gives 100 times the force.</explanation>
+  </question>
+  <question id="sci_physics_095" level="3">
+    <prompt lang="en">You blow air between two hanging sheets of paper. What do they do?</prompt>
+    <answer correct="true">Move toward each other</answer>
+    <answer correct="false">Move apart from each other</answer>
+    <answer correct="false">Stay where they are</answer>
+    <answer correct="false">Start to spin around</answer>
+    <explanation lang="en">Bernoulli's principle: the fast air between them has lower pressure, so the still air outside pushes the sheets together.</explanation>
+  </question>
+  <question id="sci_physics_096" level="3">
+    <prompt lang="en">About how much does water pressure increase for every 10 m of depth?</prompt>
+    <answer correct="false">About 0.1 atmosphere</answer>
+    <answer correct="false">About 10 atmospheres</answer>
+    <answer correct="true">About 1 atmosphere</answer>
+    <answer correct="false">About 100 atmospheres</answer>
+    <explanation lang="en">Pressure grows by ρgh = 1,000 × 9.8 × 10 ≈ 98,000 Pa, close to one atmosphere (about 101,000 Pa).</explanation>
+  </question>
+  <question id="sci_physics_097" level="3">
+    <prompt lang="en">A 20 N force pushes at right angles on a wrench, 0.5 m from the bolt. What is the torque?</prompt>
+    <answer correct="true">10 N·m</answer>
+    <answer correct="false">40 N·m</answer>
+    <answer correct="false">20.5 N·m</answer>
+    <answer correct="false">0.025 N·m</answer>
+    <explanation lang="en">Torque is the force times its perpendicular distance from the pivot: τ = 20 N × 0.5 m = 10 N·m.</explanation>
+  </question>
+  <question id="sci_physics_098" level="3">
+    <prompt lang="en">A ramp lets you push a heavy box up with less force. What is the cost, ignoring friction?</prompt>
+    <answer correct="false">You do more total work</answer>
+    <answer correct="true">You push it over a longer distance</answer>
+    <answer correct="false">The box gains less energy</answer>
+    <answer correct="false">The box must move slower</answer>
+    <explanation lang="en">Simple machines trade force for distance. The work, force times distance, stays the same: mgh for the height gained.</explanation>
+  </question>
+  <question id="sci_physics_099" level="3">
+    <prompt lang="en">A simple pendulum is made four times longer. What happens to its period?</prompt>
+    <answer correct="false">It becomes four times longer</answer>
+    <answer correct="true">It doubles</answer>
+    <answer correct="false">It halves</answer>
+    <answer correct="false">It stays the same</answer>
+    <explanation lang="en">The period is T = 2π√(L/g). It grows with the square root of the length, and √4 = 2.</explanation>
+  </question>
+  <question id="sci_physics_100" level="3">
+    <prompt lang="en">An ambulance siren comes toward you and then moves away. How does its pitch sound?</prompt>
+    <answer correct="false">Lower first, then higher</answer>
+    <answer correct="false">The same the whole time</answer>
+    <answer correct="true">Higher first, then lower</answer>
+    <answer correct="false">Louder, but at the same pitch</answer>
+    <explanation lang="en">The Doppler effect: waves bunch up ahead of an approaching source and stretch out behind it as it moves away.</explanation>
+  </question>
+  <question id="sci_physics_101" level="3">
+    <prompt lang="en">Two identical waves meet exactly in step, crest on crest. What do they produce?</prompt>
+    <answer correct="false">They cancel each other out</answer>
+    <answer correct="true">A wave with double the amplitude</answer>
+    <answer correct="false">A wave with half the amplitude</answer>
+    <answer correct="false">A wave with a doubled frequency</answer>
+    <explanation lang="en">This is constructive interference: the displacements add. Crest on trough would cancel instead, which is destructive interference.</explanation>
+  </question>
+  <question id="sci_physics_102" level="3">
+    <prompt lang="en">Which effect keeps light trapped inside an optical fiber?</prompt>
+    <answer correct="false">Diffraction at the edges</answer>
+    <answer correct="false">Polarization of the light</answer>
+    <answer correct="true">Total internal reflection</answer>
+    <answer correct="false">Absorption by the glass</answer>
+    <explanation lang="en">Light that hits the fiber wall at more than the critical angle is fully reflected back inside, so it zigzags along the fiber.</explanation>
+  </question>
+  <question id="sci_physics_103" level="3">
+    <prompt lang="en">Glass has a refractive index of about 1.5. About how fast does light travel in it?</prompt>
+    <answer correct="false">450,000 km/s</answer>
+    <answer correct="false">300,000 km/s</answer>
+    <answer correct="true">200,000 km/s</answer>
+    <answer correct="false">150,000 km/s</answer>
+    <explanation lang="en">The speed in a material is c ÷ n: 300,000 km/s ÷ 1.5 = 200,000 km/s.</explanation>
+  </question>
+  <question id="sci_physics_104" level="3">
+    <prompt lang="en">Why do coastal towns have milder temperatures than towns far inland?</prompt>
+    <answer correct="false">Sea air contains less oxygen</answer>
+    <answer correct="false">Salt reflects sunlight</answer>
+    <answer correct="false">Waves create heat by friction</answer>
+    <answer correct="true">Water has a high specific heat</answer>
+    <explanation lang="en">Water needs a lot of energy to change temperature, so the sea warms and cools slowly and keeps the nearby air mild.</explanation>
+  </question>
+  <question id="sci_physics_105" level="3">
+    <prompt lang="en">While water is boiling steadily at sea level, what happens to its temperature?</prompt>
+    <answer correct="false">It keeps rising</answer>
+    <answer correct="false">It slowly falls</answer>
+    <answer correct="false">It jumps up and down</answer>
+    <answer correct="true">It stays at about 100 °C</answer>
+    <explanation lang="en">The added heat, called latent heat, goes into turning the liquid into steam, not into raising the temperature.</explanation>
+  </question>
+  <question id="sci_physics_106" level="3">
+    <prompt lang="en">What is the total resistance of a 6 Ω and a 3 Ω resistor connected in parallel?</prompt>
+    <answer correct="true">2 Ω</answer>
+    <answer correct="false">9 Ω</answer>
+    <answer correct="false">4.5 Ω</answer>
+    <answer correct="false">3 Ω</answer>
+    <explanation lang="en">In parallel, 1/R = 1/6 + 1/3 = 1/2, so R = 2 Ω. The total is always less than the smallest resistor.</explanation>
+  </question>
+  <question id="sci_physics_107" level="3">
+    <prompt lang="en">Why are home appliances wired in parallel rather than in series?</prompt>
+    <answer correct="false">It uses less copper wire</answer>
+    <answer correct="false">It makes the total current smaller</answer>
+    <answer correct="false">It cancels out the magnetic fields</answer>
+    <answer correct="true">Each one gets the full mains voltage</answer>
+    <explanation lang="en">In parallel, each appliance has its own path across the full voltage, so switching one off does not affect the others.</explanation>
+  </question>
+  <question id="sci_physics_108" level="3">
+    <prompt lang="en">Why does a transformer work only with alternating current?</prompt>
+    <answer correct="true">Only a changing field induces a voltage</answer>
+    <answer correct="false">Its iron core blocks direct current</answer>
+    <answer correct="false">Direct current is too weak for coils</answer>
+    <answer correct="false">Electrons move faster in AC than in DC</answer>
+    <explanation lang="en">Induction needs a changing magnetic flux. AC keeps the core's field changing, while steady DC induces no voltage in the secondary coil.</explanation>
+  </question>
+  <question id="sci_physics_109" level="3">
+    <prompt lang="en">Which effect makes a power-station generator produce electricity?</prompt>
+    <answer correct="false">The photoelectric effect</answer>
+    <answer correct="false">Static electricity from friction</answer>
+    <answer correct="false">Chemical reactions in the coil</answer>
+    <answer correct="true">Electromagnetic induction</answer>
+    <explanation lang="en">Turning coils and magnets past each other changes the magnetic flux and induces a voltage, as Faraday found in 1831.</explanation>
+  </question>
+  <question id="sci_physics_110" level="3">
+    <prompt lang="en">A sample has 80 g of an isotope with a half-life of 5 years. How much is left after 15 years?</prompt>
+    <answer correct="true">10 g</answer>
+    <answer correct="false">20 g</answer>
+    <answer correct="false">26.7 g</answer>
+    <answer correct="false">5 g</answer>
+    <explanation lang="en">15 years is three half-lives: 80 g becomes 40 g, then 20 g, then 10 g.</explanation>
+  </question>
+  <question id="sci_physics_111" level="3">
+    <prompt lang="en">What is an alpha particle?</prompt>
+    <answer correct="true">A helium nucleus, 2 protons and 2 neutrons</answer>
+    <answer correct="false">A fast electron from the nucleus</answer>
+    <answer correct="false">A high-energy photon of light</answer>
+    <answer correct="false">A free neutron from fission</answer>
+    <explanation lang="en">Alpha decay ejects a helium-4 nucleus. It is heavy and positively charged, so it ionizes strongly but travels only a few cm in air.</explanation>
+  </question>
+  <question id="sci_physics_112" level="3">
+    <prompt lang="en">Which of alpha, beta and gamma radiation penetrates matter the most?</prompt>
+    <answer correct="false">Alpha</answer>
+    <answer correct="false">Beta</answer>
+    <answer correct="true">Gamma</answer>
+    <answer correct="false">All three equally</answer>
+    <explanation lang="en">Paper stops alpha and a few mm of aluminum stop beta, but gamma rays are only weakened by thick lead or concrete.</explanation>
+  </question>
+  <question id="sci_physics_113" level="3">
+    <prompt lang="en">Which process produces the Sun's energy?</prompt>
+    <answer correct="true">Fusion of hydrogen into helium</answer>
+    <answer correct="false">Fission of uranium atoms</answer>
+    <answer correct="false">Burning of a coal-like fuel</answer>
+    <answer correct="false">Shrinking of its iron core</answer>
+    <explanation lang="en">In the core, at about 15 million °C, hydrogen nuclei fuse into helium, and the mass that is lost becomes energy.</explanation>
+  </question>
+  <question id="sci_physics_114" level="3">
+    <prompt lang="en">What does the second law of thermodynamics say about heat flowing on its own?</prompt>
+    <answer correct="false">Cold flows into hot objects</answer>
+    <answer correct="false">Heat flows both ways equally</answer>
+    <answer correct="true">Heat flows from hot to cold</answer>
+    <answer correct="false">Heat stays where it is</answer>
+    <explanation lang="en">Heat flows by itself only from hotter to colder bodies. Moving it the other way, as a fridge does, takes work.</explanation>
+  </question>
+  <question id="sci_physics_115" level="3">
+    <prompt lang="en">Albert Einstein won the 1921 Nobel Prize for explaining which effect?</prompt>
+    <answer correct="false">Brownian motion</answer>
+    <answer correct="false">Time dilation</answer>
+    <answer correct="true">The photoelectric effect</answer>
+    <answer correct="false">Gravitational lensing</answer>
+    <explanation lang="en">He proposed that light comes in quanta, photons, each with energy hf. Relativity was not named in the prize citation.</explanation>
+  </question>
+  <question id="sci_physics_116" level="3">
+    <prompt lang="en">Why is it harder to start pushing a heavy box than to keep it sliding?</prompt>
+    <answer correct="false">The box gets lighter once it moves</answer>
+    <answer correct="true">Static friction can exceed kinetic friction</answer>
+    <answer correct="false">Air resistance pushes it forward</answer>
+    <answer correct="false">Gravity gets weaker once it moves</answer>
+    <explanation lang="en">The maximum static friction force is usually larger than kinetic friction, so starting the slide takes more force.</explanation>
+  </question>
+  <question id="sci_physics_117" level="3">
+    <prompt lang="en">A skydiver is falling at terminal velocity. Which statement is true?</prompt>
+    <answer correct="false">Gravity has stopped acting</answer>
+    <answer correct="true">Air resistance equals the weight</answer>
+    <answer correct="false">The skydiver's mass has dropped</answer>
+    <answer correct="false">The acceleration is exactly g</answer>
+    <explanation lang="en">Drag grows with speed until it balances the weight. The net force is then zero, so the speed stops increasing.</explanation>
+  </question>
+  <question id="sci_physics_118" level="3">
+    <prompt lang="en">A 10 kg box slides on a floor with μk = 0.3. Using g = 9.8 m/s², what is the friction force?</prompt>
+    <answer correct="false">3 N</answer>
+    <answer correct="false">33.3 N</answer>
+    <answer correct="true">29.4 N</answer>
+    <answer correct="false">98 N</answer>
+    <explanation lang="en">Kinetic friction is μN. On a level floor N = mg = 98 N, so f = 0.3 × 98 = 29.4 N.</explanation>
+  </question>
+  <question id="sci_physics_119" level="3">
+    <prompt lang="en">Why do astronauts float inside the International Space Station?</prompt>
+    <answer correct="false">There is no gravity in space</answer>
+    <answer correct="true">They and the station fall freely together</answer>
+    <answer correct="false">The station's engines cancel gravity</answer>
+    <answer correct="false">The Sun pulls them upward</answer>
+    <explanation lang="en">At the station's height, gravity is still about 90% of its value on the ground, but everything falls around Earth at the same rate.</explanation>
+  </question>
+  <question id="sci_physics_120" level="3">
+    <prompt lang="en">A metal bench and a wooden bench sit in the same cold air. Why does the metal feel colder?</prompt>
+    <answer correct="true">It conducts heat away from your hand faster</answer>
+    <answer correct="false">It is really at a lower temperature</answer>
+    <answer correct="false">It holds more cold inside it</answer>
+    <answer correct="false">It reflects your body heat away</answer>
+    <explanation lang="en">Both are at the same temperature, but metal is a good conductor, so it draws heat out of your skin much faster.</explanation>
+  </question>
+  <question id="sci_physics_121" level="4">
+    <prompt lang="en">On flat ground with no air resistance, which launch angle gives a projectile its longest range?</prompt>
+    <answer correct="false">30°</answer>
+    <answer correct="true">45°</answer>
+    <answer correct="false">60°</answer>
+    <answer correct="false">90°</answer>
+    <explanation lang="en">The range is R = v² sin(2θ) / g, which is largest when sin(2θ) = 1, that is θ = 45°. Angles of 30° and 60° tie.</explanation>
+  </question>
+  <question id="sci_physics_122" level="4">
+    <prompt lang="en">A ball is thrown straight up at 20 m/s. With g = 9.8 m/s² and no air, about how high does it rise?</prompt>
+    <answer correct="false">About 2 m</answer>
+    <answer correct="false">About 40 m</answer>
+    <answer correct="true">About 20 m</answer>
+    <answer correct="false">About 10 m</answer>
+    <explanation lang="en">At the top all the kinetic energy has become potential energy: h = v² / 2g = 400 ÷ 19.6 ≈ 20.4 m.</explanation>
+  </question>
+  <question id="sci_physics_123" level="4">
+    <prompt lang="en">A planet orbits the Sun at 4 times Earth's average distance. How long is its year?</prompt>
+    <answer correct="false">4 Earth years</answer>
+    <answer correct="true">8 Earth years</answer>
+    <answer correct="false">16 Earth years</answer>
+    <answer correct="false">2 Earth years</answer>
+    <explanation lang="en">Kepler's third law: T² is proportional to a³. With a = 4, T² = 64, so T = 8 years.</explanation>
+  </question>
+  <question id="sci_physics_124" level="4">
+    <prompt lang="en">About how fast does the International Space Station travel in its orbit?</prompt>
+    <answer correct="true">About 7.7 km/s</answer>
+    <answer correct="false">About 0.3 km/s</answer>
+    <answer correct="false">About 30 km/s</answer>
+    <answer correct="false">About 300 km/s</answer>
+    <explanation lang="en">About 7.7 km/s, roughly 28,000 km/h, is the speed for a low orbit about 400 km up. The station circles Earth about every 90 minutes.</explanation>
+  </question>
+  <question id="sci_physics_125" level="4">
+    <prompt lang="en">What is the escape velocity from Earth's surface, ignoring air resistance?</prompt>
+    <answer correct="false">About 7.9 km/s</answer>
+    <answer correct="true">About 11.2 km/s</answer>
+    <answer correct="false">About 3.0 km/s</answer>
+    <answer correct="false">About 42 km/s</answer>
+    <explanation lang="en">Escape velocity is √(2GM/R) ≈ 11.2 km/s. That is √2 times the speed of a low circular orbit, about 7.9 km/s.</explanation>
+  </question>
+  <question id="sci_physics_126" level="4">
+    <prompt lang="en">What is the orbital period of a geostationary satellite?</prompt>
+    <answer correct="true">About one day</answer>
+    <answer correct="false">About 90 minutes</answer>
+    <answer correct="false">About 12 hours</answer>
+    <answer correct="false">About 27 days</answer>
+    <explanation lang="en">It matches Earth's rotation, one sidereal day of about 23 h 56 min, so it stays above the same point on the equator.</explanation>
+  </question>
+  <question id="sci_physics_127" level="4">
+    <prompt lang="en">A ball hits an identical ball at rest head-on in a perfectly elastic collision. What happens?</prompt>
+    <answer correct="false">Both move on together at half speed</answer>
+    <answer correct="false">The first bounces back at full speed</answer>
+    <answer correct="true">The first stops, the second takes its speed</answer>
+    <answer correct="false">Both stop where they meet</answer>
+    <explanation lang="en">Only this outcome conserves both momentum and kinetic energy, as seen in Newton's cradle and in pool shots.</explanation>
+  </question>
+  <question id="sci_physics_128" level="4">
+    <prompt lang="en">A ball is dropped from 5 m. With g = 9.8 m/s² and no air, about how fast does it hit the ground?</prompt>
+    <answer correct="false">About 49 m/s</answer>
+    <answer correct="true">About 9.9 m/s</answer>
+    <answer correct="false">About 5 m/s</answer>
+    <answer correct="false">About 98 m/s</answer>
+    <explanation lang="en">Energy is conserved: mgh = ½mv², so v = √(2gh) = √98 ≈ 9.9 m/s. The mass cancels out.</explanation>
+  </question>
+  <question id="sci_physics_129" level="4">
+    <prompt lang="en">Which clock would run at the same rate on the Moon as on Earth?</prompt>
+    <answer correct="false">A pendulum clock</answer>
+    <answer correct="false">An hourglass</answer>
+    <answer correct="true">A mass-on-a-spring clock</answer>
+    <answer correct="false">A water clock</answer>
+    <explanation lang="en">A spring's period, T = 2π√(m/k), has no g in it. A pendulum, an hourglass and a water clock all slow down in weaker gravity.</explanation>
+  </question>
+  <question id="sci_physics_130" level="4">
+    <prompt lang="en">In simple harmonic motion, where is the speed greatest?</prompt>
+    <answer correct="true">At the center of the motion</answer>
+    <answer correct="false">At the two ends</answer>
+    <answer correct="false">A quarter of the way out</answer>
+    <answer correct="false">It is the same everywhere</answer>
+    <explanation lang="en">At the center the restoring force is zero and all the energy is kinetic. At the ends the object stops and its acceleration is largest.</explanation>
+  </question>
+  <question id="sci_physics_131" level="4">
+    <prompt lang="en">A guitar string 0.65 m long vibrates in its fundamental mode. What is the wavelength?</prompt>
+    <answer correct="false">0.65 m</answer>
+    <answer correct="false">0.325 m</answer>
+    <answer correct="false">2.6 m</answer>
+    <answer correct="true">1.3 m</answer>
+    <explanation lang="en">The fundamental has nodes only at the two fixed ends, so the string holds half a wavelength: λ = 2L = 1.3 m.</explanation>
+  </question>
+  <question id="sci_physics_132" level="4">
+    <prompt lang="en">Two tuning forks of 440 Hz and 444 Hz sound together. How many beats per second are heard?</prompt>
+    <answer correct="true">4</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">8</answer>
+    <answer correct="false">442</answer>
+    <explanation lang="en">The beat frequency is the difference between the two frequencies: 444 − 440 = 4 Hz. Musicians use beats to tune.</explanation>
+  </question>
+  <question id="sci_physics_133" level="4">
+    <prompt lang="en">What is the critical angle for light going from glass (n = 1.5) into air?</prompt>
+    <answer correct="false">About 30°</answer>
+    <answer correct="false">About 48.6°</answer>
+    <answer correct="false">About 56.3°</answer>
+    <answer correct="true">About 41.8°</answer>
+    <explanation lang="en">At the critical angle the refracted ray grazes the surface: sin θc = 1/n = 1/1.5, so θc ≈ 41.8°.</explanation>
+  </question>
+  <question id="sci_physics_134" level="4">
+    <prompt lang="en">An object is 20 cm from a converging lens with a 10 cm focal length. Where is the image?</prompt>
+    <answer correct="false">10 cm from the lens</answer>
+    <answer correct="false">40 cm from the lens</answer>
+    <answer correct="false">At infinity</answer>
+    <answer correct="true">20 cm from the lens</answer>
+    <explanation lang="en">From 1/f = 1/u + 1/v: 1/10 = 1/20 + 1/v gives v = 20 cm. An object at 2f makes a real, inverted, same-size image.</explanation>
+  </question>
+  <question id="sci_physics_135" level="4">
+    <prompt lang="en">When does a wave spread out the most after passing through a gap?</prompt>
+    <answer correct="true">When the gap is close to the wavelength</answer>
+    <answer correct="false">When the gap is far wider than the wavelength</answer>
+    <answer correct="false">When the wave has a large amplitude</answer>
+    <answer correct="false">When the edges of the gap are metal</answer>
+    <explanation lang="en">Diffraction is strongest when the gap is comparable to the wavelength. That is why sound bends around doors but light barely does.</explanation>
+  </question>
+  <question id="sci_physics_136" level="4">
+    <prompt lang="en">Why do polarized sunglasses cut glare from water and roads?</prompt>
+    <answer correct="false">They block all of the ultraviolet light</answer>
+    <answer correct="false">They slow down light from bright areas</answer>
+    <answer correct="true">Glare is mostly horizontally polarized</answer>
+    <answer correct="false">They absorb mostly the red part of light</answer>
+    <explanation lang="en">Light reflected off flat surfaces is partly polarized horizontally. The lenses pass only vertically polarized light, so they block it.</explanation>
+  </question>
+  <question id="sci_physics_137" level="4">
+    <prompt lang="en">What is the maximum possible efficiency of a heat engine working between 600 K and 300 K?</prompt>
+    <answer correct="false">100%</answer>
+    <answer correct="false">75%</answer>
+    <answer correct="true">50%</answer>
+    <answer correct="false">25%</answer>
+    <explanation lang="en">The Carnot limit is 1 − T_cold / T_hot = 1 − 300/600 = 0.5, or 50%. Real engines reach less than that.</explanation>
+  </question>
+  <question id="sci_physics_138" level="4">
+    <prompt lang="en">A gas absorbs 500 J of heat and does 200 J of work. What is the change in its internal energy?</prompt>
+    <answer correct="true">It rises by 300 J</answer>
+    <answer correct="false">It rises by 700 J</answer>
+    <answer correct="false">It falls by 300 J</answer>
+    <answer correct="false">It rises by 500 J</answer>
+    <explanation lang="en">The first law of thermodynamics: ΔU = Q − W = 500 J − 200 J = 300 J. It is energy conservation for heat and work.</explanation>
+  </question>
+  <question id="sci_physics_139" level="4">
+    <prompt lang="en">About how much heat warms 2 kg of water by 10 °C, if its specific heat is 4,200 J/kg·°C?</prompt>
+    <answer correct="false">About 8.4 kJ</answer>
+    <answer correct="false">About 21 kJ</answer>
+    <answer correct="false">About 840 kJ</answer>
+    <answer correct="true">About 84 kJ</answer>
+    <explanation lang="en">Q = mcΔT = 2 kg × 4,200 J/kg·°C × 10 °C = 84,000 J, which is 84 kJ.</explanation>
+  </question>
+  <question id="sci_physics_140" level="4">
+    <prompt lang="en">A magnet is pushed into a coil. What does Lenz's law say about the induced current?</prompt>
+    <answer correct="false">It flows so as to pull the magnet in</answer>
+    <answer correct="false">It is always zero</answer>
+    <answer correct="true">Its field opposes the change that caused it</answer>
+    <answer correct="false">It flows only after the magnet stops</answer>
+    <explanation lang="en">The induced current makes a field that pushes back on the incoming magnet. Otherwise energy would come from nowhere.</explanation>
+  </question>
+  <question id="sci_physics_141" level="4">
+    <prompt lang="en">A transformer has 100 primary turns and 1,000 secondary turns. With 230 V in, what is the output?</prompt>
+    <answer correct="false">23 V</answer>
+    <answer correct="false">230 V</answer>
+    <answer correct="true">2,300 V</answer>
+    <answer correct="false">23,000 V</answer>
+    <explanation lang="en">The voltage ratio equals the turns ratio: 230 V × 1,000/100 = 2,300 V. The current drops by the same factor.</explanation>
+  </question>
+  <question id="sci_physics_142" level="4">
+    <prompt lang="en">Why is electricity sent over long power lines at a very high voltage?</prompt>
+    <answer correct="false">High voltage travels faster</answer>
+    <answer correct="false">It makes the wires lighter</answer>
+    <answer correct="false">Homes need very high voltage</answer>
+    <answer correct="true">Lower current means less heat loss</answer>
+    <explanation lang="en">For the same power P = VI, a higher voltage means a lower current, and the heat lost in the wires is I²R.</explanation>
+  </question>
+  <question id="sci_physics_143" level="4">
+    <prompt lang="en">An electron moves parallel to a uniform magnetic field. What magnetic force acts on it?</prompt>
+    <answer correct="false">A force along its motion</answer>
+    <answer correct="false">A force at right angles to it</answer>
+    <answer correct="false">A force that slows it to a stop</answer>
+    <answer correct="true">No magnetic force at all</answer>
+    <explanation lang="en">The magnetic force is F = qvB sin θ. With θ = 0, sin θ = 0, so there is no force and the electron keeps going straight.</explanation>
+  </question>
+  <question id="sci_physics_144" level="4">
+    <prompt lang="en">In beta-minus decay, what happens inside the nucleus?</prompt>
+    <answer correct="false">Its mass number drops by 4</answer>
+    <answer correct="false">It loses a proton</answer>
+    <answer correct="true">A neutron turns into a proton</answer>
+    <answer correct="false">It emits only a photon</answer>
+    <explanation lang="en">A neutron becomes a proton, emitting an electron and an antineutrino. The atomic number rises by 1; the mass number stays.</explanation>
+  </question>
+  <question id="sci_physics_145" level="4">
+    <prompt lang="en">Why does splitting a uranium-235 nucleus release energy?</prompt>
+    <answer correct="false">Uranium is radioactive</answer>
+    <answer correct="false">Neutrons carry stored heat</answer>
+    <answer correct="false">The nucleus was spinning fast</answer>
+    <answer correct="true">The fragments are more tightly bound</answer>
+    <explanation lang="en">The fragments have a higher binding energy per nucleon, so their total mass is slightly less. That missing mass is released as energy.</explanation>
+  </question>
+  <question id="sci_physics_146" level="4">
+    <prompt lang="en">If 1 gram of mass were turned fully into energy, about how much energy would that be?</prompt>
+    <answer correct="true">About 9 × 10¹³ J</answer>
+    <answer correct="false">About 3 × 10⁸ J</answer>
+    <answer correct="false">About 9 × 10¹⁶ J</answer>
+    <answer correct="false">About 3 × 10⁵ J</answer>
+    <explanation lang="en">E = mc² = 0.001 kg × (3 × 10⁸ m/s)² = 9 × 10¹³ J, roughly the energy of a 20-kiloton bomb.</explanation>
+  </question>
+  <question id="sci_physics_147" level="4">
+    <prompt lang="en">Light below a metal's threshold frequency shines on it. What happens if the light is made brighter?</prompt>
+    <answer correct="false">More electrons are emitted</answer>
+    <answer correct="true">Still no electrons are emitted</answer>
+    <answer correct="false">Electrons come out faster</answer>
+    <answer correct="false">Electrons are emitted after a delay</answer>
+    <explanation lang="en">Each photon has energy hf. If hf is below the work function, no single photon can free an electron, however many arrive.</explanation>
+  </question>
+  <question id="sci_physics_148" level="4">
+    <prompt lang="en">An electron is sped up so its momentum doubles. What happens to its de Broglie wavelength?</prompt>
+    <answer correct="false">It doubles</answer>
+    <answer correct="true">It halves</answer>
+    <answer correct="false">It stays the same</answer>
+    <answer correct="false">It becomes four times larger</answer>
+    <explanation lang="en">The de Broglie wavelength is λ = h/p, so doubling the momentum halves the wavelength. Electron microscopes rely on this.</explanation>
+  </question>
+  <question id="sci_physics_149" level="4">
+    <prompt lang="en">Muons made high in the atmosphere live about 2.2 μs, yet many reach the ground. Why?</prompt>
+    <answer correct="false">They travel faster than light</answer>
+    <answer correct="false">Air makes them live longer</answer>
+    <answer correct="false">Earth's gravity pulls them down fast</answer>
+    <answer correct="true">Their clocks run slow at high speed</answer>
+    <explanation lang="en">Near light speed, time dilation stretches their lifetime as measured from the ground, so they cover far more than 660 m.</explanation>
+  </question>
+  <question id="sci_physics_150" level="4">
+    <prompt lang="en">According to special relativity, what do all inertial observers measure as the same?</prompt>
+    <answer correct="false">The length of a moving rod</answer>
+    <answer correct="false">The time between two events</answer>
+    <answer correct="true">The speed of light in a vacuum</answer>
+    <answer correct="false">The energy of a moving body</answer>
+    <explanation lang="en">Einstein's second postulate: light in a vacuum moves at c for every inertial observer. Lengths and times adjust instead.</explanation>
+  </question>
+  <question id="sci_physics_151" level="4">
+    <prompt lang="en">A 30 kg child sits 2 m from a seesaw's pivot. Where must a 40 kg child sit to balance?</prompt>
+    <answer correct="false">1 m from the pivot</answer>
+    <answer correct="false">2 m from the pivot</answer>
+    <answer correct="true">1.5 m from the pivot</answer>
+    <answer correct="false">2.67 m from the pivot</answer>
+    <explanation lang="en">The torques must balance: 30 × 2 = 40 × d, so d = 60 ÷ 40 = 1.5 m. The heavier child sits closer.</explanation>
+  </question>
+  <question id="sci_physics_152" level="4">
+    <prompt lang="en">Same metal, same length, but double the diameter: what happens to a wire's resistance?</prompt>
+    <answer correct="false">It halves</answer>
+    <answer correct="true">It drops to a quarter</answer>
+    <answer correct="false">It doubles</answer>
+    <answer correct="false">It stays the same</answer>
+    <explanation lang="en">R = ρL/A. Doubling the diameter makes the cross-section 2² = 4 times larger, so the resistance drops to a quarter.</explanation>
+  </question>
+  <question id="sci_physics_153" level="4">
+    <prompt lang="en">Why are people inside a metal car fairly safe if lightning strikes it?</prompt>
+    <answer correct="true">Charge stays on the outer metal shell</answer>
+    <answer correct="false">Rubber tires insulate the car</answer>
+    <answer correct="false">Lightning never hits moving cars</answer>
+    <answer correct="false">Glass windows absorb the current</answer>
+    <explanation lang="en">The metal body acts as a Faraday cage: the current runs through the outer shell to the ground. A few cm of rubber cannot stop lightning.</explanation>
+  </question>
+  <question id="sci_physics_154" level="4">
+    <prompt lang="en">Mains voltage is 230 V RMS. About what is its peak value?</prompt>
+    <answer correct="false">About 230 V</answer>
+    <answer correct="false">About 163 V</answer>
+    <answer correct="false">About 460 V</answer>
+    <answer correct="true">About 325 V</answer>
+    <explanation lang="en">For a sine wave, the peak is √2 times the RMS value: 230 × 1.414 ≈ 325 V. RMS gives the same heating as that DC voltage.</explanation>
+  </question>
+  <question id="sci_physics_155" level="4">
+    <prompt lang="en">A 2-liter object is fully under water. Using g = 9.8 m/s², what buoyant force acts on it?</prompt>
+    <answer correct="true">19.6 N</answer>
+    <answer correct="false">2 N</answer>
+    <answer correct="false">9.8 N</answer>
+    <answer correct="false">196 N</answer>
+    <explanation lang="en">Archimedes: the force equals the weight of the displaced water. 2 L of water is 2 kg, and 2 kg × 9.8 m/s² = 19.6 N.</explanation>
+  </question>
+  <question id="sci_physics_156" level="4">
+    <prompt lang="en">A block slides down a frictionless 30° slope. With g = 9.8 m/s², what is its acceleration?</prompt>
+    <answer correct="true">4.9 m/s²</answer>
+    <answer correct="false">9.8 m/s²</answer>
+    <answer correct="false">8.5 m/s²</answer>
+    <answer correct="false">2.45 m/s²</answer>
+    <explanation lang="en">Along the slope only the component g sin θ acts: 9.8 × sin 30° = 9.8 × 0.5 = 4.9 m/s².</explanation>
+  </question>
+  <question id="sci_physics_157" level="4">
+    <prompt lang="en">What is g one Earth radius above the surface, if it is 9.8 m/s² at the surface?</prompt>
+    <answer correct="false">4.9 m/s²</answer>
+    <answer correct="false">9.8 m/s²</answer>
+    <answer correct="false">1.09 m/s²</answer>
+    <answer correct="true">2.45 m/s²</answer>
+    <explanation lang="en">The distance from Earth's center doubles, and gravity falls as 1/r², so g becomes 9.8 ÷ 4 = 2.45 m/s².</explanation>
+  </question>
+  <question id="sci_physics_158" level="4">
+    <prompt lang="en">Radiocarbon dating uses carbon-14. Roughly what is its half-life?</prompt>
+    <answer correct="false">About 57 years</answer>
+    <answer correct="false">About 570 years</answer>
+    <answer correct="true">About 5,700 years</answer>
+    <answer correct="false">About 5.7 million years</answer>
+    <explanation lang="en">Carbon-14 has a half-life of about 5,730 years, which makes it useful for dating remains up to about 50,000 years old.</explanation>
+  </question>
+  <question id="sci_physics_159" level="4">
+    <prompt lang="en">Whose equations predicted that light is an electromagnetic wave moving at about 300,000 km/s?</prompt>
+    <answer correct="true">James Clerk Maxwell</answer>
+    <answer correct="false">Michael Faraday</answer>
+    <answer correct="false">Heinrich Hertz</answer>
+    <answer correct="false">André-Marie Ampère</answer>
+    <explanation lang="en">In the 1860s Maxwell unified electricity and magnetism. Hertz produced the predicted waves in the late 1880s.</explanation>
+  </question>
+  <question id="sci_physics_160" level="4">
+    <prompt lang="en">What did Edwin Hubble find about distant galaxies in 1929?</prompt>
+    <answer correct="false">They are all moving toward us</answer>
+    <answer correct="false">They orbit the Milky Way</answer>
+    <answer correct="true">Farther ones recede faster</answer>
+    <answer correct="false">They do not move at all</answer>
+    <explanation lang="en">Their light is redshifted in proportion to their distance, which showed that the universe is expanding.</explanation>
+  </question>
+  <question id="sci_physics_161" level="5">
+    <prompt lang="en">Heisenberg's uncertainty principle sets a lower limit of ħ/2 on which product?</prompt>
+    <answer correct="false">Δm · Δv</answer>
+    <answer correct="false">ΔQ · ΔV</answer>
+    <answer correct="false">Δλ · Δf</answer>
+    <answer correct="true">Δx · Δp</answer>
+    <explanation lang="en">Position and momentum cannot both be sharp: Δx · Δp ≥ ħ/2. It comes from the wave nature of matter, not from clumsy measuring.</explanation>
+  </question>
+  <question id="sci_physics_162" level="5">
+    <prompt lang="en">Which principle says that no two electrons in an atom can share the same quantum state?</prompt>
+    <answer correct="false">Heisenberg's uncertainty principle</answer>
+    <answer correct="false">Bohr's correspondence principle</answer>
+    <answer correct="true">Pauli's exclusion principle</answer>
+    <answer correct="false">Einstein's equivalence principle</answer>
+    <explanation lang="en">The Pauli exclusion principle holds for all fermions. It explains electron shells, the periodic table and why matter is stable.</explanation>
+  </question>
+  <question id="sci_physics_163" level="5">
+    <prompt lang="en">Which quark combination makes up a proton (u = up quark, d = down quark)?</prompt>
+    <answer correct="false">udd</answer>
+    <answer correct="false">uuu</answer>
+    <answer correct="false">uū</answer>
+    <answer correct="true">uud</answer>
+    <explanation lang="en">Up has charge +2/3 and down −1/3, so uud gives +1. The neutron is udd, with charge 0.</explanation>
+  </question>
+  <question id="sci_physics_164" level="5">
+    <prompt lang="en">Which of the four fundamental forces is by far the weakest between two protons?</prompt>
+    <answer correct="false">The strong force</answer>
+    <answer correct="false">The weak force</answer>
+    <answer correct="true">Gravity</answer>
+    <answer correct="false">Electromagnetism</answer>
+    <explanation lang="en">Between two protons, gravity is about 10³⁶ times weaker than their electric repulsion. It dominates only on very large scales.</explanation>
+  </question>
+  <question id="sci_physics_165" level="5">
+    <prompt lang="en">By Noether's theorem, conservation of energy follows from which symmetry?</prompt>
+    <answer correct="false">Symmetry under rotations</answer>
+    <answer correct="false">Symmetry under mirror reflection</answer>
+    <answer correct="true">Symmetry under shifts in time</answer>
+    <answer correct="false">Symmetry under shifts in space</answer>
+    <explanation lang="en">Emmy Noether linked symmetries to conservation laws: time shifts give energy, space shifts momentum, rotations angular momentum.</explanation>
+  </question>
+  <question id="sci_physics_166" level="5">
+    <prompt lang="en">If a star's surface temperature doubles, how much more power does each square meter radiate?</prompt>
+    <answer correct="false">2 times</answer>
+    <answer correct="false">4 times</answer>
+    <answer correct="false">8 times</answer>
+    <answer correct="true">16 times</answer>
+    <explanation lang="en">The Stefan–Boltzmann law gives radiated power per area as σT⁴, so doubling T multiplies it by 2⁴ = 16.</explanation>
+  </question>
+  <question id="sci_physics_167" level="5">
+    <prompt lang="en">Which problem did Max Planck solve in 1900 by assuming energy comes in quanta?</prompt>
+    <answer correct="false">The orbit of Mercury</answer>
+    <answer correct="true">Black-body radiation</answer>
+    <answer correct="false">The photoelectric effect</answer>
+    <answer correct="false">The speed of light</answer>
+    <explanation lang="en">Classical physics predicted infinite ultraviolet output from hot bodies. Planck's E = hf fixed the spectrum and began quantum theory.</explanation>
+  </question>
+  <question id="sci_physics_168" level="5">
+    <prompt lang="en">About how small would the Sun have to be squeezed to become a black hole?</prompt>
+    <answer correct="false">To a radius of about 3,000 km</answer>
+    <answer correct="false">To a radius of about 30 km</answer>
+    <answer correct="false">To a radius of about 3 m</answer>
+    <answer correct="true">To a radius of about 3 km</answer>
+    <explanation lang="en">The Schwarzschild radius is r = 2GM/c². For one solar mass it is about 2.95 km.</explanation>
+  </question>
+  <question id="sci_physics_169" level="5">
+    <prompt lang="en">Since 2019, the kilogram is defined by fixing the exact value of which constant?</prompt>
+    <answer correct="true">Planck's constant</answer>
+    <answer correct="false">The gravitational constant</answer>
+    <answer correct="false">Avogadro's number</answer>
+    <answer correct="false">The speed of sound</answer>
+    <explanation lang="en">The kilogram is now tied to Planck's constant h and realized with Kibble balances. The old metal cylinder is no longer the definition.</explanation>
+  </question>
+  <question id="sci_physics_170" level="5">
+    <prompt lang="en">What did the Michelson–Morley experiment of 1887 find?</prompt>
+    <answer correct="true">No sign of motion through an ether</answer>
+    <answer correct="false">That light slows down in a vacuum</answer>
+    <answer correct="false">That light has a small rest mass</answer>
+    <answer correct="false">A strong ether wind from Earth's orbit</answer>
+    <explanation lang="en">Light's speed was the same in all directions despite Earth's motion. Einstein's relativity later explained this result.</explanation>
+  </question>
+  <question id="sci_physics_171" level="5">
+    <prompt lang="en">A few alpha particles bounced back from thin gold foil. What did Rutherford conclude?</prompt>
+    <answer correct="false">Atoms are solid all the way through</answer>
+    <answer correct="false">Electrons are heavier than protons</answer>
+    <answer correct="true">Atoms have a tiny, dense, positive core</answer>
+    <answer correct="false">Gold atoms absorb alpha particles</answer>
+    <explanation lang="en">Most particles passed straight through, so the atom is mostly empty. The rare hard bounces needed a small, massive, charged nucleus.</explanation>
+  </question>
+  <question id="sci_physics_172" level="5">
+    <prompt lang="en">In hydrogen, about what photon energy is emitted when an electron drops from n = 2 to n = 1?</prompt>
+    <answer correct="false">3.4 eV</answer>
+    <answer correct="true">10.2 eV</answer>
+    <answer correct="false">13.6 eV</answer>
+    <answer correct="false">1.9 eV</answer>
+    <explanation lang="en">Levels are Eₙ = −13.6 eV / n². The jump gives 13.6 × (1 − 1/4) = 10.2 eV, an ultraviolet photon.</explanation>
+  </question>
+  <question id="sci_physics_173" level="5">
+    <prompt lang="en">About how much energy does a single photon of 500 nm green light carry?</prompt>
+    <answer correct="false">About 0.25 eV</answer>
+    <answer correct="false">About 25 eV</answer>
+    <answer correct="false">About 250 eV</answer>
+    <answer correct="true">About 2.5 eV</answer>
+    <explanation lang="en">E = hc/λ, and hc ≈ 1,240 eV·nm, so E ≈ 1,240 ÷ 500 ≈ 2.5 eV.</explanation>
+  </question>
+  <question id="sci_physics_174" level="5">
+    <prompt lang="en">Electrons are fired one at a time at a double slit. What builds up on the screen over time?</prompt>
+    <answer correct="true">An interference pattern of bands</answer>
+    <answer correct="false">Just two bright stripes</answer>
+    <answer correct="false">One bright spot in the middle</answer>
+    <answer correct="false">A random, even spread</answer>
+    <explanation lang="en">Each electron lands at one point, yet together they form fringes. Each one behaves like a wave passing through both slits.</explanation>
+  </question>
+  <question id="sci_physics_175" level="5">
+    <prompt lang="en">Which quantum effect lets protons in the Sun's core fuse though they lack the classical energy?</prompt>
+    <answer correct="false">Pair production</answer>
+    <answer correct="true">Quantum tunneling</answer>
+    <answer correct="false">Spontaneous emission</answer>
+    <answer correct="false">Superconductivity</answer>
+    <explanation lang="en">Protons can tunnel through the barrier of their electric repulsion. The same effect allows alpha decay and is used in tunnel diodes.</explanation>
+  </question>
+  <question id="sci_physics_176" level="5">
+    <prompt lang="en">Who proposed the neutrino in 1930 to save energy conservation in beta decay?</prompt>
+    <answer correct="false">Enrico Fermi</answer>
+    <answer correct="true">Wolfgang Pauli</answer>
+    <answer correct="false">Paul Dirac</answer>
+    <answer correct="false">Niels Bohr</answer>
+    <explanation lang="en">Beta-decay electrons came out with a spread of energies, so Pauli proposed an unseen neutral particle. Fermi later named it the neutrino.</explanation>
+  </question>
+  <question id="sci_physics_177" level="5">
+    <prompt lang="en">Released together, which of these rolls down the same slope fastest, without slipping?</prompt>
+    <answer correct="false">A hoop</answer>
+    <answer correct="false">A solid cylinder</answer>
+    <answer correct="false">A hollow sphere</answer>
+    <answer correct="true">A solid sphere</answer>
+    <explanation lang="en">The solid sphere has the smallest I/mr² (2/5), so less energy goes into spinning and more into moving forward. Mass and size do not matter.</explanation>
+  </question>
+  <question id="sci_physics_178" level="5">
+    <prompt lang="en">A spinning skater pulls in her arms and turns faster. What happens to her rotational kinetic energy?</prompt>
+    <answer correct="false">It stays the same</answer>
+    <answer correct="false">It decreases</answer>
+    <answer correct="true">It increases</answer>
+    <answer correct="false">It drops to zero</answer>
+    <explanation lang="en">Angular momentum L = Iω is conserved, so the energy L²/2I grows as I shrinks. The extra energy comes from the work her arms do.</explanation>
+  </question>
+  <question id="sci_physics_179" level="5">
+    <prompt lang="en">When were gravitational waves first detected directly, and by which observatory?</prompt>
+    <answer correct="true">2015, by LIGO</answer>
+    <answer correct="false">1974, by Arecibo</answer>
+    <answer correct="false">1998, by Hubble</answer>
+    <answer correct="false">2012, by the LHC</answer>
+    <explanation lang="en">On 14 September 2015, LIGO detected waves from two merging black holes. The work won the 2017 Nobel Prize in Physics.</explanation>
+  </question>
+  <question id="sci_physics_180" level="5">
+    <prompt lang="en">What is the temperature of the cosmic microwave background today?</prompt>
+    <answer correct="true">About 2.7 K</answer>
+    <answer correct="false">About 27 K</answer>
+    <answer correct="false">About 0.27 K</answer>
+    <answer correct="false">About 270 K</answer>
+    <explanation lang="en">It is light from about 380,000 years after the Big Bang, cooled by the expansion to about 2.725 K, and it peaks in microwaves.</explanation>
+  </question>
+  <question id="sci_physics_181" level="5">
+    <prompt lang="en">In the twin paradox, why is it the traveling twin who comes back younger?</prompt>
+    <answer correct="false">The traveler went faster than light</answer>
+    <answer correct="true">The traveler switched frames to turn back</answer>
+    <answer correct="false">Earth's gravity sped up the other twin</answer>
+    <answer correct="false">Aging slows in the dark of space</answer>
+    <explanation lang="en">The traveler is not in one inertial frame: turning around breaks the symmetry, and both sides then agree the traveler aged less.</explanation>
+  </question>
+  <question id="sci_physics_182" level="5">
+    <prompt lang="en">What is the rest energy of an electron?</prompt>
+    <answer correct="false">About 938 MeV</answer>
+    <answer correct="false">About 13.6 eV</answer>
+    <answer correct="true">About 0.511 MeV</answer>
+    <answer correct="false">About 1.02 MeV</answer>
+    <explanation lang="en">E = mc² for the electron's mass gives about 0.511 MeV. A proton's rest energy is about 938 MeV, some 1,836 times more.</explanation>
+  </question>
+  <question id="sci_physics_183" level="5">
+    <prompt lang="en">A 100 m spaceship flies past Earth at 0.8c. How long is it as measured from Earth?</prompt>
+    <answer correct="false">100 m</answer>
+    <answer correct="true">60 m</answer>
+    <answer correct="false">80 m</answer>
+    <answer correct="false">167 m</answer>
+    <explanation lang="en">Length contraction: L = L₀√(1 − v²/c²) = 100 × √(1 − 0.64) = 100 × 0.6 = 60 m.</explanation>
+  </question>
+  <question id="sci_physics_184" level="5">
+    <prompt lang="en">What does Einstein's equivalence principle state?</prompt>
+    <answer correct="false">Mass and energy are the same thing</answer>
+    <answer correct="false">All motion is relative to the ether</answer>
+    <answer correct="false">Light has the same speed in every medium</answer>
+    <answer correct="true">Free fall is locally like having no gravity</answer>
+    <explanation lang="en">In a small, freely falling lab, no experiment can detect gravity. It also means gravitational and inertial mass are equal.</explanation>
+  </question>
+  <question id="sci_physics_185" level="5">
+    <prompt lang="en">Compared with clocks on the ground, how do GPS satellite clocks run, with both relativity effects?</prompt>
+    <answer correct="false">Slower, by about 7 μs a day</answer>
+    <answer correct="false">Exactly at the same rate</answer>
+    <answer correct="true">Faster, by about 38 μs a day</answer>
+    <answer correct="false">Faster, by about 38 ms a day</answer>
+    <explanation lang="en">Weaker gravity makes them gain about 45 μs a day and their speed makes them lose about 7 μs, for a net gain of about 38 μs.</explanation>
+  </question>
+  <question id="sci_physics_186" level="5">
+    <prompt lang="en">Which formula, carved on Boltzmann's tombstone, links entropy to the number of microstates W?</prompt>
+    <answer correct="false">S = Q/T</answer>
+    <answer correct="false">S = kT</answer>
+    <answer correct="false">S = W/k</answer>
+    <answer correct="true">S = k log W</answer>
+    <explanation lang="en">Entropy grows with the logarithm of the number of possible microscopic arrangements. k is Boltzmann's constant.</explanation>
+  </question>
+  <question id="sci_physics_187" level="5">
+    <prompt lang="en">In a household copper wire carrying a few amperes, about how fast do the electrons drift?</prompt>
+    <answer correct="false">Near the speed of light</answer>
+    <answer correct="false">About 1 km/s</answer>
+    <answer correct="false">About 1 m/s</answer>
+    <answer correct="true">Well under 1 mm/s</answer>
+    <explanation lang="en">v = I/(nAe), and copper has so many free electrons that v is a tiny fraction of a mm/s. The signal moves near light speed.</explanation>
+  </question>
+  <question id="sci_physics_188" level="5">
+    <prompt lang="en">What does the Hall effect let you measure directly in a conductor?</prompt>
+    <answer correct="true">The sign of its charge carriers</answer>
+    <answer correct="false">Its melting point</answer>
+    <answer correct="false">The speed of light in it</answer>
+    <answer correct="false">Its heat capacity</answer>
+    <explanation lang="en">In a magnetic field, moving carriers pile up on one side, making a sideways voltage whose sign shows if they are positive or negative.</explanation>
+  </question>
+  <question id="sci_physics_189" level="5">
+    <prompt lang="en">What is the Meissner effect in a superconductor?</prompt>
+    <answer correct="false">Its resistance slowly rises</answer>
+    <answer correct="false">It glows when cooled</answer>
+    <answer correct="false">It becomes a perfect insulator</answer>
+    <answer correct="true">It expels magnetic fields from inside</answer>
+    <explanation lang="en">Below its critical temperature, a superconductor pushes out magnetic field lines, which is why a magnet can float above it.</explanation>
+  </question>
+  <question id="sci_physics_190" level="5">
+    <prompt lang="en">What causes the blue glow in the water around a nuclear reactor core?</prompt>
+    <answer correct="true">Particles outrunning light in water</answer>
+    <answer correct="false">Uranium burning in the water</answer>
+    <answer correct="false">Hot water glowing blue</answer>
+    <answer correct="false">Water splitting into hydrogen</answer>
+    <explanation lang="en">This is Cherenkov radiation: charged particles faster than light in water (about 0.75c) emit a cone of light, like a sonic boom.</explanation>
+  </question>
+  <question id="sci_physics_191" level="5">
+    <prompt lang="en">Light reflects off glass (n = 1.5) at Brewster's angle. What is special about the reflected light?</prompt>
+    <answer correct="false">It is twice as bright</answer>
+    <answer correct="false">It changes color to blue</answer>
+    <answer correct="false">It is fully absorbed</answer>
+    <answer correct="true">It is fully polarized</answer>
+    <explanation lang="en">At the angle where tan θ = n, about 56° for glass, the reflected light is fully polarized parallel to the surface.</explanation>
+  </question>
+  <question id="sci_physics_192" level="5">
+    <prompt lang="en">In Rayleigh scattering, how does the scattered intensity depend on the wavelength λ?</prompt>
+    <answer correct="false">As 1/λ</answer>
+    <answer correct="true">As 1/λ⁴</answer>
+    <answer correct="false">As λ²</answer>
+    <answer correct="false">It does not depend on λ</answer>
+    <explanation lang="en">Scattering goes as 1/λ⁴, so blue light at 450 nm scatters about 4 times more than red light at 650 nm.</explanation>
+  </question>
+  <question id="sci_physics_193" level="5">
+    <prompt lang="en">What is the net gravitational force on a mass anywhere inside a uniform hollow spherical shell?</prompt>
+    <answer correct="false">It points to the center</answer>
+    <answer correct="false">It grows toward the wall</answer>
+    <answer correct="false">It equals that at the surface</answer>
+    <answer correct="true">It is zero</answer>
+    <explanation lang="en">Newton's shell theorem: pulls from the near and far parts of the shell cancel exactly, as the inverse-square law balances their areas.</explanation>
+  </question>
+  <question id="sci_physics_194" level="5">
+    <prompt lang="en">About what is the largest mass a white dwarf can have before it collapses?</prompt>
+    <answer correct="false">About 0.5 solar masses</answer>
+    <answer correct="false">About 3 solar masses</answer>
+    <answer correct="false">About 10 solar masses</answer>
+    <answer correct="true">About 1.4 solar masses</answer>
+    <explanation lang="en">Above the Chandrasekhar limit, about 1.4 solar masses, electron degeneracy pressure can no longer hold the star up.</explanation>
+  </question>
+  <question id="sci_physics_195" level="5">
+    <prompt lang="en">Can quantum entanglement be used to send a message faster than light?</prompt>
+    <answer correct="true">No, each result alone looks random</answer>
+    <answer correct="false">Yes, instantly over any distance</answer>
+    <answer correct="false">Yes, but only up to 1 km</answer>
+    <answer correct="false">Only with photons, not electrons</answer>
+    <explanation lang="en">The correlations show up only when the results are compared over a normal channel. This is the no-signaling theorem.</explanation>
+  </question>
+  <question id="sci_physics_196" level="5">
+    <prompt lang="en">The fine-structure constant α sets the strength of electromagnetism. About what is its value?</prompt>
+    <answer correct="false">1/37</answer>
+    <answer correct="true">1/137</answer>
+    <answer correct="false">1/1,836</answer>
+    <answer correct="false">1/273</answer>
+    <explanation lang="en">α = e²/(4πε₀ħc) ≈ 1/137.036. It is a pure number with no units, so every system of units gives the same value.</explanation>
+  </question>
+  <question id="sci_physics_197" level="5">
+    <prompt lang="en">Whose equation predicted the positron, which Carl Anderson discovered in 1932?</prompt>
+    <answer correct="false">Erwin Schrödinger</answer>
+    <answer correct="false">Werner Heisenberg</answer>
+    <answer correct="false">Max Born</answer>
+    <answer correct="true">Paul Dirac</answer>
+    <explanation lang="en">Dirac's relativistic equation for the electron had negative-energy solutions, which he read as an antiparticle with positive charge.</explanation>
+  </question>
+  <question id="sci_physics_198" level="5">
+    <prompt lang="en">Who discovered the neutron in 1932?</prompt>
+    <answer correct="false">Ernest Rutherford</answer>
+    <answer correct="false">Enrico Fermi</answer>
+    <answer correct="false">Niels Bohr</answer>
+    <answer correct="true">James Chadwick</answer>
+    <explanation lang="en">Chadwick showed that the radiation from beryllium hit by alpha particles was made of neutral particles about as heavy as protons.</explanation>
+  </question>
+  <question id="sci_physics_199" level="5">
+    <prompt lang="en">What did Stephen Hawking predict in 1974 about black holes?</prompt>
+    <answer correct="true">They slowly emit thermal radiation</answer>
+    <answer correct="false">They grow forever without limit</answer>
+    <answer correct="false">They reflect all light that hits them</answer>
+    <answer correct="false">They spin at the speed of light</answer>
+    <explanation lang="en">Quantum effects near the event horizon make a black hole radiate like a hot body, so it slowly loses mass and could evaporate.</explanation>
+  </question>
+  <question id="sci_physics_200" level="5">
+    <prompt lang="en">How can a diesel engine ignite its fuel without a spark plug?</prompt>
+    <answer correct="false">Fuel lights on contact with the metal</answer>
+    <answer correct="false">A battery heats the fuel directly</answer>
+    <answer correct="true">Rapid compression heats the air</answer>
+    <answer correct="false">The exhaust lights the next charge</answer>
+    <explanation lang="en">Compression too fast for heat to escape is adiabatic, so the work done raises the air above the fuel's ignition temperature.</explanation>
+  </question>
+</question-bank>

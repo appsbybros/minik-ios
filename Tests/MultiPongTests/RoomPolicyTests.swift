@@ -1,8 +1,8 @@
 import XCTest
 @testable import MinikMultiPingPong
 
-// Android app/src/test/.../RoomPolicyTest.kt (MinikCrossPong 828c6fc): house-player tuning under room controls, nicknames,
-// room inactivity and limits, duplicate house characters.
+// Android app/src/test/.../RoomPolicyTest.kt (MinikCrossPong 828c6fc; 711a4c7: Flare is ברק in Hebrew): house-player tuning
+// under room controls, nicknames, room inactivity and limits, duplicate house characters.
 //
 // Name map: Kotlin `RoomPolicy.warn/expired(s, now)` -> `MPSession.warning/expired(now)`; `RoomPolicy.canAdd(kind, rooms)` ->
 // `MPController.hasSpace(kind)` over `rooms`; `Nicknames.candidate` -> `MPNames.candidate`; `ModernEngine(d, control, 7,
@@ -151,7 +151,7 @@ final class RoomPolicyTests: XCTestCase {
         let added = try MPRules.addBot(s, actor: "me", bot: house("bot_one", "Flare", flare))
         let twice = try MPRules.addBot(added, actor: "me", bot: house("bot_two", "Flare", flare))
         XCTAssertEqual("Flare 2", twice.participants["bot_two"]?.identity.name)
-        XCTAssertEqual("Flare 2", twice.participants["bot_two"]?.name(hebrew: true))
+        XCTAssertEqual("ברק 2", twice.participants["bot_two"]?.name(hebrew: true))   // Flare's Hebrew name (owner, 2026-12-07)
         XCTAssertThrowsError(try MPRules.addBot(added, actor: "me", bot: house("bot_one", "Flare", flare)))   // the same id twice
         XCTAssertEqual(3, try MPRules.addBot(added, actor: "me", bot: house("bot_three", "Kyra", kyra)).participants.count)
         var friendlyRoom = room()

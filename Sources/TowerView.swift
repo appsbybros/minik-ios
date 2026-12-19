@@ -1729,8 +1729,11 @@ struct TowerView: View {
                let wordCue = session.orderedTokenContent?.targetText.learningSpeechCue
                    ?? session.orderedTokenContent?.speechCue {
                 speechPlayer.speak([letterCue, wordCue])
-                // The completed tower is always praised.
-                speakLanguageTowerPraise(LanguageTowerPraise.completion(for: interfaceLocaleID))
+                // The completed tower is praised only with the encouragement messages on, as each
+                // letter is (Android ea668a7: "Way to go" ran into the word and the next round).
+                if encouragementEnabled {
+                    speakLanguageTowerPraise(LanguageTowerPraise.completion(for: interfaceLocaleID))
+                }
             } else {
                 speechPlayer.speak(letterCue)
                 // A letter is praised only when encouragement is on (gestures).

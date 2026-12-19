@@ -2,8 +2,10 @@ import Foundation
 import XCTest
 @testable import MinikTripleShot
 
-// Parity tests for area s-one2 (spec 16-one2): TripleShotOneOnOneFragment.kt lines 1795-3467, part 2 of the split
-// class (TripleShotOneOnOneFragment+Part2.swift). Pure helpers only: nothing here needs the court, the views or a
+// Android 6b21d6b: the rating helpers' vectors follow the new formulas and roster (see ratingData), and bidiSafeName is
+// PlayerNameText.isolate (testBidiSafeNameAndBotScoreLine).
+// Parity tests for area s-one2 (spec 16-one2): TripleShotOneOnOneFragment.kt lines 1628-3341 (Android f5bc7f9), part 2
+// of the split class (TripleShotOneOnOneFragment+Part2.swift). Pure helpers only: nothing here needs the court, the views or a
 // running looper.
 //
 // Golden vectors come from the snapshot's own Kotlin (dd722e5) run on the JVM with kotlin-stdlib 2.3.21: the model
@@ -16,8 +18,11 @@ import XCTest
 // exclusion sets, draw counts), botQuizDelayMs, botQuizRetryDelayMs, botQuestionCorrectDeadlineMs, the race
 // schedule as scheduleBotQuestionAttempt drives those helpers (choice before delay from one generator, wrong picks
 // excluded), forceBotRaceResolutionIfDeadlinePassed (fake clock), the gendered string choice, isRtlUi,
-// bidiSafeName, formatBotScoreText and bidiSafeQuestionPrompt (ICU regex semantics, as Android's ICU-backed
-// java.util.regex).
+// bidiSafeName, formatBotScoreText (since Android 111205e / 9b10934 through ui/ScoreCell: the score on a line of its
+// own in a cell too narrow for the whole line) and bidiSafeQuestionPrompt (since Android bd01803 it hands the prompt to
+// QuestionBidi.forDisplay; QuestionBidi itself is tested with the model).
+// Constants added by Android f5bc7f9 (ARG_TOPICS, ARG_DEFENSE_LEVEL, the release meter, the % card, the fadeaway and
+// the bot's attack budget) and MIN_SHOT_CHANCE_PERCENT 5 are pinned from the f5bc7f9 source.
 // Not covered here (they need the court and the views): the ball-state handler, the bot attack / search loops,
 // botShoot, the HUD, the result overlay and the rematch.
 
@@ -176,6 +181,8 @@ final class OneOnOneTests: XCTestCase {
         XCTAssertEqual(F.ARG_COURT_ID as String, "one_on_one_court_id")
         XCTAssertEqual(F.ARG_SEED as String, "one_on_one_seed")
         XCTAssertEqual(F.ARG_CATEGORIES as String, "one_on_one_categories")
+        XCTAssertEqual(F.ARG_TOPICS as String, "one_on_one_topics")
+        XCTAssertEqual(F.ARG_DEFENSE_LEVEL as String, "one_on_one_defense_level")
         XCTAssertEqual(F.SCORE_TO_WIN as Int, 11)
         XCTAssertEqual(F.POSSESSION_HANDOFF_MS as Int64, 560)
         XCTAssertEqual(F.BOT_POSSESSION_SETTLE_MS as Int64, 520)
@@ -213,7 +220,7 @@ final class OneOnOneTests: XCTestCase {
         XCTAssertEqual(F.SHOT_METER_FINISH_SETTLE_MS as Int64, 330)
         XCTAssertEqual(F.SHOT_METER_POSE_TO_SET_MS as Int64, 520)
         XCTAssertEqual(F.SHOT_METER_FINISH_POSE_TO_SET_MS as Int64, 360)
-        XCTAssertEqual(F.MIN_SHOT_CHANCE_PERCENT as Int, 8)
+        XCTAssertEqual(F.MIN_SHOT_CHANCE_PERCENT as Int, 5)   // f5bc7f9: the same limits as ShotRelease.chance
         XCTAssertEqual(F.MAX_SHOT_CHANCE_PERCENT as Int, 95)
         XCTAssertEqual(F.BOT_OPEN_FINISH_MAX_CHANCE_PERCENT as Int, 99)
         XCTAssertEqual((F.BOT_JUMPER_FLOW_PENALTY as Float).bitPattern, 0x40400000)   // 3.0f
@@ -223,6 +230,11 @@ final class OneOnOneTests: XCTestCase {
         XCTAssertEqual(F.BOT_BETTER_SHOT_HARD_MAX_STEPS as Int, 54)
         XCTAssertEqual(F.BOT_BETTER_SHOT_SEARCH_TICK_MS as Int64, 46)
         XCTAssertEqual((F.SHOT_ESCAPE_DRAG_DP as Float).bitPattern, 0x41f00000)   // 30.0f
+        XCTAssertEqual(F.RELEASE_METER_TICK_MS as Int64, 16)
+        XCTAssertEqual(F.SHOT_RESULT_VISIBLE_MS as Int64, 1800)
+        XCTAssertEqual((F.FADEAWAY_CONTEST_SCALE as Float).bitPattern, 0x3f19999a)   // 0.6f
+        XCTAssertEqual((F.FADEAWAY_DIFFICULTY_PENALTY as Float).bitPattern, 0x40800000)   // 4.0f
+        XCTAssertEqual(F.BOT_POSSESSION_BUDGET_MS as Int64, 12_000)
         XCTAssertEqual((F.SHOT_FADE_DRAG_DP as Float).bitPattern, 0x42080000)   // 34.0f
         XCTAssertEqual(F.HUMAN_SHOT_ROLL_SALT as Int64, 6001133726880582977)
         XCTAssertEqual(F.BOT_SHOT_ROLL_SALT as Int64, 6001133726779528275)
@@ -317,7 +329,7 @@ final class OneOnOneTests: XCTestCase {
         )
         let fragment = F.newInstance(config: config)
         let args = fragment.requireArguments()
-        XCTAssertEqual(args.size(), 7)
+        XCTAssertEqual(args.size(), 9)
         XCTAssertEqual(args.getString("one_on_one_player_name"), "Noa")
         XCTAssertEqual(args.getString("one_on_one_human_character"), "rooza")
         XCTAssertEqual(args.getString("one_on_one_bot_character"), "nova")
@@ -326,6 +338,11 @@ final class OneOnOneTests: XCTestCase {
         XCTAssertEqual(args.getLong("one_on_one_seed", 0), -42)
         // `ArrayList(config.selectedCategories.map { it.name })`: the set's insertion order, not the enum order.
         XCTAssertEqual(args.getStringArrayList("one_on_one_categories"), ["MATH", "GENERAL_KNOWLEDGE", "SCIENCE"])
+        // f5bc7f9: the defender level by name (the config default is DefenseLevel.DEFAULT = NORMAL) and the chosen
+        // topic keys, sorted (none chosen: every topic of the subjects).
+        XCTAssertEqual(args.getString("one_on_one_defense_level"), config.defenseLevel.name)
+        XCTAssertEqual(args.getString("one_on_one_defense_level"), "NORMAL")
+        XCTAssertEqual(args.getStringArrayList("one_on_one_topics"), [])
     }
 
     // MARK: - Rating helpers (L3250-3269, spec 16 section 7.5)
@@ -586,86 +603,114 @@ final class OneOnOneTests: XCTestCase {
         }
     }
 
+    /// Android 6b21d6b (cbbbcf9): `bidiSafeName(raw) = PlayerNameText.isolate(raw)`: a first-strong isolate (FSI U+2068
+    /// ... PDI U+2069) around every non-empty name in every language, unchanged when the name is already isolated as a
+    /// whole; the bot's score line isolates the name, and in RTL the whole line too (LRI ... PDI). Android 111205e
+    /// (9b10934): the line is ScoreCell's; a cell whose width is not known yet gets the one-line form.
     func testBidiSafeNameAndBotScoreLine() {
         let fragment = makeAttachedFragment()
+        fragment.botScoreText = ATextView()
         let lri = OneOnOneTests.LRI
         let pdi = OneOnOneTests.PDI
+        let fsi = "\u{2068}"
         let hebrewName = "\u{05DE}\u{05D0}\u{05D9}\u{05D4}"
 
         setLanguage("he")
-        XCTAssertEqual(fragment.bidiSafeName(raw: "Maya"), lri + "Maya" + pdi)
-        XCTAssertEqual(fragment.bidiSafeName(raw: "Buddy 23"), lri + "Buddy 23" + pdi)
-        // Only an ASCII letter triggers the isolate.
-        XCTAssertEqual(fragment.bidiSafeName(raw: hebrewName), hebrewName)
-        XCTAssertEqual(fragment.bidiSafeName(raw: "23"), "23")
-        XCTAssertEqual(fragment.bidiSafeName(raw: "\u{00C9}lan"), lri + "\u{00C9}lan" + pdi)
-        XCTAssertEqual(fragment.bidiSafeName(raw: "\u{00C9}\u{00E9}"), "\u{00C9}\u{00E9}")
-        // The bot score line is isolated as a whole in RTL, without a letter check (U+00B7 middle dot).
-        XCTAssertEqual(fragment.formatBotScoreText(name: "Mia Essence Skies", score: 0), lri + "Mia Essence Skies \u{00B7} 0" + pdi)
-        XCTAssertEqual(fragment.formatBotScoreText(name: hebrewName, score: 11), lri + hebrewName + " \u{00B7} 11" + pdi)
+        XCTAssertEqual(fragment.bidiSafeName(raw: "Maya"), fsi + "Maya" + pdi)
+        XCTAssertEqual(fragment.bidiSafeName(raw: "Buddy 23"), fsi + "Buddy 23" + pdi)
+        XCTAssertEqual(fragment.bidiSafeName(raw: hebrewName), fsi + hebrewName + pdi)
+        XCTAssertEqual(fragment.bidiSafeName(raw: "23"), fsi + "23" + pdi)
+        XCTAssertEqual(fragment.bidiSafeName(raw: ""), "")
+        // Already isolated as a whole (LRI / RLI / FSI ... PDI): unchanged.
+        XCTAssertEqual(fragment.bidiSafeName(raw: lri + "Maya" + pdi), lri + "Maya" + pdi)
+        XCTAssertEqual(fragment.bidiSafeName(raw: fsi + hebrewName + pdi), fsi + hebrewName + pdi)
+        // The bot score line is isolated as a whole in RTL (U+00B7 middle dot), the name inside it too.
+        XCTAssertEqual(fragment.formatBotScoreText(name: "Mia Essence Skies", score: 0),
+                       lri + fsi + "Mia Essence Skies" + pdi + " \u{00B7} 0" + pdi)
+        XCTAssertEqual(fragment.formatBotScoreText(name: hebrewName, score: 11), lri + fsi + hebrewName + pdi + " \u{00B7} 11" + pdi)
 
         setLanguage("en")
-        XCTAssertEqual(fragment.bidiSafeName(raw: "Maya"), "Maya")
-        XCTAssertEqual(fragment.formatBotScoreText(name: "Mia Essence Skies", score: 7), "Mia Essence Skies \u{00B7} 7")
+        XCTAssertEqual(fragment.bidiSafeName(raw: "Maya"), fsi + "Maya" + pdi)
+        XCTAssertEqual(fragment.bidiSafeName(raw: hebrewName), fsi + hebrewName + pdi)
+        XCTAssertEqual(fragment.formatBotScoreText(name: "Mia Essence Skies", score: 7), fsi + "Mia Essence Skies" + pdi + " \u{00B7} 7")
 
-        // A non-he/en device: Hebrew strings (values/) but LTR rules, no isolation (spec 16 section 8.11).
+        // A non-he/en device: Hebrew strings (values/) but LTR rules (spec 16 section 8.11): the name is isolated,
+        // the line is not.
         setLanguage("fr")
-        XCTAssertEqual(fragment.bidiSafeName(raw: "Maya"), "Maya")
-        XCTAssertEqual(fragment.formatBotScoreText(name: "Maya", score: 3), "Maya \u{00B7} 3")
+        XCTAssertEqual(fragment.bidiSafeName(raw: "Maya"), fsi + "Maya" + pdi)
+        XCTAssertEqual(fragment.formatBotScoreText(name: "Maya", score: 3), fsi + "Maya" + pdi + " \u{00B7} 3")
     }
 
-    func testBidiSafeQuestionPromptIsolatesArithmeticRuns() {
+    /// Android 111205e (9b10934, ui/ScoreCell): "name \u{00B7} score" stays on one line while it fits the cell's width at
+    /// the cell's own size; otherwise the score goes on a line of its own (never among the name's words) and the RTL
+    /// line is not isolated as a whole. The long name is the one of Android's ScoreCellTextTest.
+    func testBotScoreLinePutsTheScoreOnItsOwnLineWhenTheCellIsTooNarrow() {
         let fragment = makeAttachedFragment()
+        let cell = ATextView()
+        fragment.botScoreText = cell
         let lri = OneOnOneTests.LRI
         let pdi = OneOnOneTests.PDI
-        let howMuch = "\u{05DB}\u{05DE}\u{05D4} \u{05D6}\u{05D4} "   // Hebrew "how much is "
-
-        setLanguage("en")
-        XCTAssertEqual(fragment.bidiSafeQuestionPrompt(raw: "15 - 8"), "15 - 8")
+        let fsi = "\u{2068}"
+        let name = "Mia Essence Skies"
+        let oneLineWidth = Int(APaint(cell.paint).measureText(ScoreCellText.oneLine(name, "0", " \u{00B7} ")))
+        XCTAssertGreaterThan(oneLineWidth, 20)
+        let padding = cell.compoundPaddingLeft + cell.compoundPaddingRight
+        func layOut(_ width: Int) {
+            cell.measure(AMeasureSpec.makeMeasureSpec(width + padding, AMeasureSpec.EXACTLY),
+                         AMeasureSpec.makeMeasureSpec(0, AMeasureSpec.UNSPECIFIED))
+            cell.layout(0, 0, cell.measuredWidth, cell.measuredHeight)
+        }
 
         setLanguage("he")
-        XCTAssertEqual(fragment.bidiSafeQuestionPrompt(raw: "15 - 8"), lri + "15 - 8" + pdi)
-        // Matches are left to right and non-overlapping: only "3 + 4" in "3 + 4 + 5".
-        XCTAssertEqual(fragment.bidiSafeQuestionPrompt(raw: "3 + 4 + 5"), lri + "3 + 4" + pdi + " + 5")
-        XCTAssertEqual(fragment.bidiSafeQuestionPrompt(raw: "2,5 \u{00D7} 4"), lri + "2,5 \u{00D7} 4" + pdi)
-        XCTAssertEqual(fragment.bidiSafeQuestionPrompt(raw: howMuch + "6\u{00F7}2?"), howMuch + lri + "6\u{00F7}2" + pdi + "?")
-        XCTAssertEqual(fragment.bidiSafeQuestionPrompt(raw: "1.5*2 = ?"), lri + "1.5*2" + pdi + " = ?")
-        XCTAssertEqual(fragment.bidiSafeQuestionPrompt(raw: "7 / 7 / 7"), lri + "7 / 7" + pdi + " / 7")
-        // U+2212 MINUS SIGN and U+2013 EN DASH are not operators.
-        XCTAssertEqual(fragment.bidiSafeQuestionPrompt(raw: "10\u{2212}3"), "10\u{2212}3")
-        XCTAssertEqual(fragment.bidiSafeQuestionPrompt(raw: "10 \u{2013} 3"), "10 \u{2013} 3")
-        XCTAssertEqual(fragment.bidiSafeQuestionPrompt(raw: howMuch), howMuch)
-        // ICU semantics, as on Android (java.util.regex is ICU4C-backed there): `\s` includes NO-BREAK SPACE and
-        // `\d` any decimal digit (Arabic-Indic digits here).
-        XCTAssertEqual(fragment.bidiSafeQuestionPrompt(raw: "15\u{00A0}-\u{00A0}8"), lri + "15\u{00A0}-\u{00A0}8" + pdi)
-        XCTAssertEqual(fragment.bidiSafeQuestionPrompt(raw: "\u{0661}\u{0665} - \u{0668}"),
-                       lri + "\u{0661}\u{0665} - \u{0668}" + pdi)
+        layOut(oneLineWidth)   // exactly as wide as the line: it fits
+        XCTAssertEqual(fragment.formatBotScoreText(name: name, score: 0), lri + fsi + name + pdi + " \u{00B7} 0" + pdi)
+        layOut(oneLineWidth - 10)
+        XCTAssertEqual(fragment.formatBotScoreText(name: name, score: 0), fsi + name + pdi + "\n0")
+
+        setLanguage("en")
+        XCTAssertEqual(fragment.formatBotScoreText(name: name, score: 0), fsi + name + pdi + "\n0")
+        layOut(oneLineWidth + 10)
+        XCTAssertEqual(fragment.formatBotScoreText(name: name, score: 0), fsi + name + pdi + " \u{00B7} 0")
     }
 
-    func testOne2RegexReplaceIsKotlinRegexReplace() {
-        let regex = F.One2Regex(F.ONE2_ARITHMETIC_PATTERN)
-        XCTAssertEqual(regex.replace("no arithmetic") { "[" + $0 + "]" }, "no arithmetic")
-        XCTAssertEqual(regex.replace("1+1 and 2-2") { "[" + $0 + "]" }, "[1+1] and [2-2]")
-        XCTAssertEqual(regex.replace("x 12.5 / 0,5 y") { "<" + $0 + ">" }, "x <12.5 / 0,5> y")
-        // UTF-16 offsets around a supplementary character before the match.
-        XCTAssertEqual(regex.replace("\u{1F3C0} 3*3") { "(" + $0 + ")" }, "\u{1F3C0} (3*3)")
+    /// Android bd01803: `bidiSafeQuestionPrompt(raw) = QuestionBidi.forDisplay(raw, isRtlUi())`.
+    func testBidiSafeQuestionPromptHandsThePromptToQuestionBidi() {
+        let fragment = makeAttachedFragment()
+        let howMuch = "\u{05DB}\u{05DE}\u{05D4} \u{05D6}\u{05D4} "   // Hebrew "how much is "
+        let prompts = ["15 - 8", "3 + 4 + 5", howMuch + "6\u{00F7}2?", "p.getX()", howMuch + "p.getX()?", howMuch]
+
+        setLanguage("en")
+        for prompt in prompts {
+            // Left-to-right UI: the prompt is shown as it is.
+            XCTAssertEqual(fragment.bidiSafeQuestionPrompt(raw: prompt), prompt)
+            XCTAssertEqual(fragment.bidiSafeQuestionPrompt(raw: prompt), QuestionBidi.forDisplay(text: prompt, rtl: false))
+        }
+
+        setLanguage("he")
+        for prompt in prompts {
+            XCTAssertEqual(fragment.bidiSafeQuestionPrompt(raw: prompt), QuestionBidi.forDisplay(text: prompt, rtl: true))
+        }
     }
 
     // MARK: - Golden data (golden.txt of the JVM harness)
 
+    /// Android 6b21d6b (d01feaf): `effectiveDunkAbility = (dunking * 0.70f + jumping * 0.20f + sizeRating * 0.10f)`
+    /// and `effectiveBlock = blocking` over the 6b21d6b roster (real heights, the owner's new ratings, Kyra and Gaya
+    /// apart), recomputed in Float32 from the Kotlin formulas and ratings by a script that reproduces all 12 previous
+    /// (fea74ed) rows from the fea74ed Kotlin.
     private static let ratingData = """
-RATING bob 49 54
-RATING woman_dark 73 58
-RATING rooza 79 56
-RATING nova 88 83
-RATING unicorn_32 84 88
-RATING coach_67 78 83
-RATING zephyr 90 79
-RATING kyra 90 79
-RATING kyra_original 90 79
-RATING flare 92 79
-RATING ace_23 82 62
-RATING buddy_23 65 47
+RATING bob 48 52
+RATING woman_dark 74 48
+RATING rooza 75 43
+RATING nova 84 79
+RATING unicorn_32 78 92
+RATING coach_67 78 86
+RATING zephyr 90 76
+RATING kyra 89 85
+RATING kyra_original 87 76
+RATING flare 92 88
+RATING ace_23 82 50
+RATING buddy_23 57 35
 """
 
     private static let attackData = """

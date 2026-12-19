@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_react_native_001" level="1">
+    <prompt lang="en">What is React Native?</prompt>
+    <answer correct="false">A CSS framework for styling mobile websites</answer>
+    <answer correct="false">A browser engine for Android phones</answer>
+    <answer correct="true">A framework for native apps using React</answer>
+    <answer correct="false">A database for mobile apps</answer>
+    <explanation lang="en">React Native lets you build Android and iOS apps with React and JavaScript, rendering real native UI.</explanation>
+  </question>
+  <question id="prog_react_native_002" level="1">
+    <prompt lang="en">Does a React Native app show its UI inside a WebView?</prompt>
+    <answer correct="false">Yes, every screen is an HTML page</answer>
+    <answer correct="false">Yes, but only on Android</answer>
+    <answer correct="false">Only when the app is offline</answer>
+    <answer correct="true">No, it renders real native views</answer>
+    <explanation lang="en">Components like &lt;View&gt; become real platform views, such as UIView on iOS and ViewGroup on Android.</explanation>
+  </question>
+  <question id="prog_react_native_003" level="1">
+    <prompt lang="en">Which component is the basic building block for layout, like a &lt;div&gt;?</prompt>
+    <answer correct="false">&lt;Text&gt;</answer>
+    <answer correct="false">&lt;Pane&gt;</answer>
+    <answer correct="true">&lt;View&gt;</answer>
+    <answer correct="false">&lt;Box&gt;</answer>
+    <explanation lang="en">&lt;View&gt; is the basic container that supports Flexbox layout, style, touch handling and accessibility.</explanation>
+  </question>
+  <question id="prog_react_native_004" level="1">
+    <prompt lang="en">Where must plain text strings go in React Native?</prompt>
+    <answer correct="false">Directly inside any &lt;View&gt;</answer>
+    <answer correct="false">Inside a &lt;p&gt; element</answer>
+    <answer correct="false">Inside a &lt;span&gt; element</answer>
+    <answer correct="true">Inside a &lt;Text&gt; component</answer>
+    <explanation lang="en">A text string placed directly in a &lt;View&gt; throws an error. All text must be wrapped in &lt;Text&gt;.</explanation>
+  </question>
+  <question id="prog_react_native_005" level="1">
+    <prompt lang="en">Which language do you write React Native app code in?</prompt>
+    <answer correct="false">Dart, the Flutter language</answer>
+    <answer correct="false">C# with XAML markup files</answer>
+    <answer correct="true">JavaScript or TypeScript</answer>
+    <answer correct="false">Ruby with an Android SDK</answer>
+    <explanation lang="en">App logic and UI are written in JavaScript or TypeScript. New projects use TypeScript by default.</explanation>
+  </question>
+  <question id="prog_react_native_006" level="1">
+    <prompt lang="en">Which company created React Native?</prompt>
+    <answer correct="false">Google</answer>
+    <answer correct="false">Microsoft</answer>
+    <answer correct="true">Meta</answer>
+    <answer correct="false">Apple</answer>
+    <explanation lang="en">Meta (then Facebook) open-sourced React Native in 2015 and still maintains it with the community.</explanation>
+  </question>
+  <question id="prog_react_native_007" level="1">
+    <prompt lang="en">Which two mobile platforms does React Native mainly target?</prompt>
+    <answer correct="false">Windows Phone and Symbian</answer>
+    <answer correct="false">Android and BlackBerry</answer>
+    <answer correct="false">iOS and webOS</answer>
+    <answer correct="true">Android and iOS</answer>
+    <explanation lang="en">React Native officially targets Android and iOS. Other platforms, like Windows and the web, come from separate projects.</explanation>
+  </question>
+  <question id="prog_react_native_008" level="1">
+    <prompt lang="en">What is Expo?</prompt>
+    <answer correct="true">A React Native framework with tools</answer>
+    <answer correct="false">A paid replacement for the React library</answer>
+    <answer correct="false">A phone emulator Apple made for Macs</answer>
+    <answer correct="false">A JavaScript test runner</answer>
+    <explanation lang="en">Expo is a framework and a set of tools and services for building, running and shipping React Native apps.</explanation>
+  </question>
+  <question id="prog_react_native_009" level="1">
+    <prompt lang="en">Which component shows a picture?</prompt>
+    <answer correct="false">&lt;Picture&gt;</answer>
+    <answer correct="true">&lt;Image&gt;</answer>
+    <answer correct="false">&lt;Img&gt;</answer>
+    <answer correct="false">&lt;Photo&gt;</answer>
+    <explanation lang="en">&lt;Image&gt; displays images from the app bundle, the network or the device, through its source prop.</explanation>
+  </question>
+  <question id="prog_react_native_010" level="1">
+    <prompt lang="en">Which component lets the user type text?</prompt>
+    <answer correct="false">&lt;Input&gt;</answer>
+    <answer correct="false">&lt;TextField&gt;</answer>
+    <answer correct="true">&lt;TextInput&gt;</answer>
+    <answer correct="false">&lt;EditText&gt;</answer>
+    <explanation lang="en">&lt;TextInput&gt; is the core text field. Its onChangeText prop receives the new text on every change.</explanation>
+  </question>
+  <question id="prog_react_native_011" level="1">
+    <prompt lang="en">How do you style components in React Native?</prompt>
+    <answer correct="true">With JS objects in the style prop</answer>
+    <answer correct="false">With .css files imported by each screen</answer>
+    <answer correct="false">With &lt;style&gt; tags in an HTML head</answer>
+    <answer correct="false">Only with native XML layout files</answer>
+    <explanation lang="en">Styles are plain JavaScript objects with camelCase names, such as backgroundColor, passed to the style prop.</explanation>
+  </question>
+  <question id="prog_react_native_012" level="1">
+    <prompt lang="en">How are style property names written in React Native?</prompt>
+    <answer correct="true">camelCase, like backgroundColor</answer>
+    <answer correct="false">kebab-case, like background-color</answer>
+    <answer correct="false">snake_case, like background_color</answer>
+    <answer correct="false">UPPER_CASE, like BACKGROUND_COLOR</answer>
+    <explanation lang="en">Style keys are JavaScript property names, so CSS's background-color becomes backgroundColor.</explanation>
+  </question>
+  <question id="prog_react_native_013" level="1">
+    <prompt lang="en">Which JavaScript engine do React Native apps use by default?</prompt>
+    <answer correct="false">V8</answer>
+    <answer correct="false">SpiderMonkey</answer>
+    <answer correct="true">Hermes</answer>
+    <answer correct="false">Chakra</answer>
+    <explanation lang="en">Hermes, built by Meta for React Native, is the default engine and improves start-up time and memory use.</explanation>
+  </question>
+  <question id="prog_react_native_014" level="1">
+    <prompt lang="en">Which component makes a long page scrollable?</prompt>
+    <answer correct="false">&lt;Scroller&gt;</answer>
+    <answer correct="true">&lt;ScrollView&gt;</answer>
+    <answer correct="false">&lt;Overflow&gt;</answer>
+    <answer correct="false">&lt;PageView&gt;</answer>
+    <explanation lang="en">&lt;ScrollView&gt; wraps content taller than the screen so it can scroll, vertically by default.</explanation>
+  </question>
+  <question id="prog_react_native_015" level="1">
+    <prompt lang="en">Which component efficiently shows a long list of data?</prompt>
+    <answer correct="true">&lt;FlatList&gt;</answer>
+    <answer correct="false">&lt;List&gt;</answer>
+    <answer correct="false">&lt;Table&gt;</answer>
+    <answer correct="false">&lt;Rows&gt;</answer>
+    <explanation lang="en">&lt;FlatList&gt; renders only the items near the screen, so it handles long lists well.</explanation>
+  </question>
+  <question id="prog_react_native_016" level="1">
+    <prompt lang="en">Which prop on &lt;Button&gt; sets its label?</prompt>
+    <answer correct="false">label</answer>
+    <answer correct="false">text</answer>
+    <answer correct="true">title</answer>
+    <answer correct="false">caption</answer>
+    <explanation lang="en">&lt;Button title="Save" onPress={save} /&gt; is the simple built-in button, and title is required.</explanation>
+  </question>
+  <question id="prog_react_native_017" level="1">
+    <prompt lang="en">Which prop runs a function when a button is tapped?</prompt>
+    <answer correct="false">onClick</answer>
+    <answer correct="false">onTap</answer>
+    <answer correct="true">onPress</answer>
+    <answer correct="false">onTouch</answer>
+    <explanation lang="en">Button, Pressable and the Touchable components call onPress when the user taps them.</explanation>
+  </question>
+  <question id="prog_react_native_018" level="1">
+    <prompt lang="en">What is Expo Go?</prompt>
+    <answer correct="false">A paid hosting service for web APIs</answer>
+    <answer correct="true">A free app that runs Expo projects</answer>
+    <answer correct="false">A port of React to the Go language</answer>
+    <answer correct="false">A GPS module for showing maps</answer>
+    <explanation lang="en">Expo Go is a free app from the app stores that loads your project from your computer by scanning a QR code.</explanation>
+  </question>
+  <question id="prog_react_native_019" level="1">
+    <prompt lang="en">Which command creates a new Expo app?</prompt>
+    <answer correct="false">npm init expo-native</answer>
+    <answer correct="true">npx create-expo-app@latest</answer>
+    <answer correct="false">expo new app</answer>
+    <answer correct="false">npx react-native-expo init</answer>
+    <explanation lang="en">npx create-expo-app@latest is the command the React Native docs recommend for starting a new app.</explanation>
+  </question>
+  <question id="prog_react_native_020" level="1">
+    <prompt lang="en">Which component shows a spinning loading indicator?</prompt>
+    <answer correct="false">&lt;Spinner&gt;</answer>
+    <answer correct="false">&lt;Loader&gt;</answer>
+    <answer correct="false">&lt;ProgressRing&gt;</answer>
+    <answer correct="true">&lt;ActivityIndicator&gt;</answer>
+    <explanation lang="en">&lt;ActivityIndicator size="large" /&gt; shows the platform's circular loading spinner.</explanation>
+  </question>
+  <question id="prog_react_native_021" level="1">
+    <prompt lang="en">Which component shows an on/off toggle?</prompt>
+    <answer correct="true">&lt;Switch&gt;</answer>
+    <answer correct="false">&lt;Toggle&gt;</answer>
+    <answer correct="false">&lt;CheckBox&gt;</answer>
+    <answer correct="false">&lt;OnOff&gt;</answer>
+    <explanation lang="en">&lt;Switch&gt; renders a native toggle. Pass it a value and update that value in onValueChange.</explanation>
+  </question>
+  <question id="prog_react_native_022" level="1">
+    <prompt lang="en">In which direction does Flexbox lay out children by default in React Native?</prompt>
+    <answer correct="false">In a row, from left to right</answer>
+    <answer correct="false">In a row, from right to left</answer>
+    <answer correct="true">In a column, top to bottom</answer>
+    <answer correct="false">In a grid, one cell at a time</answer>
+    <explanation lang="en">flexDirection defaults to column in React Native, unlike the web, where the default is row.</explanation>
+  </question>
+  <question id="prog_react_native_023" level="1">
+    <prompt lang="en">What unit are numbers like width: 100 in React Native?</prompt>
+    <answer correct="false">Physical pixels of the screen</answer>
+    <answer correct="true">Density-independent pixels</answer>
+    <answer correct="false">Millimeters on the glass</answer>
+    <answer correct="false">Percent of the screen width</answer>
+    <explanation lang="en">Sizes are unitless density-independent pixels, so a 100-wide box looks about the same size on every screen.</explanation>
+  </question>
+  <question id="prog_react_native_024" level="1">
+    <prompt lang="en">What does Fast Refresh do?</prompt>
+    <answer correct="true">Shows code edits in the app right away</answer>
+    <answer correct="false">Clears the app's cache on every launch</answer>
+    <answer correct="false">Makes the release build run faster</answer>
+    <answer correct="false">Reloads data from the server often</answer>
+    <explanation lang="en">Fast Refresh applies saved edits to the running app within seconds and keeps component state when it can.</explanation>
+  </question>
+  <question id="prog_react_native_025" level="1">
+    <prompt lang="en">What is Metro in React Native?</prompt>
+    <answer correct="true">The JavaScript bundler</answer>
+    <answer correct="false">A library for screen navigation</answer>
+    <answer correct="false">The Flexbox layout engine</answer>
+    <answer correct="false">A tool for running unit tests</answer>
+    <explanation lang="en">Metro bundles your JavaScript and assets and serves them to the app during development.</explanation>
+  </question>
+  <question id="prog_react_native_026" level="1">
+    <prompt lang="en">Which component gives a tap area that can wrap any content?</prompt>
+    <answer correct="false">&lt;Clickable&gt;</answer>
+    <answer correct="true">&lt;Pressable&gt;</answer>
+    <answer correct="false">&lt;Tap&gt;</answer>
+    <answer correct="false">&lt;Touch&gt;</answer>
+    <explanation lang="en">&lt;Pressable&gt; detects presses on any child content and offers onPress, onLongPress and a pressed state.</explanation>
+  </question>
+  <question id="prog_react_native_027" level="1">
+    <prompt lang="en">Which prop of &lt;Image&gt; tells it what picture to show?</prompt>
+    <answer correct="false">src</answer>
+    <answer correct="false">imageUrl</answer>
+    <answer correct="false">uri</answer>
+    <answer correct="true">source</answer>
+    <explanation lang="en">&lt;Image source={require('./logo.png')} /&gt; or source={{ uri: url }} sets the picture.</explanation>
+  </question>
+  <question id="prog_react_native_028" level="1">
+    <prompt lang="en">Does the code of a React Native app run in the phone's web browser?</prompt>
+    <answer correct="true">No, an engine inside the app runs it</answer>
+    <answer correct="false">Yes, in the phone's Chrome or Safari</answer>
+    <answer correct="false">Yes, in a hidden browser tab</answer>
+    <answer correct="false">Only when it is being debugged</answer>
+    <explanation lang="en">The JavaScript runs in an engine embedded in the app, Hermes by default, not in a browser.</explanation>
+  </question>
+  <question id="prog_react_native_029" level="1">
+    <prompt lang="en">Which style makes a View fill all the free space of its parent?</prompt>
+    <answer correct="false">width: 'auto'</answer>
+    <answer correct="true">flex: 1</answer>
+    <answer correct="false">display: 'block'</answer>
+    <answer correct="false">size: 'full'</answer>
+    <explanation lang="en">flex: 1 makes a view grow along the main axis to take the available space of its parent.</explanation>
+  </question>
+  <question id="prog_react_native_030" level="1">
+    <prompt lang="en">How do you start Metro for an Expo project?</prompt>
+    <answer correct="false">expo serve --dev</answer>
+    <answer correct="false">npm run metro</answer>
+    <answer correct="false">npx metro-start</answer>
+    <answer correct="true">npx expo start</answer>
+    <explanation lang="en">npx expo start runs Metro and shows a QR code and keys to open the app on a device or emulator.</explanation>
+  </question>
+  <question id="prog_react_native_031" level="1">
+    <prompt lang="en">Which helper creates a group of named styles?</prompt>
+    <answer correct="true">StyleSheet.create</answer>
+    <answer correct="false">Style.define</answer>
+    <answer correct="false">CSS.createSheet</answer>
+    <answer correct="false">makeStyles</answer>
+    <explanation lang="en">const styles = StyleSheet.create({ box: { padding: 8 } }) groups styles and gives type checking.</explanation>
+  </question>
+  <question id="prog_react_native_032" level="1">
+    <prompt lang="en">What does &lt;Modal&gt; do?</prompt>
+    <answer correct="false">Shows a short toast at the bottom</answer>
+    <answer correct="false">Opens the phone's settings screen</answer>
+    <answer correct="false">Moves to the next screen in a stack</answer>
+    <answer correct="true">Shows content on top of the app</answer>
+    <explanation lang="en">&lt;Modal visible={open}&gt; presents its children over the current screen, for example as a dialog.</explanation>
+  </question>
+  <question id="prog_react_native_033" level="1">
+    <prompt lang="en">Which object tells your code whether it runs on iOS or Android?</prompt>
+    <answer correct="false">Device</answer>
+    <answer correct="false">System</answer>
+    <answer correct="true">Platform</answer>
+    <answer correct="false">Environment</answer>
+    <explanation lang="en">Platform.OS is 'ios' or 'android', so code can branch per platform.</explanation>
+  </question>
+  <question id="prog_react_native_034" level="1">
+    <prompt lang="en">How can you open the Dev Menu on a physical phone?</prompt>
+    <answer correct="false">Press the volume keys</answer>
+    <answer correct="false">Tap the screen three times</answer>
+    <answer correct="false">Rotate the phone</answer>
+    <answer correct="true">Shake the device</answer>
+    <explanation lang="en">Shaking the device opens the Dev Menu, with options such as Reload and Open DevTools.</explanation>
+  </question>
+  <question id="prog_react_native_035" level="1">
+    <prompt lang="en">How do you show a local image file from your project?</prompt>
+    <answer correct="false">source="./logo.png"</answer>
+    <answer correct="true">source={require('./logo.png')}</answer>
+    <answer correct="false">source={import('./logo.png')}</answer>
+    <answer correct="false">source={asset('./logo.png')}</answer>
+    <explanation lang="en">require with a fixed path lets Metro bundle the image and know its size.</explanation>
+  </question>
+  <question id="prog_react_native_036" level="1">
+    <prompt lang="en">What do safe area insets keep content away from?</prompt>
+    <answer correct="false">Slow or dropped network requests</answer>
+    <answer correct="true">The notch, status bar and home bar</answer>
+    <answer correct="false">Pixels damaged by screen burn-in</answer>
+    <answer correct="false">Text the user enlarged in settings</answer>
+    <explanation lang="en">Safe area insets mark space taken by notches, status bars and home indicators, so content is not hidden.</explanation>
+  </question>
+  <question id="prog_react_native_037" level="1">
+    <prompt lang="en">Which library is the common choice for moving between screens?</prompt>
+    <answer correct="false">React Router DOM</answer>
+    <answer correct="false">Redux</answer>
+    <answer correct="false">Axios</answer>
+    <answer correct="true">React Navigation</answer>
+    <explanation lang="en">React Navigation provides stack, tab and drawer navigators for moving between screens in an app.</explanation>
+  </question>
+  <question id="prog_react_native_038" level="1">
+    <prompt lang="en">Where does console.log output go while you develop the app?</prompt>
+    <answer correct="true">To the DevTools console</answer>
+    <answer correct="false">To a system alert on the phone</answer>
+    <answer correct="false">To a file in the photo gallery</answer>
+    <answer correct="false">Nowhere, it is blocked</answer>
+    <explanation lang="en">Logs appear in the React Native DevTools console, opened from the Dev Menu or with j in the terminal.</explanation>
+  </question>
+  <question id="prog_react_native_039" level="1">
+    <prompt lang="en">Can a React Native app be published to Google Play and the App Store?</prompt>
+    <answer correct="false">Only to Google Play</answer>
+    <answer correct="false">Only to the App Store</answer>
+    <answer correct="false">No, only as a website</answer>
+    <answer correct="true">Yes, to both stores</answer>
+    <explanation lang="en">React Native builds real Android and iOS apps, which are published to the stores like any native app.</explanation>
+  </question>
+  <question id="prog_react_native_040" level="1">
+    <prompt lang="en">What does "Learn once, write anywhere" mean for React Native?</prompt>
+    <answer correct="false">One app binary runs on all phones</answer>
+    <answer correct="false">Code must be rewritten for each OS</answer>
+    <answer correct="false">Only web developers can use it</answer>
+    <answer correct="true">Use React skills on many platforms</answer>
+    <explanation lang="en">You reuse React knowledge and much of the code across platforms, while still writing platform-specific parts when needed.</explanation>
+  </question>
+  <question id="prog_react_native_041" level="2">
+    <prompt lang="en">What does onChangeText on a &lt;TextInput&gt; receive?</prompt>
+    <answer correct="false">The key that was pressed</answer>
+    <answer correct="false">A DOM change event</answer>
+    <answer correct="true">The new text as a string</answer>
+    <answer correct="false">The input's previous value</answer>
+    <explanation lang="en">onChangeText gets the updated string directly. onChange gets the native event object instead.</explanation>
+  </question>
+  <question id="prog_react_native_042" level="2">
+    <prompt lang="en">Which TextInput prop hides the typed characters of a password?</prompt>
+    <answer correct="false">type="password"</answer>
+    <answer correct="false">hidden</answer>
+    <answer correct="false">mask="*"</answer>
+    <answer correct="true">secureTextEntry</answer>
+    <explanation lang="en">secureTextEntry shows dots instead of the typed characters. TextInput has no type prop like HTML.</explanation>
+  </question>
+  <question id="prog_react_native_043" level="2">
+    <prompt lang="en">Which FlatList prop draws each row?</prompt>
+    <answer correct="true">renderItem</answer>
+    <answer correct="false">renderRow</answer>
+    <answer correct="false">itemComponent</answer>
+    <answer correct="false">children</answer>
+    <explanation lang="en">renderItem={({ item }) =&gt; &lt;Row item={item} /&gt;} is called for each item in data.</explanation>
+  </question>
+  <question id="prog_react_native_044" level="2">
+    <prompt lang="en">Which FlatList prop gives each item a unique key?</prompt>
+    <answer correct="false">keyGenerator</answer>
+    <answer correct="false">getItemKey</answer>
+    <answer correct="true">keyExtractor</answer>
+    <answer correct="false">uniqueIdProp</answer>
+    <explanation lang="en">keyExtractor={(item) =&gt; item.id} returns a string key. By default FlatList uses item.key, then item.id, then the index.</explanation>
+  </question>
+  <question id="prog_react_native_045" level="2">
+    <prompt lang="en">What is the main difference between ScrollView and FlatList?</prompt>
+    <answer correct="true">ScrollView renders all children at once</answer>
+    <answer correct="false">FlatList can only scroll sideways, not down</answer>
+    <answer correct="false">ScrollView works only on iOS devices</answer>
+    <answer correct="false">FlatList items cannot contain any images</answer>
+    <explanation lang="en">ScrollView mounts every child, even off screen. FlatList renders items lazily near the visible area.</explanation>
+  </question>
+  <question id="prog_react_native_046" level="2">
+    <prompt lang="en">Which component groups list items under headers?</prompt>
+    <answer correct="false">GroupList</answer>
+    <answer correct="false">HeaderList</answer>
+    <answer correct="true">SectionList</answer>
+    <answer correct="false">FlatGroup</answer>
+    <explanation lang="en">SectionList takes sections, each with a data array, and renderSectionHeader draws each header.</explanation>
+  </question>
+  <question id="prog_react_native_047" level="2">
+    <prompt lang="en">To show a network image, what must you also give &lt;Image&gt;?</prompt>
+    <answer correct="false">A caching policy</answer>
+    <answer correct="false">An alt text label</answer>
+    <answer correct="true">A width and height</answer>
+    <answer correct="false">A file extension</answer>
+    <explanation lang="en">A remote image's size is unknown until it loads, so you must set width and height in its style.</explanation>
+  </question>
+  <question id="prog_react_native_048" level="2">
+    <prompt lang="en">How do you combine two styles on one component?</prompt>
+    <answer correct="true">style={[styles.a, styles.b]}</answer>
+    <answer correct="false">style={styles.a &amp;&amp; styles.b}</answer>
+    <answer correct="false">className="a b"</answer>
+    <answer correct="false">style={merge(a, b)}</answer>
+    <explanation lang="en">A style array merges its entries, and later ones win, so styles.b overrides styles.a.</explanation>
+  </question>
+  <question id="prog_react_native_049" level="2">
+    <prompt lang="en">Which prop controls whether a &lt;Modal&gt; is open?</prompt>
+    <answer correct="false">open</answer>
+    <answer correct="false">isShown</answer>
+    <answer correct="true">visible</answer>
+    <answer correct="false">display</answer>
+    <explanation lang="en">&lt;Modal visible={isOpen}&gt; shows the modal while visible is true.</explanation>
+  </question>
+  <question id="prog_react_native_050" level="2">
+    <prompt lang="en">What does Platform.select({ ios: 10, android: 20 }) return on Android?</prompt>
+    <answer correct="false">10</answer>
+    <answer correct="true">20</answer>
+    <answer correct="false">30</answer>
+    <answer correct="false">An object with both values</answer>
+    <explanation lang="en">Platform.select returns the value under the current platform's key, so Android gets 20.</explanation>
+  </question>
+  <question id="prog_react_native_051" level="2">
+    <prompt lang="en">You have Button.ios.js and Button.android.js. How do you import the component?</prompt>
+    <answer correct="false">import Button from './Button.ios'</answer>
+    <answer correct="false">Import both and pick one</answer>
+    <answer correct="false">import Button from './Button.native'</answer>
+    <answer correct="true">import Button from './Button'</answer>
+    <explanation lang="en">Metro picks the file with the matching platform extension when you import './Button'.</explanation>
+  </question>
+  <question id="prog_react_native_052" level="2">
+    <prompt lang="en">Which hook gives the window's width and height and updates when the device rotates?</prompt>
+    <answer correct="true">useWindowDimensions</answer>
+    <answer correct="false">useScreenSize</answer>
+    <answer correct="false">useDeviceDimensions</answer>
+    <answer correct="false">useOrientation</answer>
+    <explanation lang="en">useWindowDimensions returns { width, height, scale, fontScale } and re-renders when they change.</explanation>
+  </question>
+  <question id="prog_react_native_053" level="2">
+    <prompt lang="en">Which Pressable prop fires when the user holds a press?</prompt>
+    <answer correct="true">onLongPress</answer>
+    <answer correct="false">onHold</answer>
+    <answer correct="false">onPressHold</answer>
+    <answer correct="false">onStay</answer>
+    <explanation lang="en">onLongPress fires after the finger stays down for delayLongPress, which is 500 ms by default.</explanation>
+  </question>
+  <question id="prog_react_native_054" level="2">
+    <prompt lang="en">Which style sets equal padding on the left and right only?</prompt>
+    <answer correct="true">paddingHorizontal</answer>
+    <answer correct="false">paddingSides</answer>
+    <answer correct="false">paddingX</answer>
+    <answer correct="false">paddingLeftAndRight</answer>
+    <explanation lang="en">paddingHorizontal sets the left and right padding together, and paddingVertical sets top and bottom.</explanation>
+  </question>
+  <question id="prog_react_native_055" level="2">
+    <prompt lang="en">In a default column View, how wide is a child with no width set?</prompt>
+    <answer correct="false">As wide as its content</answer>
+    <answer correct="true">As wide as the parent</answer>
+    <answer correct="false">Zero, until width is set</answer>
+    <answer correct="false">Half the parent's width</answer>
+    <explanation lang="en">alignItems defaults to stretch, so in a column a child without a width fills the parent's width.</explanation>
+  </question>
+  <question id="prog_react_native_056" level="2">
+    <prompt lang="en">Which component wraps a form so the keyboard does not cover its inputs?</prompt>
+    <answer correct="false">KeyboardSafeAreaView</answer>
+    <answer correct="true">KeyboardAvoidingView</answer>
+    <answer correct="false">KeyboardInsetContainer</answer>
+    <answer correct="false">SoftInputView</answer>
+    <explanation lang="en">KeyboardAvoidingView adjusts its height, position or padding when the keyboard appears.</explanation>
+  </question>
+  <question id="prog_react_native_057" level="2">
+    <prompt lang="en">How do you close the keyboard from code?</prompt>
+    <answer correct="false">Keyboard.close()</answer>
+    <answer correct="false">TextInput.hideAll()</answer>
+    <answer correct="true">Keyboard.dismiss()</answer>
+    <answer correct="false">Keyboard.hide(true)</answer>
+    <explanation lang="en">Keyboard.dismiss() hides the active keyboard and removes focus from the text field.</explanation>
+  </question>
+  <question id="prog_react_native_058" level="2">
+    <prompt lang="en">Which API shows a native alert dialog with buttons?</prompt>
+    <answer correct="false">Toast.alert()</answer>
+    <answer correct="false">Dialog.show()</answer>
+    <answer correct="true">Alert.alert()</answer>
+    <answer correct="false">Popup.open()</answer>
+    <explanation lang="en">Alert.alert(title, message, buttons) opens the platform's native alert dialog.</explanation>
+  </question>
+  <question id="prog_react_native_059" level="2">
+    <prompt lang="en">How do you send a GET request in React Native without extra libraries?</prompt>
+    <answer correct="false">http.get(url)</answer>
+    <answer correct="true">fetch(url)</answer>
+    <answer correct="false">XMLHttp.load(url)</answer>
+    <answer correct="false">$.ajax(url)</answer>
+    <explanation lang="en">React Native provides the Fetch API, and XMLHttpRequest too, so fetch works as on the web.</explanation>
+  </question>
+  <question id="prog_react_native_060" level="2">
+    <prompt lang="en">Which library is the common choice for simple key-value storage on the device?</prompt>
+    <answer correct="false">localStorage</answer>
+    <answer correct="false">sessionStorage</answer>
+    <answer correct="false">IndexedDB</answer>
+    <answer correct="true">AsyncStorage</answer>
+    <explanation lang="en">AsyncStorage, from @react-native-async-storage/async-storage, saves unencrypted values by key.</explanation>
+  </question>
+  <question id="prog_react_native_061" level="2">
+    <prompt lang="en">Does AsyncStorage block the UI while it reads?</prompt>
+    <answer correct="false">Yes, every call is synchronous and blocks</answer>
+    <answer correct="true">No, its methods return Promises</answer>
+    <answer correct="false">Only on Android</answer>
+    <answer correct="false">Only for large values</answer>
+    <explanation lang="en">Its methods are asynchronous and return Promises, so you await getItem and setItem.</explanation>
+  </question>
+  <question id="prog_react_native_062" level="2">
+    <prompt lang="en">How do you save an object with AsyncStorage.setItem?</prompt>
+    <answer correct="true">Convert it with JSON.stringify first</answer>
+    <answer correct="false">Pass the object in just as it is</answer>
+    <answer correct="false">Wrap it inside a Map object first</answer>
+    <answer correct="false">Turn it into a Blob file first</answer>
+    <explanation lang="en">AsyncStorage stores strings, so objects are saved with JSON.stringify and read back with JSON.parse.</explanation>
+  </question>
+  <question id="prog_react_native_063" level="2">
+    <prompt lang="en">Which navigator shows screens on top of each other with a back button?</prompt>
+    <answer correct="false">Tab navigator</answer>
+    <answer correct="false">Drawer navigator</answer>
+    <answer correct="false">Grid navigator</answer>
+    <answer correct="true">Stack navigator</answer>
+    <explanation lang="en">A stack navigator pushes new screens on top and pops them on back, with a header and a back button.</explanation>
+  </question>
+  <question id="prog_react_native_064" level="2">
+    <prompt lang="en">In React Navigation, how do you go to a screen named "Details"?</prompt>
+    <answer correct="false">navigation.redirect('Details')</answer>
+    <answer correct="true">navigation.navigate('Details')</answer>
+    <answer correct="false">history.push('/Details')</answer>
+    <answer correct="false">screen.open('Details')</answer>
+    <explanation lang="en">navigation.navigate('Details') moves to that screen. Params can be passed as a second argument.</explanation>
+  </question>
+  <question id="prog_react_native_065" level="2">
+    <prompt lang="en">How does a screen read the params passed to it in React Navigation?</prompt>
+    <answer correct="false">props.query</answer>
+    <answer correct="true">route.params</answer>
+    <answer correct="false">navigation.state</answer>
+    <answer correct="false">window.location</answer>
+    <explanation lang="en">navigate('Details', { id: 7 }) makes route.params.id equal 7 in the Details screen.</explanation>
+  </question>
+  <question id="prog_react_native_066" level="2">
+    <prompt lang="en">In Expo Router, what decides the app's screens and their URLs?</prompt>
+    <answer correct="false">A routes.json file at the root</answer>
+    <answer correct="true">The file and folder structure</answer>
+    <answer correct="false">A &lt;Router&gt; config object in App</answer>
+    <answer correct="false">The order of the import lines</answer>
+    <explanation lang="en">Expo Router uses file-based routing: each file in the app directory becomes a screen with its own URL.</explanation>
+  </question>
+  <question id="prog_react_native_067" level="2">
+    <prompt lang="en">Which React Navigation function creates bottom tabs?</prompt>
+    <answer correct="true">createBottomTabNavigator</answer>
+    <answer correct="false">createFooterTabNavigator</answer>
+    <answer correct="false">createTabBarNavigation</answer>
+    <answer correct="false">createBottomTabsLayout</answer>
+    <explanation lang="en">createBottomTabNavigator from @react-navigation/bottom-tabs shows a tab bar at the bottom of the screen.</explanation>
+  </question>
+  <question id="prog_react_native_068" level="2">
+    <prompt lang="en">Which file in an Expo project holds the app's name, icon and other settings?</prompt>
+    <answer correct="true">app.json or app.config.js</answer>
+    <answer correct="false">index.html in the public folder</answer>
+    <answer correct="false">settings.gradle in android</answer>
+    <answer correct="false">The README.md of the project</answer>
+    <explanation lang="en">The app config, app.json or app.config.js, sets the name, icon, splash, bundle IDs and plugins.</explanation>
+  </question>
+  <question id="prog_react_native_069" level="2">
+    <prompt lang="en">Why use npx expo install instead of npm install for Expo libraries?</prompt>
+    <answer correct="false">It downloads packages much faster</answer>
+    <answer correct="false">It installs without touching package.json</answer>
+    <answer correct="true">It picks versions that fit the SDK</answer>
+    <answer correct="false">It compiles the native code at once</answer>
+    <explanation lang="en">npx expo install chooses library versions known to work with the project's Expo SDK version.</explanation>
+  </question>
+  <question id="prog_react_native_070" level="2">
+    <prompt lang="en">In a debug build, where does the app load its JavaScript from?</prompt>
+    <answer correct="false">From a server run by Meta for apps</answer>
+    <answer correct="false">From a bundle stored in the App Store</answer>
+    <answer correct="false">From the phone's browser cache</answer>
+    <answer correct="true">From the Metro server on the computer</answer>
+    <explanation lang="en">Debug builds download the bundle from Metro, which enables Fast Refresh. Release builds embed the bundle.</explanation>
+  </question>
+  <question id="prog_react_native_071" level="2">
+    <prompt lang="en">Which Text prop limits text to two lines with "..." at the end?</prompt>
+    <answer correct="false">maxLineCount={2}</answer>
+    <answer correct="false">rows={2}</answer>
+    <answer correct="false">lineClamp={2}</answer>
+    <answer correct="true">numberOfLines={2}</answer>
+    <explanation lang="en">numberOfLines truncates the text with an ellipsis, and ellipsizeMode chooses where the dots go.</explanation>
+  </question>
+  <question id="prog_react_native_072" level="2">
+    <prompt lang="en">The React Native docs mark SafeAreaView as deprecated. What do they recommend?</prompt>
+    <answer correct="false">KeyboardAvoidingView</answer>
+    <answer correct="false">A View with a fixed paddingTop: 44</answer>
+    <answer correct="false">StatusBar.currentHeight</answer>
+    <answer correct="true">react-native-safe-area-context</answer>
+    <explanation lang="en">react-native-safe-area-context gives insets on all platforms, through SafeAreaView or useSafeAreaInsets().</explanation>
+  </question>
+  <question id="prog_react_native_073" level="2">
+    <prompt lang="en">Which component sets the color of the status bar text?</prompt>
+    <answer correct="false">&lt;TopBar&gt;</answer>
+    <answer correct="false">&lt;SystemBar&gt;</answer>
+    <answer correct="true">&lt;StatusBar&gt;</answer>
+    <answer correct="false">&lt;Header&gt;</answer>
+    <explanation lang="en">&lt;StatusBar barStyle="light-content" /&gt; sets light status bar icons and text.</explanation>
+  </question>
+  <question id="prog_react_native_074" level="2">
+    <prompt lang="en">How do you open a website in the phone's browser from your app?</prompt>
+    <answer correct="false">window.open(url)</answer>
+    <answer correct="true">Linking.openURL(url)</answer>
+    <answer correct="false">Navigator.openBrowser(url)</answer>
+    <answer correct="false">fetch(url, { open: true })</answer>
+    <explanation lang="en">Linking.openURL hands the URL to the system, which opens the browser or the app that handles it.</explanation>
+  </question>
+  <question id="prog_react_native_075" level="2">
+    <prompt lang="en">What does resizeMode="contain" do on an Image?</prompt>
+    <answer correct="true">Fits the whole image inside the box</answer>
+    <answer correct="false">Fills the whole box and crops the edges</answer>
+    <answer correct="false">Repeats the image as tiles</answer>
+    <answer correct="false">Stretches it out of proportion</answer>
+    <explanation lang="en">contain scales the image uniformly so all of it fits. cover, the default, fills the box and may crop.</explanation>
+  </question>
+  <question id="prog_react_native_076" level="2">
+    <prompt lang="en">What does StyleSheet.absoluteFill give you?</prompt>
+    <answer correct="false">A style that opens a full-screen Modal</answer>
+    <answer correct="false">A text style that fills letters with color</answer>
+    <answer correct="false">A shortcut for flex: 1 on the root</answer>
+    <answer correct="true">Absolute position with 0 on all sides</answer>
+    <explanation lang="en">absoluteFill is position: 'absolute' with left, right, top and bottom at 0, handy for overlays.</explanation>
+  </question>
+  <question id="prog_react_native_077" level="2">
+    <prompt lang="en">Which project lets React Native components run in a web browser?</prompt>
+    <answer correct="false">webview-native</answer>
+    <answer correct="false">react-dom-native</answer>
+    <answer correct="false">native-browser</answer>
+    <answer correct="true">react-native-web</answer>
+    <explanation lang="en">react-native-web maps components like View and Text to DOM elements. Expo uses it for web support.</explanation>
+  </question>
+  <question id="prog_react_native_078" level="2">
+    <prompt lang="en">In the npx expo start terminal, which key opens the app on Android?</prompt>
+    <answer correct="false">i</answer>
+    <answer correct="true">a</answer>
+    <answer correct="false">w</answer>
+    <answer correct="false">r</answer>
+    <explanation lang="en">In npx expo start, a opens Android, i opens the iOS simulator, w opens the web and r reloads.</explanation>
+  </question>
+  <question id="prog_react_native_079" level="2">
+    <prompt lang="en">Which Expo service uploads your built app to the app stores?</prompt>
+    <answer correct="false">EAS Metro</answer>
+    <answer correct="false">EAS Update</answer>
+    <answer correct="true">EAS Submit</answer>
+    <answer correct="false">Expo Go</answer>
+    <explanation lang="en">eas submit sends Android and iOS builds to Google Play and App Store Connect from the command line.</explanation>
+  </question>
+  <question id="prog_react_native_080" level="2">
+    <prompt lang="en">Which TextInput prop shows a number keyboard?</prompt>
+    <answer correct="false">keyboardMode="digits"</answer>
+    <answer correct="false">numbersOnly={true}</answer>
+    <answer correct="false">type="number"</answer>
+    <answer correct="true">keyboardType="numeric"</answer>
+    <explanation lang="en">keyboardType="numeric" asks the system for a number keyboard, but it does not block pasting other characters.</explanation>
+  </question>
+  <question id="prog_react_native_081" level="3">
+    <prompt lang="en">What is JSI in the New Architecture?</prompt>
+    <answer correct="true">A C++ API so JS can call native directly</answer>
+    <answer correct="false">A JSON format for messages on the bridge</answer>
+    <answer correct="false">A JavaScript style and linting guide</answer>
+    <answer correct="false">A build tool that compiles iOS apps</answer>
+    <explanation lang="en">JSI lets JavaScript hold references to C++ objects and call their methods directly, without JSON serialization.</explanation>
+  </question>
+  <question id="prog_react_native_082" level="3">
+    <prompt lang="en">How did the legacy bridge pass data between JS and native?</prompt>
+    <answer correct="false">Through C++ objects shared by both sides</answer>
+    <answer correct="true">As batched, serialized async messages</answer>
+    <answer correct="false">By synchronous calls on the same thread</answer>
+    <answer correct="false">Through a WebView hidden behind the UI</answer>
+    <explanation lang="en">The old bridge serialized messages, often as JSON, and sent them asynchronously in batches, which added delay.</explanation>
+  </question>
+  <question id="prog_react_native_083" level="3">
+    <prompt lang="en">What is Fabric?</prompt>
+    <answer correct="false">Expo's cloud build service</answer>
+    <answer correct="true">The new rendering system</answer>
+    <answer correct="false">A CSS-in-JS styling library</answer>
+    <answer correct="false">A library for touch gestures</answer>
+    <explanation lang="en">Fabric is the New Architecture renderer. It builds the shadow tree in C++ and supports concurrent React.</explanation>
+  </question>
+  <question id="prog_react_native_084" level="3">
+    <prompt lang="en">What are TurboModules?</prompt>
+    <answer correct="true">Native modules loaded lazily via JSI</answer>
+    <answer correct="false">Faster builds of npm packages</answer>
+    <answer correct="false">JS modules that run in Web Workers</answer>
+    <answer correct="false">Compressed JS bundles for release</answer>
+    <explanation lang="en">TurboModules are the New Architecture's native modules. They load on first use and are called through JSI.</explanation>
+  </question>
+  <question id="prog_react_native_085" level="3">
+    <prompt lang="en">What does bridgeless mode mean?</prompt>
+    <answer correct="true">No bridge, all JS-native calls use JSI</answer>
+    <answer correct="false">The app keeps working with no internet</answer>
+    <answer correct="false">The app ships with no native code at all</answer>
+    <answer correct="false">JS code runs only on the UI thread</answer>
+    <explanation lang="en">In bridgeless mode the legacy bridge is not created at all. Everything goes through JSI and the new systems.</explanation>
+  </question>
+  <question id="prog_react_native_086" level="3">
+    <prompt lang="en">What does getItemLayout let FlatList skip?</prompt>
+    <answer correct="false">Calling renderItem for rows</answer>
+    <answer correct="true">Measuring each item's size</answer>
+    <answer correct="false">Generating a key for each item</answer>
+    <answer correct="false">Rendering the list's header</answer>
+    <explanation lang="en">With sizes from getItemLayout, FlatList knows each item's offset and can jump instantly with scrollToIndex.</explanation>
+  </question>
+  <question id="prog_react_native_087" level="3">
+    <prompt lang="en">A FlatList row shows selection from parent state but never updates. Which prop fixes it?</prompt>
+    <answer correct="false">listKey</answer>
+    <answer correct="false">refreshing</answer>
+    <answer correct="true">extraData</answer>
+    <answer correct="false">initialNumToRender</answer>
+    <explanation lang="en">FlatList is a PureComponent. Passing the outside value in extraData makes it re-render when that value changes.</explanation>
+  </question>
+  <question id="prog_react_native_088" level="3">
+    <prompt lang="en">What are the two layers of an Android adaptive icon?</prompt>
+    <answer correct="false">A light and a dark version</answer>
+    <answer correct="false">An icon and a notification badge</answer>
+    <answer correct="true">Foreground and background</answer>
+    <answer correct="false">A small and a large size</answer>
+    <explanation lang="en">The launcher masks and moves a foreground layer over a background layer. Expo sets them in android.adaptiveIcon.</explanation>
+  </question>
+  <question id="prog_react_native_089" level="3">
+    <prompt lang="en">Which FlatList prop helps load more data near the end of the list?</prompt>
+    <answer correct="false">loadMore</answer>
+    <answer correct="false">onScrollEnd</answer>
+    <answer correct="true">onEndReached</answer>
+    <answer correct="false">onLastItemShown</answer>
+    <explanation lang="en">onEndReached fires when the user scrolls within onEndReachedThreshold of the end, a good time to fetch more.</explanation>
+  </question>
+  <question id="prog_react_native_090" level="3">
+    <prompt lang="en">What are logo@2x.png and logo@3x.png for?</prompt>
+    <answer correct="false">Retina-only versions for iPhone screens</answer>
+    <answer correct="true">Versions for different screen densities</answer>
+    <answer correct="false">Backup copies in case the file fails</answer>
+    <answer correct="false">Variants for dark and light mode</answer>
+    <explanation lang="en">require('./logo.png') makes Metro pick the @2x or @3x file that best matches the device's pixel density.</explanation>
+  </question>
+  <question id="prog_react_native_091" level="3">
+    <prompt lang="en">Inside a &lt;View&gt;, what does {items.length &amp;&amp; &lt;List /&gt;} cause when items is empty?</prompt>
+    <answer correct="false">Nothing is shown at all</answer>
+    <answer correct="false">The word "false" appears</answer>
+    <answer correct="false">An empty &lt;List /&gt; appears</answer>
+    <answer correct="true">An error: raw text in a View</answer>
+    <explanation lang="en">0 &amp;&amp; ... evaluates to 0, which React tries to render as text in the View. Use items.length &gt; 0 instead.</explanation>
+  </question>
+  <question id="prog_react_native_092" level="3">
+    <prompt lang="en">Do text styles inherit from a parent &lt;View&gt;?</prompt>
+    <answer correct="false">Yes, just like CSS does on the web</answer>
+    <answer correct="false">Only color and fontSize are passed</answer>
+    <answer correct="true">No, only nested &lt;Text&gt; inherits</answer>
+    <answer correct="false">Only on iOS, not on Android</answer>
+    <explanation lang="en">A View cannot pass text styles. Inheritance exists only from a &lt;Text&gt; to the &lt;Text&gt; elements nested inside it.</explanation>
+  </question>
+  <question id="prog_react_native_093" level="3">
+    <prompt lang="en">With expo-splash-screen, how do you keep the splash visible while fonts load?</prompt>
+    <answer correct="true">preventAutoHideAsync, later hideAsync</answer>
+    <answer correct="false">Add splash.keepVisible to app.json</answer>
+    <answer correct="false">Run a busy loop at the top of App</answer>
+    <answer correct="false">Show a Modal with the splash image</answer>
+    <explanation lang="en">SplashScreen.preventAutoHideAsync() keeps the native splash up until you call SplashScreen.hideAsync().</explanation>
+  </question>
+  <question id="prog_react_native_094" level="3">
+    <prompt lang="en">Why do the docs point to Pressable over the Touchable components?</prompt>
+    <answer correct="true">It is more extensive and future-proof</answer>
+    <answer correct="false">The Touchable components were removed</answer>
+    <answer correct="false">Pressable needs no child elements at all</answer>
+    <answer correct="false">Only Pressable works in Expo projects</answer>
+    <explanation lang="en">The Touchable docs point to Pressable as a more extensive, future-proof API with a pressed state and hit areas.</explanation>
+  </question>
+  <question id="prog_react_native_095" level="3">
+    <prompt lang="en">What does hitSlop on a Pressable do?</prompt>
+    <answer correct="false">Delays onPress until the finger lifts</answer>
+    <answer correct="true">Enlarges the area that accepts taps</answer>
+    <answer correct="false">Ignores taps that come too quickly</answer>
+    <answer correct="false">Adds a ripple around the view edges</answer>
+    <explanation lang="en">hitSlop extends the touchable area beyond the view, useful for small icons that are hard to hit.</explanation>
+  </question>
+  <question id="prog_react_native_096" level="3">
+    <prompt lang="en">How do you change a Pressable's style while it is held down?</prompt>
+    <answer correct="true">style={({ pressed }) =&gt; ...}</answer>
+    <answer correct="false">pressedStyle={styles.on}</answer>
+    <answer correct="false">activeStyle={styles.pressed}</answer>
+    <answer correct="false">onPress={() =&gt; setStyle(on)}</answer>
+    <explanation lang="en">Pressable's style can be a function that receives { pressed } and returns the styles to use.</explanation>
+  </question>
+  <question id="prog_react_native_097" level="3">
+    <prompt lang="en">Where do alignItems or justifyContent go for a ScrollView's content?</prompt>
+    <answer correct="false">style</answer>
+    <answer correct="false">innerContentStyle</answer>
+    <answer correct="false">childrenContainerStyle</answer>
+    <answer correct="true">contentContainerStyle</answer>
+    <explanation lang="en">ScrollView's style sizes the outer scroll box. Layout for the scrolling content goes in contentContainerStyle.</explanation>
+  </question>
+  <question id="prog_react_native_098" level="3">
+    <prompt lang="en">In a ScrollView with the keyboard open, the first tap only closes it. What fixes that?</prompt>
+    <answer correct="false">automaticallyAdjustKeyboardInsets</answer>
+    <answer correct="false">keyboardDismissMode="interactive"</answer>
+    <answer correct="false">scrollEnabled={false}</answer>
+    <answer correct="true">keyboardShouldPersistTaps="handled"</answer>
+    <explanation lang="en">keyboardShouldPersistTaps="handled" lets taps reach child buttons while the keyboard is open.</explanation>
+  </question>
+  <question id="prog_react_native_099" level="3">
+    <prompt lang="en">Which API detects the Android hardware back button?</prompt>
+    <answer correct="false">BackButton</answer>
+    <answer correct="true">BackHandler</answer>
+    <answer correct="false">AppState</answer>
+    <answer correct="false">Linking</answer>
+    <explanation lang="en">BackHandler.addEventListener('hardwareBackPress', fn) runs fn. Returning true stops the default back action.</explanation>
+  </question>
+  <question id="prog_react_native_100" level="3">
+    <prompt lang="en">Which API tells you when the app goes to the background?</prompt>
+    <answer correct="false">Visibility</answer>
+    <answer correct="false">Lifecycle</answer>
+    <answer correct="false">BackHandler</answer>
+    <answer correct="true">AppState</answer>
+    <explanation lang="en">AppState.addEventListener('change', fn) reports states such as 'active' and 'background'.</explanation>
+  </question>
+  <question id="prog_react_native_101" level="3">
+    <prompt lang="en">Which hook tells you whether the user chose dark mode?</prompt>
+    <answer correct="true">useColorScheme</answer>
+    <answer correct="false">useNightMode</answer>
+    <answer correct="false">useDarkMode</answer>
+    <answer correct="false">useAppearanceMode</answer>
+    <explanation lang="en">useColorScheme returns the current system preference, such as 'dark', and updates when it changes.</explanation>
+  </question>
+  <question id="prog_react_native_102" level="3">
+    <prompt lang="en">On Android, which classic style prop casts a Material shadow under a view?</prompt>
+    <answer correct="false">shadowRadius</answer>
+    <answer correct="false">dropShadow</answer>
+    <answer correct="true">elevation</answer>
+    <answer correct="false">zIndex</answer>
+    <explanation lang="en">elevation gives Android views a Material shadow. shadowOffset, shadowOpacity and shadowRadius are iOS props.</explanation>
+  </question>
+  <question id="prog_react_native_103" level="3">
+    <prompt lang="en">What does PixelRatio.get() return?</prompt>
+    <answer correct="true">The screen's pixel density</answer>
+    <answer correct="false">The screen width in real pixels</answer>
+    <answer correct="false">The aspect ratio</answer>
+    <answer correct="false">The font scale</answer>
+    <explanation lang="en">It returns the density, for example 3 on xxhdpi Android phones and many iPhones, meaning 3 pixels per unit.</explanation>
+  </question>
+  <question id="prog_react_native_104" level="3">
+    <prompt lang="en">An iOS app crashes the moment it asks for the camera. What is the likely cause?</prompt>
+    <answer correct="false">The camera is busy elsewhere</answer>
+    <answer correct="false">iOS needs a paid account</answer>
+    <answer correct="true">No usage text in Info.plist</answer>
+    <answer correct="false">Hermes blocks the camera</answer>
+    <explanation lang="en">iOS ends the app if Info.plist lacks NSCameraUsageDescription, the text shown in the permission prompt.</explanation>
+  </question>
+  <question id="prog_react_native_105" level="3">
+    <prompt lang="en">Which API asks for dangerous Android permissions at runtime?</prompt>
+    <answer correct="false">NativeModules</answer>
+    <answer correct="false">AndroidManifestAPI</answer>
+    <answer correct="false">SystemPermissions</answer>
+    <answer correct="true">PermissionsAndroid</answer>
+    <explanation lang="en">PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.CAMERA) shows the system prompt and returns a result.</explanation>
+  </question>
+  <question id="prog_react_native_106" level="3">
+    <prompt lang="en">What is the safest place to keep an auth token?</prompt>
+    <answer correct="false">AsyncStorage</answer>
+    <answer correct="false">A global JS variable</answer>
+    <answer correct="false">A file in the cache folder</answer>
+    <answer correct="true">expo-secure-store</answer>
+    <explanation lang="en">expo-secure-store uses the iOS Keychain and Keystore-encrypted storage on Android. AsyncStorage is unencrypted.</explanation>
+  </question>
+  <question id="prog_react_native_107" level="3">
+    <prompt lang="en">On the Android emulator, which host reaches a server on your computer's localhost?</prompt>
+    <answer correct="true">10.0.2.2</answer>
+    <answer correct="false">127.0.0.1</answer>
+    <answer correct="false">localhost</answer>
+    <answer correct="false">192.168.0.1</answer>
+    <explanation lang="en">In the emulator, localhost is the emulator itself. 10.0.2.2 is an alias for the computer's loopback address.</explanation>
+  </question>
+  <question id="prog_react_native_108" level="3">
+    <prompt lang="en">Why might fetch to an http:// URL fail on a recent Android?</prompt>
+    <answer correct="false">fetch only works for POST on Android</answer>
+    <answer correct="false">Android refuses JSON from plain URLs</answer>
+    <answer correct="true">Cleartext HTTP is blocked by default</answer>
+    <answer correct="false">Metro rejects every http address</answer>
+    <explanation lang="en">Since API level 28, Android blocks cleartext traffic unless android:usesCleartextTraffic or a network config allows it.</explanation>
+  </question>
+  <question id="prog_react_native_109" level="3">
+    <prompt lang="en">In a bare React Native app, what does pod install in the ios folder do?</prompt>
+    <answer correct="false">Installs the npm packages for JS</answer>
+    <answer correct="true">Installs iOS native dependencies</answer>
+    <answer correct="false">Builds and signs the Android app</answer>
+    <answer correct="false">Starts Metro with a clean cache</answer>
+    <explanation lang="en">CocoaPods installs and links the iOS native code of your dependencies. Run it after adding native packages.</explanation>
+  </question>
+  <question id="prog_react_native_110" level="3">
+    <prompt lang="en">What is autolinking?</prompt>
+    <answer correct="false">Links between screens are made for you</answer>
+    <answer correct="true">Package native code is linked for you</answer>
+    <answer correct="false">URLs open the right app on their own</answer>
+    <answer correct="false">Imports are added to files for you</answer>
+    <explanation lang="en">Since 0.60, the CLI finds native code in node_modules and adds it to the Android and iOS builds automatically.</explanation>
+  </question>
+  <question id="prog_react_native_111" level="3">
+    <prompt lang="en">What can you not do in Expo Go?</prompt>
+    <answer correct="false">Write the app in TypeScript</answer>
+    <answer correct="false">Use the device camera at all</answer>
+    <answer correct="true">Add your own native libraries</answer>
+    <answer correct="false">Use Fast Refresh while coding</answer>
+    <explanation lang="en">Expo Go ships a fixed set of native modules. Libraries with other native code need a development build.</explanation>
+  </question>
+  <question id="prog_react_native_112" level="3">
+    <prompt lang="en">What is a development build in Expo?</prompt>
+    <answer correct="false">A web preview that runs in a browser</answer>
+    <answer correct="false">The final release sent to the stores</answer>
+    <answer correct="false">A build that contains no JavaScript</answer>
+    <answer correct="true">A custom Expo Go built from your app</answer>
+    <explanation lang="en">A development build includes expo-dev-client and your native code, and loads JS from your dev server.</explanation>
+  </question>
+  <question id="prog_react_native_113" level="3">
+    <prompt lang="en">What is EAS Build?</prompt>
+    <answer correct="false">A test runner that comes with Expo</answer>
+    <answer correct="false">A CSS build step for Expo web apps</answer>
+    <answer correct="true">A cloud service that builds your app</answer>
+    <answer correct="false">A service that hosts your web API</answer>
+    <explanation lang="en">EAS Build compiles signed Android and iOS binaries on Expo's servers, so iOS builds need no local Mac.</explanation>
+  </question>
+  <question id="prog_react_native_114" level="3">
+    <prompt lang="en">Which key in the Metro terminal opens React Native DevTools?</prompt>
+    <answer correct="false">d</answer>
+    <answer correct="true">j</answer>
+    <answer correct="false">t</answer>
+    <answer correct="false">o</answer>
+    <explanation lang="en">Pressing j in the dev server terminal opens React Native DevTools. The Dev Menu has an Open DevTools item too.</explanation>
+  </question>
+  <question id="prog_react_native_115" level="3">
+    <prompt lang="en">What is the status of Flipper as React Native's default debugger?</prompt>
+    <answer correct="false">Required in every new project</answer>
+    <answer correct="false">Built into the Hermes engine</answer>
+    <answer correct="false">The default for iOS release builds</answer>
+    <answer correct="true">Removed from the default template</answer>
+    <explanation lang="en">Flipper was dropped from the new-app template in 0.74. React Native DevTools is now the default debugger.</explanation>
+  </question>
+  <question id="prog_react_native_116" level="3">
+    <prompt lang="en">How do you hide a noisy warning from a library in LogBox?</prompt>
+    <answer correct="false">Metro.hideWarning('text')</answer>
+    <answer correct="false">console.disableWarnings('text')</answer>
+    <answer correct="false">LogBox.muteLibrary('text')</answer>
+    <answer correct="true">LogBox.ignoreLogs(['text'])</answer>
+    <explanation lang="en">LogBox.ignoreLogs takes strings or regexes and hides matching logs. LogBox.ignoreAllLogs hides everything.</explanation>
+  </question>
+  <question id="prog_react_native_117" level="3">
+    <prompt lang="en">In Expo Router, what does a file named _layout.tsx do?</prompt>
+    <answer correct="false">Becomes the home page at the / URL</answer>
+    <answer correct="false">Holds global styles for the folder</answer>
+    <answer correct="true">Sets the navigator for its folder</answer>
+    <answer correct="false">Defines a server API route</answer>
+    <explanation lang="en">_layout.tsx is not a page. It renders a navigator such as &lt;Stack /&gt; or &lt;Tabs /&gt; for the routes in its folder.</explanation>
+  </question>
+  <question id="prog_react_native_118" level="3">
+    <prompt lang="en">In Expo Router, which file name makes a dynamic route for any id?</prompt>
+    <answer correct="true">[id].tsx</answer>
+    <answer correct="false">{id}.tsx</answer>
+    <answer correct="false">:id.tsx</answer>
+    <answer correct="false">$id.tsx</answer>
+    <explanation lang="en">Square brackets mark a dynamic segment, so [id].tsx matches /42. useLocalSearchParams() reads id.</explanation>
+  </question>
+  <question id="prog_react_native_119" level="3">
+    <prompt lang="en">What does a folder like (tabs) do in Expo Router?</prompt>
+    <answer correct="false">Hides its routes from signed-out users</answer>
+    <answer correct="false">Creates a dynamic segment in the URL</answer>
+    <answer correct="false">Marks its routes as web-only pages</answer>
+    <answer correct="true">Groups routes without adding to the URL</answer>
+    <explanation lang="en">Parentheses make a route group: it organizes files and layouts, but (tabs)/home.tsx is still /home.</explanation>
+  </question>
+  <question id="prog_react_native_120" level="3">
+    <prompt lang="en">How do you link to another screen in Expo Router markup?</prompt>
+    <answer correct="false">&lt;a href="/about"&gt;</answer>
+    <answer correct="true">&lt;Link href="/about"&gt;</answer>
+    <answer correct="false">&lt;Route to="/about"&gt;</answer>
+    <answer correct="false">&lt;Navigate path="/about"&gt;</answer>
+    <explanation lang="en">&lt;Link href="/about"&gt; from expo-router navigates on press, and router.push('/about') does it from code.</explanation>
+  </question>
+  <question id="prog_react_native_121" level="4">
+    <prompt lang="en">Which props can Animated animate with useNativeDriver: true?</prompt>
+    <answer correct="false">width, height and padding</answer>
+    <answer correct="true">transform and opacity</answer>
+    <answer correct="false">flex and margin values</answer>
+    <answer correct="false">top, left and position</answer>
+    <explanation lang="en">The native driver handles only non-layout props like transform and opacity. Flexbox and position props won't work.</explanation>
+  </question>
+  <question id="prog_react_native_122" level="4">
+    <prompt lang="en">Why does useNativeDriver keep an animation smooth when JS is busy?</prompt>
+    <answer correct="true">Native code runs it on the UI thread</answer>
+    <answer correct="false">It makes the JS thread run faster</answer>
+    <answer correct="false">It lowers the frame rate to 30 fps</answer>
+    <answer correct="false">It pauses all other JS while it runs</answer>
+    <explanation lang="en">The whole animation is sent to native before it starts, so frames run on the UI thread even if JS is blocked.</explanation>
+  </question>
+  <question id="prog_react_native_123" level="4">
+    <prompt lang="en">A USB-connected Android phone can't reach Metro. Which command often fixes it?</prompt>
+    <answer correct="false">adb install --metro tcp:8081</answer>
+    <answer correct="false">npx metro --usb-port 8081</answer>
+    <answer correct="true">adb reverse tcp:8081 tcp:8081</answer>
+    <answer correct="false">adb forward localhost</answer>
+    <explanation lang="en">adb reverse maps the phone's port 8081 to the computer, where Metro listens by default.</explanation>
+  </question>
+  <question id="prog_react_native_124" level="4">
+    <prompt lang="en">In Reanimated, where do worklets passed to useAnimatedStyle run?</prompt>
+    <answer correct="false">On a web worker</answer>
+    <answer correct="false">On the JS thread only</answer>
+    <answer correct="false">On a remote server</answer>
+    <answer correct="true">On the UI thread</answer>
+    <explanation lang="en">Reanimated runs these worklets on the UI thread, so styles update every frame without waiting for the JS thread.</explanation>
+  </question>
+  <question id="prog_react_native_125" level="4">
+    <prompt lang="en">In Reanimated, how do you read or change a shared value?</prompt>
+    <answer correct="false">By calling setValue on the hook</answer>
+    <answer correct="false">By re-rendering the component</answer>
+    <answer correct="false">Through a ref's .current field</answer>
+    <answer correct="true">Through its .value property</answer>
+    <explanation lang="en">const x = useSharedValue(0); x.value = withTiming(100) animates it without a React re-render.</explanation>
+  </question>
+  <question id="prog_react_native_126" level="4">
+    <prompt lang="en">In Reanimated 3, how does a worklet call a regular JS function?</prompt>
+    <answer correct="false">Just call fn() directly</answer>
+    <answer correct="true">runOnJS(fn)(args)</answer>
+    <answer correct="false">await fn() inside it</answer>
+    <answer correct="false">setTimeout(fn, 0)</answer>
+    <explanation lang="en">Worklets run on the UI thread, so a JS-thread function must be scheduled with runOnJS(fn)(args).</explanation>
+  </question>
+  <question id="prog_react_native_127" level="4">
+    <prompt lang="en">What must wrap your app to use react-native-gesture-handler gestures?</prompt>
+    <answer correct="true">GestureHandlerRootView</answer>
+    <answer correct="false">GestureProvider</answer>
+    <answer correct="false">PanResponder</answer>
+    <answer correct="false">TouchableRoot</answer>
+    <explanation lang="en">GestureHandlerRootView should sit near the root of the app. Gestures outside it are not recognized.</explanation>
+  </question>
+  <question id="prog_react_native_128" level="4">
+    <prompt lang="en">Why are gesture-handler gestures smoother than PanResponder?</prompt>
+    <answer correct="false">They skip every other touch event</answer>
+    <answer correct="false">They use the GPU to read touches</answer>
+    <answer correct="false">They need no permission from the OS</answer>
+    <answer correct="true">They are tracked natively, not in JS</answer>
+    <explanation lang="en">gesture-handler recognizes gestures with native recognizers on the UI thread, while PanResponder handles each move in JS.</explanation>
+  </question>
+  <question id="prog_react_native_129" level="4">
+    <prompt lang="en">Which FlatList prop sets how many screens of items stay rendered?</prompt>
+    <answer correct="false">initialNumToRender</answer>
+    <answer correct="false">maxToRenderPerBatch</answer>
+    <answer correct="false">viewabilityConfig</answer>
+    <answer correct="true">windowSize</answer>
+    <explanation lang="en">windowSize is in screen lengths. The default 21 keeps the visible screen plus up to 10 above and 10 below.</explanation>
+  </question>
+  <question id="prog_react_native_130" level="4">
+    <prompt lang="en">Does CORS block fetch calls in a React Native app on a phone?</prompt>
+    <answer correct="true">No, native apps have no CORS</answer>
+    <answer correct="false">Yes, just as it does in browsers</answer>
+    <answer correct="false">Only on iOS</answer>
+    <answer correct="false">Only for POST requests</answer>
+    <explanation lang="en">CORS is a browser policy. Native networking doesn't enforce it, though the server's other checks still apply.</explanation>
+  </question>
+  <question id="prog_react_native_131" level="4">
+    <prompt lang="en">What does Shopify's FlashList do differently from FlatList?</prompt>
+    <answer correct="true">Reuses row views as they scroll away</answer>
+    <answer correct="false">Renders every row at once for speed</answer>
+    <answer correct="false">Moves the list into a WebView</answer>
+    <answer correct="false">Draws rows as images on the GPU</answer>
+    <explanation lang="en">FlashList recycles cells: views that scroll off screen are reused for new items, cutting work and memory.</explanation>
+  </question>
+  <question id="prog_react_native_132" level="4">
+    <prompt lang="en">A FlatList is placed inside a vertical ScrollView. What is the problem?</prompt>
+    <answer correct="false">It can no longer scroll in any way</answer>
+    <answer correct="false">Every item loses its key on update</answer>
+    <answer correct="false">Its header and footer stop showing</answer>
+    <answer correct="true">Virtualization breaks, rows all render</answer>
+    <explanation lang="en">In a same-direction ScrollView, the list can't measure its window, so it renders everything. React Native warns.</explanation>
+  </question>
+  <question id="prog_react_native_133" level="4">
+    <prompt lang="en">What is Yoga in React Native?</prompt>
+    <answer correct="false">A tool for finding memory leaks</answer>
+    <answer correct="false">A styling library with themes</answer>
+    <answer correct="true">The C++ layout engine for Flexbox</answer>
+    <answer correct="false">An engine for spring animations</answer>
+    <explanation lang="en">Yoga is Meta's cross-platform layout engine. It computes the Flexbox layout of every view in C++.</explanation>
+  </question>
+  <question id="prog_react_native_134" level="4">
+    <prompt lang="en">What is flexShrink's default in React Native, unlike the web?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">auto</answer>
+    <answer correct="false">2</answer>
+    <explanation lang="en">flexShrink defaults to 0, so children do not shrink to fit unless you allow it. The web default is 1.</explanation>
+  </question>
+  <question id="prog_react_native_135" level="4">
+    <prompt lang="en">What does lineHeight: 1.5 mean in React Native?</prompt>
+    <answer correct="false">1.5 times the font size</answer>
+    <answer correct="true">1.5 units, an absolute value</answer>
+    <answer correct="false">150 percent of the parent</answer>
+    <answer correct="false">One and a half lines of text</answer>
+    <explanation lang="en">lineHeight is an absolute size in density-independent pixels, not a CSS-like multiplier, so 1.5 is tiny.</explanation>
+  </question>
+  <question id="prog_react_native_136" level="4">
+    <prompt lang="en">In iOS signing, what ties together an app ID, a certificate and allowed devices?</prompt>
+    <answer correct="false">An Info.plist file</answer>
+    <answer correct="false">A keystore file</answer>
+    <answer correct="false">An xcworkspace file</answer>
+    <answer correct="true">A provisioning profile</answer>
+    <explanation lang="en">A provisioning profile links the app ID, the signing certificate and, for development, the allowed devices.</explanation>
+  </question>
+  <question id="prog_react_native_137" level="4">
+    <prompt lang="en">What is the difference between navigate and push in a React Navigation stack?</prompt>
+    <answer correct="false">navigate always adds a new screen</answer>
+    <answer correct="false">push replaces the current screen</answer>
+    <answer correct="false">They do exactly the same thing</answer>
+    <answer correct="true">push always adds a new screen</answer>
+    <explanation lang="en">navigate does nothing if you're already on that route. push adds a new route even if one already exists.</explanation>
+  </question>
+  <question id="prog_react_native_138" level="4">
+    <prompt lang="en">You go from Home to Details in a React Navigation stack. What happens to Home?</prompt>
+    <answer correct="false">It unmounts</answer>
+    <answer correct="false">Its state is reset</answer>
+    <answer correct="true">It stays mounted</answer>
+    <answer correct="false">It reloads its data</answer>
+    <explanation lang="en">React Navigation keeps earlier stack screens mounted. Use useFocusEffect to run code each time a screen gains focus.</explanation>
+  </question>
+  <question id="prog_react_native_139" level="4">
+    <prompt lang="en">How does the native stack differ from the JS stack navigator?</prompt>
+    <answer correct="false">It is written fully in JavaScript</answer>
+    <answer correct="false">It works on iOS devices only</answer>
+    <answer correct="true">It uses the OS's native screen stack</answer>
+    <answer correct="false">It never shows a header bar</answer>
+    <explanation lang="en">Native stack uses UINavigationController on iOS and Fragments on Android. The JS stack is more customizable.</explanation>
+  </question>
+  <question id="prog_react_native_140" level="4">
+    <prompt lang="en">What can EAS Update change in an app that is already released?</prompt>
+    <answer correct="false">The native modules it includes</answer>
+    <answer correct="false">The permissions in the manifest</answer>
+    <answer correct="true">JavaScript, styles and images</answer>
+    <answer correct="false">The Expo SDK version it runs</answer>
+    <explanation lang="en">EAS Update ships non-native parts: JS, styling and images. Native code, permissions and SDK changes need a new build.</explanation>
+  </question>
+  <question id="prog_react_native_141" level="4">
+    <prompt lang="en">What is the runtime version in EAS Update for?</prompt>
+    <answer correct="true">Sending updates only to matching builds</answer>
+    <answer correct="false">Choosing which JS engine the app runs</answer>
+    <answer correct="false">Counting how many users downloaded</answer>
+    <answer correct="false">Setting the version shown in stores</answer>
+    <explanation lang="en">An update reaches only builds with the same runtime version, so JS never runs against native code it doesn't fit.</explanation>
+  </question>
+  <question id="prog_react_native_142" level="4">
+    <prompt lang="en">What do Apple's rules allow for over-the-air JavaScript updates?</prompt>
+    <answer correct="true">Updates that keep the app's purpose</answer>
+    <answer correct="false">Any change, even a whole new app</answer>
+    <answer correct="false">No downloaded JS updates at all</answer>
+    <answer correct="false">Only updates that Apple has billed</answer>
+    <explanation lang="en">Apple allows downloaded interpreted code if it doesn't change the app's primary purpose or bypass review and security.</explanation>
+  </question>
+  <question id="prog_react_native_143" level="4">
+    <prompt lang="en">What does npx expo prebuild do?</prompt>
+    <answer correct="true">Generates the android and ios folders</answer>
+    <answer correct="false">Uploads the app binaries to both stores</answer>
+    <answer correct="false">Clears Metro's cache before a release</answer>
+    <answer correct="false">Builds a static version for the web</answer>
+    <explanation lang="en">prebuild creates native projects from the app config and config plugins, the core of Continuous Native Generation.</explanation>
+  </question>
+  <question id="prog_react_native_144" level="4">
+    <prompt lang="en">What is an Expo config plugin?</prompt>
+    <answer correct="false">A Babel plugin that compiles JSX</answer>
+    <answer correct="true">A function that edits native config</answer>
+    <answer correct="false">A VS Code extension for Expo</answer>
+    <answer correct="false">A Metro setting for caching files</answer>
+    <explanation lang="en">Config plugins, such as withAndroidManifest, change native files during prebuild instead of manual edits.</explanation>
+  </question>
+  <question id="prog_react_native_145" level="4">
+    <prompt lang="en">Why not hand-edit the android folder in an Expo project that uses CNG?</prompt>
+    <answer correct="false">Gradle refuses files edited by hand</answer>
+    <answer correct="false">It breaks Fast Refresh for the app</answer>
+    <answer correct="true">prebuild --clean can overwrite it</answer>
+    <answer correct="false">Expo Go deletes the folder on start</answer>
+    <explanation lang="en">With CNG the native folders are generated. Running prebuild with --clean recreates them and loses manual changes.</explanation>
+  </question>
+  <question id="prog_react_native_146" level="4">
+    <prompt lang="en">Which file on your website lets iOS open your https links in the app?</prompt>
+    <answer correct="false">assetlinks.json</answer>
+    <answer correct="true">apple-app-site-association</answer>
+    <answer correct="false">apple-domains.json</answer>
+    <answer correct="false">manifest.webmanifest</answer>
+    <explanation lang="en">iOS fetches apple-app-site-association from the domain to verify Universal Links. Android uses assetlinks.json.</explanation>
+  </question>
+  <question id="prog_react_native_147" level="4">
+    <prompt lang="en">Why prefer https links over a custom scheme like myapp:// in emails?</prompt>
+    <answer correct="true">myapp:// fails if the app isn't installed</answer>
+    <answer correct="false">https links skip the OS permission prompt</answer>
+    <answer correct="false">Custom schemes are banned in the App Store</answer>
+    <answer correct="false">Email apps strip every custom link</answer>
+    <explanation lang="en">A custom scheme only works on devices that have the app. Universal Links and App Links fall back to the website.</explanation>
+  </question>
+  <question id="prog_react_native_148" level="4">
+    <prompt lang="en">Which method gives the URL that launched the app?</prompt>
+    <answer correct="false">Linking.startURL()</answer>
+    <answer correct="false">AppState.launchURL</answer>
+    <answer correct="true">Linking.getInitialURL()</answer>
+    <answer correct="false">Linking.openURL()</answer>
+    <explanation lang="en">getInitialURL() resolves to the link that opened the app, or null. addEventListener('url') catches later links.</explanation>
+  </question>
+  <question id="prog_react_native_149" level="4">
+    <prompt lang="en">On Android 13 and later, what must an app do before showing notifications?</prompt>
+    <answer correct="false">Nothing, they are always allowed by default</answer>
+    <answer correct="true">Request POST_NOTIFICATIONS at runtime</answer>
+    <answer correct="false">Start a foreground service first</answer>
+    <answer correct="false">Sign the app with a special key</answer>
+    <explanation lang="en">From Android 13 (API 33), POST_NOTIFICATIONS is a runtime permission that the user must grant.</explanation>
+  </question>
+  <question id="prog_react_native_150" level="4">
+    <prompt lang="en">Which services deliver remote push notifications to iOS and Android apps?</prompt>
+    <answer correct="true">APNs and FCM</answer>
+    <answer correct="false">SMTP and IMAP</answer>
+    <answer correct="false">WebRTC and STUN</answer>
+    <answer correct="false">MQTT and AMQP</answer>
+    <explanation lang="en">Apple Push Notification service delivers to iOS and Firebase Cloud Messaging to Android. Expo's push service wraps both.</explanation>
+  </question>
+  <question id="prog_react_native_151" level="4">
+    <prompt lang="en">With Play App Signing, which key signs the app that users install?</prompt>
+    <answer correct="false">Your upload key from the keystore</answer>
+    <answer correct="false">A debug key made by Android Studio</answer>
+    <answer correct="true">The app signing key held by Google</answer>
+    <answer correct="false">A new key generated for each release</answer>
+    <explanation lang="en">You sign uploads with the upload key. Google verifies it and re-signs the app with the app signing key it keeps.</explanation>
+  </question>
+  <question id="prog_react_native_152" level="4">
+    <prompt lang="en">In which format must new apps be uploaded to Google Play?</prompt>
+    <answer correct="false">Signed universal APK (.apk)</answer>
+    <answer correct="false">Zipped Gradle build (.zip)</answer>
+    <answer correct="false">Xcode archive (.xcarchive)</answer>
+    <answer correct="true">Android App Bundle (.aab)</answer>
+    <explanation lang="en">Google Play requires the Android App Bundle for new apps and generates optimized APKs for each device from it.</explanation>
+  </question>
+  <question id="prog_react_native_153" level="4">
+    <prompt lang="en">What must increase in android/app/build.gradle for every Play upload?</prompt>
+    <answer correct="true">versionCode</answer>
+    <answer correct="false">versionName</answer>
+    <answer correct="false">minSdkVersion</answer>
+    <answer correct="false">applicationId</answer>
+    <explanation lang="en">versionCode is an integer Play uses to order builds, so each upload needs a higher one. versionName is just a label.</explanation>
+  </question>
+  <question id="prog_react_native_154" level="4">
+    <prompt lang="en">Why do Jest tests that import a native module like AsyncStorage often fail?</prompt>
+    <answer correct="false">Jest cannot read TypeScript files</answer>
+    <answer correct="false">AsyncStorage only runs in release</answer>
+    <answer correct="true">Jest runs in Node with no native code</answer>
+    <answer correct="false">Native modules need a real network</answer>
+    <explanation lang="en">Jest runs JS in Node, where native modules don't exist, so you mock them, often with the library's own Jest mock.</explanation>
+  </question>
+  <question id="prog_react_native_155" level="4">
+    <prompt lang="en">Which Jest preset do Expo projects use?</prompt>
+    <answer correct="false">expo-test</answer>
+    <answer correct="false">jest-react-native-expo</answer>
+    <answer correct="false">babel-jest</answer>
+    <answer correct="true">jest-expo</answer>
+    <explanation lang="en">jest-expo sets up transforms and mocks for Expo and React Native modules, with options for each platform.</explanation>
+  </question>
+  <question id="prog_react_native_156" level="4">
+    <prompt lang="en">In React Native Testing Library, how do you simulate a tap?</prompt>
+    <answer correct="false">fireEvent.click(button)</answer>
+    <answer correct="false">button.tap()</answer>
+    <answer correct="false">simulate('tap')</answer>
+    <answer correct="true">fireEvent.press(button)</answer>
+    <explanation lang="en">fireEvent.press calls the element's onPress handler. userEvent.press simulates a fuller press sequence.</explanation>
+  </question>
+  <question id="prog_react_native_157" level="4">
+    <prompt lang="en">What makes Detox a gray-box end-to-end testing tool?</prompt>
+    <answer correct="false">It reads and edits the app's source</answer>
+    <answer correct="false">It only tests screens with no colors</answer>
+    <answer correct="true">It syncs with the app's idle state</answer>
+    <answer correct="false">It runs the app inside a web browser</answer>
+    <explanation lang="en">Detox watches the app's network, timers and animations and waits until it is idle, which cuts flaky sleeps.</explanation>
+  </question>
+  <question id="prog_react_native_158" level="4">
+    <prompt lang="en">How are Maestro end-to-end tests usually written?</prompt>
+    <answer correct="false">As Swift code</answer>
+    <answer correct="true">As YAML flows</answer>
+    <answer correct="false">As Java classes</answer>
+    <answer correct="false">As SQL scripts</answer>
+    <explanation lang="en">Maestro flows are YAML steps like tapOn and assertVisible, run against the built app as a black box.</explanation>
+  </question>
+  <question id="prog_react_native_159" level="4">
+    <prompt lang="en">Which prop gives an element an id that Detox and testing libraries can find?</prompt>
+    <answer correct="false">id</answer>
+    <answer correct="true">testID</answer>
+    <answer correct="false">dataTestId</answer>
+    <answer correct="false">key</answer>
+    <explanation lang="en">testID maps to native identifiers that Detox's by.id() and Testing Library's getByTestId() use.</explanation>
+  </question>
+  <question id="prog_react_native_160" level="4">
+    <prompt lang="en">How do you clear Metro's cache when it serves stale code?</prompt>
+    <answer correct="false">npm cache clean --force</answer>
+    <answer correct="true">npx expo start --clear</answer>
+    <answer correct="false">gradlew clean in android</answer>
+    <answer correct="false">pod deintegrate in ios</answer>
+    <explanation lang="en">npx expo start --clear, or --reset-cache in the React Native CLI, rebuilds Metro's transform cache.</explanation>
+  </question>
+  <question id="prog_react_native_161" level="5">
+    <prompt lang="en">What are the three phases of Fabric's render pipeline?</prompt>
+    <answer correct="false">Fetch, decode, draw</answer>
+    <answer correct="false">Parse, compile, link</answer>
+    <answer correct="false">Layout, paint, swap</answer>
+    <answer correct="true">Render, commit, mount</answer>
+    <explanation lang="en">Render builds the shadow tree in C++, commit runs Yoga layout and promotes the tree, mount turns it into host views.</explanation>
+  </question>
+  <question id="prog_react_native_162" level="5">
+    <prompt lang="en">In Fabric, which thread runs the mount phase?</prompt>
+    <answer correct="true">The UI thread</answer>
+    <answer correct="false">The JS thread</answer>
+    <answer correct="false">A background thread</answer>
+    <answer correct="false">A web worker</answer>
+    <explanation lang="en">Mount operations run synchronously on the UI thread, since only it may change platform views.</explanation>
+  </question>
+  <question id="prog_react_native_163" level="5">
+    <prompt lang="en">Why can Fabric's shadow tree be read safely from several threads?</prompt>
+    <answer correct="true">It is immutable; updates build a new one</answer>
+    <answer correct="false">Every access takes a global mutex lock</answer>
+    <answer correct="false">Each thread works on a full deep copy</answer>
+    <answer correct="false">Only the JS thread is allowed to read it</answer>
+    <explanation lang="en">Shadow trees are immutable. An update clones only the changed nodes and shares the rest with the old tree.</explanation>
+  </question>
+  <question id="prog_react_native_164" level="5">
+    <prompt lang="en">What is view flattening in the renderer?</prompt>
+    <answer correct="false">Joining nested Text into one string</answer>
+    <answer correct="false">Turning views into flat bitmaps</answer>
+    <answer correct="false">Removing every off-screen view</answer>
+    <answer correct="true">Merging layout-only views away</answer>
+    <explanation lang="en">Views that only affect layout, like a wrapper with margin, are merged so fewer native views are created.</explanation>
+  </question>
+  <question id="prog_react_native_165" level="5">
+    <prompt lang="en">How do you keep a specific View from being flattened away?</prompt>
+    <answer correct="false">pointerEvents="box-only"</answer>
+    <answer correct="false">flatten={false}</answer>
+    <answer correct="false">removeClippedSubviews</answer>
+    <answer correct="true">collapsable={false}</answer>
+    <explanation lang="en">collapsable={false} keeps the View in the native hierarchy, needed when native code must find that exact view.</explanation>
+  </question>
+  <question id="prog_react_native_166" level="5">
+    <prompt lang="en">Which tool generates C++ glue for TurboModules from typed JS specs?</prompt>
+    <answer correct="false">Metro</answer>
+    <answer correct="false">Babel</answer>
+    <answer correct="true">Codegen</answer>
+    <answer correct="false">CocoaPods</answer>
+    <explanation lang="en">Codegen reads TypeScript or Flow specs and generates type-safe native interfaces at build time.</explanation>
+  </question>
+  <question id="prog_react_native_167" level="5">
+    <prompt lang="en">Which spec file name follows Codegen's rule for a Turbo Native Module?</prompt>
+    <answer correct="false">StorageSpec.d.ts</answer>
+    <answer correct="false">StorageModule.native.ts</answer>
+    <answer correct="false">Storage.turbo.ts</answer>
+    <answer correct="true">NativeStorage.ts</answer>
+    <explanation lang="en">Codegen finds module specs by the Native prefix, for example NativeLocalStorage.ts in the specs folder.</explanation>
+  </question>
+  <question id="prog_react_native_168" level="5">
+    <prompt lang="en">What does TurboModuleRegistry.getEnforcing&lt;Spec&gt;('Name') do if the module is missing?</prompt>
+    <answer correct="false">Returns null</answer>
+    <answer correct="true">Throws an exception</answer>
+    <answer correct="false">Returns an empty object</answer>
+    <answer correct="false">Loads it later</answer>
+    <explanation lang="en">getEnforcing throws when the module isn't available, while TurboModuleRegistry.get returns null instead.</explanation>
+  </question>
+  <question id="prog_react_native_169" level="5">
+    <prompt lang="en">When does Codegen run for iOS in a bare app?</prompt>
+    <answer correct="false">When Metro starts</answer>
+    <answer correct="false">On every Fast Refresh</answer>
+    <answer correct="true">During pod install</answer>
+    <answer correct="false">When the app launches</answer>
+    <explanation lang="en">On iOS, Codegen runs in script phases set up by CocoaPods, so you re-run pod install after changing specs.</explanation>
+  </question>
+  <question id="prog_react_native_170" level="5">
+    <prompt lang="en">Which React feature works in React Native only with the New Architecture?</prompt>
+    <answer correct="true">Concurrent features like transitions</answer>
+    <answer correct="false">The useState and useReducer Hooks</answer>
+    <answer correct="false">Context providers and useContext</answer>
+    <answer correct="false">Error boundaries around screens</answer>
+    <explanation lang="en">The New Architecture supports React 18+ concurrent features such as Suspense, transitions and automatic batching.</explanation>
+  </question>
+  <question id="prog_react_native_171" level="5">
+    <prompt lang="en">Why does measuring in useLayoutEffect avoid a visual jump in the New Architecture?</prompt>
+    <answer correct="false">It delays painting by one second</answer>
+    <answer correct="false">It runs the effect on the server</answer>
+    <answer correct="false">It disables animations on the screen</answer>
+    <answer correct="true">Measure and update share one commit</answer>
+    <explanation lang="en">The New Architecture allows synchronous layout reads, so a tooltip can be measured and placed before paint.</explanation>
+  </question>
+  <question id="prog_react_native_172" level="5">
+    <prompt lang="en">What does the New Architecture's interop layer do?</prompt>
+    <answer correct="false">Converts Swift code to Kotlin</answer>
+    <answer correct="true">Runs legacy modules and views</answer>
+    <answer correct="false">Links web and native routes</answer>
+    <answer correct="false">Shares state between two apps</answer>
+    <explanation lang="en">The interop layer wraps old-architecture native modules and components so most libraries run without rewrites.</explanation>
+  </question>
+  <question id="prog_react_native_173" level="5">
+    <prompt lang="en">From which React Native version is the New Architecture the only option?</prompt>
+    <answer correct="false">0.68</answer>
+    <answer correct="true">0.82</answer>
+    <answer correct="false">0.74</answer>
+    <answer correct="false">0.76</answer>
+    <explanation lang="en">0.68 added it as an opt-in, 0.76 made it the default, and from 0.82 the legacy architecture can't be enabled.</explanation>
+  </question>
+  <question id="prog_react_native_174" level="5">
+    <prompt lang="en">In React Native 0.76+, which style prop draws CSS-like shadows on both platforms?</prompt>
+    <answer correct="false">elevation</answer>
+    <answer correct="true">boxShadow</answer>
+    <answer correct="false">shadowColor</answer>
+    <answer correct="false">textShadow</answer>
+    <explanation lang="en">0.76 added boxShadow and filter, both New Architecture only. boxShadow accepts a CSS-style string.</explanation>
+  </question>
+  <question id="prog_react_native_175" level="5">
+    <prompt lang="en">How can JS code check at runtime that it runs on Hermes?</prompt>
+    <answer correct="true">!!global.HermesInternal</answer>
+    <answer correct="false">Platform.isHermes</answer>
+    <answer correct="false">process.env.HERMES</answer>
+    <answer correct="false">navigator.hermes</answer>
+    <explanation lang="en">Hermes defines a HermesInternal global, so !!global.HermesInternal is true only when Hermes runs the code.</explanation>
+  </question>
+  <question id="prog_react_native_176" level="5">
+    <prompt lang="en">What does Hermes do at build time to speed up app startup?</prompt>
+    <answer correct="false">Minifies the app's CSS files</answer>
+    <answer correct="true">Compiles JS to bytecode</answer>
+    <answer correct="false">Converts JS to Swift code</answer>
+    <answer correct="false">Only strips comments from JS</answer>
+    <explanation lang="en">Release builds precompile JavaScript to Hermes bytecode (.hbc), so the app skips parsing at startup.</explanation>
+  </question>
+  <question id="prog_react_native_177" level="5">
+    <prompt lang="en">Why did the old Chrome "Debug JS Remotely" mode not fit JSI?</prompt>
+    <answer correct="false">Chrome blocked the WebSocket it used</answer>
+    <answer correct="false">It needed a paid Chrome license key</answer>
+    <answer correct="true">JS ran in Chrome, away from native</answer>
+    <answer correct="false">It worked only on Android 4</answer>
+    <explanation lang="en">Remote debugging ran the JS in Chrome's engine, so synchronous JSI calls into in-process native code couldn't work.</explanation>
+  </question>
+  <question id="prog_react_native_178" level="5">
+    <prompt lang="en">Why does an Animated.event scroll animation lag a frame without the native driver?</prompt>
+    <answer correct="false">Scroll events are throttled to 1 Hz</answer>
+    <answer correct="false">JS can't read contentOffset</answer>
+    <answer correct="true">Events reach JS asynchronously</answer>
+    <answer correct="false">Animated.event isn't supported</answer>
+    <explanation lang="en">Without the native driver, scroll events cross to JS asynchronously, so the animation trails the gesture by a frame.</explanation>
+  </question>
+  <question id="prog_react_native_179" level="5">
+    <prompt lang="en">Why can't a native-driven Animated.event drive a PanResponder?</prompt>
+    <answer correct="false">PanResponder fires too many events</answer>
+    <answer correct="false">The native driver works only on iOS</answer>
+    <answer correct="false">PanResponder can't use any Animated values</answer>
+    <answer correct="true">Only direct events, like onScroll, work</answer>
+    <explanation lang="en">Native Animated.event handles direct events such as ScrollView's onScroll, but not bubbling ones like PanResponder's.</explanation>
+  </question>
+  <question id="prog_react_native_180" level="5">
+    <prompt lang="en">One Animated.Value runs one animation with the native driver and one without. Result?</prompt>
+    <answer correct="true">Error: a value can use only one driver</answer>
+    <answer correct="false">Both run, with the native one first</answer>
+    <answer correct="false">The JS-driven animation wins quietly</answer>
+    <answer correct="false">Both fall back to the JS driver</answer>
+    <explanation lang="en">Once a value is moved to native, starting a JS-driven animation on it throws. All its animations must use one driver.</explanation>
+  </question>
+  <question id="prog_react_native_181" level="5">
+    <prompt lang="en">What does Metro's inlineRequires option improve?</prompt>
+    <answer correct="false">The speed of Fast Refresh while editing</answer>
+    <answer correct="true">Startup, by running modules when used</answer>
+    <answer correct="false">Image sharpness on high-density screens</answer>
+    <answer correct="false">Download speed of fetch calls in release</answer>
+    <explanation lang="en">With inline requires, a module's require runs where it's used, so code not needed at launch isn't executed early.</explanation>
+  </question>
+  <question id="prog_react_native_182" level="5">
+    <prompt lang="en">Why can console.log calls slow down a release build?</prompt>
+    <answer correct="false">They write every log to the App Store</answer>
+    <answer correct="false">They force the UI thread to redraw</answer>
+    <answer correct="true">They still run on the JS thread</answer>
+    <answer correct="false">They turn off Hermes bytecode</answer>
+    <explanation lang="en">Logging still executes in release, and heavy logging can bottleneck the JS thread. A Babel plugin can strip it.</explanation>
+  </question>
+  <question id="prog_react_native_183" level="5">
+    <prompt lang="en">Changing numColumns on a mounted FlatList fails. What is the fix?</prompt>
+    <answer correct="false">Call forceUpdate on the list</answer>
+    <answer correct="false">Wrap the list in a ScrollView</answer>
+    <answer correct="false">Set horizontal to true first</answer>
+    <answer correct="true">Give the list a new key with it</answer>
+    <explanation lang="en">FlatList doesn't support changing numColumns on the fly. Changing its key forces a fresh render.</explanation>
+  </question>
+  <question id="prog_react_native_184" level="5">
+    <prompt lang="en">Why can react-native-mmkv read values synchronously, unlike AsyncStorage?</prompt>
+    <answer correct="false">It keeps every value only in JS memory</answer>
+    <answer correct="false">It blocks the UI thread on each read</answer>
+    <answer correct="false">It stores data inside the JS bundle</answer>
+    <answer correct="true">It calls native code directly via JSI</answer>
+    <explanation lang="en">MMKV is a JSI module, so JS calls its C++ storage directly and gets the value back with no async hop.</explanation>
+  </question>
+  <question id="prog_react_native_185" level="5">
+    <prompt lang="en">Which iOS Info.plist key must list schemes for Linking.canOpenURL to return true?</prompt>
+    <answer correct="false">CFBundleURLTypes</answer>
+    <answer correct="false">NSAppTransportSecurity</answer>
+    <answer correct="false">UIBackgroundModes</answer>
+    <answer correct="true">LSApplicationQueriesSchemes</answer>
+    <explanation lang="en">canOpenURL resolves false for schemes missing from LSApplicationQueriesSchemes. CFBundleURLTypes declares your own schemes.</explanation>
+  </question>
+  <question id="prog_react_native_186" level="5">
+    <prompt lang="en">On Android 11+, what does canOpenURL need to check other apps' intents?</prompt>
+    <answer correct="false">A runtime permission granted by the user</answer>
+    <answer correct="true">A &lt;queries&gt; entry in AndroidManifest.xml</answer>
+    <answer correct="false">A special setting in the Play Console</answer>
+    <answer correct="false">Nothing, it works without any setup</answer>
+    <explanation lang="en">Android 11 limits package visibility, so the intents you query must be declared in &lt;queries&gt; in the manifest.</explanation>
+  </question>
+  <question id="prog_react_native_187" level="5">
+    <prompt lang="en">Which Keyboard events are available on Android?</prompt>
+    <answer correct="true">Only keyboardDidShow and keyboardDidHide</answer>
+    <answer correct="false">Only keyboardWillShow and keyboardWillHide</answer>
+    <answer correct="false">All six, the same as on iOS</answer>
+    <answer correct="false">Only keyboardWillChangeFrame</answer>
+    <explanation lang="en">Android exposes only keyboardDidShow and keyboardDidHide. The Will events and frame-change events are iOS only.</explanation>
+  </question>
+  <question id="prog_react_native_188" level="5">
+    <prompt lang="en">Why must a Modal on Android get onRequestClose?</prompt>
+    <answer correct="true">It handles the hardware back button</answer>
+    <answer correct="false">It frees the modal's memory later</answer>
+    <answer correct="false">It sets the closing animation type</answer>
+    <answer correct="false">It enables the iOS swipe gesture</answer>
+    <explanation lang="en">On Android the back button calls onRequestClose, and BackHandler events are not emitted while the modal is open.</explanation>
+  </question>
+  <question id="prog_react_native_189" level="5">
+    <prompt lang="en">What does pressRetentionOffset on a Pressable control?</prompt>
+    <answer correct="false">How far outside the view a press can begin</answer>
+    <answer correct="false">How many ms until onLongPress fires</answer>
+    <answer correct="true">How far a press may drift and still count</answer>
+    <answer correct="false">How far the view shifts while it is held</answer>
+    <explanation lang="en">pressRetentionOffset keeps a press active while the finger slides off the view. hitSlop sets where a press can start.</explanation>
+  </question>
+  <question id="prog_react_native_190" level="5">
+    <prompt lang="en">What is the default value of alignContent in React Native?</prompt>
+    <answer correct="false">stretch</answer>
+    <answer correct="false">center</answer>
+    <answer correct="true">flex-start</answer>
+    <answer correct="false">space-between</answer>
+    <explanation lang="en">React Native defaults alignContent to flex-start, while CSS on the web defaults it to stretch.</explanation>
+  </question>
+  <question id="prog_react_native_191" level="5">
+    <prompt lang="en">About what does PixelRatio.roundToNearestPixel(8.4) return when the ratio is 3?</prompt>
+    <answer correct="false">8</answer>
+    <answer correct="false">8.4</answer>
+    <answer correct="true">8.33</answer>
+    <answer correct="false">25.2</answer>
+    <explanation lang="en">It rounds to a size that is a whole number of pixels: 8.33 times 3 is exactly 25 pixels.</explanation>
+  </question>
+  <question id="prog_react_native_192" level="5">
+    <prompt lang="en">After I18nManager.forceRTL(true), when does the layout flip?</prompt>
+    <answer correct="true">After the app is restarted</answer>
+    <answer correct="false">Right away, on the same frame</answer>
+    <answer correct="false">On the next render of each screen</answer>
+    <answer correct="false">Only in release builds of the app</answer>
+    <explanation lang="en">RTL direction is read at startup, so forceRTL takes effect only after a full reload or restart of the app.</explanation>
+  </question>
+  <question id="prog_react_native_193" level="5">
+    <prompt lang="en">You edit a file that non-React modules import. What does Fast Refresh do?</prompt>
+    <answer correct="false">Keeps all state and patches it</answer>
+    <answer correct="true">Falls back to a full reload</answer>
+    <answer correct="false">Ignores the change until restart</answer>
+    <answer correct="false">Remounts only that one component</answer>
+    <explanation lang="en">Fast Refresh can't safely re-run modules used outside the React tree, so it does a full reload instead.</explanation>
+  </question>
+  <question id="prog_react_native_194" level="5">
+    <prompt lang="en">What does // @refresh reset in a file do?</prompt>
+    <answer correct="true">Remounts its components every edit</answer>
+    <answer correct="false">Turns off Fast Refresh for the app</answer>
+    <answer correct="false">Clears AsyncStorage on every reload</answer>
+    <answer correct="false">Resets Metro's cache for the file</answer>
+    <explanation lang="en">The directive is local to the file and tells Fast Refresh to remount, not preserve state, on every save.</explanation>
+  </question>
+  <question id="prog_react_native_195" level="5">
+    <prompt lang="en">In which languages do you write native code with the Expo Modules API?</prompt>
+    <answer correct="false">Java and C++</answer>
+    <answer correct="true">Swift and Kotlin</answer>
+    <answer correct="false">C# and F#</answer>
+    <answer correct="false">Rust and Go</answer>
+    <explanation lang="en">The Expo Modules API offers a Swift and Kotlin DSL for native modules and views, using JSI under the hood.</explanation>
+  </question>
+  <question id="prog_react_native_196" level="5">
+    <prompt lang="en">What is Expo's fingerprint runtime version policy based on?</prompt>
+    <answer correct="false">The marketing version string alone</answer>
+    <answer correct="true">A hash of the native project inputs</answer>
+    <answer correct="false">The date of the last commit</answer>
+    <answer correct="false">The count of JS files in the bundle</answer>
+    <explanation lang="en">The fingerprint policy hashes inputs that affect the native runtime, so the version changes only when they do.</explanation>
+  </question>
+  <question id="prog_react_native_197" level="5">
+    <prompt lang="en">Which iOS capability do Universal Links require?</prompt>
+    <answer correct="true">Associated Domains with applinks:</answer>
+    <answer correct="false">Background Modes with fetch</answer>
+    <answer correct="false">Push Notifications</answer>
+    <answer correct="false">App Groups with a group ID</answer>
+    <explanation lang="en">The Associated Domains entitlement lists applinks:example.com, and iOS checks the site's association file.</explanation>
+  </question>
+  <question id="prog_react_native_198" level="5">
+    <prompt lang="en">What does assetlinks.json contain for Android App Links?</prompt>
+    <answer correct="false">A list of every screen in the app</answer>
+    <answer correct="false">The icons and colors of the app</answer>
+    <answer correct="true">Package name and signing cert hash</answer>
+    <answer correct="false">The URL of the Play Store listing</answer>
+    <explanation lang="en">assetlinks.json in /.well-known/ names the package and the SHA-256 fingerprint of the signing certificate.</explanation>
+  </question>
+  <question id="prog_react_native_199" level="5">
+    <prompt lang="en">In react-native-gesture-handler 2, how do you run a pan and a pinch together?</prompt>
+    <answer correct="false">Gesture.Exclusive(pan, pinch)</answer>
+    <answer correct="false">Gesture.Race(pan, pinch)</answer>
+    <answer correct="true">Gesture.Simultaneous(pan, pinch)</answer>
+    <answer correct="false">Gesture.Sequence(pan, pinch)</answer>
+    <explanation lang="en">Simultaneous lets both gestures be active together. Race picks the first to activate, and Exclusive sets priority.</explanation>
+  </question>
+  <question id="prog_react_native_200" level="5">
+    <prompt lang="en">Which architecture does Reanimated 4 support?</prompt>
+    <answer correct="false">Only the legacy architecture</answer>
+    <answer correct="false">Both, with the same features</answer>
+    <answer correct="false">Neither, it is web only</answer>
+    <answer correct="true">Only the New Architecture</answer>
+    <explanation lang="en">Reanimated 4 dropped the legacy architecture. Apps still on it must stay on Reanimated 3.</explanation>
+  </question>
+</question-bank>

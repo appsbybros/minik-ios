@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_react_native_001" level="1">
+    <prompt lang="he">מה זה React Native?</prompt>
+    <answer correct="false">ספריית CSS לעיצוב אתרים בטלפונים ניידים</answer>
+    <answer correct="false">מנוע דפדפן לטלפוני Android</answer>
+    <answer correct="true">פריימוורק לאפליקציות נייטיב ב-React</answer>
+    <answer correct="false">מסד נתונים לאפליקציות מובייל</answer>
+    <explanation lang="he">React Native מאפשר לבנות אפליקציות Android ו-iOS עם React ו-JavaScript, עם ממשק נייטיב אמיתי.</explanation>
+  </question>
+  <question id="prog_react_native_002" level="1">
+    <prompt lang="he">האם אפליקציית React Native מציגה את הממשק בתוך WebView?</prompt>
+    <answer correct="false">כן, כל מסך הוא דף HTML</answer>
+    <answer correct="false">כן, אבל רק ב-Android</answer>
+    <answer correct="false">רק כשהאפליקציה במצב לא מקוון</answer>
+    <answer correct="true">לא, היא מציגה רכיבי נייטיב</answer>
+    <explanation lang="he">קומפוננטות כמו &lt;View&gt; הופכות לרכיבים אמיתיים של המערכת, כמו UIView ב-iOS ו-ViewGroup ב-Android.</explanation>
+  </question>
+  <question id="prog_react_native_003" level="1">
+    <prompt lang="he">איזו קומפוננטה היא אבן הבניין הבסיסית לפריסה, כמו &lt;div&gt;?</prompt>
+    <answer correct="false">&lt;Text&gt;</answer>
+    <answer correct="false">&lt;Pane&gt;</answer>
+    <answer correct="true">&lt;View&gt;</answer>
+    <answer correct="false">&lt;Box&gt;</answer>
+    <explanation lang="he">&lt;View&gt; הוא המכל הבסיסי שתומך בפריסת Flexbox, בעיצוב, במגע ובנגישות.</explanation>
+  </question>
+  <question id="prog_react_native_004" level="1">
+    <prompt lang="he">איפה חייבות להיות מחרוזות טקסט ב-React Native?</prompt>
+    <answer correct="false">ישירות בתוך כל &lt;View&gt;</answer>
+    <answer correct="false">בתוך אלמנט &lt;p&gt;</answer>
+    <answer correct="false">בתוך אלמנט &lt;span&gt;</answer>
+    <answer correct="true">בתוך קומפוננטת &lt;Text&gt;</answer>
+    <explanation lang="he">מחרוזת טקסט שנמצאת ישירות בתוך &lt;View&gt; גורמת לשגיאה. כל טקסט חייב להיות עטוף ב-&lt;Text&gt;.</explanation>
+  </question>
+  <question id="prog_react_native_005" level="1">
+    <prompt lang="he">באיזו שפה כותבים את הקוד של אפליקציית React Native?</prompt>
+    <answer correct="false">Dart, השפה של Flutter</answer>
+    <answer correct="false">C# עם קובצי סימון XAML</answer>
+    <answer correct="true">JavaScript או TypeScript</answer>
+    <answer correct="false">Ruby עם ערכת Android SDK</answer>
+    <explanation lang="he">את הלוגיקה והממשק כותבים ב-JavaScript או ב-TypeScript. פרויקטים חדשים משתמשים ב-TypeScript כברירת מחדל.</explanation>
+  </question>
+  <question id="prog_react_native_006" level="1">
+    <prompt lang="he">איזו חברה יצרה את React Native?</prompt>
+    <answer correct="false">Google</answer>
+    <answer correct="false">Microsoft</answer>
+    <answer correct="true">Meta</answer>
+    <answer correct="false">Apple</answer>
+    <explanation lang="he">Meta (אז Facebook) פרסמה את React Native כקוד פתוח ב-2015 וממשיכה לתחזק אותו עם הקהילה.</explanation>
+  </question>
+  <question id="prog_react_native_007" level="1">
+    <prompt lang="he">לאילו שתי מערכות מובייל React Native מיועד בעיקר?</prompt>
+    <answer correct="false">Windows Phone ו-Symbian</answer>
+    <answer correct="false">Android ו-BlackBerry</answer>
+    <answer correct="false">iOS ו-webOS</answer>
+    <answer correct="true">Android ו-iOS</answer>
+    <explanation lang="he">React Native תומך רשמית ב-Android וב-iOS. פלטפורמות נוספות, כמו Windows וה-web, מגיעות מפרויקטים נפרדים.</explanation>
+  </question>
+  <question id="prog_react_native_008" level="1">
+    <prompt lang="he">מה זה Expo?</prompt>
+    <answer correct="true">פריימוורק וכלים ל-React Native</answer>
+    <answer correct="false">תחליף בתשלום לספריית React</answer>
+    <answer correct="false">אמולטור טלפונים ש-Apple יצרה למחשבי Mac</answer>
+    <answer correct="false">כלי להרצת בדיקות JavaScript</answer>
+    <explanation lang="he">Expo הוא פריימוורק ואוסף כלים ושירותים לבנייה, הרצה והפצה של אפליקציות React Native.</explanation>
+  </question>
+  <question id="prog_react_native_009" level="1">
+    <prompt lang="he">איזו קומפוננטה מציגה תמונה?</prompt>
+    <answer correct="false">&lt;Picture&gt;</answer>
+    <answer correct="true">&lt;Image&gt;</answer>
+    <answer correct="false">&lt;Img&gt;</answer>
+    <answer correct="false">&lt;Photo&gt;</answer>
+    <explanation lang="he">&lt;Image&gt; מציג תמונות מהאפליקציה, מהרשת או מהמכשיר דרך המאפיין source.</explanation>
+  </question>
+  <question id="prog_react_native_010" level="1">
+    <prompt lang="he">איזו קומפוננטה מאפשרת למשתמשים להקליד טקסט?</prompt>
+    <answer correct="false">&lt;Input&gt;</answer>
+    <answer correct="false">&lt;TextField&gt;</answer>
+    <answer correct="true">&lt;TextInput&gt;</answer>
+    <answer correct="false">&lt;EditText&gt;</answer>
+    <explanation lang="he">&lt;TextInput&gt; הוא שדה הטקסט הבסיסי. המאפיין onChangeText מקבל את הטקסט החדש בכל שינוי.</explanation>
+  </question>
+  <question id="prog_react_native_011" level="1">
+    <prompt lang="he">איך מעצבים קומפוננטות ב-React Native?</prompt>
+    <answer correct="true">באובייקטי JS במאפיין style</answer>
+    <answer correct="false">בקובצי .css שכל מסך מייבא</answer>
+    <answer correct="false">בתגיות &lt;style&gt; בתוך head של HTML</answer>
+    <answer correct="false">רק בקובצי XML נייטיב</answer>
+    <explanation lang="he">סגנונות הם אובייקטי JavaScript עם שמות camelCase, כמו backgroundColor, שמעבירים למאפיין style.</explanation>
+  </question>
+  <question id="prog_react_native_012" level="1">
+    <prompt lang="he">איך כותבים שמות של מאפייני עיצוב ב-React Native?</prompt>
+    <answer correct="true">camelCase, כמו backgroundColor</answer>
+    <answer correct="false">kebab-case, כמו background-color</answer>
+    <answer correct="false">snake_case, כמו background_color</answer>
+    <answer correct="false">UPPER_CASE, כמו BACKGROUND_COLOR</answer>
+    <explanation lang="he">מפתחות העיצוב הם שמות מאפיינים של JavaScript, ולכן background-color של CSS הופך ל-backgroundColor.</explanation>
+  </question>
+  <question id="prog_react_native_013" level="1">
+    <prompt lang="he">באיזה מנוע JavaScript אפליקציות React Native משתמשות כברירת מחדל?</prompt>
+    <answer correct="false">V8</answer>
+    <answer correct="false">SpiderMonkey</answer>
+    <answer correct="true">Hermes</answer>
+    <answer correct="false">Chakra</answer>
+    <explanation lang="he">Hermes, ש-Meta בנתה במיוחד ל-React Native, הוא מנוע ברירת המחדל ומשפר את זמן העלייה ואת צריכת הזיכרון.</explanation>
+  </question>
+  <question id="prog_react_native_014" level="1">
+    <prompt lang="he">איזו קומפוננטה מאפשרת לגלול עמוד ארוך?</prompt>
+    <answer correct="false">&lt;Scroller&gt;</answer>
+    <answer correct="true">&lt;ScrollView&gt;</answer>
+    <answer correct="false">&lt;Overflow&gt;</answer>
+    <answer correct="false">&lt;PageView&gt;</answer>
+    <explanation lang="he">&lt;ScrollView&gt; עוטף תוכן שגבוה מהמסך כדי שאפשר יהיה לגלול אותו, אנכית כברירת מחדל.</explanation>
+  </question>
+  <question id="prog_react_native_015" level="1">
+    <prompt lang="he">איזו קומפוננטה מציגה ביעילות רשימה ארוכה של נתונים?</prompt>
+    <answer correct="true">&lt;FlatList&gt;</answer>
+    <answer correct="false">&lt;List&gt;</answer>
+    <answer correct="false">&lt;Table&gt;</answer>
+    <answer correct="false">&lt;Rows&gt;</answer>
+    <explanation lang="he">&lt;FlatList&gt; מרנדר רק את הפריטים שקרובים למסך, ולכן מתאים לרשימות ארוכות.</explanation>
+  </question>
+  <question id="prog_react_native_016" level="1">
+    <prompt lang="he">איזה מאפיין של &lt;Button&gt; קובע את הכיתוב שלו?</prompt>
+    <answer correct="false">label</answer>
+    <answer correct="false">text</answer>
+    <answer correct="true">title</answer>
+    <answer correct="false">caption</answer>
+    <explanation lang="he">&lt;Button title="Save" onPress={save} /&gt; הוא הכפתור המובנה הפשוט, ו-title הוא מאפיין חובה.</explanation>
+  </question>
+  <question id="prog_react_native_017" level="1">
+    <prompt lang="he">איזה מאפיין מריץ פונקציה כשמקישים על כפתור?</prompt>
+    <answer correct="false">onClick</answer>
+    <answer correct="false">onTap</answer>
+    <answer correct="true">onPress</answer>
+    <answer correct="false">onTouch</answer>
+    <explanation lang="he">Button, Pressable וקומפוננטות ה-Touchable קוראים ל-onPress כשמקישים עליהם.</explanation>
+  </question>
+  <question id="prog_react_native_018" level="1">
+    <prompt lang="he">מה זה Expo Go?</prompt>
+    <answer correct="false">שירות אחסון בתשלום לממשקי API</answer>
+    <answer correct="true">אפליקציה שמריצה פרויקטי Expo</answer>
+    <answer correct="false">גרסה של React בשפת Go</answer>
+    <answer correct="false">מודול GPS להצגת מפות</answer>
+    <explanation lang="he">Expo Go היא אפליקציה חינמית מחנויות האפליקציות שטוענת את הפרויקט מהמחשב בסריקת קוד QR.</explanation>
+  </question>
+  <question id="prog_react_native_019" level="1">
+    <prompt lang="he">איזו פקודה יוצרת אפליקציית Expo חדשה?</prompt>
+    <answer correct="false">npm init expo-native</answer>
+    <answer correct="true">npx create-expo-app@latest</answer>
+    <answer correct="false">expo new app</answer>
+    <answer correct="false">npx react-native-expo init</answer>
+    <explanation lang="he">npx create-expo-app@latest היא הפקודה שהתיעוד של React Native ממליץ עליה לפתיחת אפליקציה חדשה.</explanation>
+  </question>
+  <question id="prog_react_native_020" level="1">
+    <prompt lang="he">איזו קומפוננטה מציגה סמל טעינה מסתובב?</prompt>
+    <answer correct="false">&lt;Spinner&gt;</answer>
+    <answer correct="false">&lt;Loader&gt;</answer>
+    <answer correct="false">&lt;ProgressRing&gt;</answer>
+    <answer correct="true">&lt;ActivityIndicator&gt;</answer>
+    <explanation lang="he">&lt;ActivityIndicator size="large" /&gt; מציג את סמל הטעינה העגול של המערכת.</explanation>
+  </question>
+  <question id="prog_react_native_021" level="1">
+    <prompt lang="he">איזו קומפוננטה מציגה מתג הפעלה וכיבוי?</prompt>
+    <answer correct="true">&lt;Switch&gt;</answer>
+    <answer correct="false">&lt;Toggle&gt;</answer>
+    <answer correct="false">&lt;CheckBox&gt;</answer>
+    <answer correct="false">&lt;OnOff&gt;</answer>
+    <explanation lang="he">&lt;Switch&gt; מציג מתג נייטיב. מעבירים לו value ומעדכנים אותו ב-onValueChange.</explanation>
+  </question>
+  <question id="prog_react_native_022" level="1">
+    <prompt lang="he">באיזה כיוון Flexbox מסדר ילדים כברירת מחדל ב-React Native?</prompt>
+    <answer correct="false">בשורה, משמאל לימין</answer>
+    <answer correct="false">בשורה, מימין לשמאל</answer>
+    <answer correct="true">בעמודה, מלמעלה למטה</answer>
+    <answer correct="false">ברשת, תא אחר תא</answer>
+    <explanation lang="he">ב-React Native ברירת המחדל של flexDirection היא column, בשונה מה-web שבו ברירת המחדל היא row.</explanation>
+  </question>
+  <question id="prog_react_native_023" level="1">
+    <prompt lang="he">באיזו יחידה נמדדים מספרים כמו width: 100 ב-React Native?</prompt>
+    <answer correct="false">פיקסלים פיזיים על גבי המסך</answer>
+    <answer correct="true">פיקסלים בלתי תלויי צפיפות</answer>
+    <answer correct="false">מילימטרים על הזכוכית</answer>
+    <answer correct="false">אחוזים מרוחב המסך</answer>
+    <explanation lang="he">גדלים הם פיקסלים בלתי תלויי צפיפות בלי יחידה, ולכן קופסה ברוחב 100 נראית בערך באותו גודל בכל מסך.</explanation>
+  </question>
+  <question id="prog_react_native_024" level="1">
+    <prompt lang="he">מה עושה Fast Refresh?</prompt>
+    <answer correct="true">מציג שינויי קוד באפליקציה מיד</answer>
+    <answer correct="false">מוחק את המטמון בכל הפעלה</answer>
+    <answer correct="false">מאיץ את גרסת ה-release</answer>
+    <answer correct="false">טוען נתונים מהשרת שוב ושוב</answer>
+    <explanation lang="he">Fast Refresh מחיל שינויים שנשמרו על האפליקציה הרצה תוך שניות ושומר את ה-state של הקומפוננטות כשאפשר.</explanation>
+  </question>
+  <question id="prog_react_native_025" level="1">
+    <prompt lang="he">מה זה Metro ב-React Native?</prompt>
+    <answer correct="true">ה-bundler של JavaScript</answer>
+    <answer correct="false">ספרייה לניווט בין מסכים</answer>
+    <answer correct="false">מנוע הפריסה של Flexbox</answer>
+    <answer correct="false">כלי להרצת בדיקות יחידה</answer>
+    <explanation lang="he">Metro אורז את קוד ה-JavaScript ואת הקבצים הנלווים ומגיש אותם לאפליקציה בזמן פיתוח.</explanation>
+  </question>
+  <question id="prog_react_native_026" level="1">
+    <prompt lang="he">איזו קומפוננטה יוצרת אזור הקשה שאפשר לעטוף בו כל תוכן?</prompt>
+    <answer correct="false">&lt;Clickable&gt;</answer>
+    <answer correct="true">&lt;Pressable&gt;</answer>
+    <answer correct="false">&lt;Tap&gt;</answer>
+    <answer correct="false">&lt;Touch&gt;</answer>
+    <explanation lang="he">&lt;Pressable&gt; מזהה לחיצות על כל תוכן שבתוכו ומציע onPress, onLongPress ומצב pressed.</explanation>
+  </question>
+  <question id="prog_react_native_027" level="1">
+    <prompt lang="he">איזה מאפיין של &lt;Image&gt; קובע איזו תמונה להציג?</prompt>
+    <answer correct="false">src</answer>
+    <answer correct="false">imageUrl</answer>
+    <answer correct="false">uri</answer>
+    <answer correct="true">source</answer>
+    <explanation lang="he">&lt;Image source={require('./logo.png')} /&gt; או source={{ uri: url }} קובעים את התמונה.</explanation>
+  </question>
+  <question id="prog_react_native_028" level="1">
+    <prompt lang="he">האם הקוד של אפליקציית React Native רץ בדפדפן של הטלפון?</prompt>
+    <answer correct="true">לא, מנוע בתוך האפליקציה מריץ אותו</answer>
+    <answer correct="false">כן, ב-Chrome או ב-Safari</answer>
+    <answer correct="false">כן, בלשונית דפדפן מוסתרת</answer>
+    <answer correct="false">רק כשמריצים אותה בדיבאג</answer>
+    <explanation lang="he">קוד ה-JavaScript רץ במנוע שמוטמע באפליקציה, Hermes כברירת מחדל, ולא בדפדפן.</explanation>
+  </question>
+  <question id="prog_react_native_029" level="1">
+    <prompt lang="he">איזה עיצוב גורם ל-View למלא את כל המקום הפנוי בהורה?</prompt>
+    <answer correct="false">width: 'auto'</answer>
+    <answer correct="true">flex: 1</answer>
+    <answer correct="false">display: 'block'</answer>
+    <answer correct="false">size: 'full'</answer>
+    <explanation lang="he">flex: 1 גורם ל-View לגדול לאורך הציר הראשי ולתפוס את המקום הפנוי בהורה.</explanation>
+  </question>
+  <question id="prog_react_native_030" level="1">
+    <prompt lang="he">איך מפעילים את Metro בפרויקט Expo?</prompt>
+    <answer correct="false">expo serve --dev</answer>
+    <answer correct="false">npm run metro</answer>
+    <answer correct="false">npx metro-start</answer>
+    <answer correct="true">npx expo start</answer>
+    <explanation lang="he">npx expo start מריץ את Metro ומציג קוד QR ומקשים לפתיחת האפליקציה במכשיר או באמולטור.</explanation>
+  </question>
+  <question id="prog_react_native_031" level="1">
+    <prompt lang="he">איזו פונקציה יוצרת קבוצה של סגנונות עם שמות?</prompt>
+    <answer correct="true">StyleSheet.create</answer>
+    <answer correct="false">Style.define</answer>
+    <answer correct="false">CSS.createSheet</answer>
+    <answer correct="false">makeStyles</answer>
+    <explanation lang="he">const styles = StyleSheet.create({ box: { padding: 8 } }) מקבץ סגנונות ומספק בדיקת טיפוסים.</explanation>
+  </question>
+  <question id="prog_react_native_032" level="1">
+    <prompt lang="he">מה עושה &lt;Modal&gt;?</prompt>
+    <answer correct="false">מציג הודעת toast קצרה בתחתית</answer>
+    <answer correct="false">פותח את מסך ההגדרות של הטלפון</answer>
+    <answer correct="false">עובר למסך הבא במחסנית</answer>
+    <answer correct="true">מציג תוכן מעל שאר האפליקציה</answer>
+    <explanation lang="he">&lt;Modal visible={open}&gt; מציג את הילדים שלו מעל המסך הנוכחי, למשל כחלון דו-שיח.</explanation>
+  </question>
+  <question id="prog_react_native_033" level="1">
+    <prompt lang="he">איזה אובייקט אומר לקוד אם הוא רץ ב-iOS או ב-Android?</prompt>
+    <answer correct="false">Device</answer>
+    <answer correct="false">System</answer>
+    <answer correct="true">Platform</answer>
+    <answer correct="false">Environment</answer>
+    <explanation lang="he">Platform.OS מחזיר 'ios' או 'android', וכך הקוד יכול להתפצל לפי פלטפורמה.</explanation>
+  </question>
+  <question id="prog_react_native_034" level="1">
+    <prompt lang="he">איך אפשר לפתוח את ה-Dev Menu בטלפון אמיתי?</prompt>
+    <answer correct="false">ללחוץ על מקשי עוצמת הקול</answer>
+    <answer correct="false">להקיש שלוש פעמים על המסך</answer>
+    <answer correct="false">לסובב את הטלפון</answer>
+    <answer correct="true">לנער את המכשיר</answer>
+    <explanation lang="he">ניעור המכשיר פותח את ה-Dev Menu, עם אפשרויות כמו Reload ו-Open DevTools.</explanation>
+  </question>
+  <question id="prog_react_native_035" level="1">
+    <prompt lang="he">איך מציגים קובץ תמונה מקומי מהפרויקט?</prompt>
+    <answer correct="false">source="./logo.png"</answer>
+    <answer correct="true">source={require('./logo.png')}</answer>
+    <answer correct="false">source={import('./logo.png')}</answer>
+    <answer correct="false">source={asset('./logo.png')}</answer>
+    <explanation lang="he">require עם נתיב קבוע מאפשר ל-Metro לארוז את התמונה ולדעת את הגודל שלה.</explanation>
+  </question>
+  <question id="prog_react_native_036" level="1">
+    <prompt lang="he">ממה שולי ה-safe area שומרים על התוכן?</prompt>
+    <answer correct="false">מבקשות רשת איטיות או שנכשלות</answer>
+    <answer correct="true">מה-notch, משורת המצב ומסמן הבית</answer>
+    <answer correct="false">מפיקסלים שנפגעו משריפת מסך</answer>
+    <answer correct="false">מטקסט שהוגדל בהגדרות של המכשיר</answer>
+    <explanation lang="he">שולי ה-safe area מסמנים את המקום של ה-notch, שורת המצב וסמן הבית, כדי שהתוכן לא יוסתר.</explanation>
+  </question>
+  <question id="prog_react_native_037" level="1">
+    <prompt lang="he">איזו ספרייה היא הבחירה הנפוצה למעבר בין מסכים?</prompt>
+    <answer correct="false">React Router DOM</answer>
+    <answer correct="false">Redux</answer>
+    <answer correct="false">Axios</answer>
+    <answer correct="true">React Navigation</answer>
+    <explanation lang="he">React Navigation מספקת ניווט מסוג stack, tabs ו-drawer למעבר בין מסכים באפליקציה.</explanation>
+  </question>
+  <question id="prog_react_native_038" level="1">
+    <prompt lang="he">לאן הולך הפלט של console.log בזמן פיתוח האפליקציה?</prompt>
+    <answer correct="true">לקונסולה של DevTools</answer>
+    <answer correct="false">להתראת מערכת בטלפון</answer>
+    <answer correct="false">לקובץ בגלריית התמונות</answer>
+    <answer correct="false">לשום מקום, הוא חסום</answer>
+    <explanation lang="he">הלוגים מופיעים בקונסולה של React Native DevTools, שנפתחת מה-Dev Menu או במקש j בטרמינל.</explanation>
+  </question>
+  <question id="prog_react_native_039" level="1">
+    <prompt lang="he">האם אפשר לפרסם אפליקציית React Native ב-Google Play וב-App Store?</prompt>
+    <answer correct="false">רק ב-Google Play</answer>
+    <answer correct="false">רק ב-App Store</answer>
+    <answer correct="false">לא, רק כאתר אינטרנט</answer>
+    <answer correct="true">כן, בשתי החנויות</answer>
+    <explanation lang="he">React Native בונה אפליקציות Android ו-iOS אמיתיות שמפרסמים בחנויות כמו כל אפליקציה נייטיב.</explanation>
+  </question>
+  <question id="prog_react_native_040" level="1">
+    <prompt lang="he">מה המשמעות של "Learn once, write anywhere" ב-React Native?</prompt>
+    <answer correct="false">קובץ אפליקציה אחד רץ בכל הטלפונים</answer>
+    <answer correct="false">צריך לכתוב את הקוד מחדש לכל מערכת</answer>
+    <answer correct="false">רק מפתחי web יכולים להשתמש בו</answer>
+    <answer correct="true">ידע ב-React מתאים לפלטפורמות רבות</answer>
+    <explanation lang="he">משתמשים שוב בידע ב-React ובחלק גדול מהקוד בכמה פלטפורמות, ועדיין כותבים חלקים ייעודיים כשצריך.</explanation>
+  </question>
+  <question id="prog_react_native_041" level="2">
+    <prompt lang="he">מה מקבל onChangeText של &lt;TextInput&gt;?</prompt>
+    <answer correct="false">את המקש שנלחץ</answer>
+    <answer correct="false">אירוע change של ה-DOM</answer>
+    <answer correct="true">את הטקסט החדש כמחרוזת</answer>
+    <answer correct="false">את הערך הקודם של השדה</answer>
+    <explanation lang="he">onChangeText מקבל ישירות את המחרוזת המעודכנת, ואילו onChange מקבל את אובייקט האירוע הנייטיב.</explanation>
+  </question>
+  <question id="prog_react_native_042" level="2">
+    <prompt lang="he">איזה מאפיין של TextInput מסתיר את התווים בשדה סיסמה?</prompt>
+    <answer correct="false">type="password"</answer>
+    <answer correct="false">hidden</answer>
+    <answer correct="false">mask="*"</answer>
+    <answer correct="true">secureTextEntry</answer>
+    <explanation lang="he">secureTextEntry מציג נקודות במקום התווים שהוקלדו. ל-TextInput אין מאפיין type כמו ב-HTML.</explanation>
+  </question>
+  <question id="prog_react_native_043" level="2">
+    <prompt lang="he">איזה מאפיין של FlatList מצייר כל שורה?</prompt>
+    <answer correct="true">renderItem</answer>
+    <answer correct="false">renderRow</answer>
+    <answer correct="false">itemComponent</answer>
+    <answer correct="false">children</answer>
+    <explanation lang="he">renderItem={({ item }) =&gt; &lt;Row item={item} /&gt;} נקרא עבור כל פריט ב-data.</explanation>
+  </question>
+  <question id="prog_react_native_044" level="2">
+    <prompt lang="he">איזה מאפיין של FlatList נותן לכל פריט מפתח ייחודי?</prompt>
+    <answer correct="false">keyGenerator</answer>
+    <answer correct="false">getItemKey</answer>
+    <answer correct="true">keyExtractor</answer>
+    <answer correct="false">uniqueIdProp</answer>
+    <explanation lang="he">keyExtractor={(item) =&gt; item.id} מחזיר מפתח מחרוזת. ברירת המחדל היא item.key, אחר כך item.id ולבסוף האינדקס.</explanation>
+  </question>
+  <question id="prog_react_native_045" level="2">
+    <prompt lang="he">מה ההבדל העיקרי בין ScrollView ל-FlatList?</prompt>
+    <answer correct="true">ScrollView מרנדר את כל הילדים בבת אחת</answer>
+    <answer correct="false">FlatList גולל רק לרוחב ולא למטה</answer>
+    <answer correct="false">ScrollView עובד רק במכשירי iOS</answer>
+    <answer correct="false">פריטים ב-FlatList לא יכולים להכיל תמונות</answer>
+    <explanation lang="he">ScrollView טוען כל ילד גם מחוץ למסך, ואילו FlatList מרנדר פריטים רק כשהם קרובים לאזור הנראה.</explanation>
+  </question>
+  <question id="prog_react_native_046" level="2">
+    <prompt lang="he">איזו קומפוננטה מקבצת פריטי רשימה תחת כותרות?</prompt>
+    <answer correct="false">GroupList</answer>
+    <answer correct="false">HeaderList</answer>
+    <answer correct="true">SectionList</answer>
+    <answer correct="false">FlatGroup</answer>
+    <explanation lang="he">SectionList מקבלת sections, שלכל אחד מהם מערך data, ו-renderSectionHeader מצייר את הכותרות.</explanation>
+  </question>
+  <question id="prog_react_native_047" level="2">
+    <prompt lang="he">מה חייבים לתת ל-&lt;Image&gt; כדי להציג תמונה מהרשת?</prompt>
+    <answer correct="false">מדיניות שמירה במטמון</answer>
+    <answer correct="false">תווית של טקסט חלופי</answer>
+    <answer correct="true">רוחב וגובה</answer>
+    <answer correct="false">סיומת קובץ</answer>
+    <explanation lang="he">הגודל של תמונה מרוחקת לא ידוע עד שהיא נטענת, ולכן חייבים לקבוע width ו-height בעיצוב.</explanation>
+  </question>
+  <question id="prog_react_native_048" level="2">
+    <prompt lang="he">איך משלבים שני סגנונות בקומפוננטה אחת?</prompt>
+    <answer correct="true">style={[styles.a, styles.b]}</answer>
+    <answer correct="false">style={styles.a &amp;&amp; styles.b}</answer>
+    <answer correct="false">className="a b"</answer>
+    <answer correct="false">style={merge(a, b)}</answer>
+    <explanation lang="he">מערך סגנונות ממזג את הפריטים, והאחרונים גוברים, ולכן styles.b דורס את styles.a.</explanation>
+  </question>
+  <question id="prog_react_native_049" level="2">
+    <prompt lang="he">איזה מאפיין קובע אם &lt;Modal&gt; פתוח?</prompt>
+    <answer correct="false">open</answer>
+    <answer correct="false">isShown</answer>
+    <answer correct="true">visible</answer>
+    <answer correct="false">display</answer>
+    <explanation lang="he">&lt;Modal visible={isOpen}&gt; מציג את החלון כל עוד visible הוא true.</explanation>
+  </question>
+  <question id="prog_react_native_050" level="2">
+    <prompt lang="he">מה מחזיר Platform.select({ ios: 10, android: 20 }) ב-Android?</prompt>
+    <answer correct="false">10</answer>
+    <answer correct="true">20</answer>
+    <answer correct="false">30</answer>
+    <answer correct="false">אובייקט עם שני הערכים</answer>
+    <explanation lang="he">Platform.select מחזיר את הערך שתחת המפתח של הפלטפורמה הנוכחית, ולכן ב-Android מתקבל 20.</explanation>
+  </question>
+  <question id="prog_react_native_051" level="2">
+    <prompt lang="he">יש Button.ios.js ו-Button.android.js. איך מייבאים את הקומפוננטה?</prompt>
+    <answer correct="false">import Button from './Button.ios'</answer>
+    <answer correct="false">מייבאים את שניהם ובוחרים אחד</answer>
+    <answer correct="false">import Button from './Button.native'</answer>
+    <answer correct="true">import Button from './Button'</answer>
+    <explanation lang="he">Metro בוחר את הקובץ עם סיומת הפלטפורמה המתאימה כשמייבאים את './Button'.</explanation>
+  </question>
+  <question id="prog_react_native_052" level="2">
+    <prompt lang="he">איזה Hook מחזיר את הרוחב והגובה של החלון ומתעדכן כשמסובבים את המכשיר?</prompt>
+    <answer correct="true">useWindowDimensions</answer>
+    <answer correct="false">useScreenSize</answer>
+    <answer correct="false">useDeviceDimensions</answer>
+    <answer correct="false">useOrientation</answer>
+    <explanation lang="he">useWindowDimensions מחזיר { width, height, scale, fontScale } ומרנדר מחדש כשהם משתנים.</explanation>
+  </question>
+  <question id="prog_react_native_053" level="2">
+    <prompt lang="he">איזה מאפיין של Pressable מופעל כשמחזיקים את הלחיצה?</prompt>
+    <answer correct="true">onLongPress</answer>
+    <answer correct="false">onHold</answer>
+    <answer correct="false">onPressHold</answer>
+    <answer correct="false">onStay</answer>
+    <explanation lang="he">onLongPress מופעל אחרי שהאצבע נשארת על המסך למשך delayLongPress, שהוא 500 ms כברירת מחדל.</explanation>
+  </question>
+  <question id="prog_react_native_054" level="2">
+    <prompt lang="he">איזה מאפיין עיצוב קובע ריפוד שווה רק משמאל ומימין?</prompt>
+    <answer correct="true">paddingHorizontal</answer>
+    <answer correct="false">paddingSides</answer>
+    <answer correct="false">paddingX</answer>
+    <answer correct="false">paddingLeftAndRight</answer>
+    <explanation lang="he">paddingHorizontal קובע יחד את הריפוד משמאל ומימין, ו-paddingVertical קובע למעלה ולמטה.</explanation>
+  </question>
+  <question id="prog_react_native_055" level="2">
+    <prompt lang="he">ב-View רגיל בכיוון column, מה הרוחב של ילד בלי width?</prompt>
+    <answer correct="false">כמו רוחב התוכן שלו</answer>
+    <answer correct="true">כמו רוחב ההורה</answer>
+    <answer correct="false">אפס, עד שקובעים width</answer>
+    <answer correct="false">חצי מרוחב ההורה</answer>
+    <explanation lang="he">ברירת המחדל של alignItems היא stretch, ולכן בעמודה ילד בלי רוחב ממלא את רוחב ההורה.</explanation>
+  </question>
+  <question id="prog_react_native_056" level="2">
+    <prompt lang="he">באיזו קומפוננטה עוטפים טופס כדי שהמקלדת לא תסתיר את השדות?</prompt>
+    <answer correct="false">KeyboardSafeAreaView</answer>
+    <answer correct="true">KeyboardAvoidingView</answer>
+    <answer correct="false">KeyboardInsetContainer</answer>
+    <answer correct="false">SoftInputView</answer>
+    <explanation lang="he">KeyboardAvoidingView משנה את הגובה, המיקום או הריפוד שלו כשהמקלדת מופיעה.</explanation>
+  </question>
+  <question id="prog_react_native_057" level="2">
+    <prompt lang="he">איך סוגרים את המקלדת מהקוד?</prompt>
+    <answer correct="false">Keyboard.close()</answer>
+    <answer correct="false">TextInput.hideAll()</answer>
+    <answer correct="true">Keyboard.dismiss()</answer>
+    <answer correct="false">Keyboard.hide(true)</answer>
+    <explanation lang="he">Keyboard.dismiss() מסתיר את המקלדת הפעילה ומוריד את הפוקוס משדה הטקסט.</explanation>
+  </question>
+  <question id="prog_react_native_058" level="2">
+    <prompt lang="he">איזה API מציג חלון התראה נייטיב עם כפתורים?</prompt>
+    <answer correct="false">Toast.alert()</answer>
+    <answer correct="false">Dialog.show()</answer>
+    <answer correct="true">Alert.alert()</answer>
+    <answer correct="false">Popup.open()</answer>
+    <explanation lang="he">Alert.alert(title, message, buttons) פותח את חלון ההתראה הנייטיב של המערכת.</explanation>
+  </question>
+  <question id="prog_react_native_059" level="2">
+    <prompt lang="he">איך שולחים בקשת GET ב-React Native בלי ספריות נוספות?</prompt>
+    <answer correct="false">http.get(url)</answer>
+    <answer correct="true">fetch(url)</answer>
+    <answer correct="false">XMLHttp.load(url)</answer>
+    <answer correct="false">$.ajax(url)</answer>
+    <explanation lang="he">React Native מספק את Fetch API, וגם XMLHttpRequest, ולכן fetch עובד כמו ב-web.</explanation>
+  </question>
+  <question id="prog_react_native_060" level="2">
+    <prompt lang="he">איזו ספרייה היא הבחירה הנפוצה לשמירת ערכים לפי מפתח במכשיר?</prompt>
+    <answer correct="false">localStorage</answer>
+    <answer correct="false">sessionStorage</answer>
+    <answer correct="false">IndexedDB</answer>
+    <answer correct="true">AsyncStorage</answer>
+    <explanation lang="he">AsyncStorage, מהחבילה @react-native-async-storage/async-storage, שומר ערכים לפי מפתח בלי הצפנה.</explanation>
+  </question>
+  <question id="prog_react_native_061" level="2">
+    <prompt lang="he">האם AsyncStorage חוסם את הממשק בזמן קריאה?</prompt>
+    <answer correct="false">כן, כל קריאה סינכרונית וחוסמת</answer>
+    <answer correct="true">לא, המתודות מחזירות Promise</answer>
+    <answer correct="false">רק ב-Android</answer>
+    <answer correct="false">רק לערכים גדולים</answer>
+    <explanation lang="he">המתודות אסינכרוניות ומחזירות Promise, ולכן משתמשים ב-await עם getItem ו-setItem.</explanation>
+  </question>
+  <question id="prog_react_native_062" level="2">
+    <prompt lang="he">איך שומרים אובייקט עם AsyncStorage.setItem?</prompt>
+    <answer correct="true">ממירים קודם עם JSON.stringify</answer>
+    <answer correct="false">מעבירים את האובייקט כמו שהוא</answer>
+    <answer correct="false">עוטפים אותו קודם באובייקט Map</answer>
+    <answer correct="false">ממירים אותו קודם לקובץ Blob</answer>
+    <explanation lang="he">AsyncStorage שומר מחרוזות, ולכן אובייקטים נשמרים עם JSON.stringify ונקראים בחזרה עם JSON.parse.</explanation>
+  </question>
+  <question id="prog_react_native_063" level="2">
+    <prompt lang="he">איזה navigator מציג מסכים זה מעל זה עם כפתור חזרה?</prompt>
+    <answer correct="false">Tab navigator</answer>
+    <answer correct="false">Drawer navigator</answer>
+    <answer correct="false">Grid navigator</answer>
+    <answer correct="true">Stack navigator</answer>
+    <explanation lang="he">Stack navigator דוחף מסכים חדשים למעלה ומסיר אותם בחזרה, עם כותרת וכפתור חזרה.</explanation>
+  </question>
+  <question id="prog_react_native_064" level="2">
+    <prompt lang="he">ב-React Navigation, איך עוברים למסך בשם "Details"?</prompt>
+    <answer correct="false">navigation.redirect('Details')</answer>
+    <answer correct="true">navigation.navigate('Details')</answer>
+    <answer correct="false">history.push('/Details')</answer>
+    <answer correct="false">screen.open('Details')</answer>
+    <explanation lang="he">navigation.navigate('Details') עובר למסך הזה, ואפשר להעביר params כארגומנט שני.</explanation>
+  </question>
+  <question id="prog_react_native_065" level="2">
+    <prompt lang="he">איך מסך קורא את ה-params שהועברו אליו ב-React Navigation?</prompt>
+    <answer correct="false">props.query</answer>
+    <answer correct="true">route.params</answer>
+    <answer correct="false">navigation.state</answer>
+    <answer correct="false">window.location</answer>
+    <explanation lang="he">navigate('Details', { id: 7 }) גורם לכך ש-route.params.id יהיה 7 במסך Details.</explanation>
+  </question>
+  <question id="prog_react_native_066" level="2">
+    <prompt lang="he">ב-Expo Router, מה קובע את המסכים ואת הכתובות של האפליקציה?</prompt>
+    <answer correct="false">קובץ routes.json בתיקיית השורש</answer>
+    <answer correct="true">מבנה הקבצים והתיקיות</answer>
+    <answer correct="false">אובייקט הגדרות של &lt;Router&gt;</answer>
+    <answer correct="false">סדר שורות ה-import</answer>
+    <explanation lang="he">Expo Router משתמש בניתוב מבוסס קבצים: כל קובץ בתיקיית app הופך למסך עם כתובת משלו.</explanation>
+  </question>
+  <question id="prog_react_native_067" level="2">
+    <prompt lang="he">איזו פונקציה של React Navigation יוצרת לשוניות בתחתית המסך?</prompt>
+    <answer correct="true">createBottomTabNavigator</answer>
+    <answer correct="false">createFooterTabNavigator</answer>
+    <answer correct="false">createTabBarNavigation</answer>
+    <answer correct="false">createBottomTabsLayout</answer>
+    <explanation lang="he">createBottomTabNavigator מהחבילה @react-navigation/bottom-tabs מציג סרגל לשוניות בתחתית המסך.</explanation>
+  </question>
+  <question id="prog_react_native_068" level="2">
+    <prompt lang="he">איזה קובץ בפרויקט Expo מחזיק את שם האפליקציה, הסמל והגדרות נוספות?</prompt>
+    <answer correct="true">app.json או app.config.js</answer>
+    <answer correct="false">index.html בתיקיית public</answer>
+    <answer correct="false">settings.gradle בתיקיית android</answer>
+    <answer correct="false">קובץ README.md של הפרויקט</answer>
+    <explanation lang="he">קובץ ההגדרות, app.json או app.config.js, קובע שם, סמל, מסך פתיחה, מזהי חבילה ו-plugins.</explanation>
+  </question>
+  <question id="prog_react_native_069" level="2">
+    <prompt lang="he">למה להשתמש ב-npx expo install במקום npm install בספריות של Expo?</prompt>
+    <answer correct="false">כי הוא מוריד חבילות מהר יותר</answer>
+    <answer correct="false">כי הוא מתקין בלי לשנות את package.json</answer>
+    <answer correct="true">כי הוא בוחר גרסאות שמתאימות ל-SDK</answer>
+    <answer correct="false">כי הוא מקמפל מיד את הקוד הנייטיב</answer>
+    <explanation lang="he">npx expo install בוחר גרסאות של ספריות שידוע שהן עובדות עם גרסת ה-Expo SDK של הפרויקט.</explanation>
+  </question>
+  <question id="prog_react_native_070" level="2">
+    <prompt lang="he">מאיפה build של debug טוען את קוד ה-JavaScript?</prompt>
+    <answer correct="false">משרת ש-Meta מפעילה לאפליקציות</answer>
+    <answer correct="false">מחבילה שנשמרת ב-App Store</answer>
+    <answer correct="false">מהמטמון של הדפדפן בטלפון</answer>
+    <answer correct="true">משרת ה-Metro שרץ במחשב</answer>
+    <explanation lang="he">build של debug מוריד את ה-bundle מ-Metro, וכך Fast Refresh עובד. build של release כולל את ה-bundle בתוכו.</explanation>
+  </question>
+  <question id="prog_react_native_071" level="2">
+    <prompt lang="he">איזה מאפיין של Text מגביל טקסט לשתי שורות עם "..." בסוף?</prompt>
+    <answer correct="false">maxLineCount={2}</answer>
+    <answer correct="false">rows={2}</answer>
+    <answer correct="false">lineClamp={2}</answer>
+    <answer correct="true">numberOfLines={2}</answer>
+    <explanation lang="he">numberOfLines קוטע את הטקסט עם שלוש נקודות, ו-ellipsizeMode קובע איפה הן יופיעו.</explanation>
+  </question>
+  <question id="prog_react_native_072" level="2">
+    <prompt lang="he">התיעוד של React Native מסמן את SafeAreaView כ-deprecated. על מה הוא ממליץ?</prompt>
+    <answer correct="false">KeyboardAvoidingView</answer>
+    <answer correct="false">View עם ערך paddingTop קבוע של 44</answer>
+    <answer correct="false">StatusBar.currentHeight</answer>
+    <answer correct="true">react-native-safe-area-context</answer>
+    <explanation lang="he">react-native-safe-area-context נותן שוליים בטוחים בכל הפלטפורמות, דרך SafeAreaView או useSafeAreaInsets().</explanation>
+  </question>
+  <question id="prog_react_native_073" level="2">
+    <prompt lang="he">איזו קומפוננטה קובעת את צבע הטקסט בשורת המצב?</prompt>
+    <answer correct="false">&lt;TopBar&gt;</answer>
+    <answer correct="false">&lt;SystemBar&gt;</answer>
+    <answer correct="true">&lt;StatusBar&gt;</answer>
+    <answer correct="false">&lt;Header&gt;</answer>
+    <explanation lang="he">&lt;StatusBar barStyle="light-content" /&gt; מגדיר סמלים וטקסט בהירים בשורת המצב.</explanation>
+  </question>
+  <question id="prog_react_native_074" level="2">
+    <prompt lang="he">איך פותחים אתר בדפדפן של הטלפון מתוך האפליקציה?</prompt>
+    <answer correct="false">window.open(url)</answer>
+    <answer correct="true">Linking.openURL(url)</answer>
+    <answer correct="false">Navigator.openBrowser(url)</answer>
+    <answer correct="false">fetch(url, { open: true })</answer>
+    <explanation lang="he">Linking.openURL מעביר את הכתובת למערכת, שפותחת את הדפדפן או את האפליקציה שמטפלת בה.</explanation>
+  </question>
+  <question id="prog_react_native_075" level="2">
+    <prompt lang="he">מה עושה resizeMode="contain" ב-Image?</prompt>
+    <answer correct="true">מכניס את כל התמונה בתוך המסגרת</answer>
+    <answer correct="false">ממלא את כל המסגרת וחותך את הקצוות</answer>
+    <answer correct="false">חוזר על התמונה כמו אריחים</answer>
+    <answer correct="false">מותח אותה בלי לשמור על יחס</answer>
+    <explanation lang="he">contain משנה את גודל התמונה באופן אחיד כך שכולה נכנסת. cover, ברירת המחדל, ממלא את המסגרת ועשוי לחתוך.</explanation>
+  </question>
+  <question id="prog_react_native_076" level="2">
+    <prompt lang="he">מה נותן StyleSheet.absoluteFill?</prompt>
+    <answer correct="false">סגנון שפותח Modal במסך מלא</answer>
+    <answer correct="false">סגנון טקסט שממלא את האותיות בצבע</answer>
+    <answer correct="false">קיצור דרך ל-flex: 1 בשורש</answer>
+    <answer correct="true">מיקום absolute עם 0 מכל הצדדים</answer>
+    <explanation lang="he">absoluteFill הוא position: 'absolute' עם left, right, top ו-bottom שווים ל-0, שימושי לשכבות-על.</explanation>
+  </question>
+  <question id="prog_react_native_077" level="2">
+    <prompt lang="he">איזה פרויקט מאפשר לקומפוננטות של React Native לרוץ בדפדפן?</prompt>
+    <answer correct="false">webview-native</answer>
+    <answer correct="false">react-dom-native</answer>
+    <answer correct="false">native-browser</answer>
+    <answer correct="true">react-native-web</answer>
+    <explanation lang="he">react-native-web ממפה קומפוננטות כמו View ו-Text לאלמנטים של DOM, ו-Expo משתמש בו לתמיכה ב-web.</explanation>
+  </question>
+  <question id="prog_react_native_078" level="2">
+    <prompt lang="he">בטרמינל של npx expo start, איזה מקש פותח את האפליקציה ב-Android?</prompt>
+    <answer correct="false">i</answer>
+    <answer correct="true">a</answer>
+    <answer correct="false">w</answer>
+    <answer correct="false">r</answer>
+    <explanation lang="he">ב-npx expo start המקש a פותח Android, המקש i את סימולטור iOS, w את ה-web ו-r טוען מחדש.</explanation>
+  </question>
+  <question id="prog_react_native_079" level="2">
+    <prompt lang="he">איזה שירות של Expo מעלה את האפליקציה הבנויה לחנויות?</prompt>
+    <answer correct="false">EAS Metro</answer>
+    <answer correct="false">EAS Update</answer>
+    <answer correct="true">EAS Submit</answer>
+    <answer correct="false">Expo Go</answer>
+    <explanation lang="he">eas submit שולח את קובצי Android ו-iOS ל-Google Play ול-App Store Connect משורת הפקודה.</explanation>
+  </question>
+  <question id="prog_react_native_080" level="2">
+    <prompt lang="he">איזה מאפיין של TextInput מציג מקלדת מספרים?</prompt>
+    <answer correct="false">keyboardMode="digits"</answer>
+    <answer correct="false">numbersOnly={true}</answer>
+    <answer correct="false">type="number"</answer>
+    <answer correct="true">keyboardType="numeric"</answer>
+    <explanation lang="he">keyboardType="numeric" מבקש מהמערכת מקלדת מספרים, אבל לא חוסם הדבקה של תווים אחרים.</explanation>
+  </question>
+  <question id="prog_react_native_081" level="3">
+    <prompt lang="he">מה זה JSI ב-New Architecture?</prompt>
+    <answer correct="true">API ב-C++ לקריאה ישירה לנייטיב</answer>
+    <answer correct="false">פורמט JSON להודעות שעוברות ב-bridge</answer>
+    <answer correct="false">מדריך סגנון וכללי lint ל-JavaScript</answer>
+    <answer correct="false">כלי build שמקמפל אפליקציות iOS</answer>
+    <explanation lang="he">JSI מאפשר ל-JavaScript להחזיק הפניות לאובייקטי C++ ולקרוא למתודות שלהם ישירות, בלי סריאליזציה ל-JSON.</explanation>
+  </question>
+  <question id="prog_react_native_082" level="3">
+    <prompt lang="he">איך ה-bridge הישן העביר נתונים בין JS לנייטיב?</prompt>
+    <answer correct="false">דרך אובייקטי C++ ששני הצדדים חולקים</answer>
+    <answer correct="true">בהודעות אסינכרוניות שעברו סריאליזציה</answer>
+    <answer correct="false">בקריאות סינכרוניות על אותו thread</answer>
+    <answer correct="false">דרך WebView שמוסתר מאחורי הממשק</answer>
+    <explanation lang="he">ה-bridge הישן הפך הודעות לטקסט, לרוב JSON, ושלח אותן באופן אסינכרוני ובקבוצות, מה שהוסיף עיכוב.</explanation>
+  </question>
+  <question id="prog_react_native_083" level="3">
+    <prompt lang="he">מה זה Fabric?</prompt>
+    <answer correct="false">שירות ה-build בענן של Expo</answer>
+    <answer correct="true">מערכת הרינדור החדשה</answer>
+    <answer correct="false">ספריית עיצוב מסוג CSS-in-JS</answer>
+    <answer correct="false">ספרייה למחוות מגע</answer>
+    <explanation lang="he">Fabric הוא מנגנון הרינדור של New Architecture. הוא בונה את ה-shadow tree ב-C++ ותומך ברינדור מקבילי של React.</explanation>
+  </question>
+  <question id="prog_react_native_084" level="3">
+    <prompt lang="he">מה הם TurboModules?</prompt>
+    <answer correct="true">מודולי נייטיב שנטענים לפי צורך ב-JSI</answer>
+    <answer correct="false">גרסאות מהירות של חבילות npm</answer>
+    <answer correct="false">מודולי JS שרצים ב-Web Workers</answer>
+    <answer correct="false">חבילות JS דחוסות לגרסת release</answer>
+    <explanation lang="he">TurboModules הם המודולים הנייטיב של New Architecture. הם נטענים בשימוש הראשון ונקראים דרך JSI.</explanation>
+  </question>
+  <question id="prog_react_native_085" level="3">
+    <prompt lang="he">מה המשמעות של bridgeless mode?</prompt>
+    <answer correct="true">בלי bridge, הכול עובר דרך JSI</answer>
+    <answer correct="false">האפליקציה עובדת גם בלי אינטרנט</answer>
+    <answer correct="false">באפליקציה אין קוד נייטיב בכלל</answer>
+    <answer correct="false">קוד JS רץ רק על ה-UI thread</answer>
+    <explanation lang="he">ב-bridgeless mode ה-bridge הישן לא נוצר בכלל, וכל התקשורת עוברת דרך JSI והמערכות החדשות.</explanation>
+  </question>
+  <question id="prog_react_native_086" level="3">
+    <prompt lang="he">מה getItemLayout חוסך מ-FlatList?</prompt>
+    <answer correct="false">לקרוא ל-renderItem לכל שורה</answer>
+    <answer correct="true">למדוד את הגודל של כל פריט</answer>
+    <answer correct="false">ליצור מפתח לכל פריט</answer>
+    <answer correct="false">לרנדר את הכותרת של הרשימה</answer>
+    <explanation lang="he">כשהגדלים ידועים מ-getItemLayout, FlatList יודע את המיקום של כל פריט ויכול לקפוץ מיד עם scrollToIndex.</explanation>
+  </question>
+  <question id="prog_react_native_087" level="3">
+    <prompt lang="he">שורה ב-FlatList מציגה בחירה לפי state של ההורה ולא מתעדכנת. איזה מאפיין פותר זאת?</prompt>
+    <answer correct="false">listKey</answer>
+    <answer correct="false">refreshing</answer>
+    <answer correct="true">extraData</answer>
+    <answer correct="false">initialNumToRender</answer>
+    <explanation lang="he">FlatList הוא PureComponent. העברת הערך החיצוני ב-extraData גורמת לו לרנדר מחדש כשהערך משתנה.</explanation>
+  </question>
+  <question id="prog_react_native_088" level="3">
+    <prompt lang="he">מהן שתי השכבות של adaptive icon ב-Android?</prompt>
+    <answer correct="false">גרסה בהירה וגרסה כהה</answer>
+    <answer correct="false">סמל ותג התראה</answer>
+    <answer correct="true">חזית ורקע</answer>
+    <answer correct="false">גודל קטן וגודל גדול</answer>
+    <explanation lang="he">ה-launcher חותך ומזיז שכבת חזית מעל שכבת רקע. ב-Expo מגדירים אותן ב-android.adaptiveIcon.</explanation>
+  </question>
+  <question id="prog_react_native_089" level="3">
+    <prompt lang="he">איזה מאפיין של FlatList טוען עוד נתונים כשמתקרבים לסוף הרשימה?</prompt>
+    <answer correct="false">loadMore</answer>
+    <answer correct="false">onScrollEnd</answer>
+    <answer correct="true">onEndReached</answer>
+    <answer correct="false">onLastItemShown</answer>
+    <explanation lang="he">onEndReached מופעל כשגוללים עד מרחק onEndReachedThreshold מהסוף, זמן טוב לטעון עוד נתונים.</explanation>
+  </question>
+  <question id="prog_react_native_090" level="3">
+    <prompt lang="he">בשביל מה logo@2x.png ו-logo@3x.png?</prompt>
+    <answer correct="false">גרסאות רק למסכי Retina של iPhone</answer>
+    <answer correct="true">גרסאות לצפיפויות מסך שונות</answer>
+    <answer correct="false">עותקי גיבוי למקרה שהקובץ נכשל</answer>
+    <answer correct="false">גרסאות למצב כהה ולמצב בהיר</answer>
+    <explanation lang="he">require('./logo.png') גורם ל-Metro לבחור את קובץ @2x או @3x שמתאים ביותר לצפיפות הפיקסלים של המכשיר.</explanation>
+  </question>
+  <question id="prog_react_native_091" level="3">
+    <prompt lang="he">בתוך &lt;View&gt;, מה גורם {items.length &amp;&amp; &lt;List /&gt;} כש-items ריק?</prompt>
+    <answer correct="false">לא מוצג שום דבר</answer>
+    <answer correct="false">המילה "false" מופיעה</answer>
+    <answer correct="false">מופיע &lt;List /&gt; ריק</answer>
+    <answer correct="true">שגיאה: טקסט גולמי ב-View</answer>
+    <explanation lang="he">הביטוי 0 &amp;&amp; ... מחזיר 0, ו-React מנסה לרנדר אותו כטקסט בתוך ה-View. עדיף items.length &gt; 0.</explanation>
+  </question>
+  <question id="prog_react_native_092" level="3">
+    <prompt lang="he">האם סגנונות טקסט עוברים בירושה מ-&lt;View&gt; הורה?</prompt>
+    <answer correct="false">כן, בדיוק כמו CSS ב-web</answer>
+    <answer correct="false">רק color ו-fontSize עוברים</answer>
+    <answer correct="true">לא, רק &lt;Text&gt; מקונן יורש</answer>
+    <answer correct="false">רק ב-iOS, לא ב-Android</answer>
+    <explanation lang="he">View לא מעביר סגנונות טקסט. ירושה קיימת רק מ-&lt;Text&gt; אל רכיבי &lt;Text&gt; שמקוננים בתוכו.</explanation>
+  </question>
+  <question id="prog_react_native_093" level="3">
+    <prompt lang="he">עם expo-splash-screen, איך משאירים את מסך הפתיחה גלוי בזמן שהגופנים נטענים?</prompt>
+    <answer correct="true">preventAutoHideAsync ואחר כך hideAsync</answer>
+    <answer correct="false">מוסיפים splash.keepVisible ל-app.json</answer>
+    <answer correct="false">מריצים לולאה עסוקה בראש App</answer>
+    <answer correct="false">מציגים Modal עם תמונת הפתיחה</answer>
+    <explanation lang="he">SplashScreen.preventAutoHideAsync() משאיר את מסך הפתיחה הנייטיב עד שקוראים ל-SplashScreen.hideAsync().</explanation>
+  </question>
+  <question id="prog_react_native_094" level="3">
+    <prompt lang="he">למה התיעוד ממליץ על Pressable במקום קומפוננטות ה-Touchable?</prompt>
+    <answer correct="true">כי הוא מקיף יותר ומוכן לעתיד</answer>
+    <answer correct="false">כי קומפוננטות ה-Touchable הוסרו</answer>
+    <answer correct="false">כי Pressable לא צריך ילדים בכלל</answer>
+    <answer correct="false">כי רק הוא עובד בפרויקטי Expo</answer>
+    <explanation lang="he">התיעוד של Touchable מפנה ל-Pressable כ-API מקיף ומוכן לעתיד, עם מצב pressed ואזורי הקשה.</explanation>
+  </question>
+  <question id="prog_react_native_095" level="3">
+    <prompt lang="he">מה עושה hitSlop ב-Pressable?</prompt>
+    <answer correct="false">מעכב את onPress עד שהאצבע עוזבת</answer>
+    <answer correct="true">מגדיל את האזור שמקבל הקשות</answer>
+    <answer correct="false">מתעלם מהקשות מהירות מדי</answer>
+    <answer correct="false">מוסיף אדווה סביב קצוות הרכיב</answer>
+    <explanation lang="he">hitSlop מרחיב את אזור המגע מעבר לגבולות הרכיב, שימושי לסמלים קטנים שקשה לפגוע בהם.</explanation>
+  </question>
+  <question id="prog_react_native_096" level="3">
+    <prompt lang="he">איך משנים את העיצוב של Pressable בזמן שמחזיקים אותו?</prompt>
+    <answer correct="true">style={({ pressed }) =&gt; ...}</answer>
+    <answer correct="false">pressedStyle={styles.on}</answer>
+    <answer correct="false">activeStyle={styles.pressed}</answer>
+    <answer correct="false">onPress={() =&gt; setStyle(on)}</answer>
+    <explanation lang="he">המאפיין style של Pressable יכול להיות פונקציה שמקבלת { pressed } ומחזירה את הסגנונות.</explanation>
+  </question>
+  <question id="prog_react_native_097" level="3">
+    <prompt lang="he">איפה שמים alignItems או justifyContent לתוכן של ScrollView?</prompt>
+    <answer correct="false">style</answer>
+    <answer correct="false">innerContentStyle</answer>
+    <answer correct="false">childrenContainerStyle</answer>
+    <answer correct="true">contentContainerStyle</answer>
+    <explanation lang="he">style של ScrollView קובע את המסגרת החיצונית. פריסת התוכן שנגלל נקבעת ב-contentContainerStyle.</explanation>
+  </question>
+  <question id="prog_react_native_098" level="3">
+    <prompt lang="he">ב-ScrollView עם מקלדת פתוחה, ההקשה הראשונה רק סוגרת אותה. מה פותר זאת?</prompt>
+    <answer correct="false">automaticallyAdjustKeyboardInsets</answer>
+    <answer correct="false">keyboardDismissMode="interactive"</answer>
+    <answer correct="false">scrollEnabled={false}</answer>
+    <answer correct="true">keyboardShouldPersistTaps="handled"</answer>
+    <explanation lang="he">keyboardShouldPersistTaps="handled" מאפשר להקשות להגיע לכפתורים בפנים גם כשהמקלדת פתוחה.</explanation>
+  </question>
+  <question id="prog_react_native_099" level="3">
+    <prompt lang="he">איזה API מזהה את כפתור החזרה של Android?</prompt>
+    <answer correct="false">BackButton</answer>
+    <answer correct="true">BackHandler</answer>
+    <answer correct="false">AppState</answer>
+    <answer correct="false">Linking</answer>
+    <explanation lang="he">BackHandler.addEventListener('hardwareBackPress', fn) מריץ את fn. החזרת true מבטלת את פעולת החזרה הרגילה.</explanation>
+  </question>
+  <question id="prog_react_native_100" level="3">
+    <prompt lang="he">איזה API מודיע כשהאפליקציה עוברת לרקע?</prompt>
+    <answer correct="false">Visibility</answer>
+    <answer correct="false">Lifecycle</answer>
+    <answer correct="false">BackHandler</answer>
+    <answer correct="true">AppState</answer>
+    <explanation lang="he">AppState.addEventListener('change', fn) מדווח על מצבים כמו 'active' ו-'background'.</explanation>
+  </question>
+  <question id="prog_react_native_101" level="3">
+    <prompt lang="he">איזה Hook מגלה אם המשתמשים בחרו במצב כהה?</prompt>
+    <answer correct="true">useColorScheme</answer>
+    <answer correct="false">useNightMode</answer>
+    <answer correct="false">useDarkMode</answer>
+    <answer correct="false">useAppearanceMode</answer>
+    <explanation lang="he">useColorScheme מחזיר את ההעדפה הנוכחית של המערכת, למשל 'dark', ומתעדכן כשהיא משתנה.</explanation>
+  </question>
+  <question id="prog_react_native_102" level="3">
+    <prompt lang="he">ב-Android, איזה מאפיין עיצוב קלאסי יוצר צל Material מתחת ל-View?</prompt>
+    <answer correct="false">shadowRadius</answer>
+    <answer correct="false">dropShadow</answer>
+    <answer correct="true">elevation</answer>
+    <answer correct="false">zIndex</answer>
+    <explanation lang="he">elevation נותן צל Material לרכיבים ב-Android. shadowOffset, shadowOpacity ו-shadowRadius הם מאפיינים של iOS.</explanation>
+  </question>
+  <question id="prog_react_native_103" level="3">
+    <prompt lang="he">מה מחזיר PixelRatio.get()?</prompt>
+    <answer correct="true">את צפיפות הפיקסלים של המסך</answer>
+    <answer correct="false">את רוחב המסך בפיקסלים פיזיים</answer>
+    <answer correct="false">את יחס הגובה-רוחב</answer>
+    <answer correct="false">את קנה המידה של הגופן</answer>
+    <explanation lang="he">הוא מחזיר את הצפיפות, למשל 3 בטלפוני Android מסוג xxhdpi ובאייפונים רבים, כלומר 3 פיקסלים ליחידה.</explanation>
+  </question>
+  <question id="prog_react_native_104" level="3">
+    <prompt lang="he">אפליקציית iOS קורסת ברגע שהיא מבקשת גישה למצלמה. מה הסיבה הסבירה?</prompt>
+    <answer correct="false">המצלמה תפוסה באפליקציה אחרת</answer>
+    <answer correct="false">iOS דורש חשבון מפתח בתשלום</answer>
+    <answer correct="true">חסר טקסט הסבר ב-Info.plist</answer>
+    <answer correct="false">Hermes חוסם את המצלמה</answer>
+    <explanation lang="he">iOS סוגר את האפליקציה אם ב-Info.plist חסר NSCameraUsageDescription, הטקסט שמוצג בבקשת ההרשאה.</explanation>
+  </question>
+  <question id="prog_react_native_105" level="3">
+    <prompt lang="he">איזה API מבקש הרשאות מסוכנות של Android בזמן ריצה?</prompt>
+    <answer correct="false">NativeModules</answer>
+    <answer correct="false">AndroidManifestAPI</answer>
+    <answer correct="false">SystemPermissions</answer>
+    <answer correct="true">PermissionsAndroid</answer>
+    <explanation lang="he">PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.CAMERA) מציג את חלון המערכת ומחזיר תוצאה.</explanation>
+  </question>
+  <question id="prog_react_native_106" level="3">
+    <prompt lang="he">מה המקום הבטוח ביותר לשמור בו טוקן התחברות?</prompt>
+    <answer correct="false">AsyncStorage</answer>
+    <answer correct="false">משתנה JS גלובלי</answer>
+    <answer correct="false">קובץ בתיקיית המטמון</answer>
+    <answer correct="true">expo-secure-store</answer>
+    <explanation lang="he">expo-secure-store שומר ערכים ב-Keychain של iOS ובאחסון שמוצפן ב-Keystore ב-Android. AsyncStorage לא מוצפן.</explanation>
+  </question>
+  <question id="prog_react_native_107" level="3">
+    <prompt lang="he">באמולטור Android, איזו כתובת מגיעה לשרת שרץ ב-localhost של המחשב?</prompt>
+    <answer correct="true">10.0.2.2</answer>
+    <answer correct="false">127.0.0.1</answer>
+    <answer correct="false">localhost</answer>
+    <answer correct="false">192.168.0.1</answer>
+    <explanation lang="he">באמולטור, localhost הוא האמולטור עצמו. הכתובת 10.0.2.2 מפנה לכתובת ה-loopback של המחשב.</explanation>
+  </question>
+  <question id="prog_react_native_108" level="3">
+    <prompt lang="he">למה fetch לכתובת http:// עלול להיכשל ב-Android חדש?</prompt>
+    <answer correct="false">fetch עובד רק עם POST ב-Android</answer>
+    <answer correct="false">Android דוחה JSON מכתובות רגילות</answer>
+    <answer correct="true">HTTP לא מוצפן חסום כברירת מחדל</answer>
+    <answer correct="false">Metro חוסם כל כתובת http</answer>
+    <explanation lang="he">החל מ-API level 28 מערכת Android חוסמת תעבורה לא מוצפנת, אלא אם android:usesCleartextTraffic או הגדרת רשת מתירים אותה.</explanation>
+  </question>
+  <question id="prog_react_native_109" level="3">
+    <prompt lang="he">באפליקציית React Native מסוג bare, מה עושה pod install בתיקיית ios?</prompt>
+    <answer correct="false">מתקין את חבילות ה-npm של JS</answer>
+    <answer correct="true">מתקין את התלויות הנייטיב של iOS</answer>
+    <answer correct="false">בונה וחותם את אפליקציית Android</answer>
+    <answer correct="false">מפעיל את Metro עם מטמון נקי</answer>
+    <explanation lang="he">CocoaPods מתקין ומקשר את הקוד הנייטיב של התלויות ב-iOS. מריצים אותו אחרי הוספת חבילות נייטיב.</explanation>
+  </question>
+  <question id="prog_react_native_110" level="3">
+    <prompt lang="he">מה זה autolinking?</prompt>
+    <answer correct="false">קישורים בין מסכים נוצרים אוטומטית</answer>
+    <answer correct="true">קוד נייטיב של חבילות מקושר אוטומטית</answer>
+    <answer correct="false">כתובות URL נפתחות באפליקציה הנכונה</answer>
+    <answer correct="false">שורות import נוספות לקבצים אוטומטית</answer>
+    <explanation lang="he">מאז גרסה 0.60 ה-CLI מוצא קוד נייטיב ב-node_modules ומוסיף אותו אוטומטית ל-build של Android ו-iOS.</explanation>
+  </question>
+  <question id="prog_react_native_111" level="3">
+    <prompt lang="he">מה אי אפשר לעשות ב-Expo Go?</prompt>
+    <answer correct="false">לכתוב את האפליקציה ב-TypeScript</answer>
+    <answer correct="false">להשתמש במצלמה של המכשיר</answer>
+    <answer correct="true">להוסיף ספריות נייטיב משלכם</answer>
+    <answer correct="false">להשתמש ב-Fast Refresh בזמן פיתוח</answer>
+    <explanation lang="he">Expo Go כולל סט קבוע של מודולים נייטיב. ספריות עם קוד נייטיב אחר דורשות development build.</explanation>
+  </question>
+  <question id="prog_react_native_112" level="3">
+    <prompt lang="he">מה זה development build ב-Expo?</prompt>
+    <answer correct="false">תצוגה מקדימה שרצה בדפדפן</answer>
+    <answer correct="false">הגרסה הסופית שנשלחת לחנויות</answer>
+    <answer correct="false">build שאין בו JavaScript בכלל</answer>
+    <answer correct="true">Expo Go מותאם מהאפליקציה שלכם</answer>
+    <explanation lang="he">development build כולל את expo-dev-client ואת הקוד הנייטיב שלכם, וטוען JS משרת הפיתוח.</explanation>
+  </question>
+  <question id="prog_react_native_113" level="3">
+    <prompt lang="he">מה זה EAS Build?</prompt>
+    <answer correct="false">כלי בדיקות שמגיע עם Expo</answer>
+    <answer correct="false">שלב build של CSS לאתרי Expo</answer>
+    <answer correct="true">שירות בענן שבונה את האפליקציה</answer>
+    <answer correct="false">שירות שמארח את ה-API שלכם</answer>
+    <explanation lang="he">EAS Build מקמפל קובצי Android ו-iOS חתומים בשרתים של Expo, ולכן לא צריך Mac מקומי ל-iOS.</explanation>
+  </question>
+  <question id="prog_react_native_114" level="3">
+    <prompt lang="he">איזה מקש בטרמינל של Metro פותח את React Native DevTools?</prompt>
+    <answer correct="false">d</answer>
+    <answer correct="true">j</answer>
+    <answer correct="false">t</answer>
+    <answer correct="false">o</answer>
+    <explanation lang="he">לחיצה על j בטרמינל של שרת הפיתוח פותחת את React Native DevTools. גם ב-Dev Menu יש פריט Open DevTools.</explanation>
+  </question>
+  <question id="prog_react_native_115" level="3">
+    <prompt lang="he">מה המעמד של Flipper כדיבאגר ברירת המחדל של React Native?</prompt>
+    <answer correct="false">חובה בכל פרויקט חדש</answer>
+    <answer correct="false">מובנה בתוך מנוע Hermes</answer>
+    <answer correct="false">ברירת המחדל ב-builds של release ל-iOS</answer>
+    <answer correct="true">הוסר מתבנית הפרויקט החדש</answer>
+    <explanation lang="he">Flipper הוסר מתבנית האפליקציה החדשה בגרסה 0.74. כיום React Native DevTools הוא דיבאגר ברירת המחדל.</explanation>
+  </question>
+  <question id="prog_react_native_116" level="3">
+    <prompt lang="he">איך מסתירים ב-LogBox אזהרה מעצבנת מספרייה?</prompt>
+    <answer correct="false">Metro.hideWarning('text')</answer>
+    <answer correct="false">console.disableWarnings('text')</answer>
+    <answer correct="false">LogBox.muteLibrary('text')</answer>
+    <answer correct="true">LogBox.ignoreLogs(['text'])</answer>
+    <explanation lang="he">LogBox.ignoreLogs מקבל מחרוזות או ביטויים רגולריים ומסתיר לוגים תואמים. LogBox.ignoreAllLogs מסתיר הכול.</explanation>
+  </question>
+  <question id="prog_react_native_117" level="3">
+    <prompt lang="he">ב-Expo Router, מה עושה קובץ בשם _layout.tsx?</prompt>
+    <answer correct="false">הופך לדף הבית בכתובת /</answer>
+    <answer correct="false">מחזיק סגנונות גלובליים לתיקייה</answer>
+    <answer correct="true">קובע את ה-navigator של התיקייה</answer>
+    <answer correct="false">מגדיר נתיב API בשרת</answer>
+    <explanation lang="he">_layout.tsx אינו דף. הוא מרנדר navigator כמו &lt;Stack /&gt; או &lt;Tabs /&gt; עבור הנתיבים שבתיקייה שלו.</explanation>
+  </question>
+  <question id="prog_react_native_118" level="3">
+    <prompt lang="he">ב-Expo Router, איזה שם קובץ יוצר נתיב דינמי לכל id?</prompt>
+    <answer correct="true">[id].tsx</answer>
+    <answer correct="false">{id}.tsx</answer>
+    <answer correct="false">:id.tsx</answer>
+    <answer correct="false">$id.tsx</answer>
+    <explanation lang="he">סוגריים מרובעים מסמנים מקטע דינמי, ולכן [id].tsx מתאים ל-/42. את id קוראים עם useLocalSearchParams().</explanation>
+  </question>
+  <question id="prog_react_native_119" level="3">
+    <prompt lang="he">מה עושה תיקייה כמו (tabs) ב-Expo Router?</prompt>
+    <answer correct="false">מסתירה נתיבים ממי שלא מחובר</answer>
+    <answer correct="false">יוצרת מקטע דינמי בכתובת</answer>
+    <answer correct="false">מסמנת נתיבים שמיועדים רק ל-web</answer>
+    <answer correct="true">מקבצת נתיבים בלי להוסיף לכתובת</answer>
+    <explanation lang="he">סוגריים עגולים יוצרים קבוצת נתיבים: היא מארגנת קבצים ו-layouts, אבל (tabs)/home.tsx הוא עדיין /home.</explanation>
+  </question>
+  <question id="prog_react_native_120" level="3">
+    <prompt lang="he">איך מקשרים למסך אחר ב-Expo Router בתוך ה-JSX?</prompt>
+    <answer correct="false">&lt;a href="/about"&gt;</answer>
+    <answer correct="true">&lt;Link href="/about"&gt;</answer>
+    <answer correct="false">&lt;Route to="/about"&gt;</answer>
+    <answer correct="false">&lt;Navigate path="/about"&gt;</answer>
+    <explanation lang="he">&lt;Link href="/about"&gt; מ-expo-router מנווט בלחיצה, ו-router.push('/about') עושה זאת מהקוד.</explanation>
+  </question>
+  <question id="prog_react_native_121" level="4">
+    <prompt lang="he">אילו מאפיינים Animated יכול להנפיש עם useNativeDriver: true?</prompt>
+    <answer correct="false">width, height ו-padding</answer>
+    <answer correct="true">transform ו-opacity</answer>
+    <answer correct="false">ערכי flex ו-margin</answer>
+    <answer correct="false">top, left ו-position</answer>
+    <explanation lang="he">ה-native driver מטפל רק במאפיינים שלא משפיעים על פריסה, כמו transform ו-opacity. מאפייני Flexbox ומיקום לא עובדים.</explanation>
+  </question>
+  <question id="prog_react_native_122" level="4">
+    <prompt lang="he">למה useNativeDriver שומר על אנימציה חלקה כש-JS עמוס?</prompt>
+    <answer correct="true">קוד נייטיב מריץ אותה ב-UI thread</answer>
+    <answer correct="false">הוא מאיץ את ה-JS thread</answer>
+    <answer correct="false">הוא מוריד את קצב הפריימים ל-30</answer>
+    <answer correct="false">הוא עוצר כל JS אחר בזמן הריצה</answer>
+    <explanation lang="he">כל האנימציה נשלחת לנייטיב לפני שהיא מתחילה, ולכן הפריימים רצים ב-UI thread גם כש-JS חסום.</explanation>
+  </question>
+  <question id="prog_react_native_123" level="4">
+    <prompt lang="he">טלפון Android שמחובר ב-USB לא מגיע ל-Metro. איזו פקודה פותרת זאת לעיתים קרובות?</prompt>
+    <answer correct="false">adb install --metro tcp:8081</answer>
+    <answer correct="false">npx metro --usb-port 8081</answer>
+    <answer correct="true">adb reverse tcp:8081 tcp:8081</answer>
+    <answer correct="false">adb forward localhost</answer>
+    <explanation lang="he">adb reverse ממפה את פורט 8081 של הטלפון למחשב, שבו Metro מאזין כברירת מחדל.</explanation>
+  </question>
+  <question id="prog_react_native_124" level="4">
+    <prompt lang="he">ב-Reanimated, איפה רצים worklets שמועברים ל-useAnimatedStyle?</prompt>
+    <answer correct="false">ב-Web Worker</answer>
+    <answer correct="false">רק ב-JS thread</answer>
+    <answer correct="false">בשרת מרוחק</answer>
+    <answer correct="true">ב-UI thread</answer>
+    <explanation lang="he">Reanimated מריץ את ה-worklets האלה ב-UI thread, ולכן העיצוב מתעדכן בכל פריים בלי לחכות ל-JS thread.</explanation>
+  </question>
+  <question id="prog_react_native_125" level="4">
+    <prompt lang="he">ב-Reanimated, איך קוראים או משנים shared value?</prompt>
+    <answer correct="false">בקריאה ל-setValue של ה-Hook</answer>
+    <answer correct="false">ברינדור מחדש של הקומפוננטה</answer>
+    <answer correct="false">דרך השדה current של ref</answer>
+    <answer correct="true">דרך המאפיין value שלו</answer>
+    <explanation lang="he">const x = useSharedValue(0); x.value = withTiming(100) מנפיש אותו בלי רינדור מחדש של React.</explanation>
+  </question>
+  <question id="prog_react_native_126" level="4">
+    <prompt lang="he">ב-Reanimated 3, איך worklet קורא לפונקציית JS רגילה?</prompt>
+    <answer correct="false">פשוט קוראים ל-fn() ישירות</answer>
+    <answer correct="true">runOnJS(fn)(args)</answer>
+    <answer correct="false">await fn() בתוכו</answer>
+    <answer correct="false">setTimeout(fn, 0)</answer>
+    <explanation lang="he">worklets רצים ב-UI thread, ולכן פונקציה של ה-JS thread צריכה להיות מתוזמנת עם runOnJS(fn)(args).</explanation>
+  </question>
+  <question id="prog_react_native_127" level="4">
+    <prompt lang="he">במה צריך לעטוף את האפליקציה כדי להשתמש במחוות של react-native-gesture-handler?</prompt>
+    <answer correct="true">GestureHandlerRootView</answer>
+    <answer correct="false">GestureProvider</answer>
+    <answer correct="false">PanResponder</answer>
+    <answer correct="false">TouchableRoot</answer>
+    <explanation lang="he">GestureHandlerRootView צריך להיות קרוב לשורש האפליקציה. מחוות מחוץ לו לא מזוהות.</explanation>
+  </question>
+  <question id="prog_react_native_128" level="4">
+    <prompt lang="he">למה מחוות של gesture-handler חלקות יותר מ-PanResponder?</prompt>
+    <answer correct="false">הן מדלגות על חלק מהמגע</answer>
+    <answer correct="false">הן קוראות מגע דרך ה-GPU</answer>
+    <answer correct="false">הן לא צריכות הרשאה מהמערכת</answer>
+    <answer correct="true">הן מזוהות בנייטיב ולא ב-JS</answer>
+    <explanation lang="he">gesture-handler מזהה מחוות עם מזהים נייטיב ב-UI thread, ואילו PanResponder מטפל בכל תזוזה ב-JS.</explanation>
+  </question>
+  <question id="prog_react_native_129" level="4">
+    <prompt lang="he">איזה מאפיין של FlatList קובע כמה מסכים של פריטים נשארים מרונדרים?</prompt>
+    <answer correct="false">initialNumToRender</answer>
+    <answer correct="false">maxToRenderPerBatch</answer>
+    <answer correct="false">viewabilityConfig</answer>
+    <answer correct="true">windowSize</answer>
+    <explanation lang="he">windowSize נמדד באורכי מסך. ברירת המחדל 21 שומרת את המסך הנראה ועד 10 מסכים מעליו ו-10 מתחתיו.</explanation>
+  </question>
+  <question id="prog_react_native_130" level="4">
+    <prompt lang="he">האם CORS חוסם קריאות fetch מאפליקציית React Native בטלפון?</prompt>
+    <answer correct="true">לא, אין CORS באפליקציות נייטיב</answer>
+    <answer correct="false">כן, בדיוק כמו שהוא פועל בדפדפן</answer>
+    <answer correct="false">רק ב-iOS</answer>
+    <answer correct="false">רק בבקשות POST</answer>
+    <explanation lang="he">CORS היא מדיניות של דפדפנים. רשת נייטיב לא אוכפת אותה, אבל בדיקות אחרות של השרת עדיין חלות.</explanation>
+  </question>
+  <question id="prog_react_native_131" level="4">
+    <prompt lang="he">מה FlashList של Shopify עושה אחרת מ-FlatList?</prompt>
+    <answer correct="true">ממחזר תצוגות של שורות שיצאו מהמסך</answer>
+    <answer correct="false">מרנדר את כל השורות בבת אחת</answer>
+    <answer correct="false">מעביר את הרשימה לתוך WebView</answer>
+    <answer correct="false">מצייר שורות כתמונות ב-GPU</answer>
+    <explanation lang="he">FlashList ממחזר תאים: תצוגות שגללו אל מחוץ למסך משמשות שוב לפריטים חדשים, וכך נחסכים עבודה וזיכרון.</explanation>
+  </question>
+  <question id="prog_react_native_132" level="4">
+    <prompt lang="he">FlatList נמצא בתוך ScrollView אנכי. מה הבעיה?</prompt>
+    <answer correct="false">אי אפשר לגלול אותו יותר בשום צורה</answer>
+    <answer correct="false">כל פריט מאבד את המפתח שלו</answer>
+    <answer correct="false">הכותרת והתחתית מפסיקות להופיע</answer>
+    <answer correct="true">הווירטואליזציה נשברת והכול מרונדר</answer>
+    <explanation lang="he">בתוך ScrollView באותו כיוון הרשימה לא יכולה למדוד את החלון שלה ולכן מרנדרת הכול, ו-React Native מזהיר על כך.</explanation>
+  </question>
+  <question id="prog_react_native_133" level="4">
+    <prompt lang="he">מה זה Yoga ב-React Native?</prompt>
+    <answer correct="false">כלי לאיתור דליפות זיכרון</answer>
+    <answer correct="false">ספריית עיצוב עם ערכות נושא</answer>
+    <answer correct="true">מנוע הפריסה של Flexbox ב-C++</answer>
+    <answer correct="false">מנוע לאנימציות קפיץ</answer>
+    <explanation lang="he">Yoga הוא מנוע הפריסה של Meta שעובד בכל הפלטפורמות ומחשב ב-C++ את פריסת ה-Flexbox של כל רכיב.</explanation>
+  </question>
+  <question id="prog_react_native_134" level="4">
+    <prompt lang="he">מה ברירת המחדל של flexShrink ב-React Native, בשונה מה-web?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">auto</answer>
+    <answer correct="false">2</answer>
+    <explanation lang="he">ברירת המחדל של flexShrink היא 0, ולכן ילדים לא מתכווצים כדי להיכנס אלא אם מאפשרים זאת. ב-web היא 1.</explanation>
+  </question>
+  <question id="prog_react_native_135" level="4">
+    <prompt lang="he">מה המשמעות של lineHeight: 1.5 ב-React Native?</prompt>
+    <answer correct="false">פי 1.5 מגודל הגופן</answer>
+    <answer correct="true">1.5 יחידות, ערך מוחלט</answer>
+    <answer correct="false">150 אחוז מגובה ההורה</answer>
+    <answer correct="false">שורה וחצי של טקסט</answer>
+    <explanation lang="he">lineHeight הוא גודל מוחלט בפיקסלים בלתי תלויי צפיפות ולא מכפיל כמו ב-CSS, ולכן 1.5 קטן מאוד.</explanation>
+  </question>
+  <question id="prog_react_native_136" level="4">
+    <prompt lang="he">מה מקשר App ID, תעודת חתימה ומכשירים מורשים בחתימה של iOS?</prompt>
+    <answer correct="false">קובץ Info.plist</answer>
+    <answer correct="false">קובץ keystore</answer>
+    <answer correct="false">קובץ xcworkspace</answer>
+    <answer correct="true">Provisioning profile</answer>
+    <explanation lang="he">provisioning profile מקשר את ה-App ID, את תעודת החתימה ובפיתוח גם את המכשירים המורשים.</explanation>
+  </question>
+  <question id="prog_react_native_137" level="4">
+    <prompt lang="he">מה ההבדל בין navigate ל-push ב-stack של React Navigation?</prompt>
+    <answer correct="false">navigate תמיד מוסיף מסך חדש</answer>
+    <answer correct="false">push מחליף את המסך הנוכחי</answer>
+    <answer correct="false">שניהם עושים בדיוק אותו דבר</answer>
+    <answer correct="true">push תמיד מוסיף מסך חדש</answer>
+    <explanation lang="he">navigate לא עושה כלום אם כבר נמצאים במסך הזה. push מוסיף מסך חדש גם אם כבר יש אחד כזה.</explanation>
+  </question>
+  <question id="prog_react_native_138" level="4">
+    <prompt lang="he">עוברים מ-Home ל-Details ב-stack של React Navigation. מה קורה ל-Home?</prompt>
+    <answer correct="false">הוא עובר unmount</answer>
+    <answer correct="false">ה-state שלו מתאפס</answer>
+    <answer correct="true">הוא נשאר mounted</answer>
+    <answer correct="false">הוא טוען שוב את הנתונים</answer>
+    <explanation lang="he">React Navigation משאיר מסכים קודמים ב-stack בלי unmount. כדי להריץ קוד בכל כניסה למסך משתמשים ב-useFocusEffect.</explanation>
+  </question>
+  <question id="prog_react_native_139" level="4">
+    <prompt lang="he">במה native stack שונה מ-stack navigator של JS?</prompt>
+    <answer correct="false">כתוב כולו ב-JavaScript</answer>
+    <answer correct="false">עובד רק במכשירי iOS</answer>
+    <answer correct="true">משתמש במחסנית המסכים של המערכת</answer>
+    <answer correct="false">אף פעם לא מציג כותרת</answer>
+    <explanation lang="he">native stack משתמש ב-UINavigationController ב-iOS וב-Fragments ב-Android, ואילו ה-stack של JS גמיש יותר.</explanation>
+  </question>
+  <question id="prog_react_native_140" level="4">
+    <prompt lang="he">מה EAS Update יכול לשנות באפליקציה שכבר שוחררה?</prompt>
+    <answer correct="false">את המודולים הנייטיב שהיא כוללת</answer>
+    <answer correct="false">את ההרשאות שבמניפסט</answer>
+    <answer correct="true">JavaScript, סגנונות ותמונות</answer>
+    <answer correct="false">את גרסת ה-Expo SDK</answer>
+    <explanation lang="he">EAS Update שולח רק חלקים לא נייטיב: JS, עיצוב ותמונות. שינויי קוד נייטיב, הרשאות ו-SDK דורשים build חדש.</explanation>
+  </question>
+  <question id="prog_react_native_141" level="4">
+    <prompt lang="he">בשביל מה runtime version ב-EAS Update?</prompt>
+    <answer correct="true">לשלוח עדכונים רק ל-builds מתאימים</answer>
+    <answer correct="false">לבחור איזה מנוע JS ירוץ</answer>
+    <answer correct="false">לספור כמה משתמשים הורידו</answer>
+    <answer correct="false">לקבוע את הגרסה שמוצגת בחנויות</answer>
+    <explanation lang="he">עדכון מגיע רק ל-builds עם אותה runtime version, כך ש-JS לא ירוץ מול קוד נייטיב שלא מתאים לו.</explanation>
+  </question>
+  <question id="prog_react_native_142" level="4">
+    <prompt lang="he">מה הכללים של Apple מתירים בעדכוני JavaScript באוויר (OTA)?</prompt>
+    <answer correct="true">עדכונים ששומרים על מטרת האפליקציה</answer>
+    <answer correct="false">כל שינוי, אפילו אפליקציה חדשה</answer>
+    <answer correct="false">שום עדכון JS שהורד מהרשת</answer>
+    <answer correct="false">רק עדכונים ש-Apple גבתה עליהם</answer>
+    <explanation lang="he">Apple מתירה להוריד קוד interpreted אם הוא לא משנה את המטרה העיקרית של האפליקציה ולא עוקף בדיקה ואבטחה.</explanation>
+  </question>
+  <question id="prog_react_native_143" level="4">
+    <prompt lang="he">מה עושה npx expo prebuild?</prompt>
+    <answer correct="true">יוצר את התיקיות android ו-ios</answer>
+    <answer correct="false">מעלה את קובצי האפליקציה לשתי החנויות</answer>
+    <answer correct="false">מנקה את המטמון של Metro לפני release</answer>
+    <answer correct="false">בונה גרסה סטטית ל-web</answer>
+    <explanation lang="he">prebuild יוצר פרויקטים נייטיב מתוך הגדרות האפליקציה וה-config plugins, וזה הבסיס של Continuous Native Generation.</explanation>
+  </question>
+  <question id="prog_react_native_144" level="4">
+    <prompt lang="he">מה זה config plugin ב-Expo?</prompt>
+    <answer correct="false">plugin של Babel שמקמפל JSX</answer>
+    <answer correct="true">פונקציה שמשנה הגדרות נייטיב</answer>
+    <answer correct="false">תוסף VS Code ל-Expo</answer>
+    <answer correct="false">הגדרת Metro לשמירת קבצים</answer>
+    <explanation lang="he">config plugins, כמו withAndroidManifest, משנים קבצים נייטיב בזמן prebuild במקום עריכה ידנית.</explanation>
+  </question>
+  <question id="prog_react_native_145" level="4">
+    <prompt lang="he">למה לא לערוך ידנית את תיקיית android בפרויקט Expo עם CNG?</prompt>
+    <answer correct="false">Gradle מסרב לקבצים שנערכו ידנית</answer>
+    <answer correct="false">זה שובר את Fast Refresh באפליקציה</answer>
+    <answer correct="true">prebuild --clean עלול לדרוס אותה</answer>
+    <answer correct="false">Expo Go מוחק את התיקייה בהפעלה</answer>
+    <explanation lang="he">ב-CNG התיקיות הנייטיב נוצרות אוטומטית. הרצת prebuild עם --clean יוצרת אותן מחדש ומוחקת שינויים ידניים.</explanation>
+  </question>
+  <question id="prog_react_native_146" level="4">
+    <prompt lang="he">איזה קובץ באתר מאפשר ל-iOS לפתוח קישורי https באפליקציה?</prompt>
+    <answer correct="false">assetlinks.json</answer>
+    <answer correct="true">apple-app-site-association</answer>
+    <answer correct="false">apple-domains.json</answer>
+    <answer correct="false">manifest.webmanifest</answer>
+    <explanation lang="he">iOS מוריד את apple-app-site-association מהדומיין כדי לאמת Universal Links. ב-Android משתמשים ב-assetlinks.json.</explanation>
+  </question>
+  <question id="prog_react_native_147" level="4">
+    <prompt lang="he">למה להעדיף קישורי https על פני סכמה כמו myapp:// בקישורים במייל?</prompt>
+    <answer correct="true">myapp:// נכשל אם האפליקציה לא מותקנת</answer>
+    <answer correct="false">קישורי https מדלגים על בקשת ההרשאה</answer>
+    <answer correct="false">סכמות מותאמות אסורות ב-App Store</answer>
+    <answer correct="false">אפליקציות מייל מוחקות קישורים כאלה</answer>
+    <explanation lang="he">סכמה מותאמת עובדת רק במכשירים שהאפליקציה מותקנת בהם. Universal Links ו-App Links נופלים חזרה לאתר.</explanation>
+  </question>
+  <question id="prog_react_native_148" level="4">
+    <prompt lang="he">איזו מתודה מחזירה את הכתובת שפתחה את האפליקציה?</prompt>
+    <answer correct="false">Linking.startURL()</answer>
+    <answer correct="false">AppState.launchURL</answer>
+    <answer correct="true">Linking.getInitialURL()</answer>
+    <answer correct="false">Linking.openURL()</answer>
+    <explanation lang="he">getInitialURL() מחזיר את הקישור שפתח את האפליקציה, או null. קישורים שמגיעים בהמשך נתפסים ב-addEventListener('url').</explanation>
+  </question>
+  <question id="prog_react_native_149" level="4">
+    <prompt lang="he">ב-Android 13 ומעלה, מה אפליקציה צריכה לעשות לפני שהיא מציגה התראות?</prompt>
+    <answer correct="false">כלום, התראות מותרות תמיד כברירת מחדל</answer>
+    <answer correct="true">לבקש POST_NOTIFICATIONS בזמן ריצה</answer>
+    <answer correct="false">להפעיל קודם foreground service</answer>
+    <answer correct="false">לחתום את האפליקציה במפתח מיוחד</answer>
+    <explanation lang="he">החל מ-Android 13 (API 33), ההרשאה POST_NOTIFICATIONS ניתנת בזמן ריצה ודורשת אישור מהמשתמשים.</explanation>
+  </question>
+  <question id="prog_react_native_150" level="4">
+    <prompt lang="he">אילו שירותים מעבירים התראות push לאפליקציות iOS ו-Android?</prompt>
+    <answer correct="true">APNs ו-FCM</answer>
+    <answer correct="false">SMTP ו-IMAP</answer>
+    <answer correct="false">WebRTC ו-STUN</answer>
+    <answer correct="false">MQTT ו-AMQP</answer>
+    <explanation lang="he">Apple Push Notification service מעביר התראות ל-iOS ו-Firebase Cloud Messaging ל-Android. שירות ה-push של Expo עוטף את שניהם.</explanation>
+  </question>
+  <question id="prog_react_native_151" level="4">
+    <prompt lang="he">עם Play App Signing, איזה מפתח חותם על האפליקציה שהמשתמשים מתקינים?</prompt>
+    <answer correct="false">מפתח ההעלאה שלכם מה-keystore</answer>
+    <answer correct="false">מפתח debug ש-Android Studio יוצר</answer>
+    <answer correct="true">מפתח החתימה ש-Google שומרת</answer>
+    <answer correct="false">מפתח חדש שנוצר לכל גרסה</answer>
+    <explanation lang="he">את ההעלאה חותמים עם מפתח ההעלאה. Google מאמתת אותו וחותמת מחדש עם מפתח החתימה שהיא שומרת.</explanation>
+  </question>
+  <question id="prog_react_native_152" level="4">
+    <prompt lang="he">באיזה פורמט חייבים להעלות אפליקציות חדשות ל-Google Play?</prompt>
+    <answer correct="false">APK אוניברסלי חתום (.apk)</answer>
+    <answer correct="false">build של Gradle מכווץ (.zip)</answer>
+    <answer correct="false">ארכיון Xcode (.xcarchive)</answer>
+    <answer correct="true">Android App Bundle (.aab)</answer>
+    <explanation lang="he">Google Play דורש Android App Bundle לאפליקציות חדשות ויוצר ממנו קובצי APK מותאמים לכל מכשיר.</explanation>
+  </question>
+  <question id="prog_react_native_153" level="4">
+    <prompt lang="he">מה חייב לגדול ב-android/app/build.gradle בכל העלאה ל-Play?</prompt>
+    <answer correct="true">versionCode</answer>
+    <answer correct="false">versionName</answer>
+    <answer correct="false">minSdkVersion</answer>
+    <answer correct="false">applicationId</answer>
+    <explanation lang="he">versionCode הוא מספר שלם ש-Play משתמש בו לסדר את הגרסאות, ולכן כל העלאה דורשת ערך גבוה יותר. versionName הוא רק תווית.</explanation>
+  </question>
+  <question id="prog_react_native_154" level="4">
+    <prompt lang="he">למה בדיקות Jest שמייבאות מודול נייטיב כמו AsyncStorage נכשלות לעיתים קרובות?</prompt>
+    <answer correct="false">Jest לא יודע לקרוא קובצי TypeScript</answer>
+    <answer correct="false">AsyncStorage עובד רק בגרסת release</answer>
+    <answer correct="true">Jest רץ ב-Node בלי קוד נייטיב</answer>
+    <answer correct="false">מודולים נייטיב צריכים רשת אמיתית</answer>
+    <explanation lang="he">Jest מריץ JS ב-Node, שאין בו מודולים נייטיב, ולכן מחליפים אותם ב-mock, לרוב זה שהספרייה מספקת.</explanation>
+  </question>
+  <question id="prog_react_native_155" level="4">
+    <prompt lang="he">באיזה preset של Jest משתמשים בפרויקטי Expo?</prompt>
+    <answer correct="false">expo-test</answer>
+    <answer correct="false">jest-react-native-expo</answer>
+    <answer correct="false">babel-jest</answer>
+    <answer correct="true">jest-expo</answer>
+    <explanation lang="he">jest-expo מגדיר transforms ו-mocks למודולים של Expo ו-React Native, עם אפשרויות לכל פלטפורמה.</explanation>
+  </question>
+  <question id="prog_react_native_156" level="4">
+    <prompt lang="he">ב-React Native Testing Library, איך מדמים הקשה?</prompt>
+    <answer correct="false">fireEvent.click(button)</answer>
+    <answer correct="false">button.tap()</answer>
+    <answer correct="false">simulate('tap')</answer>
+    <answer correct="true">fireEvent.press(button)</answer>
+    <explanation lang="he">fireEvent.press קורא ל-onPress של הרכיב, ו-userEvent.press מדמה רצף לחיצה מלא יותר.</explanation>
+  </question>
+  <question id="prog_react_native_157" level="4">
+    <prompt lang="he">מה הופך את Detox לכלי בדיקות E2E מסוג gray-box?</prompt>
+    <answer correct="false">הוא קורא ועורך את קוד המקור</answer>
+    <answer correct="false">הוא בודק רק מסכים בלי צבעים</answer>
+    <answer correct="true">הוא מחכה שהאפליקציה תהיה במנוחה</answer>
+    <answer correct="false">הוא מריץ את האפליקציה בתוך דפדפן</answer>
+    <explanation lang="he">Detox עוקב אחרי הרשת, הטיימרים והאנימציות באפליקציה ומחכה שהיא תנוח, וכך נחסכות המתנות שבירות.</explanation>
+  </question>
+  <question id="prog_react_native_158" level="4">
+    <prompt lang="he">איך כותבים בדרך כלל בדיקות E2E ב-Maestro?</prompt>
+    <answer correct="false">כקוד Swift</answer>
+    <answer correct="true">כזרימות YAML</answer>
+    <answer correct="false">כמחלקות Java</answer>
+    <answer correct="false">כסקריפטים של SQL</answer>
+    <explanation lang="he">זרימות Maestro הן צעדי YAML כמו tapOn ו-assertVisible שרצים מול האפליקציה הבנויה כקופסה שחורה.</explanation>
+  </question>
+  <question id="prog_react_native_159" level="4">
+    <prompt lang="he">איזה מאפיין נותן לרכיב מזהה ש-Detox וספריות בדיקה יכולות למצוא?</prompt>
+    <answer correct="false">id</answer>
+    <answer correct="true">testID</answer>
+    <answer correct="false">dataTestId</answer>
+    <answer correct="false">key</answer>
+    <explanation lang="he">testID ממופה למזהים נייטיב ש-by.id() של Detox ו-getByTestId() של Testing Library משתמשים בהם.</explanation>
+  </question>
+  <question id="prog_react_native_160" level="4">
+    <prompt lang="he">איך מנקים את המטמון של Metro כשהוא מגיש קוד ישן?</prompt>
+    <answer correct="false">npm cache clean --force</answer>
+    <answer correct="true">npx expo start --clear</answer>
+    <answer correct="false">gradlew clean בתיקיית android</answer>
+    <answer correct="false">pod deintegrate בתיקיית ios</answer>
+    <explanation lang="he">npx expo start --clear, או --reset-cache ב-CLI של React Native, בונה מחדש את המטמון של Metro.</explanation>
+  </question>
+  <question id="prog_react_native_161" level="5">
+    <prompt lang="he">מהם שלושת השלבים של צינור הרינדור ב-Fabric?</prompt>
+    <answer correct="false">Fetch, Decode, Draw</answer>
+    <answer correct="false">Parse, Compile, Link</answer>
+    <answer correct="false">Layout, Paint, Swap</answer>
+    <answer correct="true">Render, Commit, Mount</answer>
+    <explanation lang="he">Render בונה את ה-shadow tree ב-C++, בשלב Commit רצה פריסת Yoga והעץ מקודם, ו-Mount הופך אותו לרכיבי מערכת.</explanation>
+  </question>
+  <question id="prog_react_native_162" level="5">
+    <prompt lang="he">ב-Fabric, באיזה thread רץ שלב ה-Mount?</prompt>
+    <answer correct="true">ב-UI thread</answer>
+    <answer correct="false">ב-JS thread</answer>
+    <answer correct="false">ב-thread ברקע</answer>
+    <answer correct="false">ב-Web Worker</answer>
+    <explanation lang="he">פעולות Mount רצות באופן סינכרוני ב-UI thread, כי רק הוא רשאי לשנות רכיבי מערכת.</explanation>
+  </question>
+  <question id="prog_react_native_163" level="5">
+    <prompt lang="he">למה אפשר לקרוא את ה-shadow tree של Fabric בבטחה מכמה threads?</prompt>
+    <answer correct="true">הוא immutable, ועדכון בונה עץ חדש</answer>
+    <answer correct="false">כל גישה נועלת mutex גלובלי</answer>
+    <answer correct="false">כל thread מקבל עותק מלא משלו</answer>
+    <answer correct="false">רק ה-JS thread רשאי לקרוא אותו</answer>
+    <explanation lang="he">ה-shadow trees הם immutable. עדכון משכפל רק את הצמתים שהשתנו וחולק את השאר עם העץ הישן.</explanation>
+  </question>
+  <question id="prog_react_native_164" level="5">
+    <prompt lang="he">מה זה view flattening ב-renderer?</prompt>
+    <answer correct="false">איחוד Text מקונן למחרוזת אחת</answer>
+    <answer correct="false">הפיכת רכיבים לתמונות bitmap שטוחות</answer>
+    <answer correct="false">הסרה של כל רכיב שנמצא מחוץ למסך</answer>
+    <answer correct="true">מיזוג רכיבים שמשפיעים רק על פריסה</answer>
+    <explanation lang="he">רכיבים שמשפיעים רק על הפריסה, כמו עוטף עם margin, ממוזגים כך שנוצרים פחות רכיבי מערכת.</explanation>
+  </question>
+  <question id="prog_react_native_165" level="5">
+    <prompt lang="he">איך מונעים מ-View מסוים להיעלם ב-view flattening?</prompt>
+    <answer correct="false">pointerEvents="box-only"</answer>
+    <answer correct="false">flatten={false}</answer>
+    <answer correct="false">removeClippedSubviews</answer>
+    <answer correct="true">collapsable={false}</answer>
+    <explanation lang="he">collapsable={false} משאיר את ה-View בהיררכיה הנייטיב, וזה נחוץ כשקוד נייטיב צריך למצוא בדיוק אותו.</explanation>
+  </question>
+  <question id="prog_react_native_166" level="5">
+    <prompt lang="he">איזה כלי מייצר קוד C++ מקשר ל-TurboModules מתוך מפרטים עם טיפוסים ב-JS?</prompt>
+    <answer correct="false">Metro</answer>
+    <answer correct="false">Babel</answer>
+    <answer correct="true">Codegen</answer>
+    <answer correct="false">CocoaPods</answer>
+    <explanation lang="he">Codegen קורא מפרטים ב-TypeScript או ב-Flow ומייצר ממשקים נייטיב בטוחים בטיפוסים בזמן build.</explanation>
+  </question>
+  <question id="prog_react_native_167" level="5">
+    <prompt lang="he">איזה שם קובץ מפרט עומד בכלל של Codegen ל-Turbo Native Module?</prompt>
+    <answer correct="false">StorageSpec.d.ts</answer>
+    <answer correct="false">StorageModule.native.ts</answer>
+    <answer correct="false">Storage.turbo.ts</answer>
+    <answer correct="true">NativeStorage.ts</answer>
+    <explanation lang="he">Codegen מזהה מפרטי מודולים לפי הקידומת Native, למשל NativeLocalStorage.ts בתיקיית specs.</explanation>
+  </question>
+  <question id="prog_react_native_168" level="5">
+    <prompt lang="he">מה עושה TurboModuleRegistry.getEnforcing&lt;Spec&gt;('Name') אם המודול חסר?</prompt>
+    <answer correct="false">מחזיר null</answer>
+    <answer correct="true">זורק חריגה</answer>
+    <answer correct="false">מחזיר אובייקט ריק</answer>
+    <answer correct="false">טוען אותו מאוחר יותר</answer>
+    <explanation lang="he">getEnforcing זורק חריגה כשהמודול לא זמין, ואילו TurboModuleRegistry.get מחזיר null.</explanation>
+  </question>
+  <question id="prog_react_native_169" level="5">
+    <prompt lang="he">מתי Codegen רץ ל-iOS באפליקציה מסוג bare?</prompt>
+    <answer correct="false">כש-Metro עולה</answer>
+    <answer correct="false">בכל Fast Refresh</answer>
+    <answer correct="true">בזמן pod install</answer>
+    <answer correct="false">כשהאפליקציה נפתחת</answer>
+    <explanation lang="he">ב-iOS, Codegen רץ בשלבי סקריפט ש-CocoaPods מגדיר, ולכן מריצים שוב pod install אחרי שינוי מפרטים.</explanation>
+  </question>
+  <question id="prog_react_native_170" level="5">
+    <prompt lang="he">איזו יכולת של React עובדת ב-React Native רק עם New Architecture?</prompt>
+    <answer correct="true">רינדור מקבילי ו-transitions</answer>
+    <answer correct="false">useState ו-useReducer</answer>
+    <answer correct="false">Context ו-useContext</answer>
+    <answer correct="false">error boundaries סביב מסכים</answer>
+    <explanation lang="he">New Architecture תומך ביכולות המקביליות של React 18 ומעלה, כמו Suspense, transitions ו-automatic batching.</explanation>
+  </question>
+  <question id="prog_react_native_171" level="5">
+    <prompt lang="he">למה מדידה ב-useLayoutEffect מונעת קפיצה ויזואלית ב-New Architecture?</prompt>
+    <answer correct="false">הוא מעכב את הציור בשנייה שלמה</answer>
+    <answer correct="false">הוא מריץ את ה-effect בשרת</answer>
+    <answer correct="false">הוא מכבה את כל האנימציות שבמסך</answer>
+    <answer correct="true">המדידה והעדכון באותו commit</answer>
+    <explanation lang="he">New Architecture מאפשר לקרוא פריסה באופן סינכרוני, כך שאפשר למדוד tooltip ולמקם אותו לפני הציור.</explanation>
+  </question>
+  <question id="prog_react_native_172" level="5">
+    <prompt lang="he">מה עושה שכבת ה-interop של New Architecture?</prompt>
+    <answer correct="false">ממירה קוד Swift ל-Kotlin</answer>
+    <answer correct="true">מריצה מודולים ורכיבים ישנים</answer>
+    <answer correct="false">מחברת נתיבי web ונתיבים נייטיב</answer>
+    <answer correct="false">משתפת state בין שתי אפליקציות</answer>
+    <explanation lang="he">שכבת ה-interop עוטפת מודולים ורכיבים נייטיב של הארכיטקטורה הישנה, כך שרוב הספריות רצות בלי שכתוב.</explanation>
+  </question>
+  <question id="prog_react_native_173" level="5">
+    <prompt lang="he">מאיזו גרסה של React Native ה-New Architecture היא האפשרות היחידה?</prompt>
+    <answer correct="false">0.68</answer>
+    <answer correct="true">0.82</answer>
+    <answer correct="false">0.74</answer>
+    <answer correct="false">0.76</answer>
+    <explanation lang="he">גרסה 0.68 הוסיפה אותה כאופציה, 0.76 הפכה אותה לברירת מחדל, ומגרסה 0.82 אי אפשר להפעיל את הארכיטקטורה הישנה.</explanation>
+  </question>
+  <question id="prog_react_native_174" level="5">
+    <prompt lang="he">ב-React Native 0.76 ומעלה, איזה מאפיין מצייר צללים בסגנון CSS בשתי הפלטפורמות?</prompt>
+    <answer correct="false">elevation</answer>
+    <answer correct="true">boxShadow</answer>
+    <answer correct="false">shadowColor</answer>
+    <answer correct="false">textShadow</answer>
+    <explanation lang="he">גרסה 0.76 הוסיפה את boxShadow ואת filter, שניהם רק ב-New Architecture. boxShadow מקבל מחרוזת בסגנון CSS.</explanation>
+  </question>
+  <question id="prog_react_native_175" level="5">
+    <prompt lang="he">איך קוד JS יכול לבדוק בזמן ריצה שהוא רץ ב-Hermes?</prompt>
+    <answer correct="true">!!global.HermesInternal</answer>
+    <answer correct="false">Platform.isHermes</answer>
+    <answer correct="false">process.env.HERMES</answer>
+    <answer correct="false">navigator.hermes</answer>
+    <explanation lang="he">Hermes מגדיר משתנה גלובלי HermesInternal, ולכן !!global.HermesInternal הוא true רק כש-Hermes מריץ את הקוד.</explanation>
+  </question>
+  <question id="prog_react_native_176" level="5">
+    <prompt lang="he">מה Hermes עושה בזמן build כדי להאיץ את עליית האפליקציה?</prompt>
+    <answer correct="false">מכווץ את קובצי ה-CSS</answer>
+    <answer correct="true">מקמפל את ה-JS ל-bytecode</answer>
+    <answer correct="false">ממיר את ה-JS לקוד Swift</answer>
+    <answer correct="false">מסיר רק את ההערות מהקוד</answer>
+    <explanation lang="he">בגרסת release קוד ה-JavaScript מקומפל מראש ל-bytecode של Hermes (קובץ .hbc), וכך האפליקציה לא מפענחת אותו בעלייה.</explanation>
+  </question>
+  <question id="prog_react_native_177" level="5">
+    <prompt lang="he">למה מצב Debug JS Remotely הישן ב-Chrome לא התאים ל-JSI?</prompt>
+    <answer correct="false">Chrome חסם את ה-WebSocket שבו השתמש</answer>
+    <answer correct="false">הוא דרש רישיון Chrome בתשלום</answer>
+    <answer correct="true">ה-JS רץ ב-Chrome, רחוק מהנייטיב</answer>
+    <answer correct="false">הוא עבד רק ב-Android 4</answer>
+    <explanation lang="he">בדיבאג מרוחק ה-JS רץ במנוע של Chrome, ולכן קריאות JSI סינכרוניות לקוד נייטיב בתוך התהליך לא יכלו לעבוד.</explanation>
+  </question>
+  <question id="prog_react_native_178" level="5">
+    <prompt lang="he">למה אנימציית גלילה עם Animated.event מפגרת בפריים בלי native driver?</prompt>
+    <answer correct="false">אירועי גלילה מוגבלים לאירוע אחד בשנייה</answer>
+    <answer correct="false">JS לא יכול לקרוא את contentOffset</answer>
+    <answer correct="true">האירועים מגיעים ל-JS באופן אסינכרוני</answer>
+    <answer correct="false">Animated.event לא נתמך בגלילה</answer>
+    <explanation lang="he">בלי native driver אירועי הגלילה עוברים ל-JS באופן אסינכרוני, ולכן האנימציה מפגרת בפריים אחרי המחווה.</explanation>
+  </question>
+  <question id="prog_react_native_179" level="5">
+    <prompt lang="he">למה Animated.event עם useNativeDriver לא יכול להפעיל PanResponder?</prompt>
+    <answer correct="false">PanResponder שולח יותר מדי אירועים</answer>
+    <answer correct="false">ה-native driver עובד רק ב-iOS</answer>
+    <answer correct="false">PanResponder לא יכול להשתמש בערכי Animated</answer>
+    <answer correct="true">רק אירועים ישירים, כמו onScroll, נתמכים</answer>
+    <explanation lang="he">Animated.event נייטיב מטפל באירועים ישירים כמו onScroll של ScrollView, אבל לא באירועי bubbling כמו של PanResponder.</explanation>
+  </question>
+  <question id="prog_react_native_180" level="5">
+    <prompt lang="he">Animated.Value מפעיל אנימציה אחת עם native driver ואחת בלי. מה קורה?</prompt>
+    <answer correct="true">שגיאה: ערך יכול לעבוד רק עם driver אחד</answer>
+    <answer correct="false">שתיהן רצות, והנייטיב מתחילה ראשונה</answer>
+    <answer correct="false">אנימציית ה-JS גוברת בשקט</answer>
+    <answer correct="false">שתיהן עוברות ל-driver של JS</answer>
+    <explanation lang="he">אחרי שערך הועבר לנייטיב, הפעלת אנימציה מבוססת JS עליו זורקת שגיאה. כל האנימציות על ערך חייבות להשתמש באותו driver.</explanation>
+  </question>
+  <question id="prog_react_native_181" level="5">
+    <prompt lang="he">מה משפרת האפשרות inlineRequires של Metro?</prompt>
+    <answer correct="false">את המהירות של Fast Refresh בעריכה</answer>
+    <answer correct="true">את העלייה, כי מודולים רצים רק כשצריך</answer>
+    <answer correct="false">את חדות התמונות במסכים צפופים</answer>
+    <answer correct="false">את מהירות ההורדה של fetch ב-release</answer>
+    <explanation lang="he">עם inline requires, ה-require של מודול רץ במקום השימוש, כך שקוד שלא נחוץ בעלייה לא מורץ מוקדם.</explanation>
+  </question>
+  <question id="prog_react_native_182" level="5">
+    <prompt lang="he">למה קריאות console.log יכולות להאט build של release?</prompt>
+    <answer correct="false">הן כותבות כל לוג ל-App Store</answer>
+    <answer correct="false">הן מאלצות את ה-UI thread לצייר מחדש</answer>
+    <answer correct="true">הן עדיין רצות על ה-JS thread</answer>
+    <answer correct="false">הן מכבות את ה-bytecode של Hermes</answer>
+    <explanation lang="he">לוגים ממשיכים לרוץ גם ב-release, ולוגים רבים עלולים לחסום את ה-JS thread. plugin של Babel יכול להסיר אותם.</explanation>
+  </question>
+  <question id="prog_react_native_183" level="5">
+    <prompt lang="he">שינוי numColumns ב-FlatList שכבר מוצג נכשל. מה הפתרון?</prompt>
+    <answer correct="false">לקרוא ל-forceUpdate על הרשימה</answer>
+    <answer correct="false">לעטוף את הרשימה ב-ScrollView</answer>
+    <answer correct="false">לקבוע קודם horizontal ל-true</answer>
+    <answer correct="true">לתת לרשימה key חדש יחד איתו</answer>
+    <explanation lang="he">FlatList לא תומך בשינוי numColumns תוך כדי ריצה. שינוי ה-key שלו מאלץ רינדור חדש מאפס.</explanation>
+  </question>
+  <question id="prog_react_native_184" level="5">
+    <prompt lang="he">למה react-native-mmkv יכול לקרוא ערכים באופן סינכרוני, בשונה מ-AsyncStorage?</prompt>
+    <answer correct="false">הוא שומר כל ערך רק בזיכרון של JS</answer>
+    <answer correct="false">הוא חוסם את ה-UI thread בכל קריאה</answer>
+    <answer correct="false">הוא שומר את הנתונים בתוך ה-bundle</answer>
+    <answer correct="true">הוא קורא לנייטיב ישירות דרך JSI</answer>
+    <explanation lang="he">MMKV הוא מודול JSI, ולכן JS קורא ישירות לאחסון ה-C++ שלו ומקבל את הערך בלי מעבר אסינכרוני.</explanation>
+  </question>
+  <question id="prog_react_native_185" level="5">
+    <prompt lang="he">איזה מפתח ב-Info.plist חייב לפרט סכמות כדי ש-Linking.canOpenURL יחזיר true?</prompt>
+    <answer correct="false">CFBundleURLTypes</answer>
+    <answer correct="false">NSAppTransportSecurity</answer>
+    <answer correct="false">UIBackgroundModes</answer>
+    <answer correct="true">LSApplicationQueriesSchemes</answer>
+    <explanation lang="he">canOpenURL מחזיר false לסכמות שלא מופיעות ב-LSApplicationQueriesSchemes. CFBundleURLTypes מגדיר את הסכמות של האפליקציה עצמה.</explanation>
+  </question>
+  <question id="prog_react_native_186" level="5">
+    <prompt lang="he">ב-Android 11 ומעלה, מה צריך כדי ש-canOpenURL יבדוק intents של אפליקציות אחרות?</prompt>
+    <answer correct="false">הרשאת זמן ריצה שהמשתמשים מאשרים</answer>
+    <answer correct="true">רשומת &lt;queries&gt; ב-AndroidManifest.xml</answer>
+    <answer correct="false">הגדרה מיוחדת בדף האפליקציה ב-Play Console</answer>
+    <answer correct="false">כלום, זה עובד בלי שום הגדרה</answer>
+    <explanation lang="he">Android 11 מגביל את הנראות של חבילות, ולכן צריך להצהיר ב-&lt;queries&gt; במניפסט על ה-intents שבודקים.</explanation>
+  </question>
+  <question id="prog_react_native_187" level="5">
+    <prompt lang="he">אילו אירועי Keyboard זמינים ב-Android?</prompt>
+    <answer correct="true">רק keyboardDidShow ו-keyboardDidHide</answer>
+    <answer correct="false">רק keyboardWillShow ו-keyboardWillHide</answer>
+    <answer correct="false">כל השישה, כמו ב-iOS</answer>
+    <answer correct="false">רק keyboardWillChangeFrame</answer>
+    <explanation lang="he">ב-Android זמינים רק keyboardDidShow ו-keyboardDidHide. אירועי Will ואירועי שינוי המסגרת קיימים רק ב-iOS.</explanation>
+  </question>
+  <question id="prog_react_native_188" level="5">
+    <prompt lang="he">למה Modal ב-Android צריך לקבל onRequestClose?</prompt>
+    <answer correct="true">הוא מטפל בכפתור החזרה של המכשיר</answer>
+    <answer correct="false">הוא משחרר את הזיכרון של החלון</answer>
+    <answer correct="false">הוא קובע את אנימציית הסגירה</answer>
+    <answer correct="false">הוא מפעיל את מחוות ההחלקה ב-iOS</answer>
+    <explanation lang="he">ב-Android כפתור החזרה קורא ל-onRequestClose, ואירועי BackHandler לא נשלחים כל עוד ה-Modal פתוח.</explanation>
+  </question>
+  <question id="prog_react_native_189" level="5">
+    <prompt lang="he">מה קובע pressRetentionOffset ב-Pressable?</prompt>
+    <answer correct="false">כמה רחוק מחוץ לרכיב לחיצה יכולה להתחיל</answer>
+    <answer correct="false">כמה מילישניות עד ש-onLongPress מופעל</answer>
+    <answer correct="true">כמה אפשר לזוז בלי לאבד את הלחיצה</answer>
+    <answer correct="false">כמה רחוק הרכיב זז בזמן שמחזיקים אותו</answer>
+    <explanation lang="he">pressRetentionOffset שומר על לחיצה פעילה כשהאצבע מחליקה אל מחוץ לרכיב. hitSlop קובע איפה לחיצה יכולה להתחיל.</explanation>
+  </question>
+  <question id="prog_react_native_190" level="5">
+    <prompt lang="he">מה ברירת המחדל של alignContent ב-React Native?</prompt>
+    <answer correct="false">stretch</answer>
+    <answer correct="false">center</answer>
+    <answer correct="true">flex-start</answer>
+    <answer correct="false">space-between</answer>
+    <explanation lang="he">ב-React Native ברירת המחדל של alignContent היא flex-start, ואילו ב-CSS של ה-web היא stretch.</explanation>
+  </question>
+  <question id="prog_react_native_191" level="5">
+    <prompt lang="he">בערך מה מחזיר PixelRatio.roundToNearestPixel(8.4) כשהיחס הוא 3?</prompt>
+    <answer correct="false">8</answer>
+    <answer correct="false">8.4</answer>
+    <answer correct="true">8.33</answer>
+    <answer correct="false">25.2</answer>
+    <explanation lang="he">הוא מעגל לגודל שמתאים למספר שלם של פיקסלים: 8.33 כפול 3 הם בדיוק 25 פיקסלים.</explanation>
+  </question>
+  <question id="prog_react_native_192" level="5">
+    <prompt lang="he">אחרי I18nManager.forceRTL(true), מתי הפריסה מתהפכת?</prompt>
+    <answer correct="true">אחרי הפעלה מחדש של האפליקציה</answer>
+    <answer correct="false">מיד, באותו פריים שבו נקרא</answer>
+    <answer correct="false">ברינדור הבא של כל אחד מהמסכים</answer>
+    <answer correct="false">רק ב-build של release</answer>
+    <explanation lang="he">כיוון RTL נקרא בעלייה, ולכן forceRTL נכנס לתוקף רק אחרי טעינה מלאה מחדש או הפעלה מחדש של האפליקציה.</explanation>
+  </question>
+  <question id="prog_react_native_193" level="5">
+    <prompt lang="he">עורכים קובץ שמיובא על ידי מודולים שאינם React. מה Fast Refresh עושה?</prompt>
+    <answer correct="false">שומר את כל ה-state ומעדכן אותו</answer>
+    <answer correct="true">עובר לטעינה מלאה מחדש</answer>
+    <answer correct="false">מתעלם מהשינוי עד הפעלה מחדש</answer>
+    <answer correct="false">מרכיב מחדש רק קומפוננטה אחת</answer>
+    <explanation lang="he">Fast Refresh לא יכול להריץ מחדש בבטחה מודולים שמשמשים מחוץ לעץ של React, ולכן הוא טוען הכול מחדש.</explanation>
+  </question>
+  <question id="prog_react_native_194" level="5">
+    <prompt lang="he">מה עושה // @refresh reset בקובץ?</prompt>
+    <answer correct="true">עושה remount לקומפוננטות בכל שמירה</answer>
+    <answer correct="false">מכבה את Fast Refresh בכל האפליקציה</answer>
+    <answer correct="false">מוחק את AsyncStorage בכל טעינה</answer>
+    <answer correct="false">מאפס את המטמון של Metro לקובץ</answer>
+    <explanation lang="he">ההנחיה חלה רק על הקובץ ואומרת ל-Fast Refresh לבצע mount מחדש בכל שמירה במקום לשמור את ה-state.</explanation>
+  </question>
+  <question id="prog_react_native_195" level="5">
+    <prompt lang="he">באילו שפות כותבים קוד נייטיב עם Expo Modules API?</prompt>
+    <answer correct="false">Java ו-C++</answer>
+    <answer correct="true">Swift ו-Kotlin</answer>
+    <answer correct="false">C# ו-F#</answer>
+    <answer correct="false">Rust ו-Go</answer>
+    <explanation lang="he">Expo Modules API מציע DSL ב-Swift וב-Kotlin למודולים ולרכיבים נייטיב, ומשתמש ב-JSI מאחורי הקלעים.</explanation>
+  </question>
+  <question id="prog_react_native_196" level="5">
+    <prompt lang="he">על מה מבוססת מדיניות ה-runtime version מסוג fingerprint ב-Expo?</prompt>
+    <answer correct="false">רק על מחרוזת הגרסה השיווקית</answer>
+    <answer correct="true">על hash של מה שמשפיע על הנייטיב</answer>
+    <answer correct="false">על התאריך של ה-commit האחרון</answer>
+    <answer correct="false">על מספר קובצי ה-JS ב-bundle</answer>
+    <explanation lang="he">מדיניות fingerprint מחשבת hash של מה שמשפיע על הנייטיב, ולכן runtime version משתנה רק כשהקוד הנייטיב משתנה.</explanation>
+  </question>
+  <question id="prog_react_native_197" level="5">
+    <prompt lang="he">איזו יכולת (capability) של iOS נדרשת ל-Universal Links?</prompt>
+    <answer correct="true">Associated Domains עם applinks:</answer>
+    <answer correct="false">Background Modes עם fetch</answer>
+    <answer correct="false">Push Notifications</answer>
+    <answer correct="false">App Groups עם מזהה קבוצה</answer>
+    <explanation lang="he">ה-entitlement של Associated Domains מפרט applinks:example.com, ו-iOS בודק את קובץ השיוך שבאתר.</explanation>
+  </question>
+  <question id="prog_react_native_198" level="5">
+    <prompt lang="he">מה מכיל assetlinks.json עבור Android App Links?</prompt>
+    <answer correct="false">רשימה של כל המסכים באפליקציה</answer>
+    <answer correct="false">את הסמלים והצבעים של האפליקציה</answer>
+    <answer correct="true">שם החבילה ו-hash של תעודת החתימה</answer>
+    <answer correct="false">את הכתובת של הדף ב-Play Store</answer>
+    <explanation lang="he">assetlinks.json בתיקייה /.well-known/ מציין את שם החבילה ואת טביעת ה-SHA-256 של תעודת החתימה.</explanation>
+  </question>
+  <question id="prog_react_native_199" level="5">
+    <prompt lang="he">ב-react-native-gesture-handler 2, איך מפעילים pan ו-pinch באותו זמן?</prompt>
+    <answer correct="false">Gesture.Exclusive(pan, pinch)</answer>
+    <answer correct="false">Gesture.Race(pan, pinch)</answer>
+    <answer correct="true">Gesture.Simultaneous(pan, pinch)</answer>
+    <answer correct="false">Gesture.Sequence(pan, pinch)</answer>
+    <explanation lang="he">Simultaneous מאפשר לשתי המחוות להיות פעילות יחד. Race בוחר את הראשונה שמופעלת, ו-Exclusive קובע עדיפות.</explanation>
+  </question>
+  <question id="prog_react_native_200" level="5">
+    <prompt lang="he">באיזו ארכיטקטורה Reanimated 4 תומך?</prompt>
+    <answer correct="false">רק בארכיטקטורה הישנה</answer>
+    <answer correct="false">בשתיהן, עם אותן יכולות</answer>
+    <answer correct="false">באף אחת, הוא רק ל-web</answer>
+    <answer correct="true">רק ב-New Architecture</answer>
+    <explanation lang="he">Reanimated 4 הפסיק לתמוך בארכיטקטורה הישנה. אפליקציות שעדיין עליה צריכות להישאר ב-Reanimated 3.</explanation>
+  </question>
+</question-bank>

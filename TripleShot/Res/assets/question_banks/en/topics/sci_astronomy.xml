@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="SCIENCE" language="en">
+  <question id="sci_astronomy_001" level="1">
+    <prompt lang="en">How many planets are in the Solar System?</prompt>
+    <answer correct="false">Seven</answer>
+    <answer correct="false">Nine</answer>
+    <answer correct="true">Eight</answer>
+    <answer correct="false">Ten</answer>
+    <explanation lang="en">Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune. Pluto has been a dwarf planet since 2006.</explanation>
+  </question>
+  <question id="sci_astronomy_002" level="1">
+    <prompt lang="en">What kind of object is the Sun?</prompt>
+    <answer correct="false">A planet</answer>
+    <answer correct="false">A comet</answer>
+    <answer correct="true">A star</answer>
+    <answer correct="false">A moon</answer>
+    <explanation lang="en">The Sun is a star, a huge ball of hot gas that makes its own light. It only looks bigger than other stars because it is close.</explanation>
+  </question>
+  <question id="sci_astronomy_003" level="1">
+    <prompt lang="en">Which planet is known as the Red Planet?</prompt>
+    <answer correct="false">Jupiter</answer>
+    <answer correct="true">Mars</answer>
+    <answer correct="false">Venus</answer>
+    <answer correct="false">Mercury</answer>
+    <explanation lang="en">Mars looks reddish because its dusty surface is rich in iron oxide, the same compound found in rust.</explanation>
+  </question>
+  <question id="sci_astronomy_004" level="1">
+    <prompt lang="en">Counting outward from the Sun, which place does Earth hold among the planets?</prompt>
+    <answer correct="false">Second</answer>
+    <answer correct="false">Fourth</answer>
+    <answer correct="true">Third</answer>
+    <answer correct="false">Fifth</answer>
+    <explanation lang="en">The order is Mercury, Venus, Earth, Mars, so Earth is the third planet from the Sun.</explanation>
+  </question>
+  <question id="sci_astronomy_005" level="1">
+    <prompt lang="en">Which planet is farthest from the Sun?</prompt>
+    <answer correct="true">Neptune</answer>
+    <answer correct="false">Uranus</answer>
+    <answer correct="false">Saturn</answer>
+    <answer correct="false">Pluto</answer>
+    <explanation lang="en">Neptune is the eighth and outermost planet, about 30 times farther from the Sun than Earth. Pluto is a dwarf planet.</explanation>
+  </question>
+  <question id="sci_astronomy_006" level="1">
+    <prompt lang="en">About how long does Earth take to orbit the Sun once?</prompt>
+    <answer correct="false">One day</answer>
+    <answer correct="false">One month</answer>
+    <answer correct="true">About 365 days</answer>
+    <answer correct="false">About 10 years</answer>
+    <explanation lang="en">One trip around the Sun takes about 365.25 days, which is what we call a year.</explanation>
+  </question>
+  <question id="sci_astronomy_007" level="1">
+    <prompt lang="en">What causes day and night on Earth?</prompt>
+    <answer correct="true">Earth spinning on its axis</answer>
+    <answer correct="false">The Moon blocking the Sun</answer>
+    <answer correct="false">Earth's trip around the Sun</answer>
+    <answer correct="false">Clouds covering the Sun</answer>
+    <explanation lang="en">Earth turns once about every 24 hours. The half facing the Sun has day, and the half facing away has night.</explanation>
+  </question>
+  <question id="sci_astronomy_008" level="1">
+    <prompt lang="en">What is a shooting star?</prompt>
+    <answer correct="false">A star falling to Earth</answer>
+    <answer correct="true">A meteor burning up in the air</answer>
+    <answer correct="false">A comet passing the Sun</answer>
+    <answer correct="false">A planet moving very fast</answer>
+    <explanation lang="en">It is a meteor: a bit of space dust or rock that heats up and glows as it rushes into Earth's atmosphere.</explanation>
+  </question>
+  <question id="sci_astronomy_009" level="1">
+    <prompt lang="en">Which star is closest to Earth?</prompt>
+    <answer correct="true">The Sun</answer>
+    <answer correct="false">Polaris</answer>
+    <answer correct="false">Sirius</answer>
+    <answer correct="false">Proxima Centauri</answer>
+    <explanation lang="en">The Sun is a star about 150 million km away. The next closest, Proxima Centauri, is about 4.2 light-years away.</explanation>
+  </question>
+  <question id="sci_astronomy_010" level="1">
+    <prompt lang="en">Who was the first person to walk on the Moon?</prompt>
+    <answer correct="false">Buzz Aldrin</answer>
+    <answer correct="false">Yuri Gagarin</answer>
+    <answer correct="false">Michael Collins</answer>
+    <answer correct="true">Neil Armstrong</answer>
+    <explanation lang="en">Neil Armstrong, commander of Apollo 11, stepped out first. Buzz Aldrin joined him on the surface about 20 minutes later.</explanation>
+  </question>
+  <question id="sci_astronomy_011" level="1">
+    <prompt lang="en">Which planet has the hottest surface?</prompt>
+    <answer correct="true">Venus</answer>
+    <answer correct="false">Mercury</answer>
+    <answer correct="false">Mars</answer>
+    <answer correct="false">Jupiter</answer>
+    <explanation lang="en">Venus's thick carbon dioxide air traps heat and keeps its surface near 465 °C, hotter than Mercury, which is closer to the Sun.</explanation>
+  </question>
+  <question id="sci_astronomy_012" level="1">
+    <prompt lang="en">What is a comet mainly made of?</prompt>
+    <answer correct="false">Glowing hot gas</answer>
+    <answer correct="false">Solid iron</answer>
+    <answer correct="true">Ice, dust and rock</answer>
+    <answer correct="false">Liquid water</answer>
+    <explanation lang="en">A comet's nucleus is a "dirty snowball" of ice, dust and rock. Near the Sun the ice turns to gas and forms a glowing coma and tails.</explanation>
+  </question>
+  <question id="sci_astronomy_013" level="1">
+    <prompt lang="en">Which planet has the Great Red Spot, a giant storm?</prompt>
+    <answer correct="true">Jupiter</answer>
+    <answer correct="false">Mars</answer>
+    <answer correct="false">Saturn</answer>
+    <answer correct="false">Neptune</answer>
+    <explanation lang="en">The Great Red Spot is a storm on Jupiter that is wider than Earth. It has been watched for more than 150 years.</explanation>
+  </question>
+  <question id="sci_astronomy_014" level="1">
+    <prompt lang="en">What is the Moon phase called when we see its whole sunlit face?</prompt>
+    <answer correct="false">New moon</answer>
+    <answer correct="true">Full moon</answer>
+    <answer correct="false">Half moon</answer>
+    <answer correct="false">Crescent</answer>
+    <explanation lang="en">At full moon, the Moon is on the side of Earth opposite the Sun, so we see its entire lit half.</explanation>
+  </question>
+  <question id="sci_astronomy_015" level="1">
+    <prompt lang="en">Pluto is no longer called a planet. What is it called today?</prompt>
+    <answer correct="true">A dwarf planet</answer>
+    <answer correct="false">A comet</answer>
+    <answer correct="false">An asteroid</answer>
+    <answer correct="false">A moon of Neptune</answer>
+    <explanation lang="en">In 2006 the International Astronomical Union classed Pluto as a dwarf planet, together with bodies such as Eris and Ceres.</explanation>
+  </question>
+  <question id="sci_astronomy_016" level="1">
+    <prompt lang="en">What is a constellation?</prompt>
+    <answer correct="false">A group of nearby planets</answer>
+    <answer correct="false">A small cluster of distant galaxies</answer>
+    <answer correct="true">A named pattern of stars</answer>
+    <answer correct="false">A ring of dust around a star</answer>
+    <explanation lang="en">Constellations are star patterns named since ancient times, such as Orion. Their stars are usually not close to each other in space.</explanation>
+  </question>
+  <question id="sci_astronomy_017" level="1">
+    <prompt lang="en">Roughly in which direction does the Sun rise?</prompt>
+    <answer correct="false">West</answer>
+    <answer correct="true">East</answer>
+    <answer correct="false">North</answer>
+    <answer correct="false">South</answer>
+    <explanation lang="en">Earth spins from west to east, so the Sun, the Moon and the stars appear to rise in the east and set in the west.</explanation>
+  </question>
+  <question id="sci_astronomy_018" level="1">
+    <prompt lang="en">What is the name of the North Star?</prompt>
+    <answer correct="false">Sirius</answer>
+    <answer correct="false">Vega</answer>
+    <answer correct="false">Betelgeuse</answer>
+    <answer correct="true">Polaris</answer>
+    <explanation lang="en">Polaris lies almost exactly above Earth's North Pole, so it barely moves in the sky and marks the direction north.</explanation>
+  </question>
+  <question id="sci_astronomy_019" level="1">
+    <prompt lang="en">Where is the main asteroid belt?</prompt>
+    <answer correct="false">Between Earth and Mars</answer>
+    <answer correct="false">Between Jupiter and Saturn</answer>
+    <answer correct="false">Between Venus and Earth</answer>
+    <answer correct="true">Between Mars and Jupiter</answer>
+    <explanation lang="en">Millions of rocky bodies orbit the Sun there, but all of them together have only about 3% of the Moon's mass.</explanation>
+  </question>
+  <question id="sci_astronomy_020" level="1">
+    <prompt lang="en">What do we call a space rock that survives its fall and lands on the ground?</prompt>
+    <answer correct="true">A meteorite</answer>
+    <answer correct="false">A meteor</answer>
+    <answer correct="false">A comet</answer>
+    <answer correct="false">A satellite</answer>
+    <explanation lang="en">A meteor is the streak of light in the sky. Any piece that survives the fall and reaches the ground is a meteorite.</explanation>
+  </question>
+  <question id="sci_astronomy_021" level="1">
+    <prompt lang="en">What are the round pits that cover much of the Moon's surface?</prompt>
+    <answer correct="false">Old volcano tops</answer>
+    <answer correct="false">Dried-up lakes</answer>
+    <answer correct="true">Impact craters</answer>
+    <answer correct="false">Holes dug by tides</answer>
+    <explanation lang="en">Most lunar craters were blasted out by meteoroids and asteroids. With no wind or rain to wear them down, they last for billions of years.</explanation>
+  </question>
+  <question id="sci_astronomy_022" level="1">
+    <prompt lang="en">What is the International Space Station?</prompt>
+    <answer correct="false">A telescope set up on the Moon</answer>
+    <answer correct="false">A rocket launch site in Florida</answer>
+    <answer correct="false">A research base on Mars</answer>
+    <answer correct="true">A crewed lab in orbit around Earth</answer>
+    <explanation lang="en">The ISS circles Earth about 400 km up. Astronauts from many countries have lived and worked on it without a break since 2000.</explanation>
+  </question>
+  <question id="sci_astronomy_023" level="1">
+    <prompt lang="en">Which planet is the smallest?</prompt>
+    <answer correct="false">Mars</answer>
+    <answer correct="true">Mercury</answer>
+    <answer correct="false">Venus</answer>
+    <answer correct="false">Earth</answer>
+    <explanation lang="en">Mercury is the smallest planet, only a little bigger than our Moon.</explanation>
+  </question>
+  <question id="sci_astronomy_024" level="1">
+    <prompt lang="en">In which year did people first land on the Moon?</prompt>
+    <answer correct="false">1957</answer>
+    <answer correct="false">1961</answer>
+    <answer correct="true">1969</answer>
+    <answer correct="false">1975</answer>
+    <explanation lang="en">Apollo 11 landed on July 20, 1969. Twelve astronauts walked on the Moon in six landings up to 1972.</explanation>
+  </question>
+  <question id="sci_astronomy_025" level="1">
+    <prompt lang="en">What is the main job of a telescope?</prompt>
+    <answer correct="false">Measuring the pressure of the air</answer>
+    <answer correct="false">Sending signals to spacecraft</answer>
+    <answer correct="false">Shielding the eye from sunlight</answer>
+    <answer correct="true">Collecting light from faint objects</answer>
+    <explanation lang="en">A telescope gathers far more light than the eye and magnifies the view, so faint and distant objects become visible.</explanation>
+  </question>
+  <question id="sci_astronomy_026" level="1">
+    <prompt lang="en">Which planet is often called Earth's twin because of its similar size?</prompt>
+    <answer correct="true">Venus</answer>
+    <answer correct="false">Mars</answer>
+    <answer correct="false">Mercury</answer>
+    <answer correct="false">Neptune</answer>
+    <explanation lang="en">Venus is almost Earth's size and mass, but its thick, scorching atmosphere makes it very different from our planet.</explanation>
+  </question>
+  <question id="sci_astronomy_027" level="1">
+    <prompt lang="en">What is a galaxy?</prompt>
+    <answer correct="false">One extremely bright giant star</answer>
+    <answer correct="true">Billions of stars held by gravity</answer>
+    <answer correct="false">A gas cloud around a planet</answer>
+    <answer correct="false">Planets around a single star</answer>
+    <explanation lang="en">A galaxy is a vast collection of stars, gas, dust and dark matter bound by gravity. Our Milky Way is one of many.</explanation>
+  </question>
+  <question id="sci_astronomy_028" level="1">
+    <prompt lang="en">How many days are in a leap year of the Gregorian calendar?</prompt>
+    <answer correct="false">365</answer>
+    <answer correct="true">366</answer>
+    <answer correct="false">364</answer>
+    <answer correct="false">360</answer>
+    <explanation lang="en">A leap year adds February 29, making 366 days. This keeps the calendar in step with Earth's orbit of about 365.25 days.</explanation>
+  </question>
+  <question id="sci_astronomy_029" level="1">
+    <prompt lang="en">Which is the second-largest planet?</prompt>
+    <answer correct="false">Neptune</answer>
+    <answer correct="false">Uranus</answer>
+    <answer correct="true">Saturn</answer>
+    <answer correct="false">Earth</answer>
+    <explanation lang="en">Saturn is second only to Jupiter. It is about nine times as wide as Earth.</explanation>
+  </question>
+  <question id="sci_astronomy_030" level="1">
+    <prompt lang="en">What do we call a natural body that orbits a planet?</prompt>
+    <answer correct="true">A moon</answer>
+    <answer correct="false">A star</answer>
+    <answer correct="false">A comet</answer>
+    <answer correct="false">A nebula</answer>
+    <explanation lang="en">A moon is a natural satellite. Earth has one Moon, while Jupiter and Saturn each have dozens.</explanation>
+  </question>
+  <question id="sci_astronomy_031" level="1">
+    <prompt lang="en">What is the science that studies stars, planets and space called?</prompt>
+    <answer correct="true">Astronomy</answer>
+    <answer correct="false">Astrology</answer>
+    <answer correct="false">Geology</answer>
+    <answer correct="false">Meteorology</answer>
+    <explanation lang="en">Astronomy studies space through observation and physics. Astrology claims the stars shape people's lives, which tests do not support.</explanation>
+  </question>
+  <question id="sci_astronomy_032" level="1">
+    <prompt lang="en">When it is summer in Israel, what season is it in Australia?</prompt>
+    <answer correct="false">Summer</answer>
+    <answer correct="false">Spring</answer>
+    <answer correct="true">Winter</answer>
+    <answer correct="false">Autumn</answer>
+    <explanation lang="en">In June Earth's tilt points the Northern Hemisphere toward the Sun, while the Southern Hemisphere tilts away and has winter.</explanation>
+  </question>
+  <question id="sci_astronomy_033" level="1">
+    <prompt lang="en">What do we call the path a planet follows around the Sun?</prompt>
+    <answer correct="false">Its axis</answer>
+    <answer correct="true">Its orbit</answer>
+    <answer correct="false">Its spin</answer>
+    <answer correct="false">Its tail</answer>
+    <explanation lang="en">An orbit is the curved path one body follows around another because of gravity. Planet orbits are slightly stretched circles.</explanation>
+  </question>
+  <question id="sci_astronomy_034" level="1">
+    <prompt lang="en">Which constellation has a famous row of three stars called a belt?</prompt>
+    <answer correct="true">Orion</answer>
+    <answer correct="false">Ursa Major</answer>
+    <answer correct="false">Cassiopeia</answer>
+    <answer correct="false">Leo</answer>
+    <explanation lang="en">In Orion, the Hunter, three bright stars in a row form the belt. The group also holds red Betelgeuse and blue-white Rigel.</explanation>
+  </question>
+  <question id="sci_astronomy_035" level="1">
+    <prompt lang="en">Which of these planets is a giant made mostly of gas?</prompt>
+    <answer correct="false">Mars</answer>
+    <answer correct="false">Venus</answer>
+    <answer correct="false">Mercury</answer>
+    <answer correct="true">Jupiter</answer>
+    <explanation lang="en">Jupiter is made mostly of hydrogen and helium. Mercury, Venus, Earth and Mars are smaller, rocky planets.</explanation>
+  </question>
+  <question id="sci_astronomy_036" level="1">
+    <prompt lang="en">Who was the first person in space?</prompt>
+    <answer correct="false">Neil Armstrong</answer>
+    <answer correct="false">John Glenn</answer>
+    <answer correct="true">Yuri Gagarin</answer>
+    <answer correct="false">Alan Shepard</answer>
+    <explanation lang="en">Yuri Gagarin of the Soviet Union orbited Earth once on April 12, 1961, in Vostok 1. The flight lasted about 108 minutes.</explanation>
+  </question>
+  <question id="sci_astronomy_037" level="1">
+    <prompt lang="en">Why does the Moon seem to change shape during a month?</prompt>
+    <answer correct="false">Earth's shadow falls on part of it</answer>
+    <answer correct="true">We see more or less of its lit half</answer>
+    <answer correct="false">Clouds on the Moon hide parts</answer>
+    <answer correct="false">The Moon really grows and shrinks</answer>
+    <explanation lang="en">Half the Moon is always lit by the Sun. As it orbits Earth, we see more or less of that lit half, and these are the phases.</explanation>
+  </question>
+  <question id="sci_astronomy_038" level="1">
+    <prompt lang="en">What is the Sun mainly made of?</prompt>
+    <answer correct="false">Oxygen and nitrogen</answer>
+    <answer correct="false">Molten iron and rock</answer>
+    <answer correct="true">Hydrogen and helium</answer>
+    <answer correct="false">Carbon and oxygen</answer>
+    <explanation lang="en">By mass the Sun is about three-quarters hydrogen and one-quarter helium, with small amounts of heavier elements such as oxygen and carbon.</explanation>
+  </question>
+  <question id="sci_astronomy_039" level="1">
+    <prompt lang="en">About how long does the Moon take to go through all its phases, full moon to full moon?</prompt>
+    <answer correct="false">About a week</answer>
+    <answer correct="true">About a month</answer>
+    <answer correct="false">About a year</answer>
+    <answer correct="false">About a day</answer>
+    <explanation lang="en">The cycle of phases takes about 29.5 days. The English word "month" comes from the word "Moon".</explanation>
+  </question>
+  <question id="sci_astronomy_040" level="1">
+    <prompt lang="en">What are Saturn's rings mainly made of?</prompt>
+    <answer correct="false">Thin solid metal sheets</answer>
+    <answer correct="false">Clouds of hot gas</answer>
+    <answer correct="false">Drops of liquid water</answer>
+    <answer correct="true">Chunks of ice and rock</answer>
+    <explanation lang="en">The rings are countless pieces of mostly water ice, from dust grains to house-sized chunks, each orbiting Saturn on its own.</explanation>
+  </question>
+  <question id="sci_astronomy_041" level="2">
+    <prompt lang="en">What was Sputnik 1, launched by the Soviet Union in 1957?</prompt>
+    <answer correct="false">The first spacecraft with a crew</answer>
+    <answer correct="true">The first artificial satellite</answer>
+    <answer correct="false">The first probe to land on the Moon</answer>
+    <answer correct="false">The first space station</answer>
+    <explanation lang="en">Sputnik 1 reached orbit on October 4, 1957, and beeped radio signals home. Its launch began the space age and the space race.</explanation>
+  </question>
+  <question id="sci_astronomy_042" level="2">
+    <prompt lang="en">Who proposed, in a book from 1543, that Earth and the planets orbit the Sun?</prompt>
+    <answer correct="false">Claudius Ptolemy</answer>
+    <answer correct="false">Tycho Brahe</answer>
+    <answer correct="false">Galileo Galilei</answer>
+    <answer correct="true">Nicolaus Copernicus</answer>
+    <explanation lang="en">Copernicus's book On the Revolutions of the Heavenly Spheres put the Sun at the center, replacing Ptolemy's Earth-centered model.</explanation>
+  </question>
+  <question id="sci_astronomy_043" level="2">
+    <prompt lang="en">Which planet spins while lying on its side?</prompt>
+    <answer correct="false">Neptune</answer>
+    <answer correct="true">Uranus</answer>
+    <answer correct="false">Saturn</answer>
+    <answer correct="false">Mars</answer>
+    <explanation lang="en">Uranus's axis is tilted about 98 degrees, so it rolls around the Sun on its side. A giant collision long ago may have tipped it over.</explanation>
+  </question>
+  <question id="sci_astronomy_044" level="2">
+    <prompt lang="en">On which planet is Olympus Mons, the largest volcano in the Solar System?</prompt>
+    <answer correct="false">Venus</answer>
+    <answer correct="false">Earth</answer>
+    <answer correct="true">Mars</answer>
+    <answer correct="false">Mercury</answer>
+    <explanation lang="en">Olympus Mons on Mars reaches about 22 km in height, more than twice as tall as Mount Everest.</explanation>
+  </question>
+  <question id="sci_astronomy_045" level="2">
+    <prompt lang="en">What color are the hottest stars?</prompt>
+    <answer correct="false">Red</answer>
+    <answer correct="true">Blue</answer>
+    <answer correct="false">Orange</answer>
+    <answer correct="false">Yellow</answer>
+    <explanation lang="en">Hotter objects glow at shorter wavelengths. The hottest stars look blue, the coolest look red, and the Sun is in between.</explanation>
+  </question>
+  <question id="sci_astronomy_046" level="2">
+    <prompt lang="en">What is one astronomical unit (AU)?</prompt>
+    <answer correct="true">The average Earth-Sun distance</answer>
+    <answer correct="false">How far light goes in a year</answer>
+    <answer correct="false">The width of the Milky Way</answer>
+    <answer correct="false">The Earth-Moon distance</answer>
+    <explanation lang="en">One AU is about 150 million km, Earth's average distance from the Sun. It is handy for distances within the Solar System.</explanation>
+  </question>
+  <question id="sci_astronomy_047" level="2">
+    <prompt lang="en">At which phase of the Moon can a solar eclipse happen?</prompt>
+    <answer correct="true">New moon</answer>
+    <answer correct="false">Full moon</answer>
+    <answer correct="false">First quarter</answer>
+    <answer correct="false">Last quarter</answer>
+    <explanation lang="en">A solar eclipse needs the Moon between Earth and the Sun. That happens only at new moon, when the Moon's dark side faces us.</explanation>
+  </question>
+  <question id="sci_astronomy_048" level="2">
+    <prompt lang="en">What causes a lunar eclipse?</prompt>
+    <answer correct="false">The Moon passing in front of the Sun</answer>
+    <answer correct="false">Clouds hiding the Moon</answer>
+    <answer correct="false">The Sun's light dimming for a moment</answer>
+    <answer correct="true">Earth's shadow falling on the Moon</answer>
+    <explanation lang="en">When Earth lies exactly between the Sun and the Moon, at full moon, its shadow darkens the Moon. Anyone on Earth's night side can see it.</explanation>
+  </question>
+  <question id="sci_astronomy_049" level="2">
+    <prompt lang="en">What is special about an equinox, around March 20 and September 22?</prompt>
+    <answer correct="true">Day and night are nearly equal</answer>
+    <answer correct="false">It is the longest day of the year</answer>
+    <answer correct="false">The Moon is closest to Earth</answer>
+    <answer correct="false">Earth is nearest to the Sun</answer>
+    <explanation lang="en">At an equinox the Sun is above the equator, so almost everywhere on Earth gets about 12 hours of day and 12 hours of night.</explanation>
+  </question>
+  <question id="sci_astronomy_050" level="2">
+    <prompt lang="en">When is the longest day of the year in the Northern Hemisphere?</prompt>
+    <answer correct="false">Around March 21</answer>
+    <answer correct="true">Around June 21</answer>
+    <answer correct="false">Around September 23</answer>
+    <answer correct="false">Around December 21</answer>
+    <explanation lang="en">At the June solstice the North Pole is tilted most toward the Sun, so the Sun climbs highest and stays up longest.</explanation>
+  </question>
+  <question id="sci_astronomy_051" level="2">
+    <prompt lang="en">Where are new stars born?</prompt>
+    <answer correct="true">In clouds of gas and dust</answer>
+    <answer correct="false">Inside black holes</answer>
+    <answer correct="false">In the rings of giant planets</answer>
+    <answer correct="false">At the centers of comets</answer>
+    <explanation lang="en">Stars form in nebulae, cold clouds of gas and dust. Gravity pulls clumps together until their cores get hot enough for fusion.</explanation>
+  </question>
+  <question id="sci_astronomy_052" level="2">
+    <prompt lang="en">Which planet is often seen as the bright "morning star" or "evening star"?</prompt>
+    <answer correct="false">Mars</answer>
+    <answer correct="true">Venus</answer>
+    <answer correct="false">Jupiter</answer>
+    <answer correct="false">Saturn</answer>
+    <explanation lang="en">Venus is the brightest planet. Its orbit lies inside Earth's, so it always appears near the Sun, after sunset or before sunrise.</explanation>
+  </question>
+  <question id="sci_astronomy_053" level="2">
+    <prompt lang="en">Which two planets have no moons at all?</prompt>
+    <answer correct="true">Mercury and Venus</answer>
+    <answer correct="false">Mars and Mercury</answer>
+    <answer correct="false">Venus and Mars</answer>
+    <answer correct="false">Uranus and Neptune</answer>
+    <explanation lang="en">Mercury and Venus have no moons. Earth has one, Mars has two small ones, and each of the giant planets has many.</explanation>
+  </question>
+  <question id="sci_astronomy_054" level="2">
+    <prompt lang="en">About how far away is the Moon from Earth?</prompt>
+    <answer correct="false">About 38,000 km</answer>
+    <answer correct="false">About 3.8 million km</answer>
+    <answer correct="true">About 384,000 km</answer>
+    <answer correct="false">About 38 million km</answer>
+    <explanation lang="en">The Moon averages about 384,000 km away, roughly 30 times Earth's diameter. Its light takes just over a second to reach us.</explanation>
+  </question>
+  <question id="sci_astronomy_055" level="2">
+    <prompt lang="en">Why could astronauts' footprints on the Moon last for millions of years?</prompt>
+    <answer correct="true">No wind or rain wears them away</answer>
+    <answer correct="false">Moon dust hardens like cement</answer>
+    <answer correct="false">Strong gravity holds the dust down</answer>
+    <answer correct="false">The Sun's heat bakes them hard</answer>
+    <explanation lang="en">The Moon has almost no atmosphere, so it has no weather. Only tiny meteoroid impacts disturb the dust, and very slowly.</explanation>
+  </question>
+  <question id="sci_astronomy_056" level="2">
+    <prompt lang="en">The Big Dipper is a famous star pattern. Which constellation is it part of?</prompt>
+    <answer correct="false">Orion</answer>
+    <answer correct="true">Ursa Major</answer>
+    <answer correct="false">Cassiopeia</answer>
+    <answer correct="false">Ursa Minor</answer>
+    <explanation lang="en">Its seven bright stars form the tail and hindquarters of Ursa Major, the Great Bear. Two of them point toward Polaris.</explanation>
+  </question>
+  <question id="sci_astronomy_057" level="2">
+    <prompt lang="en">We see a star 1,000 light-years away. When did the light we see leave it?</prompt>
+    <answer correct="false">Just now</answer>
+    <answer correct="true">About 1,000 years ago</answer>
+    <answer correct="false">About 1,000 days ago</answer>
+    <answer correct="false">About a million years ago</answer>
+    <explanation lang="en">Light needs a year to cross one light-year, so we see the star as it was about 1,000 years ago. Looking far means looking back.</explanation>
+  </question>
+  <question id="sci_astronomy_058" level="2">
+    <prompt lang="en">What causes the northern and southern lights (auroras)?</prompt>
+    <answer correct="false">Sunlight reflecting off polar ice</answer>
+    <answer correct="false">Lightning high above the clouds</answer>
+    <answer correct="false">Moonlight scattered by falling snow</answer>
+    <answer correct="true">Solar particles striking the upper air</answer>
+    <explanation lang="en">Charged particles from the Sun are steered by Earth's magnetic field toward the poles, where they make atoms in the upper air glow.</explanation>
+  </question>
+  <question id="sci_astronomy_059" level="2">
+    <prompt lang="en">What does a reflecting telescope use to collect light?</prompt>
+    <answer correct="true">A curved mirror</answer>
+    <answer correct="false">A large glass lens</answer>
+    <answer correct="false">A glass prism</answer>
+    <answer correct="false">A pinhole in a plate</answer>
+    <explanation lang="en">A reflector gathers light with a curved mirror, while a refractor uses a lens. All the largest optical telescopes are reflectors.</explanation>
+  </question>
+  <question id="sci_astronomy_060" level="2">
+    <prompt lang="en">Why are some telescopes placed in space?</prompt>
+    <answer correct="false">To get much closer to the stars</answer>
+    <answer correct="false">Earth's gravity bends the starlight</answer>
+    <answer correct="false">So that rockets can service them</answer>
+    <answer correct="true">Earth's air blurs and blocks light</answer>
+    <explanation lang="en">The air makes stars shimmer and absorbs much infrared, ultraviolet and X-ray light. Being a few hundred km closer changes nothing.</explanation>
+  </question>
+  <question id="sci_astronomy_061" level="2">
+    <prompt lang="en">About how old is the universe?</prompt>
+    <answer correct="false">About 4.6 billion years</answer>
+    <answer correct="false">About 500 million years</answer>
+    <answer correct="false">About 100 billion years</answer>
+    <answer correct="true">About 13.8 billion years</answer>
+    <explanation lang="en">Measurements of the oldest light and of the rate of expansion give the universe an age of about 13.8 billion years.</explanation>
+  </question>
+  <question id="sci_astronomy_062" level="2">
+    <prompt lang="en">About how old are the Sun and the Solar System?</prompt>
+    <answer correct="false">About 460 million years</answer>
+    <answer correct="true">About 4.6 billion years</answer>
+    <answer correct="false">About 13.8 billion years</answer>
+    <answer correct="false">About 46 billion years</answer>
+    <explanation lang="en">The oldest meteorites formed about 4.57 billion years ago, when the Sun and planets formed from a collapsing cloud of gas.</explanation>
+  </question>
+  <question id="sci_astronomy_063" level="2">
+    <prompt lang="en">What is the faint, milky band of light that crosses a dark night sky?</prompt>
+    <answer correct="false">A long cloud of dust in our air</answer>
+    <answer correct="false">Light from the Andromeda Galaxy</answer>
+    <answer correct="true">The disk of our own galaxy</answer>
+    <answer correct="false">The tail of a giant old comet</answer>
+    <explanation lang="en">We live inside the flat disk of the Milky Way. Looking along the disk, we see the glow of billions of distant stars.</explanation>
+  </question>
+  <question id="sci_astronomy_064" level="2">
+    <prompt lang="en">Which popular science book did Stephen Hawking publish in 1988?</prompt>
+    <answer correct="false">Cosmos</answer>
+    <answer correct="false">On the Origin of Species</answer>
+    <answer correct="false">The Selfish Gene</answer>
+    <answer correct="true">A Brief History of Time</answer>
+    <explanation lang="en">A Brief History of Time explained black holes and the Big Bang to general readers and sold millions of copies.</explanation>
+  </question>
+  <question id="sci_astronomy_065" level="2">
+    <prompt lang="en">Who was the first woman to fly in space, in 1963?</prompt>
+    <answer correct="false">Sally Ride</answer>
+    <answer correct="false">Mae Jemison</answer>
+    <answer correct="false">Svetlana Savitskaya</answer>
+    <answer correct="true">Valentina Tereshkova</answer>
+    <explanation lang="en">Soviet cosmonaut Valentina Tereshkova orbited Earth 48 times in Vostok 6. Sally Ride became the first American woman in space in 1983.</explanation>
+  </question>
+  <question id="sci_astronomy_066" level="2">
+    <prompt lang="en">What causes a meteor shower, such as the Perseids in August?</prompt>
+    <answer correct="false">A comet breaking up nearby</answer>
+    <answer correct="false">Rock blasted off the Moon</answer>
+    <answer correct="true">Earth passing through comet dust</answer>
+    <answer correct="false">A burst of solar particles</answer>
+    <explanation lang="en">Comets leave dust trails along their orbits. When Earth crosses one each year, many grains burn up in the air within a few nights.</explanation>
+  </question>
+  <question id="sci_astronomy_067" level="2">
+    <prompt lang="en">Which way does a comet's tail point?</prompt>
+    <answer correct="false">Behind it, along its path</answer>
+    <answer correct="false">Toward the Sun</answer>
+    <answer correct="true">Away from the Sun</answer>
+    <answer correct="false">Toward Earth</answer>
+    <explanation lang="en">Sunlight and the solar wind push gas and dust away from the Sun, so the tail points away from it, even as the comet leaves.</explanation>
+  </question>
+  <question id="sci_astronomy_068" level="2">
+    <prompt lang="en">In 1633 the Church put Galileo on trial for supporting which idea?</prompt>
+    <answer correct="true">Earth moves around the Sun</answer>
+    <answer correct="false">Earth is round, not flat</answer>
+    <answer correct="false">The Moon makes its own light</answer>
+    <answer correct="false">The universe has no end</answer>
+    <explanation lang="en">Galileo's telescope findings backed Copernicus's Sun-centered model. He was forced to recant and spent his last years under house arrest.</explanation>
+  </question>
+  <question id="sci_astronomy_069" level="2">
+    <prompt lang="en">Why can't we see stars in the daytime sky?</prompt>
+    <answer correct="false">Stars stop shining by day</answer>
+    <answer correct="false">The Sun blocks them physically</answer>
+    <answer correct="true">The bright sky outshines them</answer>
+    <answer correct="false">They are all below the horizon</answer>
+    <explanation lang="en">Stars are still there by day, but sunlight scattered by the air drowns out their faint light. During a total solar eclipse some appear.</explanation>
+  </question>
+  <question id="sci_astronomy_070" level="2">
+    <prompt lang="en">Which spacecraft is the farthest human-made object from Earth?</prompt>
+    <answer correct="false">Hubble</answer>
+    <answer correct="false">New Horizons</answer>
+    <answer correct="false">Pioneer 10</answer>
+    <answer correct="true">Voyager 1</answer>
+    <explanation lang="en">Launched in 1977, Voyager 1 is more than 160 AU away, so light from it takes about a day to reach us.</explanation>
+  </question>
+  <question id="sci_astronomy_071" level="2">
+    <prompt lang="en">About how often does Halley's Comet return to the inner Solar System?</prompt>
+    <answer correct="false">Every year</answer>
+    <answer correct="false">Every 11 years</answer>
+    <answer correct="true">Every 76 years</answer>
+    <answer correct="false">Every 1,000 years</answer>
+    <explanation lang="en">Halley's Comet comes back about every 76 years. It last passed in 1986 and is expected again in 2061.</explanation>
+  </question>
+  <question id="sci_astronomy_072" level="2">
+    <prompt lang="en">About how hot is the Sun's visible surface?</prompt>
+    <answer correct="true">About 5,500 °C</answer>
+    <answer correct="false">About 500 °C</answer>
+    <answer correct="false">About 55,000 °C</answer>
+    <answer correct="false">About 15 million °C</answer>
+    <explanation lang="en">The surface, called the photosphere, is about 5,500 °C. The core, where fusion happens, is about 15 million °C.</explanation>
+  </question>
+  <question id="sci_astronomy_073" level="2">
+    <prompt lang="en">Which kind of telescope can observe through clouds and in daylight?</prompt>
+    <answer correct="true">A radio telescope</answer>
+    <answer correct="false">A reflecting telescope</answer>
+    <answer correct="false">A refracting telescope</answer>
+    <answer correct="false">An ultraviolet telescope</answer>
+    <explanation lang="en">Radio waves pass through clouds and are not drowned out by sunlight, so radio dishes can observe day and night in most weather.</explanation>
+  </question>
+  <question id="sci_astronomy_074" level="2">
+    <prompt lang="en">Which is the nearest large spiral galaxy to the Milky Way?</prompt>
+    <answer correct="false">The Large Magellanic Cloud</answer>
+    <answer correct="false">The Sombrero Galaxy</answer>
+    <answer correct="false">The Whirlpool Galaxy</answer>
+    <answer correct="true">The Andromeda Galaxy</answer>
+    <explanation lang="en">Andromeda is about 2.5 million light-years away and is larger than the Milky Way. From a dark site it can be seen with the naked eye.</explanation>
+  </question>
+  <question id="sci_astronomy_075" level="2">
+    <prompt lang="en">Why do sunspots look dark?</prompt>
+    <answer correct="true">They are cooler than their surroundings</answer>
+    <answer correct="false">They are deep holes right through the Sun</answer>
+    <answer correct="false">They are shadows cast by passing planets</answer>
+    <answer correct="false">They are clouds of dust floating above it</answer>
+    <explanation lang="en">Strong magnetic fields in sunspots hold back the flow of heat. They are over 1,000 °C cooler, so they look dark beside the rest.</explanation>
+  </question>
+  <question id="sci_astronomy_076" level="2">
+    <prompt lang="en">What shape is the Milky Way?</prompt>
+    <answer correct="false">A round ball of stars</answer>
+    <answer correct="false">A shapeless irregular cloud</answer>
+    <answer correct="false">A thin ring with a hole</answer>
+    <answer correct="true">A spiral with a bar</answer>
+    <explanation lang="en">The Milky Way is a barred spiral: a flat disk with spiral arms, a bar of stars across its center and a halo around it all.</explanation>
+  </question>
+  <question id="sci_astronomy_077" level="2">
+    <prompt lang="en">What is the Kuiper belt?</prompt>
+    <answer correct="false">A ring of dust around Earth</answer>
+    <answer correct="true">Icy bodies orbiting beyond Neptune</answer>
+    <answer correct="false">The rocky zone between Mars and Jupiter</answer>
+    <answer correct="false">A belt of gas around the Sun</answer>
+    <explanation lang="en">The Kuiper belt is a wide disk of icy bodies beyond Neptune's orbit. Pluto is one of its largest members.</explanation>
+  </question>
+  <question id="sci_astronomy_078" level="2">
+    <prompt lang="en">What did the ancient Greek word for planet originally mean?</prompt>
+    <answer correct="false">Giant</answer>
+    <answer correct="false">Bright light</answer>
+    <answer correct="false">Round stone</answer>
+    <answer correct="true">Wanderer</answer>
+    <explanation lang="en">Planets slowly shift among the fixed stars from night to night, so the Greeks called them planetes, "wanderers".</explanation>
+  </question>
+  <question id="sci_astronomy_079" level="2">
+    <prompt lang="en">Where were most of the carbon and oxygen atoms in our bodies made?</prompt>
+    <answer correct="true">Inside ancient stars</answer>
+    <answer correct="false">In the Big Bang</answer>
+    <answer correct="false">In Earth's core</answer>
+    <answer correct="false">In lightning storms</answer>
+    <explanation lang="en">The Big Bang made mostly hydrogen and helium. Heavier elements such as carbon and oxygen were forged in stars and spread when they died.</explanation>
+  </question>
+  <question id="sci_astronomy_080" level="2">
+    <prompt lang="en">Which of these is a dwarf planet?</prompt>
+    <answer correct="false">Titan</answer>
+    <answer correct="false">Phobos</answer>
+    <answer correct="false">Halley's Comet</answer>
+    <answer correct="true">Ceres</answer>
+    <explanation lang="en">Ceres, the largest body in the asteroid belt, is a dwarf planet. Titan and Phobos are moons, and Halley is a comet.</explanation>
+  </question>
+  <question id="sci_astronomy_081" level="3">
+    <prompt lang="en">On Venus, in which direction would the Sun rise?</prompt>
+    <answer correct="false">In the east, as on Earth</answer>
+    <answer correct="true">In the west</answer>
+    <answer correct="false">It never rises</answer>
+    <answer correct="false">In the north</answer>
+    <explanation lang="en">Venus spins very slowly in the opposite direction to most planets, so its Sun rises in the west and sets in the east.</explanation>
+  </question>
+  <question id="sci_astronomy_082" level="3">
+    <prompt lang="en">Which planet has the fastest winds measured in the Solar System?</prompt>
+    <answer correct="true">Neptune</answer>
+    <answer correct="false">Jupiter</answer>
+    <answer correct="false">Earth</answer>
+    <answer correct="false">Mars</answer>
+    <explanation lang="en">Neptune's winds reach about 2,000 km/h, faster than the speed of sound on Earth, even though it gets very little heat from the Sun.</explanation>
+  </question>
+  <question id="sci_astronomy_083" level="3">
+    <prompt lang="en">Which test for being a planet did Pluto fail in 2006?</prompt>
+    <answer correct="true">It has not cleared its orbital zone</answer>
+    <answer correct="false">It does not orbit the Sun directly</answer>
+    <answer correct="false">Its shape is not round enough</answer>
+    <answer correct="false">It has no moons of its own</answer>
+    <explanation lang="en">An IAU planet must orbit the Sun, be round and clear its orbital zone. Pluto shares its zone with many Kuiper belt objects.</explanation>
+  </question>
+  <question id="sci_astronomy_084" level="3">
+    <prompt lang="en">What do we call a small rock or dust grain while it is still drifting in space?</prompt>
+    <answer correct="false">A meteor</answer>
+    <answer correct="false">A meteorite</answer>
+    <answer correct="false">A comet</answer>
+    <answer correct="true">A meteoroid</answer>
+    <explanation lang="en">In space it is a meteoroid. Its glowing streak in the air is a meteor, and any piece that reaches the ground is a meteorite.</explanation>
+  </question>
+  <question id="sci_astronomy_085" level="3">
+    <prompt lang="en">Why do we always see the same side of the Moon?</prompt>
+    <answer correct="false">The Moon does not rotate at all</answer>
+    <answer correct="false">Earth's shadow hides the far side</answer>
+    <answer correct="false">The far side is always dark</answer>
+    <answer correct="true">It turns once in each orbit around us</answer>
+    <explanation lang="en">Earth's tides slowed the Moon's spin until it matched its orbit, about 27 days each. This is called tidal locking.</explanation>
+  </question>
+  <question id="sci_astronomy_086" level="3">
+    <prompt lang="en">Why is there not a solar and a lunar eclipse every month?</prompt>
+    <answer correct="false">The Moon's orbit is too oval</answer>
+    <answer correct="true">The Moon's orbit is tilted</answer>
+    <answer correct="false">The Sun's light is too strong</answer>
+    <answer correct="false">Earth's orbit speeds up and slows</answer>
+    <explanation lang="en">The Moon's orbit is tilted about 5° to Earth's, so at most new and full moons the three bodies are not exactly in line.</explanation>
+  </question>
+  <question id="sci_astronomy_087" level="3">
+    <prompt lang="en">Why does the Moon often look reddish during a total lunar eclipse?</prompt>
+    <answer correct="false">It reflects the red light of Mars</answer>
+    <answer correct="true">Earth's air bends red light onto it</answer>
+    <answer correct="false">Its rocks glow red from the Sun's heat</answer>
+    <answer correct="false">Red dust rises from the lunar surface</answer>
+    <explanation lang="en">Earth's atmosphere scatters away blue light and bends the remaining red light into its shadow: the light of all of Earth's sunsets.</explanation>
+  </question>
+  <question id="sci_astronomy_088" level="3">
+    <prompt lang="en">Earth is closest to the Sun in early January. What does this show about the seasons?</prompt>
+    <answer correct="false">Winter is caused by the Moon</answer>
+    <answer correct="false">January is summer everywhere</answer>
+    <answer correct="true">Distance from the Sun is not the cause</answer>
+    <answer correct="false">Earth's orbit is a perfect circle</answer>
+    <explanation lang="en">The Northern Hemisphere has winter while Earth is nearest the Sun, so the seasons come from the axial tilt, not the distance.</explanation>
+  </question>
+  <question id="sci_astronomy_089" level="3">
+    <prompt lang="en">In the Northern Hemisphere, how high above the horizon is Polaris?</prompt>
+    <answer correct="false">Always directly overhead at night</answer>
+    <answer correct="true">About your latitude in degrees</answer>
+    <answer correct="false">Always about 45 degrees up</answer>
+    <answer correct="false">About your longitude in degrees</answer>
+    <explanation lang="en">Polaris sits near the celestial pole, so its height above the horizon roughly equals your latitude: about 32° in Tel Aviv.</explanation>
+  </question>
+  <question id="sci_astronomy_090" level="3">
+    <prompt lang="en">In astronomy, what is the zodiac?</prompt>
+    <answer correct="false">All the stars seen from Earth</answer>
+    <answer correct="false">The stars that circle the North Star</answer>
+    <answer correct="true">Star groups along the Sun's path</answer>
+    <answer correct="false">The brightest stars of the winter sky</answer>
+    <explanation lang="en">Over a year the Sun appears to move through a band of constellations along the ecliptic. That band is the zodiac.</explanation>
+  </question>
+  <question id="sci_astronomy_091" level="3">
+    <prompt lang="en">How many official constellations divide the whole sky today?</prompt>
+    <answer correct="false">12</answer>
+    <answer correct="false">48</answer>
+    <answer correct="true">88</answer>
+    <answer correct="false">110</answer>
+    <explanation lang="en">In 1922 the IAU adopted 88 constellations, and their borders were fixed in 1930. Together they cover the entire sky.</explanation>
+  </question>
+  <question id="sci_astronomy_092" level="3">
+    <prompt lang="en">About how many light-years are in one parsec?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">3.26</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">100</answer>
+    <explanation lang="en">A parsec is about 3.26 light-years, or about 31 trillion km. Astronomers use it for distances between stars and galaxies.</explanation>
+  </question>
+  <question id="sci_astronomy_093" level="3">
+    <prompt lang="en">About how far is one light-year?</prompt>
+    <answer correct="false">About 300,000 km</answer>
+    <answer correct="true">About 9.5 trillion km</answer>
+    <answer correct="false">About 150 million km</answer>
+    <answer correct="false">About 9.5 billion km</answer>
+    <explanation lang="en">Light covers about 300,000 km each second. In a full year that adds up to about 9.46 trillion km.</explanation>
+  </question>
+  <question id="sci_astronomy_094" level="3">
+    <prompt lang="en">In the star classes O, B, A, F, G, K, M, which class is the Sun?</prompt>
+    <answer correct="false">O</answer>
+    <answer correct="false">B</answer>
+    <answer correct="false">M</answer>
+    <answer correct="true">G</answer>
+    <explanation lang="en">The Sun is a G-type star, a yellow dwarf of about 5,800 K. O stars are the hottest and M stars the coolest.</explanation>
+  </question>
+  <question id="sci_astronomy_095" level="3">
+    <prompt lang="en">One star has magnitude 1 and another magnitude 4. Which looks brighter?</prompt>
+    <answer correct="true">The magnitude 1 star</answer>
+    <answer correct="false">The magnitude 4 star</answer>
+    <answer correct="false">Both look the same</answer>
+    <answer correct="false">It cannot be known</answer>
+    <explanation lang="en">The scale runs backward: smaller numbers are brighter. The faintest stars seen by eye from a dark site are about magnitude 6.</explanation>
+  </question>
+  <question id="sci_astronomy_096" level="3">
+    <prompt lang="en">What do the dark lines in a star's spectrum mainly reveal?</prompt>
+    <answer correct="true">Which chemical elements are in it</answer>
+    <answer correct="false">How old the star is</answer>
+    <answer correct="false">How many planets orbit it</answer>
+    <answer correct="false">Its distance from Earth</answer>
+    <explanation lang="en">Each element absorbs light at its own set of wavelengths. Matching the dark lines shows which elements are in the star's outer layers.</explanation>
+  </question>
+  <question id="sci_astronomy_097" level="3">
+    <prompt lang="en">A galaxy's light is redshifted. What does this usually tell us?</prompt>
+    <answer correct="false">It is coming closer to us</answer>
+    <answer correct="true">It is getting farther away</answer>
+    <answer correct="false">It is made of very hot stars</answer>
+    <answer correct="false">It is spinning very fast</answer>
+    <explanation lang="en">Light from a receding source is stretched to longer, redder wavelengths, so its spectral lines shift toward red. Most galaxies show this.</explanation>
+  </question>
+  <question id="sci_astronomy_098" level="3">
+    <prompt lang="en">About what fraction of its life does a star spend on the main sequence?</prompt>
+    <answer correct="false">About 1%</answer>
+    <answer correct="false">About 10%</answer>
+    <answer correct="true">About 90%</answer>
+    <answer correct="false">About 50%</answer>
+    <explanation lang="en">The main sequence is the long, stable stage of hydrogen fusion in the core. Stars spend about 90% of their lives there, the Sun included.</explanation>
+  </question>
+  <question id="sci_astronomy_099" level="3">
+    <prompt lang="en">Compared with the Sun, how long does a star 10 times more massive live?</prompt>
+    <answer correct="true">Only a small fraction as long</answer>
+    <answer correct="false">About the same time</answer>
+    <answer correct="false">10 times longer</answer>
+    <answer correct="false">100 times longer</answer>
+    <explanation lang="en">Massive stars burn fuel far faster. A 10-solar-mass star lives only tens of millions of years, versus about 10 billion for the Sun.</explanation>
+  </question>
+  <question id="sci_astronomy_100" level="3">
+    <prompt lang="en">How is the Sun expected to end its life?</prompt>
+    <answer correct="false">As a supernova blast</answer>
+    <answer correct="true">As a white dwarf</answer>
+    <answer correct="false">As a black hole</answer>
+    <answer correct="false">As a neutron star</answer>
+    <explanation lang="en">The Sun lacks the mass to explode. In about 5 billion years it will swell into a red giant, shed its outer layers and leave a white dwarf.</explanation>
+  </question>
+  <question id="sci_astronomy_101" level="3">
+    <prompt lang="en">What are the three main types of galaxies by shape?</prompt>
+    <answer correct="false">Dwarf, giant and supergiant</answer>
+    <answer correct="false">Open, globular and compact</answer>
+    <answer correct="true">Spiral, elliptical, irregular</answer>
+    <answer correct="false">Hot, warm and cold</answer>
+    <explanation lang="en">Spirals have flat disks with arms, ellipticals are smooth oval swarms of stars, and irregular galaxies have no clear shape.</explanation>
+  </question>
+  <question id="sci_astronomy_102" level="3">
+    <prompt lang="en">About how wide is the Milky Way's disk of stars?</prompt>
+    <answer correct="true">About 100,000 light-years</answer>
+    <answer correct="false">About 1,000 light-years</answer>
+    <answer correct="false">About 10 million light-years</answer>
+    <answer correct="false">About 100 light-years</answer>
+    <explanation lang="en">The main stellar disk spans about 100,000 light-years, though near the Sun it is only about 1,000 light-years thick.</explanation>
+  </question>
+  <question id="sci_astronomy_103" level="3">
+    <prompt lang="en">Why is dark matter called dark?</prompt>
+    <answer correct="false">It is made of black dust</answer>
+    <answer correct="false">It exists only inside black holes</answer>
+    <answer correct="false">It absorbs all the light that hits it</answer>
+    <answer correct="true">It neither emits nor absorbs light</answer>
+    <explanation lang="en">Dark matter does not interact with light at all. We detect it only through its gravity, which pulls on stars and gas and bends light.</explanation>
+  </question>
+  <question id="sci_astronomy_104" level="3">
+    <prompt lang="en">How does the transit method find planets around other stars?</prompt>
+    <answer correct="false">It photographs the planets directly</answer>
+    <answer correct="false">It picks up radio signals from them</answer>
+    <answer correct="true">It spots tiny dips in a star's brightness</answer>
+    <answer correct="false">It measures the heat of each planet</answer>
+    <explanation lang="en">When a planet crosses in front of its star, the star dims slightly. Repeated dips reveal the planet's size and its orbital period.</explanation>
+  </question>
+  <question id="sci_astronomy_105" level="3">
+    <prompt lang="en">What is a star's habitable zone?</prompt>
+    <answer correct="false">The calm region above the star's poles</answer>
+    <answer correct="false">The zone where comets keep their ice</answer>
+    <answer correct="false">The area safe from the star's flares</answer>
+    <answer correct="true">Where a planet could have liquid water</answer>
+    <explanation lang="en">It is the range of distances from a star where a rocky planet's surface could hold liquid water, neither frozen nor boiling.</explanation>
+  </question>
+  <question id="sci_astronomy_106" level="3">
+    <prompt lang="en">In which year was the Hubble Space Telescope launched?</prompt>
+    <answer correct="false">1977</answer>
+    <answer correct="false">1983</answer>
+    <answer correct="true">1990</answer>
+    <answer correct="false">2001</answer>
+    <explanation lang="en">The Space Shuttle Discovery carried Hubble into orbit in April 1990. Astronauts repaired and upgraded it on five missions.</explanation>
+  </question>
+  <question id="sci_astronomy_107" level="3">
+    <prompt lang="en">Which kind of light does the James Webb Space Telescope mainly observe?</prompt>
+    <answer correct="false">X-rays</answer>
+    <answer correct="false">Radio waves</answer>
+    <answer correct="false">Ultraviolet</answer>
+    <answer correct="true">Infrared</answer>
+    <explanation lang="en">Webb sees infrared light, which passes through dust and carries light from the earliest galaxies, stretched by cosmic expansion.</explanation>
+  </question>
+  <question id="sci_astronomy_108" level="3">
+    <prompt lang="en">Which Mars rover carried Ingenuity, the first helicopter to fly on another planet?</prompt>
+    <answer correct="true">Perseverance</answer>
+    <answer correct="false">Curiosity</answer>
+    <answer correct="false">Opportunity</answer>
+    <answer correct="false">Sojourner</answer>
+    <explanation lang="en">Perseverance landed in Jezero Crater in 2021. Ingenuity made 72 flights before damage to its blades ended its mission in 2024.</explanation>
+  </question>
+  <question id="sci_astronomy_109" level="3">
+    <prompt lang="en">Which spacecraft made the first close flyby of Pluto, in 2015?</prompt>
+    <answer correct="true">New Horizons</answer>
+    <answer correct="false">Voyager 2</answer>
+    <answer correct="false">Cassini</answer>
+    <answer correct="false">Juno</answer>
+    <explanation lang="en">New Horizons passed Pluto in July 2015, revealing mountains of water ice and a vast heart-shaped plain of frozen nitrogen.</explanation>
+  </question>
+  <question id="sci_astronomy_110" level="3">
+    <prompt lang="en">What happened to Israel's Beresheet lander in April 2019?</prompt>
+    <answer correct="false">It landed and drove for a year</answer>
+    <answer correct="false">It missed the Moon and flew past</answer>
+    <answer correct="true">It crashed during its landing</answer>
+    <answer correct="false">It never left Earth's orbit</answer>
+    <explanation lang="en">Built by SpaceIL and Israel Aerospace Industries, Beresheet reached lunar orbit, but an engine problem during descent made it crash.</explanation>
+  </question>
+  <question id="sci_astronomy_111" level="3">
+    <prompt lang="en">Ilan Ramon, the first Israeli astronaut, flew in 2003 aboard which space shuttle?</prompt>
+    <answer correct="false">Challenger</answer>
+    <answer correct="false">Discovery</answer>
+    <answer correct="true">Columbia</answer>
+    <answer correct="false">Endeavour</answer>
+    <explanation lang="en">Ilan Ramon flew on Columbia in January 2003. The shuttle broke apart on reentry on February 1, killing all seven crew members.</explanation>
+  </question>
+  <question id="sci_astronomy_112" level="3">
+    <prompt lang="en">What do scientists think lies beneath the icy crust of Jupiter's moon Europa?</prompt>
+    <answer correct="true">A deep ocean of salty water</answer>
+    <answer correct="false">A thick layer of frozen methane</answer>
+    <answer correct="false">An empty hollow cavity</answer>
+    <answer correct="false">A sea of molten lava</answer>
+    <explanation lang="en">Galileo probe magnetic data and surface features point to a salty ocean under the ice, maybe with more water than all of Earth's oceans.</explanation>
+  </question>
+  <question id="sci_astronomy_113" level="3">
+    <prompt lang="en">Which moon is the most volcanically active body in the Solar System?</prompt>
+    <answer correct="false">Europa</answer>
+    <answer correct="true">Io</answer>
+    <answer correct="false">Titan</answer>
+    <answer correct="false">Our Moon</answer>
+    <explanation lang="en">Tides from Jupiter and the neighboring moons squeeze and stretch Io. The heat they create powers hundreds of active volcanoes.</explanation>
+  </question>
+  <question id="sci_astronomy_114" level="3">
+    <prompt lang="en">Which moon has an atmosphere thicker than Earth's?</prompt>
+    <answer correct="false">Europa</answer>
+    <answer correct="false">Ganymede</answer>
+    <answer correct="false">Our Moon</answer>
+    <answer correct="true">Titan</answer>
+    <explanation lang="en">Saturn's moon Titan has a thick nitrogen atmosphere, with surface pressure about 1.5 times Earth's, and an orange haze.</explanation>
+  </question>
+  <question id="sci_astronomy_115" level="3">
+    <prompt lang="en">Which is the largest moon in the Solar System?</prompt>
+    <answer correct="false">Titan</answer>
+    <answer correct="true">Ganymede</answer>
+    <answer correct="false">Callisto</answer>
+    <answer correct="false">Triton</answer>
+    <explanation lang="en">Jupiter's Ganymede is about 5,270 km across, wider than Mercury. It is also the only moon known to have its own magnetic field.</explanation>
+  </question>
+  <question id="sci_astronomy_116" level="3">
+    <prompt lang="en">What are the names of the two small moons of Mars?</prompt>
+    <answer correct="false">Io and Europa</answer>
+    <answer correct="false">Charon and Nix</answer>
+    <answer correct="true">Phobos and Deimos</answer>
+    <answer correct="false">Titan and Rhea</answer>
+    <explanation lang="en">Phobos and Deimos, "fear" and "dread" in Greek, are small lumpy moons, possibly captured asteroids or debris from an impact.</explanation>
+  </question>
+  <question id="sci_astronomy_117" level="3">
+    <prompt lang="en">Which planet's average density is lower than that of water?</prompt>
+    <answer correct="false">Jupiter</answer>
+    <answer correct="false">Uranus</answer>
+    <answer correct="false">Neptune</answer>
+    <answer correct="true">Saturn</answer>
+    <explanation lang="en">Saturn's average density is about 0.69 g/cm³, less than water's 1 g/cm³. It is the least dense planet.</explanation>
+  </question>
+  <question id="sci_astronomy_118" level="3">
+    <prompt lang="en">Which planet has the shortest day, spinning once in about 10 hours?</prompt>
+    <answer correct="false">Mercury</answer>
+    <answer correct="true">Jupiter</answer>
+    <answer correct="false">Earth</answer>
+    <answer correct="false">Mars</answer>
+    <explanation lang="en">Jupiter spins once in about 9 hours 56 minutes, so fast that it bulges at its equator.</explanation>
+  </question>
+  <question id="sci_astronomy_119" level="3">
+    <prompt lang="en">About how many Earths would fit in a row across the Sun's diameter?</prompt>
+    <answer correct="false">About 10</answer>
+    <answer correct="false">About 50</answer>
+    <answer correct="true">About 109</answer>
+    <answer correct="false">About 1,000</answer>
+    <explanation lang="en">The Sun is about 1.39 million km across, about 109 times Earth's diameter. Its volume could hold about 1.3 million Earths.</explanation>
+  </question>
+  <question id="sci_astronomy_120" level="3">
+    <prompt lang="en">Why are time zones roughly 15 degrees of longitude wide?</prompt>
+    <answer correct="false">The Moon moves 15° each day</answer>
+    <answer correct="false">Earth tilts 15° each season</answer>
+    <answer correct="false">Earth's orbit is split in 15 parts</answer>
+    <answer correct="true">Earth turns 15° every hour</answer>
+    <explanation lang="en">Earth turns 360° in 24 hours, which is 15° per hour. So each 15° of longitude shifts local solar time by one hour.</explanation>
+  </question>
+  <question id="sci_astronomy_121" level="4">
+    <prompt lang="en">Which planet's day, one spin on its axis, is longer than its year?</prompt>
+    <answer correct="true">Venus</answer>
+    <answer correct="false">Mercury</answer>
+    <answer correct="false">Mars</answer>
+    <answer correct="false">Neptune</answer>
+    <explanation lang="en">Venus takes about 243 Earth days to spin once on its axis but only about 225 days to orbit the Sun.</explanation>
+  </question>
+  <question id="sci_astronomy_122" level="4">
+    <prompt lang="en">Because of Uranus's extreme tilt, about how long does each pole get nonstop sunlight?</prompt>
+    <answer correct="true">About 42 years</answer>
+    <answer correct="false">About 6 months</answer>
+    <answer correct="false">About 84 days</answer>
+    <answer correct="false">About 10 hours</answer>
+    <explanation lang="en">Uranus orbits the Sun in about 84 years. Each pole faces the Sun for about half of that, roughly 42 years, then sits in darkness.</explanation>
+  </question>
+  <question id="sci_astronomy_123" level="4">
+    <prompt lang="en">How was Neptune discovered in 1846?</prompt>
+    <answer correct="false">Spotted by chance on a photo plate</answer>
+    <answer correct="false">Found by an early space probe</answer>
+    <answer correct="false">Recorded since ancient times</answer>
+    <answer correct="true">Predicted from Uranus's motion</answer>
+    <explanation lang="en">Le Verrier calculated where an unseen planet must be to tug on Uranus. Galle found Neptune within about 1° of that spot.</explanation>
+  </question>
+  <question id="sci_astronomy_124" level="4">
+    <prompt lang="en">Which of Galileo's observations showed that Venus orbits the Sun?</prompt>
+    <answer correct="false">Its four large moons</answer>
+    <answer correct="true">Its full cycle of phases</answer>
+    <answer correct="false">Its thick cloudy air</answer>
+    <answer correct="false">Its slow backward rotation</answer>
+    <explanation lang="en">Galileo saw Venus show phases like the Moon, even nearly full. That is impossible if Venus circles Earth, always between it and the Sun.</explanation>
+  </question>
+  <question id="sci_astronomy_125" level="4">
+    <prompt lang="en">The discovery of which body in 2005 pushed astronomers to define "planet" in 2006?</prompt>
+    <answer correct="false">Ceres</answer>
+    <answer correct="false">Sedna</answer>
+    <answer correct="true">Eris</answer>
+    <answer correct="false">Charon</answer>
+    <explanation lang="en">Eris is about Pluto's size and more massive. Calling it the tenth planet raised the question of what a planet really is.</explanation>
+  </question>
+  <question id="sci_astronomy_126" level="4">
+    <prompt lang="en">Whose precise naked-eye records of Mars did Kepler use to work out his laws?</prompt>
+    <answer correct="true">Tycho Brahe</answer>
+    <answer correct="false">Galileo Galilei</answer>
+    <answer correct="false">Claudius Ptolemy</answer>
+    <answer correct="false">Isaac Newton</answer>
+    <explanation lang="en">Tycho Brahe measured planet positions more accurately than anyone before telescopes. His Mars data showed Kepler the orbit was an ellipse.</explanation>
+  </question>
+  <question id="sci_astronomy_127" level="4">
+    <prompt lang="en">A comet near the Sun often has two tails. Which one points straight away from the Sun?</prompt>
+    <answer correct="false">The dust tail</answer>
+    <answer correct="true">The ion (gas) tail</answer>
+    <answer correct="false">Both curve behind it</answer>
+    <answer correct="false">Neither, they point at the Sun</answer>
+    <explanation lang="en">The solar wind blows the glowing ion tail straight outward. The heavier dust tail lags behind and curves along the comet's path.</explanation>
+  </question>
+  <question id="sci_astronomy_128" level="4">
+    <prompt lang="en">Where do most long-period comets, taking thousands of years or more per orbit, come from?</prompt>
+    <answer correct="false">The asteroid belt</answer>
+    <answer correct="false">The Kuiper belt</answer>
+    <answer correct="false">Jupiter's moons</answer>
+    <answer correct="true">The distant Oort cloud</answer>
+    <explanation lang="en">The Oort cloud is a vast, distant shell of icy bodies far beyond Pluto. It has never been seen directly; the comets are its evidence.</explanation>
+  </question>
+  <question id="sci_astronomy_129" level="4">
+    <prompt lang="en">What was special about 'Oumuamua, spotted in 2017?</prompt>
+    <answer correct="false">A comet that crashed into Jupiter</answer>
+    <answer correct="false">A newly found moon of Saturn</answer>
+    <answer correct="true">A body from outside the Solar System</answer>
+    <answer correct="false">An asteroid on course to hit Earth</answer>
+    <explanation lang="en">Its speed and path showed it was not bound to the Sun. It was the first object seen passing through from interstellar space.</explanation>
+  </question>
+  <question id="sci_astronomy_130" level="4">
+    <prompt lang="en">What did NASA's DART mission achieve in 2022?</prompt>
+    <answer correct="true">It nudged an asteroid's orbit</answer>
+    <answer correct="false">It brought rock samples back from Mars</answer>
+    <answer correct="false">It landed a probe on a comet</answer>
+    <answer correct="false">It flew past Pluto's largest moon</answer>
+    <explanation lang="en">DART hit Dimorphos, a small moon of asteroid Didymos, and cut its orbit by about half an hour, the first test of planetary defense.</explanation>
+  </question>
+  <question id="sci_astronomy_131" level="4">
+    <prompt lang="en">A telescope mirror is twice as wide as another. How much more light does it collect?</prompt>
+    <answer correct="false">Twice as much</answer>
+    <answer correct="false">Eight times as much</answer>
+    <answer correct="true">Four times as much</answer>
+    <answer correct="false">Sixteen times as much</answer>
+    <explanation lang="en">Light-gathering power grows with the mirror's area, which goes as the diameter squared: 2² = 4 times as much light.</explanation>
+  </question>
+  <question id="sci_astronomy_132" level="4">
+    <prompt lang="en">Why did no planet form in the asteroid belt?</prompt>
+    <answer correct="false">The Sun's heat melted it</answer>
+    <answer correct="true">Jupiter's gravity stirred the bodies up</answer>
+    <answer correct="false">Earth captured most of the rock</answer>
+    <answer correct="false">A planet there exploded</answer>
+    <explanation lang="en">Jupiter's strong pull stirred up the bodies there, so they collided too fast to stick together, and many were thrown out.</explanation>
+  </question>
+  <question id="sci_astronomy_133" level="4">
+    <prompt lang="en">In an annular solar eclipse, why is a bright ring of Sun left around the Moon?</prompt>
+    <answer correct="false">Earth's air bends light around it</answer>
+    <answer correct="false">The Sun briefly swells in size</answer>
+    <answer correct="false">The Moon's edges are see-through</answer>
+    <answer correct="true">The Moon is farther than usual</answer>
+    <explanation lang="en">The Moon's orbit is elliptical. Near its farthest point it looks slightly smaller than the Sun, so it cannot cover it completely.</explanation>
+  </question>
+  <question id="sci_astronomy_134" level="4">
+    <prompt lang="en">How do most scientists think the Moon formed?</prompt>
+    <answer correct="false">Earth's gravity captured it</answer>
+    <answer correct="false">It split off a fast-spinning Earth</answer>
+    <answer correct="true">From debris of a giant impact</answer>
+    <answer correct="false">It formed far away and drifted in</answer>
+    <explanation lang="en">A Mars-sized body, often called Theia, probably struck the young Earth. Debris thrown into orbit gathered to form the Moon.</explanation>
+  </question>
+  <question id="sci_astronomy_135" level="4">
+    <prompt lang="en">When during the month is the gap between high and low tide largest?</prompt>
+    <answer correct="false">Only during the summer months</answer>
+    <answer correct="false">At first and last quarter moon</answer>
+    <answer correct="false">Only when the Moon is at its farthest</answer>
+    <answer correct="true">At new moon and full moon</answer>
+    <explanation lang="en">At new and full moon the Sun and Moon line up and their tidal pulls add up. These spring tides have nothing to do with the season.</explanation>
+  </question>
+  <question id="sci_astronomy_136" level="4">
+    <prompt lang="en">Why does a given star rise about 4 minutes earlier each night?</prompt>
+    <answer correct="true">Earth also moves along its orbit</answer>
+    <answer correct="false">The star moves fast through space</answer>
+    <answer correct="false">Earth's spin is slowly speeding up</answer>
+    <answer correct="false">The Moon's pull shifts the sky</answer>
+    <explanation lang="en">Relative to the stars, Earth spins once in about 23 h 56 min. The 24-hour solar day is longer because Earth also moves around the Sun.</explanation>
+  </question>
+  <question id="sci_astronomy_137" level="4">
+    <prompt lang="en">Why was 1900 not a leap year, even though 2000 was?</prompt>
+    <answer correct="false">Leap years began only in 1904</answer>
+    <answer correct="true">Century years must divide by 400</answer>
+    <answer correct="false">The rule skips one year in ten</answer>
+    <answer correct="false">A leap second was added instead</answer>
+    <explanation lang="en">Leap years come every 4 years, but century years count only if divisible by 400. This keeps the average year at 365.2425 days.</explanation>
+  </question>
+  <question id="sci_astronomy_138" level="4">
+    <prompt lang="en">Why does the Hebrew calendar add a second month of Adar 7 times every 19 years?</prompt>
+    <answer correct="false">To match the Moon's phases better</answer>
+    <answer correct="false">To mark the jubilee years</answer>
+    <answer correct="false">To make up for old counting errors</answer>
+    <answer correct="true">To keep pace with the solar year</answer>
+    <explanation lang="en">Twelve lunar months last about 354 days, about 11 days short of a solar year. Adding a month 7 times in 19 years keeps Passover in spring.</explanation>
+  </question>
+  <question id="sci_astronomy_139" level="4">
+    <prompt lang="en">Will Polaris always be the North Star?</prompt>
+    <answer correct="false">Yes, it is fixed there forever</answer>
+    <answer correct="false">Yes, until the Sun runs out of fuel</answer>
+    <answer correct="false">No, it is about to burn out</answer>
+    <answer correct="true">No, Earth's axis slowly wobbles</answer>
+    <explanation lang="en">Earth's axis traces a circle about every 26,000 years (precession). In about 12,000 years the bright star Vega will be near the pole.</explanation>
+  </question>
+  <question id="sci_astronomy_140" level="4">
+    <prompt lang="en">Why does Mars sometimes seem to move backward (westward) among the stars?</prompt>
+    <answer correct="false">Mars really reverses in its orbit</answer>
+    <answer correct="false">The Sun's gravity drags it back</answer>
+    <answer correct="true">Earth, on a faster inner orbit, passes it</answer>
+    <answer correct="false">Its two moons tug it backward</answer>
+    <explanation lang="en">Earth moves faster on its inner orbit. As we pass Mars, it seems to drift backward against the stars for about two months.</explanation>
+  </question>
+  <question id="sci_astronomy_141" level="4">
+    <prompt lang="en">What is true of a star exactly one parsec away?</prompt>
+    <answer correct="false">Its brightness is magnitude 1</answer>
+    <answer correct="false">Its parallax is one degree</answer>
+    <answer correct="true">Its parallax is one arcsecond</answer>
+    <answer correct="false">Its redshift is exactly 1</answer>
+    <explanation lang="en">As Earth orbits, a nearby star shifts slightly against far ones. At 1 parsec its parallax angle is 1 arcsecond, hence "par-sec".</explanation>
+  </question>
+  <question id="sci_astronomy_142" level="4">
+    <prompt lang="en">A difference of 5 magnitudes means a brightness ratio of about what?</prompt>
+    <answer correct="true">100 times</answer>
+    <answer correct="false">5 times</answer>
+    <answer correct="false">10 times</answer>
+    <answer correct="false">50 times</answer>
+    <explanation lang="en">The scale is defined so that 5 magnitudes equal a factor of exactly 100. One magnitude is a factor of about 2.512.</explanation>
+  </question>
+  <question id="sci_astronomy_143" level="4">
+    <prompt lang="en">Which element was first found in the Sun's spectrum, before it was found on Earth?</prompt>
+    <answer correct="true">Helium</answer>
+    <answer correct="false">Hydrogen</answer>
+    <answer correct="false">Neon</answer>
+    <answer correct="false">Oxygen</answer>
+    <explanation lang="en">In 1868, during an eclipse, astronomers saw an unknown yellow line in sunlight. The element was named helium, from Greek helios, "Sun".</explanation>
+  </question>
+  <question id="sci_astronomy_144" level="4">
+    <prompt lang="en">Which kind of star is the most common in the Milky Way?</prompt>
+    <answer correct="false">Yellow stars like the Sun</answer>
+    <answer correct="true">Red dwarfs</answer>
+    <answer correct="false">Blue giants</answer>
+    <answer correct="false">White dwarfs</answer>
+    <explanation lang="en">About three-quarters of stars are small, cool red dwarfs. They are too faint to see by eye, and they can shine for trillions of years.</explanation>
+  </question>
+  <question id="sci_astronomy_145" level="4">
+    <prompt lang="en">A white dwarf packs roughly the Sun's mass into a body about how big?</prompt>
+    <answer correct="false">About the size of a city</answer>
+    <answer correct="false">About the size of Jupiter</answer>
+    <answer correct="false">About the size of the Moon's orbit</answer>
+    <answer correct="true">About the size of Earth</answer>
+    <explanation lang="en">A white dwarf is the hot, exposed core left from a Sun-like star. It slowly cools over billions of years.</explanation>
+  </question>
+  <question id="sci_astronomy_146" level="4">
+    <prompt lang="en">Roughly how much would a teaspoon of neutron-star matter weigh on Earth?</prompt>
+    <answer correct="false">About 100 kilograms</answer>
+    <answer correct="false">About a thousand tons</answer>
+    <answer correct="true">About a billion tons</answer>
+    <answer correct="false">About a trillion trillion tons</answer>
+    <explanation lang="en">A neutron star packs more than the Sun's mass into a ball about 20 km wide, so its matter is as dense as an atomic nucleus.</explanation>
+  </question>
+  <question id="sci_astronomy_147" level="4">
+    <prompt lang="en">What is a pulsar?</prompt>
+    <answer correct="false">A star that swells and shrinks</answer>
+    <answer correct="true">A spinning neutron star with beams</answer>
+    <answer correct="false">A planet with strong radio storms</answer>
+    <answer correct="false">A black hole that flashes</answer>
+    <explanation lang="en">A pulsar sweeps beams of radio waves around as it spins, like a lighthouse. Some spin hundreds of times per second.</explanation>
+  </question>
+  <question id="sci_astronomy_148" level="4">
+    <prompt lang="en">Why are all the largest optical telescopes reflectors, not refractors?</prompt>
+    <answer correct="false">Glass lenses cannot focus starlight</answer>
+    <answer correct="true">Mirrors can be held up from behind</answer>
+    <answer correct="false">Mirrors always magnify more than lenses</answer>
+    <answer correct="false">Refractors only work during the day</answer>
+    <explanation lang="en">A big lens sags under its own weight and splits colors. A mirror can be supported across its back and reflects all colors alike.</explanation>
+  </question>
+  <question id="sci_astronomy_149" level="4">
+    <prompt lang="en">What does a Hertzsprung-Russell (H-R) diagram plot?</prompt>
+    <answer correct="false">Planets' size against their distance</answer>
+    <answer correct="false">Galaxies' speed against their distance</answer>
+    <answer correct="false">Stars' mass against their age</answer>
+    <answer correct="true">Stars' luminosity vs. temperature</answer>
+    <explanation lang="en">On an H-R diagram most stars lie on the main sequence, with giants above and white dwarfs below. It is key to how stars evolve.</explanation>
+  </question>
+  <question id="sci_astronomy_150" level="4">
+    <prompt lang="en">Where is the Solar System located in the Milky Way?</prompt>
+    <answer correct="false">Right at the galaxy's center</answer>
+    <answer correct="true">About halfway out, in an arm</answer>
+    <answer correct="false">At the very outer edge of the disk</answer>
+    <answer correct="false">In the halo, far above the disk</answer>
+    <explanation lang="en">The Sun lies about 26,000 light-years from the center, in a minor spiral arm called the Orion Arm, near the disk's midplane.</explanation>
+  </question>
+  <question id="sci_astronomy_151" level="4">
+    <prompt lang="en">What did Edwin Hubble show in the 1920s using Cepheid stars in Andromeda?</prompt>
+    <answer correct="true">Andromeda is a separate galaxy</answer>
+    <answer correct="false">Andromeda is a gas cloud nearby</answer>
+    <answer correct="false">The Sun is at the galaxy's center</answer>
+    <answer correct="false">Andromeda is moving away</answer>
+    <explanation lang="en">Cepheids put Andromeda far outside the Milky Way, proving that "spiral nebulae" are galaxies of their own and the universe is vast.</explanation>
+  </question>
+  <question id="sci_astronomy_152" level="4">
+    <prompt lang="en">About how massive is Sagittarius A*, the black hole at the Milky Way's center?</prompt>
+    <answer correct="false">About 10 Suns</answer>
+    <answer correct="false">About 4,000 Suns</answer>
+    <answer correct="true">About 4 million Suns</answer>
+    <answer correct="false">About 4 billion Suns</answer>
+    <explanation lang="en">Stars orbiting it at enormous speeds reveal a mass of about 4 million Suns. This work won the 2020 Nobel Prize in Physics.</explanation>
+  </question>
+  <question id="sci_astronomy_153" level="4">
+    <prompt lang="en">Unlike most galaxies, the Andromeda Galaxy's light is blueshifted. What does that mean?</prompt>
+    <answer correct="false">It is made of young blue stars</answer>
+    <answer correct="false">It is shrinking in size</answer>
+    <answer correct="false">It is older than the Milky Way</answer>
+    <answer correct="true">It is moving toward the Milky Way</answer>
+    <explanation lang="en">Andromeda approaches the Milky Way at about 110 km/s. The two galaxies may merge billions of years from now.</explanation>
+  </question>
+  <question id="sci_astronomy_154" level="4">
+    <prompt lang="en">What did Vera Rubin find by measuring how fast stars orbit in spiral galaxies?</prompt>
+    <answer correct="true">Outer stars orbit too fast</answer>
+    <answer correct="false">Galaxies do not rotate at all</answer>
+    <answer correct="false">Inner stars orbit backward</answer>
+    <answer correct="false">Outer stars barely move at all</answer>
+    <explanation lang="en">Stars far from the center orbit as fast as inner ones, so much unseen mass must be there. This became key evidence for dark matter.</explanation>
+  </question>
+  <question id="sci_astronomy_155" level="4">
+    <prompt lang="en">What did observations of distant supernovae reveal in 1998?</prompt>
+    <answer correct="true">The expansion is speeding up</answer>
+    <answer correct="false">The universe is slowly shrinking</answer>
+    <answer correct="false">The expansion has nearly stopped</answer>
+    <answer correct="false">Galaxies are all moving toward us</answer>
+    <explanation lang="en">Far supernovae looked dimmer than expected, so the expansion is accelerating. The unknown cause is called dark energy.</explanation>
+  </question>
+  <question id="sci_astronomy_156" level="4">
+    <prompt lang="en">Where is the center of the universe's expansion?</prompt>
+    <answer correct="false">At the Milky Way</answer>
+    <answer correct="false">Where the Big Bang exploded in space</answer>
+    <answer correct="false">At the center of the Virgo Cluster</answer>
+    <answer correct="true">There is no center</answer>
+    <explanation lang="en">Space itself expands everywhere at once, like dots on an inflating balloon. From every galaxy, the others seem to move away.</explanation>
+  </question>
+  <question id="sci_astronomy_157" level="4">
+    <prompt lang="en">How does the radial-velocity method detect exoplanets?</prompt>
+    <answer correct="false">It sees the planet block starlight</answer>
+    <answer correct="false">It takes direct photos of the planet</answer>
+    <answer correct="false">It tracks the motion of the planet's moons</answer>
+    <answer correct="true">It detects the star's Doppler wobble</answer>
+    <explanation lang="en">A planet's pull makes its star move in a small orbit. The star's light shifts toward blue, then red, in time with the planet's orbit.</explanation>
+  </question>
+  <question id="sci_astronomy_158" level="4">
+    <prompt lang="en">Why was the 1995 discovery of 51 Pegasi b a milestone?</prompt>
+    <answer correct="false">The first one found by Hubble</answer>
+    <answer correct="true">The first around a Sun-like star</answer>
+    <answer correct="false">The first planet like Earth</answer>
+    <answer correct="false">The first with signs of life</answer>
+    <explanation lang="en">Mayor and Queloz found a giant planet orbiting its star in just 4 days, a "hot Jupiter". They shared the 2019 Nobel Prize in Physics.</explanation>
+  </question>
+  <question id="sci_astronomy_159" level="4">
+    <prompt lang="en">Where does the James Webb Space Telescope operate?</prompt>
+    <answer correct="false">In low Earth orbit, like Hubble</answer>
+    <answer correct="false">On the surface of the Moon's far side</answer>
+    <answer correct="true">About 1.5 million km from Earth</answer>
+    <answer correct="false">In a high orbit around Mars</answer>
+    <explanation lang="en">Webb circles the Sun-Earth L2 point, about four times farther than the Moon, where it stays in line with Earth.</explanation>
+  </question>
+  <question id="sci_astronomy_160" level="4">
+    <prompt lang="en">What did the Cassini probe see shooting from the south pole of Saturn's moon Enceladus?</prompt>
+    <answer correct="false">Fountains of hot lava</answer>
+    <answer correct="true">Jets of water and ice</answer>
+    <answer correct="false">Bright bursts of radio waves</answer>
+    <answer correct="false">Rising clouds of methane</answer>
+    <explanation lang="en">Geysers from cracks near the south pole spray water from an ocean under the ice. Cassini flew through the plumes and sampled them.</explanation>
+  </question>
+  <question id="sci_astronomy_161" level="5">
+    <prompt lang="en">Above about what mass can a white dwarf no longer hold itself up (the Chandrasekhar limit)?</prompt>
+    <answer correct="false">About 0.5 solar masses</answer>
+    <answer correct="false">About 3 solar masses</answer>
+    <answer correct="false">About 10 solar masses</answer>
+    <answer correct="true">About 1.4 solar masses</answer>
+    <explanation lang="en">Electron degeneracy pressure cannot support more than about 1.4 solar masses. Beyond that the star collapses or explodes.</explanation>
+  </question>
+  <question id="sci_astronomy_162" level="5">
+    <prompt lang="en">Why are Type Ia supernovae useful for measuring distances to far galaxies?</prompt>
+    <answer correct="false">They only happen in nearby galaxies</answer>
+    <answer correct="false">They always appear in pairs</answer>
+    <answer correct="true">Their peak brightness is nearly the same</answer>
+    <answer correct="false">They leave pulsars we can time</answer>
+    <explanation lang="en">White dwarfs explode at a similar mass, so the peak luminosity is known. Comparing it with how bright they look gives the distance.</explanation>
+  </question>
+  <question id="sci_astronomy_163" level="5">
+    <prompt lang="en">What did Henrietta Swan Leavitt discover about Cepheid variable stars in 1912?</prompt>
+    <answer correct="false">They all lie inside our own galaxy</answer>
+    <answer correct="true">Brighter ones pulse more slowly</answer>
+    <answer correct="false">Each is really a pair of stars</answer>
+    <answer correct="false">Each pulses faster as it ages</answer>
+    <explanation lang="en">Leavitt found that a Cepheid's pulsation period reveals its true luminosity. That made Cepheids standard candles for measuring distances.</explanation>
+  </question>
+  <question id="sci_astronomy_164" level="5">
+    <prompt lang="en">A star's absolute magnitude is how bright it would look from what distance?</prompt>
+    <answer correct="false">1 light-year</answer>
+    <answer correct="false">1 astronomical unit</answer>
+    <answer correct="false">100 light-years</answer>
+    <answer correct="true">10 parsecs</answer>
+    <explanation lang="en">Absolute magnitude is the apparent magnitude a star would have at 10 parsecs, so it compares true luminosities. The Sun's is about 4.8.</explanation>
+  </question>
+  <question id="sci_astronomy_165" level="5">
+    <prompt lang="en">A star's spectrum peaks at half the wavelength of the Sun's peak. How hot is its surface?</prompt>
+    <answer correct="true">About twice the Sun's</answer>
+    <answer correct="false">About four times the Sun's</answer>
+    <answer correct="false">About half the Sun's</answer>
+    <answer correct="false">About 16 times the Sun's</answer>
+    <explanation lang="en">Wien's law: the peak wavelength is inversely proportional to temperature. Half the wavelength means about twice the Sun's 5,800 K.</explanation>
+  </question>
+  <question id="sci_astronomy_166" level="5">
+    <prompt lang="en">In cosmology, what mainly causes the large redshifts of very distant galaxies?</prompt>
+    <answer correct="false">Their motion through space away from us</answer>
+    <answer correct="true">Space stretching as the light travels</answer>
+    <answer correct="false">Dust in our galaxy reddening them</answer>
+    <answer correct="false">The gravity of our own galaxy</answer>
+    <explanation lang="en">The expansion of space stretches light's wavelength during its long trip. This cosmological redshift is not a Doppler shift from motion.</explanation>
+  </question>
+  <question id="sci_astronomy_167" level="5">
+    <prompt lang="en">Radio astronomers map hydrogen gas across the Milky Way using light of which wavelength?</prompt>
+    <answer correct="false">About 500 nm</answer>
+    <answer correct="true">About 21 cm</answer>
+    <answer correct="false">About 1 mm</answer>
+    <answer correct="false">About 2 m</answer>
+    <explanation lang="en">Neutral hydrogen atoms emit at 21 cm when the electron's spin flips. These radio waves pass through dust and trace the spiral arms.</explanation>
+  </question>
+  <question id="sci_astronomy_168" level="5">
+    <prompt lang="en">Why does fusion in a massive star's core stop at iron?</prompt>
+    <answer correct="false">Iron is too rare to fuse</answer>
+    <answer correct="false">The core cools down too much</answer>
+    <answer correct="false">Iron atoms carry no charge</answer>
+    <answer correct="true">Fusing iron absorbs energy</answer>
+    <explanation lang="en">Iron has some of the most tightly bound nuclei. Fusing it takes energy instead of releasing it, so the core loses support and collapses.</explanation>
+  </question>
+  <question id="sci_astronomy_169" level="5">
+    <prompt lang="en">What did the 2017 neutron-star merger GW170817 show about elements like gold?</prompt>
+    <answer correct="false">They come only from the Big Bang</answer>
+    <answer correct="false">They form in the Sun's core</answer>
+    <answer correct="true">Such mergers make many of them</answer>
+    <answer correct="false">They form only in comets</answer>
+    <explanation lang="en">Light from the kilonova after the merger showed fresh heavy elements made by rapid neutron capture. Such mergers forge much of the gold.</explanation>
+  </question>
+  <question id="sci_astronomy_170" level="5">
+    <prompt lang="en">Who discovered the first pulsar in 1967, as a graduate student?</prompt>
+    <answer correct="false">Vera Rubin</answer>
+    <answer correct="false">Henrietta Leavitt</answer>
+    <answer correct="false">Cecilia Payne</answer>
+    <answer correct="true">Jocelyn Bell Burnell</answer>
+    <explanation lang="en">Jocelyn Bell Burnell spotted regular radio pulses in her data. Her supervisor shared the 1974 Nobel Prize for it; she was left out.</explanation>
+  </question>
+  <question id="sci_astronomy_171" level="5">
+    <prompt lang="en">What did Cecilia Payne show about the stars in her 1925 thesis?</prompt>
+    <answer correct="false">They are made mostly of iron</answer>
+    <answer correct="false">They shine by burning gases</answer>
+    <answer correct="false">Most of them are binary pairs</answer>
+    <answer correct="true">Mostly hydrogen and helium</answer>
+    <explanation lang="en">Payne used spectra and atomic physics to show that stars are mostly hydrogen and helium, unlike Earth. At first experts rejected it.</explanation>
+  </question>
+  <question id="sci_astronomy_172" level="5">
+    <prompt lang="en">In 1933 Fritz Zwicky saw galaxies in the Coma Cluster moving too fast. What did he propose?</prompt>
+    <answer correct="true">Unseen mass holds the cluster together</answer>
+    <answer correct="false">The cluster is flying apart</answer>
+    <answer correct="false">The galaxies are very young</answer>
+    <answer correct="false">Light slows down near clusters</answer>
+    <explanation lang="en">Zwicky found the visible galaxies had far too little mass to bind the cluster and called the missing mass dunkle Materie, dark matter.</explanation>
+  </question>
+  <question id="sci_astronomy_173" level="5">
+    <prompt lang="en">Why is the Bullet Cluster seen as strong evidence for dark matter?</prompt>
+    <answer correct="true">Lensing mass is offset from the gas</answer>
+    <answer correct="false">It contains no stars at all</answer>
+    <answer correct="false">Its galaxies all orbit backward</answer>
+    <answer correct="false">It gives off no X-rays at all</answer>
+    <explanation lang="en">Two clusters collided. Their hot gas, most of the normal matter, slowed down, but lensing shows most of the mass moved on with the galaxies.</explanation>
+  </question>
+  <question id="sci_astronomy_174" level="5">
+    <prompt lang="en">In today's standard cosmology, about what share of the universe's energy is ordinary matter?</prompt>
+    <answer correct="false">About 27%</answer>
+    <answer correct="false">About 68%</answer>
+    <answer correct="true">About 5%</answer>
+    <answer correct="false">About 50%</answer>
+    <explanation lang="en">Ordinary matter is about 5%, dark matter about 27% and dark energy about 68% of the universe's total energy content.</explanation>
+  </question>
+  <question id="sci_astronomy_175" level="5">
+    <prompt lang="en">Why is the observable universe about 46 billion light-years in radius, not 13.8?</prompt>
+    <answer correct="false">Light moved faster in the early universe</answer>
+    <answer correct="false">We see light that looped around</answer>
+    <answer correct="true">Space stretched as the light traveled</answer>
+    <answer correct="false">Telescopes add the distance twice</answer>
+    <explanation lang="en">That light left its sources 13.8 billion years ago, but space kept expanding, so those regions are now about 46 billion light-years away.</explanation>
+  </question>
+  <question id="sci_astronomy_176" level="5">
+    <prompt lang="en">What is the "Hubble tension"?</prompt>
+    <answer correct="true">Two ways of measuring H₀ disagree</answer>
+    <answer correct="false">A flaw in the Hubble telescope's mirror</answer>
+    <answer correct="false">Stress in galaxies from rotation</answer>
+    <answer correct="false">The Hubble telescope's slow orbit decay</answer>
+    <explanation lang="en">Early-universe data give an expansion rate near 67 km/s/Mpc; nearby Cepheids and supernovae give about 73. The cause is still debated.</explanation>
+  </question>
+  <question id="sci_astronomy_177" level="5">
+    <prompt lang="en">Who proposed in 1931 that the universe began from a "primeval atom"?</prompt>
+    <answer correct="false">Albert Einstein</answer>
+    <answer correct="false">Arthur Eddington</answer>
+    <answer correct="true">Georges Lemaître</answer>
+    <answer correct="false">Fred Hoyle</answer>
+    <explanation lang="en">Belgian priest and physicist Georges Lemaître derived an expanding universe in 1927 and proposed the primeval atom in 1931.</explanation>
+  </question>
+  <question id="sci_astronomy_178" level="5">
+    <prompt lang="en">Who coined the name "Big Bang" on BBC radio in 1949, while favoring a rival theory?</prompt>
+    <answer correct="false">Georges Lemaître</answer>
+    <answer correct="false">Edwin Hubble</answer>
+    <answer correct="false">George Gamow</answer>
+    <answer correct="true">Fred Hoyle</answer>
+    <explanation lang="en">Fred Hoyle backed the steady-state theory of an unchanging universe. His term "Big Bang" stuck to the very model he opposed.</explanation>
+  </question>
+  <question id="sci_astronomy_179" level="5">
+    <prompt lang="en">About what fraction of ordinary matter's mass did the Big Bang turn into helium?</prompt>
+    <answer correct="false">About 1%</answer>
+    <answer correct="true">About 25%</answer>
+    <answer correct="false">About 75%</answer>
+    <answer correct="false">About 50%</answer>
+    <explanation lang="en">Big Bang nucleosynthesis predicts about 25% helium by mass, the rest mostly hydrogen. The amount observed matches this well.</explanation>
+  </question>
+  <question id="sci_astronomy_180" level="5">
+    <prompt lang="en">Olbers' paradox asks why the night sky is dark if stars fill space. What mainly resolves it?</prompt>
+    <answer correct="false">Interstellar dust absorbs it all</answer>
+    <answer correct="false">Stars are spread too thinly</answer>
+    <answer correct="false">Most stars are too small</answer>
+    <answer correct="true">The universe has existed for a finite time</answer>
+    <explanation lang="en">Light from very distant stars has not had time to reach us in 13.8 billion years, and expansion also dims and redshifts far light.</explanation>
+  </question>
+  <question id="sci_astronomy_181" level="5">
+    <prompt lang="en">Which puzzle does cosmic inflation mainly solve?</prompt>
+    <answer correct="false">Why galaxy rotation curves are flat</answer>
+    <answer correct="false">Why the expansion speeds up today</answer>
+    <answer correct="true">Why widely separated regions look alike</answer>
+    <answer correct="false">Why heavy elements exist</answer>
+    <explanation lang="en">A tiny instant of exponential growth stretched one small, well-mixed region into all we see, explaining why it is so uniform and flat.</explanation>
+  </question>
+  <question id="sci_astronomy_182" level="5">
+    <prompt lang="en">A planet's transit dims its star by 1%. About how does the planet's radius compare?</prompt>
+    <answer correct="false">About 1% of it</answer>
+    <answer correct="true">About 10% of it</answer>
+    <answer correct="false">About 50% of it</answer>
+    <answer correct="false">About 0.1% of it</answer>
+    <explanation lang="en">Transit depth equals the ratio of disk areas, (Rp/Rs)². A depth of 0.01 gives Rp/Rs = 0.1, roughly like Jupiter crossing the Sun.</explanation>
+  </question>
+  <question id="sci_astronomy_183" level="5">
+    <prompt lang="en">What do radial-velocity data alone give about an exoplanet?</prompt>
+    <answer correct="true">A lower limit on its mass</answer>
+    <answer correct="false">Its radius</answer>
+    <answer correct="false">Its exact mass</answer>
+    <answer correct="false">Its surface temperature</answer>
+    <explanation lang="en">The method sees only the star's motion along our line of sight, so it gives M sin i, a lower limit, unless the orbit's tilt is known.</explanation>
+  </question>
+  <question id="sci_astronomy_184" level="5">
+    <prompt lang="en">Averaged over time, which planet is closest to Earth?</prompt>
+    <answer correct="true">Mercury</answer>
+    <answer correct="false">Venus</answer>
+    <answer correct="false">Mars</answer>
+    <answer correct="false">Jupiter</answer>
+    <explanation lang="en">Venus sometimes comes closest but spends long stretches on the far side of the Sun. Mercury's small orbit keeps it nearer on average.</explanation>
+  </question>
+  <question id="sci_astronomy_185" level="5">
+    <prompt lang="en">Lasers bounced off mirrors left by Apollo show the Moon moving away. About how fast?</prompt>
+    <answer correct="false">About 3.8 mm a year</answer>
+    <answer correct="true">About 3.8 cm a year</answer>
+    <answer correct="false">About 3.8 m a year</answer>
+    <answer correct="false">About 38 cm a year</answer>
+    <explanation lang="en">Tides transfer Earth's spin to the Moon's orbit, so the Moon recedes about 3.8 cm a year while Earth's day slowly lengthens.</explanation>
+  </question>
+  <question id="sci_astronomy_186" level="5">
+    <prompt lang="en">What is the long-term fate of Mars's moon Phobos?</prompt>
+    <answer correct="false">It will drift away into deep space</answer>
+    <answer correct="false">It will merge with Deimos</answer>
+    <answer correct="true">It will spiral inward and break apart</answer>
+    <answer correct="false">It will stay in its orbit forever</answer>
+    <explanation lang="en">Phobos orbits faster than Mars spins, so tides drag it inward about 2 m per century. In tens of millions of years it will break up or crash.</explanation>
+  </question>
+  <question id="sci_astronomy_187" level="5">
+    <prompt lang="en">How does the Sun's rotation differ from that of a solid ball?</prompt>
+    <answer correct="false">It does not rotate at all</answer>
+    <answer correct="false">Its poles spin the fastest</answer>
+    <answer correct="true">The equator spins faster</answer>
+    <answer correct="false">It spins backward at the poles</answer>
+    <explanation lang="en">The Sun is made of gas, so it rotates differentially: about 25 days at the equator and more than 30 days near the poles.</explanation>
+  </question>
+  <question id="sci_astronomy_188" level="5">
+    <prompt lang="en">Early detectors caught only about a third of the expected solar neutrinos. What explained this?</prompt>
+    <answer correct="false">The Sun's core is cooling</answer>
+    <answer correct="true">Neutrinos change type on the way here</answer>
+    <answer correct="false">The detectors were faulty</answer>
+    <answer correct="false">Earth's magnetic field blocks them</answer>
+    <explanation lang="en">Neutrinos switch among three types. The SNO detector counted all of them and confirmed this in the early 2000s, earning a 2015 Nobel.</explanation>
+  </question>
+  <question id="sci_astronomy_189" level="5">
+    <prompt lang="en">Where has water ice been found on Mercury, despite its closeness to the Sun?</prompt>
+    <answer correct="false">Across its sunlit equator plains</answer>
+    <answer correct="false">Under its thick cloud layer</answer>
+    <answer correct="true">In shadowed polar craters</answer>
+    <answer correct="false">Deep inside its molten core</answer>
+    <explanation lang="en">Mercury's axis is barely tilted, so some crater floors near its poles never see sunlight. MESSENGER confirmed water ice there in 2012.</explanation>
+  </question>
+  <question id="sci_astronomy_190" level="5">
+    <prompt lang="en">Where are Jupiter's Trojan asteroids found?</prompt>
+    <answer correct="false">Inside Jupiter's faint rings</answer>
+    <answer correct="false">Midway between Jupiter and Saturn</answer>
+    <answer correct="false">Among Jupiter's outer moons</answer>
+    <answer correct="true">At Jupiter's L4 and L5 Lagrange points</answer>
+    <explanation lang="en">They share Jupiter's orbit around two stable Lagrange points, 60° ahead of and behind the planet. NASA's Lucy probe is headed there.</explanation>
+  </question>
+  <question id="sci_astronomy_191" level="5">
+    <prompt lang="en">The Perseid meteors each August come from the debris of which comet?</prompt>
+    <answer correct="false">Halley's Comet</answer>
+    <answer correct="false">Hale-Bopp</answer>
+    <answer correct="false">Shoemaker-Levy 9</answer>
+    <answer correct="true">Swift-Tuttle</answer>
+    <explanation lang="en">Comet 109P/Swift-Tuttle orbits the Sun about every 133 years. Earth crosses its dust trail around August 12 each year.</explanation>
+  </question>
+  <question id="sci_astronomy_192" level="5">
+    <prompt lang="en">What does adaptive optics do on a ground-based telescope?</prompt>
+    <answer correct="false">Changes the mirror for each color</answer>
+    <answer correct="true">Undoes air blurring in real time</answer>
+    <answer correct="false">Blocks the light of the Moon</answer>
+    <answer correct="false">Tracks stars as Earth turns</answer>
+    <explanation lang="en">A deformable mirror changes shape hundreds of times a second, guided by a bright star or a laser spot, to cancel atmospheric turbulence.</explanation>
+  </question>
+  <question id="sci_astronomy_193" level="5">
+    <prompt lang="en">How did the Event Horizon Telescope get sharp enough to image a black hole's shadow?</prompt>
+    <answer correct="true">Radio dishes linked across Earth</answer>
+    <answer correct="false">A giant mirror flown into space</answer>
+    <answer correct="false">Using the Sun's gravity as a lens</answer>
+    <answer correct="false">X-ray cameras on a satellite</answer>
+    <explanation lang="en">Linking dishes on several continents by interferometry made a virtual telescope about as wide as Earth. It imaged M87* in 2019.</explanation>
+  </question>
+  <question id="sci_astronomy_194" level="5">
+    <prompt lang="en">Why does the James Webb telescope need a huge sunshield?</prompt>
+    <answer correct="false">To protect it from meteoroids</answer>
+    <answer correct="true">To keep it cold for infrared</answer>
+    <answer correct="false">To reflect sunlight onto its panels</answer>
+    <answer correct="false">To hide it from Earth's radar</answer>
+    <explanation lang="en">Warm parts glow in infrared and would drown faint signals. The five-layer shield keeps the telescope below about 50 K, near -223 °C.</explanation>
+  </question>
+  <question id="sci_astronomy_195" level="5">
+    <prompt lang="en">What was ESA's Gaia mission mainly built to do?</prompt>
+    <answer correct="true">Map over a billion stars in 3D</answer>
+    <answer correct="false">Land a probe on a comet's nucleus</answer>
+    <answer correct="false">Search for signs of life on Mars</answer>
+    <answer correct="false">Photograph the Sun's outer corona</answer>
+    <explanation lang="en">From 2013 to 2025 Gaia measured positions, motions and parallax distances of over a billion stars: the best map of the Milky Way.</explanation>
+  </question>
+  <question id="sci_astronomy_196" level="5">
+    <prompt lang="en">What are right ascension and declination?</prompt>
+    <answer correct="false">Two measures of a star's brightness</answer>
+    <answer correct="true">The sky's longitude and latitude</answer>
+    <answer correct="false">Two classes of stellar spectra</answer>
+    <answer correct="false">Two stages late in a star's life</answer>
+    <explanation lang="en">They locate objects on the sky. Declination is degrees north or south of the celestial equator; right ascension runs east along it.</explanation>
+  </question>
+  <question id="sci_astronomy_197" level="5">
+    <prompt lang="en">What powers a quasar?</prompt>
+    <answer correct="false">A giant cluster of very young hot stars</answer>
+    <answer correct="false">Two whole galaxies colliding head-on</answer>
+    <answer correct="true">Matter falling into a giant black hole</answer>
+    <answer correct="false">A long chain of supernova explosions</answer>
+    <explanation lang="en">A quasar is a galaxy core where gas spirals into a black hole of millions to billions of Suns, heating up and outshining the whole galaxy.</explanation>
+  </question>
+  <question id="sci_astronomy_198" level="5">
+    <prompt lang="en">What causes the Kirkwood gaps in the asteroid belt?</prompt>
+    <answer correct="false">Old collisions with big comets</answer>
+    <answer correct="false">The steady push of sunlight</answer>
+    <answer correct="true">Resonances with Jupiter</answer>
+    <answer correct="false">Mars's moons sweeping them clear</answer>
+    <explanation lang="en">Where an asteroid would orbit in a simple ratio to Jupiter's period, such as 3 orbits to Jupiter's 1, repeated tugs clear the zone.</explanation>
+  </question>
+  <question id="sci_astronomy_199" level="5">
+    <prompt lang="en">Most of Saturn's main rings lie within its Roche limit. What does that mean?</prompt>
+    <answer correct="false">Ice there would melt quickly</answer>
+    <answer correct="false">Sunlight cannot reach that zone</answer>
+    <answer correct="false">Gravity is weakest in that zone</answer>
+    <answer correct="true">Tides there would tear a moon apart</answer>
+    <explanation lang="en">Inside the Roche limit, Saturn's tidal pull beats the self-gravity that holds a moon together, so ring particles cannot clump into a moon.</explanation>
+  </question>
+  <question id="sci_astronomy_200" level="5">
+    <prompt lang="en">What fills the lakes and seas of Saturn's moon Titan?</prompt>
+    <answer correct="false">Salty liquid water</answer>
+    <answer correct="false">Molten sulfur rock</answer>
+    <answer correct="false">Liquid carbon dioxide</answer>
+    <answer correct="true">Liquid methane and ethane</answer>
+    <explanation lang="en">At about -179 °C, methane and ethane are liquid on Titan. Besides Earth, it is the only known world with stable liquids on its surface.</explanation>
+  </question>
+</question-bank>

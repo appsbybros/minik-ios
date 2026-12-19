@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_html_001" level="1">
+    <prompt lang="en">What does HTML stand for?</prompt>
+    <answer correct="false">HyperText Machine Language</answer>
+    <answer correct="true">HyperText Markup Language</answer>
+    <answer correct="false">High Tech Modern Language</answer>
+    <answer correct="false">Hyperlink Text Management Language</answer>
+    <explanation lang="en">HTML stands for HyperText Markup Language, the markup language for building web pages that link to each other (hypertext).</explanation>
+  </question>
+  <question id="prog_html_002" level="1">
+    <prompt lang="en">What kind of language is HTML?</prompt>
+    <answer correct="false">A programming language</answer>
+    <answer correct="true">A markup language</answer>
+    <answer correct="false">A styling language</answer>
+    <answer correct="false">A database query language</answer>
+    <explanation lang="en">HTML describes the structure and meaning of content with tags. It has no variables or loops like a programming language.</explanation>
+  </question>
+  <question id="prog_html_003" level="1">
+    <prompt lang="en">Which language is normally used to set colors and fonts for an HTML page?</prompt>
+    <answer correct="false">SQL</answer>
+    <answer correct="false">Python</answer>
+    <answer correct="true">CSS</answer>
+    <answer correct="false">XML</answer>
+    <explanation lang="en">HTML sets the structure, CSS sets the look, and JavaScript adds behavior.</explanation>
+  </question>
+  <question id="prog_html_004" level="1">
+    <prompt lang="en">What is the first line of a modern HTML document?</prompt>
+    <answer correct="false">&lt;html5&gt;</answer>
+    <answer correct="true">&lt;!DOCTYPE html&gt;</answer>
+    <answer correct="false">&lt;?xml version="1.0"?&gt;</answer>
+    <answer correct="false">&lt;!DOCTYPE HTML5&gt;</answer>
+    <explanation lang="en">&lt;!DOCTYPE html&gt; tells the browser to render the page in standards mode. It has no version number.</explanation>
+  </question>
+  <question id="prog_html_005" level="1">
+    <prompt lang="en">Which element wraps the whole HTML document?</prompt>
+    <answer correct="true">&lt;html&gt;</answer>
+    <answer correct="false">&lt;body&gt;</answer>
+    <answer correct="false">&lt;head&gt;</answer>
+    <answer correct="false">&lt;document&gt;</answer>
+    <explanation lang="en">&lt;html&gt; is the root element, and it contains a &lt;head&gt; followed by a &lt;body&gt;.</explanation>
+  </question>
+  <question id="prog_html_006" level="1">
+    <prompt lang="en">Which element holds the content shown on the page?</prompt>
+    <answer correct="false">&lt;head&gt;</answer>
+    <answer correct="false">&lt;meta&gt;</answer>
+    <answer correct="true">&lt;body&gt;</answer>
+    <answer correct="false">&lt;title&gt;</answer>
+    <explanation lang="en">Everything visitors see, such as text, images and forms, goes inside &lt;body&gt;.</explanation>
+  </question>
+  <question id="prog_html_007" level="1">
+    <prompt lang="en">What does the &lt;head&gt; section mostly contain?</prompt>
+    <answer correct="false">The page's top banner</answer>
+    <answer correct="false">The main text of the page</answer>
+    <answer correct="false">The links at the bottom</answer>
+    <answer correct="true">Information about the page</answer>
+    <explanation lang="en">&lt;head&gt; holds metadata: the page title, the encoding, links to CSS files and more. Most of it is not shown on the page.</explanation>
+  </question>
+  <question id="prog_html_008" level="1">
+    <prompt lang="en">Where does the text of &lt;title&gt; appear?</prompt>
+    <answer correct="true">In the browser tab</answer>
+    <answer correct="false">As a big heading on the page</answer>
+    <answer correct="false">At the bottom of the page</answer>
+    <answer correct="false">Only in the page source</answer>
+    <explanation lang="en">The &lt;title&gt; text shows in the tab, the history and bookmarks. A heading on the page itself uses &lt;h1&gt;.</explanation>
+  </question>
+  <question id="prog_html_009" level="1">
+    <prompt lang="en">Which tag makes the top-level, most important heading?</prompt>
+    <answer correct="false">&lt;h6&gt;</answer>
+    <answer correct="true">&lt;h1&gt;</answer>
+    <answer correct="false">&lt;head&gt;</answer>
+    <answer correct="false">&lt;heading&gt;</answer>
+    <explanation lang="en">&lt;h1&gt; is the main heading of the page. &lt;head&gt; is a different part of the document that is not shown.</explanation>
+  </question>
+  <question id="prog_html_010" level="1">
+    <prompt lang="en">How many heading levels does HTML have?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">5</answer>
+    <answer correct="true">6</answer>
+    <answer correct="false">10</answer>
+    <explanation lang="en">There are six levels, from &lt;h1&gt; (most important) to &lt;h6&gt;. HTML has no &lt;h7&gt; tag.</explanation>
+  </question>
+  <question id="prog_html_011" level="1">
+    <prompt lang="en">Which tag makes a paragraph?</prompt>
+    <answer correct="false">&lt;para&gt;</answer>
+    <answer correct="false">&lt;text&gt;</answer>
+    <answer correct="true">&lt;p&gt;</answer>
+    <answer correct="false">&lt;pg&gt;</answer>
+    <explanation lang="en">&lt;p&gt; marks a paragraph. By default the browser adds space above and below it.</explanation>
+  </question>
+  <question id="prog_html_012" level="1">
+    <prompt lang="en">Which tag makes a clickable link to another page?</prompt>
+    <answer correct="false">&lt;link&gt;</answer>
+    <answer correct="false">&lt;href&gt;</answer>
+    <answer correct="false">&lt;url&gt;</answer>
+    <answer correct="true">&lt;a&gt;</answer>
+    <explanation lang="en">&lt;a&gt; (anchor) creates a link. &lt;link&gt; sits in &lt;head&gt;, connects resources such as CSS files and is not shown.</explanation>
+  </question>
+  <question id="prog_html_013" level="1">
+    <prompt lang="en">Which attribute sets where a link goes?</prompt>
+    <answer correct="false">src</answer>
+    <answer correct="true">href</answer>
+    <answer correct="false">to</answer>
+    <answer correct="false">link</answer>
+    <explanation lang="en">&lt;a href="https://example.com"&gt; goes to the address in href. The src attribute is for embedded files such as images.</explanation>
+  </question>
+  <question id="prog_html_014" level="1">
+    <prompt lang="en">Which tag shows an image?</prompt>
+    <answer correct="false">&lt;image&gt;</answer>
+    <answer correct="false">&lt;pic&gt;</answer>
+    <answer correct="false">&lt;src&gt;</answer>
+    <answer correct="true">&lt;img&gt;</answer>
+    <explanation lang="en">&lt;img src="cat.jpg" alt="A cat"&gt; shows an image. It is a void element with no closing tag.</explanation>
+  </question>
+  <question id="prog_html_015" level="1">
+    <prompt lang="en">Which &lt;img&gt; attribute gives the path of the image file?</prompt>
+    <answer correct="false">href</answer>
+    <answer correct="true">src</answer>
+    <answer correct="false">file</answer>
+    <answer correct="false">path</answer>
+    <explanation lang="en">src (short for source) holds the address of the image file, either full or relative to the page.</explanation>
+  </question>
+  <question id="prog_html_016" level="1">
+    <prompt lang="en">What is the alt attribute of &lt;img&gt; for?</prompt>
+    <answer correct="false">Setting the image's width and height</answer>
+    <answer correct="false">Adding a frame to the image</answer>
+    <answer correct="true">Text that describes the image</answer>
+    <answer correct="false">Making the image a link</answer>
+    <explanation lang="en">Screen readers read alt aloud, and it shows when the image fails to load. Search engines use it too.</explanation>
+  </question>
+  <question id="prog_html_017" level="1">
+    <prompt lang="en">How is a comment written in HTML?</prompt>
+    <answer correct="true">&lt;!-- note --&gt;</answer>
+    <answer correct="false">// note</answer>
+    <answer correct="false">/* note */</answer>
+    <answer correct="false"># note</answer>
+    <explanation lang="en">A comment goes between &lt;!-- and --&gt;. The browser does not show it, but it stays in the page source.</explanation>
+  </question>
+  <question id="prog_html_018" level="1">
+    <prompt lang="en">Which tag makes a bulleted list?</prompt>
+    <answer correct="false">&lt;ol&gt;</answer>
+    <answer correct="false">&lt;list&gt;</answer>
+    <answer correct="true">&lt;ul&gt;</answer>
+    <answer correct="false">&lt;dl&gt;</answer>
+    <explanation lang="en">&lt;ul&gt; (unordered list) is a list without numbers, where each item gets a bullet.</explanation>
+  </question>
+  <question id="prog_html_019" level="1">
+    <prompt lang="en">Which tag makes a numbered list?</prompt>
+    <answer correct="false">&lt;ul&gt;</answer>
+    <answer correct="true">&lt;ol&gt;</answer>
+    <answer correct="false">&lt;nl&gt;</answer>
+    <answer correct="false">&lt;num&gt;</answer>
+    <explanation lang="en">&lt;ol&gt; (ordered list) numbers its items in order: 1, 2, 3 and so on.</explanation>
+  </question>
+  <question id="prog_html_020" level="1">
+    <prompt lang="en">Which tag marks each item inside a &lt;ul&gt; or &lt;ol&gt;?</prompt>
+    <answer correct="false">&lt;item&gt;</answer>
+    <answer correct="true">&lt;li&gt;</answer>
+    <answer correct="false">&lt;i&gt;</answer>
+    <answer correct="false">&lt;lt&gt;</answer>
+    <explanation lang="en">Each list item goes inside &lt;li&gt; (list item), in both bulleted and numbered lists.</explanation>
+  </question>
+  <question id="prog_html_021" level="1">
+    <prompt lang="en">Which tag inserts a line break inside text?</prompt>
+    <answer correct="true">&lt;br&gt;</answer>
+    <answer correct="false">&lt;lb&gt;</answer>
+    <answer correct="false">&lt;break&gt;</answer>
+    <answer correct="false">&lt;nl&gt;</answer>
+    <explanation lang="en">&lt;br&gt; breaks the line where it stands, for example in an address or a poem. It has no closing tag.</explanation>
+  </question>
+  <question id="prog_html_022" level="1">
+    <prompt lang="en">Which tag makes a thematic break, shown as a horizontal line?</prompt>
+    <answer correct="false">&lt;line&gt;</answer>
+    <answer correct="false">&lt;br&gt;</answer>
+    <answer correct="true">&lt;hr&gt;</answer>
+    <answer correct="false">&lt;hl&gt;</answer>
+    <explanation lang="en">&lt;hr&gt; marks a change of topic in the text, and browsers draw it as a horizontal line.</explanation>
+  </question>
+  <question id="prog_html_023" level="1">
+    <prompt lang="en">Which tag marks text as very important (bold by default)?</prompt>
+    <answer correct="true">&lt;strong&gt;</answer>
+    <answer correct="false">&lt;bold&gt;</answer>
+    <answer correct="false">&lt;heavy&gt;</answer>
+    <answer correct="false">&lt;imp&gt;</answer>
+    <explanation lang="en">&lt;strong&gt; marks the content as important, not just bold-looking. HTML has no &lt;bold&gt; tag.</explanation>
+  </question>
+  <question id="prog_html_024" level="1">
+    <prompt lang="en">Which tag marks a word stressed as in speech (italic by default)?</prompt>
+    <answer correct="false">&lt;italic&gt;</answer>
+    <answer correct="false">&lt;it&gt;</answer>
+    <answer correct="false">&lt;emph&gt;</answer>
+    <answer correct="true">&lt;em&gt;</answer>
+    <explanation lang="en">&lt;em&gt; (emphasis) marks a word that is stressed, as in speech. HTML has no &lt;italic&gt; tag.</explanation>
+  </question>
+  <question id="prog_html_025" level="1">
+    <prompt lang="en">Which tag makes a row in a table?</prompt>
+    <answer correct="false">&lt;td&gt;</answer>
+    <answer correct="false">&lt;th&gt;</answer>
+    <answer correct="false">&lt;row&gt;</answer>
+    <answer correct="true">&lt;tr&gt;</answer>
+    <explanation lang="en">&lt;tr&gt; (table row) is one row, and the cells of that row go inside it.</explanation>
+  </question>
+  <question id="prog_html_026" level="1">
+    <prompt lang="en">Which tag makes an ordinary data cell in a table row?</prompt>
+    <answer correct="false">&lt;tc&gt;</answer>
+    <answer correct="false">&lt;cell&gt;</answer>
+    <answer correct="false">&lt;tr&gt;</answer>
+    <answer correct="true">&lt;td&gt;</answer>
+    <explanation lang="en">&lt;td&gt; (table data) is a data cell, and it goes inside a &lt;tr&gt;.</explanation>
+  </question>
+  <question id="prog_html_027" level="1">
+    <prompt lang="en">Which tag makes a clickable button?</prompt>
+    <answer correct="true">&lt;button&gt;</answer>
+    <answer correct="false">&lt;btn&gt;</answer>
+    <answer correct="false">&lt;click&gt;</answer>
+    <answer correct="false">&lt;press&gt;</answer>
+    <explanation lang="en">&lt;button&gt; creates a button that can be pressed with a mouse, a touch or the keyboard.</explanation>
+  </question>
+  <question id="prog_html_028" level="1">
+    <prompt lang="en">Which tag makes a text box for several lines of text?</prompt>
+    <answer correct="false">&lt;input type="lines"&gt;</answer>
+    <answer correct="false">&lt;text&gt;</answer>
+    <answer correct="false">&lt;multiline&gt;</answer>
+    <answer correct="true">&lt;textarea&gt;</answer>
+    <explanation lang="en">&lt;textarea&gt; lets users type long text with line breaks. &lt;input type="text"&gt; is a single line.</explanation>
+  </question>
+  <question id="prog_html_029" level="1">
+    <prompt lang="en">Which tag makes a drop-down list of choices?</prompt>
+    <answer correct="false">&lt;dropdown&gt;</answer>
+    <answer correct="false">&lt;option&gt;</answer>
+    <answer correct="false">&lt;list&gt;</answer>
+    <answer correct="true">&lt;select&gt;</answer>
+    <explanation lang="en">&lt;select&gt; contains &lt;option&gt; elements, and each of them is one choice in the list.</explanation>
+  </question>
+  <question id="prog_html_030" level="1">
+    <prompt lang="en">Which input type hides the characters as they are typed?</prompt>
+    <answer correct="true">password</answer>
+    <answer correct="false">hidden</answer>
+    <answer correct="false">secret</answer>
+    <answer correct="false">private</answer>
+    <explanation lang="en">&lt;input type="password"&gt; shows dots instead of the characters, so people nearby cannot read the password.</explanation>
+  </question>
+  <question id="prog_html_031" level="1">
+    <prompt lang="en">Which input type makes a box that can be ticked on and off?</prompt>
+    <answer correct="true">checkbox</answer>
+    <answer correct="false">check</answer>
+    <answer correct="false">tick</answer>
+    <answer correct="false">toggle</answer>
+    <explanation lang="en">&lt;input type="checkbox"&gt; lets each box be ticked or unticked on its own, apart from the others.</explanation>
+  </question>
+  <question id="prog_html_032" level="1">
+    <prompt lang="en">Which tag plays a video in the page?</prompt>
+    <answer correct="true">&lt;video&gt;</answer>
+    <answer correct="false">&lt;movie&gt;</answer>
+    <answer correct="false">&lt;media&gt;</answer>
+    <answer correct="false">&lt;mp4&gt;</answer>
+    <explanation lang="en">&lt;video src="clip.mp4"&gt; embeds a video in the page with no plug-in needed.</explanation>
+  </question>
+  <question id="prog_html_033" level="1">
+    <prompt lang="en">Which tag plays sound, such as music or a podcast?</prompt>
+    <answer correct="true">&lt;audio&gt;</answer>
+    <answer correct="false">&lt;sound&gt;</answer>
+    <answer correct="false">&lt;music&gt;</answer>
+    <answer correct="false">&lt;mp3&gt;</answer>
+    <explanation lang="en">&lt;audio src="song.mp3"&gt; embeds a sound file in the page, just as &lt;video&gt; embeds a video.</explanation>
+  </question>
+  <question id="prog_html_034" level="1">
+    <prompt lang="en">Which is the closing tag of a paragraph?</prompt>
+    <answer correct="false">&lt;p/&gt;</answer>
+    <answer correct="false">&lt;\p&gt;</answer>
+    <answer correct="false">&lt;!p&gt;</answer>
+    <answer correct="true">&lt;/p&gt;</answer>
+    <explanation lang="en">A closing tag is the opening tag with / before the name: &lt;p&gt; opens the paragraph and &lt;/p&gt; closes it.</explanation>
+  </question>
+  <question id="prog_html_035" level="1">
+    <prompt lang="en">Which characters wrap an HTML tag?</prompt>
+    <answer correct="false">( )</answer>
+    <answer correct="true">&lt; &gt;</answer>
+    <answer correct="false">[ ]</answer>
+    <answer correct="false">{ }</answer>
+    <explanation lang="en">Every tag is written between angle brackets, for example &lt;p&gt; or &lt;img&gt;.</explanation>
+  </question>
+  <question id="prog_html_036" level="1">
+    <prompt lang="en">Which attribute gives an element a name that must be unique in the page?</prompt>
+    <answer correct="false">class</answer>
+    <answer correct="false">name</answer>
+    <answer correct="true">id</answer>
+    <answer correct="false">key</answer>
+    <explanation lang="en">An id value appears only once in the page, so CSS, JavaScript and links can find that exact element.</explanation>
+  </question>
+  <question id="prog_html_037" level="1">
+    <prompt lang="en">Which attribute puts several elements in the same group for CSS?</prompt>
+    <answer correct="false">id</answer>
+    <answer correct="false">group</answer>
+    <answer correct="true">class</answer>
+    <answer correct="false">style</answer>
+    <explanation lang="en">A class can be shared by many elements, and a CSS selector such as .card styles all of them at once.</explanation>
+  </question>
+  <question id="prog_html_038" level="1">
+    <prompt lang="en">Which file extension do HTML pages usually have?</prompt>
+    <answer correct="false">.css</answer>
+    <answer correct="false">.js</answer>
+    <answer correct="true">.html</answer>
+    <answer correct="false">.txt</answer>
+    <explanation lang="en">HTML pages are usually saved as .html (sometimes .htm). A site's home page is usually index.html.</explanation>
+  </question>
+  <question id="prog_html_039" level="1">
+    <prompt lang="en">Which line nests tags correctly?</prompt>
+    <answer correct="false">&lt;p&gt;&lt;em&gt;Hi&lt;/p&gt;&lt;/em&gt;</answer>
+    <answer correct="false">&lt;em&gt;&lt;p&gt;Hi&lt;/em&gt;&lt;/p&gt;</answer>
+    <answer correct="false">&lt;p&gt;&lt;/em&gt;Hi&lt;em&gt;&lt;/p&gt;</answer>
+    <answer correct="true">&lt;p&gt;&lt;em&gt;Hi&lt;/em&gt;&lt;/p&gt;</answer>
+    <explanation lang="en">The last tag opened is the first one closed: &lt;em&gt; opens inside &lt;p&gt;, so it closes before &lt;/p&gt;.</explanation>
+  </question>
+  <question id="prog_html_040" level="1">
+    <prompt lang="en">Which tag is a generic container for grouping blocks of content?</prompt>
+    <answer correct="false">&lt;span&gt;</answer>
+    <answer correct="true">&lt;div&gt;</answer>
+    <answer correct="false">&lt;box&gt;</answer>
+    <answer correct="false">&lt;group&gt;</answer>
+    <explanation lang="en">&lt;div&gt; is a block container with no special meaning. When a meaningful element such as &lt;nav&gt; or &lt;article&gt; fits, use that.</explanation>
+  </question>
+  <question id="prog_html_041" level="2">
+    <prompt lang="en">Which character encoding should a new HTML page use?</prompt>
+    <answer correct="true">UTF-8</answer>
+    <answer correct="false">ASCII</answer>
+    <answer correct="false">ISO-8859-8</answer>
+    <answer correct="false">UTF-16</answer>
+    <explanation lang="en">The standard requires UTF-8, which covers every language, Hebrew included. Declare it with &lt;meta charset="utf-8"&gt;.</explanation>
+  </question>
+  <question id="prog_html_042" level="2">
+    <prompt lang="en">What is &lt;meta name="viewport" content="width=device-width"&gt; mainly for?</prompt>
+    <answer correct="false">Hiding the page from search engines</answer>
+    <answer correct="false">Setting the page's background color</answer>
+    <answer correct="true">Making the page fit phone screens</answer>
+    <answer correct="false">Loading the page faster</answer>
+    <explanation lang="en">Without it, phone browsers lay the page out at desktop width and shrink it. width=device-width matches the screen.</explanation>
+  </question>
+  <question id="prog_html_043" level="2">
+    <prompt lang="en">Which attribute on &lt;html&gt; tells browsers and screen readers the page's language?</prompt>
+    <answer correct="false">language</answer>
+    <answer correct="false">locale</answer>
+    <answer correct="true">lang</answer>
+    <answer correct="false">dir</answer>
+    <explanation lang="en">&lt;html lang="he"&gt; helps screen readers pick the right pronunciation and browsers pick fonts, translation and hyphenation.</explanation>
+  </question>
+  <question id="prog_html_044" level="2">
+    <prompt lang="en">Which attribute makes a Hebrew page flow from right to left?</prompt>
+    <answer correct="false">align="right"</answer>
+    <answer correct="true">dir="rtl"</answer>
+    <answer correct="false">lang="rtl"</answer>
+    <answer correct="false">flow="right"</answer>
+    <explanation lang="en">&lt;html dir="rtl" lang="he"&gt; sets right-to-left direction. lang only sets the language, not the direction.</explanation>
+  </question>
+  <question id="prog_html_045" level="2">
+    <prompt lang="en">What is &lt;meta name="description"&gt; mainly used for?</prompt>
+    <answer correct="false">Text shown at the top of the page</answer>
+    <answer correct="false">Alt text for every image</answer>
+    <answer correct="false">A comment left for other developers to read</answer>
+    <answer correct="true">A summary that search results may show</answer>
+    <explanation lang="en">Search engines often show this description under the title in results. It is not shown on the page itself.</explanation>
+  </question>
+  <question id="prog_html_046" level="2">
+    <prompt lang="en">Why should headings go in order, h1, then h2, then h3?</prompt>
+    <answer correct="false">Browsers reject pages that skip levels</answer>
+    <answer correct="false">It makes the page load faster</answer>
+    <answer correct="false">Only h1 to h3 can be styled</answer>
+    <answer correct="true">It gives a clear outline to users and search</answer>
+    <explanation lang="en">Screen reader users move around by headings, and search engines learn the page structure from them. Text size belongs in CSS.</explanation>
+  </question>
+  <question id="prog_html_047" level="2">
+    <prompt lang="en">Which attribute makes a link open in a new tab?</prompt>
+    <answer correct="false">new="tab"</answer>
+    <answer correct="false">rel="new"</answer>
+    <answer correct="false">href="_new"</answer>
+    <answer correct="true">target="_blank"</answer>
+    <explanation lang="en">target="_blank" opens the destination in a new tab, or a new window, depending on browser settings.</explanation>
+  </question>
+  <question id="prog_html_048" level="2">
+    <prompt lang="en">Which href opens the visitor's email app with a new message?</prompt>
+    <answer correct="false">email:noa@example.com</answer>
+    <answer correct="false">send:noa@example.com</answer>
+    <answer correct="false">@noa@example.com</answer>
+    <answer correct="true">mailto:noa@example.com</answer>
+    <explanation lang="en">A mailto: link opens a new email to the address after it. In the same way, a tel: link dials a phone number.</explanation>
+  </question>
+  <question id="prog_html_049" level="2">
+    <prompt lang="en">What does &lt;a href="#contact"&gt; do when clicked?</prompt>
+    <answer correct="true">Jumps to the element with id="contact"</answer>
+    <answer correct="false">Opens the page contact.html</answer>
+    <answer correct="false">Sends a message to your contacts</answer>
+    <answer correct="false">Jumps to the element with class="contact"</answer>
+    <explanation lang="en">A # at the start of href points to an id in the same page, and the browser scrolls to the element whose id is contact.</explanation>
+  </question>
+  <question id="prog_html_050" level="2">
+    <prompt lang="en">On https://example.com/blog/post.html, where does href="about.html" lead?</prompt>
+    <answer correct="false">https://example.com/about.html</answer>
+    <answer correct="true">https://example.com/blog/about.html</answer>
+    <answer correct="false">https://about.html</answer>
+    <answer correct="false">https://example.com/post.html/about.html</answer>
+    <explanation lang="en">A relative URL with no leading / resolves against the current page's folder, here /blog/. /about.html would go to the root.</explanation>
+  </question>
+  <question id="prog_html_051" level="2">
+    <prompt lang="en">&lt;label for="email"&gt; is tied to which field?</prompt>
+    <answer correct="false">The field with name="email"</answer>
+    <answer correct="false">The field with type="email"</answer>
+    <answer correct="true">The field with id="email"</answer>
+    <answer correct="false">The next field in the form</answer>
+    <explanation lang="en">for matches the field's id. Screen readers then read the label, and clicking it focuses the field.</explanation>
+  </question>
+  <question id="prog_html_052" level="2">
+    <prompt lang="en">Which attribute stops a form from being sent while a field is empty?</prompt>
+    <answer correct="false">needed</answer>
+    <answer correct="false">validate</answer>
+    <answer correct="false">mandatory</answer>
+    <answer correct="true">required</answer>
+    <explanation lang="en">A required field must have a value. The browser blocks the submit and shows a message next to the field.</explanation>
+  </question>
+  <question id="prog_html_053" level="2">
+    <prompt lang="en">Which element fits a self-contained piece, such as a blog post or a news story?</prompt>
+    <answer correct="true">&lt;article&gt;</answer>
+    <answer correct="false">&lt;section&gt;</answer>
+    <answer correct="false">&lt;aside&gt;</answer>
+    <answer correct="false">&lt;div&gt;</answer>
+    <explanation lang="en">&lt;article&gt; is content that stands on its own and could be shared separately, such as a post, a story or a comment.</explanation>
+  </question>
+  <question id="prog_html_054" level="2">
+    <prompt lang="en">Which input type makes the browser check for a valid email address?</prompt>
+    <answer correct="false">text</answer>
+    <answer correct="false">mail</answer>
+    <answer correct="false">address</answer>
+    <answer correct="true">email</answer>
+    <explanation lang="en">type="email" checks that the value looks like an address, such as name@site, and phones show a keyboard with @.</explanation>
+  </question>
+  <question id="prog_html_055" level="2">
+    <prompt lang="en">What is the default type of a &lt;button&gt; inside a &lt;form&gt;?</prompt>
+    <answer correct="false">button</answer>
+    <answer correct="false">reset</answer>
+    <answer correct="false">none</answer>
+    <answer correct="true">submit</answer>
+    <explanation lang="en">A button with no type submits the form. For a button that only runs JavaScript, write type="button".</explanation>
+  </question>
+  <question id="prog_html_056" level="2">
+    <prompt lang="en">Which HTTP method does a &lt;form&gt; use when method is not set?</prompt>
+    <answer correct="false">POST</answer>
+    <answer correct="true">GET</answer>
+    <answer correct="false">PUT</answer>
+    <answer correct="false">FETCH</answer>
+    <explanation lang="en">The default is GET. For sensitive or long data, set method="post".</explanation>
+  </question>
+  <question id="prog_html_057" level="2">
+    <prompt lang="en">What does the action attribute of a &lt;form&gt; set?</prompt>
+    <answer correct="false">The JavaScript to run on submit</answer>
+    <answer correct="true">The URL the data is sent to</answer>
+    <answer correct="false">The text on the submit button</answer>
+    <answer correct="false">The method, GET or POST</answer>
+    <explanation lang="en">action is the URL that receives the data. Without it, the form is sent to the current page's URL.</explanation>
+  </question>
+  <question id="prog_html_058" level="2">
+    <prompt lang="en">What makes a set of radio buttons allow only one choice?</prompt>
+    <answer correct="false">Putting them in one &lt;div&gt;</answer>
+    <answer correct="true">Giving them the same name</answer>
+    <answer correct="false">Giving them the same id</answer>
+    <answer correct="false">Adding the single attribute</answer>
+    <explanation lang="en">Radio buttons with the same name form one group, and picking one clears the others. An id must be unique.</explanation>
+  </question>
+  <question id="prog_html_059" level="2">
+    <prompt lang="en">Which attribute makes a checkbox start out ticked?</prompt>
+    <answer correct="true">checked</answer>
+    <answer correct="false">selected</answer>
+    <answer correct="false">on</answer>
+    <answer correct="false">active</answer>
+    <explanation lang="en">&lt;input type="checkbox" checked&gt; starts ticked. For an &lt;option&gt;, the matching attribute is selected.</explanation>
+  </question>
+  <question id="prog_html_060" level="2">
+    <prompt lang="en">Which attribute shows play, pause and volume buttons on a &lt;video&gt;?</prompt>
+    <answer correct="true">controls</answer>
+    <answer correct="false">buttons</answer>
+    <answer correct="false">player</answer>
+    <answer correct="false">toolbar</answer>
+    <explanation lang="en">Without controls the video has no buttons and must be controlled with JavaScript. It works on &lt;audio&gt; too.</explanation>
+  </question>
+  <question id="prog_html_061" level="2">
+    <prompt lang="en">Which tag makes a header cell in a table?</prompt>
+    <answer correct="false">&lt;td&gt;</answer>
+    <answer correct="false">&lt;head&gt;</answer>
+    <answer correct="false">&lt;thead&gt;</answer>
+    <answer correct="true">&lt;th&gt;</answer>
+    <explanation lang="en">&lt;th&gt; is a header cell for a column or row. Browsers bold and center it, and screen readers link it to the cells.</explanation>
+  </question>
+  <question id="prog_html_062" level="2">
+    <prompt lang="en">Which attribute makes a table cell stretch across two columns?</prompt>
+    <answer correct="false">rowspan="2"</answer>
+    <answer correct="false">span="2"</answer>
+    <answer correct="true">colspan="2"</answer>
+    <answer correct="false">cols="2"</answer>
+    <explanation lang="en">colspan sets how many columns the cell spans, and rowspan sets how many rows.</explanation>
+  </question>
+  <question id="prog_html_063" level="2">
+    <prompt lang="en">What should HTML tables be used for?</prompt>
+    <answer correct="false">Laying out the whole page</answer>
+    <answer correct="false">Placing images side by side</answer>
+    <answer correct="true">Data in rows and columns</answer>
+    <answer correct="false">Centering text</answer>
+    <explanation lang="en">Tables are for tabular data, and screen readers announce them as such. Page layout belongs in CSS, such as Grid and Flexbox.</explanation>
+  </question>
+  <question id="prog_html_064" level="2">
+    <prompt lang="en">Which element is meant for a block of main navigation links?</prompt>
+    <answer correct="false">&lt;menu&gt;</answer>
+    <answer correct="true">&lt;nav&gt;</answer>
+    <answer correct="false">&lt;links&gt;</answer>
+    <answer correct="false">&lt;header&gt;</answer>
+    <explanation lang="en">&lt;nav&gt; marks a navigation area, and screen readers can jump straight to it. Not every group of links needs &lt;nav&gt;.</explanation>
+  </question>
+  <question id="prog_html_065" level="2">
+    <prompt lang="en">Which element usually holds copyright and contact links at the end of a page?</prompt>
+    <answer correct="true">&lt;footer&gt;</answer>
+    <answer correct="false">&lt;bottom&gt;</answer>
+    <answer correct="false">&lt;aside&gt;</answer>
+    <answer correct="false">&lt;end&gt;</answer>
+    <explanation lang="en">&lt;footer&gt; is the closing part of a page or section, with details such as the author, copyright and related links.</explanation>
+  </question>
+  <question id="prog_html_066" level="2">
+    <prompt lang="en">Which element holds a page's intro area, such as its logo and site name?</prompt>
+    <answer correct="false">&lt;head&gt;</answer>
+    <answer correct="true">&lt;header&gt;</answer>
+    <answer correct="false">&lt;top&gt;</answer>
+    <answer correct="false">&lt;h1&gt;</answer>
+    <explanation lang="en">&lt;header&gt; is shown on the page and holds intro content. Do not confuse it with &lt;head&gt;, which holds hidden metadata.</explanation>
+  </question>
+  <question id="prog_html_067" level="2">
+    <prompt lang="en">Which element fits a sidebar that is only loosely related to the main content?</prompt>
+    <answer correct="true">&lt;aside&gt;</answer>
+    <answer correct="false">&lt;side&gt;</answer>
+    <answer correct="false">&lt;section&gt;</answer>
+    <answer correct="false">&lt;sidebar&gt;</answer>
+    <explanation lang="en">&lt;aside&gt; marks side content, such as a sidebar, related links or ads. HTML has no &lt;sidebar&gt; element.</explanation>
+  </question>
+  <question id="prog_html_068" level="2">
+    <prompt lang="en">Which element gives a &lt;figure&gt; its caption?</prompt>
+    <answer correct="true">&lt;figcaption&gt;</answer>
+    <answer correct="false">&lt;caption&gt;</answer>
+    <answer correct="false">&lt;legend&gt;</answer>
+    <answer correct="false">&lt;label&gt;</answer>
+    <explanation lang="en">&lt;figcaption&gt; captions a &lt;figure&gt;, which can hold an image, a diagram or code. &lt;caption&gt; is for tables.</explanation>
+  </question>
+  <question id="prog_html_069" level="2">
+    <prompt lang="en">Which code shows an ampersand (&amp;) as text?</prompt>
+    <answer correct="false">\&amp;</answer>
+    <answer correct="true">&amp;amp;</answer>
+    <answer correct="false">&amp;ampersand;</answer>
+    <answer correct="false">&amp;a;</answer>
+    <explanation lang="en">&amp;amp; is the character reference for &amp;. It stops the browser from reading what follows &amp; as another reference.</explanation>
+  </question>
+  <question id="prog_html_070" level="2">
+    <prompt lang="en">What does &amp;nbsp; insert?</prompt>
+    <answer correct="true">A space that does not break the line</answer>
+    <answer correct="false">A new paragraph</answer>
+    <answer correct="false">A tab</answer>
+    <answer correct="false">Nothing, it is a comment for developers</answer>
+    <explanation lang="en">&amp;nbsp; is a non-breaking space: the words on both sides always stay on the same line, like a number and its unit.</explanation>
+  </question>
+  <question id="prog_html_071" level="2">
+    <prompt lang="en">How does a browser show five spaces in a row in normal paragraph text?</prompt>
+    <answer correct="false">As five spaces</answer>
+    <answer correct="false">As a line break</answer>
+    <answer correct="true">As one space</answer>
+    <answer correct="false">As nothing at all</answer>
+    <explanation lang="en">Runs of spaces, tabs and line breaks collapse into one space, so the layout of the source does not affect the text shown.</explanation>
+  </question>
+  <question id="prog_html_072" level="2">
+    <prompt lang="en">Which element keeps the spaces and line breaks of its text exactly?</prompt>
+    <answer correct="false">&lt;p&gt;</answer>
+    <answer correct="false">&lt;code&gt;</answer>
+    <answer correct="false">&lt;span&gt;</answer>
+    <answer correct="true">&lt;pre&gt;</answer>
+    <explanation lang="en">&lt;pre&gt; shows preformatted text in a fixed-width font. It is common for code, often wrapping a &lt;code&gt; element.</explanation>
+  </question>
+  <question id="prog_html_073" level="2">
+    <prompt lang="en">Which of these elements never has a closing tag?</prompt>
+    <answer correct="false">&lt;textarea&gt;</answer>
+    <answer correct="false">&lt;select&gt;</answer>
+    <answer correct="true">&lt;input&gt;</answer>
+    <answer correct="false">&lt;button&gt;</answer>
+    <explanation lang="en">&lt;input&gt; is a void element, like &lt;img&gt; and &lt;br&gt;. It has no content, so it has no closing tag.</explanation>
+  </question>
+  <question id="prog_html_074" level="2">
+    <prompt lang="en">Which element is inline by default, staying inside the line of text?</prompt>
+    <answer correct="false">&lt;div&gt;</answer>
+    <answer correct="false">&lt;p&gt;</answer>
+    <answer correct="false">&lt;section&gt;</answer>
+    <answer correct="true">&lt;span&gt;</answer>
+    <explanation lang="en">&lt;span&gt; stays in the line and does not start a new one. &lt;div&gt;, &lt;p&gt; and &lt;section&gt; are block elements.</explanation>
+  </question>
+  <question id="prog_html_075" level="2">
+    <prompt lang="en">Which &lt;link&gt; sets the small icon shown in the browser tab?</prompt>
+    <answer correct="false">&lt;link rel="image"&gt;</answer>
+    <answer correct="false">&lt;link rel="logo"&gt;</answer>
+    <answer correct="true">&lt;link rel="icon"&gt;</answer>
+    <answer correct="false">&lt;link rel="tab"&gt;</answer>
+    <explanation lang="en">&lt;link rel="icon" href="favicon.png"&gt; sets the favicon, which shows in the tab and in bookmarks.</explanation>
+  </question>
+  <question id="prog_html_076" level="2">
+    <prompt lang="en">How is an element given both the btn and primary classes?</prompt>
+    <answer correct="false">class="btn, primary"</answer>
+    <answer correct="false">class="btn" class="primary"</answer>
+    <answer correct="true">class="btn primary"</answer>
+    <answer correct="false">class="btn+primary"</answer>
+    <explanation lang="en">class takes a list of names separated by spaces. If the attribute is written twice, the second one is ignored.</explanation>
+  </question>
+  <question id="prog_html_077" level="2">
+    <prompt lang="en">Which is a valid custom data attribute in HTML?</prompt>
+    <answer correct="false">user-id="7"</answer>
+    <answer correct="false">x-user-id="7"</answer>
+    <answer correct="true">data-user-id="7"</answer>
+    <answer correct="false">_userId="7"</answer>
+    <explanation lang="en">Custom attributes start with data-. They store information for scripts without making the page invalid.</explanation>
+  </question>
+  <question id="prog_html_078" level="2">
+    <prompt lang="en">What does the hidden attribute do to an element?</prompt>
+    <answer correct="false">Makes it transparent but keeps its space</answer>
+    <answer correct="true">Stops it from being shown at all</answer>
+    <answer correct="false">Hides it only on phones</answer>
+    <answer correct="false">Removes it from the HTML file</answer>
+    <explanation lang="en">An element with hidden is not shown and takes no space, and screen readers skip it. It is still in the DOM.</explanation>
+  </question>
+  <question id="prog_html_079" level="2">
+    <prompt lang="en">What does an element's title attribute usually show on a computer?</prompt>
+    <answer correct="false">The page title in the tab</answer>
+    <answer correct="true">A tooltip when the mouse rests on it</answer>
+    <answer correct="false">A heading above the element</answer>
+    <answer correct="false">A label read only by search engines</answer>
+    <explanation lang="en">title shows a small tip when the mouse rests over the element. Touch and keyboard users often never see it, so do not rely on it.</explanation>
+  </question>
+  <question id="prog_html_080" level="2">
+    <prompt lang="en">Which line loads an external CSS file?</prompt>
+    <answer correct="true">&lt;link rel="stylesheet" href="s.css"&gt;</answer>
+    <answer correct="false">&lt;style rel="stylesheet" src="s.css"&gt;</answer>
+    <answer correct="false">&lt;css href="s.css"&gt;</answer>
+    <answer correct="false">&lt;script href="s.css"&gt;</answer>
+    <explanation lang="en">&lt;link rel="stylesheet"&gt; in &lt;head&gt; loads a CSS file. The &lt;style&gt; element is for CSS written inside the page itself.</explanation>
+  </question>
+  <question id="prog_html_081" level="3">
+    <prompt lang="en">In srcset="a.jpg 480w, b.jpg 960w", what does 480w mean?</prompt>
+    <answer correct="false">Show a.jpg at 480 pixels wide</answer>
+    <answer correct="false">Use a.jpg on screens 480px or wider</answer>
+    <answer correct="true">The file a.jpg is 480 pixels wide</answer>
+    <answer correct="false">Load a.jpg within 480 ms</answer>
+    <explanation lang="en">A w descriptor tells the browser each file's real width, and it picks the best file using sizes and screen density.</explanation>
+  </question>
+  <question id="prog_html_082" level="3">
+    <prompt lang="en">What does the sizes attribute of &lt;img&gt; tell the browser?</prompt>
+    <answer correct="false">The file size of each image in KB</answer>
+    <answer correct="false">The allowed sizes for zooming</answer>
+    <answer correct="true">How wide the image will be shown</answer>
+    <answer correct="false">The image's natural height</answer>
+    <explanation lang="en">sizes describes the display width, such as 100vw on narrow screens, so the browser can pick from srcset before CSS loads.</explanation>
+  </question>
+  <question id="prog_html_083" level="3">
+    <prompt lang="en">What does loading="lazy" on an &lt;img&gt; do?</prompt>
+    <answer correct="false">Loads the image at lower quality</answer>
+    <answer correct="false">Loads the image after all scripts</answer>
+    <answer correct="false">Shows a spinner while it loads</answer>
+    <answer correct="true">Waits until it is near the screen</answer>
+    <explanation lang="en">The browser delays far-away images until the user scrolls near them, which saves data and speeds up the first load.</explanation>
+  </question>
+  <question id="prog_html_084" level="3">
+    <prompt lang="en">Which element lets the browser pick an image file by media query or format?</prompt>
+    <answer correct="false">&lt;figure&gt;</answer>
+    <answer correct="false">&lt;canvas&gt;</answer>
+    <answer correct="true">&lt;picture&gt;</answer>
+    <answer correct="false">&lt;gallery&gt;</answer>
+    <explanation lang="en">&lt;picture&gt; holds several &lt;source&gt; elements with media or type, and the browser uses the first match, such as AVIF.</explanation>
+  </question>
+  <question id="prog_html_085" level="3">
+    <prompt lang="en">In srcset="logo.png 1x, logo-2x.png 2x", when is logo-2x.png chosen?</prompt>
+    <answer correct="true">On high-density screens</answer>
+    <answer correct="false">When the image is clicked</answer>
+    <answer correct="false">When the page is zoomed out</answer>
+    <answer correct="false">On slow connections</answer>
+    <explanation lang="en">An x descriptor matches pixel density: on screens with 2 device pixels per CSS pixel, the sharper file looks better.</explanation>
+  </question>
+  <question id="prog_html_086" level="3">
+    <prompt lang="en">What does rel="noopener" on a target="_blank" link prevent?</prompt>
+    <answer correct="false">The link from opening at all</answer>
+    <answer correct="false">The page from being saved</answer>
+    <answer correct="false">Search engines from following it</answer>
+    <answer correct="true">The new page from using window.opener</answer>
+    <explanation lang="en">Without noopener, the new page can reach the original one through window.opener and send it elsewhere, such as a phishing page.</explanation>
+  </question>
+  <question id="prog_html_087" level="3">
+    <prompt lang="en">Which element gives a &lt;fieldset&gt; group its caption?</prompt>
+    <answer correct="false">&lt;label&gt;</answer>
+    <answer correct="true">&lt;legend&gt;</answer>
+    <answer correct="false">&lt;caption&gt;</answer>
+    <answer correct="false">&lt;title&gt;</answer>
+    <explanation lang="en">&lt;fieldset&gt; groups related fields, such as the radio buttons of one question, and &lt;legend&gt; is the caption screen readers read.</explanation>
+  </question>
+  <question id="prog_html_088" level="3">
+    <prompt lang="en">What does an &lt;iframe&gt; do?</prompt>
+    <answer correct="false">Draws a decorative frame around content</answer>
+    <answer correct="false">Loads a script in the background</answer>
+    <answer correct="false">Splits the window into frames</answer>
+    <answer correct="true">Shows another web page inside this one</answer>
+    <explanation lang="en">&lt;iframe src="..."&gt; embeds a whole document in the page, such as a map or a video. Each one has its own window and DOM.</explanation>
+  </question>
+  <question id="prog_html_089" level="3">
+    <prompt lang="en">What does scope="col" on a &lt;th&gt; say?</prompt>
+    <answer correct="false">The cell spans all columns</answer>
+    <answer correct="true">It is the header for its column</answer>
+    <answer correct="false">The column can be sorted</answer>
+    <answer correct="false">The column has a fixed width</answer>
+    <explanation lang="en">scope tells screen readers which cells a header belongs to: col for the column below it, row for the row beside it.</explanation>
+  </question>
+  <question id="prog_html_090" level="3">
+    <prompt lang="en">Which element groups the header rows of a table?</prompt>
+    <answer correct="false">&lt;th&gt;</answer>
+    <answer correct="false">&lt;header&gt;</answer>
+    <answer correct="true">&lt;thead&gt;</answer>
+    <answer correct="false">&lt;caption&gt;</answer>
+    <explanation lang="en">&lt;thead&gt;, &lt;tbody&gt; and &lt;tfoot&gt; split a table into head, body and foot. When printing, the &lt;thead&gt; can repeat on each page.</explanation>
+  </question>
+  <question id="prog_html_091" level="3">
+    <prompt lang="en">What must a typed value be in a field with pattern="[0-9]{5}"?</prompt>
+    <answer correct="true">Exactly five digits</answer>
+    <answer correct="false">At least five digits</answer>
+    <answer correct="false">Five digits somewhere in it</answer>
+    <answer correct="false">Any number up to 99999</answer>
+    <explanation lang="en">pattern is a regular expression that must match the whole value, start to end, so 123456 fails.</explanation>
+  </question>
+  <question id="prog_html_092" level="3">
+    <prompt lang="en">What does a &lt;datalist&gt; linked with &lt;input list="..."&gt; give the user?</prompt>
+    <answer correct="false">A list the value must come from</answer>
+    <answer correct="false">A table of the submitted data</answer>
+    <answer correct="true">Suggestions, while any value is allowed</answer>
+    <answer correct="false">A list of saved passwords</answer>
+    <explanation lang="en">&lt;datalist&gt; suggests values while typing, but unlike &lt;select&gt;, users can still type a value that is not in the list.</explanation>
+  </question>
+  <question id="prog_html_093" level="3">
+    <prompt lang="en">A form field has an id but no name. What happens to its value on submit?</prompt>
+    <answer correct="false">It is sent under its id</answer>
+    <answer correct="false">It is sent with an empty key</answer>
+    <answer correct="false">The form refuses to submit</answer>
+    <answer correct="true">It is not sent at all</answer>
+    <explanation lang="en">Only fields with a name are sent, and the name is the key, as in email=... The id is for labels, CSS and JavaScript.</explanation>
+  </question>
+  <question id="prog_html_094" level="3">
+    <prompt lang="en">Where does a form with method="get" put its data?</prompt>
+    <answer correct="true">In the URL query string</answer>
+    <answer correct="false">In the request body</answer>
+    <answer correct="false">In a cookie</answer>
+    <answer correct="false">In the page's local storage</answer>
+    <explanation lang="en">With GET the data shows in the address, like ?q=html, so it can be bookmarked or shared. POST sends it in the body.</explanation>
+  </question>
+  <question id="prog_html_095" level="3">
+    <prompt lang="en">Which enctype must a POST form use to upload files?</prompt>
+    <answer correct="true">multipart/form-data</answer>
+    <answer correct="false">application/json</answer>
+    <answer correct="false">text/plain</answer>
+    <answer correct="false">application/x-www-form-urlencoded</answer>
+    <explanation lang="en">The default, application/x-www-form-urlencoded, sends only the file's name. multipart/form-data sends its contents.</explanation>
+  </question>
+  <question id="prog_html_096" level="3">
+    <prompt lang="en">What does accept="image/*" on &lt;input type="file"&gt; do?</prompt>
+    <answer correct="false">Blocks uploads of other file types</answer>
+    <answer correct="false">Converts the file to an image</answer>
+    <answer correct="false">Resizes images before upload</answer>
+    <answer correct="true">Suggests image files in the picker</answer>
+    <explanation lang="en">accept only filters the file picker and can be bypassed. The server must still check the file type itself.</explanation>
+  </question>
+  <question id="prog_html_097" level="3">
+    <prompt lang="en">Besides the for attribute, how can a &lt;label&gt; be tied to its field?</prompt>
+    <answer correct="false">By giving both the same class</answer>
+    <answer correct="false">By placing the label right after it</answer>
+    <answer correct="true">By putting the field inside the label</answer>
+    <answer correct="false">By giving the label a name</answer>
+    <explanation lang="en">&lt;label&gt;Name &lt;input&gt;&lt;/label&gt; creates an implicit link with no for or id, and clicking the text still activates the field.</explanation>
+  </question>
+  <question id="prog_html_098" level="3">
+    <prompt lang="en">What does the defer attribute do on &lt;script src&gt;?</prompt>
+    <answer correct="false">Runs it only after a click</answer>
+    <answer correct="true">Runs it after parsing, in page order</answer>
+    <answer correct="false">Runs it as soon as it finishes downloading</answer>
+    <answer correct="false">Skips it on slow connections</answer>
+    <explanation lang="en">A defer script downloads while the page is parsed and runs once the HTML is fully parsed, in the order it appears.</explanation>
+  </question>
+  <question id="prog_html_099" level="3">
+    <prompt lang="en">What does a plain &lt;script src&gt; in &lt;head&gt; do to page parsing?</prompt>
+    <answer correct="false">Nothing, scripts always load last</answer>
+    <answer correct="false">Makes parsing run in parallel</answer>
+    <answer correct="true">Pauses parsing until it loads and runs</answer>
+    <answer correct="false">Cancels parsing if the script fails</answer>
+    <explanation lang="en">A classic script blocks parsing because it might change the page. That is why scripts get defer or go at the end of body.</explanation>
+  </question>
+  <question id="prog_html_100" level="3">
+    <prompt lang="en">What happens when a page has no &lt;!DOCTYPE html&gt;?</prompt>
+    <answer correct="true">The browser uses quirks mode</answer>
+    <answer correct="false">The page does not load</answer>
+    <answer correct="false">The browser treats it as XML</answer>
+    <answer correct="false">Nothing at all changes</answer>
+    <explanation lang="en">Without a doctype, browsers mimic old browser bugs (quirks mode), so CSS such as box sizing behaves differently.</explanation>
+  </question>
+  <question id="prog_html_101" level="3">
+    <prompt lang="en">What does a browser do with invalid HTML, such as a missing &lt;/div&gt;?</prompt>
+    <answer correct="false">Shows an error page</answer>
+    <answer correct="true">Repairs it using the standard's rules</answer>
+    <answer correct="false">Shows the raw code as text</answer>
+    <answer correct="false">Stops rendering at the first error it finds</answer>
+    <explanation lang="en">The standard defines exactly how to parse even broken HTML, so every browser builds the same DOM tree from it.</explanation>
+  </question>
+  <question id="prog_html_102" level="3">
+    <prompt lang="en">Which tool checks a page's markup against the HTML standard?</prompt>
+    <answer correct="false">Prettier</answer>
+    <answer correct="false">npm audit</answer>
+    <answer correct="false">The browser's Network panel</answer>
+    <answer correct="true">The W3C Nu HTML Checker</answer>
+    <explanation lang="en">The Nu HTML Checker at validator.w3.org/nu finds unclosed tags, invalid attributes and bad nesting.</explanation>
+  </question>
+  <question id="prog_html_103" level="3">
+    <prompt lang="en">Which group maintains the HTML Living Standard?</prompt>
+    <answer correct="true">WHATWG</answer>
+    <answer correct="false">ECMA International</answer>
+    <answer correct="false">IETF</answer>
+    <answer correct="false">ISO</answer>
+    <explanation lang="en">WHATWG, whose members include Apple, Google, Microsoft and Mozilla, maintains HTML. ECMA maintains JavaScript.</explanation>
+  </question>
+  <question id="prog_html_104" level="3">
+    <prompt lang="en">Which version number does the current HTML standard have?</prompt>
+    <answer correct="false">HTML 5.3</answer>
+    <answer correct="true">None, it is updated continuously</answer>
+    <answer correct="false">HTML 6, the current major version</answer>
+    <answer correct="false">HTML 2026</answer>
+    <explanation lang="en">HTML is a Living Standard that is updated continuously, which is why the doctype is simply &lt;!DOCTYPE html&gt;.</explanation>
+  </question>
+  <question id="prog_html_105" level="3">
+    <prompt lang="en">Hebrew text shows up as gibberish like ×©×œ×•×. What is the usual cause?</prompt>
+    <answer correct="false">A missing Hebrew font on the user's device</answer>
+    <answer correct="true">Text decoded with the wrong encoding</answer>
+    <answer correct="false">A broken CSS file</answer>
+    <answer correct="false">A missing dir="rtl"</answer>
+    <explanation lang="en">UTF-8 bytes were decoded as another encoding, such as windows-1252. Declaring utf-8 and saving the file as UTF-8 fixes it.</explanation>
+  </question>
+  <question id="prog_html_106" level="3">
+    <prompt lang="en">Why write &amp;lt; instead of &lt; in the text of a page?</prompt>
+    <answer correct="false">It makes the text smaller</answer>
+    <answer correct="true">So it is not read as the start of a tag</answer>
+    <answer correct="false">It is the only way to write math</answer>
+    <answer correct="false">Search engines require it</answer>
+    <explanation lang="en">The &lt; character opens a tag, so to show it as text, write &amp;lt; (short for less than).</explanation>
+  </question>
+  <question id="prog_html_107" level="3">
+    <prompt lang="en">What does &amp;#65; show on the page?</prompt>
+    <answer correct="false">65</answer>
+    <answer correct="false">#65</answer>
+    <answer correct="false">The © symbol</answer>
+    <answer correct="true">The letter A</answer>
+    <explanation lang="en">&amp;#65; is a numeric reference to a character by its decimal Unicode code, and 65 is A. Hex also works: &amp;#x41;.</explanation>
+  </question>
+  <question id="prog_html_108" level="3">
+    <prompt lang="en">When is &lt;section&gt; a better choice than &lt;div&gt;?</prompt>
+    <answer correct="false">Whenever a part needs CSS styling of its own</answer>
+    <answer correct="true">For a themed part that has a heading</answer>
+    <answer correct="false">For any element with a class</answer>
+    <answer correct="false">Only for the page footer</answer>
+    <explanation lang="en">&lt;section&gt; is one themed part of a document and usually has a heading. For a wrapper used only for styling, &lt;div&gt; fits better.</explanation>
+  </question>
+  <question id="prog_html_109" level="3">
+    <prompt lang="en">How many visible &lt;main&gt; elements may a page have?</prompt>
+    <answer correct="true">One</answer>
+    <answer correct="false">One per section</answer>
+    <answer correct="false">Any number</answer>
+    <answer correct="false">None, it is obsolete</answer>
+    <explanation lang="en">&lt;main&gt; marks the page's main, unique content. Only one may be without the hidden attribute.</explanation>
+  </question>
+  <question id="prog_html_110" level="3">
+    <prompt lang="en">What is the datetime attribute of &lt;time datetime="2026-05-01"&gt; for?</prompt>
+    <answer correct="true">A machine-readable date</answer>
+    <answer correct="false">Showing a live clock</answer>
+    <answer correct="false">Formatting the date for display</answer>
+    <answer correct="false">Setting the page's expiry date</answer>
+    <explanation lang="en">The shown text can be "May 1", while datetime gives scripts and search engines the exact date.</explanation>
+  </question>
+  <question id="prog_html_111" level="3">
+    <prompt lang="en">When should a &lt;button&gt; be used instead of a link?</prompt>
+    <answer correct="false">When the text is long</answer>
+    <answer correct="false">When it opens another page on the site</answer>
+    <answer correct="true">For an action, not going to a URL</answer>
+    <answer correct="false">Only inside a &lt;nav&gt;</answer>
+    <explanation lang="en">A link goes to a URL, and a button performs an action, such as opening a menu. Screen readers and keyboards treat them differently.</explanation>
+  </question>
+  <question id="prog_html_112" level="3">
+    <prompt lang="en">What does &lt;button type="reset"&gt; do in a form?</prompt>
+    <answer correct="true">Restores each field to its initial value</answer>
+    <answer correct="false">Clears the browser's cache</answer>
+    <answer correct="false">Reloads the page</answer>
+    <answer correct="false">Submits the form again with the same data</answer>
+    <explanation lang="en">reset returns fields to their values from page load. It is easy to hit by mistake and lose work, so it is rarely used.</explanation>
+  </question>
+  <question id="prog_html_113" level="3">
+    <prompt lang="en">Which global attribute lets users edit an element's text in place?</prompt>
+    <answer correct="false">editable</answer>
+    <answer correct="false">draggable</answer>
+    <answer correct="true">contenteditable</answer>
+    <answer correct="false">spellcheck</answer>
+    <explanation lang="en">contenteditable="true" makes any element editable. Global attributes such as id, class and lang work on any element.</explanation>
+  </question>
+  <question id="prog_html_114" level="3">
+    <prompt lang="en">What does tabindex="0" do to a &lt;div&gt;?</prompt>
+    <answer correct="false">Removes it from the page</answer>
+    <answer correct="false">Puts it first in the Tab order</answer>
+    <answer correct="false">Disables it</answer>
+    <answer correct="true">Makes it reachable with Tab, in page order</answer>
+    <explanation lang="en">tabindex="0" adds a normally unfocusable element to the keyboard Tab order, at its place in the page.</explanation>
+  </question>
+  <question id="prog_html_115" level="3">
+    <prompt lang="en">What is &lt;canvas&gt; mainly used for?</prompt>
+    <answer correct="false">Showing a background image</answer>
+    <answer correct="false">Embedding another page</answer>
+    <answer correct="false">Laying out text in columns</answer>
+    <answer correct="true">Drawing graphics with JavaScript</answer>
+    <explanation lang="en">&lt;canvas&gt; is a pixel drawing surface. Code draws on it, for example via canvas.getContext("2d"), for games and charts.</explanation>
+  </question>
+  <question id="prog_html_116" level="3">
+    <prompt lang="en">Why does an inline &lt;svg&gt; logo stay sharp at any zoom level?</prompt>
+    <answer correct="true">It is made of vector shapes</answer>
+    <answer correct="false">It is always very high resolution</answer>
+    <answer correct="false">The browser sharpens it</answer>
+    <answer correct="false">It is drawn on a &lt;canvas&gt;</answer>
+    <explanation lang="en">SVG describes shapes such as &lt;circle&gt; and &lt;path&gt; mathematically, not as pixels, so the browser redraws them at any size.</explanation>
+  </question>
+  <question id="prog_html_117" level="3">
+    <prompt lang="en">Inside &lt;details&gt;, which element is the visible label that opens it?</prompt>
+    <answer correct="false">&lt;legend&gt;</answer>
+    <answer correct="false">&lt;label&gt;</answer>
+    <answer correct="true">&lt;summary&gt;</answer>
+    <answer correct="false">&lt;caption&gt;</answer>
+    <explanation lang="en">&lt;details&gt; makes an area that opens and closes with no JavaScript. &lt;summary&gt; is always shown, the rest only when open.</explanation>
+  </question>
+  <question id="prog_html_118" level="3">
+    <prompt lang="en">Where must a list nested inside a &lt;ul&gt; be placed?</prompt>
+    <answer correct="false">Directly inside the &lt;ul&gt;</answer>
+    <answer correct="true">Inside one of the &lt;li&gt; items</answer>
+    <answer correct="false">After the closing &lt;/ul&gt;</answer>
+    <answer correct="false">Inside a &lt;div&gt; in the &lt;ul&gt;</answer>
+    <explanation lang="en">The only direct children of &lt;ul&gt; are &lt;li&gt; (plus script or template). A sublist goes inside the &lt;li&gt; it belongs to.</explanation>
+  </question>
+  <question id="prog_html_119" level="3">
+    <prompt lang="en">Does the required attribute keep empty data away from the server?</prompt>
+    <answer correct="false">Yes, browsers always enforce it</answer>
+    <answer correct="true">No, the server must check too</answer>
+    <answer correct="false">Yes, if the form uses POST</answer>
+    <answer correct="false">Only over HTTPS</answer>
+    <explanation lang="en">Browser checks are a convenience. They can be bypassed with dev tools or direct requests, so the server must check every input.</explanation>
+  </question>
+  <question id="prog_html_120" level="3">
+    <prompt lang="en">What is the DOM?</prompt>
+    <answer correct="false">A list of the site's files</answer>
+    <answer correct="false">A format for saving web pages</answer>
+    <answer correct="false">A browser's settings panel</answer>
+    <answer correct="true">The page as a tree of objects</answer>
+    <explanation lang="en">The browser parses HTML into a tree of nodes (the Document Object Model), and JavaScript reads and changes that tree.</explanation>
+  </question>
+  <question id="prog_html_121" level="4">
+    <prompt lang="en">What does rel="noreferrer" add on top of noopener?</prompt>
+    <answer correct="false">It hides the link from search engines</answer>
+    <answer correct="false">It opens the link in a private window</answer>
+    <answer correct="true">It does not send the Referer header</answer>
+    <answer correct="false">It blocks cookies on the new page</answer>
+    <explanation lang="en">noreferrer keeps the other site from learning which page the visit came from, and it includes noopener's behavior too.</explanation>
+  </question>
+  <question id="prog_html_122" level="4">
+    <prompt lang="en">How do disabled and readonly fields differ when a form is submitted?</prompt>
+    <answer correct="false">Neither is submitted</answer>
+    <answer correct="true">Only readonly fields are submitted</answer>
+    <answer correct="false">Only disabled fields are submitted</answer>
+    <answer correct="false">Both are submitted</answer>
+    <explanation lang="en">A readonly field cannot be edited, but it can get focus and is submitted. A disabled field gets no focus and is not sent.</explanation>
+  </question>
+  <question id="prog_html_123" level="4">
+    <prompt lang="en">What does &lt;input disabled="false"&gt; do?</prompt>
+    <answer correct="true">The field is disabled</answer>
+    <answer correct="false">The field is enabled</answer>
+    <answer correct="false">It is a syntax error</answer>
+    <answer correct="false">Only the label is disabled</answer>
+    <explanation lang="en">disabled is a boolean attribute: being present means true, whatever its value. To enable the field, remove it.</explanation>
+  </question>
+  <question id="prog_html_124" level="4">
+    <prompt lang="en">What is true about several &lt;script async&gt; files?</prompt>
+    <answer correct="false">They run after the page fully loads</answer>
+    <answer correct="false">They run in the order they appear</answer>
+    <answer correct="false">They run only once the user scrolls</answer>
+    <answer correct="true">Each runs when ready, in any order</answer>
+    <explanation lang="en">async downloads in parallel and runs the file as soon as it is ready, even mid-parse. It suits standalone scripts like analytics.</explanation>
+  </question>
+  <question id="prog_html_125" level="4">
+    <prompt lang="en">When does &lt;script type="module" src="app.js"&gt; run by default?</prompt>
+    <answer correct="true">After parsing, like defer</answer>
+    <answer correct="false">Immediately, blocking parsing</answer>
+    <answer correct="false">Only when imported by another script</answer>
+    <answer correct="false">After every image loads</answer>
+    <explanation lang="en">Module scripts are deferred by default, so defer is not needed. Adding async makes them run as soon as they are ready.</explanation>
+  </question>
+  <question id="prog_html_126" level="4">
+    <prompt lang="en">What does &lt;link rel="preload" href="f.woff2" as="font" crossorigin&gt; do?</prompt>
+    <answer correct="false">Applies the font to the whole page</answer>
+    <answer correct="false">Loads the font after the page loads</answer>
+    <answer correct="true">Fetches the font early, without using it</answer>
+    <answer correct="false">Installs the font on the device</answer>
+    <explanation lang="en">preload starts fetching an important resource before the browser finds it in CSS. as is needed to prioritize and cache it.</explanation>
+  </question>
+  <question id="prog_html_127" level="4">
+    <prompt lang="en">What does an empty sandbox attribute on an &lt;iframe&gt; do?</prompt>
+    <answer correct="true">Applies all limits, such as no scripts</answer>
+    <answer correct="false">Removes all restrictions</answer>
+    <answer correct="false">Hides the frame until its content has loaded</answer>
+    <answer correct="false">Only blocks pop-up windows</answer>
+    <explanation lang="en">An empty sandbox blocks scripts, forms and pop-ups and gives the frame a unique origin. Values like allow-scripts lift one limit.</explanation>
+  </question>
+  <question id="prog_html_128" level="4">
+    <prompt lang="en">Which caption file format do browsers support for &lt;track&gt;?</prompt>
+    <answer correct="true">WebVTT (.vtt)</answer>
+    <answer correct="false">SubRip (.srt)</answer>
+    <answer correct="false">Plain text (.txt)</answer>
+    <answer correct="false">JSON (.json)</answer>
+    <explanation lang="en">&lt;track src="he.vtt" kind="subtitles" srclang="he"&gt; loads a WebVTT file. .srt files must be converted first.</explanation>
+  </question>
+  <question id="prog_html_129" level="4">
+    <prompt lang="en">What shows on the page for &lt;!-- a &lt;!-- b --&gt; c --&gt;?</prompt>
+    <answer correct="false">Nothing</answer>
+    <answer correct="false">a b c</answer>
+    <answer correct="false">b</answer>
+    <answer correct="true">c --&gt;</answer>
+    <explanation lang="en">Comments cannot nest: the first --&gt; ends the comment, so the c --&gt; after it shows on the page as plain text.</explanation>
+  </question>
+  <question id="prog_html_130" level="4">
+    <prompt lang="en">What does viewBox="0 0 100 100" on an &lt;svg&gt; set?</prompt>
+    <answer correct="false">The SVG's size on the page in pixels</answer>
+    <answer correct="true">The inner coordinate system that scales</answer>
+    <answer correct="false">The visible area of the page</answer>
+    <answer correct="false">The SVG's border width</answer>
+    <explanation lang="en">viewBox defines a 100 by 100 unit drawing space that is scaled to any width and height, so one SVG fits any size.</explanation>
+  </question>
+  <question id="prog_html_131" level="4">
+    <prompt lang="en">Which method opens a &lt;dialog&gt; as a modal that blocks the rest of the page?</prompt>
+    <answer correct="false">dialog.open()</answer>
+    <answer correct="false">dialog.show()</answer>
+    <answer correct="false">dialog.modal()</answer>
+    <answer correct="true">dialog.showModal()</answer>
+    <explanation lang="en">showModal() puts the dialog on top, makes the rest of the page inert, and Esc closes it. show() opens it without blocking.</explanation>
+  </question>
+  <question id="prog_html_132" level="4">
+    <prompt lang="en">What happens to the content of a &lt;template&gt; when the page loads?</prompt>
+    <answer correct="false">It is shown at the end of the page</answer>
+    <answer correct="false">It is shown after scripts run</answer>
+    <answer correct="true">It is parsed but not shown or run</answer>
+    <answer correct="false">It is ignored by the parser</answer>
+    <explanation lang="en">A template's content is parsed, but images do not load and scripts do not run until JavaScript clones it into the page.</explanation>
+  </question>
+  <question id="prog_html_133" level="4">
+    <prompt lang="en">What is the first rule of ARIA?</prompt>
+    <answer correct="false">Add a role to every element</answer>
+    <answer correct="true">Use a native HTML element when one fits</answer>
+    <answer correct="false">Put an aria-label on every image on the page</answer>
+    <answer correct="false">Use ARIA instead of alt text</answer>
+    <explanation lang="en">An element such as &lt;button&gt; already has a role, focus and keyboard support. ARIA only changes what screen readers report.</explanation>
+  </question>
+  <question id="prog_html_134" level="4">
+    <prompt lang="en">Besides role="button", what does a clickable &lt;div&gt; still need?</prompt>
+    <answer correct="false">Nothing else</answer>
+    <answer correct="true">tabindex="0" and Enter and Space keys</answer>
+    <answer correct="false">A title attribute and a pointer cursor</answer>
+    <answer correct="false">aria-hidden="true"</answer>
+    <explanation lang="en">role only tells screen readers it is a button. It still needs focus and keyboard handling, so &lt;button&gt; is simpler.</explanation>
+  </question>
+  <question id="prog_html_135" level="4">
+    <prompt lang="en">What does tabindex="-1" do?</prompt>
+    <answer correct="false">Puts the element last in the Tab order</answer>
+    <answer correct="false">Disables the element</answer>
+    <answer correct="false">Hides the element</answer>
+    <answer correct="true">Allows focus by script but not by Tab</answer>
+    <explanation lang="en">A tabindex of -1 takes the element out of the Tab order, but element.focus() still works, such as on a dialog heading.</explanation>
+  </question>
+  <question id="prog_html_136" level="4">
+    <prompt lang="en">What does aria-labelledby="t1" do?</prompt>
+    <answer correct="true">Uses the text of id t1 as the name</answer>
+    <answer correct="false">Shows a tooltip from element t1</answer>
+    <answer correct="false">Links the element to form t1</answer>
+    <answer correct="false">Hides element t1 from screen readers</answer>
+    <explanation lang="en">It points to another element's id, and that text becomes the accessible name, such as a dialog named by its heading.</explanation>
+  </question>
+  <question id="prog_html_137" level="4">
+    <prompt lang="en">What does aria-hidden="true" do to an element?</prompt>
+    <answer correct="false">Hides it from everyone</answer>
+    <answer correct="true">Hides it from assistive tech only</answer>
+    <answer correct="false">Makes it unclickable</answer>
+    <answer correct="false">Removes it from the DOM</answer>
+    <explanation lang="en">The element stays visible, but screen readers skip it. This suits a decorative icon next to text that already says the same.</explanation>
+  </question>
+  <question id="prog_html_138" level="4">
+    <prompt lang="en">A link holds only a logo image. What should the image's alt say?</prompt>
+    <answer correct="false">"logo.png"</answer>
+    <answer correct="false">"Logo image"</answer>
+    <answer correct="true">Where the link goes, like "Home"</answer>
+    <answer correct="false">Nothing, alt="", as it is only decorative</answer>
+    <explanation lang="en">Here alt is the link's name. An empty alt leaves the link nameless, and screen readers may read the URL instead.</explanation>
+  </question>
+  <question id="prog_html_139" level="4">
+    <prompt lang="en">What does inputmode="numeric" change on a text field?</prompt>
+    <answer correct="false">It rejects letters</answer>
+    <answer correct="false">It turns the field into a slider</answer>
+    <answer correct="true">It shows a number keyboard on phones</answer>
+    <answer correct="false">It formats the number with commas</answer>
+    <explanation lang="en">inputmode only picks the on-screen keyboard and does no checking. It suits codes where type="number" is a poor fit.</explanation>
+  </question>
+  <question id="prog_html_140" level="4">
+    <prompt lang="en">Does &lt;input type="tel"&gt; check the phone number's format?</prompt>
+    <answer correct="false">Yes, by the user's country</answer>
+    <answer correct="false">Yes, it allows digits only</answer>
+    <answer correct="true">No, but phones show a dial pad</answer>
+    <answer correct="false">No, and it acts like a password</answer>
+    <explanation lang="en">Phone formats differ by country, so tel does no format check. Add a pattern to require a specific shape.</explanation>
+  </question>
+  <question id="prog_html_141" level="4">
+    <prompt lang="en">What does novalidate on a &lt;form&gt; do?</prompt>
+    <answer correct="false">Removes required from all fields</answer>
+    <answer correct="true">Skips the built-in checks on submit</answer>
+    <answer correct="false">Stops the form from being sent</answer>
+    <answer correct="false">Turns off autofill</answer>
+    <explanation lang="en">With novalidate the form is sent without the required, pattern and type checks, so JavaScript can show custom errors.</explanation>
+  </question>
+  <question id="prog_html_142" level="4">
+    <prompt lang="en">Which nesting is not allowed in HTML?</prompt>
+    <answer correct="true">An &lt;a&gt; inside another &lt;a&gt;</answer>
+    <answer correct="false">A &lt;p&gt; inside a &lt;div&gt;</answer>
+    <answer correct="false">A &lt;span&gt; inside a &lt;p&gt;</answer>
+    <answer correct="false">An &lt;img&gt; inside an &lt;a&gt;</answer>
+    <explanation lang="en">A link inside a link is not allowed. The parser closes the first link when the second opens, so they end up side by side.</explanation>
+  </question>
+  <question id="prog_html_143" level="4">
+    <prompt lang="en">Can an &lt;a&gt; wrap a whole &lt;div&gt; card in valid HTML?</prompt>
+    <answer correct="true">Yes, if nothing inside is interactive</answer>
+    <answer correct="false">No, &lt;a&gt; may hold only text</answer>
+    <answer correct="false">Only with display: block</answer>
+    <answer correct="false">Only in XHTML</answer>
+    <explanation lang="en">&lt;a&gt; has a transparent content model: it allows what its parent allows. So inside a &lt;div&gt;, it can wrap block content.</explanation>
+  </question>
+  <question id="prog_html_144" level="4">
+    <prompt lang="en">In an HTML page, what does the slash in &lt;br /&gt; do?</prompt>
+    <answer correct="false">It closes the element</answer>
+    <answer correct="true">Nothing, it is allowed and ignored</answer>
+    <answer correct="false">It makes the page XHTML</answer>
+    <answer correct="false">It causes a parse error</answer>
+    <explanation lang="en">Void elements may end with /&gt; as in XML, but it changes nothing. A void element needs no closing tag anyway.</explanation>
+  </question>
+  <question id="prog_html_145" level="4">
+    <prompt lang="en">What actually decides whether an element is shown as block or inline?</prompt>
+    <answer correct="false">The tag name alone</answer>
+    <answer correct="false">The order of elements in the page</answer>
+    <answer correct="true">Its CSS display value</answer>
+    <answer correct="false">The doctype</answer>
+    <explanation lang="en">Each element gets a display value from the browser's default stylesheet, such as block for &lt;div&gt;, and CSS can change it.</explanation>
+  </question>
+  <question id="prog_html_146" level="4">
+    <prompt lang="en">Which name can be used for a custom element?</prompt>
+    <answer correct="false">&lt;mycard&gt;</answer>
+    <answer correct="true">&lt;my-card&gt;</answer>
+    <answer correct="false">&lt;MyCard&gt;</answer>
+    <answer correct="false">&lt;card_1&gt;</answer>
+    <explanation lang="en">A custom element name must contain a hyphen and start with a lowercase letter, so it never clashes with future HTML.</explanation>
+  </question>
+  <question id="prog_html_147" level="4">
+    <prompt lang="en">Which child must a &lt;picture&gt; have for any image to appear?</prompt>
+    <answer correct="false">&lt;source&gt;</answer>
+    <answer correct="false">&lt;figure&gt;</answer>
+    <answer correct="true">&lt;img&gt;</answer>
+    <answer correct="false">&lt;canvas&gt;</answer>
+    <explanation lang="en">The &lt;img&gt; is what actually shows the image. The &lt;source&gt; elements only offer it other files, and alt goes on the &lt;img&gt;.</explanation>
+  </question>
+  <question id="prog_html_148" level="4">
+    <prompt lang="en">sizes="(max-width: 600px) 100vw, 50vw". How wide is the slot on an 800px viewport?</prompt>
+    <answer correct="false">800px</answer>
+    <answer correct="false">600px</answer>
+    <answer correct="false">100px</answer>
+    <answer correct="true">400px</answer>
+    <explanation lang="en">800px fails the max-width: 600px condition, so the next value applies: 50vw, which is half of 800px, or 400px.</explanation>
+  </question>
+  <question id="prog_html_149" level="4">
+    <prompt lang="en">Why should the main hero image at the top not use loading="lazy"?</prompt>
+    <answer correct="false">Lazy images are never cached</answer>
+    <answer correct="false">It would break its alt text</answer>
+    <answer correct="false">Lazy loading needs JavaScript</answer>
+    <answer correct="true">It delays the most important image</answer>
+    <explanation lang="en">The browser waits for layout before fetching a lazy image, so the first large image (LCP) shows up later.</explanation>
+  </question>
+  <question id="prog_html_150" level="4">
+    <prompt lang="en">Which attribute should every &lt;iframe&gt; have for screen reader users?</prompt>
+    <answer correct="true">title</answer>
+    <answer correct="false">alt</answer>
+    <answer correct="false">name</answer>
+    <answer correct="false">label</answer>
+    <explanation lang="en">Screen readers read the title to describe the frame, such as "Store map". &lt;iframe&gt; has no alt attribute.</explanation>
+  </question>
+  <question id="prog_html_151" level="4">
+    <prompt lang="en">What does document.documentElement refer to in an HTML page?</prompt>
+    <answer correct="false">The &lt;body&gt; element</answer>
+    <answer correct="false">The &lt;head&gt; element</answer>
+    <answer correct="false">The doctype</answer>
+    <answer correct="true">The &lt;html&gt; element</answer>
+    <explanation lang="en">documentElement is the root element of the DOM tree, &lt;html&gt;. &lt;head&gt; and &lt;body&gt; are document.head and document.body.</explanation>
+  </question>
+  <question id="prog_html_152" level="4">
+    <prompt lang="en">Two elements share id="x". What does getElementById("x") return?</prompt>
+    <answer correct="true">The first one in the page</answer>
+    <answer correct="false">The last one in the page</answer>
+    <answer correct="false">A list of both</answer>
+    <answer correct="false">null</answer>
+    <explanation lang="en">A duplicate id makes the page invalid, yet the browser returns the first one in document order. The other is never found.</explanation>
+  </question>
+  <question id="prog_html_153" level="4">
+    <prompt lang="en">For &lt;div data-user-id="7"&gt;, which code reads the value?</prompt>
+    <answer correct="false">el.data.userId</answer>
+    <answer correct="false">el.dataset["user-id"]</answer>
+    <answer correct="true">el.dataset.userId</answer>
+    <answer correct="false">el.userId</answer>
+    <explanation lang="en">dataset turns the name after data- into camelCase: user-id becomes userId. The value is always a string, here "7".</explanation>
+  </question>
+  <question id="prog_html_154" level="4">
+    <prompt lang="en">When does the DOMContentLoaded event fire?</prompt>
+    <answer correct="false">After every image and stylesheet has loaded</answer>
+    <answer correct="false">Before any HTML is parsed</answer>
+    <answer correct="false">When the user first scrolls</answer>
+    <answer correct="true">After parsing, without waiting for images</answer>
+    <explanation lang="en">It fires once the HTML is parsed and defer scripts have run. The load event also waits for images, fonts and the rest.</explanation>
+  </question>
+  <question id="prog_html_155" level="4">
+    <prompt lang="en">A page has no &lt;head&gt; or &lt;body&gt; tags. What does its DOM contain?</prompt>
+    <answer correct="false">Only the elements that were written</answer>
+    <answer correct="false">An error node</answer>
+    <answer correct="true">html, head and body elements anyway</answer>
+    <answer correct="false">Only a body element</answer>
+    <explanation lang="en">The html, head and body tags are optional. The parser creates those elements itself and puts each piece in its place.</explanation>
+  </question>
+  <question id="prog_html_156" level="4">
+    <prompt lang="en">Where must a &lt;caption&gt; be placed in a &lt;table&gt;?</prompt>
+    <answer correct="false">After the last row</answer>
+    <answer correct="true">As the first child of the table</answer>
+    <answer correct="false">Inside the &lt;thead&gt;</answer>
+    <answer correct="false">Anywhere inside a &lt;td&gt;</answer>
+    <explanation lang="en">&lt;caption&gt; titles the table, and screen readers announce it before the data. It must come right after &lt;table&gt;.</explanation>
+  </question>
+  <question id="prog_html_157" level="4">
+    <prompt lang="en">What is the content between &lt;canvas&gt; and &lt;/canvas&gt; for?</prompt>
+    <answer correct="false">Drawing commands for the canvas</answer>
+    <answer correct="true">Fallback for when canvas is not available</answer>
+    <answer correct="false">A caption shown under the drawing</answer>
+    <answer correct="false">Nothing, it is always ignored</answer>
+    <explanation lang="en">It shows when canvas is unsupported or scripting is off. It is a good place for a text description of the drawing.</explanation>
+  </question>
+  <question id="prog_html_158" level="4">
+    <prompt lang="en">What is &lt;script type="application/ld+json"&gt; usually used for?</prompt>
+    <answer correct="true">Structured data for search engines</answer>
+    <answer correct="false">Loading a JSON file into a variable</answer>
+    <answer correct="false">Running JavaScript faster</answer>
+    <answer correct="false">Storing user settings</answer>
+    <explanation lang="en">The browser does not run this type. Search engines read schema.org details from it, such as price or rating, for rich results.</explanation>
+  </question>
+  <question id="prog_html_159" level="4">
+    <prompt lang="en">What does a form send for a checkbox that is not ticked?</prompt>
+    <answer correct="false">Its name with the value "off"</answer>
+    <answer correct="false">Its name with the value "false"</answer>
+    <answer correct="false">Its name with an empty value</answer>
+    <answer correct="true">Nothing at all</answer>
+    <explanation lang="en">Only ticked boxes are sent. The server has to treat a missing field as "not ticked".</explanation>
+  </question>
+  <question id="prog_html_160" level="4">
+    <prompt lang="en">What does &lt;link rel="canonical" href="..."&gt; tell search engines?</prompt>
+    <answer correct="false">Not to index the page</answer>
+    <answer correct="false">Which language the page uses</answer>
+    <answer correct="false">Where the page's icon is</answer>
+    <answer correct="true">The preferred URL among duplicates</answer>
+    <explanation lang="en">When the same content is at several URLs, such as with parameters, canonical names the URL that should show in search.</explanation>
+  </question>
+  <question id="prog_html_161" level="5">
+    <prompt lang="en">What happens when several &lt;details&gt; elements share the same name?</prompt>
+    <answer correct="false">They all open and close together</answer>
+    <answer correct="true">Only one of them can be open at a time</answer>
+    <answer correct="false">Only the first one is shown</answer>
+    <answer correct="false">The page fails validation</answer>
+    <explanation lang="en">name builds an exclusive accordion: opening one closes the others in the group, with no JavaScript at all.</explanation>
+  </question>
+  <question id="prog_html_162" level="5">
+    <prompt lang="en">Inside a &lt;dialog&gt;, what does submitting a &lt;form method="dialog"&gt; do?</prompt>
+    <answer correct="false">Sends the form data to the server with POST</answer>
+    <answer correct="false">Reloads the page</answer>
+    <answer correct="true">Closes the dialog, setting returnValue</answer>
+    <answer correct="false">Opens a second dialog</answer>
+    <explanation lang="en">Nothing goes to a server. The dialog closes, and returnValue gets the value of the button pressed, such as "ok".</explanation>
+  </question>
+  <question id="prog_html_163" level="5">
+    <prompt lang="en">What type of object does template.content return?</prompt>
+    <answer correct="true">A DocumentFragment</answer>
+    <answer correct="false">An HTML string</answer>
+    <answer correct="false">An HTMLCollection</answer>
+    <answer correct="false">A ShadowRoot</answer>
+    <explanation lang="en">content is a DocumentFragment owned by an inert document. Clone it with content.cloneNode(true) and add the copy to the page.</explanation>
+  </question>
+  <question id="prog_html_164" level="5">
+    <prompt lang="en">In a shadow tree, what does a &lt;slot&gt; element mark?</prompt>
+    <answer correct="false">Where scripts are allowed to run</answer>
+    <answer correct="false">A placeholder for an image</answer>
+    <answer correct="true">Where the host's child content appears</answer>
+    <answer correct="false">The end of the shadow tree</answer>
+    <explanation lang="en">A &lt;slot&gt; is the spot inside the component where the host element's regular children (its light DOM) are shown.</explanation>
+  </question>
+  <question id="prog_html_165" level="5">
+    <prompt lang="en">How is a child element sent to &lt;slot name="title"&gt; of a component?</prompt>
+    <answer correct="false">By giving it id="title"</answer>
+    <answer correct="false">By giving it name="title"</answer>
+    <answer correct="false">By making it the first child</answer>
+    <answer correct="true">By giving it slot="title"</answer>
+    <explanation lang="en">The global slot attribute assigns a child to the slot with that name. Children without it go to the unnamed &lt;slot&gt;.</explanation>
+  </question>
+  <question id="prog_html_166" level="5">
+    <prompt lang="en">What does &lt;template shadowrootmode="open"&gt; do while the page is parsed?</prompt>
+    <answer correct="false">Creates a hidden template for scripts</answer>
+    <answer correct="false">Opens the template in a new window</answer>
+    <answer correct="true">Attaches a shadow root to its parent</answer>
+    <answer correct="false">Makes the template visible</answer>
+    <explanation lang="en">This is declarative shadow DOM: the parser attaches the content as a shadow root to the parent, with no JavaScript.</explanation>
+  </question>
+  <question id="prog_html_167" level="5">
+    <prompt lang="en">Why is sandbox="allow-scripts allow-same-origin" risky on a same-origin frame?</prompt>
+    <answer correct="true">Its scripts can remove the sandbox</answer>
+    <answer correct="false">It blocks all of the frame's scripts</answer>
+    <answer correct="false">It makes the frame load twice</answer>
+    <answer correct="false">It turns off HTTPS</answer>
+    <explanation lang="en">With both, code in the frame can reach the parent page, remove the sandbox attribute and reload itself unrestricted.</explanation>
+  </question>
+  <question id="prog_html_168" level="5">
+    <prompt lang="en">What size is a &lt;canvas&gt; with no width or height attributes?</prompt>
+    <answer correct="false">0 by 0</answer>
+    <answer correct="false">100 by 100</answer>
+    <answer correct="true">300 by 150</answer>
+    <answer correct="false">The size of its parent</answer>
+    <explanation lang="en">By the standard, the default is 300 pixels wide and 150 pixels high, for both the drawing bitmap and the display size.</explanation>
+  </question>
+  <question id="prog_html_169" level="5">
+    <prompt lang="en">A canvas has width="300" but CSS width: 600px. How does the drawing look?</prompt>
+    <answer correct="false">Sharp, with more pixels</answer>
+    <answer correct="false">Cut off at 300px</answer>
+    <answer correct="true">Stretched and blurry</answer>
+    <answer correct="false">Repeated twice</answer>
+    <explanation lang="en">width and height set the bitmap's pixel count, and CSS only stretches it. To stay sharp, raise the width attribute.</explanation>
+  </question>
+  <question id="prog_html_170" level="5">
+    <prompt lang="en">How does a &lt;track kind="captions"&gt; differ from kind="subtitles"?</prompt>
+    <answer correct="false">Captions are always in English</answer>
+    <answer correct="false">Captions cannot be turned off</answer>
+    <answer correct="true">Captions also describe sounds</answer>
+    <answer correct="false">Captions show above the video</answer>
+    <explanation lang="en">Subtitles show the dialogue for viewers who hear but do not understand it. Captions, for deaf viewers, also include sounds like [knock].</explanation>
+  </question>
+  <question id="prog_html_171" level="5">
+    <prompt lang="en">&lt;script src="a.js"&gt;alert(1)&lt;/script&gt;. What runs?</prompt>
+    <answer correct="false">alert(1), then a.js</answer>
+    <answer correct="false">a.js, then alert(1)</answer>
+    <answer correct="false">Only alert(1)</answer>
+    <answer correct="true">Only a.js</answer>
+    <explanation lang="en">When src is present, the browser runs only the file and ignores the code between the tags. Extra code needs its own &lt;script&gt;.</explanation>
+  </question>
+  <question id="prog_html_172" level="5">
+    <prompt lang="en">What does &lt;script type="importmap"&gt; define?</prompt>
+    <answer correct="false">Which scripts load first</answer>
+    <answer correct="false">A list of polyfills to install</answer>
+    <answer correct="false">The order of CSS files</answer>
+    <answer correct="true">URLs for bare module names</answer>
+    <explanation lang="en">An import map maps names like "lodash" to URLs, so import "lodash" works in the browser without a bundler.</explanation>
+  </question>
+  <question id="prog_html_173" level="5">
+    <prompt lang="en">What does &lt;script nomodule src="old.js"&gt; do?</prompt>
+    <answer correct="true">Runs only where modules are unsupported</answer>
+    <answer correct="false">Runs only inside modules</answer>
+    <answer correct="false">Turns a module into a classic script</answer>
+    <answer correct="false">Stops other modules from importing it</answer>
+    <explanation lang="en">Browsers that know type="module" skip nomodule scripts. It was used to give older browsers a fallback bundle.</explanation>
+  </question>
+  <question id="prog_html_174" level="5">
+    <prompt lang="en">What does integrity="sha384-..." on a &lt;script&gt; from a CDN do?</prompt>
+    <answer correct="false">Speeds up the download</answer>
+    <answer correct="false">Encrypts the file</answer>
+    <answer correct="false">Caches the file in the browser forever</answer>
+    <answer correct="true">Blocks the file if its hash differs</answer>
+    <explanation lang="en">This is Subresource Integrity: the browser hashes the file and refuses to run it on a mismatch, such as after a CDN hack.</explanation>
+  </question>
+  <question id="prog_html_175" level="5">
+    <prompt lang="en">What does &lt;link rel="alternate" hreflang="he" href="..."&gt; tell search engines?</prompt>
+    <answer correct="false">To translate the page into Hebrew</answer>
+    <answer correct="true">A Hebrew version of the page is there</answer>
+    <answer correct="false">The page must be shown right to left</answer>
+    <answer correct="false">Hebrew speakers must be redirected</answer>
+    <explanation lang="en">hreflang links versions of the same page in different languages, so search engines show users the one in their language.</explanation>
+  </question>
+  <question id="prog_html_176" level="5">
+    <prompt lang="en">A GET form sends q with the value "a b". How does it look in the URL?</prompt>
+    <answer correct="false">?q=a b</answer>
+    <answer correct="false">?q=a_b</answer>
+    <answer correct="true">?q=a+b</answer>
+    <answer correct="false">?q="a b"</answer>
+    <explanation lang="en">Forms use application/x-www-form-urlencoded, where a space becomes + and special characters become codes such as %26.</explanation>
+  </question>
+  <question id="prog_html_177" level="5">
+    <prompt lang="en">A ticked checkbox named agree has no value attribute. What is sent?</prompt>
+    <answer correct="false">agree=true</answer>
+    <answer correct="true">agree=on</answer>
+    <answer correct="false">agree=1</answer>
+    <answer correct="false">agree=</answer>
+    <explanation lang="en">A checkbox's default value is "on". To send something else, such as yes, set value="yes".</explanation>
+  </question>
+  <question id="prog_html_178" level="5">
+    <prompt lang="en">In an HTML (not XHTML) page, what does &lt;div /&gt; create?</prompt>
+    <answer correct="false">An empty, closed div</answer>
+    <answer correct="false">Nothing, it is dropped</answer>
+    <answer correct="false">A void element</answer>
+    <answer correct="true">A div that stays open</answer>
+    <explanation lang="en">HTML ignores the / at the end of a non-void start tag, so the content after it goes inside the div until it closes.</explanation>
+  </question>
+  <question id="prog_html_179" level="5">
+    <prompt lang="en">Which end tag may be left out in valid HTML?</prompt>
+    <answer correct="false">&lt;/div&gt;</answer>
+    <answer correct="false">&lt;/span&gt;</answer>
+    <answer correct="true">&lt;/li&gt;</answer>
+    <answer correct="false">&lt;/a&gt;</answer>
+    <explanation lang="en">The standard lets &lt;/li&gt; be omitted before another &lt;li&gt; or at the end of the list. &lt;/p&gt;, &lt;/td&gt; and &lt;/tr&gt; can also be omitted at times.</explanation>
+  </question>
+  <question id="prog_html_180" level="5">
+    <prompt lang="en">What kind of content may a &lt;p&gt; element contain?</prompt>
+    <answer correct="true">Phrasing content only</answer>
+    <answer correct="false">Any flow content</answer>
+    <answer correct="false">Metadata content only</answer>
+    <answer correct="false">Sectioning content</answer>
+    <explanation lang="en">&lt;p&gt; holds only sentence-level content such as text, &lt;a&gt;, &lt;em&gt; and &lt;img&gt;, so a &lt;div&gt;, &lt;ul&gt; or &lt;h2&gt; inside it is invalid.</explanation>
+  </question>
+  <question id="prog_html_181" level="5">
+    <prompt lang="en">&lt;table&gt;&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;. What does the DOM put between table and tr?</prompt>
+    <answer correct="false">Nothing</answer>
+    <answer correct="true">A &lt;tbody&gt; element</answer>
+    <answer correct="false">A &lt;thead&gt; element</answer>
+    <answer correct="false">A text node</answer>
+    <explanation lang="en">The parser adds a &lt;tbody&gt; around rows written directly in a table, so a selector like table &gt; tr will not match them.</explanation>
+  </question>
+  <question id="prog_html_182" level="5">
+    <prompt lang="en">How does the parser handle &lt;p&gt;A&lt;div&gt;B&lt;/div&gt;&lt;/p&gt;?</prompt>
+    <answer correct="true">It closes the &lt;p&gt; before the &lt;div&gt;</answer>
+    <answer correct="false">It keeps the &lt;div&gt; inside the &lt;p&gt;</answer>
+    <answer correct="false">It drops the &lt;div&gt;</answer>
+    <answer correct="false">It stops parsing the page</answer>
+    <explanation lang="en">A &lt;div&gt; cannot sit inside a &lt;p&gt;, so the &lt;p&gt; is closed before it. The leftover &lt;/p&gt; then creates an extra empty &lt;p&gt;.</explanation>
+  </question>
+  <question id="prog_html_183" level="5">
+    <prompt lang="en">Where must &lt;meta charset="utf-8"&gt; appear in the file?</prompt>
+    <answer correct="false">Anywhere in &lt;head&gt;</answer>
+    <answer correct="false">Right after &lt;/title&gt;</answer>
+    <answer correct="false">Anywhere before &lt;/html&gt;</answer>
+    <answer correct="true">Within the first 1024 bytes</answer>
+    <explanation lang="en">The browser prescans only the first 1024 bytes for the encoding, so the tag goes at the top of &lt;head&gt;, before &lt;title&gt;.</explanation>
+  </question>
+  <question id="prog_html_184" level="5">
+    <prompt lang="en">With no BOM, what wins over &lt;meta charset&gt; when choosing the encoding?</prompt>
+    <answer correct="false">The lang attribute</answer>
+    <answer correct="false">The file name</answer>
+    <answer correct="true">The charset in the HTTP Content-Type</answer>
+    <answer correct="false">The keyboard layout of the user's device</answer>
+    <explanation lang="en">The order is the BOM, then the charset the server sends in Content-Type, and only then &lt;meta charset&gt;.</explanation>
+  </question>
+  <question id="prog_html_185" level="5">
+    <prompt lang="en">Inside a &lt;script&gt; element, how is the text &amp;lt; treated?</prompt>
+    <answer correct="false">As the &lt; character</answer>
+    <answer correct="true">As the four characters &amp;lt;</answer>
+    <answer correct="false">As a syntax error in HTML</answer>
+    <answer correct="false">As an empty string</answer>
+    <explanation lang="en">&lt;script&gt; and &lt;style&gt; are raw text elements: character references are not decoded in them, so JavaScript sees &amp;lt; as is.</explanation>
+  </question>
+  <question id="prog_html_186" level="5">
+    <prompt lang="en">Typing changes &lt;input value="a"&gt; to "b". What is input.getAttribute("value")?</prompt>
+    <answer correct="true">"a"</answer>
+    <answer correct="false">"b"</answer>
+    <answer correct="false">"ab"</answer>
+    <answer correct="false">null</answer>
+    <explanation lang="en">The value attribute is only the starting value. Typing changes the input.value property, which gives "b", while the attribute stays "a".</explanation>
+  </question>
+  <question id="prog_html_187" level="5">
+    <prompt lang="en">Per the current standard, what does target="_blank" imply on a link by default?</prompt>
+    <answer correct="true">rel="noopener"</answer>
+    <answer correct="false">rel="nofollow"</answer>
+    <answer correct="false">rel="opener"</answer>
+    <answer correct="false">rel="external"</answer>
+    <explanation lang="en">Modern browsers treat _blank as if rel="noopener" were set. To keep window.opener, write rel="opener" explicitly.</explanation>
+  </question>
+  <question id="prog_html_188" level="5">
+    <prompt lang="en">What is an &lt;a&gt; element that has no href attribute?</prompt>
+    <answer correct="false">A link to the current page</answer>
+    <answer correct="false">A link that goes to the site's home page</answer>
+    <answer correct="false">An invalid element</answer>
+    <answer correct="true">A placeholder that is not focusable</answer>
+    <explanation lang="en">An &lt;a&gt; without href marks where a link could be, such as the current page in a menu. Tab does not reach it by default.</explanation>
+  </question>
+  <question id="prog_html_189" level="5">
+    <prompt lang="en">What does the headers attribute on a &lt;td&gt; contain?</prompt>
+    <answer correct="false">The text of the column title</answer>
+    <answer correct="true">The ids of the header cells for it</answer>
+    <answer correct="false">The number of header rows</answer>
+    <answer correct="false">CSS for the header row</answer>
+    <explanation lang="en">In complex tables where scope is not enough, headers lists the ids of every &lt;th&gt; that applies to the cell, space-separated.</explanation>
+  </question>
+  <question id="prog_html_190" level="5">
+    <prompt lang="en">Which element marks a site's search area as a search landmark?</prompt>
+    <answer correct="false">&lt;form role="find"&gt;</answer>
+    <answer correct="false">&lt;nav&gt;</answer>
+    <answer correct="true">&lt;search&gt;</answer>
+    <answer correct="false">&lt;input type="search"&gt;</answer>
+    <explanation lang="en">&lt;search&gt; joined the standard in 2023 and gets the search role. It can wrap a search form or a filter area.</explanation>
+  </question>
+  <question id="prog_html_191" level="5">
+    <prompt lang="en">What does the inert attribute do to an element and its descendants?</prompt>
+    <answer correct="true">Blocks focus, clicks and screen readers</answer>
+    <answer correct="false">Hides them from view</answer>
+    <answer correct="false">Makes them read-only fields</answer>
+    <answer correct="false">Stops their CSS animations</answer>
+    <explanation lang="en">An inert area stays visible but cannot be clicked, tabbed to or read by screen readers. It is useful behind an open panel.</explanation>
+  </question>
+  <question id="prog_html_192" level="5">
+    <prompt lang="en">&lt;button popovertarget="m"&gt; and &lt;div popover id="m"&gt;. What does the button do?</prompt>
+    <answer correct="false">Nothing without JavaScript</answer>
+    <answer correct="false">Opens m in a new window</answer>
+    <answer correct="false">Submits the form</answer>
+    <answer correct="true">Toggles m as a popover</answer>
+    <explanation lang="en">popover turns an element into a floating layer on top. popovertarget wires a button to it, and outside clicks or Esc close it.</explanation>
+  </question>
+  <question id="prog_html_193" level="5">
+    <prompt lang="en">What does hidden="until-found" allow for hidden content?</prompt>
+    <answer correct="true">Find-in-page can reveal it</answer>
+    <answer correct="false">Only search engines can see it</answer>
+    <answer correct="false">It appears after a timeout</answer>
+    <answer correct="false">It shows when printed</answer>
+    <explanation lang="en">The content is hidden, but find-in-page or a link to an anchor in it reveals it and removes hidden. It suits accordions.</explanation>
+  </question>
+  <question id="prog_html_194" level="5">
+    <prompt lang="en">What does fetchpriority="high" on an &lt;img&gt; do?</prompt>
+    <answer correct="false">Loads the image at higher quality</answer>
+    <answer correct="true">Hints that it should be fetched early</answer>
+    <answer correct="false">Forces it to load before the HTML</answer>
+    <answer correct="false">Disables lazy loading on the page</answer>
+    <explanation lang="en">It is only a hint to fetch this resource ahead of others. It helps for the main image at the top of the page.</explanation>
+  </question>
+  <question id="prog_html_195" level="5">
+    <prompt lang="en">What does input.setCustomValidity("") do?</prompt>
+    <answer correct="false">Marks the field as invalid</answer>
+    <answer correct="false">Deletes the field's value</answer>
+    <answer correct="false">Turns off all validation</answer>
+    <answer correct="true">Clears the custom error message</answer>
+    <explanation lang="en">A non-empty string marks the field invalid with that message. An empty string removes it, while checks like required still apply.</explanation>
+  </question>
+  <question id="prog_html_196" level="5">
+    <prompt lang="en">Which landmark role does a &lt;header&gt; directly inside &lt;body&gt; get?</prompt>
+    <answer correct="false">navigation</answer>
+    <answer correct="true">banner</answer>
+    <answer correct="false">heading</answer>
+    <answer correct="false">region</answer>
+    <explanation lang="en">The page-level &lt;header&gt; is the banner landmark. A &lt;header&gt; inside an &lt;article&gt; or &lt;section&gt; is not a banner.</explanation>
+  </question>
+  <question id="prog_html_197" level="5">
+    <prompt lang="en">What does aria-live="polite" on a status area do?</prompt>
+    <answer correct="false">Hides it until it changes</answer>
+    <answer correct="true">Screen readers announce changes when idle</answer>
+    <answer correct="false">Changes it every few seconds</answer>
+    <answer correct="false">Asks the user's permission before each update</answer>
+    <explanation lang="en">Content that updates without a reload, such as "Saved", is read without interrupting current speech. assertive interrupts.</explanation>
+  </question>
+  <question id="prog_html_198" level="5">
+    <prompt lang="en">What do screen readers read the page from?</prompt>
+    <answer correct="false">The raw HTML file</answer>
+    <answer correct="true">The accessibility tree</answer>
+    <answer correct="false">The CSS rules</answer>
+    <answer correct="false">A screenshot of the page</answer>
+    <explanation lang="en">The browser builds an accessibility tree from the DOM and CSS, with a role, name and state for each item, and screen readers read it.</explanation>
+  </question>
+  <question id="prog_html_199" level="5">
+    <prompt lang="en">What does form="signup" do on an &lt;input&gt; placed outside any form?</prompt>
+    <answer correct="false">Copies the form's styles</answer>
+    <answer correct="false">Creates a new form named signup</answer>
+    <answer correct="false">Nothing, the field must be inside</answer>
+    <answer correct="true">Ties it to the form with id="signup"</answer>
+    <explanation lang="en">The form attribute takes a form's id, and the field is sent with it as if it were inside. Fields can then sit anywhere.</explanation>
+  </question>
+  <question id="prog_html_200" level="5">
+    <prompt lang="en">What does translate="no" on an element say?</prompt>
+    <answer correct="true">Its text should not be translated</answer>
+    <answer correct="false">The page must not be translated</answer>
+    <answer correct="false">The element is in English</answer>
+    <answer correct="false">Its text cannot be copied</answer>
+    <explanation lang="en">Translation tools such as built-in browser translation leave this text as it is. It suits brand names and code.</explanation>
+  </question>
+</question-bank>

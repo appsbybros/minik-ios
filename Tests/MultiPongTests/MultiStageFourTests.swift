@@ -349,7 +349,8 @@ final class MultiStageFourTests: XCTestCase {
         defer { store.removePersistentDomain(forName: suite) }
         let preferences = MPPreferences(store)
         let team = CrossJourneyModel(page: .teams, players: 4, preferences: preferences, hebrew: false, audio: MPAudio(), onClose: {}, onOnlineTeams: { _ in })
-        XCTAssertEqual(["miniko"] + MPRoster.all.map { $0.id }.filter { $0 != "miniko" }.prefix(3), team.ids)
+        // Android cd336d3 (v36): a player without a character is Flare (ProfileAvatar.DEFAULT), no longer Miniko.
+        XCTAssertEqual(["flare"] + MPRoster.all.map { $0.id }.filter { $0 != "flare" }.prefix(3), team.ids)
         team.ids = ["miniko", "minik", "flare", "kyra"]
         team.rememberTeamRoster()
         team.twoOpponents = false
@@ -375,8 +376,8 @@ final class MultiStageFourTests: XCTestCase {
         for (language, text) in loading { MPText.configure(language); XCTAssertEqual(text, MPText.t("Loading…", "טוענים…", false), language) }
         let save = ["en": "Save and exit", "es": "Guardar y salir", "ar": "حفظ وخروج", "hi": "सहेजें और बाहर निकलें", "nl": "Opslaan en afsluiten"]
         for (language, text) in save { MPText.configure(language); XCTAssertEqual(text, MPText.t("Save and exit", "שמירה ויציאה", false), language) }
-        // Android has no catalog rows for the rest of the question (English outside Hebrew there); iOS translates them (owner
-        // decision 2026-11-10, MPTextIOS).
+        // Android 4c4a339 (v36 languages) added catalog rows for the rest of the question, so Android's translations show and the
+        // iOS-only rows (owner decision 2026-11-10, MPTextIOS) are gone.
         for language in ["es", "ar", "hi", "nl"] {
             MPText.configure(language)
             for english in ["Are you sure you want to delete?", "Exit without saving", "Stay", "This has never been saved. Exit without saving removes it.",
@@ -384,7 +385,8 @@ final class MultiStageFourTests: XCTestCase {
                             "Your earlier saved entry will be kept. Shared online play continues; other players' progress is not rolled back.",
                             "Two players use the classic table."] {
                 XCTAssertNotEqual(english, MPText.t(english, "-", false), language)
-                XCTAssertNotNil(MPTextIOS.rows.first { $0.0 == english }, english)
+                XCTAssertNotNil(MPTextCatalog.rows.first { $0.0 == english }, english)
+                XCTAssertNil(MPTextIOS.rows.first { $0.0 == english }, english)
             }
         }
         MPText.configure("nl")

@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="GENERAL_KNOWLEDGE" language="he">
+  <question id="bagrut_literature_001" level="1">
+    <prompt lang="he">איך נקראת השוואה בין שני דברים בעזרת מילה כמו "כמו" או "כ־"?</prompt>
+    <answer correct="true">דימוי</answer>
+    <answer correct="false">מטפורה</answer>
+    <answer correct="false">האנשה</answer>
+    <answer correct="false">חרוז</answer>
+    <explanation lang="he">בדימוי ההשוואה גלויה, עם מילת דימוי כמו "כמו" או "כ־": "עיניה כמו כוכבים". במטפורה ההשוואה סמויה.</explanation>
+  </question>
+  <question id="bagrut_literature_002" level="1">
+    <prompt lang="he">איך נקרא אמצעי שבו דבר דומם, בעל חיים או רעיון מקבל תכונות אנושיות?</prompt>
+    <answer correct="true">האנשה</answer>
+    <answer correct="false">אליטרציה</answer>
+    <answer correct="false">דימוי</answer>
+    <answer correct="false">אירוניה</answer>
+    <explanation lang="he">בהאנשה הדומם פועל או מרגיש כמו אדם, למשל "הרוח לוחשת" או "העץ בוכה".</explanation>
+  </question>
+  <question id="bagrut_literature_003" level="1">
+    <prompt lang="he">איך נקראת חזרה על צליל דומה בסופי שורות בשיר?</prompt>
+    <answer correct="false">משקל</answer>
+    <answer correct="true">חרוז</answer>
+    <answer correct="false">בית</answer>
+    <answer correct="false">פזמון חוזר</answer>
+    <explanation lang="he">חרוז הוא התאמה צלילית בסופי שורות, כמו "שמיים" ו"מים". המשקל, לעומתו, הוא סדר ההטעמות בשורה.</explanation>
+  </question>
+  <question id="bagrut_literature_004" level="1">
+    <prompt lang="he">איך נקראת קבוצת שורות בשיר שיוצרת יחידה אחת?</prompt>
+    <answer correct="false">טור</answer>
+    <answer correct="false">משקל</answer>
+    <answer correct="false">חרוז</answer>
+    <answer correct="true">בית</answer>
+    <explanation lang="he">בית בשיר הוא קבוצת שורות, בדומה לפסקה בפרוזה. בית מרובע, למשל, הוא בית בן ארבע שורות.</explanation>
+  </question>
+  <question id="bagrut_literature_005" level="1">
+    <prompt lang="he">מיהו "הדובר" בשיר?</prompt>
+    <answer correct="false">תמיד המשורר עצמו</answer>
+    <answer correct="false">הקורא של השיר</answer>
+    <answer correct="false">הנמען שאליו פונה השיר</answer>
+    <answer correct="true">הקול שמדבר בשיר</answer>
+    <explanation lang="he">הדובר הוא הקול המדבר בשיר. הוא אינו בהכרח המשורר, ולכן מבחינים בין המשורר לבין הדובר.</explanation>
+  </question>
+  <question id="bagrut_literature_006" level="2">
+    <prompt lang="he">המשפט "החיים הם מסע" הוא דוגמה ל:</prompt>
+    <answer correct="false">דימוי</answer>
+    <answer correct="true">מטפורה</answer>
+    <answer correct="false">אונומטופאה</answer>
+    <answer correct="false">אליטרציה</answer>
+    <explanation lang="he">במטפורה דבר אחד מוצג כאילו הוא דבר אחר, בלי מילת דימוי: החיים "הם" מסע, ולא "כמו" מסע.</explanation>
+  </question>
+  <question id="bagrut_literature_007" level="2">
+    <prompt lang="he">איך נקראות מילים שמחקות צלילים, כמו "זמזום" או "בום"?</prompt>
+    <answer correct="false">אליטרציה</answer>
+    <answer correct="false">הגזמה מכוונת</answer>
+    <answer correct="true">אונומטופאה</answer>
+    <answer correct="false">אנאפורה</answer>
+    <explanation lang="he">אונומטופאה היא מילה שצלילה מחקה את מה שהיא מתארת, כמו "זמזום", "רשרוש" או "תקתוק".</explanation>
+  </question>
+  <question id="bagrut_literature_008" level="2">
+    <prompt lang="he">"אמרתי לך את זה מיליון פעמים" הוא דוגמה ל:</prompt>
+    <answer correct="false">אירוניה</answer>
+    <answer correct="true">הגזמה</answer>
+    <answer correct="false">לשון המעטה</answer>
+    <answer correct="false">מטונימיה</answer>
+    <explanation lang="he">הגזמה (היפרבולה) מגדילה דבר מעבר למציאות כדי להדגיש רגש או רעיון, ואין לקרוא אותה כפשוטה.</explanation>
+  </question>
+  <question id="bagrut_literature_009" level="2">
+    <prompt lang="he">איך נקראת חזרה על אותו עיצור במילים סמוכות, כמו "שושנה שחורה שתקה"?</prompt>
+    <answer correct="false">חרוז</answer>
+    <answer correct="false">אנאפורה</answer>
+    <answer correct="true">אליטרציה</answer>
+    <answer correct="false">משקל יאמבי</answer>
+    <explanation lang="he">באליטרציה חוזר אותו עיצור במילים סמוכות ויוצר מצלול, כמו ש׳ ב"שושנה שחורה שתקה".</explanation>
+  </question>
+  <question id="bagrut_literature_010" level="2">
+    <prompt lang="he">מהו "הנושא" (התמה) של יצירה ספרותית?</prompt>
+    <answer correct="false">המקום והזמן של העלילה</answer>
+    <answer correct="false">סדר האירועים</answer>
+    <answer correct="false">הדמות הראשית</answer>
+    <answer correct="true">הרעיון המרכזי שבה</answer>
+    <explanation lang="he">התמה היא הרעיון המרכזי של היצירה, כמו אהבה, אובדן או חירות. המקום והזמן הם הרקע, וסדר האירועים הוא העלילה.</explanation>
+  </question>
+  <question id="bagrut_literature_011" level="3">
+    <prompt lang="he">איך נקרא צירוף של שתי מילים סותרות, כמו "שקט רועם"?</prompt>
+    <answer correct="false">מטונימיה</answer>
+    <answer correct="false">אנאפורה</answer>
+    <answer correct="true">אוקסימורון</answer>
+    <answer correct="false">רמיזה מקראית</answer>
+    <explanation lang="he">אוקסימורון מצרף שתי מילים סותרות כדי ליצור משמעות חדשה, כמו "שקט רועם" או "מתוק מר".</explanation>
+  </question>
+  <question id="bagrut_literature_012" level="3">
+    <prompt lang="he">האמירה "איזה מזג אוויר נפלא!" בזמן סערה היא דוגמה ל:</prompt>
+    <answer correct="false">הגזמה מכוונת</answer>
+    <answer correct="false">דימוי מורחב</answer>
+    <answer correct="false">לשון המעטה מכוונת</answer>
+    <answer correct="true">אירוניה מילולית</answer>
+    <explanation lang="he">באירוניה מילולית הדובר אומר דבר אחד ומתכוון להפך. ההקשר, כאן הסערה, חושף את הכוונה האמיתית.</explanation>
+  </question>
+  <question id="bagrut_literature_013" level="3">
+    <prompt lang="he">איך נקראת חזרה על אותה מילה או צירוף בפתיחת שורות רצופות?</prompt>
+    <answer correct="false">שורה גולשת</answer>
+    <answer correct="true">אנאפורה</answer>
+    <answer correct="false">פזמון חוזר</answer>
+    <answer correct="false">אסוננס</answer>
+    <explanation lang="he">אנאפורה היא חזרה על מילה או צירוף בראש שורות או משפטים רצופים, כמו "I have a dream" בנאומו של מרטין לותר קינג.</explanation>
+  </question>
+  <question id="bagrut_literature_014" level="3">
+    <prompt lang="he">כשיונה בשיר מייצגת את השלום, היונה היא:</prompt>
+    <answer correct="true">סמל</answer>
+    <answer correct="false">הגזמה</answer>
+    <answer correct="false">אוקסימורון</answer>
+    <answer correct="false">אונומטופאה</answer>
+    <explanation lang="he">סמל הוא דבר מוחשי שמייצג רעיון מופשט מעבר לעצמו, כמו יונה לשלום או דגל למדינה.</explanation>
+  </question>
+  <question id="bagrut_literature_015" level="3">
+    <prompt lang="he">איך נקראת שירה שאין בה משקל קבוע וחרוז קבוע?</prompt>
+    <answer correct="true">שירה חופשית</answer>
+    <answer correct="false">סונטה</answer>
+    <answer correct="false">בלדה</answer>
+    <answer correct="false">שיר בבתים מרובעים</answer>
+    <explanation lang="he">שירה חופשית אינה כפופה למשקל ולחרוז קבועים, והקצב שלה נובע מהמשפטים ומחלוקת השורות. וולט ויטמן היה מחלוציה.</explanation>
+  </question>
+  <question id="bagrut_literature_016" level="4">
+    <prompt lang="he">איך נקראת הפניה בשיר לסיפור מקראי או ליצירה אחרת?</prompt>
+    <answer correct="false">סאטירה חברתית</answer>
+    <answer correct="false">פרפרזה (שכתוב)</answer>
+    <answer correct="true">רמיזה (אלוזיה)</answer>
+    <answer correct="false">מטונימיה</answer>
+    <explanation lang="he">רמיזה (אלוזיה) מעלה טקסט אחר באמצעות מילה או צירוף, וכך מוסיפה לשיר רובד משמעות, למשל רמיזה לסיפור העקדה.</explanation>
+  </question>
+  <question id="bagrut_literature_017" level="4">
+    <prompt lang="he">השימוש ב"הכתר" במובן המלך או המלוכה הוא דוגמה ל:</prompt>
+    <answer correct="false">דימוי</answer>
+    <answer correct="true">מטונימיה</answer>
+    <answer correct="false">אוקסימורון</answer>
+    <answer correct="false">אליטרציה</answer>
+    <explanation lang="he">במטונימיה מחליפים שם של דבר בשם של דבר הקשור אליו, כמו "הכתר" למלוכה או "הבית הלבן" לנשיא ארצות הברית.</explanation>
+  </question>
+  <question id="bagrut_literature_018" level="4">
+    <prompt lang="he">השימוש במילה "ראש" במובן אדם שלם, כמו ב"מחיר לראש", הוא דוגמה ל:</prompt>
+    <answer correct="false">הגזמה</answer>
+    <answer correct="true">סינקדוכה</answer>
+    <answer correct="false">האנשה של חפץ</answer>
+    <answer correct="false">רמיזה</answer>
+    <explanation lang="he">בסינקדוכה חלק מייצג את השלם (או השלם את החלק), כמו "ראש" במקום אדם שלם.</explanation>
+  </question>
+  <question id="bagrut_literature_019" level="4">
+    <prompt lang="he">איך נקראת שורה שהמשפט בה ממשיך אל השורה הבאה בלי הפסקה?</prompt>
+    <answer correct="false">צזורה</answer>
+    <answer correct="false">צמד חרוזים</answer>
+    <answer correct="true">שורה גולשת</answer>
+    <answer correct="false">פזמון חוזר</answer>
+    <explanation lang="he">בשורה גולשת המשפט אינו נגמר בסוף השורה וממשיך אל השורה הבאה. כך נוצרים הפתעה, השהיה או הדגשה.</explanation>
+  </question>
+  <question id="bagrut_literature_020" level="4">
+    <prompt lang="he">איך נקראת פנייה ישירה לנמען נעדר, לחפץ או לרעיון, כמו פנייה אל ציפור?</prompt>
+    <answer correct="false">רמיזה</answer>
+    <answer correct="false">אנאפורה</answer>
+    <answer correct="false">מונולוג פנימי</answer>
+    <answer correct="true">אפוסטרופה</answer>
+    <explanation lang="he">באפוסטרופה הדובר פונה ישירות למי שאינו נוכח או לדבר שאינו יכול לענות, כמו ביאליק בשירו "אל הציפור".</explanation>
+  </question>
+  <question id="bagrut_literature_021" level="5">
+    <prompt lang="he">איך נקרא שיר שנושאו הוא השירה עצמה ומלאכת הכתיבה?</prompt>
+    <answer correct="true">שיר ארס פואטי</answer>
+    <answer correct="false">קינה על מת (אלגיה)</answer>
+    <answer correct="false">אידיליה</answer>
+    <answer correct="false">שיר רועים</answer>
+    <explanation lang="he">שיר ארס פואטי עוסק בשירה עצמה: בתפקיד המשורר, בכוח המילים ובתהליך היצירה. המונח לקוח מחיבור של הורציוס.</explanation>
+  </question>
+  <question id="bagrut_literature_022" level="5">
+    <prompt lang="he">איך נקראת חזרה על אותם צלילי תנועות במילים סמוכות?</prompt>
+    <answer correct="false">אליטרציה</answer>
+    <answer correct="true">אסוננס</answer>
+    <answer correct="false">קונסוננס</answer>
+    <answer correct="false">אונומטופאה</answer>
+    <explanation lang="he">אסוננס הוא חזרה על צלילי תנועות (כמו a או o) במילים סמוכות. אליטרציה וקונסוננס הן חזרות על עיצורים.</explanation>
+  </question>
+  <question id="bagrut_literature_023" level="5">
+    <prompt lang="he">איך נקראת הפסקה (אתנחתא) באמצע שורת שיר, לרוב בסימן פיסוק?</prompt>
+    <answer correct="false">שורה גולשת</answer>
+    <answer correct="false">צמד שורות</answer>
+    <answer correct="true">צזורה</answer>
+    <answer correct="false">פזמון חוזר</answer>
+    <explanation lang="he">צזורה היא הפסקה בתוך שורה, לרוב בפסיק או בנקודה. היא מחלקת את השורה לשני חלקים ומשפיעה על הקצב.</explanation>
+  </question>
+  <question id="bagrut_literature_024" level="5">
+    <prompt lang="he">כמה רגליים (הטעמות) יש בשורה של יאמבוס מחומש?</prompt>
+    <answer correct="false">שלוש</answer>
+    <answer correct="false">ארבע</answer>
+    <answer correct="false">שש</answer>
+    <answer correct="true">חמש</answer>
+    <explanation lang="he">ביאמבוס מחומש יש חמש רגליים, בכל אחת הברה לא מוטעמת ואחריה הברה מוטעמת, ובסך הכול עשר הברות.</explanation>
+  </question>
+  <question id="bagrut_literature_025" level="5">
+    <prompt lang="he">איזה משורר ומבקר טבע את המונח "מתאם אובייקטיבי"?</prompt>
+    <answer correct="true">ת״ס אליוט</answer>
+    <answer correct="false">עזרא פאונד</answer>
+    <answer correct="false">אריסטו</answer>
+    <answer correct="false">סמואל ג'ונסון</answer>
+    <explanation lang="he">ת״ס אליוט טבע את המונח במסה על "המלט" (1919): רגש מועבר בשיר דרך חפצים, מצבים ואירועים שמעוררים אותו בקורא.</explanation>
+  </question>
+  <question id="bagrut_literature_026" level="1">
+    <prompt lang="he">איך נקראת הדמות הראשית בסיפור?</prompt>
+    <answer correct="false">האנטגוניסט</answer>
+    <answer correct="false">המספר</answer>
+    <answer correct="false">המחבר</answer>
+    <answer correct="true">הגיבור (הפרוטגוניסט)</answer>
+    <explanation lang="he">הגיבור (הפרוטגוניסט) הוא הדמות המרכזית שהעלילה סובבת סביבה. האנטגוניסט הוא הדמות או הכוח שמתנגדים לו.</explanation>
+  </question>
+  <question id="bagrut_literature_027" level="1">
+    <prompt lang="he">איך נקרא שיר בן 14 שורות, בעל משקל ומבנה חריזה קבועים?</prompt>
+    <answer correct="true">סונטה</answer>
+    <answer correct="false">הייקו</answer>
+    <answer correct="false">בלדה</answer>
+    <answer correct="false">לימריק</answer>
+    <explanation lang="he">הסונטה בנויה מ-14 שורות. באיטלקית (של פטרארקה) יש שמינייה ושישייה, ובשייקספירית שלושה בתים מרובעים וצמד.</explanation>
+  </question>
+  <question id="bagrut_literature_028" level="1">
+    <prompt lang="he">איך נקרא מספר שמספר את הסיפור בגוף ראשון ומשתתף בו?</prompt>
+    <answer correct="false">מספר יודע כול</answer>
+    <answer correct="false">מספר בגוף שלישי</answer>
+    <answer correct="true">מספר בגוף ראשון</answer>
+    <answer correct="false">מחבר מובלע</answer>
+    <explanation lang="he">מספר בגוף ראשון הוא דמות בסיפור שאומרת "אני". הוא יודע רק את מה שחווה או שמע, ולכן נקודת המבט שלו מוגבלת.</explanation>
+  </question>
+  <question id="bagrut_literature_029" level="1">
+    <prompt lang="he">איך נקרא סיפור קצר שבו בעלי חיים מדברים, והוא מסתיים במוסר השכל?</prompt>
+    <answer correct="true">משל</answer>
+    <answer correct="false">אפוס</answer>
+    <answer correct="false">סונטה</answer>
+    <answer correct="false">טרגדיה</answer>
+    <explanation lang="he">משל (פבולה) הוא סיפור קצר, לרוב על בעלי חיים, שמלמד לקח, כמו משלי איזופוס ולה פונטן.</explanation>
+  </question>
+  <question id="bagrut_literature_030" level="1">
+    <prompt lang="he">איך נקראים המקום והזמן שבהם מתרחשת העלילה?</prompt>
+    <answer correct="false">העלילה</answer>
+    <answer correct="true">הרקע</answer>
+    <answer correct="false">התמה</answer>
+    <answer correct="false">הקונפליקט</answer>
+    <explanation lang="he">הרקע הוא המקום, הזמן והסביבה החברתית שבהם מתרחש הסיפור, והוא משפיע על הדמויות ועל המשמעות.</explanation>
+  </question>
+  <question id="bagrut_literature_031" level="2">
+    <prompt lang="he">איך נקרא קטע שחוזר בזמן אל אירועים שקרו קודם לכן?</prompt>
+    <answer correct="false">רמז מקדים (הטרמה)</answer>
+    <answer correct="false">נקודת השיא</answer>
+    <answer correct="true">הבזק לאחור</answer>
+    <answer correct="false">אפילוג (סיום)</answer>
+    <explanation lang="he">הבזק לאחור (פלשבק) קוטע את רצף הזמן ומחזיר את הקורא אל אירועים מן העבר.</explanation>
+  </question>
+  <question id="bagrut_literature_032" level="2">
+    <prompt lang="he">איך נקראים רמזים מוקדמים בסיפור למה שיקרה בהמשך?</prompt>
+    <answer correct="false">הבזק לאחור</answer>
+    <answer correct="true">הטרמה</answer>
+    <answer correct="false">התרה</answer>
+    <answer correct="false">אקספוזיציה</answer>
+    <explanation lang="he">הטרמה (רמז מקדים) מכינה את הקורא לאירוע עתידי, למשל אקדח שמוצג על הקיר במערכה הראשונה.</explanation>
+  </question>
+  <question id="bagrut_literature_033" level="2">
+    <prompt lang="he">איך נקראת נקודת המתח הגבוהה ביותר בעלילה?</prompt>
+    <answer correct="false">האקספוזיציה</answer>
+    <answer correct="true">השיא</answer>
+    <answer correct="false">ההתרה</answer>
+    <answer correct="false">הפרולוג</answer>
+    <explanation lang="he">השיא הוא רגע המתח הגבוה בעלילה, שבו הקונפליקט מגיע להכרעה. אחריו באה ההתרה.</explanation>
+  </question>
+  <question id="bagrut_literature_034" level="2">
+    <prompt lang="he">איך נקרא החלק בפתיחת היצירה שמציג את הדמויות, המקום והמצב?</prompt>
+    <answer correct="false">השיא</answer>
+    <answer correct="true">האקספוזיציה</answer>
+    <answer correct="false">ההתרה</answer>
+    <answer correct="false">האפילוג</answer>
+    <explanation lang="he">האקספוזיציה מציגה בתחילת היצירה את הדמויות, את המקום ואת המצב לפני שהעלילה מסתבכת.</explanation>
+  </question>
+  <question id="bagrut_literature_035" level="2">
+    <prompt lang="he">מה יודע "מספר יודע כול"?</prompt>
+    <answer correct="false">רק את מחשבות הגיבור</answer>
+    <answer correct="true">גם את מחשבות כל הדמויות</answer>
+    <answer correct="false">רק את מה שנראה ונשמע מבחוץ</answer>
+    <answer correct="false">רק את מה שראה בעיניו</answer>
+    <explanation lang="he">מספר יודע כול עומד מחוץ לעלילה, יודע את העבר ואת העתיד ונכנס לראשן של כל הדמויות.</explanation>
+  </question>
+  <question id="bagrut_literature_036" level="3">
+    <prompt lang="he">איך נקראת טכניקה שמציגה את זרם המחשבות של דמות כמו שהוא, כמו אצל ג'ויס ווולף?</prompt>
+    <answer correct="false">אירוניה דרמטית</answer>
+    <answer correct="false">רומן מכתבים</answer>
+    <answer correct="true">זרם התודעה</answer>
+    <answer correct="false">ריאליזם מאגי</answer>
+    <explanation lang="he">זרם התודעה מחקה את זרימת המחשבות, הזיכרונות והאסוציאציות של דמות, לעיתים בלי פיסוק וסדר הגיוני.</explanation>
+  </question>
+  <question id="bagrut_literature_037" level="3">
+    <prompt lang="he">מהי דמות "עגולה"?</prompt>
+    <answer correct="false">דמות משנית ברקע</answer>
+    <answer correct="false">דמות בעלת תכונה אחת קבועה</answer>
+    <answer correct="false">דמות שמספרת את הסיפור</answer>
+    <answer correct="true">דמות מורכבת שיכולה להשתנות</answer>
+    <explanation lang="he">דמות עגולה מורכבת ומתפתחת, ודמות שטוחה בנויה סביב תכונה אחת. ההבחנה היא של א״מ פורסטר.</explanation>
+  </question>
+  <question id="bagrut_literature_038" level="3">
+    <prompt lang="he">איך נקראת יצירה שמבקרת חברה או שלטון בעזרת לעג והגחכה?</prompt>
+    <answer correct="false">טרגדיה</answer>
+    <answer correct="false">קינה</answer>
+    <answer correct="true">סאטירה</answer>
+    <answer correct="false">אידיליה</answer>
+    <explanation lang="he">סאטירה חושפת את חולשות החברה, השלטון או האדם בעזרת הומור, אירוניה והגזמה, כמו "מסעות גוליבר" של סוויפט.</explanation>
+  </question>
+  <question id="bagrut_literature_039" level="3">
+    <prompt lang="he">איך נקראת יצירה שכל דמויותיה ואירועיה מייצגים רעיונות ברובד סמלי שני?</prompt>
+    <answer correct="false">סונטה</answer>
+    <answer correct="false">לימריק</answer>
+    <answer correct="false">בלדה</answer>
+    <answer correct="true">אלגוריה</answer>
+    <explanation lang="he">באלגוריה לכל העלילה יש רובד שני, סמלי. "חוות החיות" של אורוול, למשל, היא אלגוריה על המהפכה הרוסית.</explanation>
+  </question>
+  <question id="bagrut_literature_040" level="3">
+    <prompt lang="he">איך נקרא שיר עלילתי בבתים קצרים, לרוב עם פזמון חוזר וסיפור דרמטי?</prompt>
+    <answer correct="true">בלדה</answer>
+    <answer correct="false">סונטה</answer>
+    <answer correct="false">הייקו</answer>
+    <answer correct="false">אודה</answer>
+    <explanation lang="he">הבלדה היא שיר סיפורי שמקורו בשירת העם, לרוב עם דיאלוג ופזמון חוזר, כמו "מלך האלפים" (ארלקניג) של גתה.</explanation>
+  </question>
+  <question id="bagrut_literature_041" level="4">
+    <prompt lang="he">איך נקרא רומן שמתאר את התבגרותו ואת התפתחותו של הגיבור?</prompt>
+    <answer correct="false">רומן פיקרסקי</answer>
+    <answer correct="true">רומן חניכה</answer>
+    <answer correct="false">רומן מכתבים</answer>
+    <answer correct="false">רומן מפתח</answer>
+    <explanation lang="he">רומן חניכה (בילדונגסרומן) עוקב אחר התבגרות הגיבור ועיצוב אישיותו, כמו "דייוויד קופרפילד" של דיקנס.</explanation>
+  </question>
+  <question id="bagrut_literature_042" level="4">
+    <prompt lang="he">איך נקרא רומן שכתוב כולו כמכתבים בין הדמויות?</prompt>
+    <answer correct="true">רומן מכתבים</answer>
+    <answer correct="false">רומן פיקרסקי</answer>
+    <answer correct="false">סיפור מסגרת</answer>
+    <answer correct="false">נובלה</answer>
+    <explanation lang="he">ברומן מכתבים (אפיסטולרי) העלילה נחשפת דרך מכתבים, כמו ב"ייסורי ורתר הצעיר" של גתה.</explanation>
+  </question>
+  <question id="bagrut_literature_043" level="4">
+    <prompt lang="he">איך נקרא מספר שהקורא אינו יכול לסמוך על הדיווח שלו?</prompt>
+    <answer correct="true">מספר בלתי מהימן</answer>
+    <answer correct="false">מספר יודע כול</answer>
+    <answer correct="false">קורא מובלע</answer>
+    <answer correct="false">מקהלה</answer>
+    <explanation lang="he">מספר בלתי מהימן מטעה בגלל תמימות, שיגעון או אינטרס, והקורא צריך לקרוא מעבר לדבריו.</explanation>
+  </question>
+  <question id="bagrut_literature_044" level="4">
+    <prompt lang="he">איך נקראת פתיחה של יצירה ישר באמצע ההתרחשות?</prompt>
+    <answer correct="false">דאוס אקס מכינה</answer>
+    <answer correct="false">אב אובו</answer>
+    <answer correct="true">אין מדיאס רס</answer>
+    <answer correct="false">קרפה דיים</answer>
+    <explanation lang="he">"אין מדיאס רס", בלטינית "אל תוך אמצע העניינים": פתיחה באמצע העלילה, כמו באודיסאה. המונח של הורציוס.</explanation>
+  </question>
+  <question id="bagrut_literature_045" level="4">
+    <prompt lang="he">איך נקרא מבנה שבו סיפור אחד עוטף סיפורים אחרים, כמו ב"אלף לילה ולילה"?</prompt>
+    <answer correct="true">סיפור מסגרת</answer>
+    <answer correct="false">הבזק לאחור</answer>
+    <answer correct="false">פרולוג</answer>
+    <answer correct="false">נובלה</answer>
+    <explanation lang="he">בסיפור מסגרת סיפור חיצוני מכיל סיפורים פנימיים: שחרזדה מספרת סיפור בכל לילה, ובדקאמרון עשרה צעירים מספרים.</explanation>
+  </question>
+  <question id="bagrut_literature_046" level="5">
+    <prompt lang="he">איך נקרא רומן אפיזודי על הרפתקאות נוכל ממעמד נמוך, כמו "לסריו דה טורמס"?</prompt>
+    <answer correct="false">רומן גותי</answer>
+    <answer correct="false">רומן מכתבים</answer>
+    <answer correct="false">רומן היסטורי</answer>
+    <answer correct="true">רומן פיקרסקי</answer>
+    <explanation lang="he">הרומן הפיקרסקי נולד בספרד במאה ה-16 ומתאר בפרקים נפרדים את הרפתקאות הפיקרו, נוכל ממעמד נמוך.</explanation>
+  </question>
+  <question id="bagrut_literature_047" level="5">
+    <prompt lang="he">איך נקרא סיפור בגוף שלישי שמשלב בתוכו את לשון הדמות ומחשבותיה, בלי "היא חשבה"?</prompt>
+    <answer correct="false">דיבור ישיר</answer>
+    <answer correct="false">מונולוג דרמטי</answer>
+    <answer correct="false">הערה מהצד</answer>
+    <answer correct="true">דיבור עקיף חופשי</answer>
+    <explanation lang="he">בדיבור עקיף חופשי (מבע סמוי) המספר בגוף שלישי מאמץ את לשון הדמות ואת מחשבותיה. ג'יין אוסטן הרבתה להשתמש בו.</explanation>
+  </question>
+  <question id="bagrut_literature_048" level="5">
+    <prompt lang="he">מהי נובלה?</prompt>
+    <answer correct="false">שיר קצר בצורה קבועה</answer>
+    <answer correct="false">פואמה אפית ארוכה</answer>
+    <answer correct="false">מחזה במערכה אחת</answer>
+    <answer correct="true">פרוזה בין סיפור קצר לרומן</answer>
+    <explanation lang="he">נובלה ארוכה מסיפור קצר וקצרה מרומן, ולרוב מתמקדת בעלילה אחת. "הגלגול" של קפקא היא דוגמה מוכרת.</explanation>
+  </question>
+  <question id="bagrut_literature_049" level="5">
+    <prompt lang="he">מה מבנה ההברות המסורתי בשלוש שורות ההייקו היפני?</prompt>
+    <answer correct="false">7-5-7</answer>
+    <answer correct="false">3-5-3</answer>
+    <answer correct="true">5-7-5</answer>
+    <answer correct="false">5-5-7</answer>
+    <explanation lang="he">ההייקו היפני בנוי משלוש שורות של 5, 7 ו-5 הברות (מורות), ונהוג שיכלול מילה שמרמזת על עונה. באשו היה מגדוליו.</explanation>
+  </question>
+  <question id="bagrut_literature_050" level="5">
+    <prompt lang="he">איזה סגנון משלב אירועים פלאיים בעולם מציאותי, כמו אצל גבריאל גרסיה מרקס?</prompt>
+    <answer correct="false">נטורליזם</answer>
+    <answer correct="false">סימבוליזם</answer>
+    <answer correct="true">ריאליזם מאגי</answer>
+    <answer correct="false">רומנטיקה</answer>
+    <explanation lang="he">בריאליזם מאגי הפלא מתואר כחלק טבעי מהמציאות. "מאה שנים של בדידות" של גרסיה מרקס הוא דוגמה מפורסמת.</explanation>
+  </question>
+  <question id="bagrut_literature_051" level="1">
+    <prompt lang="he">מי כתב את הטרגדיה "אנטיגונה"?</prompt>
+    <answer correct="false">אוריפידס</answer>
+    <answer correct="false">אייסכילוס</answer>
+    <answer correct="false">הומרוס</answer>
+    <answer correct="true">סופוקלס</answer>
+    <explanation lang="he">סופוקלס, מגדולי מחזאי הטרגדיה באתונה של המאה ה-5 לפנה״ס, כתב את "אנטיגונה" ואת "אדיפוס המלך".</explanation>
+  </question>
+  <question id="bagrut_literature_052" level="1">
+    <prompt lang="he">איך נקרא מחזה שבו הגיבור מתדרדר לאסון?</prompt>
+    <answer correct="true">טרגדיה</answer>
+    <answer correct="false">קומדיה</answer>
+    <answer correct="false">פארסה</answer>
+    <answer correct="false">מחזמר</answer>
+    <explanation lang="he">בטרגדיה הגיבור מגיע לאסון, לרוב בגלל טעות או פגם באופיו. הקומדיה, לעומתה, מסתיימת בטוב.</explanation>
+  </question>
+  <question id="bagrut_literature_053" level="1">
+    <prompt lang="he">מה מתעקשת אנטיגונה לעשות, בניגוד לצו של קריאון?</prompt>
+    <answer correct="false">להינשא להיימון</answer>
+    <answer correct="true">לקבור את אחיה</answer>
+    <answer correct="false">לעזוב את תבאי</answer>
+    <answer correct="false">למלוך בעיר</answer>
+    <explanation lang="he">קריאון אסר לקבור את פולינייקס, שתקף את העיר. אנטיגונה קברה את אחיה, כי לדבריה החוק האלוהי גובר על צו המלך.</explanation>
+  </question>
+  <question id="bagrut_literature_054" level="1">
+    <prompt lang="he">איך נקרא נאום ארוך של דמות אחת במחזה?</prompt>
+    <answer correct="false">דיאלוג</answer>
+    <answer correct="false">מקהלה</answer>
+    <answer correct="true">מונולוג</answer>
+    <answer correct="false">פרולוג</answer>
+    <explanation lang="he">מונולוג הוא נאום ארוך של דמות אחת. דיאלוג הוא שיחה בין שתי דמויות או יותר.</explanation>
+  </question>
+  <question id="bagrut_literature_055" level="1">
+    <prompt lang="he">איך נקראות החטיבות הגדולות שאליהן מחולק מחזה?</prompt>
+    <answer correct="false">פרקים</answer>
+    <answer correct="false">בתים</answer>
+    <answer correct="false">פסוקים</answer>
+    <answer correct="true">מערכות</answer>
+    <explanation lang="he">מחזה מחולק למערכות, וכל מערכה לתמונות (סצנות). מחזות שייקספיר, למשל, ערוכים בחמש מערכות.</explanation>
+  </question>
+  <question id="bagrut_literature_056" level="2">
+    <prompt lang="he">מי הוא קריאון ב"אנטיגונה"?</prompt>
+    <answer correct="true">מלך תבאי, דודה</answer>
+    <answer correct="false">אחיה של אנטיגונה</answer>
+    <answer correct="false">ארוסה של אנטיגונה</answer>
+    <answer correct="false">נביא עיוור</answer>
+    <explanation lang="he">קריאון, אחי יוקסטה, הוא מלך תבאי ודודה של אנטיגונה. בנו היימון הוא ארוסה, וטירסיאס הוא הנביא העיוור.</explanation>
+  </question>
+  <question id="bagrut_literature_057" level="2">
+    <prompt lang="he">מי היו הוריו האמיתיים של אדיפוס?</prompt>
+    <answer correct="false">פוליבוס ומרופה</answer>
+    <answer correct="true">לאיוס ויוקסטה</answer>
+    <answer correct="false">קריאון ואאורידיקה</answer>
+    <answer correct="false">אגממנון וקליטמנסטרה</answer>
+    <explanation lang="he">אדיפוס גדל בקורינתוס אצל פוליבוס ומרופה, אבל הוריו האמיתיים היו לאיוס ויוקסטה, מלכי תבאי.</explanation>
+  </question>
+  <question id="bagrut_literature_058" level="2">
+    <prompt lang="he">מה תפקידה של המקהלה בטרגדיה היוונית?</prompt>
+    <answer correct="false">לגלם את הנבל הראשי</answer>
+    <answer correct="false">לבנות את התפאורה</answer>
+    <answer correct="false">לנגן בכלים בלבד</answer>
+    <answer correct="true">להגיב ולפרש את המעשים</answer>
+    <explanation lang="he">המקהלה, קבוצה ששרה ורוקדת, מגיבה על המעשים, מפרשת אותם ולעיתים מייצגת את קול העם.</explanation>
+  </question>
+  <question id="bagrut_literature_059" level="2">
+    <prompt lang="he">את חידתו של מי פתר אדיפוס, וכך הציל את תבאי?</prompt>
+    <answer correct="true">הספינקס</answer>
+    <answer correct="false">האורקל בדלפי</answer>
+    <answer correct="false">טירסיאס</answer>
+    <answer correct="false">הקיקלופ</answer>
+    <explanation lang="he">הספינקס שאלה מי הולך בבוקר על ארבע, בצהריים על שתיים ובערב על שלוש. אדיפוס ענה: האדם, ונעשה מלך תבאי.</explanation>
+  </question>
+  <question id="bagrut_literature_060" level="2">
+    <prompt lang="he">מה עושה אדיפוס לעצמו כשהוא מגלה את האמת?</prompt>
+    <answer correct="false">בורח לקורינתוס</answer>
+    <answer correct="true">מעוור את עיניו</answer>
+    <answer correct="false">הורג את קריאון</answer>
+    <answer correct="false">נעשה נביא</answer>
+    <explanation lang="he">כשאדיפוס מגלה שהרג את אביו ונשא את אמו, ומוצא את יוקסטה תלויה, הוא מעוור את עיניו בסיכות של שמלתה.</explanation>
+  </question>
+  <question id="bagrut_literature_061" level="3">
+    <prompt lang="he">איך קרא אריסטו לטיהור רגשות החמלה והפחד אצל צופה הטרגדיה?</prompt>
+    <answer correct="false">היבריס</answer>
+    <answer correct="true">קתרזיס</answer>
+    <answer correct="false">המרטיה</answer>
+    <answer correct="false">אנגנוריסיס</answer>
+    <explanation lang="he">לפי "הפואטיקה" של אריסטו, הטרגדיה מעוררת חמלה ופחד ומביאה לקתרזיס, טיהור של רגשות אלה.</explanation>
+  </question>
+  <question id="bagrut_literature_062" level="3">
+    <prompt lang="he">לפי אריסטו, הגיבור הטרגי הוא בדרך כלל:</prompt>
+    <answer correct="true">אדם רם מעלה שנופל בגלל טעות</answer>
+    <answer correct="false">נבל שנענש על פשעיו</answer>
+    <answer correct="false">אדם פשוט שמנצח בסוף</answer>
+    <answer correct="false">אל שמציל את העיר</answer>
+    <explanation lang="he">הגיבור הטרגי אינו צדיק גמור ואינו רשע. הוא נופל ממעמד רם בגלל טעות (המרטיה), ולכן מעורר חמלה ופחד.</explanation>
+  </question>
+  <question id="bagrut_literature_063" level="3">
+    <prompt lang="he">איך נקראת יהירות מופרזת שמביאה את הגיבור להתריס נגד האלים והגורל?</prompt>
+    <answer correct="true">היבריס</answer>
+    <answer correct="false">קתרזיס</answer>
+    <answer correct="false">פריפטיה</answer>
+    <answer correct="false">סטיכומיתיה</answer>
+    <explanation lang="he">היבריס היא גאווה ויהירות מופרזות. בטרגדיה היא מובילה לרוב לעונש ולנפילה, כמו אצל קריאון.</explanation>
+  </question>
+  <question id="bagrut_literature_064" level="3">
+    <prompt lang="he">איך נקרא מצב שבו הקהל יודע משהו שהדמות על הבמה אינה יודעת?</prompt>
+    <answer correct="false">אירוניה מילולית</answer>
+    <answer correct="false">אירוניית מצב</answer>
+    <answer correct="true">אירוניה דרמטית</answer>
+    <answer correct="false">אירוניה סוקרטית</answer>
+    <explanation lang="he">באירוניה דרמטית הצופים יודעים יותר מהדמות. ב"אדיפוס המלך" הקהל יודע את האמת כשאדיפוס מקלל את רוצח לאיוס.</explanation>
+  </question>
+  <question id="bagrut_literature_065" level="3">
+    <prompt lang="he">מי היא איסמנה ב"אנטיגונה"?</prompt>
+    <answer correct="false">אמה של אנטיגונה</answer>
+    <answer correct="true">אחותה של אנטיגונה</answer>
+    <answer correct="false">אשתו של קריאון</answer>
+    <answer correct="false">משרתת בארמון</answer>
+    <explanation lang="he">איסמנה, אחות אנטיגונה, מסרבת לעזור לה לקבור את פולינייקס מפחד החוק. אשת קריאון היא אאורידיקה.</explanation>
+  </question>
+  <question id="bagrut_literature_066" level="4">
+    <prompt lang="he">מהו המונח היווני לטעות או לפגם שמביאים לנפילת הגיבור הטרגי?</prompt>
+    <answer correct="false">היבריס</answer>
+    <answer correct="false">קתרזיס</answer>
+    <answer correct="true">המרטיה</answer>
+    <answer correct="false">מימזיס</answer>
+    <explanation lang="he">המרטיה פירושה "החטאת המטרה": טעות שיפוט או פגם שמוביל לנפילה. מימזיס הוא חיקוי המציאות באמנות.</explanation>
+  </question>
+  <question id="bagrut_literature_067" level="4">
+    <prompt lang="he">איך נקרא הרגע שבו הגיבור עובר מבורות לידיעה ומבין את האמת?</prompt>
+    <answer correct="false">פריפטיה</answer>
+    <answer correct="false">קתרזיס</answer>
+    <answer correct="true">אנגנוריסיס</answer>
+    <answer correct="false">היבריס</answer>
+    <explanation lang="he">אנגנוריסיס הוא רגע ההכרה. ב"אדיפוס המלך" הוא מגיע יחד עם הפריפטיה, המהפך בגורל הגיבור.</explanation>
+  </question>
+  <question id="bagrut_literature_068" level="4">
+    <prompt lang="he">מי כתב את "הפואטיקה", החיבור שמגדיר את הטרגדיה?</prompt>
+    <answer correct="false">אפלטון</answer>
+    <answer correct="false">סוקרטס</answer>
+    <answer correct="false">הורציוס</answer>
+    <answer correct="true">אריסטו</answer>
+    <explanation lang="he">ב"פואטיקה" (המאה ה-4 לפנה״ס) הגדיר אריסטו את הטרגדיה, ניתח את העלילה והדמויות והשתמש במונחים כמו קתרזיס.</explanation>
+  </question>
+  <question id="bagrut_literature_069" level="4">
+    <prompt lang="he">איך נקרא פתרון עלילה פתאומי בידי כוח חיצוני, כמו אל שיורד במכונה?</prompt>
+    <answer correct="false">אין מדיאס רס</answer>
+    <answer correct="false">המרטיה</answer>
+    <answer correct="false">סטיכומיתיה</answer>
+    <answer correct="true">דאוס אקס מכינה</answer>
+    <explanation lang="he">"האל מן המכונה": בתיאטרון היווני הורד אל במנוף כדי לפתור את העלילה. היום המונח מתאר פתרון מלאכותי.</explanation>
+  </question>
+  <question id="bagrut_literature_070" level="4">
+    <prompt lang="he">איך מסתיימים חייה של אנטיגונה?</prompt>
+    <answer correct="true">היא תולה את עצמה במערה</answer>
+    <answer correct="false">קריאון עורף את ראשה</answer>
+    <answer correct="false">העם סוקל אותה</answer>
+    <answer correct="false">היא טובעת בנהר</answer>
+    <explanation lang="he">קריאון כלא את אנטיגונה במערה. כשהתחרט היה מאוחר: היא תלתה את עצמה, ואחריה התאבדו היימון ואמו אאורידיקה.</explanation>
+  </question>
+  <question id="bagrut_literature_071" level="5">
+    <prompt lang="he">איזו מהבאות היא אחת משלוש האחדויות של הדרמה הקלאסית?</prompt>
+    <answer correct="false">אחדות הדמות</answer>
+    <answer correct="false">אחדות הסגנון</answer>
+    <answer correct="true">אחדות המקום</answer>
+    <answer correct="false">אחדות הטון</answer>
+    <explanation lang="he">שלוש האחדויות הן אחדות העלילה, הזמן והמקום: עלילה אחת, ביממה אחת, במקום אחד. הן נוסחו בעיקר בידי מבקרי הרנסנס.</explanation>
+  </question>
+  <question id="bagrut_literature_072" level="5">
+    <prompt lang="he">איך נקרא דיאלוג מהיר שבו הדמויות מחליפות שורה בודדת לסירוגין?</prompt>
+    <answer correct="false">מונולוג</answer>
+    <answer correct="false">פרבזיס</answer>
+    <answer correct="true">סטיכומיתיה</answer>
+    <answer correct="false">פרולוג</answer>
+    <explanation lang="he">סטיכומיתיה היא חילופי שורות בודדות במהירות, שמחדדים עימות, כמו בוויכוח בין קריאון להיימון ב"אנטיגונה".</explanation>
+  </question>
+  <question id="bagrut_literature_073" level="5">
+    <prompt lang="he">מה אומר הנביא העיוור טירסיאס לאדיפוס?</prompt>
+    <answer correct="false">שקריאון זומם נגדו</answer>
+    <answer correct="false">שהספינקס תשוב לעיר</answer>
+    <answer correct="false">שיוקסטה משקרת לו</answer>
+    <answer correct="true">שהוא עצמו הרוצח שהוא מחפש</answer>
+    <explanation lang="he">טירסיאס אומר לאדיפוס שהוא עצמו רוצחו של לאיוס. אדיפוס, עיוור לאמת, חושד שקריאון שלח אותו.</explanation>
+  </question>
+  <question id="bagrut_literature_074" level="5">
+    <prompt lang="he">לאיזה מחזאי מייחס אריסטו את הוספת השחקן השלישי לטרגדיה?</prompt>
+    <answer correct="false">אייסכילוס</answer>
+    <answer correct="true">סופוקלס</answer>
+    <answer correct="false">אוריפידס</answer>
+    <answer correct="false">תספיס</answer>
+    <explanation lang="he">לפי אריסטו, אייסכילוס הוסיף שחקן שני וסופוקלס שחקן שלישי, וכך התאפשרו סצנות מורכבות יותר.</explanation>
+  </question>
+  <question id="bagrut_literature_075" level="5">
+    <prompt lang="he">לפי מונחי אריסטו, מהי פריפטיה?</prompt>
+    <answer correct="false">טיהור הרגשות</answer>
+    <answer correct="false">הפגם הטרגי של הגיבור</answer>
+    <answer correct="false">שיר הכניסה של המקהלה</answer>
+    <answer correct="true">מהפך פתאומי בגורל הגיבור</answer>
+    <explanation lang="he">פריפטיה היא תהפוכה: מעשה מוביל להפך ממה שציפו, כמו השליח שבא לשמח את אדיפוס וחושף את זהותו.</explanation>
+  </question>
+  <question id="bagrut_literature_076" level="1">
+    <prompt lang="he">מי כתב את "רומיאו ויוליה"?</prompt>
+    <answer correct="true">ויליאם שייקספיר</answer>
+    <answer correct="false">כריסטופר מרלו</answer>
+    <answer correct="false">צ'ארלס דיקנס</answer>
+    <answer correct="false">אוסקר ויילד</answer>
+    <explanation lang="he">שייקספיר כתב את "רומיאו ויוליה" בשנות ה-90 של המאה ה-16, בערך באותו זמן שכתב את "חלום ליל קיץ".</explanation>
+  </question>
+  <question id="bagrut_literature_077" level="1">
+    <prompt lang="he">מי אומר "להיות או לא להיות, זאת השאלה"?</prompt>
+    <answer correct="false">מקבת</answer>
+    <answer correct="true">המלט</answer>
+    <answer correct="false">אותלו</answer>
+    <answer correct="false">המלך ליר</answer>
+    <explanation lang="he">המונולוג "להיות או לא להיות" נאמר בידי המלט, נסיך דנמרק, שמתלבט בין חיים למוות (מערכה 3).</explanation>
+  </question>
+  <question id="bagrut_literature_078" level="1">
+    <prompt lang="he">באיזו עיר מתרחש "רומיאו ויוליה"?</prompt>
+    <answer correct="false">ונציה</answer>
+    <answer correct="true">ורונה</answer>
+    <answer correct="false">פירנצה</answer>
+    <answer correct="false">רומא</answer>
+    <explanation lang="he">"רומיאו ויוליה" מתרחש בוורונה שבאיטליה, ובמרכזו הסכסוך בין משפחות מונטגיו וקפולט.</explanation>
+  </question>
+  <question id="bagrut_literature_079" level="1">
+    <prompt lang="he">באיזה מחזה של שייקספיר שלוש מכשפות מנבאות לגנרל סקוטי שיהיה מלך?</prompt>
+    <answer correct="false">המלט</answer>
+    <answer correct="false">אותלו</answer>
+    <answer correct="true">מקבת</answer>
+    <answer correct="false">הסערה</answer>
+    <explanation lang="he">המכשפות מנבאות למקבת שיהיה מלך. בדחיפתה של ליידי מקבת הוא רוצח את המלך דנקן.</explanation>
+  </question>
+  <question id="bagrut_literature_080" level="1">
+    <prompt lang="he">איזה תיאטרון בלונדון קשור ללהקה של שייקספיר?</prompt>
+    <answer correct="false">האולד ויק</answer>
+    <answer correct="false">רויאל אלברט הול</answer>
+    <answer correct="true">הגלוב</answer>
+    <answer correct="false">הקולוסיאום</answer>
+    <explanation lang="he">תיאטרון הגלוב נבנה ב-1599 בידי הלהקה של שייקספיר. העתק שלו נפתח ב-1997 סמוך למקומו המקורי.</explanation>
+  </question>
+  <question id="bagrut_literature_081" level="2">
+    <prompt lang="he">מי זומם נגד אותלו ומעורר בו קנאה בדזדמונה?</prompt>
+    <answer correct="false">קסיו</answer>
+    <answer correct="false">רודריגו</answer>
+    <answer correct="true">יאגו</answer>
+    <answer correct="false">ברבנציו</answer>
+    <explanation lang="he">יאגו, נושא כליו של אותלו, משכנע אותו שדזדמונה בוגדת בו עם קסיו. אותלו חונק את אשתו ואחר כך מתאבד.</explanation>
+  </question>
+  <question id="bagrut_literature_082" level="2">
+    <prompt lang="he">באיזה מחזה מופיע המלווה בריבית שיילוק?</prompt>
+    <answer correct="true">הסוחר מוונציה</answer>
+    <answer correct="false">הלילה השנים-עשר</answer>
+    <answer correct="false">כטוב בעיניכם</answer>
+    <answer correct="false">מידה כנגד מידה</answer>
+    <explanation lang="he">ב"הסוחר מוונציה" שיילוק מלווה כסף לאנטוניו ודורש ליטרת בשר כערובה. פורציה גוברת עליו במשפט.</explanation>
+  </question>
+  <question id="bagrut_literature_083" level="2">
+    <prompt lang="he">מי כתב את "מחכים לגודו"?</prompt>
+    <answer correct="false">ברטולט ברכט</answer>
+    <answer correct="false">אז'ן יונסקו</answer>
+    <answer correct="false">הרולד פינטר</answer>
+    <answer correct="true">סמואל בקט</answer>
+    <explanation lang="he">ב"מחכים לגודו" (1953) של בקט מחכים ולדימיר ואסטרגון לגודו שאינו מגיע. זו יצירה מרכזית בתיאטרון האבסורד.</explanation>
+  </question>
+  <question id="bagrut_literature_084" level="2">
+    <prompt lang="he">ב"המלך ליר", איזו בת מסרבת להחניף לאביה?</prompt>
+    <answer correct="false">גונריל</answer>
+    <answer correct="false">ריגן</answer>
+    <answer correct="true">קורדליה</answer>
+    <answer correct="false">אופליה</answer>
+    <explanation lang="he">גונריל וריגן מחניפות לליר ומקבלות את ממלכתו. קורדליה, שאוהבת אותו באמת, מסרבת להגזים ומגורשת.</explanation>
+  </question>
+  <question id="bagrut_literature_085" level="2">
+    <prompt lang="he">מי כתב את "בית בובות", שבסופו נורה עוזבת את בעלה ואת ילדיה?</prompt>
+    <answer correct="true">הנריק איבסן</answer>
+    <answer correct="false">אנטון צ'כוב</answer>
+    <answer correct="false">אוגוסט סטרינדברג</answer>
+    <answer correct="false">ג'ורג' ברנרד שו</answer>
+    <explanation lang="he">הנורווגי הנריק איבסן כתב את "בית בובות" (1879). טריקת הדלת של נורה בסוף המחזה נעשתה לסמל לשחרור האישה.</explanation>
+  </question>
+  <question id="bagrut_literature_086" level="3">
+    <prompt lang="he">מהי סוליליקוויה במחזה?</prompt>
+    <answer correct="false">שיר של המקהלה</answer>
+    <answer correct="false">דו-שיח בין אוהבים</answer>
+    <answer correct="true">דמות לבדה מבטאת מחשבותיה</answer>
+    <answer correct="false">קידת השחקנים בסוף</answer>
+    <explanation lang="he">בסוליליקוויה דמות לבדה על הבמה אומרת בקול את מחשבותיה, כמו "להיות או לא להיות" של המלט.</explanation>
+  </question>
+  <question id="bagrut_literature_087" level="3">
+    <prompt lang="he">איך נקראת הערה קצרה של דמות אל הקהל, שהדמויות האחרות על הבמה אינן שומעות?</prompt>
+    <answer correct="false">סוליליקוויה</answer>
+    <answer correct="true">הערה מהצד</answer>
+    <answer correct="false">פרולוג</answer>
+    <answer correct="false">מקהלה</answer>
+    <explanation lang="he">הערה מהצד נאמרת אל הקהל או אל הדמות עצמה, ולפי המוסכמה הדמויות האחרות על הבמה אינן שומעות אותה.</explanation>
+  </question>
+  <question id="bagrut_literature_088" level="3">
+    <prompt lang="he">מי הוא פרוספרו?</prompt>
+    <answer correct="false">אביו של המלט</answer>
+    <answer correct="true">הקוסם במחזה "הסערה"</answer>
+    <answer correct="false">המלך במחזה "המלך ליר"</answer>
+    <answer correct="false">בן דודה של יוליה</answer>
+    <explanation lang="he">פרוספרו, דוכס מילאנו שהודח, חי על אי עם בתו מירנדה ומחולל בקסמיו את הסערה שפותחת את המחזה.</explanation>
+  </question>
+  <question id="bagrut_literature_089" level="3">
+    <prompt lang="he">בפי מי נאמרות המילים "צא, כתם ארור!" ב"מקבת"?</prompt>
+    <answer correct="false">המכשפה הראשונה</answer>
+    <answer correct="false">מקדאף</answer>
+    <answer correct="false">בנקו</answer>
+    <answer correct="true">ליידי מקבת</answer>
+    <explanation lang="he">ליידי מקבת, שדחפה את בעלה לרצח, מהלכת בשנתה ומנסה לשטוף מידיה כתם דם דמיוני.</explanation>
+  </question>
+  <question id="bagrut_literature_090" level="3">
+    <prompt lang="he">מי כתב את "מותו של סוכן" על וילי לומן?</prompt>
+    <answer correct="false">טנסי ויליאמס</answer>
+    <answer correct="false">יוג'ין או'ניל</answer>
+    <answer correct="false">אדוארד אולבי</answer>
+    <answer correct="true">ארתור מילר</answer>
+    <explanation lang="he">ארתור מילר כתב את "מותו של סוכן" (1949) על וילי לומן, סוכן נוסע שהחלום האמריקאי שלו מתנפץ.</explanation>
+  </question>
+  <question id="bagrut_literature_091" level="4">
+    <prompt lang="he">מה מגלה רוח אביו של המלט?</prompt>
+    <answer correct="false">שהמלט חייב לשאת את אופליה</answer>
+    <answer correct="false">שפולוניוס הוא מרגל</answer>
+    <answer correct="false">שגרטרוד עומדת למות</answer>
+    <answer correct="true">שקלאודיוס רצח אותו</answer>
+    <explanation lang="he">הרוח מגלה שאחיו קלאודיוס רצח אותו ברעל שנשפך לאוזנו ונשא את גרטרוד, ודורשת מהמלט לנקום.</explanation>
+  </question>
+  <question id="bagrut_literature_092" level="4">
+    <prompt lang="he">מי כתב את המחזה "גן הדובדבנים"?</prompt>
+    <answer correct="true">אנטון צ'כוב</answer>
+    <answer correct="false">לב טולסטוי</answer>
+    <answer correct="false">מקסים גורקי</answer>
+    <answer correct="false">ניקולאי גוגול</answer>
+    <explanation lang="he">"גן הדובדבנים" (1904) הוא מחזהו האחרון של צ'כוב. הוא מתאר משפחת אצילים שמאבדת את אחוזתה ואת עולמה.</explanation>
+  </question>
+  <question id="bagrut_literature_093" level="4">
+    <prompt lang="he">לשם מה מעלה המלט "מחזה בתוך מחזה"?</prompt>
+    <answer correct="false">לבדר את אורחי החתונה</answer>
+    <answer correct="true">לבחון אם קלאודיוס אשם</answer>
+    <answer correct="false">לכבד את פולוניוס</answer>
+    <answer correct="false">ללעוג לאופליה</answer>
+    <explanation lang="he">המלט מעלה הצגה שמשחזרת את הרצח "כדי ללכוד את מצפון המלך", ותגובת קלאודיוס מסגירה את אשמתו.</explanation>
+  </question>
+  <question id="bagrut_literature_094" level="4">
+    <prompt lang="he">מה מטרת "אפקט הזרה" בתיאטרון של ברטולט ברכט?</prompt>
+    <answer correct="false">לגרום לקהל לבכות</answer>
+    <answer correct="false">להסתיר את מכונות הבמה</answer>
+    <answer correct="false">שהשחקן ייטמע בתפקידו</answer>
+    <answer correct="true">שהקהל יישאר ער וביקורתי</answer>
+    <explanation lang="he">ברכט רצה שהקהל לא ייסחף ברגש אלא יחשוב על המציאות החברתית, ולכן שבר את האשליה בשירים, בשלטים ובפנייה לקהל.</explanation>
+  </question>
+  <question id="bagrut_literature_095" level="4">
+    <prompt lang="he">באיזה מחזה של שייקספיר מופיע השדון פאק ביער שליד אתונה?</prompt>
+    <answer correct="true">חלום ליל קיץ</answer>
+    <answer correct="false">הסערה</answer>
+    <answer correct="false">הלילה השנים-עשר</answer>
+    <answer correct="false">סיפור חורף</answer>
+    <explanation lang="he">ב"חלום ליל קיץ" פאק, משרתו של אוברון מלך הפיות, מבלבל זוגות אוהבים ביער שליד אתונה בעזרת שיקוי אהבה.</explanation>
+  </question>
+  <question id="bagrut_literature_096" level="5">
+    <prompt lang="he">מי הורג את מרקוציו ב"רומיאו ויוליה"?</prompt>
+    <answer correct="false">רומיאו</answer>
+    <answer correct="false">פריס</answer>
+    <answer correct="true">טיבלט</answer>
+    <answer correct="false">בנבוליו</answer>
+    <explanation lang="he">טיבלט, בן דודה של יוליה, פוצע את מרקוציו למוות כשרומיאו מנסה להפריד ביניהם. רומיאו הורג את טיבלט ומוגלה.</explanation>
+  </question>
+  <question id="bagrut_literature_097" level="5">
+    <prompt lang="he">באיזה מחזה של שייקספיר נאמרות המילים "גם אתה, ברוטוס?"</prompt>
+    <answer correct="true">יוליוס קיסר</answer>
+    <answer correct="false">אנטוניוס וקלאופטרה</answer>
+    <answer correct="false">קוריולנוס</answer>
+    <answer correct="false">טיטוס אנדרוניקוס</answer>
+    <explanation lang="he">ב"יוליוס קיסר" אומר קיסר "Et tu, Brute?" כשהוא רואה את ידידו ברוטוס בין רוצחיו.</explanation>
+  </question>
+  <question id="bagrut_literature_098" level="5">
+    <prompt lang="he">כמה סונטות יש בקובץ הסונטות של שייקספיר שיצא לאור ב-1609?</prompt>
+    <answer correct="false">100</answer>
+    <answer correct="false">114</answer>
+    <answer correct="false">144</answer>
+    <answer correct="true">154</answer>
+    <explanation lang="he">קובץ הסונטות של שייקספיר (1609) כולל 154 סונטות. רבות מהן פונות ל"עלם הנאה", ואחרות ל"גברת האפלה".</explanation>
+  </question>
+  <question id="bagrut_literature_099" level="5">
+    <prompt lang="he">ב"מקבת", מי לא "נולד מאישה" במובן הנבואה, והורג את מקבת?</prompt>
+    <answer correct="true">מקדאף</answer>
+    <answer correct="false">בנקו</answer>
+    <answer correct="false">מלקולם</answer>
+    <answer correct="false">פליאנס</answer>
+    <explanation lang="he">הרוחות הבטיחו שאיש "שנולד מאישה" לא יפגע במקבת, אבל מקדאף "נקרע בטרם עת מרחם אמו", והוא הורג אותו.</explanation>
+  </question>
+  <question id="bagrut_literature_100" level="5">
+    <prompt lang="he">מי כתב את הקומדיה "טרטיף" על אדם צבוע שמתחזה לאדוק?</prompt>
+    <answer correct="false">ז'אן ראסין</answer>
+    <answer correct="true">מולייר</answer>
+    <answer correct="false">פייר קורניי</answer>
+    <answer correct="false">וולטר</answer>
+    <explanation lang="he">מולייר כתב את "טרטיף" (1664), קומדיה על צבוע שמתחזה לאדוק ומשתלט על בית משפחה. המחזה נאסר תחילה להצגה.</explanation>
+  </question>
+  <question id="bagrut_literature_101" level="1">
+    <prompt lang="he">מי מכונה "המשורר הלאומי" של העם העברי?</prompt>
+    <answer correct="false">רחל</answer>
+    <answer correct="false">נתן אלתרמן</answer>
+    <answer correct="false">יהודה עמיחי</answer>
+    <answer correct="true">חיים נחמן ביאליק</answer>
+    <explanation lang="he">חיים נחמן ביאליק (1873-1934) מכונה המשורר הלאומי. שיריו, כמו "המתמיד" ו"לבדי", עיצבו את השירה העברית החדשה.</explanation>
+  </question>
+  <question id="bagrut_literature_102" level="1">
+    <prompt lang="he">איזו משוררת, המוכרת בשמה הפרטי, כתבה על הכנרת ונקברה לחופה?</prompt>
+    <answer correct="true">רחל</answer>
+    <answer correct="false">זלדה</answer>
+    <answer correct="false">לאה גולדברג</answer>
+    <answer correct="false">דליה רביקוביץ'</answer>
+    <explanation lang="he">רחל בלובשטיין, "רחל המשוררת", עבדה בחוות כנרת, כתבה עליה שירים ונקברה בבית הקברות כנרת (1931).</explanation>
+  </question>
+  <question id="bagrut_literature_103" level="1">
+    <prompt lang="he">מי כתב את השיר "אל הציפור" ("שלום רב שובך, ציפורה נחמדת")?</prompt>
+    <answer correct="false">שאול טשרניחובסקי</answer>
+    <answer correct="false">רחל</answer>
+    <answer correct="false">נתן אלתרמן</answer>
+    <answer correct="true">חיים נחמן ביאליק</answer>
+    <explanation lang="he">"אל הציפור" (1892) הוא השיר הראשון שביאליק פרסם. הדובר בגולה שואל את הציפור ששבה מארצות החום על ארץ ישראל.</explanation>
+  </question>
+  <question id="bagrut_literature_104" level="1">
+    <prompt lang="he">מאת מי ספר הילדים "דירה להשכיר"?</prompt>
+    <answer correct="false">חיים נחמן ביאליק</answer>
+    <answer correct="false">נתן אלתרמן</answer>
+    <answer correct="true">לאה גולדברג</answer>
+    <answer correct="false">רחל</answer>
+    <explanation lang="he">ב"דירה להשכיר" של לאה גולדברג באים בעלי חיים לראות דירה פנויה בבית בן חמש קומות, והיונה בוחרת בה בזכות השכנים.</explanation>
+  </question>
+  <question id="bagrut_literature_105" level="1">
+    <prompt lang="he">מי כתב את השיר "מגש הכסף"?</prompt>
+    <answer correct="false">חיים גורי</answer>
+    <answer correct="false">יהודה עמיחי</answer>
+    <answer correct="false">אורי צבי גרינברג</answer>
+    <answer correct="true">נתן אלתרמן</answer>
+    <explanation lang="he">אלתרמן כתב את "מגש הכסף" ב-1947, בהשראת דברי חיים ויצמן שמדינה אינה ניתנת לעם על מגש של כסף.</explanation>
+  </question>
+  <question id="bagrut_literature_106" level="2">
+    <prompt lang="he">בעקבות איזה אירוע כתב ביאליק את "בעיר ההרגה"?</prompt>
+    <answer correct="false">מאורעות תרפ״ט בחברון</answer>
+    <answer correct="false">גזירות ת״ח ות״ט</answer>
+    <answer correct="false">ליל הבדולח</answer>
+    <answer correct="true">פוגרום קישינב</answer>
+    <explanation lang="he">ביאליק נשלח לקישינב אחרי הפוגרום ב-1903. ב"בעיר ההרגה" תיאר את הזוועה ומתח ביקורת חריפה על הפסיביות של הנרצחים.</explanation>
+  </question>
+  <question id="bagrut_literature_107" level="2">
+    <prompt lang="he">השלימו את שורת ביאליק: "הכניסיני תחת כנפך, ו..."</prompt>
+    <answer correct="false">שירי לי שיר ערש</answer>
+    <answer correct="true">היי לי אם ואחות</answer>
+    <answer correct="false">הסתירי אותי מסערה</answer>
+    <answer correct="false">קחיני הרחק מכאן</answer>
+    <explanation lang="he">"הכניסיני תחת כנפך, והיי לי אם ואחות, ויהי חיקך מקלט ראשי". השיר הולחן ומושר עד היום.</explanation>
+  </question>
+  <question id="bagrut_literature_108" level="2">
+    <prompt lang="he">באילו מילים פותח שירו של טשרניחובסקי "אני מאמין"?</prompt>
+    <answer correct="false">נחמו נחמו עמי</answer>
+    <answer correct="false">הנה מוטלות גופותינו</answer>
+    <answer correct="true">שחקי, שחקי על החלומות</answer>
+    <answer correct="false">שלום רב שובך, ציפורה</answer>
+    <explanation lang="he">"שחקי, שחקי על החלומות, זו אני החולם שח". "אני מאמין" מביע אמונה באדם, בחירות ובאחווה בין העמים.</explanation>
+  </question>
+  <question id="bagrut_literature_109" level="2">
+    <prompt lang="he">באיזה מקצוע עסק שאול טשרניחובסקי נוסף על השירה?</prompt>
+    <answer correct="false">עריכת דין</answer>
+    <answer correct="true">רפואה</answer>
+    <answer correct="false">רבנות</answer>
+    <answer correct="false">חקלאות</answer>
+    <explanation lang="he">טשרניחובסקי למד רפואה בהיידלברג ובלוזאן ועבד כרופא, בין היתר בצבא הרוסי במלחמת העולם הראשונה ובתל אביב.</explanation>
+  </question>
+  <question id="bagrut_literature_110" level="2">
+    <prompt lang="he">בשירה של רחל "עקרה", למה כמהה הדוברת?</prompt>
+    <answer correct="false">לבית משלה</answer>
+    <answer correct="true">לבן</answer>
+    <answer correct="false">לאהוב שאבד</answer>
+    <answer correct="false">לארץ מולדתה</answer>
+    <explanation lang="he">"בן לו היה לי! ילד קטן, שחור תלתלים ונבון". השיר "עקרה" מבטא כמיהה לילד שלא נולד.</explanation>
+  </question>
+  <question id="bagrut_literature_111" level="3">
+    <prompt lang="he">באיזה שיר של טשרניחובסקי הדובר כורע לפני אל יווני, סמל לחיים ולטבע?</prompt>
+    <answer correct="true">לנוכח פסל אפולו</answer>
+    <answer correct="false">אני מאמין</answer>
+    <answer correct="false">האדם אינו אלא</answer>
+    <answer correct="false">המתמיד</answer>
+    <explanation lang="he">ב"לנוכח פסל אפולו" (1899) כורע הדובר לפני אפולו, סמל לחיים, ליופי ולטבע, ומעמיד אותו מול חיי הגולה.</explanation>
+  </question>
+  <question id="bagrut_literature_112" level="3">
+    <prompt lang="he">מי כתב "האדם אינו אלא תבנית נוף מולדתו"?</prompt>
+    <answer correct="true">שאול טשרניחובסקי</answer>
+    <answer correct="false">חיים נחמן ביאליק</answer>
+    <answer correct="false">אברהם שלונסקי</answer>
+    <answer correct="false">נתן אלתרמן</answer>
+    <explanation lang="he">השורה לקוחה משיר של טשרניחובסקי (1925), שבו הדובר מתגעגע לנופי ילדותו באוקראינה.</explanation>
+  </question>
+  <question id="bagrut_literature_113" level="3">
+    <prompt lang="he">השלימו מתוך "האורנים" של לאה גולדברג: "כאן לא אשמע את קול ה..."</prompt>
+    <answer correct="true">קוקייה</answer>
+    <answer correct="false">זמיר</answer>
+    <answer correct="false">יונה</answer>
+    <answer correct="false">חסידה</answer>
+    <explanation lang="he">"כאן לא אשמע את קול הקוקייה": השיר מבטא קרע בין נופי הילדות באירופה לבין הארץ, כאב של "שתי המולדות".</explanation>
+  </question>
+  <question id="bagrut_literature_114" level="3">
+    <prompt lang="he">מהו ספר השירים הראשון של נתן אלתרמן (1938)?</prompt>
+    <answer correct="false">שמחת עניים</answer>
+    <answer correct="false">עיר היונה</answer>
+    <answer correct="true">כוכבים בחוץ</answer>
+    <answer correct="false">הטור השביעי</answer>
+    <explanation lang="he">"כוכבים בחוץ" (1938) היה ספר שיריו הראשון של אלתרמן. אחריו באו "שמחת עניים" (1941) ו"עיר היונה" (1957).</explanation>
+  </question>
+  <question id="bagrut_literature_115" level="3">
+    <prompt lang="he">איזה שיר של רחל פותח ב"לא שרתי לך, ארצי, ולא פיארתי שמך"?</prompt>
+    <answer correct="false">כנרת</answer>
+    <answer correct="false">עקרה</answer>
+    <answer correct="true">אל ארצי</answer>
+    <answer correct="false">ואולי</answer>
+    <explanation lang="he">ב"אל ארצי" מתארת רחל אהבה צנועה לארץ: לא מעשי גבורה, אלא "רק שביל כבשו רגליי על פני השדה".</explanation>
+  </question>
+  <question id="bagrut_literature_116" level="4">
+    <prompt lang="he">היכן נולד חיים נחמן ביאליק?</prompt>
+    <answer correct="false">בעיר הנמל אודסה</answer>
+    <answer correct="false">בעיר הבירה ורשה</answer>
+    <answer correct="false">בעיר וילנה שבליטא</answer>
+    <answer correct="true">בכפר ראדי בווהלין</answer>
+    <explanation lang="he">ביאליק נולד ב-1873 בכפר ראדי שבווהלין (אוקראינה), גדל בז'יטומיר, חי שנים רבות באודסה ועלה לתל אביב ב-1924.</explanation>
+  </question>
+  <question id="bagrut_literature_117" level="4">
+    <prompt lang="he">באיזה עיתון פורסם "הטור השביעי" של אלתרמן?</prompt>
+    <answer correct="false">הארץ</answer>
+    <answer correct="false">מעריב</answer>
+    <answer correct="true">דבר</answer>
+    <answer correct="false">ידיעות אחרונות</answer>
+    <explanation lang="he">"הטור השביעי" היה טור שירה אקטואלית שאלתרמן פרסם בעיתון "דבר" משנות ה-40, ובו הגיב על אירועי השעה.</explanation>
+  </question>
+  <question id="bagrut_literature_118" level="4">
+    <prompt lang="he">מהו ספר שיריה הראשון של רחל (1927)?</prompt>
+    <answer correct="false">מנגד</answer>
+    <answer correct="true">ספיח</answer>
+    <answer correct="false">נבו</answer>
+    <answer correct="false">שירת רחל</answer>
+    <explanation lang="he">"ספיח" (1927) היה ספרה הראשון של רחל. אחריו יצא "מנגד" (1930), ו"נבו" ראה אור אחרי מותה ב-1931.</explanation>
+  </question>
+  <question id="bagrut_literature_119" level="4">
+    <prompt lang="he">איזה קובץ ערכו ביאליק ויהושע חנא רבניצקי?</prompt>
+    <answer correct="false">משנה ברורה</answer>
+    <answer correct="false">קיצור שולחן ערוך</answer>
+    <answer correct="true">ספר האגדה</answer>
+    <answer correct="false">ספר הזוהר</answer>
+    <explanation lang="he">ביאליק ורבניצקי כינסו ב"ספר האגדה" (1908-1911) אגדות חז״ל מן התלמוד ומן המדרש, ערוכות לפי נושאים.</explanation>
+  </question>
+  <question id="bagrut_literature_120" level="4">
+    <prompt lang="he">השלימו את שירה של לאה גולדברג: "בארץ אהבתי ה... פורחת"</prompt>
+    <answer correct="false">הזית</answer>
+    <answer correct="true">השקדייה</answer>
+    <answer correct="false">התאנה</answer>
+    <answer correct="false">הרימון</answer>
+    <explanation lang="he">"בארץ אהבתי השקדייה פורחת", מתוך "משירי ארץ אהבתי" של לאה גולדברג, הוא מן השירים המושרים שלה.</explanation>
+  </question>
+  <question id="bagrut_literature_121" level="5">
+    <prompt lang="he">אילו אפוסים יווניים תרגם טשרניחובסקי לעברית?</prompt>
+    <answer correct="true">האיליאדה והאודיסאה</answer>
+    <answer correct="false">האנאידה והמטמורפוזות</answer>
+    <answer correct="false">ביוולף והאדה</answer>
+    <answer correct="false">הקומדיה האלוהית</answer>
+    <explanation lang="he">טשרניחובסקי, חובב התרבות היוונית, תרגם לעברית את האיליאדה ואת האודיסאה של הומרוס, וגם את עלילות גלגמש.</explanation>
+  </question>
+  <question id="bagrut_literature_122" level="5">
+    <prompt lang="he">מי כתב את השיר "עמל" ("הלבישיני, אמא כשרה, כתונת פסים לכבוד")?</prompt>
+    <answer correct="false">נתן אלתרמן</answer>
+    <answer correct="false">חיים נחמן ביאליק</answer>
+    <answer correct="false">אורי צבי גרינברג</answer>
+    <answer correct="true">אברהם שלונסקי</answer>
+    <explanation lang="he">שלונסקי כתב את "עמל" בשנות ה-20, כשעבד כחלוץ בסלילת כבישים. השיר מקדש את עבודת הכפיים בלשון של תפילה.</explanation>
+  </question>
+  <question id="bagrut_literature_123" level="5">
+    <prompt lang="he">ב"מגש הכסף" של אלתרמן, מי הם "מגש הכסף"?</prompt>
+    <answer correct="false">ראשי המדינה המייסדים</answer>
+    <answer correct="true">נערה ונער לוחמים</answer>
+    <answer correct="false">ניצולי השואה</answer>
+    <answer correct="false">פקידי המנדט הבריטי</answer>
+    <explanation lang="he">בסוף השיר הנערה והנער, עייפים ומאובקים, אומרים: "אנחנו מגש הכסף שעליו ניתנה לך מדינת היהודים".</explanation>
+  </question>
+  <question id="bagrut_literature_124" level="5">
+    <prompt lang="he">מאת מי השורה "שם הרי גולן, הושט היד וגע בם"?</prompt>
+    <answer correct="true">רחל</answer>
+    <answer correct="false">אסתר ראב</answer>
+    <answer correct="false">לאה גולדברג</answer>
+    <answer correct="false">זלדה</answer>
+    <explanation lang="he">השורה פותחת את השיר "כנרת" של רחל, שמתאר את השקט על שפת הכנרת ואת הרי הגולן שנראים מעבר למים.</explanation>
+  </question>
+  <question id="bagrut_literature_125" level="5">
+    <prompt lang="he">השלימו את שירו של ביאליק "אחרי מותי": "היה איש – וראו..."</prompt>
+    <answer correct="false">לא שר עוד</answer>
+    <answer correct="true">איננו עוד</answer>
+    <answer correct="false">הלך לדרכו</answer>
+    <answer correct="false">נשכח מלב</answer>
+    <explanation lang="he">"אחרי מותי סִפדו ככה לי: היה איש – וראו: איננו עוד". הדובר מספיד את עצמו כמי ששירת חייו נפסקה באמצע.</explanation>
+  </question>
+  <question id="bagrut_literature_126" level="1">
+    <prompt lang="he">מי כתבה את השיר "לכל איש יש שם"?</prompt>
+    <answer correct="false">רחל</answer>
+    <answer correct="true">זלדה</answer>
+    <answer correct="false">לאה גולדברג</answer>
+    <answer correct="false">יונה וולך</answer>
+    <explanation lang="he">"לכל איש יש שם, שנתן לו אלוהים ונתנו לו אביו ואמו". השיר של זלדה נקרא בטקסים ביום הזיכרון לשואה ולגבורה.</explanation>
+  </question>
+  <question id="bagrut_literature_127" level="1">
+    <prompt lang="he">מי כתב את השיר "אלוהים מרחם על ילדי הגן"?</prompt>
+    <answer correct="false">נתן אלתרמן</answer>
+    <answer correct="false">חיים גורי</answer>
+    <answer correct="false">נתן זך</answer>
+    <answer correct="true">יהודה עמיחי</answer>
+    <explanation lang="he">"אלוהים מרחם על ילדי הגן, פחות מזה על ילדי בית הספר, ועל הגדולים לא ירחם עוד" הוא משיריו הידועים של עמיחי.</explanation>
+  </question>
+  <question id="bagrut_literature_128" level="1">
+    <prompt lang="he">מי כתב את "שיר הרעות" ("על הנגב יורד ליל הסתיו")?</prompt>
+    <answer correct="false">נתן אלתרמן</answer>
+    <answer correct="false">נעמי שמר</answer>
+    <answer correct="true">חיים גורי</answer>
+    <answer correct="false">יהודה עמיחי</answer>
+    <explanation lang="he">חיים גורי כתב את "שיר הרעות" ב-1948 לזכר חבריו שנפלו במלחמת העצמאות, וסשה ארגוב הלחין אותו.</explanation>
+  </question>
+  <question id="bagrut_literature_129" level="1">
+    <prompt lang="he">מי כתב "ליבי במזרח ואנוכי בסוף מערב"?</prompt>
+    <answer correct="false">שלמה אבן גבירול</answer>
+    <answer correct="false">שמואל הנגיד</answer>
+    <answer correct="false">אברהם אבן עזרא</answer>
+    <answer correct="true">יהודה הלוי</answer>
+    <explanation lang="he">רבי יהודה הלוי, משורר תור הזהב בספרד, ביטא בשיר זה את געגועיו לציון. בסוף ימיו יצא בדרכו לארץ ישראל.</explanation>
+  </question>
+  <question id="bagrut_literature_130" level="1">
+    <prompt lang="he">איזה תיאטרון הוא התיאטרון הלאומי של ישראל?</prompt>
+    <answer correct="true">הבימה</answer>
+    <answer correct="false">הקאמרי</answer>
+    <answer correct="false">גשר</answer>
+    <answer correct="false">בית ליסין</answer>
+    <explanation lang="he">הבימה נוסד במוסקבה ב-1917, עבר לארץ, וב-1958 הוכרז כתיאטרון הלאומי של ישראל.</explanation>
+  </question>
+  <question id="bagrut_literature_131" level="2">
+    <prompt lang="he">בשיר "תיירים" של עמיחי, מאיזו תקופה הקשת שהמדריך מצביע עליה?</prompt>
+    <answer correct="false">הצלבנית</answer>
+    <answer correct="false">העות'מאנית</answer>
+    <answer correct="false">ימי הבית הראשון</answer>
+    <answer correct="true">הרומית</answer>
+    <explanation lang="he">המדריך אומר: "רואים את האיש עם הסלים? קצת ימינה מראשו יש קשת מן התקופה הרומית". הגאולה תבוא כשיצביעו על האדם עצמו.</explanation>
+  </question>
+  <question id="bagrut_literature_132" level="2">
+    <prompt lang="he">מי כתב את "עוץ לי גוץ לי"?</prompt>
+    <answer correct="false">לאה גולדברג</answer>
+    <answer correct="false">נתן אלתרמן</answer>
+    <answer correct="false">מרים ילן-שטקליס</answer>
+    <answer correct="true">אברהם שלונסקי</answer>
+    <explanation lang="he">אברהם שלונסקי כתב את "עוץ לי גוץ לי", מחזה בחרוזים לילדים על פי מעשייה של האחים גרים.</explanation>
+  </question>
+  <question id="bagrut_literature_133" level="2">
+    <prompt lang="he">מי כתב את השיר "כתוב בעפרון בקרון החתום"?</prompt>
+    <answer correct="true">דן פגיס</answer>
+    <answer correct="false">אבא קובנר</answer>
+    <answer correct="false">אורי צבי גרינברג</answer>
+    <answer correct="false">נתן זך</answer>
+    <explanation lang="he">בשירו של דן פגיס, ניצול שואה, כותבת חוה בקרון: "כאן במשלוח הזה אני חוה עם הבל בני", ומבקשת למסור משהו לקין.</explanation>
+  </question>
+  <question id="bagrut_literature_134" level="2">
+    <prompt lang="he">מי הוא העולה החדש במעברה, גיבור הסאטירה של אפרים קישון?</prompt>
+    <answer correct="false">קזבלן</answer>
+    <answer correct="false">אורי</answer>
+    <answer correct="false">אליק</answer>
+    <answer correct="true">סאלח שבתי</answer>
+    <explanation lang="he">סאלח שבתי, גיבור הסאטירה של קישון שהפכה לסרט ב-1964, הוא עולה חדש שנאבק בבירוקרטיה במעברה.</explanation>
+  </question>
+  <question id="bagrut_literature_135" level="2">
+    <prompt lang="he">מי כתבה את השיר "בובה ממוכנת"?</prompt>
+    <answer correct="false">לאה גולדברג</answer>
+    <answer correct="true">דליה רביקוביץ'</answer>
+    <answer correct="false">יונה וולך</answer>
+    <answer correct="false">זלדה</answer>
+    <explanation lang="he">ב"בובה ממוכנת" של דליה רביקוביץ' הדוברת היא בובה שנופלת ונשברת, ואחרי שמתקנים אותה היא שבה להיות "בובה מתוקנת".</explanation>
+  </question>
+  <question id="bagrut_literature_136" level="3">
+    <prompt lang="he">היכן נולד יהודה עמיחי?</prompt>
+    <answer correct="true">בווירצבורג שבגרמניה</answer>
+    <answer correct="false">בווינה שבאוסטריה</answer>
+    <answer correct="false">בקרקוב שבפולין</answer>
+    <answer correct="false">בירושלים</answer>
+    <explanation lang="he">עמיחי נולד ב-1924 בווירצבורג שבגרמניה ועלה לארץ עם משפחתו ב-1936. רוב חייו חי בירושלים, שמופיעה רבות בשיריו.</explanation>
+  </question>
+  <question id="bagrut_literature_137" level="3">
+    <prompt lang="he">מי כתב את הפיוט "כתר מלכות"?</prompt>
+    <answer correct="true">שלמה אבן גבירול</answer>
+    <answer correct="false">יהודה הלוי</answer>
+    <answer correct="false">שמואל הנגיד</answer>
+    <answer correct="false">משה אבן עזרא</answer>
+    <explanation lang="he">"כתר מלכות" של רבי שלמה אבן גבירול, משורר תור הזהב בספרד, הוא שירה פילוסופית על גדולת הבורא, ונהוג לאומרו ביום הכיפורים.</explanation>
+  </question>
+  <question id="bagrut_literature_138" level="3">
+    <prompt lang="he">מי נחשבת למשוררת העברית הראשונה שנולדה בארץ, מחברת "קמשונים"?</prompt>
+    <answer correct="true">אסתר ראב</answer>
+    <answer correct="false">רחל</answer>
+    <answer correct="false">יוכבד בת-מרים</answer>
+    <answer correct="false">אנדה עמיר</answer>
+    <explanation lang="he">אסתר ראב נולדה בפתח תקווה ב-1894, וספרה "קמשונים" (1930) מלא בנופי הארץ שבהם גדלה.</explanation>
+  </question>
+  <question id="bagrut_literature_139" level="3">
+    <prompt lang="he">מי כתב את ספר השירים "מנחה מרוקאית" (1976)?</prompt>
+    <answer correct="false">רוני סומק</answer>
+    <answer correct="false">סמי שלום שטרית</answer>
+    <answer correct="true">ארז ביטון</answer>
+    <answer correct="false">חביבה פדיה</answer>
+    <explanation lang="he">ארז ביטון, שנולד באלג'יריה למשפחה ממרוקו, נחשב לחלוץ השירה המזרחית בישראל. ב-2015 זכה בפרס ישראל.</explanation>
+  </question>
+  <question id="bagrut_literature_140" level="3">
+    <prompt lang="he">השלימו את עמיחי: "מן המקום שבו אנו צודקים..."</prompt>
+    <answer correct="false">לא יישמע עוד קול</answer>
+    <answer correct="true">לא יצמחו לעולם פרחים באביב</answer>
+    <answer correct="false">לא נראה את האופק</answer>
+    <answer correct="false">לא נצא לעולם</answer>
+    <explanation lang="he">"מן המקום שבו אנו צודקים לא יצמחו לעולם פרחים באביב. המקום שבו אנו צודקים הוא רמוס וקשה כמו חצר".</explanation>
+  </question>
+  <question id="bagrut_literature_141" level="4">
+    <prompt lang="he">איזו סאטירה של חנוך לוין מ-1970 עוררה סערה ציבורית והורדה מהבמה?</prompt>
+    <answer correct="false">קרום</answer>
+    <answer correct="false">אורזי מזוודות</answer>
+    <answer correct="true">מלכת אמבטיה</answer>
+    <answer correct="false">אשכבה</answer>
+    <explanation lang="he">"מלכת אמבטיה" (1970) לעגה לאופוריה שאחרי מלחמת ששת הימים ועוררה סערה, עד שהקאמרי הפסיק להציג אותה.</explanation>
+  </question>
+  <question id="bagrut_literature_142" level="4">
+    <prompt lang="he">שירתו של מי עמדה במרכז מסת הביקורת של נתן זך מ-1959, שסימנה מפנה דורי?</prompt>
+    <answer correct="false">ביאליק</answer>
+    <answer correct="false">עמיחי</answer>
+    <answer correct="false">רחל</answer>
+    <answer correct="true">אלתרמן</answer>
+    <explanation lang="he">ב"הרהורים על שירת אלתרמן" (1959) תקף זך את המשקל, החריזה והפאתוס, וקרא לשירה אישית ודיבורית יותר.</explanation>
+  </question>
+  <question id="bagrut_literature_143" level="4">
+    <prompt lang="he">איזה משורר עברי מימי הביניים היה וזיר ומפקד צבא בממלכת גרנדה?</prompt>
+    <answer correct="false">יהודה הלוי</answer>
+    <answer correct="false">שלמה אבן גבירול</answer>
+    <answer correct="true">שמואל הנגיד</answer>
+    <answer correct="false">אברהם אבן עזרא</answer>
+    <explanation lang="he">שמואל הנגיד (993-1056) היה וזיר ומצביא בגרנדה, וכתב שירי מלחמה על קרבות שבהם פיקד.</explanation>
+  </question>
+  <question id="bagrut_literature_144" level="4">
+    <prompt lang="he">לזכר מי כתב חיים גורי את "הנה מוטלות גופותינו"?</prompt>
+    <answer correct="false">הרוגי האלטלנה</answer>
+    <answer correct="true">לוחמי הל״ה</answer>
+    <answer correct="false">מעפילי אקסודוס</answer>
+    <answer correct="false">הנופלים בלטרון</answer>
+    <explanation lang="he">"הנה מוטלות גופותינו, שורה ארוכה ארוכה" נכתב לזכר הל״ה, 35 לוחמים שנפלו בדרכם לגוש עציון בינואר 1948.</explanation>
+  </question>
+  <question id="bagrut_literature_145" level="4">
+    <prompt lang="he">איזה מחזה של יהושע סובול מתרחש בתיאטרון של גטו וילנה?</prompt>
+    <answer correct="false">נפש יהודי</answer>
+    <answer correct="false">ליל העשרים</answer>
+    <answer correct="true">גטו</answer>
+    <answer correct="false">כפר</answer>
+    <explanation lang="he">"גטו" (1984) של יהושע סובול מתאר את התיאטרון שפעל בגטו וילנה תחת השלטון הנאצי, והועלה בתיאטראות רבים בעולם.</explanation>
+  </question>
+  <question id="bagrut_literature_146" level="5">
+    <prompt lang="he">איזה רומן כתב יהודה עמיחי?</prompt>
+    <answer correct="false">מיכאל שלי</answer>
+    <answer correct="true">לא מעכשיו לא מכאן</answer>
+    <answer correct="false">המאהב</answer>
+    <answer correct="false">הוא הלך בשדות</answer>
+    <explanation lang="he">"לא מעכשיו לא מכאן" (1963) הוא הרומן של עמיחי. "מיכאל שלי" הוא של עמוס עוז, ו"המאהב" של א״ב יהושע.</explanation>
+  </question>
+  <question id="bagrut_literature_147" level="5">
+    <prompt lang="he">מהו ספר שיריה הראשון של דליה רביקוביץ' (1959)?</prompt>
+    <answer correct="false">תהום קוראת</answer>
+    <answer correct="true">אהבת תפוח הזהב</answer>
+    <answer correct="false">חורף קשה</answer>
+    <answer correct="false">הספר השלישי</answer>
+    <explanation lang="he">"אהבת תפוח הזהב" (1959) היה ספרה הראשון של רביקוביץ'. אחריו באו "חורף קשה" (1964) ו"הספר השלישי" (1969).</explanation>
+  </question>
+  <question id="bagrut_literature_148" level="5">
+    <prompt lang="he">איזה מחזה של ניסים אלוני עוסק במרד ירבעם ברחבעם?</prompt>
+    <answer correct="true">אכזר מכל המלך</answer>
+    <answer correct="false">הנסיכה האמריקאית</answer>
+    <answer correct="false">בגדי המלך</answer>
+    <answer correct="false">הדודה ליזה</answer>
+    <explanation lang="he">"אכזר מכל המלך" (1953), מחזהו הראשון של ניסים אלוני, מעבד את סיפור פילוג הממלכה מספר מלכים ובוחן כוח ושלטון.</explanation>
+  </question>
+  <question id="bagrut_literature_149" level="5">
+    <prompt lang="he">איזה ספר של אורי צבי גרינברג (1951) הוא קינה על השואה?</prompt>
+    <answer correct="false">אנקראון על קוטב העצבון</answer>
+    <answer correct="false">הגברות העולה</answer>
+    <answer correct="true">רחובות הנהר</answer>
+    <answer correct="false">ספר הקטרוג והאמונה</answer>
+    <explanation lang="he">"רחובות הנהר" (1951) הוא ספר הקינות הגדול של אורי צבי גרינברג על השואה, שבה נרצחו גם הוריו ואחיותיו.</explanation>
+  </question>
+  <question id="bagrut_literature_150" level="5">
+    <prompt lang="he">איזה מחזה של ש. אנסקי נעשה להצגה המפורסמת ביותר של הבימה?</prompt>
+    <answer correct="false">הגולם</answer>
+    <answer correct="false">טוביה החולב</answer>
+    <answer correct="true">הדיבוק</answer>
+    <answer correct="false">האוצר</answer>
+    <explanation lang="he">"הדיבוק" של ש. אנסקי, בבימוי יבגני וכטנגוב (1922), הוצג בידי הבימה מאות פעמים ונעשה לסמל של התיאטרון.</explanation>
+  </question>
+  <question id="bagrut_literature_151" level="1">
+    <prompt lang="he">איזה סופר עברי זכה בפרס נובל לספרות ב-1966?</prompt>
+    <answer correct="false">עמוס עוז</answer>
+    <answer correct="true">ש״י עגנון</answer>
+    <answer correct="false">דויד גרוסמן</answer>
+    <answer correct="false">א״ב יהושע</answer>
+    <explanation lang="he">ש״י עגנון זכה בפרס נובל לספרות ב-1966, יחד עם המשוררת היהודייה-גרמנייה נלי זקס.</explanation>
+  </question>
+  <question id="bagrut_literature_152" level="1">
+    <prompt lang="he">מי כתב את "סיפור על אהבה וחושך"?</prompt>
+    <answer correct="false">דויד גרוסמן</answer>
+    <answer correct="true">עמוס עוז</answer>
+    <answer correct="false">מאיר שלו</answer>
+    <answer correct="false">א״ב יהושע</answer>
+    <explanation lang="he">"סיפור על אהבה וחושך" (2002) הוא ספר זיכרונות של עמוס עוז על ילדותו בירושלים ועל אמו, ששמה קץ לחייה כשהיה בן 12.</explanation>
+  </question>
+  <question id="bagrut_literature_153" level="1">
+    <prompt lang="he">באיזו סוגה מוכר אתגר קרת במיוחד?</prompt>
+    <answer correct="true">סיפורים קצרים מאוד</answer>
+    <answer correct="false">פואמות אפיות</answer>
+    <answer correct="false">רומנים היסטוריים</answer>
+    <answer correct="false">מחזות לבמה</answer>
+    <explanation lang="he">אתגר קרת ידוע בסיפורים קצרצרים, מצחיקים ועצובים, החל מ"צינורות" (1992). ספריו תורגמו לשפות רבות.</explanation>
+  </question>
+  <question id="bagrut_literature_154" level="1">
+    <prompt lang="he">מי כתב את "יש ילדים זיגזג" ואת "מישהו לרוץ איתו"?</prompt>
+    <answer correct="false">עמוס עוז</answer>
+    <answer correct="false">אתגר קרת</answer>
+    <answer correct="true">דויד גרוסמן</answer>
+    <answer correct="false">מאיר שלו</answer>
+    <explanation lang="he">דויד גרוסמן כתב את שני הספרים. ב"מישהו לרוץ איתו" אסף רץ בירושלים אחרי כלבה כדי למצוא את בעליה, תמר.</explanation>
+  </question>
+  <question id="bagrut_literature_155" level="1">
+    <prompt lang="he">באיזה רומן של משה שמיר הגיבור הוא אורי, בן קיבוץ?</prompt>
+    <answer correct="true">הוא הלך בשדות</answer>
+    <answer correct="false">ימי צקלג</answer>
+    <answer correct="false">סיפור על אהבה וחושך</answer>
+    <answer correct="false">לא מעכשיו לא מכאן</answer>
+    <explanation lang="he">"הוא הלך בשדות" (1947) מספר על אורי, בן קיבוץ ולוחם פלמ״ח שנהרג בסוף הסיפור. הרומן עובד גם למחזה ולסרט.</explanation>
+  </question>
+  <question id="bagrut_literature_156" level="2">
+    <prompt lang="he">מי המספר ב"מיכאל שלי" של עמוס עוז?</prompt>
+    <answer correct="false">מיכאל גונן</answer>
+    <answer correct="false">יאיר, בנם</answer>
+    <answer correct="false">שכן מן השכונה</answer>
+    <answer correct="true">חנה, אשתו של מיכאל</answer>
+    <explanation lang="he">חנה גונן מספרת בגוף ראשון על נישואיה למיכאל, גאולוג צעיר, בירושלים של שנות ה-50, ועל עולם הפנטזיה שלה.</explanation>
+  </question>
+  <question id="bagrut_literature_157" level="2">
+    <prompt lang="he">מאין לקח עגנון את שם העט שלו?</prompt>
+    <answer correct="true">מסיפורו "עגונות"</answer>
+    <answer correct="false">משם עיר הולדתו</answer>
+    <answer correct="false">משם אביו</answer>
+    <answer correct="false">מפסוק בתנ״ך</answer>
+    <explanation lang="he">שמואל יוסף צ'צ'קס חתם "עגנון" על שם סיפורו "עגונות" (1908), הראשון שפרסם בארץ, ובהמשך אימץ את השם רשמית.</explanation>
+  </question>
+  <question id="bagrut_literature_158" level="2">
+    <prompt lang="he">איזה ספר של דויד גרוסמן זכה בפרס מאן בוקר הבינלאומי ב-2017?</prompt>
+    <answer correct="false">עיין ערך: אהבה</answer>
+    <answer correct="false">אישה בורחת מבשורה</answer>
+    <answer correct="false">הזמן הצהוב</answer>
+    <answer correct="true">סוס אחד נכנס לבר</answer>
+    <explanation lang="he">"סוס אחד נכנס לבר" מתאר ערב סטנדאפ בנתניה, שבו הקומיקאי דובל'ה ג' חושף את פצעי חייו. הספר זכה בפרס ב-2017.</explanation>
+  </question>
+  <question id="bagrut_literature_159" level="2">
+    <prompt lang="he">ב"תמול שלשום" של עגנון, מי הוא בלק?</prompt>
+    <answer correct="false">חלוץ מגליציה</answer>
+    <answer correct="false">צייר מירושלים</answer>
+    <answer correct="false">בעל חנות ביפו</answer>
+    <answer correct="true">כלב משוטט</answer>
+    <explanation lang="he">יצחק קומר, חלוץ מגליציה, כותב בצחוק "כלב משוגע" על גבו של הכלב בלק. מאז רודפים את בלק, עד שהוא נושך את יצחק.</explanation>
+  </question>
+  <question id="bagrut_literature_160" level="2">
+    <prompt lang="he">מי כתב את "מר מאני"?</prompt>
+    <answer correct="false">עמוס עוז</answer>
+    <answer correct="true">א״ב יהושע</answer>
+    <answer correct="false">סמי מיכאל</answer>
+    <answer correct="false">אהרן אפלפלד</answer>
+    <explanation lang="he">"מר מאני" (1990) של א״ב יהושע עוקב אחר שישה דורות במשפחת מאני דרך חמש שיחות שנעות אחורה בזמן.</explanation>
+  </question>
+  <question id="bagrut_literature_161" level="3">
+    <prompt lang="he">איזה רומן של עגנון מספר על אהבתו של הירשל לבלומה?</prompt>
+    <answer correct="false">תמול שלשום</answer>
+    <answer correct="true">סיפור פשוט</answer>
+    <answer correct="false">הכנסת כלה</answer>
+    <answer correct="false">שירה</answer>
+    <explanation lang="he">ב"סיפור פשוט" (1935) הירשל, בן למשפחה אמידה בשבוש, אוהב את בלומה, קרובה ענייה, אך נישא לאחרת בלחץ הוריו.</explanation>
+  </question>
+  <question id="bagrut_literature_162" level="3">
+    <prompt lang="he">מי כתב את "סיפור חרבת חזעה" (1949)?</prompt>
+    <answer correct="true">ס. יזהר</answer>
+    <answer correct="false">משה שמיר</answer>
+    <answer correct="false">חיים גורי</answer>
+    <answer correct="false">יגאל מוסינזון</answer>
+    <explanation lang="he">ס. יזהר כתב את "חרבת חזעה" על גירוש תושבי כפר ערבי במלחמת העצמאות, מנקודת מבטו של חייל. הסיפור עורר ויכוח ציבורי.</explanation>
+  </question>
+  <question id="bagrut_literature_163" level="3">
+    <prompt lang="he">איזה ספר נחשב לרומן העברי הראשון (1853)?</prompt>
+    <answer correct="true">אהבת ציון</answer>
+    <answer correct="false">ספר הקבצנים</answer>
+    <answer correct="false">טוביה החולב</answer>
+    <answer correct="false">שכול וכישלון</answer>
+    <explanation lang="he">"אהבת ציון" (1853) של אברהם מאפו, סיפור אהבה בימי ישעיהו, נחשב לרומן העברי הראשון.</explanation>
+  </question>
+  <question id="bagrut_literature_164" level="3">
+    <prompt lang="he">ב"מול היערות" של א״ב יהושע, באיזו עבודה עובד הסטודנט?</prompt>
+    <answer correct="false">שומר לילה במוזיאון</answer>
+    <answer correct="false">מדריך טיולים בירושלים</answer>
+    <answer correct="false">מורה בקיבוץ</answer>
+    <answer correct="true">צופה אש ביער</answer>
+    <explanation lang="he">סטודנט נצחי נעשה צופה אש ביער של הקרן הקיימת, שבו גרים ערבי אילם ובתו. היער, שניטע על חורבות כפר, עולה באש.</explanation>
+  </question>
+  <question id="bagrut_literature_165" level="3">
+    <prompt lang="he">איזה סופר עברי נרצח במאורעות 1921 ביפו?</prompt>
+    <answer correct="false">מנדלי מוכר ספרים</answer>
+    <answer correct="false">מיכה יוסף ברדיצ'בסקי</answer>
+    <answer correct="true">יוסף חיים ברנר</answer>
+    <answer correct="false">אורי ניסן גנסין</answer>
+    <explanation lang="he">יוסף חיים ברנר, מחבר "שכול וכישלון" ודמות מרכזית בספרות העלייה השנייה, נרצח ב-1921 במאורעות ביפו.</explanation>
+  </question>
+  <question id="bagrut_literature_166" level="4">
+    <prompt lang="he">ב"אורח נטה ללון" של עגנון, מה מקבל המספר כשהוא שב לעיירתו?</prompt>
+    <answer correct="false">מכתב ישן מאמו המנוחה</answer>
+    <answer correct="false">ספר תורה ישן מבית הכנסת</answer>
+    <answer correct="false">שעון הזהב של אביו</answer>
+    <answer correct="true">את מפתח בית המדרש הישן</answer>
+    <explanation lang="he">המספר שב לשבוש אחרי מלחמת העולם הראשונה ומקבל את מפתח בית המדרש הישן, סמל לעולם היהודי המתפורר.</explanation>
+  </question>
+  <question id="bagrut_literature_167" level="4">
+    <prompt lang="he">מי הילד שבמרכז החלק הראשון של "עיין ערך: אהבה" של גרוסמן?</prompt>
+    <answer correct="false">אסף</answer>
+    <answer correct="false">נונו</answer>
+    <answer correct="true">מומיק</answer>
+    <answer correct="false">אורי</answer>
+    <explanation lang="he">מומיק, בן לניצולי שואה בירושלים של שנות ה-50, מנסה להבין את "החיה הנאצית" שרודפת את הוריו. אסף ונונו הם גיבורי ספרים אחרים.</explanation>
+  </question>
+  <question id="bagrut_literature_168" level="4">
+    <prompt lang="he">באיזה רומן של עגנון נודד ר' יודל חסיד כדי להשיא את בנותיו?</prompt>
+    <answer correct="false">סיפור פשוט</answer>
+    <answer correct="true">הכנסת כלה</answer>
+    <answer correct="false">אורח נטה ללון</answer>
+    <answer correct="false">תמול שלשום</answer>
+    <explanation lang="he">ב"הכנסת כלה" (1931) נודד ר' יודל חסיד העני בעיירות גליציה כדי לאסוף נדוניה לשלוש בנותיו.</explanation>
+  </question>
+  <question id="bagrut_literature_169" level="4">
+    <prompt lang="he">איזה רומן של א״ב יהושע מתרחש בשנת 999 ועוקב אחר הסוחר בן עטר?</prompt>
+    <answer correct="false">מר מאני</answer>
+    <answer correct="false">הכלה המשחררת</answer>
+    <answer correct="true">מסע אל תום האלף</answer>
+    <answer correct="false">מולכו</answer>
+    <explanation lang="he">"מסע אל תום האלף" (1997) מתאר את מסעו של בן עטר מטנג'יר לאירופה עם שתי נשותיו, בשלהי האלף הראשון.</explanation>
+  </question>
+  <question id="bagrut_literature_170" level="4">
+    <prompt lang="he">מי כתב את "ויקטוריה", שמתרחש ברובע היהודי של בגדאד?</prompt>
+    <answer correct="false">אלי עמיר</answer>
+    <answer correct="false">שמעון בלס</answer>
+    <answer correct="false">אלמוג בהר</answer>
+    <answer correct="true">סמי מיכאל</answer>
+    <explanation lang="he">"ויקטוריה" (1993) של סמי מיכאל מספר את חייה של אישה יהודייה בבגדאד של תחילת המאה ה-20 ואת עלייתה לישראל.</explanation>
+  </question>
+  <question id="bagrut_literature_171" level="5">
+    <prompt lang="he">באיזו עיירה נולד עגנון, שמופיעה בסיפוריו בשם "שבוש"?</prompt>
+    <answer correct="false">ברודי</answer>
+    <answer correct="true">בוצ'אץ'</answer>
+    <answer correct="false">לבוב</answer>
+    <answer correct="false">קרקוב</answer>
+    <explanation lang="he">עגנון נולד בבוצ'אץ' שבגליציה. העיירה מופיעה ביצירתו בשם "שבוש", ועליה כתב גם את "עיר ומלואה".</explanation>
+  </question>
+  <question id="bagrut_literature_172" level="5">
+    <prompt lang="he">באיזה רומן של עמוס עוז חוקר הסטודנט שמואל אש את דמותו של יהודה איש קריות?</prompt>
+    <answer correct="false">קופסה שחורה</answer>
+    <answer correct="false">המצב השלישי</answer>
+    <answer correct="true">הבשורה על פי יהודה</answer>
+    <answer correct="false">עד מוות</answer>
+    <explanation lang="he">"הבשורה על פי יהודה" (2014) מתרחש בירושלים של 1959 ועוסק בבגידה ובנאמנות. הוא היה ברשימה הקצרה של פרס מאן בוקר הבינלאומי.</explanation>
+  </question>
+  <question id="bagrut_literature_173" level="5">
+    <prompt lang="he">באיזה סיפור של חיים הזז נושא יודקה נאום על כך שהציונות היא מרד בהיסטוריה היהודית?</prompt>
+    <answer correct="false">הכנסת כלה</answer>
+    <answer correct="false">שכול וכישלון</answer>
+    <answer correct="false">מול היערות</answer>
+    <answer correct="true">הדרשה</answer>
+    <explanation lang="he">ב"הדרשה" (1942) יודקה, חבר קיבוץ שתקן, נואם לפני הוועד וטוען ש"ציונות ויהדות אינן דבר אחד".</explanation>
+  </question>
+  <question id="bagrut_literature_174" level="5">
+    <prompt lang="he">מי כתב את "התגנבות יחידים", על טירונים בבסיס אימונים בשנות ה-50?</prompt>
+    <answer correct="false">יורם קניוק</answer>
+    <answer correct="false">עמוס קינן</answer>
+    <answer correct="true">יהושע קנז</answer>
+    <answer correct="false">יצחק בן-נר</answer>
+    <explanation lang="he">"התגנבות יחידים" (1986) של יהושע קנז מתאר מחלקת טירונים בעלי פרופיל נמוך בבסיס אימונים בשנות ה-50, ועובד לסרט.</explanation>
+  </question>
+  <question id="bagrut_literature_175" level="5">
+    <prompt lang="he">לאיזה סרט עובדה הנובלה של אתגר קרת "הקייטנה של קנלר"?</prompt>
+    <answer correct="true">"ריסטקאטרס"</answer>
+    <answer correct="false">"מדוזות"</answer>
+    <answer correct="false">"ואלס עם באשיר"</answer>
+    <answer correct="false">"ביקור התזמורת"</answer>
+    <explanation lang="he">"הקייטנה של קנלר", על עולם שאליו מגיעים מי ששמו קץ לחייהם, עובדה לסרט האמריקאי Wristcutters (2006).</explanation>
+  </question>
+  <question id="bagrut_literature_176" level="1">
+    <prompt lang="he">מי כתב את "דון קיחוטה"?</prompt>
+    <answer correct="false">לופה דה וגה</answer>
+    <answer correct="true">מיגל דה סרוואנטס</answer>
+    <answer correct="false">גבריאל גרסיה מרקס</answer>
+    <answer correct="false">דנטה אליגיירי</answer>
+    <explanation lang="he">מיגל דה סרוואנטס פרסם את "דון קיחוטה" בשני חלקים (1605, 1615). האביר המדומה ונושא כליו סנצ'ו פנסה נודדים ברחבי ספרד.</explanation>
+  </question>
+  <question id="bagrut_literature_177" level="1">
+    <prompt lang="he">מי כתב את "1984", שבו "האח הגדול" צופה בכולם?</prompt>
+    <answer correct="true">ג'ורג' אורוול</answer>
+    <answer correct="false">אלדוס האקסלי</answer>
+    <answer correct="false">ריי ברדבורי</answer>
+    <answer correct="false">ה"ג ולס</answer>
+    <explanation lang="he">ג'ורג' אורוול פרסם את "1984" ב-1949. הרומן מתאר משטר טוטליטרי ששולט גם במחשבות, ובו וינסטון סמית מנסה למרוד.</explanation>
+  </question>
+  <question id="bagrut_literature_178" level="1">
+    <prompt lang="he">למה הופך גרגור סמסא ב"הגלגול" של קפקא?</prompt>
+    <answer correct="true">לשרץ ענקי</answer>
+    <answer correct="false">לזאב</answer>
+    <answer correct="false">לפסל אבן</answer>
+    <answer correct="false">לאיש זקן</answer>
+    <explanation lang="he">גרגור סמסא, סוכן נוסע, מתעורר בוקר אחד ומגלה שהפך לשרץ ענקי, ומשפחתו מתרחקת ממנו בהדרגה.</explanation>
+  </question>
+  <question id="bagrut_literature_179" level="1">
+    <prompt lang="he">מי היא אשתו הנאמנה של אודיסאוס, שחיכתה לו 20 שנה?</prompt>
+    <answer correct="false">הלנה</answer>
+    <answer correct="true">פנלופה</answer>
+    <answer correct="false">קירקה</answer>
+    <answer correct="false">קליפסו</answer>
+    <explanation lang="he">פנלופה דחתה את המחזרים בתחבולה: אמרה שתבחר בעל כשתסיים לארוג תכריך, ובכל לילה פרמה את מה שארגה ביום.</explanation>
+  </question>
+  <question id="bagrut_literature_180" level="1">
+    <prompt lang="he">מי כתבה את "גאווה ודעה קדומה"?</prompt>
+    <answer correct="false">שרלוט ברונטה</answer>
+    <answer correct="true">ג'יין אוסטן</answer>
+    <answer correct="false">ג'ורג' אליוט</answer>
+    <answer correct="false">וירג'יניה וולף</answer>
+    <explanation lang="he">ג'יין אוסטן פרסמה את "גאווה ודעה קדומה" ב-1813. במרכזו אליזבת בנט ומר דארסי, שמתגברים על גאוותם ועל דעותיהם הקדומות.</explanation>
+  </question>
+  <question id="bagrut_literature_181" level="2">
+    <prompt lang="he">במה טועה דון קיחוטה כשהוא רואה טחנות רוח?</prompt>
+    <answer correct="true">חושב שהן ענקים</answer>
+    <answer correct="false">חושב שהן דרקונים</answer>
+    <answer correct="false">חושב שהן טירות</answer>
+    <answer correct="false">חושב שהן אבירי אויב</answer>
+    <explanation lang="he">דון קיחוטה מסתער על טחנות הרוח מתוך אמונה שהן ענקים, למרות אזהרות סנצ'ו פנסה, ומוטל ארצה.</explanation>
+  </question>
+  <question id="bagrut_literature_182" level="2">
+    <prompt lang="he">מי הוא רב החובל שרודף אחר הלווייתן הלבן ב"מובי דיק"?</prompt>
+    <answer correct="false">ישמעאל</answer>
+    <answer correct="true">אחאב</answer>
+    <answer correct="false">קוויקג</answer>
+    <answer correct="false">סטארבק</answer>
+    <explanation lang="he">קפטן אחאב, שאיבד את רגלו למובי דיק, רודף אחריו באובססיה עד שהספינה "פקוד" טובעת. רק ישמעאל, המספר, שורד.</explanation>
+  </question>
+  <question id="bagrut_literature_183" level="2">
+    <prompt lang="he">מי מדריך את דנטה בגיהינום ב"הקומדיה האלוהית"?</prompt>
+    <answer correct="false">ביאטריצ'ה</answer>
+    <answer correct="false">הומרוס</answer>
+    <answer correct="false">פטרוס הקדוש</answer>
+    <answer correct="true">ורגיליוס</answer>
+    <explanation lang="he">המשורר הרומי ורגיליוס מוביל את דנטה בגיהינום ובכור המצרף. בגן העדן מדריכה אותו ביאטריצ'ה, אהובתו.</explanation>
+  </question>
+  <question id="bagrut_literature_184" level="2">
+    <prompt lang="he">איזה רומן של דיקנס נפתח ב"היו אלה הטובים שבזמנים, היו אלה הרעים שבזמנים"?</prompt>
+    <answer correct="false">אוליבר טוויסט</answer>
+    <answer correct="false">תקוות גדולות</answer>
+    <answer correct="true">סיפור על שתי ערים</answer>
+    <answer correct="false">בית עגום</answer>
+    <explanation lang="he">"סיפור על שתי ערים" (1859) של צ'ארלס דיקנס מתרחש בלונדון ובפריז בתקופת המהפכה הצרפתית.</explanation>
+  </question>
+  <question id="bagrut_literature_185" level="2">
+    <prompt lang="he">מי הוא הדייג הזקן ב"הזקן והים" של המינגוויי?</prompt>
+    <answer correct="true">סנטיאגו</answer>
+    <answer correct="false">מנולין</answer>
+    <answer correct="false">אחאב</answer>
+    <answer correct="false">ניק אדמס</answer>
+    <explanation lang="he">סנטיאגו, דייג קובני זקן, נאבק ימים בדג מרלין ענק, אבל כרישים אוכלים אותו בדרך לחוף. מנולין הוא הנער שאוהב אותו.</explanation>
+  </question>
+  <question id="bagrut_literature_186" level="3">
+    <prompt lang="he">באיזה משפט נפתח "אנה קרנינה" של טולסטוי?</prompt>
+    <answer correct="false">קראו לי ישמעאל</answer>
+    <answer correct="true">כל המשפחות המאושרות דומות זו לזו</answer>
+    <answer correct="false">היה זה ליל סערה וחושך</answer>
+    <answer correct="false">היום מתה אמא</answer>
+    <explanation lang="he">"כל המשפחות המאושרות דומות זו לזו, כל משפחה אומללה – אומללה בדרכה שלה". "היום מתה אמא" פותח את "הזר" של קאמי.</explanation>
+  </question>
+  <question id="bagrut_literature_187" level="3">
+    <prompt lang="he">איזה פשע מבצע מרסו ב"הזר" של קאמי?</prompt>
+    <answer correct="true">הורג אדם על חוף הים</answer>
+    <answer correct="false">שודד בנק</answer>
+    <answer correct="false">בוגד במולדתו</answer>
+    <answer correct="false">מרעיל את אמו</answer>
+    <explanation lang="he">מרסו יורה בערבי על חוף ים באלג'יריה בלי סיבה ברורה. במשפטו שופטים אותו גם על כך שלא בכה בלוויית אמו.</explanation>
+  </question>
+  <question id="bagrut_literature_188" level="3">
+    <prompt lang="he">מה הפשע שמבצע רסקולניקוב ב"החטא ועונשו"?</prompt>
+    <answer correct="false">שורף כנסייה</answer>
+    <answer correct="false">מזייף צוואה</answer>
+    <answer correct="true">רוצח מלווה בריבית זקנה</answer>
+    <answer correct="false">שודד רכבת</answer>
+    <explanation lang="he">רסקולניקוב, סטודנט עני בסנקט פטרבורג, רוצח בגרזן מלווה בריבית זקנה ומתייסר, עד שהוא מתוודה בעזרתה של סוניה.</explanation>
+  </question>
+  <question id="bagrut_literature_189" level="3">
+    <prompt lang="he">השלימו מתוך "חוות החיות": "כל החיות שוות, אבל..."</prompt>
+    <answer correct="false">החזירים חכמים יותר</answer>
+    <answer correct="false">אף חיה אינה חופשית</answer>
+    <answer correct="false">החזקים צריכים לשלוט</answer>
+    <answer correct="true">יש חיות ששוות יותר</answer>
+    <explanation lang="he">"כל החיות שוות, אבל יש חיות ששוות יותר" מסמל את השחיתות של שלטון החזירים, שהולכים ונעשים דומים לבני אדם.</explanation>
+  </question>
+  <question id="bagrut_literature_190" level="3">
+    <prompt lang="he">באיזה רומן המספר הוא ניק קאראוויי?</prompt>
+    <answer correct="false">התפסן בשדה השיפון</answer>
+    <answer correct="false">עכברים ואנשים</answer>
+    <answer correct="false">השמש תזרח</answer>
+    <answer correct="true">גטסבי הגדול</answer>
+    <explanation lang="he">ב"גטסבי הגדול" (1925) של פיצג'רלד מספר ניק קאראוויי על שכנו ג'יי גטסבי, על אהבתו לדייזי ועל האור הירוק בקצה המזח שלה.</explanation>
+  </question>
+  <question id="bagrut_literature_191" level="4">
+    <prompt lang="he">על פני כמה זמן ובאיזו עיר מתרחש "יוליסס" של ג'יימס ג'ויס?</prompt>
+    <answer correct="true">יום אחד בדבלין</answer>
+    <answer correct="false">עשר שנים בים</answer>
+    <answer correct="false">שבוע אחד בלונדון</answer>
+    <answer correct="false">לילה אחד בפריז</answer>
+    <explanation lang="he">"יוליסס" מתרחש ב-16 ביוני 1904 בדבלין ועוקב אחר ליאופולד בלום. היום נחגג מדי שנה כ"בלומסדיי".</explanation>
+  </question>
+  <question id="bagrut_literature_192" level="4">
+    <prompt lang="he">מה שמו של סוסו של דון קיחוטה?</prompt>
+    <answer correct="false">בוקפלוס</answer>
+    <answer correct="false">באביקה</answer>
+    <answer correct="true">רוסיננטה</answer>
+    <answer correct="false">פגסוס</answer>
+    <explanation lang="he">רוסיננטה הוא הסוס הכחוש של דון קיחוטה. את גבירתו המדומיינת הוא מכנה דולסינאה מטובוסו.</explanation>
+  </question>
+  <question id="bagrut_literature_193" level="4">
+    <prompt lang="he">איזה רומן של גרסיה מרקס עוקב אחר משפחת בואנדיה בעיירה מקונדו?</prompt>
+    <answer correct="true">מאה שנים של בדידות</answer>
+    <answer correct="false">אהבה בימי כולרה</answer>
+    <answer correct="false">סתיו הפטריארך</answer>
+    <answer correct="false">כרוניקה של מוות ידוע מראש</answer>
+    <explanation lang="he">"מאה שנים של בדידות" (1967) פורש שבעה דורות של משפחת בואנדיה במקונדו, עיירה בדיונית בקולומביה.</explanation>
+  </question>
+  <question id="bagrut_literature_194" level="4">
+    <prompt lang="he">מי יוצר את היצור ברומן של מרי שלי?</prompt>
+    <answer correct="false">ד״ר ג'קיל</answer>
+    <answer correct="false">הרוזן דרקולה</answer>
+    <answer correct="true">ויקטור פרנקנשטיין</answer>
+    <answer correct="false">ד״ר מורו</answer>
+    <explanation lang="he">פרנקנשטיין הוא שם המדען, ויקטור, ולא שם היצור, שנשאר בלי שם. תת-הכותרת של הספר (1818) היא "פרומתאוס המודרני".</explanation>
+  </question>
+  <question id="bagrut_literature_195" level="4">
+    <prompt lang="he">ב"בעקבות הזמן האבוד" של פרוסט, מה מעורר במספר זיכרון ילדות ספונטני?</prompt>
+    <answer correct="false">צלצול פעמון כנסייה</answer>
+    <answer correct="false">תצלום ישן</answer>
+    <answer correct="true">עוגיית מדלן טבולה בתה</answer>
+    <answer correct="false">מכתב אהבה</answer>
+    <explanation lang="he">טעם עוגיית המדלן הטבולה בתה מציף את המספר בזיכרונות ילדותו בקומברה. זו הדוגמה המפורסמת ל"זיכרון בלתי רצוני".</explanation>
+  </question>
+  <question id="bagrut_literature_196" level="5">
+    <prompt lang="he">באיזה שם הציג אודיסאוס את עצמו לפני הקיקלופ פוליפמוס?</prompt>
+    <answer correct="false">אכילס</answer>
+    <answer correct="true">אף אחד</answer>
+    <answer correct="false">כל אדם</answer>
+    <answer correct="false">זאוס</answer>
+    <explanation lang="he">אודיסאוס אמר ששמו "אף אחד". כשעיוור את הקיקלופ, צעק פוליפמוס "אף אחד פוגע בי", ושכניו לא באו לעזרתו.</explanation>
+  </question>
+  <question id="bagrut_literature_197" level="5">
+    <prompt lang="he">לכמה מעגלים מחולק הגיהינום ב"התופת" של דנטה?</prompt>
+    <answer correct="false">שלושה</answer>
+    <answer correct="false">שבעה</answer>
+    <answer correct="true">תשעה</answer>
+    <answer correct="false">שנים-עשר</answer>
+    <explanation lang="he">התופת של דנטה בנויה מתשעה מעגלים שצרים כלפי מטה כמשפך, וככל שיורדים החטאים חמורים יותר. בתחתית נמצא לוציפר.</explanation>
+  </question>
+  <question id="bagrut_literature_198" level="5">
+    <prompt lang="he">מה מחכה לאסיר בחדר 101 ב"1984" של אורוול?</prompt>
+    <answer correct="false">ארכיון הרשומות של המפלגה</answer>
+    <answer correct="false">משרדו של וינסטון</answer>
+    <answer correct="false">מסתור לאוהבים</answer>
+    <answer correct="true">הפחד הגדול ביותר שלו</answer>
+    <explanation lang="he">בחדר 101 מעמידים את האסיר מול הדבר שהוא פוחד ממנו יותר מכול. וינסטון, שפוחד מחולדות, נשבר שם ובוגד בג'וליה.</explanation>
+  </question>
+  <question id="bagrut_literature_199" level="5">
+    <prompt lang="he">את מי ביקש קפקא לשרוף את כתביו אחרי מותו, בקשה שלא קוימה?</prompt>
+    <answer correct="false">פליצה באואר</answer>
+    <answer correct="false">מילנה יסנסקה</answer>
+    <answer correct="false">פרנץ ורפל</answer>
+    <answer correct="true">מקס ברוד</answer>
+    <explanation lang="he">קפקא ביקש מחברו מקס ברוד לשרוף את כתביו, אך ברוד פרסם אותם, ובהם "המשפט" ו"הטירה".</explanation>
+  </question>
+  <question id="bagrut_literature_200" level="5">
+    <prompt lang="he">מי כתב את הרומן "הכול מתפרק" (Things Fall Apart), שגיבורו אוקונקוו?</prompt>
+    <answer correct="false">וולה סויינקה</answer>
+    <answer correct="false">נגוגי וה תיונגו</answer>
+    <answer correct="false">נדין גורדימר</answer>
+    <answer correct="true">צ'ינואה אצ'בה</answer>
+    <explanation lang="he">הסופר הניגרי צ'ינואה אצ'בה פרסם את "הכול מתפרק" ב-1958. הרומן מתאר את התפרקות חברת האיגבו עם בוא הקולוניאליזם.</explanation>
+  </question>
+</question-bank>

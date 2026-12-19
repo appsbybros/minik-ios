@@ -114,6 +114,9 @@ final class CrossPractice {
     let step: Int
     let avatar: String
     let open: Bool
+    /// Android 0b03418: the app-wide control difficulty (v36 report item 10), team stages included: passes and paints tap or swipe
+    /// like any return at that level, a double tap sets and a swipe smashes at every level.
+    let control: CrossControl
     let stage: CrossStage
     let cycle: Int
     let goal: Int
@@ -142,8 +145,9 @@ final class CrossPractice {
     private var humanPaints = 0
     private var scoredAttempt = false
 
-    init(step: Int, avatar: String = "miniko", open: Bool = false) {
-        self.step = step; self.avatar = avatar; self.open = open
+    /// Android 0b03418: the default avatar is `MPProfileAvatar.defaultCharacter` (Flare), as Android `ProfileAvatar.DEFAULT`.
+    init(step: Int, avatar: String = MPProfileAvatar.defaultCharacter, open: Bool = false, control: CrossControl = .beginner) {
+        self.step = step; self.avatar = avatar; self.open = open; self.control = control
         let stage = CrossJourney.stage(step)
         self.stage = stage
         let cycle = step / 30
@@ -160,7 +164,7 @@ final class CrossPractice {
             seats.append(CrossSeat(index: i, kind: .house, id: "bot_" + c.id, name: c.english, bot: c.profile, characterId: c.id))
         }
         roster = seats
-        let first = CrossPractice.makeEngine(stage: stage, cycle: cycle, step: step, attempts: 0, roster: seats, teams: teams)
+        let first = CrossPractice.makeEngine(stage: stage, cycle: cycle, step: step, attempts: 0, roster: seats, teams: teams, control: control)
         engine = first
         paint = CrossPaint(first.geometry, teams: teams)
     }
@@ -202,7 +206,8 @@ final class CrossPractice {
         let index = stage.skill == .shape ? min(painted.count, goal - 1) : 0
         return all[max(0, min(all.count - 1, index))]
     }
-    private static func makeEngine(stage: CrossStage, cycle: Int, step: Int, attempts: Int, roster: [CrossSeat], teams: CrossTeams?) -> CrossEngine {
+    private static func makeEngine(stage: CrossStage, cycle: Int, step: Int, attempts: Int, roster: [CrossSeat], teams: CrossTeams?,
+                                   control: CrossControl) -> CrossEngine {
         let serve = stage.skill == .serve
         let server: Int
         if serve { server = 0 }
@@ -222,13 +227,13 @@ final class CrossPractice {
             drill = CrossExercise(drill: serve ? .serve : .returning, expected: expected, server: server, feedWidth: width, feedSide: side,
                                   paceMultiplier: stage.fast ? 1.2 : 1)
         }
-        return CrossEngine(seats: roster, control: .beginner, target: 999, seed: Int64(step) * 2001 + Int64(attempts), firstServer: server,
-                           exercise: drill, teams: teams, tapTargets: true, teamLesson: stage.skill == .smash ? 0 : nil,
-                           // Android 6fcb446: the learner's own player walks 0.50 beyond the strike zone's right edge.
-                           localFootworkRight: CrossGeometry.strikeHalf + 0.50)
+        // Android 0b03418: the level's control and the engine's default footwork (CrossStance); aefb7b4: the practice stages keep
+        // their scripted house rotation (variedTargets false).
+        return CrossEngine(seats: roster, control: control, target: 999, seed: Int64(step) * 2001 + Int64(attempts), firstServer: server,
+                           exercise: drill, teams: teams, tapTargets: true, teamLesson: stage.skill == .smash ? 0 : nil, variedTargets: false)
     }
     private func makeEngine() -> CrossEngine {
-        CrossPractice.makeEngine(stage: stage, cycle: cycle, step: step, attempts: attempts, roster: roster, teams: teams)
+        CrossPractice.makeEngine(stage: stage, cycle: cycle, step: step, attempts: attempts, roster: roster, teams: teams, control: control)
     }
     func start() { started = true }
     func advance(_ dt: Double) {
@@ -254,7 +259,8 @@ final class CrossPractice {
             engine.advance(n)
             for e in engine.drainEvents() {
                 switch e {
-                case let .contact(seat, _, point, _): if seat == 0 { humanBackhand = engine.geometry.toLocal(0, point).u < 0 }
+                // Android 0b03418: the hand the player really used: a ball on the body's left is a backhand (CrossStance).
+                case let .contact(seat, _, _, _): if seat == 0 { humanBackhand = engine.stroke(0).left }
                 case let .bounce(owner, point): landing(owner: owner, point: point)
                 case .rally: if stage.team && stage.skill != .paint && !scoredAttempt { finishAttempt(false) }
                 default: break
@@ -329,11 +335,13 @@ final class CrossPractice {
         }
         return w
     }
-    static func restore(_ w: MPWire) throws -> CrossPractice {
+    /// Android 0b03418: resumes with the control difficulty chosen now: the setting is app-wide, not part of the saved practice.
+    static func restore(_ w: MPWire, control: CrossControl = .beginner) throws -> CrossPractice {
         guard CrossWire.number(w, "version") == 1 else { throw CrossStateError.invalid("Unknown practice version") }
         let step = CrossWire.int(w, "step")
         guard step >= 0 else { throw CrossStateError.invalid("Invalid practice step") }
-        let p = CrossPractice(step: step, avatar: CrossWire.text(w, "avatar", "miniko"), open: CrossWire.flag(w, "open"))
+        let p = CrossPractice(step: step, avatar: CrossWire.text(w, "avatar", MPProfileAvatar.defaultCharacter), open: CrossWire.flag(w, "open"),
+                              control: control)
         p.successes = CrossWire.int(w, "successes"); p.mistakes = CrossWire.int(w, "mistakes"); p.attempts = CrossWire.int(w, "attempts")
         p.clock = CrossWire.decimal(w, "clock"); p.elapsedAttempt = CrossWire.decimal(w, "elapsed"); p.nextIn = CrossWire.decimal(w, "next")
         p.won = CrossWire.flag(w, "won"); p.ended = CrossWire.flag(w, "ended"); p.countedHit = CrossWire.int(w, "counted", -1)

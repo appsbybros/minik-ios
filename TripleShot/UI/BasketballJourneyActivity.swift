@@ -1,6 +1,6 @@
 import Foundation
 
-// Port of ui/BasketballJourneyActivity.kt (Android 6c38131), statement by statement (spec 25 sections 4.3,
+// Port of ui/BasketballJourneyActivity.kt (Android 01d5c69), statement by statement (spec 25 sections 4.3,
 // 4.4, 6.2, 7.3, 8.1-8.11): the Daily Court Journey (brief, list, game, result pages) and the app's Settings page, every
 // view built in code as in Kotlin, the game page driving an embedded TripleShotTeamCourtView in practice mode.
 //
@@ -12,7 +12,8 @@ import Foundation
 // - Beep: AToneGenerator(STREAM_MUSIC, 25).startTone(TONE_PROP_ACK, 65): the AOSP tone sequencer port (one 1200 Hz
 //   beep cut at 65 ms).
 // - Settings: "More Minik apps & games" is FamilyBridge.showMoreApps with the family adult gate (FamilyAdultGate.open);
-//   rate / share / feedback go through the fixed "8 × 7 = ?" gate (answer "56"). The App Store id of Triple Shot is
+//   rate / share / feedback go through the same shared, localized grown-up gate (Android 0ee5418: `adult` is
+//   `FamilyAdultGate.open(this, action)`, here FamilyBridge.adultGate). The App Store id of Triple Shot is
 //   not known yet and the family catalogue's "tripleshot" entry has no iOS link, so the Android intents are kept:
 //   AIntent maps the own Play listing to the App Store rating prompt (Rate) and rewrites it to the catalogue landing
 //   page in the shared text (Share); mailto: opens the mail app (Feedback).
@@ -26,6 +27,24 @@ import Foundation
 // - iOS-only (DESIGN 2.8 / 12.3): while the game's break controls are hidden, Android's only way out is the system
 //   Back key (save + brief). Here a tap on the game panel (HUD / progress bar column) while they are INVISIBLE shows
 //   them again (showBreakControls), which makes the existing Back control reachable; nothing else changes.
+// - 69f01a4 (e62a875, ebe77d5, 7509fd9): the PASS, STEAL and ALLEY instructions describe the new team controls (a
+//   press near a teammate passes with accuracy by distance, a tap on the ball runs to it for the steal, a tap on
+//   the cutter when "ALLEY-OOP" shows over them), and the alley-oop stage lets every teammate's cut go up for one
+//   (`practiceAlleyFocus`).
+// - fea74ed (90221c6): the ALLEY instruction also explains give and go (double-tap a teammate, cut to the basket,
+//   press to jump for the lob, tap again in the air to slam it).
+// - 6b21d6b (3c89b7f): the card (Settings, the journey pages) has a 14 dp top margin like its sides, and its X keeps
+//   equal top and end margins inside it (TripleShotControls.keepInCorner, ClosePlacement).
+// - b0a04a9 (6aeefb4): Settings has "Shooting controls" under Game sounds (ShootingControlsWindow.showChooser) and a
+//   line saying the controls now and what they apply to; it is rewritten when a new choice is saved. (Kotlin's local
+//   `fun showControls()` is a closure that holds the activity and the line weakly.)
+// - 26e145b (aada212, e1aab01; review of 2026-12-09, item 4): Settings has My progress's background (`card`'s
+//   `standardBackground`: warm white #FFFDF5 with the court picture at 22 %), and the status bar over it is the same
+//   warm white with dark icons. The journey pages keep their gradient and the ink status bar.
+// - b472e60 (owner 2026-12-10, punctuation at the wrong end): `attachBaseContext` gives the screen its texts' language
+//   whatever the device's (AppLanguageContext.wrap; AActivity.performCreate calls it before onCreate), so `he`, the
+//   decor's direction and the String.format locale follow the texts; `onConfigurationChanged` keeps Java's default
+//   language the texts' (AppLanguageContext.keepDefault).
 
 final class BasketballJourneyActivity: AActivity {
     // Kotlin: `getSharedPreferences(if (qa) "basketball_journey_qa" else "basketball_journey", 0)`.
@@ -54,6 +73,8 @@ final class BasketballJourneyActivity: AActivity {
     private var tone: AToneGenerator? = nil
     private let ink = argbInt(0xff243850); private let blue = argbInt(0xffb9ebf4); private let gold = argbInt(0xffffd578)
     private func dp(v: Int) -> Int { return (v.toFloat() * resources.displayMetrics.density).toInt() }
+    /** The screen in its texts' language, whatever the device's (AppLanguageContext). */
+    override func attachBaseContext(_ newBase: AContext) { super.attachBaseContext(AppLanguageContext.wrap(newBase)) }
 
     override func onCreate(_ savedInstanceState: ABundle?) {
         super.onCreate(savedInstanceState)
@@ -80,7 +101,7 @@ final class BasketballJourneyActivity: AActivity {
     override func onResume() { super.onResume(); resumed = true; if page == "game" && ready && !paused { restartPossession() } }
     override func onPause() { resumed = false; save(); court?.clearForQuestion(); tone?.release(); tone = nil; super.onPause() }
     override func onDestroy() { generation += 1; court?.practiceAction = nil; court?.clearForQuestion(); tone?.release(); super.onDestroy() }
-    override func onConfigurationChanged(_ newConfig: AConfiguration) { super.onConfigurationChanged(newConfig); court?.requestLayout() }
+    override func onConfigurationChanged(_ newConfig: AConfiguration) { super.onConfigurationChanged(newConfig); AppLanguageContext.keepDefault(self); court?.requestLayout() }
 
     private func content(view: AView) {
         let frame = AFrameLayout(); frame.setBackgroundColor(ink); frame.addView(view, AFrameLayout.LayoutParams(-1, -1))
@@ -110,11 +131,20 @@ final class BasketballJourneyActivity: AActivity {
         return view
     }
 
-    private func card(title: String) -> ALinearLayout {
+    private func card(title: String, standardBackground: Bool = false) -> ALinearLayout {
         BasketballSoundscape.scene(activity: self, value: .MENU)
         generation += 1; court?.practiceAction = nil; court?.clearForQuestion(); court = nil; hud = nil; bar = nil
         let root = AFrameLayout()
         root.background = AGradientDrawable(AGradientDrawable.Orientation.TL_BR, [argbInt(0xffcef2eb), argbInt(0xffffdfaf), argbInt(0xffccd9ff)])
+        // Settings: the app's standard background, the same as My progress (owner 2026-12-09, item 4;
+        // fragment_triple_shot_progress.xml: warm white with the court picture faintly behind).
+        if standardBackground {
+            root.setBackgroundColor(argbInt(0xFFFFFDF5))
+            let picture = AImageView()
+            picture.setImageResource(R.drawable.triple_shot_court_background); picture.setAlpha(0.22)
+            picture.scaleType = AImageView.ScaleType.CENTER_CROP; picture.contentDescription = nil
+            root.addView(picture, AFrameLayout.LayoutParams(-1, -1))
+        }
         let sc = AScrollView(); sc.isFillViewport = true; let wrap = FamilyReadingPanel()
         let body = ALinearLayout(); body.orientation = ALinearLayout.VERTICAL
         body.setPadding(dp(v: 18), dp(v: 18), dp(v: 18), dp(v: 24)); body.background = shape(color: argbInt(0xfaffffff))
@@ -125,15 +155,23 @@ final class BasketballJourneyActivity: AActivity {
             guard let self = self else { return }
             if self.page == "list" { self.brief() } else { self.finish() }
         }
-        TripleShotControls.icon(button: close, kind: "close", label: tr(en: "Back", hebrew: "חזרה")); close.setTag("fixed-close")
+        TripleShotControls.icon(button: close, kind: "close", label: tr(en: "Back", hebrew: "חזרה")); close.setTag("fixed-close"); TripleShotControls.keepInCorner(button: close)
         closeRow.addView(close, ALinearLayout.LayoutParams(dp(v: 52), dp(v: 52)))
         body.addView(closeRow); body.addView(label(s: title, size: 26))
+        // A card, not a dialog: as far from the top of the screen as from its sides (owner, 2026-12-03: "it could be
+        // OK if it had a fair top margin"). The X keeps equal top and end margins inside it (keepInCorner).
         // The 680 dp width for sw >= 600 is dead: FamilyReadingPanel.onMeasure overwrites lp.width (kept as on Android).
         let bodyParams = AFrameLayout.LayoutParams(resources.configuration.smallestScreenWidthDp >= 600 ? dp(v: 680) : -1, -2,
                                                    AGravity.TOP | AGravity.CENTER_HORIZONTAL)
-        bodyParams.setMargins(dp(v: 14), 0, dp(v: 14), dp(v: 20))
+        bodyParams.setMargins(dp(v: 14), dp(v: 14), dp(v: 14), dp(v: 20))
         wrap.addView(body, bodyParams)
-        sc.addView(wrap); root.addView(sc); content(view: root); return body
+        sc.addView(wrap); root.addView(sc); content(view: root)
+        // The status bar over it as on My progress: the same warm white, with dark icons.
+        if standardBackground {
+            root.parentGroup?.setBackgroundColor(argbInt(0xFFFFFDF5)); window.statusBarColor = argbInt(0xFFFFFDF5)
+            AWindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = true
+        }
+        return body
     }
 
     private func action(body: ALinearLayout, s: String, block: @escaping () -> Void) {
@@ -188,16 +226,16 @@ final class BasketballJourneyActivity: AActivity {
     private func instruction(skill: BasketballSkill) -> String {
         switch skill {
         case .MOVE: return tr(en: "Swipe to dribble. Move through the court while keeping the ball; only your own movement counts.", hebrew: "החליקו כדי לכדרר. זוזו במגרש כשהכדור אצלכם; רק התנועה שלכם נספרת.")
-        case .PASS: return tr(en: "Tap a teammate to pass. Wait until the ball arrives. Control follows the receiver, so you can pass back.", hebrew: "הקישו על חבר קבוצה כדי למסור. חכו שהכדור יגיע. השליטה עוברת למקבל ואפשר למסור בחזרה.")
+        case .PASS: return tr(en: "Tap a teammate (or right next to them) to pass. The closer your tap, the more accurate the pass. Wait until the ball arrives. Control follows the receiver, so you can pass back.", hebrew: "הקישו על חבר קבוצה (או ממש לידו) כדי למסור. ככל שההקשה קרובה יותר, המסירה מדויקת יותר. חכו שהכדור יגיע. השליטה עוברת למקבל ואפשר למסור בחזרה.")
         case .RELEASE: return tr(en: "With the ball, hold still on the court. Release when the shot meter reaches 65% or more. Moving cancels the shot.", hebrew: "כשהכדור אצלכם, לחצו בלי לזוז על המגרש. שחררו כשהמד מגיע ל־65% לפחות. תנועה מבטלת את הזריקה.")
         case .BASKET: return tr(en: "Dribble closer for an easier shot. Hold, then release at a strong meter. Only baskets from your own shots count.", hebrew: "כדררו קרוב יותר לזריקה נוחה. לחצו ושחררו כשהמד גבוה. רק סלים מהזריקות שלכם נספרים.")
         case .SWITCH: return tr(en: "While the opponents have the ball, tap another teammate to switch defender. Follow the ball together.", hebrew: "כשהכדור אצל היריבים, הקישו על חבר קבוצה אחר כדי להחליף שומר. עקבו יחד אחרי הכדור.")
-        case .STEAL: return tr(en: "Swipe close to the ball handler, then tap the court to try a steal or block. A clean catch counts; keep trying without rushing.", hebrew: "החליקו קרוב למחזיק הכדור ואז הקישו במגרש כדי לנסות לחטוף או לחסום. רק חטיפה מוצלחת נספרת; אפשר לנסות בנחת.")
+        case .STEAL: return tr(en: "Tap the ball or the player holding it. Your player runs to the ball and reaches for it as soon as it is close enough. A clean steal counts; keep trying without rushing.", hebrew: "הקישו על הכדור או על השחקן שמחזיק אותו. השחקן שלכם ירוץ אל הכדור וינסה לחטוף ברגע שיהיה קרוב מספיק. רק חטיפה מוצלחת נספרת; אפשר לנסות בנחת.")
         case .SCREEN: return tr(en: "With the ball, hold a teammate to ask for a screen. Wait for the teammate to reach and block the defender, then move into the space.", hebrew: "כשהכדור אצלכם, לחצו לחיצה ארוכה על חבר קבוצה כדי לבקש חסימה. חכו שיגיע ויחסום את השומר ואז נועו לשטח שהתפנה.")
         case .CROSSOVER: return tr(en: "With the ball, swipe left, right, left (or the reverse). The ball changes hands; stay in control of your movement.", hebrew: "כשהכדור אצלכם, החליקו שמאלה, ימינה, שמאלה — או להפך. הכדור מחליף ידיים ואתם ממשיכים לשלוט בתנועה.")
         case .BEHIND_BACK: return tr(en: "Make two left-right-left moves in quick succession. The second hand change goes behind your back. Move into the space you create.", hebrew: "בצעו פעמיים ברצף שמאלה–ימינה–שמאלה. בהחלפה השנייה הכדור עובר מאחורי הגב. נועו לשטח שהתפנה.")
         case .SPIN: return tr(en: "With the ball, draw a small circle on the court to spin. Near a guard, it may create space. A quick repeat improves your chance, but never guarantees escape.", hebrew: "כשהכדור אצלכם, ציירו עיגול קטן על המגרש כדי להסתובב. ליד שומר זה עשוי לפנות מקום. ניסיון נוסף מיד אחר כך משפר את הסיכוי, אך לא מבטיח הצלחה.")
-        case .ALLEY: return tr(en: "With the ball, double-tap a teammate for an alley-oop. An open passing lane helps. Only a completed team finish counts.", hebrew: "כשהכדור אצלכם, הקישו פעמיים על חבר קבוצה לאלי־אופ. נתיב מסירה פנוי עוזר. רק סיום קבוצתי מוצלח נספר.")
+        case .ALLEY: return tr(en: "With the ball, wait for a teammate to cut to the basket. When “ALLEY-OOP ↑” appears over them, tap them at once: the lob must reach their hands at the top of the jump. Or give and go: double-tap a teammate, cut to the basket and press to jump when the lob comes, then tap again in the air to slam it. Only a completed team finish counts.", hebrew: "כשהכדור אצלכם, חכו שחבר קבוצה ירוץ לסל. כשמעליו מופיע „אלי־אופ ↑”, הקישו עליו מיד: הלוב צריך להגיע לידיים בשיא הקפיצה. או תן ולך: הקישו פעמיים על חבר קבוצה, רוצו לסל ולחצו כדי לקפוץ כשהלוב מגיע, ואז הקישו שוב באוויר כדי להטביע. רק סיום קבוצתי מוצלח נספר.")
         }
     }
 
@@ -270,9 +308,11 @@ final class BasketballJourneyActivity: AActivity {
             self.showBreakControls()
         }
         let c = TripleShotTeamCourtView(); court = c; c.setCourtStyle(style: TripleShotCourtCatalog.find(id: "sunset_pulse"))
+        c.defenseLevel = TripleShotDefenseLevelStore.load(self)
         c.configure(teamSize: stage.teamSize, humanCharacterId: "woman_dark", teammateCharacterIds: helpers,
                     opponentCharacterIds: opponents, seed: 991 + step.toLong())
-        c.practiceQuiet = stage.quiet; c.practiceAction = { [weak self, weak c] skill, amount in
+        c.practiceQuiet = stage.quiet; c.practiceAlleyFocus = { p.active == BasketballSkill.ALLEY }
+        c.practiceAction = { [weak self, weak c] skill, amount in
             guard let self = self else { return }
             if self.resumed && self.ready && !self.paused && self.page == "game" {
                 let changed = p.event(skill: skill, amount: amount)
@@ -372,7 +412,7 @@ final class BasketballJourneyActivity: AActivity {
     }
 
     private func settings() {
-        page = "settings"; let body = card(title: tr(en: "Settings", hebrew: "הגדרות"))
+        page = "settings"; let body = card(title: tr(en: "Settings", hebrew: "הגדרות"), standardBackground: true)
         action(body: body, s: tr(en: "More Minik apps & games", hebrew: "עוד אפליקציות ומשחקי מיניק")) { [weak self] in
             guard let self = self else { return }
             // `FamilyMessages.get(this).showMoreApps(this) { approved -> FamilyAdultGate.open(this, approved) }`
@@ -385,6 +425,20 @@ final class BasketballJourneyActivity: AActivity {
         sounds.minHeight = dp(v: 56); sounds.isChecked = prefs.getBoolean("sound", true)
         sounds.setOnCheckedChangeListener { [weak self] _, on in self?.prefs.edit().putBoolean("sound", on).apply(); BasketballSoundscape.refresh() }
         body.addView(sounds)
+        // How the shooting games are controlled (owner 2026-12-04: "it should be changeable from settings").
+        let controlsNow = label(s: "", size: 15); controlsNow.gravity = AGravity.START | AGravity.CENTER_VERTICAL
+        controlsNow.textAlignment = AView.TEXT_ALIGNMENT_VIEW_START; controlsNow.setPadding(dp(v: 4), dp(v: 4), dp(v: 4), dp(v: 2))
+        let showControls: () -> Void = { [weak self, weak controlsNow] in
+            guard let self = self, let controlsNow = controlsNow else { return }
+            controlsNow.text = self.getString(R.string.minik_swish_controls_settings_now,
+                                              ShootingControlsWindow.methodName(context: self, method: ShootingControlsWindow.method(context: self)))
+                + "\n" + self.getString(R.string.minik_swish_controls_choose_body)
+        }
+        action(body: body, s: getString(R.string.minik_swish_controls_choose_title)) { [weak self] in
+            guard let self = self else { return }
+            ShootingControlsWindow.showChooser(context: self, onChosen: { _ in showControls() })
+        }
+        showControls(); body.addView(controlsNow)
         action(body: body, s: tr(en: "Rate this app", hebrew: "דירוג האפליקציה")) { [weak self] in
             self?.adult(action: { [weak self] in
                 guard let self = self else { return }
@@ -411,14 +465,7 @@ final class BasketballJourneyActivity: AActivity {
         for (i, b) in buttons.suffix(3).enumerated() { FamilyMenu.style(v: b, color: colors[i]) }
     }
 
-    private func adult(action: @escaping () -> Void) {
-        let field = AEditText(); field.hint = "8 \u{00D7} 7 = ?"; field.textDirection = AView.TEXT_DIRECTION_LTR
-        field.layoutDirection = AView.LAYOUT_DIRECTION_LTR; field.inputType = AInputType.TYPE_CLASS_NUMBER; field.setTextColor(ink)
-        field.setHintTextColor(argbInt(0xff556477))
-        AAlertDialog.Builder(self).setTitle(tr(en: "For grown-ups", hebrew: "למבוגרים")).setView(field)
-            .setPositiveButton(tr(en: "Continue", hebrew: "המשך"), { _, _ in if field.text.ktrim() == "56" { action() } })
-            .setNegativeButton(res: android.R.string.cancel, nil).show()
-    }
+    private func adult(action: @escaping () -> Void) { FamilyBridge.adultGate(self, action) }
 
     private func external(i: AIntent) {
         do {

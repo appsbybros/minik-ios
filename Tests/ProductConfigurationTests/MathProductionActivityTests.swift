@@ -20,9 +20,11 @@ final class MathProductionActivityTests: XCTestCase {
         XCTAssertFalse(MathActivityKind.allCases.map(\.rawValue).contains("pingPong"))
     }
 
-    func testLanguageProductionContractRemainsExactlyThirteen() {
-        XCTAssertEqual(LanguageActivityKind.productionKinds.count, 13)
-        XCTAssertEqual(Set(LanguageActivityKind.productionKinds).count, 13)
+    func testLanguageProductionContractRemainsExactlySeventeen() {
+        // Android 1.25.0's Plus menu: eleven earlier activities (Flash Cards and Mixed Practice are
+        // switched off), Letter Bridge, the Toy Store, Rhymes, Opposites, Odd One Out and Clap the Syllables.
+        XCTAssertEqual(LanguageActivityKind.productionKinds.count, 17)
+        XCTAssertEqual(Set(LanguageActivityKind.productionKinds).count, 17)
         XCTAssertEqual(
             Set(LanguageActivityKind.productionKinds),
             Set(LanguageActivityKind.sections.flatMap(\.activities))

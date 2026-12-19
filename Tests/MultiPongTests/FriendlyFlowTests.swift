@@ -4,7 +4,7 @@ import XCTest
 // Android app/src/test/.../FriendlyFlowTest.kt (MinikCrossPong 828c6fc): control choices, invitations and who may finish a
 // friendly game.
 //
-// Name map: Kotlin `ControlChoice.normalize(v)` -> `MPLevel.control(v).rawValue` (Standard 0, Pro 3, Beginner 4);
+// Name map: Kotlin `ControlChoice.normalize(v)` -> `MPLevel.control(v).rawValue` (Standard 0, Starter 1, Pro 3, Beginner 4);
 // `MatchPhase.entries` -> every MPMatchPhase case (the Swift enum is not CaseIterable).
 
 final class FriendlyFlowTests: XCTestCase {
@@ -18,10 +18,10 @@ final class FriendlyFlowTests: XCTestCase {
         return s
     }
 
-    // Kotlin: legacyControlsKeepTheirMeaning
+    // Kotlin: legacyControlsKeepTheirMeaning (b0cdeb3 restored Starter: a saved 1 is Starter, no longer Standard)
     func testLegacyControlsKeepTheirMeaning() {
         XCTAssertEqual(0, MPLevel.control(0).rawValue)
-        XCTAssertEqual(0, MPLevel.control(1).rawValue)
+        XCTAssertEqual(1, MPLevel.control(1).rawValue)
         XCTAssertEqual(0, MPLevel.control(2).rawValue)
         XCTAssertEqual(3, MPLevel.control(3).rawValue)
         XCTAssertEqual(4, MPLevel.control(4).rawValue)
@@ -39,8 +39,9 @@ final class FriendlyFlowTests: XCTestCase {
         XCTAssertThrowsError(try MPRules.join(active, MPIdentity(id: "c", name: "C")))
     }
 
-    // Kotlin: eitherHumanCanFinishAtEveryFriendlyPhaseButOutsidersCannot
-    func testEitherHumanCanFinishAtEveryFriendlyPhaseButOutsidersCannot() throws {
+    // Lead QA 1206: only the host closes a friendly room for everyone; a guest only leaves it.
+    // Kotlin: onlyTheHostCanCloseAtEveryFriendlyPhase
+    func testOnlyTheHostCanCloseAtEveryFriendlyPhase() throws {
         let full = try MPRules.join(room(), MPIdentity(id: "b", name: "B"))
         let active = try MPRules.start(full, actor: "a")
         let phases: [MPMatchPhase] = [.waiting, .ready, .playing, .finished, .cancelled]
@@ -52,7 +53,7 @@ final class FriendlyFlowTests: XCTestCase {
                 return record
             }
             XCTAssertTrue(MPRules.canFinishFriendly(s, actor: "a"), "\(phase)")
-            XCTAssertTrue(MPRules.canFinishFriendly(s, actor: "b"), "\(phase)")
+            XCTAssertFalse(MPRules.canFinishFriendly(s, actor: "b"), "\(phase)")
             XCTAssertFalse(MPRules.canFinishFriendly(s, actor: "outsider"), "\(phase)")
             var tournament = s
             tournament.kind = .tournament

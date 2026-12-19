@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_bash_001" level="1">
+    <prompt lang="en">What is a shell, such as Bash?</prompt>
+    <answer correct="true">A program that reads and runs commands</answer>
+    <answer correct="false">A text editor made for writing scripts</answer>
+    <answer correct="false">The kernel at the core of the system</answer>
+    <answer correct="false">A program that draws the desktop windows</answer>
+    <explanation lang="en">A shell reads the commands typed at the prompt or in a script, runs programs and shows their results.</explanation>
+  </question>
+  <question id="prog_bash_002" level="1">
+    <prompt lang="en">What does the pwd command print?</prompt>
+    <answer correct="true">The current directory's full path</answer>
+    <answer correct="false">The files in the directory</answer>
+    <answer correct="false">The name of the current user</answer>
+    <answer correct="false">The previous directory's path</answer>
+    <explanation lang="en">pwd stands for print working directory: it prints the absolute path of the directory the shell is in.</explanation>
+  </question>
+  <question id="prog_bash_003" level="1">
+    <prompt lang="en">What does cd do when it is run with no arguments?</prompt>
+    <answer correct="false">Moves up to the parent directory</answer>
+    <answer correct="false">Moves to the root directory /</answer>
+    <answer correct="true">Moves to the home directory</answer>
+    <answer correct="false">Prints the current directory</answer>
+    <explanation lang="en">cd with no argument is the same as cd ~ and goes to the directory stored in $HOME.</explanation>
+  </question>
+  <question id="prog_bash_004" level="1">
+    <prompt lang="en">In a path such as ~/notes.txt, what does ~ stand for?</prompt>
+    <answer correct="false">The root directory /</answer>
+    <answer correct="true">The user's home directory</answer>
+    <answer correct="false">The current directory</answer>
+    <answer correct="false">The system's temp directory</answer>
+    <explanation lang="en">The shell expands a leading ~ to the value of $HOME, for example /home/dana on Linux or /Users/dana on macOS.</explanation>
+  </question>
+  <question id="prog_bash_005" level="1">
+    <prompt lang="en">What does .. refer to in cd .. ?</prompt>
+    <answer correct="true">The parent directory</answer>
+    <answer correct="false">The current directory</answer>
+    <answer correct="false">The home directory</answer>
+    <answer correct="false">The previous directory</answer>
+    <explanation lang="en">Every directory has an entry named .. that points one level up, to the directory that contains it.</explanation>
+  </question>
+  <question id="prog_bash_006" level="1">
+    <prompt lang="en">In cp /etc/hosts . what does the final dot mean?</prompt>
+    <answer correct="false">The parent directory</answer>
+    <answer correct="true">The current directory</answer>
+    <answer correct="false">The home directory</answer>
+    <answer correct="false">Keep the same file name</answer>
+    <explanation lang="en">A single dot is the current directory, so the command copies hosts into the directory the shell is in.</explanation>
+  </question>
+  <question id="prog_bash_007" level="1">
+    <prompt lang="en">Which of these is an absolute path?</prompt>
+    <answer correct="false">home/dana/docs/notes.txt</answer>
+    <answer correct="false">./dana/notes.txt</answer>
+    <answer correct="false">../home/notes.txt</answer>
+    <answer correct="true">/home/dana/notes.txt</answer>
+    <explanation lang="en">An absolute path starts with / at the root of the file system. The others are relative to the current directory.</explanation>
+  </question>
+  <question id="prog_bash_008" level="1">
+    <prompt lang="en">What does ls -a show that plain ls does not?</prompt>
+    <answer correct="false">The size and date of each file</answer>
+    <answer correct="false">Files in all subdirectories too</answer>
+    <answer correct="true">Hidden files that start with a dot</answer>
+    <answer correct="false">The owner and group of each file</answer>
+    <explanation lang="en">Names that start with a dot, such as .bashrc, are hidden by default. ls -a shows them too, including . and ..</explanation>
+  </question>
+  <question id="prog_bash_009" level="1">
+    <prompt lang="en">Which command creates a new directory?</prompt>
+    <answer correct="false">touch</answer>
+    <answer correct="false">newdir</answer>
+    <answer correct="false">rmdir</answer>
+    <answer correct="true">mkdir</answer>
+    <explanation lang="en">mkdir (make directory) creates the directories given as its arguments. touch creates empty files.</explanation>
+  </question>
+  <question id="prog_bash_010" level="1">
+    <prompt lang="en">notes.txt does not exist yet. What does touch notes.txt do?</prompt>
+    <answer correct="false">Prints an error: no such file</answer>
+    <answer correct="false">Opens notes.txt in an editor</answer>
+    <answer correct="true">Creates an empty notes.txt</answer>
+    <answer correct="false">Creates a directory named notes.txt</answer>
+    <explanation lang="en">touch updates a file's timestamps, and if the file does not exist it creates it empty.</explanation>
+  </question>
+  <question id="prog_bash_011" level="1">
+    <prompt lang="en">In one directory, what does mv old.txt new.txt do?</prompt>
+    <answer correct="false">Copies old.txt to new.txt</answer>
+    <answer correct="true">Renames old.txt to new.txt</answer>
+    <answer correct="false">Compares the two files</answer>
+    <answer correct="false">Joins the two files</answer>
+    <explanation lang="en">mv moves files, and moving a file to a new name in the same directory is how files are renamed.</explanation>
+  </question>
+  <question id="prog_bash_012" level="1">
+    <prompt lang="en">Which command copies a file?</prompt>
+    <answer correct="false">mv</answer>
+    <answer correct="false">ln</answer>
+    <answer correct="true">cp</answer>
+    <answer correct="false">rm</answer>
+    <explanation lang="en">cp source target copies the file. mv moves or renames it, ln creates a link and rm deletes it.</explanation>
+  </question>
+  <question id="prog_bash_013" level="1">
+    <prompt lang="en">What happens to a file deleted with rm?</prompt>
+    <answer correct="false">It moves to the trash folder</answer>
+    <answer correct="true">It is gone; there is no trash</answer>
+    <answer correct="false">It becomes a hidden file</answer>
+    <answer correct="false">It stays until a reboot</answer>
+    <explanation lang="en">rm removes the file right away. It does not use a trash folder, so the deletion cannot be undone.</explanation>
+  </question>
+  <question id="prog_bash_014" level="1">
+    <prompt lang="en">Which command prints the whole contents of a file at once?</prompt>
+    <answer correct="false">wc</answer>
+    <answer correct="false">pwd</answer>
+    <answer correct="true">cat</answer>
+    <answer correct="false">touch</answer>
+    <explanation lang="en">cat (concatenate) writes the files it is given to the output, one after another.</explanation>
+  </question>
+  <question id="prog_bash_015" level="1">
+    <prompt lang="en">What does cat a.txt b.txt print?</prompt>
+    <answer correct="false">Only the lines that the files share</answer>
+    <answer correct="false">Only b.txt, since it is last</answer>
+    <answer correct="false">An error: cat takes one file</answer>
+    <answer correct="true">a.txt's text, then b.txt's text</answer>
+    <explanation lang="en">cat joins its files in order: it prints all of a.txt and then all of b.txt.</explanation>
+  </question>
+  <question id="prog_bash_016" level="1">
+    <prompt lang="en">What does head -n 5 log.txt print?</prompt>
+    <answer correct="false">The last 5 lines of log.txt</answer>
+    <answer correct="false">Only line 5 of log.txt</answer>
+    <answer correct="true">The first 5 lines of log.txt</answer>
+    <answer correct="false">Every fifth line of log.txt</answer>
+    <explanation lang="en">head prints the start of a file, 10 lines by default, and -n sets how many lines to print.</explanation>
+  </question>
+  <question id="prog_bash_017" level="1">
+    <prompt lang="en">With no options, what does tail log.txt print?</prompt>
+    <answer correct="false">The last line only</answer>
+    <answer correct="false">The first 10 lines</answer>
+    <answer correct="true">The last 10 lines</answer>
+    <answer correct="false">The whole file backwards</answer>
+    <explanation lang="en">tail prints the end of a file, the last 10 lines by default. The -n option changes the count.</explanation>
+  </question>
+  <question id="prog_bash_018" level="1">
+    <prompt lang="en">A file is open in less. Which key quits less?</prompt>
+    <answer correct="true">q</answer>
+    <answer correct="false">x</answer>
+    <answer correct="false">Esc</answer>
+    <answer correct="false">Enter</answer>
+    <explanation lang="en">In less, q quits. Space moves a page down, b moves a page up and / searches for text.</explanation>
+  </question>
+  <question id="prog_bash_019" level="1">
+    <prompt lang="en">What does man ls do?</prompt>
+    <answer correct="false">Runs ls as the admin user</answer>
+    <answer correct="true">Shows the manual page for ls</answer>
+    <answer correct="false">Lists files with details</answer>
+    <answer correct="false">Shows how often ls was used</answer>
+    <explanation lang="en">man opens the manual page of a command, with its options and examples. Press q to leave it.</explanation>
+  </question>
+  <question id="prog_bash_020" level="1">
+    <prompt lang="en">What does echo Hello do?</prompt>
+    <answer correct="true">Prints Hello</answer>
+    <answer correct="false">Runs a program named Hello</answer>
+    <answer correct="false">Saves Hello in a file</answer>
+    <answer correct="false">Creates a variable Hello</answer>
+    <explanation lang="en">echo prints its arguments to the standard output, followed by a newline.</explanation>
+  </question>
+  <question id="prog_bash_021" level="1">
+    <prompt lang="en">Which keys stop a command that is running in the terminal?</prompt>
+    <answer correct="false">Ctrl+Z</answer>
+    <answer correct="false">Ctrl+D</answer>
+    <answer correct="true">Ctrl+C</answer>
+    <answer correct="false">Ctrl+X</answer>
+    <explanation lang="en">Ctrl+C sends the SIGINT signal, which normally ends the program. Ctrl+Z only pauses it.</explanation>
+  </question>
+  <question id="prog_bash_022" level="1">
+    <prompt lang="en">What happens when Tab is pressed while typing a file name?</prompt>
+    <answer correct="false">The command runs right away</answer>
+    <answer correct="false">Four spaces are inserted</answer>
+    <answer correct="false">The whole line is cleared</answer>
+    <answer correct="true">The name is completed</answer>
+    <explanation lang="en">Bash completes command and file names with Tab. If there are several matches, a second Tab lists them.</explanation>
+  </question>
+  <question id="prog_bash_023" level="1">
+    <prompt lang="en">What does the Up arrow key do at the Bash prompt?</prompt>
+    <answer correct="true">Shows the previous command</answer>
+    <answer correct="false">Scrolls the output up</answer>
+    <answer correct="false">Moves to the parent directory</answer>
+    <answer correct="false">Repeats the last output</answer>
+    <explanation lang="en">Up and Down move through the command history, so an earlier command can be edited and run again.</explanation>
+  </question>
+  <question id="prog_bash_024" level="1">
+    <prompt lang="en">notes.txt already exists. What does echo hi &gt; notes.txt do?</prompt>
+    <answer correct="false">Adds hi at the end of the file</answer>
+    <answer correct="false">Fails, since the file exists</answer>
+    <answer correct="true">Overwrites the file with hi</answer>
+    <answer correct="false">Creates notes.txt.1 with hi</answer>
+    <explanation lang="en">&gt; empties the file first and then writes into it. &gt;&gt; would add to the end instead.</explanation>
+  </question>
+  <question id="prog_bash_025" level="1">
+    <prompt lang="en">Which operator adds a command's output to the end of a file?</prompt>
+    <answer correct="false">&gt;</answer>
+    <answer correct="false">&lt;</answer>
+    <answer correct="false">|</answer>
+    <answer correct="true">&gt;&gt;</answer>
+    <explanation lang="en">&gt;&gt; opens the file for appending, so the old contents stay. &gt; overwrites, &lt; reads input and | pipes.</explanation>
+  </question>
+  <question id="prog_bash_026" level="1">
+    <prompt lang="en">In ls | wc -l, what does | do?</prompt>
+    <answer correct="false">Runs wc only if ls succeeds</answer>
+    <answer correct="false">Saves the output of ls in a file</answer>
+    <answer correct="true">Sends the output of ls into wc</answer>
+    <answer correct="false">Runs ls and then wc, unconnected</answer>
+    <explanation lang="en">A pipe connects the output of the left command to the input of the right one, so wc -l counts the lines ls prints.</explanation>
+  </question>
+  <question id="prog_bash_027" level="1">
+    <prompt lang="en">In a typical Bash prompt, what does a # at the end usually mean?</prompt>
+    <answer correct="true">The shell is running as root</answer>
+    <answer correct="false">The last command failed</answer>
+    <answer correct="false">A comment is being typed</answer>
+    <answer correct="false">A script awaits input</answer>
+    <explanation lang="en">By convention the prompt ends in $ for a normal user and # for root, as a warning that every command has full rights.</explanation>
+  </question>
+  <question id="prog_bash_028" level="1">
+    <prompt lang="en">What does putting sudo before a command do?</prompt>
+    <answer correct="false">Runs it in the background</answer>
+    <answer correct="true">Runs it as root (the admin)</answer>
+    <answer correct="false">Runs it step by step</answer>
+    <answer correct="false">Runs it and logs it</answer>
+    <explanation lang="en">sudo runs one command with another user's rights, root by default, after checking that the user is allowed to.</explanation>
+  </question>
+  <question id="prog_bash_029" level="1">
+    <prompt lang="en">On Linux and macOS, what makes a file hidden from a plain ls?</prompt>
+    <answer correct="false">It has the h bit set</answer>
+    <answer correct="false">Its name ends with .hidden</answer>
+    <answer correct="false">It is stored in /hidden</answer>
+    <answer correct="true">Its name starts with a dot</answer>
+    <explanation lang="en">ls skips names that start with a dot, such as .bashrc, unless it is given -a.</explanation>
+  </question>
+  <question id="prog_bash_030" level="1">
+    <prompt lang="en">On a typical Linux file system, are Notes.txt and notes.txt the same file?</prompt>
+    <answer correct="false">Yes, case is ignored in names</answer>
+    <answer correct="false">Only inside the home directory</answer>
+    <answer correct="false">Yes, but only for .txt files</answer>
+    <answer correct="true">No, names are case-sensitive</answer>
+    <explanation lang="en">Linux file systems such as ext4 treat upper and lower case as different letters, so these are two separate files.</explanation>
+  </question>
+  <question id="prog_bash_031" level="1">
+    <prompt lang="en">What is the directory / on its own?</prompt>
+    <answer correct="true">The top of the file system</answer>
+    <answer correct="false">The root user's home</answer>
+    <answer correct="false">The current directory</answer>
+    <answer correct="false">The last directory used</answer>
+    <explanation lang="en">/ is the top of the single directory tree. Every absolute path, like /etc/hosts, starts there.</explanation>
+  </question>
+  <question id="prog_bash_032" level="1">
+    <prompt lang="en">What does wc -l notes.txt count?</prompt>
+    <answer correct="false">Words</answer>
+    <answer correct="false">Characters</answer>
+    <answer correct="false">Paragraphs</answer>
+    <answer correct="true">Lines</answer>
+    <explanation lang="en">wc counts lines, words and bytes. With -l it counts only lines, and with -w only words.</explanation>
+  </question>
+  <question id="prog_bash_033" level="1">
+    <prompt lang="en">What does this print? name=Dana; echo $name</prompt>
+    <answer correct="false">$name</answer>
+    <answer correct="false">name</answer>
+    <answer correct="false">name=Dana</answer>
+    <answer correct="true">Dana</answer>
+    <explanation lang="en">$name is replaced by the variable's value before echo runs, so echo receives Dana.</explanation>
+  </question>
+  <question id="prog_bash_034" level="1">
+    <prompt lang="en">Which command prints the value of the HOME variable?</prompt>
+    <answer correct="false">echo HOME</answer>
+    <answer correct="true">echo $HOME</answer>
+    <answer correct="false">echo %HOME%</answer>
+    <answer correct="false">echo (HOME)</answer>
+    <explanation lang="en">A $ before a name expands the variable. Without it, echo prints the word HOME. %HOME% is Windows cmd syntax.</explanation>
+  </question>
+  <question id="prog_bash_035" level="1">
+    <prompt lang="en">What does ls *.txt list?</prompt>
+    <answer correct="true">Files here whose names end in .txt</answer>
+    <answer correct="false">Only a file named *.txt</answer>
+    <answer correct="false">.txt files in all subdirectories</answer>
+    <answer correct="false">The first .txt file only</answer>
+    <explanation lang="en">The shell expands *.txt to all matching names in the current directory before ls runs. * matches any text.</explanation>
+  </question>
+  <question id="prog_bash_036" level="1">
+    <prompt lang="en">What does the history command show?</prompt>
+    <answer correct="false">Recent system errors</answer>
+    <answer correct="false">Recently changed files</answer>
+    <answer correct="false">Recently used directories</answer>
+    <answer correct="true">Recently run commands</answer>
+    <explanation lang="en">history lists the commands saved for this user, with numbers. !42 runs command number 42 again.</explanation>
+  </question>
+  <question id="prog_bash_037" level="1">
+    <prompt lang="en">Which character starts a comment in a Bash script?</prompt>
+    <answer correct="false">//</answer>
+    <answer correct="false">;</answer>
+    <answer correct="false">--</answer>
+    <answer correct="true">#</answer>
+    <explanation lang="en">Bash ignores everything from a # at the start of a word to the end of the line.</explanation>
+  </question>
+  <question id="prog_bash_038" level="1">
+    <prompt lang="en">Which command prints the name of the current user?</prompt>
+    <answer correct="false">pwd</answer>
+    <answer correct="true">whoami</answer>
+    <answer correct="false">hostname</answer>
+    <answer correct="false">uname</answer>
+    <explanation lang="en">whoami prints the user name the shell runs as. hostname prints the computer's name and uname the system's.</explanation>
+  </question>
+  <question id="prog_bash_039" level="1">
+    <prompt lang="en">What does the exit command do in an interactive shell?</prompt>
+    <answer correct="true">Closes the current shell</answer>
+    <answer correct="false">Deletes the last command</answer>
+    <answer correct="false">Stops background apps</answer>
+    <answer correct="false">Logs out of every server</answer>
+    <explanation lang="en">exit ends the shell. If it is the terminal's only shell, the window or SSH session closes too.</explanation>
+  </question>
+  <question id="prog_bash_040" level="1">
+    <prompt lang="en">What does grep error log.txt print?</prompt>
+    <answer correct="false">How many times error appears</answer>
+    <answer correct="true">The lines that contain error</answer>
+    <answer correct="false">log.txt without the error lines</answer>
+    <answer correct="false">Only the word error, once per line</answer>
+    <explanation lang="en">grep prints every line of the file that matches the pattern. -c would count them and -v would show the others.</explanation>
+  </question>
+  <question id="prog_bash_041" level="2">
+    <prompt lang="en">What does cd - do?</prompt>
+    <answer correct="true">Goes back to the last directory</answer>
+    <answer correct="false">Goes up to the parent</answer>
+    <answer correct="false">Goes to the home directory</answer>
+    <answer correct="false">Goes to the root directory /</answer>
+    <explanation lang="en">cd - switches to the directory stored in $OLDPWD and prints it, which makes it easy to jump between two places.</explanation>
+  </question>
+  <question id="prog_bash_042" level="2">
+    <prompt lang="en">What does -p add to mkdir -p app/src/utils?</prompt>
+    <answer correct="false">It prints each directory it makes</answer>
+    <answer correct="true">It also creates missing parents</answer>
+    <answer correct="false">It protects the new directories</answer>
+    <answer correct="false">It makes the directories private</answer>
+    <explanation lang="en">-p also creates app and app/src if needed, and it does not fail when a directory already exists.</explanation>
+  </question>
+  <question id="prog_bash_043" level="2">
+    <prompt lang="en">What does rm -r old_project do?</prompt>
+    <answer correct="false">Deletes only an empty folder</answer>
+    <answer correct="true">Deletes the folder and all inside it</answer>
+    <answer correct="false">Moves the folder to the trash</answer>
+    <answer correct="false">Renames the folder to old_project.bak</answer>
+    <explanation lang="en">-r (recursive) deletes the directory with all its files and subdirectories. There is no undo.</explanation>
+  </question>
+  <question id="prog_bash_044" level="2">
+    <prompt lang="en">What does ln -s /var/log/app logs create?</prompt>
+    <answer correct="false">A copy of /var/log/app as logs</answer>
+    <answer correct="false">A new empty directory named logs</answer>
+    <answer correct="false">A zip archive of /var/log/app</answer>
+    <answer correct="true">A link named logs to /var/log/app</answer>
+    <explanation lang="en">ln -s makes a symbolic link: a small file that points to the target path. Opening logs opens /var/log/app.</explanation>
+  </question>
+  <question id="prog_bash_045" level="2">
+    <prompt lang="en">What does tail -f app.log do?</prompt>
+    <answer correct="true">Keeps printing new lines as they come</answer>
+    <answer correct="false">Prints the whole file once, then stops</answer>
+    <answer correct="false">Prints the file with line numbers</answer>
+    <answer correct="false">Finds the lines containing fail</answer>
+    <explanation lang="en">-f (follow) prints the last lines and then waits, showing each new line written to the file. Ctrl+C stops it.</explanation>
+  </question>
+  <question id="prog_bash_046" level="2">
+    <prompt lang="en">In ls -l output, what does the first letter d in drwxr-xr-x mean?</prompt>
+    <answer correct="true">It is a directory</answer>
+    <answer correct="false">It is a data file</answer>
+    <answer correct="false">It is a device</answer>
+    <answer correct="false">It was downloaded</answer>
+    <explanation lang="en">The first character is the file type: - for a regular file, d for a directory and l for a symbolic link.</explanation>
+  </question>
+  <question id="prog_bash_047" level="2">
+    <prompt lang="en">In a permission string such as rwx, what do the three letters stand for?</prompt>
+    <answer correct="false">rename, write, exit</answer>
+    <answer correct="false">read, wipe, execute</answer>
+    <answer correct="true">read, write, execute</answer>
+    <answer correct="false">remove, wipe, exit</answer>
+    <explanation lang="en">r allows reading, w allows changing and x allows running the file as a program, or entering a directory.</explanation>
+  </question>
+  <question id="prog_bash_048" level="2">
+    <prompt lang="en">What does chmod +x deploy.sh do?</prompt>
+    <answer correct="false">Deletes the file safely</answer>
+    <answer correct="false">Makes it read-only</answer>
+    <answer correct="false">Hides it from ls</answer>
+    <answer correct="true">Makes it executable</answer>
+    <explanation lang="en">+x turns on the execute permission, so the script can be run directly as ./deploy.sh.</explanation>
+  </question>
+  <question id="prog_bash_049" level="2">
+    <prompt lang="en">Which permissions does chmod 755 file set?</prompt>
+    <answer correct="false">rw-r--r--</answer>
+    <answer correct="false">rwxrwxrwx</answer>
+    <answer correct="false">rwx------</answer>
+    <answer correct="true">rwxr-xr-x</answer>
+    <explanation lang="en">Each digit sums read 4, write 2 and execute 1: 7 is rwx for the owner, and 5 is r-x for the group and others.</explanation>
+  </question>
+  <question id="prog_bash_050" level="2">
+    <prompt lang="en">A file should be readable by all but writable only by its owner. Which mode fits?</prompt>
+    <answer correct="true">644</answer>
+    <answer correct="false">755</answer>
+    <answer correct="false">600</answer>
+    <answer correct="false">666</answer>
+    <explanation lang="en">6 is rw- for the owner and 4 is r-- for the group and others. 600 would stop others from reading it.</explanation>
+  </question>
+  <question id="prog_bash_051" level="2">
+    <prompt lang="en">Why is a script in the current directory run as ./backup.sh and not just backup.sh?</prompt>
+    <answer correct="false">./ gives the script root rights</answer>
+    <answer correct="false">./ makes Bash read it faster</answer>
+    <answer correct="true">The current directory is not in $PATH</answer>
+    <answer correct="false">Without ./ the script opens in an editor</answer>
+    <explanation lang="en">A bare name is looked up only in the $PATH directories. ./ gives an explicit path to the file in this directory.</explanation>
+  </question>
+  <question id="prog_bash_052" level="2">
+    <prompt lang="en">Which command lists running processes?</prompt>
+    <answer correct="false">ls</answer>
+    <answer correct="true">ps</answer>
+    <answer correct="false">df</answer>
+    <answer correct="false">du</answer>
+    <explanation lang="en">ps shows processes with their PIDs. ls lists files, df shows free disk space and du shows the space used.</explanation>
+  </question>
+  <question id="prog_bash_053" level="2">
+    <prompt lang="en">Which signal does kill 1234 send when no signal is given?</prompt>
+    <answer correct="false">SIGKILL (9)</answer>
+    <answer correct="false">SIGINT (2)</answer>
+    <answer correct="true">SIGTERM (15)</answer>
+    <answer correct="false">SIGHUP (1)</answer>
+    <explanation lang="en">By default kill sends SIGTERM, a polite request that the program can handle to clean up before it exits.</explanation>
+  </question>
+  <question id="prog_bash_054" level="2">
+    <prompt lang="en">What does the &amp; do at the end of sleep 60 &amp; ?</prompt>
+    <answer correct="true">Runs the command in the background</answer>
+    <answer correct="false">Runs it again when it ends</answer>
+    <answer correct="false">Runs it only after a success</answer>
+    <answer correct="false">Sends its output to a file</answer>
+    <explanation lang="en">With &amp; the shell starts the command and gives the prompt back at once, while the command keeps running.</explanation>
+  </question>
+  <question id="prog_bash_055" level="2">
+    <prompt lang="en">What does Ctrl+Z do to the command running in the foreground?</prompt>
+    <answer correct="false">Ends it and frees its memory</answer>
+    <answer correct="true">Pauses it as a stopped job</answer>
+    <answer correct="false">Undoes its last change</answer>
+    <answer correct="false">Restarts it from the beginning</answer>
+    <explanation lang="en">Ctrl+Z sends SIGTSTP and stops the job without ending it. fg resumes it, and bg resumes it in the background.</explanation>
+  </question>
+  <question id="prog_bash_056" level="2">
+    <prompt lang="en">Which command brings a background or stopped job back to the foreground?</prompt>
+    <answer correct="false">bg</answer>
+    <answer correct="false">jobs</answer>
+    <answer correct="false">wait</answer>
+    <answer correct="true">fg</answer>
+    <explanation lang="en">fg resumes the most recent job in the foreground. fg %2 picks job 2 from the jobs list.</explanation>
+  </question>
+  <question id="prog_bash_057" level="2">
+    <prompt lang="en">What does 2&gt; errors.txt do after a command?</prompt>
+    <answer correct="true">Sends the errors to errors.txt</answer>
+    <answer correct="false">Sends normal output to errors.txt</answer>
+    <answer correct="false">Runs the command twice</answer>
+    <answer correct="false">Keeps only 2 lines of errors</answer>
+    <explanation lang="en">File descriptor 2 is standard error. 2&gt; redirects it to the file, while normal output still goes to the screen.</explanation>
+  </question>
+  <question id="prog_bash_058" level="2">
+    <prompt lang="en">What happens to output sent to /dev/null?</prompt>
+    <answer correct="false">It is saved in a log</answer>
+    <answer correct="true">It is thrown away</answer>
+    <answer correct="false">It is printed twice</answer>
+    <answer correct="false">It goes to the admin</answer>
+    <explanation lang="en">/dev/null is a special file that discards whatever is written to it, so &gt; /dev/null hides a command's output.</explanation>
+  </question>
+  <question id="prog_bash_059" level="2">
+    <prompt lang="en">What does -i change in grep -i error app.log?</prompt>
+    <answer correct="false">It adds line numbers to each line</answer>
+    <answer correct="false">It shows only the file name</answer>
+    <answer correct="true">It ignores upper and lower case</answer>
+    <answer correct="false">It searches in subdirectories</answer>
+    <explanation lang="en">-i makes the match case-insensitive, so Error, ERROR and error all match.</explanation>
+  </question>
+  <question id="prog_bash_060" level="2">
+    <prompt lang="en">What does grep -v '^#' config.txt print?</prompt>
+    <answer correct="false">Only the lines that start with #</answer>
+    <answer correct="true">The lines that do not start with #</answer>
+    <answer correct="false">The # characters in the file</answer>
+    <answer correct="false">The config file in reverse order</answer>
+    <explanation lang="en">-v inverts the match and prints the lines that do not match. ^# means a # at the start of the line.</explanation>
+  </question>
+  <question id="prog_bash_061" level="2">
+    <prompt lang="en">A command has just succeeded. What does echo $? print?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">true</answer>
+    <answer correct="false">OK</answer>
+    <explanation lang="en">$? holds the exit status of the last command. 0 means success and any other number means an error.</explanation>
+  </question>
+  <question id="prog_bash_062" level="2">
+    <prompt lang="en">In make &amp;&amp; ./app, when does ./app run?</prompt>
+    <answer correct="false">Always, after make ends</answer>
+    <answer correct="false">Only if make fails</answer>
+    <answer correct="false">At the same time as make</answer>
+    <answer correct="true">Only if make succeeds</answer>
+    <explanation lang="en">&amp;&amp; runs the next command only when the previous one exits with status 0.</explanation>
+  </question>
+  <question id="prog_bash_063" level="2">
+    <prompt lang="en">In cd /data || exit 1, when does exit 1 run?</prompt>
+    <answer correct="false">Always, after cd</answer>
+    <answer correct="false">Only if cd succeeds</answer>
+    <answer correct="true">Only if cd fails</answer>
+    <answer correct="false">Never, it is a comment</answer>
+    <explanation lang="en">|| runs the next command only when the previous one fails, a common way to stop a script on an error.</explanation>
+  </question>
+  <question id="prog_bash_064" level="2">
+    <prompt lang="en">What does export do in export API_KEY=abc?</prompt>
+    <answer correct="true">Passes it to child processes</answer>
+    <answer correct="false">Saves it to disk for later logins</answer>
+    <answer correct="false">Makes it read-only</answer>
+    <answer correct="false">Shares it with other open terminals</answer>
+    <explanation lang="en">An exported variable is copied into the environment of every program the shell starts. It is not saved anywhere.</explanation>
+  </question>
+  <question id="prog_bash_065" level="2">
+    <prompt lang="en">What is stored in the PATH variable?</prompt>
+    <answer correct="false">The current directory</answer>
+    <answer correct="false">The user's home directory</answer>
+    <answer correct="true">Directories searched for commands</answer>
+    <answer correct="false">The full path of the last opened file</answer>
+    <explanation lang="en">PATH is a colon-separated list of directories. To run ls, the shell looks for an ls file in each one in order.</explanation>
+  </question>
+  <question id="prog_bash_066" level="2">
+    <prompt lang="en">Why does name = Dana fail in Bash?</prompt>
+    <answer correct="true">Bash runs name as a command</answer>
+    <answer correct="false">Variable names must be uppercase</answer>
+    <answer correct="false">Strings need double quotes</answer>
+    <answer correct="false">= must be written as ==</answer>
+    <explanation lang="en">Assignments must have no spaces around =. With spaces, Bash runs a command named name with the arguments = and Dana.</explanation>
+  </question>
+  <question id="prog_bash_067" level="2">
+    <prompt lang="en">What does echo '$HOME' print?</prompt>
+    <answer correct="false">The home directory path</answer>
+    <answer correct="false">An empty line</answer>
+    <answer correct="false">An error message</answer>
+    <answer correct="true">$HOME</answer>
+    <explanation lang="en">Inside single quotes nothing is expanded, so the text is printed exactly as written. Double quotes would expand it.</explanation>
+  </question>
+  <question id="prog_bash_068" level="2">
+    <prompt lang="en">What does $(...) do in echo "Today: $(date +%A)"?</prompt>
+    <answer correct="false">Starts a subshell that prints nothing</answer>
+    <answer correct="false">Defines a new variable named date</answer>
+    <answer correct="true">Runs date and inserts its output</answer>
+    <answer correct="false">Escapes the text inside it</answer>
+    <explanation lang="en">Command substitution runs the command and replaces $(...) with its output, minus the trailing newline.</explanation>
+  </question>
+  <question id="prog_bash_069" level="2">
+    <prompt lang="en">What does echo $((2 + 3 * 4)) print?</prompt>
+    <answer correct="false">20</answer>
+    <answer correct="true">14</answer>
+    <answer correct="false">2 + 3 * 4</answer>
+    <answer correct="false">234</answer>
+    <explanation lang="en">$((...)) does integer arithmetic with the usual precedence, so 3 * 4 is computed first: 2 + 12 = 14.</explanation>
+  </question>
+  <question id="prog_bash_070" level="2">
+    <prompt lang="en">What does find . -name "*.log" do?</prompt>
+    <answer correct="true">Finds .log files here and below</answer>
+    <answer correct="false">Finds .log files in this folder only</answer>
+    <answer correct="false">Deletes every .log file it finds</answer>
+    <answer correct="false">Searches inside files for .log</answer>
+    <explanation lang="en">find walks the tree from . down and prints every path whose name matches. The quotes stop the shell expanding the pattern.</explanation>
+  </question>
+  <question id="prog_bash_071" level="2">
+    <prompt lang="en">What does tar czf site.tar.gz site/ do?</prompt>
+    <answer correct="false">Unpacks site.tar.gz into site/</answer>
+    <answer correct="true">Packs site/ into a gzip archive</answer>
+    <answer correct="false">Lists the files in site.tar.gz</answer>
+    <answer correct="false">Checks site.tar.gz for errors</answer>
+    <explanation lang="en">c creates an archive, z compresses it with gzip and f names the archive file. x instead of c would extract.</explanation>
+  </question>
+  <question id="prog_bash_072" level="2">
+    <prompt lang="en">What does ssh dana@server.example.com do?</prompt>
+    <answer correct="false">Copies dana's files to the server</answer>
+    <answer correct="false">Sends an email to dana</answer>
+    <answer correct="true">Logs in to the server as dana</answer>
+    <answer correct="false">Checks if the server is online</answer>
+    <explanation lang="en">ssh opens an encrypted connection and runs a shell on the remote computer for the given user.</explanation>
+  </question>
+  <question id="prog_bash_073" level="2">
+    <prompt lang="en">On Ubuntu, which command installs the jq tool?</prompt>
+    <answer correct="true">sudo apt install jq</answer>
+    <answer correct="false">sudo apt get jq</answer>
+    <answer correct="false">sudo apt add jq</answer>
+    <answer correct="false">sudo apt new jq</answer>
+    <explanation lang="en">apt is the package manager of Debian and Ubuntu. install fetches the package and its dependencies, and needs root, hence sudo.</explanation>
+  </question>
+  <question id="prog_bash_074" level="2">
+    <prompt lang="en">What does alias ll='ls -la' do?</prompt>
+    <answer correct="false">Renames the ls program to ll</answer>
+    <answer correct="false">Creates a script named ll</answer>
+    <answer correct="false">Runs ls -la once and saves it</answer>
+    <answer correct="true">Makes ll a shortcut for ls -la</answer>
+    <explanation lang="en">An alias replaces the first word of a command. It lasts for this shell only, unless it is added to ~/.bashrc.</explanation>
+  </question>
+  <question id="prog_bash_075" level="2">
+    <prompt lang="en">In interactive Bash, what does !! stand for?</prompt>
+    <answer correct="false">A logical NOT of the last result</answer>
+    <answer correct="false">The exit code of the last command</answer>
+    <answer correct="true">The previous command line</answer>
+    <answer correct="false">A comment until the line ends</answer>
+    <explanation lang="en">!! is history expansion for the last command, so sudo !! runs it again with sudo in front.</explanation>
+  </question>
+  <question id="prog_bash_076" level="2">
+    <prompt lang="en">Inside a script run as ./greet.sh Dana Lee, what is $1?</prompt>
+    <answer correct="false">./greet.sh</answer>
+    <answer correct="false">Dana Lee</answer>
+    <answer correct="false">2</answer>
+    <answer correct="true">Dana</answer>
+    <explanation lang="en">$1 is the first argument after the script name. The shell split Dana Lee into two words, so $2 is Lee.</explanation>
+  </question>
+  <question id="prog_bash_077" level="2">
+    <prompt lang="en">What is #!/bin/bash on the first line of a script for?</prompt>
+    <answer correct="false">It is a comment the system ignores</answer>
+    <answer correct="false">It loads the user's .bashrc first</answer>
+    <answer correct="true">It picks Bash to run the script</answer>
+    <answer correct="false">It marks the file as executable</answer>
+    <explanation lang="en">The shebang line names the interpreter. When the file is run as a program, the kernel starts /bin/bash with the script.</explanation>
+  </question>
+  <question id="prog_bash_078" level="2">
+    <prompt lang="en">Why does cd My Documents fail, and what fixes it?</prompt>
+    <answer correct="false">cd needs -s to allow spaces</answer>
+    <answer correct="false">Names can't have spaces; rename it</answer>
+    <answer correct="false">cd needs the full path</answer>
+    <answer correct="true">It gets 2 arguments; quote the name</answer>
+    <explanation lang="en">The shell splits words at spaces, so cd gets My and Documents. cd "My Documents" passes one argument.</explanation>
+  </question>
+  <question id="prog_bash_079" level="2">
+    <prompt lang="en">Which keyword starts an else-if branch in a Bash if statement?</prompt>
+    <answer correct="false">elseif</answer>
+    <answer correct="true">elif</answer>
+    <answer correct="false">elsif</answer>
+    <answer correct="false">orif</answer>
+    <explanation lang="en">Bash uses if ... then, then elif ... then and else, and closes the whole statement with fi.</explanation>
+  </question>
+  <question id="prog_bash_080" level="2">
+    <prompt lang="en">What does this print? for i in 1 2 3; do printf '%s-' "$i"; done</prompt>
+    <answer correct="false">1 2 3</answer>
+    <answer correct="false">123</answer>
+    <answer correct="false">i-i-i-</answer>
+    <answer correct="true">1-2-3-</answer>
+    <explanation lang="en">The loop runs once per word in the list, and printf adds a dash after each value without a newline.</explanation>
+  </question>
+  <question id="prog_bash_081" level="3">
+    <prompt lang="en">What does chmod g-w report.txt do?</prompt>
+    <answer correct="false">Gives write permission to the group</answer>
+    <answer correct="true">Removes write permission from the group</answer>
+    <answer correct="false">Removes write permission from everyone</answer>
+    <answer correct="false">Sets the group of the file to w</answer>
+    <explanation lang="en">Symbolic modes name who (u, g, o, a), an operator (+, -, =) and the permissions. g-w removes write from the group.</explanation>
+  </question>
+  <question id="prog_bash_082" level="3">
+    <prompt lang="en">Which numeric mode is the same as rwxr-x---?</prompt>
+    <answer correct="true">750</answer>
+    <answer correct="false">755</answer>
+    <answer correct="false">570</answer>
+    <answer correct="false">740</answer>
+    <explanation lang="en">Owner rwx is 4+2+1 = 7, group r-x is 4+1 = 5, and others --- is 0.</explanation>
+  </question>
+  <question id="prog_bash_083" level="3">
+    <prompt lang="en">What does sudo chown dana:staff notes.txt do?</prompt>
+    <answer correct="false">Gives dana and staff write access</answer>
+    <answer correct="false">Copies the file to dana's home</answer>
+    <answer correct="true">Sets owner dana and group staff</answer>
+    <answer correct="false">Renames the file to dana:staff</answer>
+    <explanation lang="en">chown changes who owns a file, written as user:group. Only root can give a file to another user, hence sudo.</explanation>
+  </question>
+  <question id="prog_bash_084" level="3">
+    <prompt lang="en">With umask 022, what permissions does a new file made by touch get?</prompt>
+    <answer correct="true">rw-r--r-- (644)</answer>
+    <answer correct="false">rwxr-xr-x (755)</answer>
+    <answer correct="false">rw-rw-rw- (666)</answer>
+    <answer correct="false">rw------- (600)</answer>
+    <explanation lang="en">New files start from 666 and the umask bits are removed: 666 minus 022 gives 644. Directories start from 777.</explanation>
+  </question>
+  <question id="prog_bash_085" level="3">
+    <prompt lang="en">What is special about kill -9 (SIGKILL)?</prompt>
+    <answer correct="false">It lets the program save its work first</answer>
+    <answer correct="true">The program can't catch or block it</answer>
+    <answer correct="false">It only pauses the program</answer>
+    <answer correct="false">It restarts the program</answer>
+    <explanation lang="en">SIGKILL ends the process at once, with no chance to clean up. Try SIGTERM first and use -9 as a last resort.</explanation>
+  </question>
+  <question id="prog_bash_086" level="3">
+    <prompt lang="en">Why start a long job with nohup ./train.sh &amp; ?</prompt>
+    <answer correct="false">To run it with a higher priority</answer>
+    <answer correct="false">To hide its output from the screen</answer>
+    <answer correct="false">To stop it from using the network</answer>
+    <answer correct="true">So it keeps running after logout</answer>
+    <explanation lang="en">nohup makes the command ignore SIGHUP, the signal sent when the terminal closes, and writes output to nohup.out.</explanation>
+  </question>
+  <question id="prog_bash_087" level="3">
+    <prompt lang="en">After server.sh &amp; , which special parameter holds that job's PID?</prompt>
+    <answer correct="true">$!</answer>
+    <answer correct="false">$$</answer>
+    <answer correct="false">$?</answer>
+    <answer correct="false">$#</answer>
+    <explanation lang="en">$! is the process ID of the most recent background command, often used later with kill or wait.</explanation>
+  </question>
+  <question id="prog_bash_088" level="3">
+    <prompt lang="en">In a script, what does $$ hold?</prompt>
+    <answer correct="false">The number of arguments</answer>
+    <answer correct="false">The exit code of the last command</answer>
+    <answer correct="false">The PID of the last background job</answer>
+    <answer correct="true">The PID of the shell running it</answer>
+    <explanation lang="en">$$ is the shell's own process ID. It is sometimes used for unique temp names, though mktemp is safer.</explanation>
+  </question>
+  <question id="prog_bash_089" level="3">
+    <prompt lang="en">What does 2&gt;&amp;1 mean in cmd &gt; out.log 2&gt;&amp;1?</prompt>
+    <answer correct="true">Send stderr to wherever stdout goes</answer>
+    <answer correct="false">Send stdout to where stderr goes</answer>
+    <answer correct="false">Run cmd twice, then once</answer>
+    <answer correct="false">Keep only the second line</answer>
+    <explanation lang="en">2&gt;&amp;1 makes file descriptor 2 (stderr) a copy of 1 (stdout). Since stdout is out.log, both end up in the file.</explanation>
+  </question>
+  <question id="prog_bash_090" level="3">
+    <prompt lang="en">What does tee do in make | tee build.log?</prompt>
+    <answer correct="false">Sends output only to build.log</answer>
+    <answer correct="false">Compresses the output into build.log</answer>
+    <answer correct="false">Splits the output into two halves</answer>
+    <answer correct="true">Shows the output and saves a copy</answer>
+    <explanation lang="en">tee copies its input both to standard output and to each file it is given. -a appends instead of overwriting.</explanation>
+  </question>
+  <question id="prog_bash_091" level="3">
+    <prompt lang="en">What does xargs do in find . -name '*.tmp' | xargs rm?</prompt>
+    <answer correct="false">Runs rm once per line, slowly</answer>
+    <answer correct="false">Asks before each rm</answer>
+    <answer correct="false">Filters out names with spaces</answer>
+    <answer correct="true">Turns input lines into rm arguments</answer>
+    <explanation lang="en">rm does not read names from stdin. xargs reads the words from its input and runs rm with them as arguments.</explanation>
+  </question>
+  <question id="prog_bash_092" level="3">
+    <prompt lang="en">What does * mean in the glob *.txt compared with the regex a*?</prompt>
+    <answer correct="false">In both: any sequence of characters</answer>
+    <answer correct="true">Glob: any text; regex: zero or more a</answer>
+    <answer correct="false">Glob: exactly one char; regex: any text</answer>
+    <answer correct="false">Glob: hidden files; regex: one a</answer>
+    <explanation lang="en">In a glob, * matches any string. In a regex, * repeats the item before it, so a* means zero or more a's.</explanation>
+  </question>
+  <question id="prog_bash_093" level="3">
+    <prompt lang="en">Files a1, a22 and b1 exist. What does echo a? print?</prompt>
+    <answer correct="false">a1 a22</answer>
+    <answer correct="false">a?</answer>
+    <answer correct="true">a1</answer>
+    <answer correct="false">a1 a22 b1</answer>
+    <explanation lang="en">In a glob, ? matches exactly one character, so a? matches a1 but not a22.</explanation>
+  </question>
+  <question id="prog_bash_094" level="3">
+    <prompt lang="en">Which test is true only when path is an existing directory?</prompt>
+    <answer correct="false">[ -f "$path" ]</answer>
+    <answer correct="false">[ -e "$path" ]</answer>
+    <answer correct="true">[ -d "$path" ]</answer>
+    <answer correct="false">[ -s "$path" ]</answer>
+    <explanation lang="en">-d checks for a directory. -f checks for a regular file, -e for anything that exists and -s for a non-empty file.</explanation>
+  </question>
+  <question id="prog_bash_095" level="3">
+    <prompt lang="en">When is [ -z "$name" ] true?</prompt>
+    <answer correct="true">When $name is empty</answer>
+    <answer correct="false">When $name is zero</answer>
+    <answer correct="false">When $name is a file</answer>
+    <answer correct="false">When $name has spaces</answer>
+    <explanation lang="en">-z is true for a string of length zero. -n is the opposite: true when the string is not empty.</explanation>
+  </question>
+  <question id="prog_bash_096" level="3">
+    <prompt lang="en">Which test compares $a and $b as numbers?</prompt>
+    <answer correct="false">[ "$a" = "$b" ]</answer>
+    <answer correct="false">[ "$a" == "$b" ]</answer>
+    <answer correct="false">[ "$a" -is "$b" ]</answer>
+    <answer correct="true">[ "$a" -eq "$b" ]</answer>
+    <explanation lang="en">In [ ], -eq compares integers while = compares strings. So [ 010 -eq 10 ] is true but [ 010 = 10 ] is not.</explanation>
+  </question>
+  <question id="prog_bash_097" level="3">
+    <prompt lang="en">In a Bash case statement, what ends each branch?</prompt>
+    <answer correct="false">break</answer>
+    <answer correct="true">;;</answer>
+    <answer correct="false">esac</answer>
+    <answer correct="false">done</answer>
+    <explanation lang="en">Each pattern) branch ends with ;; and the whole statement ends with esac, which is case backwards.</explanation>
+  </question>
+  <question id="prog_bash_098" level="3">
+    <prompt lang="en">Which loop reads urls.txt one line at a time?</prompt>
+    <answer correct="true">while read -r l; do ...; done &lt; urls.txt</answer>
+    <answer correct="false">for l in urls.txt; do ...; done</answer>
+    <answer correct="false">for l in $(cat urls.txt); do ...; done</answer>
+    <answer correct="false">until read -r l; do ...; done &gt; urls.txt</answer>
+    <explanation lang="en">read reads one line per call and the loop stops at end of file. A for over $(cat ...) would split on every space.</explanation>
+  </question>
+  <question id="prog_bash_099" level="3">
+    <prompt lang="en">When does an until loop stop?</prompt>
+    <answer correct="false">When its condition is false</answer>
+    <answer correct="false">After exactly one pass</answer>
+    <answer correct="false">When a file is created</answer>
+    <answer correct="true">When its condition becomes true</answer>
+    <explanation lang="en">until is the opposite of while: it repeats the body as long as the condition fails, and stops once it succeeds.</explanation>
+  </question>
+  <question id="prog_bash_100" level="3">
+    <prompt lang="en">What does local do in a Bash function, as in local count=0?</prompt>
+    <answer correct="false">Makes count a constant</answer>
+    <answer correct="false">Keeps the value of count between calls</answer>
+    <answer correct="true">Limits count to this function call</answer>
+    <answer correct="false">Exports count to child programs</answer>
+    <explanation lang="en">Without local, a variable set in a function is global and changes the caller's variable of the same name.</explanation>
+  </question>
+  <question id="prog_bash_101" level="3">
+    <prompt lang="en">What does set -e do at the top of a script?</prompt>
+    <answer correct="false">Prints each command before it runs</answer>
+    <answer correct="false">Exports every variable</answer>
+    <answer correct="false">Ignores all errors</answer>
+    <answer correct="true">Exits when a command fails</answer>
+    <explanation lang="en">With set -e (errexit) the script stops as soon as a simple command returns a non-zero status, with some exceptions.</explanation>
+  </question>
+  <question id="prog_bash_102" level="3">
+    <prompt lang="en">What does cat &lt;&lt;EOF ... EOF do in a script?</prompt>
+    <answer correct="true">Feeds the next lines to cat as input</answer>
+    <answer correct="false">Reads a file named EOF</answer>
+    <answer correct="false">Ends the script at that point</answer>
+    <answer correct="false">Writes the lines into a file named EOF</answer>
+    <explanation lang="en">A here-document passes the following lines, up to a line with just EOF, as standard input. Variables in it are expanded.</explanation>
+  </question>
+  <question id="prog_bash_103" level="3">
+    <prompt lang="en">setenv.sh sets FOO. Why does FOO exist after source setenv.sh but not after ./setenv.sh?</prompt>
+    <answer correct="false">./ skips lines that set variables</answer>
+    <answer correct="false">source exports every variable</answer>
+    <answer correct="true">source runs it in the current shell</answer>
+    <answer correct="false">./ deletes variables on exit</answer>
+    <explanation lang="en">./setenv.sh runs in a child process whose variables vanish when it exits. source (or .) runs the file in this shell.</explanation>
+  </question>
+  <question id="prog_bash_104" level="3">
+    <prompt lang="en">deploy.sh has no execute bit. Which command still runs it?</prompt>
+    <answer correct="false">./deploy.sh</answer>
+    <answer correct="true">bash deploy.sh</answer>
+    <answer correct="false">exec deploy.sh</answer>
+    <answer correct="false">run deploy.sh</answer>
+    <explanation lang="en">bash deploy.sh starts Bash and has it read the file, so only read permission is needed. ./deploy.sh needs x.</explanation>
+  </question>
+  <question id="prog_bash_105" level="3">
+    <prompt lang="en">What does echo banana | sed 's/a/o/' print?</prompt>
+    <answer correct="false">bonono</answer>
+    <answer correct="false">banana</answer>
+    <answer correct="false">banano</answer>
+    <answer correct="true">bonana</answer>
+    <explanation lang="en">Without the g flag, s/// replaces only the first match on each line. s/a/o/g would print bonono.</explanation>
+  </question>
+  <question id="prog_bash_106" level="3">
+    <prompt lang="en">What does echo "red green blue" | awk '{print $2}' print?</prompt>
+    <answer correct="false">red</answer>
+    <answer correct="false">red green blue</answer>
+    <answer correct="true">green</answer>
+    <answer correct="false">blue</answer>
+    <explanation lang="en">awk splits each line into fields on whitespace. $1 is the first field and $2 the second; $0 is the whole line.</explanation>
+  </question>
+  <question id="prog_bash_107" level="3">
+    <prompt lang="en">What does echo "x,y,z" | cut -d, -f2 print?</prompt>
+    <answer correct="false">x,y</answer>
+    <answer correct="false">x</answer>
+    <answer correct="false">y,z</answer>
+    <answer correct="true">y</answer>
+    <explanation lang="en">-d, sets the comma as the field separator and -f2 picks the second field.</explanation>
+  </question>
+  <question id="prog_bash_108" level="3">
+    <prompt lang="en">What does sort names.txt | uniq -c show?</prompt>
+    <answer correct="false">Only the names that appear just once</answer>
+    <answer correct="true">Each distinct name with its count</answer>
+    <answer correct="false">The number of distinct names</answer>
+    <answer correct="false">The names in random order</answer>
+    <explanation lang="en">uniq only merges adjacent duplicate lines, so sort groups them first. -c puts the count before each line.</explanation>
+  </question>
+  <question id="prog_bash_109" level="3">
+    <prompt lang="en">What does echo hello | tr 'a-z' 'A-Z' print?</prompt>
+    <answer correct="false">hello</answer>
+    <answer correct="false">Hello</answer>
+    <answer correct="true">HELLO</answer>
+    <answer correct="false">A-Z</answer>
+    <explanation lang="en">tr replaces each character of the first set with the matching one in the second, so lowercase becomes uppercase.</explanation>
+  </question>
+  <question id="prog_bash_110" level="3">
+    <prompt lang="en">Which command lists only the directories under the current one?</prompt>
+    <answer correct="true">find . -type d</answer>
+    <answer correct="false">find . -type f</answer>
+    <answer correct="false">find . -name d</answer>
+    <answer correct="false">find . -dir</answer>
+    <explanation lang="en">-type d matches directories and -type f regular files. -name matches names, so -name d finds things called d.</explanation>
+  </question>
+  <question id="prog_bash_111" level="3">
+    <prompt lang="en">What does echo {1..5} print?</prompt>
+    <answer correct="false">{1..5}</answer>
+    <answer correct="false">1..5</answer>
+    <answer correct="true">1 2 3 4 5</answer>
+    <answer correct="false">12345</answer>
+    <explanation lang="en">Brace expansion turns {1..5} into the words 1 to 5 before echo runs. It also works with letters, as in {a..e}.</explanation>
+  </question>
+  <question id="prog_bash_112" level="3">
+    <prompt lang="en">user is not set. What does echo "${user:-guest}" print?</prompt>
+    <answer correct="false">An empty line</answer>
+    <answer correct="false">user</answer>
+    <answer correct="false">An error message</answer>
+    <answer correct="true">guest</answer>
+    <explanation lang="en">${var:-word} gives word when var is unset or empty, without changing var. := would also assign it.</explanation>
+  </question>
+  <question id="prog_bash_113" level="3">
+    <prompt lang="en">s=hello. What does echo ${#s} print?</prompt>
+    <answer correct="true">5</answer>
+    <answer correct="false">hello</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">#hello</answer>
+    <explanation lang="en">${#var} expands to the length of the variable's value in characters.</explanation>
+  </question>
+  <question id="prog_bash_114" level="3">
+    <prompt lang="en">When does a cron job with the schedule 0 3 * * * run?</prompt>
+    <answer correct="false">Every 3 minutes</answer>
+    <answer correct="true">Every day at 3:00</answer>
+    <answer correct="false">On the 3rd of each month</answer>
+    <answer correct="false">Every 3 hours</answer>
+    <explanation lang="en">The five fields are minute, hour, day of month, month and day of week, so minute 0 of hour 3, every day.</explanation>
+  </question>
+  <question id="prog_bash_115" level="3">
+    <prompt lang="en">Which command searches for TODO in every file under src/?</prompt>
+    <answer correct="false">grep TODO src/</answer>
+    <answer correct="true">grep -r TODO src/</answer>
+    <answer correct="false">grep -l src/ TODO</answer>
+    <answer correct="false">grep -v TODO src/</answer>
+    <explanation lang="en">-r makes grep search recursively through the directory. Without it, grep does not look inside the directory.</explanation>
+  </question>
+  <question id="prog_bash_116" level="3">
+    <prompt lang="en">What does echo $# print in a script run as ./s.sh a "b c" d?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">2</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">a b c d</answer>
+    <explanation lang="en">$# is the number of positional arguments. The quotes keep b c together as one argument, so there are 3.</explanation>
+  </question>
+  <question id="prog_bash_117" level="3">
+    <prompt lang="en">The lines 10, 9 and 100 are piped to plain sort. In what order do they come out?</prompt>
+    <answer correct="false">9, 10, 100</answer>
+    <answer correct="true">10, 100, 9</answer>
+    <answer correct="false">100, 10, 9</answer>
+    <answer correct="false">10, 9, 100</answer>
+    <explanation lang="en">Without -n, sort compares text character by character, and 1 comes before 9. sort -n would give 9, 10, 100.</explanation>
+  </question>
+  <question id="prog_bash_118" level="3">
+    <prompt lang="en">Which file descriptor numbers are stdin, stdout and stderr?</prompt>
+    <answer correct="true">0, 1 and 2</answer>
+    <answer correct="false">1, 2 and 3</answer>
+    <answer correct="false">0, 2 and 1</answer>
+    <answer correct="false">1, 0 and 2</answer>
+    <explanation lang="en">Every process starts with 0 for standard input, 1 for standard output and 2 for standard error.</explanation>
+  </question>
+  <question id="prog_bash_119" level="3">
+    <prompt lang="en">A job was stopped with Ctrl+Z. Which command lets it keep running in the background?</prompt>
+    <answer correct="false">fg</answer>
+    <answer correct="true">bg</answer>
+    <answer correct="false">jobs</answer>
+    <answer correct="false">nohup</answer>
+    <explanation lang="en">bg resumes a stopped job in the background. jobs lists the shell's jobs and fg brings one to the foreground.</explanation>
+  </question>
+  <question id="prog_bash_120" level="3">
+    <prompt lang="en">After ssh-keygen -t ed25519, which file is copied to the server?</prompt>
+    <answer correct="false">~/.ssh/id_ed25519</answer>
+    <answer correct="false">~/.ssh/known_hosts</answer>
+    <answer correct="true">~/.ssh/id_ed25519.pub</answer>
+    <answer correct="false">~/.ssh/id_ed25519.pem</answer>
+    <explanation lang="en">The .pub file is the public key and goes into the server's ~/.ssh/authorized_keys. The private key never leaves your machine.</explanation>
+  </question>
+  <question id="prog_bash_121" level="4">
+    <prompt lang="en">In Bash, what does cmd &amp;&gt; all.log do?</prompt>
+    <answer correct="true">Sends stdout and stderr to all.log</answer>
+    <answer correct="false">Sends only errors to all.log</answer>
+    <answer correct="false">Runs cmd in the background</answer>
+    <answer correct="false">Appends stdout to all.log</answer>
+    <explanation lang="en">&amp;&gt; is Bash shorthand for &gt; all.log 2&gt;&amp;1, so both normal output and errors go to the file.</explanation>
+  </question>
+  <question id="prog_bash_122" level="4">
+    <prompt lang="en">Where do error messages go with cmd 2&gt;&amp;1 &gt; out.log?</prompt>
+    <answer correct="false">Into out.log</answer>
+    <answer correct="false">Nowhere, they are lost</answer>
+    <answer correct="true">To the terminal</answer>
+    <answer correct="false">Into a file named 1</answer>
+    <explanation lang="en">Redirections apply left to right: 2&gt;&amp;1 copies stdout while it is still the terminal, and only then stdout moves to out.log.</explanation>
+  </question>
+  <question id="prog_bash_123" level="4">
+    <prompt lang="en">Which statement about [[ ]] compared with [ ] is true?</prompt>
+    <answer correct="false">[[ ]] works in every POSIX shell</answer>
+    <answer correct="false">[[ ]] compares numbers with &lt;</answer>
+    <answer correct="false">[[ ]] is an external program</answer>
+    <answer correct="true">[[ ]] does not word-split variables</answer>
+    <explanation lang="en">[[ ]] is Bash syntax, so an unquoted $var inside is not split or globbed. It also adds &amp;&amp;, || and =~ inside the test.</explanation>
+  </question>
+  <question id="prog_bash_124" level="4">
+    <prompt lang="en">What does [[ 10 &lt; 9 ]] &amp;&amp; echo yes || echo no print?</prompt>
+    <answer correct="false">no</answer>
+    <answer correct="true">yes</answer>
+    <answer correct="false">An error</answer>
+    <answer correct="false">Nothing</answer>
+    <explanation lang="en">Inside [[ ]], &lt; compares strings in dictionary order, and "1" sorts before "9". For numbers use -lt or (( 10 &lt; 9 )).</explanation>
+  </question>
+  <question id="prog_bash_125" level="4">
+    <prompt lang="en">x is empty. Why does [ $x = yes ] give "unary operator expected"?</prompt>
+    <answer correct="false">Strings need == to compare</answer>
+    <answer correct="true">$x vanishes, leaving [ = yes ]</answer>
+    <answer correct="false">[ ] cannot compare strings</answer>
+    <answer correct="false">x must be declared first</answer>
+    <explanation lang="en">An empty unquoted variable disappears, so [ sees only = and yes. Quoting it as "$x" keeps an empty argument.</explanation>
+  </question>
+  <question id="prog_bash_126" level="4">
+    <prompt lang="en">Which form passes a script's arguments on unchanged, even ones with spaces?</prompt>
+    <answer correct="true">"$@"</answer>
+    <answer correct="false">$*</answer>
+    <answer correct="false">$@</answer>
+    <answer correct="false">"$*"</answer>
+    <explanation lang="en">"$@" expands to each argument as a separate word. "$*" joins them into one word, and unquoted forms split on spaces.</explanation>
+  </question>
+  <question id="prog_bash_127" level="4">
+    <prompt lang="en">var="a    b" (four spaces). What does echo $var print?</prompt>
+    <answer correct="false">a    b</answer>
+    <answer correct="false">a</answer>
+    <answer correct="true">a b</answer>
+    <answer correct="false">ab</answer>
+    <explanation lang="en">Unquoted, $var is split into the words a and b, and echo joins its arguments with one space. echo "$var" keeps all four.</explanation>
+  </question>
+  <question id="prog_bash_128" level="4">
+    <prompt lang="en">How does a Bash function usually hand back a string to its caller?</prompt>
+    <answer correct="true">It echoes it; the caller uses $(f)</answer>
+    <answer correct="false">It uses return "text" to send it</answer>
+    <answer correct="false">It stores the string in $?</answer>
+    <answer correct="false">It writes it to $0</answer>
+    <explanation lang="en">return only sets an exit status from 0 to 255. To return data, a function prints it and the caller captures it with $(...).</explanation>
+  </question>
+  <question id="prog_bash_129" level="4">
+    <prompt lang="en">What is the usual difference between ~/.bash_profile and ~/.bashrc?</prompt>
+    <answer correct="false">.bashrc runs only for root</answer>
+    <answer correct="false">.bash_profile runs at every prompt</answer>
+    <answer correct="false">They are two names for one file</answer>
+    <answer correct="true">Login shells read .bash_profile</answer>
+    <explanation lang="en">A login shell reads ~/.bash_profile. An interactive non-login shell reads ~/.bashrc, so profiles often source .bashrc.</explanation>
+  </question>
+  <question id="prog_bash_130" level="4">
+    <prompt lang="en">What is the difference between find -exec cmd {} + and find -exec cmd {} \; ?</prompt>
+    <answer correct="false">+ runs cmd only on the first file found</answer>
+    <answer correct="false">+ runs cmd in the background</answer>
+    <answer correct="false">\; passes all files in one call</answer>
+    <answer correct="true">+ passes many files to each cmd call</answer>
+    <explanation lang="en">\; runs cmd once per file. + collects many paths into each command line, like xargs, which is much faster.</explanation>
+  </question>
+  <question id="prog_bash_131" level="4">
+    <prompt lang="en">Why use find . -print0 | xargs -0 rm instead of find . | xargs rm?</prompt>
+    <answer correct="true">It handles names with spaces safely</answer>
+    <answer correct="false">It runs rm with root rights</answer>
+    <answer correct="false">It skips hidden files</answer>
+    <answer correct="false">It asks for confirmation before deleting</answer>
+    <explanation lang="en">xargs splits its input on spaces and newlines. With -print0 and -0, names are separated by a null byte, which no name can contain.</explanation>
+  </question>
+  <question id="prog_bash_132" level="4">
+    <prompt lang="en">curl prints a short "Moved" page instead of the file. Which option fixes it?</prompt>
+    <answer correct="false">-O</answer>
+    <answer correct="false">-s</answer>
+    <answer correct="true">-L</answer>
+    <answer correct="false">-I</answer>
+    <explanation lang="en">-L makes curl follow HTTP redirects to the new location. -O saves to a file, -s is silent and -I fetches headers only.</explanation>
+  </question>
+  <question id="prog_bash_133" level="4">
+    <prompt lang="en">Which command extracts app.tar.gz into /opt/app?</prompt>
+    <answer correct="false">tar czf app.tar.gz /opt/app</answer>
+    <answer correct="false">tar xzf /opt/app app.tar.gz</answer>
+    <answer correct="false">tar tzf app.tar.gz -C /opt/app</answer>
+    <answer correct="true">tar xzf app.tar.gz -C /opt/app</answer>
+    <explanation lang="en">x extracts, z handles gzip and f names the archive. -C changes into the target directory first. c creates and t lists.</explanation>
+  </question>
+  <question id="prog_bash_134" level="4">
+    <prompt lang="en">SSH listens on port 2222. Which command copies a file there with scp?</prompt>
+    <answer correct="false">scp -p 2222 f.txt host:</answer>
+    <answer correct="true">scp -P 2222 f.txt host:</answer>
+    <answer correct="false">scp f.txt host:2222</answer>
+    <answer correct="false">scp --port=2222 f.txt host:</answer>
+    <explanation lang="en">scp takes the port as capital -P, because lowercase -p preserves file times. ssh itself uses lowercase -p.</explanation>
+  </question>
+  <question id="prog_bash_135" level="4">
+    <prompt lang="en">What exit status does diff a.txt b.txt return when the files differ?</prompt>
+    <answer correct="true">1</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">127</answer>
+    <explanation lang="en">diff returns 0 when the files are the same, 1 when they differ and 2 on trouble, so scripts can test it with if.</explanation>
+  </question>
+  <question id="prog_bash_136" level="4">
+    <prompt lang="en">What is the difference between name= and unset name?</prompt>
+    <answer correct="true">name= leaves it set but empty</answer>
+    <answer correct="false">There is no difference</answer>
+    <answer correct="false">unset only empties the value</answer>
+    <answer correct="false">name= deletes the variable</answer>
+    <explanation lang="en">After name= the variable exists with an empty value. unset removes it completely, and a test like [[ -v name ]] can tell.</explanation>
+  </question>
+  <question id="prog_bash_137" level="4">
+    <prompt lang="en">arr=(red green blue). What does echo ${arr[1]} ${#arr[@]} print?</prompt>
+    <answer correct="false">red 3</answer>
+    <answer correct="false">green 2</answer>
+    <answer correct="true">green 3</answer>
+    <answer correct="false">red green blue 3</answer>
+    <explanation lang="en">Bash arrays start at index 0, so ${arr[1]} is green. ${#arr[@]} is the number of elements, 3.</explanation>
+  </question>
+  <question id="prog_bash_138" level="4">
+    <prompt lang="en">What does trap 'rm -f "$tmp"' EXIT do in a script?</prompt>
+    <answer correct="false">Deletes $tmp right away</answer>
+    <answer correct="false">Blocks exit until $tmp is removed</answer>
+    <answer correct="true">Deletes $tmp when the script exits</answer>
+    <answer correct="false">Exits at once if $tmp is missing</answer>
+    <explanation lang="en">trap runs the command when the shell gets the named signal. EXIT fires whenever the script ends, even after an error.</explanation>
+  </question>
+  <question id="prog_bash_139" level="4">
+    <prompt lang="en">f=archive.tar.gz. What does echo ${f%.*} print?</prompt>
+    <answer correct="false">archive</answer>
+    <answer correct="true">archive.tar</answer>
+    <answer correct="false">gz</answer>
+    <answer correct="false">tar.gz</answer>
+    <explanation lang="en">% removes the shortest match of .* from the end, which is .gz. %% would remove the longest, leaving archive.</explanation>
+  </question>
+  <question id="prog_bash_140" level="4">
+    <prompt lang="en">p=/home/dana/notes.txt. What does echo ${p##*/} print?</prompt>
+    <answer correct="false">/home/dana</answer>
+    <answer correct="false">home/dana/notes.txt</answer>
+    <answer correct="false">dana/notes.txt</answer>
+    <answer correct="true">notes.txt</answer>
+    <explanation lang="en">## removes the longest match of */ from the start, up to the last slash, so only the file name is left.</explanation>
+  </question>
+  <question id="prog_bash_141" level="4">
+    <prompt lang="en">What is the exit status of false | true with and without set -o pipefail?</prompt>
+    <answer correct="false">0 with pipefail, 1 without</answer>
+    <answer correct="true">1 with pipefail, 0 without</answer>
+    <answer correct="false">1 in both cases</answer>
+    <answer correct="false">0 in both cases</answer>
+    <explanation lang="en">A pipeline normally returns the status of its last command. With pipefail it returns the last non-zero status in it.</explanation>
+  </question>
+  <question id="prog_bash_142" level="4">
+    <prompt lang="en">What does set -u make Bash do?</prompt>
+    <answer correct="false">Run every command as the current user</answer>
+    <answer correct="false">Turn all variables uppercase</answer>
+    <answer correct="false">Undo the last command on error</answer>
+    <answer correct="true">Fail on use of an unset variable</answer>
+    <explanation lang="en">With set -u (nounset), expanding a variable that was never set is an error, which catches typos in names.</explanation>
+  </question>
+  <question id="prog_bash_143" level="4">
+    <prompt lang="en">Why does sort data.txt &gt; data.txt leave data.txt empty?</prompt>
+    <answer correct="false">sort deletes the files it reads</answer>
+    <answer correct="false">&gt; refuses to point to an input file</answer>
+    <answer correct="true">The shell empties it before sort reads</answer>
+    <answer correct="false">sort writes only to the screen</answer>
+    <explanation lang="en">The shell sets up &gt; first, truncating the file, and then starts sort on an empty file. Use sort -o data.txt data.txt.</explanation>
+  </question>
+  <question id="prog_bash_144" level="4">
+    <prompt lang="en">Why does sudo echo x &gt; /etc/app.conf fail with Permission denied?</prompt>
+    <answer correct="false">echo is not allowed to run under sudo</answer>
+    <answer correct="true">The shell, not root, opens the file</answer>
+    <answer correct="false">Files in /etc can never be written</answer>
+    <answer correct="false">sudo needs the -w option here</answer>
+    <explanation lang="en">The redirection is done by the user's own shell before sudo starts. echo x | sudo tee /etc/app.conf writes as root.</explanation>
+  </question>
+  <question id="prog_bash_145" level="4">
+    <prompt lang="en">What does the x permission mean on a directory?</prompt>
+    <answer correct="true">It can be entered and passed through</answer>
+    <answer correct="false">Every file inside it can be run</answer>
+    <answer correct="false">It can be deleted along with its files</answer>
+    <answer correct="false">Its file names can be listed</answer>
+    <explanation lang="en">On a directory, r allows listing names, w allows adding or removing entries, and x allows entering it and using paths through it.</explanation>
+  </question>
+  <question id="prog_bash_146" level="4">
+    <prompt lang="en">notes.txt has a symlink s and a hard link h. notes.txt is deleted. What happens?</prompt>
+    <answer correct="false">Both s and h stop working</answer>
+    <answer correct="false">h is broken; s still works</answer>
+    <answer correct="false">Both still show the data</answer>
+    <answer correct="true">s is broken; h still has the data</answer>
+    <explanation lang="en">A symlink stores a path, which now leads nowhere. A hard link is another name for the same data, which stays while any name is left.</explanation>
+  </question>
+  <question id="prog_bash_147" level="4">
+    <prompt lang="en">Why does zip site.zip site leave the files of site/ out of the archive?</prompt>
+    <answer correct="false">zip can only take one file at a time</answer>
+    <answer correct="false">zip skips files over 1 MB</answer>
+    <answer correct="true">-r is needed to go into the folder</answer>
+    <answer correct="false">The folder must be tarred first</answer>
+    <explanation lang="en">Without -r, zip adds only the directory entry itself. zip -r site.zip site adds everything inside it.</explanation>
+  </question>
+  <question id="prog_bash_148" level="4">
+    <prompt lang="en">On macOS with Homebrew, how should a tool such as wget be installed?</prompt>
+    <answer correct="false">sudo brew install wget</answer>
+    <answer correct="false">brew get wget</answer>
+    <answer correct="true">brew install wget</answer>
+    <answer correct="false">sudo apt install wget</answer>
+    <explanation lang="en">Homebrew installs into a directory owned by the user and refuses to run as root, so brew install is run without sudo.</explanation>
+  </question>
+  <question id="prog_bash_149" level="4">
+    <prompt lang="en">Which command prints the lines that contain cat or dog?</prompt>
+    <answer correct="false">grep 'cat|dog' file</answer>
+    <answer correct="false">grep -v 'cat|dog' file</answer>
+    <answer correct="false">grep 'cat' 'dog' file</answer>
+    <answer correct="true">grep -E 'cat|dog' file</answer>
+    <explanation lang="en">In basic regex, | is a plain character. -E turns on extended regex, where | means or.</explanation>
+  </question>
+  <question id="prog_bash_150" level="4">
+    <prompt lang="en">What does printf '3\n4\n5\n' | awk '{s += $1} END {print s}' print?</prompt>
+    <answer correct="false">345</answer>
+    <answer correct="true">12</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">5</answer>
+    <explanation lang="en">The main block adds each line's first field to s, and the END block runs once after the last line to print the total.</explanation>
+  </question>
+  <question id="prog_bash_151" level="4">
+    <prompt lang="en">Which command gives the same lines as sort names.txt | uniq?</prompt>
+    <answer correct="false">uniq names.txt</answer>
+    <answer correct="false">sort -r names.txt</answer>
+    <answer correct="true">sort -u names.txt</answer>
+    <answer correct="false">sort -n names.txt</answer>
+    <explanation lang="en">sort -u sorts and keeps one copy of each repeated line in one step. uniq alone only drops duplicates that are next to each other.</explanation>
+  </question>
+  <question id="prog_bash_152" level="4">
+    <prompt lang="en">Why does wc -l &lt; notes.txt print only a number, while wc -l notes.txt adds the name?</prompt>
+    <answer correct="true">wc reads stdin and gets no name</answer>
+    <answer correct="false">&lt; removes file names from the output</answer>
+    <answer correct="false">&lt; counts only the first line</answer>
+    <answer correct="false">wc drops names for small files</answer>
+    <explanation lang="en">With &lt;, the shell opens the file and connects it to wc's standard input, so wc never receives a file name.</explanation>
+  </question>
+  <question id="prog_bash_153" level="4">
+    <prompt lang="en">How does cat &lt;&lt;'EOF' differ from cat &lt;&lt;EOF?</prompt>
+    <answer correct="true">Nothing inside is expanded</answer>
+    <answer correct="false">The text is printed twice</answer>
+    <answer correct="false">It must end with 'EOF'</answer>
+    <answer correct="false">Leading tabs are removed</answer>
+    <explanation lang="en">Quoting the delimiter turns off $var, $(...) and \ handling, so the lines are passed exactly as written.</explanation>
+  </question>
+  <question id="prog_bash_154" level="4">
+    <prompt lang="en">What does top show?</prompt>
+    <answer correct="false">The largest files on disk</answer>
+    <answer correct="true">Processes and their CPU use, live</answer>
+    <answer correct="false">The top lines of a file</answer>
+    <answer correct="false">The users who have been logged in longest</answer>
+    <explanation lang="en">top shows a live, refreshing list of processes with their CPU and memory use. Press q to quit.</explanation>
+  </question>
+  <question id="prog_bash_155" level="4">
+    <prompt lang="en">What does LANG=C sort names.txt do with LANG?</prompt>
+    <answer correct="false">Sets it for the whole session</answer>
+    <answer correct="true">Sets it only for this sort command</answer>
+    <answer correct="false">Exports it to all later commands</answer>
+    <answer correct="false">Saves it in ~/.bashrc</answer>
+    <explanation lang="en">A VAR=value prefix puts the variable in that one command's environment. The shell's own LANG is left unchanged.</explanation>
+  </question>
+  <question id="prog_bash_156" level="4">
+    <prompt lang="en">A script is run as ./tools/build.sh. What does echo $0 inside it print?</prompt>
+    <answer correct="true">./tools/build.sh</answer>
+    <answer correct="false">build.sh</answer>
+    <answer correct="false">/usr/bin/bash</answer>
+    <answer correct="false">/home/dana/tools/build.sh</answer>
+    <explanation lang="en">$0 holds the name the script was started with, exactly as typed. basename "$0" would give build.sh.</explanation>
+  </question>
+  <question id="prog_bash_157" level="4">
+    <prompt lang="en">With GNU sed on Linux, what does sed -i 's/http:/https:/g' links.txt do?</prompt>
+    <answer correct="false">Prints the changes but keeps the file</answer>
+    <answer correct="false">Asks before each change</answer>
+    <answer correct="true">Edits links.txt in place</answer>
+    <answer correct="false">Makes links.txt.bak and stops</answer>
+    <explanation lang="en">-i writes the result back into the file instead of printing it. BSD sed on macOS needs an argument: sed -i '' ...</explanation>
+  </question>
+  <question id="prog_bash_158" level="4">
+    <prompt lang="en">What happens to big.log after gzip big.log?</prompt>
+    <answer correct="false">It stays, and a copy big.log.gz is added</answer>
+    <answer correct="false">It is split into parts</answer>
+    <answer correct="false">It is packed into big.tar.gz</answer>
+    <answer correct="true">It is replaced by big.log.gz</answer>
+    <explanation lang="en">gzip compresses one file and replaces it with the .gz version. gunzip big.log.gz brings the original back.</explanation>
+  </question>
+  <question id="prog_bash_159" level="4">
+    <prompt lang="en">By default, how do wget URL and curl URL differ?</prompt>
+    <answer correct="false">curl saves a file; wget prints it</answer>
+    <answer correct="true">wget saves a file; curl prints it</answer>
+    <answer correct="false">Only curl can use HTTPS</answer>
+    <answer correct="false">wget needs root; curl does not</answer>
+    <explanation lang="en">wget saves the download to a file named after the URL. curl writes the body to stdout unless given -o or -O.</explanation>
+  </question>
+  <question id="prog_bash_160" level="4">
+    <prompt lang="en">What does ping -c 3 example.com do?</prompt>
+    <answer correct="false">Pings 3 different hosts at the same time</answer>
+    <answer correct="false">Waits 3 seconds between pings</answer>
+    <answer correct="false">Pings once every 3 minutes</answer>
+    <answer correct="true">Sends 3 echo requests, then stops</answer>
+    <explanation lang="en">-c sets how many ICMP echo requests to send. Without it, ping on Linux and macOS keeps going until Ctrl+C.</explanation>
+  </question>
+  <question id="prog_bash_161" level="5">
+    <prompt lang="en">In Bash with default options, what does echo hi | read v; echo "[$v]" print?</prompt>
+    <answer correct="false">[hi]</answer>
+    <answer correct="true">[]</answer>
+    <answer correct="false">[v]</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">Each part of a pipeline runs in a subshell, so v is set in a child that exits. shopt -s lastpipe or read v &lt;&lt;&lt; hi avoids it.</explanation>
+  </question>
+  <question id="prog_bash_162" level="5">
+    <prompt lang="en">Under set -e, why does i=0; (( i++ )) end the script?</prompt>
+    <answer correct="false">i++ is not valid inside (( ))</answer>
+    <answer correct="true">(( )) returns 1 when the value is 0</answer>
+    <answer correct="false">set -e forbids changing variables</answer>
+    <answer correct="false">i becomes negative and fails</answer>
+    <explanation lang="en">i++ returns the old value, 0, and (( )) exits with status 1 when its result is 0, which set -e treats as a failure.</explanation>
+  </question>
+  <question id="prog_bash_163" level="5">
+    <prompt lang="en">f() { local v=$(false); echo $?; }; f prints 0. Why not 1?</prompt>
+    <answer correct="true">$? is the status of local itself</answer>
+    <answer correct="false">false returns 0 inside $(...)</answer>
+    <answer correct="false">Functions always reset $? to 0</answer>
+    <answer correct="false">echo runs before false ends</answer>
+    <explanation lang="en">local is a command and succeeds, hiding the substitution's status. Declare first, then assign: local v; v=$(false).</explanation>
+  </question>
+  <question id="prog_bash_164" level="5">
+    <prompt lang="en">With set -e, which failing command does not stop the script?</prompt>
+    <answer correct="false">false on a line by itself</answer>
+    <answer correct="true">false &amp;&amp; echo ok</answer>
+    <answer correct="false">cp missing.txt /tmp</answer>
+    <answer correct="false">ls /no/such/dir</answer>
+    <explanation lang="en">set -e ignores failures in an if or while test and in any part of an &amp;&amp; or || list except the last command.</explanation>
+  </question>
+  <question id="prog_bash_165" level="5">
+    <prompt lang="en">What does [ "$a" &gt; "$b" ] really do?</prompt>
+    <answer correct="false">Compares $a and $b as whole numbers</answer>
+    <answer correct="false">Compares $a and $b in dictionary order</answer>
+    <answer correct="true">Tests $a, writing to a file named $b</answer>
+    <answer correct="false">Fails with a syntax error</answer>
+    <explanation lang="en">Inside [ ], &gt; is a redirection: it creates a file named by $b, and the test only checks that $a is not empty. Use \&gt; or [[ ]].</explanation>
+  </question>
+  <question id="prog_bash_166" level="5">
+    <prompt lang="en">What does echo $((010 + 1)) print?</prompt>
+    <answer correct="false">11</answer>
+    <answer correct="false">0101</answer>
+    <answer correct="false">An error</answer>
+    <answer correct="true">9</answer>
+    <explanation lang="en">In Bash arithmetic a leading 0 means octal, so 010 is 8. 10#010 forces base 10, and 08 is an error.</explanation>
+  </question>
+  <question id="prog_bash_167" level="5">
+    <prompt lang="en">What does bash -c 'exit 300'; echo $? print?</prompt>
+    <answer correct="false">300</answer>
+    <answer correct="true">44</answer>
+    <answer correct="false">255</answer>
+    <answer correct="false">1</answer>
+    <explanation lang="en">Exit statuses are one byte, 0 to 255, so the value is taken modulo 256: 300 - 256 = 44.</explanation>
+  </question>
+  <question id="prog_bash_168" level="5">
+    <prompt lang="en">The directory holds a.txt and b.txt. What does v='*'; echo $v print?</prompt>
+    <answer correct="false">*</answer>
+    <answer correct="false">$v</answer>
+    <answer correct="false">An empty line</answer>
+    <answer correct="true">a.txt b.txt</answer>
+    <explanation lang="en">After an unquoted $v expands to *, the shell also applies globbing to the result. echo "$v" would print *.</explanation>
+  </question>
+  <question id="prog_bash_169" level="5">
+    <prompt lang="en">In while IFS= read -r line, what do IFS= and -r do?</prompt>
+    <answer correct="false">Split each line on commas</answer>
+    <answer correct="true">Keep edge spaces and backslashes</answer>
+    <answer correct="false">Skip blank lines and # comments</answer>
+    <answer correct="false">Read the file backwards</answer>
+    <explanation lang="en">IFS= stops read from trimming leading and trailing whitespace, and -r stops it treating \ as an escape character.</explanation>
+  </question>
+  <question id="prog_bash_170" level="5">
+    <prompt lang="en">Why can while read -r line; do ...; done &lt; f miss the last line of f?</prompt>
+    <answer correct="false">read stops at an empty line</answer>
+    <answer correct="false">The loop always skips line 1</answer>
+    <answer correct="true">The last line has no final newline</answer>
+    <answer correct="false">f is read in 4 KB blocks</answer>
+    <explanation lang="en">read returns non-zero when it hits end of file before a newline, even though it filled line. Add || [[ -n $line ]].</explanation>
+  </question>
+  <question id="prog_bash_171" level="5">
+    <prompt lang="en">A while read loop over hosts.txt runs ssh and stops after the first host. Why?</prompt>
+    <answer correct="true">ssh reads the rest of the input</answer>
+    <answer correct="false">ssh closes the shell after one call</answer>
+    <answer correct="false">read cannot run in a loop with ssh</answer>
+    <answer correct="false">hosts.txt is locked by ssh</answer>
+    <explanation lang="en">ssh passes its standard input to the remote command, swallowing the remaining lines. ssh -n or &lt; /dev/null stops that.</explanation>
+  </question>
+  <question id="prog_bash_172" level="5">
+    <prompt lang="en">What does kill -0 "$pid" do?</prompt>
+    <answer correct="false">Sends the strongest signal</answer>
+    <answer correct="true">Just checks that the process exists</answer>
+    <answer correct="false">Kills the process and its children</answer>
+    <answer correct="false">Pauses it until it gets SIGCONT</answer>
+    <explanation lang="en">Signal 0 is never delivered, but kill still checks the PID and permissions, so its exit status tells whether the process is there.</explanation>
+  </question>
+  <question id="prog_bash_173" level="5">
+    <prompt lang="en">A job is already running in the background. What does disown do to it?</prompt>
+    <answer correct="false">Kills it and all its children</answer>
+    <answer correct="false">Moves it to the foreground</answer>
+    <answer correct="true">Drops it from the job list</answer>
+    <answer correct="false">Gives it to the root user</answer>
+    <explanation lang="en">A disowned job is no longer tracked, so the shell does not pass SIGHUP on to it when the terminal closes.</explanation>
+  </question>
+  <question id="prog_bash_174" level="5">
+    <prompt lang="en">What is a zombie process?</prompt>
+    <answer correct="false">A process stuck at 100% CPU forever</answer>
+    <answer correct="false">A process left with no terminal</answer>
+    <answer correct="true">A dead child not yet waited for</answer>
+    <answer correct="false">A process running as root</answer>
+    <explanation lang="en">A child that exits stays in the process table until its parent calls wait() for its status. It uses no CPU.</explanation>
+  </question>
+  <question id="prog_bash_175" level="5">
+    <prompt lang="en">What does exec python3 app.py do as the last line of a wrapper script?</prompt>
+    <answer correct="false">Runs python3 in a subshell</answer>
+    <answer correct="false">Runs it in the background</answer>
+    <answer correct="false">Runs it, then the script continues</answer>
+    <answer correct="true">Replaces the shell with python3</answer>
+    <explanation lang="en">exec replaces the shell process with the program, keeping the PID, so signals go straight to python3 and nothing runs after.</explanation>
+  </question>
+  <question id="prog_bash_176" level="5">
+    <prompt lang="en">Inside a subshell ( ... ), how do $$ and $BASHPID differ?</prompt>
+    <answer correct="false">Both give the subshell's PID</answer>
+    <answer correct="false">$$ gives the subshell's PID</answer>
+    <answer correct="true">$$ keeps the parent shell's PID</answer>
+    <answer correct="false">Both give the parent's PID</answer>
+    <explanation lang="en">$$ is set once when the main shell starts and is not updated in subshells. $BASHPID is the current process's real PID.</explanation>
+  </question>
+  <question id="prog_bash_177" level="5">
+    <prompt lang="en">Why must cd be a shell builtin and not a separate program?</prompt>
+    <answer correct="false">Programs cannot read directories</answer>
+    <answer correct="false">Builtins are faster to run</answer>
+    <answer correct="false">Only builtins may use the PATH</answer>
+    <answer correct="true">A child can't change its parent's cwd</answer>
+    <explanation lang="en">The working directory belongs to each process. A cd program would change only its own directory and then exit.</explanation>
+  </question>
+  <question id="prog_bash_178" level="5">
+    <prompt lang="en">arr=(apple banana cherry). What does echo ${#arr} ${#arr[@]} print?</prompt>
+    <answer correct="true">5 3</answer>
+    <answer correct="false">3 3</answer>
+    <answer correct="false">1 3</answer>
+    <answer correct="false">17 3</answer>
+    <explanation lang="en">Without an index, arr means arr[0], so ${#arr} is the length of apple, 5. ${#arr[@]} counts the elements.</explanation>
+  </question>
+  <question id="prog_bash_179" level="5">
+    <prompt lang="en">arr=(a b c); unset 'arr[1]'. What does echo ${!arr[@]} print?</prompt>
+    <answer correct="false">0 1</answer>
+    <answer correct="false">a c</answer>
+    <answer correct="false">1 2</answer>
+    <answer correct="true">0 2</answer>
+    <explanation lang="en">Bash arrays are sparse: unset removes index 1 without shifting the rest. ${!arr[@]} lists the indexes that remain.</explanation>
+  </question>
+  <question id="prog_bash_180" level="5">
+    <prompt lang="en">A script using declare -A fails under the stock /bin/bash on macOS. Why?</prompt>
+    <answer correct="false">macOS turns off arrays in all scripts</answer>
+    <answer correct="false">-A needs sudo on macOS</answer>
+    <answer correct="false">macOS bash needs declare -a</answer>
+    <answer correct="true">That bash is 3.2, older than Bash 4</answer>
+    <explanation lang="en">Apple still ships Bash 3.2 for licensing reasons. Associative arrays came in Bash 4, so a newer bash is needed, e.g. from Homebrew.</explanation>
+  </question>
+  <question id="prog_bash_181" level="5">
+    <prompt lang="en">v is set but empty. What does echo "[${v-x}] [${v:-x}]" print?</prompt>
+    <answer correct="false">[x] [x]</answer>
+    <answer correct="true">[] [x]</answer>
+    <answer correct="false">[x] []</answer>
+    <answer correct="false">[] []</answer>
+    <explanation lang="en">Without the colon, - uses x only when v is unset. With :-, x is also used when v is set but empty.</explanation>
+  </question>
+  <question id="prog_bash_182" level="5">
+    <prompt lang="en">s=abcdef. What does echo ${s: -2} ${s:-2} print?</prompt>
+    <answer correct="false">ef ef</answer>
+    <answer correct="true">ef abcdef</answer>
+    <answer correct="false">cdef abcdef</answer>
+    <answer correct="false">ab -2</answer>
+    <explanation lang="en">${s: -2} with a space takes the last 2 characters. Without the space, :- is the default operator, and s is set.</explanation>
+  </question>
+  <question id="prog_bash_183" level="5">
+    <prompt lang="en">What do [[ abc == a* ]] and [[ abc == "a*" ]] return?</prompt>
+    <answer correct="true">True, then false</answer>
+    <answer correct="false">True, then true</answer>
+    <answer correct="false">False, then true</answer>
+    <answer correct="false">False, then false</answer>
+    <explanation lang="en">On the right of == inside [[ ]], an unquoted pattern is a glob, while a quoted one is compared as the literal text a*.</explanation>
+  </question>
+  <question id="prog_bash_184" level="5">
+    <prompt lang="en">What does &lt;&lt;-EOF do differently from &lt;&lt;EOF?</prompt>
+    <answer correct="false">It disables variable expansion</answer>
+    <answer correct="false">It stops at the first empty line it finds</answer>
+    <answer correct="true">It strips leading tabs from lines</answer>
+    <answer correct="false">It appends to an existing file</answer>
+    <explanation lang="en">&lt;&lt;- removes leading tab characters, not spaces, from each line and from the closing EOF, so here-docs can be indented.</explanation>
+  </question>
+  <question id="prog_bash_185" level="5">
+    <prompt lang="en">What does exec &gt; run.log 2&gt;&amp;1 do near the top of a script?</prompt>
+    <answer correct="true">Sends all later output to run.log</answer>
+    <answer correct="false">Replaces the script with run.log</answer>
+    <answer correct="false">Reruns the script into run.log</answer>
+    <answer correct="false">Logs only the exec line itself</answer>
+    <explanation lang="en">exec with only redirections changes the shell's own file descriptors, so every following command writes to run.log.</explanation>
+  </question>
+  <question id="prog_bash_186" level="5">
+    <prompt lang="en">After false | true | (exit 3), what does echo ${PIPESTATUS[@]} print?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">0 0 3</answer>
+    <answer correct="true">1 0 3</answer>
+    <explanation lang="en">PIPESTATUS is an array with the exit status of every command in the last pipeline, in order.</explanation>
+  </question>
+  <question id="prog_bash_187" level="5">
+    <prompt lang="en">Which permission is needed to delete a file in a directory?</prompt>
+    <answer correct="true">Write on the directory</answer>
+    <answer correct="false">Write on the file</answer>
+    <answer correct="false">Execute on the file</answer>
+    <answer correct="false">Read on the file</answer>
+    <explanation lang="en">Deleting removes an entry from the directory, so it needs w and x on the directory, even if the file itself is read-only.</explanation>
+  </question>
+  <question id="prog_bash_188" level="5">
+    <prompt lang="en">On Linux, what does the s in -rwsr-xr-x on /usr/bin/passwd mean?</prompt>
+    <answer correct="true">It runs with its owner's rights</answer>
+    <answer correct="false">Only its owner is allowed to run it</answer>
+    <answer correct="false">It is a symbolic link</answer>
+    <answer correct="false">It is saved in swap memory</answer>
+    <explanation lang="en">The setuid bit makes the program run as the file's owner, here root, so passwd can update /etc/shadow.</explanation>
+  </question>
+  <question id="prog_bash_189" level="5">
+    <prompt lang="en">In /home/dana, ln -s data/a.txt /tmp/link is run. Where does /tmp/link point?</prompt>
+    <answer correct="false">/data/a.txt</answer>
+    <answer correct="false">/home/dana/tmp/data/a.txt</answer>
+    <answer correct="true">/tmp/data/a.txt</answer>
+    <answer correct="false">/home/dana/data/a.txt</answer>
+    <explanation lang="en">A relative symlink target is stored as text and resolved from the link's own directory, /tmp, not from where ln ran.</explanation>
+  </question>
+  <question id="prog_bash_190" level="5">
+    <prompt lang="en">When does the cron schedule 0 9 1 * 1 run?</prompt>
+    <answer correct="false">Only on a 1st that is a Monday</answer>
+    <answer correct="true">On the 1st and also every Monday</answer>
+    <answer correct="false">Every Monday in January</answer>
+    <answer correct="false">Every minute of the 1st</answer>
+    <explanation lang="en">If both day of month and day of week are restricted, cron runs when either matches. Here at 9:00 on the 1st and on Mondays.</explanation>
+  </question>
+  <question id="prog_bash_191" level="5">
+    <prompt lang="en">What does ssh -L 8080:localhost:5432 user@db do?</prompt>
+    <answer correct="false">Opens port 8080 on db to everyone</answer>
+    <answer correct="false">Copies the database to local port 8080</answer>
+    <answer correct="true">Tunnels local 8080 to db's port 5432</answer>
+    <answer correct="false">Limits the session to 8080 seconds</answer>
+    <explanation lang="en">-L forwards a local port through the SSH connection. Connecting to localhost:8080 reaches port 5432 as seen from db.</explanation>
+  </question>
+  <question id="prog_bash_192" level="5">
+    <prompt lang="en">What does echo "a,b,c" | cut -d, -f3,1 print?</prompt>
+    <answer correct="false">c,a</answer>
+    <answer correct="false">c</answer>
+    <answer correct="true">a,c</answer>
+    <answer correct="false">a</answer>
+    <explanation lang="en">cut always prints the chosen fields in their original order, whatever order they are listed in. Use awk to reorder.</explanation>
+  </question>
+  <question id="prog_bash_193" level="5">
+    <prompt lang="en">alias ll='ls -l' is defined inside a script, and later ll is called. What happens?</prompt>
+    <answer correct="false">ll runs ls -l as expected</answer>
+    <answer correct="false">Bash asks to save the alias</answer>
+    <answer correct="false">ll runs ls without -l</answer>
+    <answer correct="true">ll: command not found</answer>
+    <explanation lang="en">Non-interactive shells do not expand aliases unless shopt -s expand_aliases is set. Functions work everywhere.</explanation>
+  </question>
+  <question id="prog_bash_194" level="5">
+    <prompt lang="en">With HISTCONTROL=ignoreboth, which command is not saved in history?</prompt>
+    <answer correct="false">One run with sudo</answer>
+    <answer correct="false">One that failed</answer>
+    <answer correct="true">One typed with a leading space</answer>
+    <answer correct="false">One with more than 80 characters</answer>
+    <explanation lang="en">ignoreboth means ignorespace plus ignoredups: lines starting with a space and repeats of the previous line are not saved.</explanation>
+  </question>
+  <question id="prog_bash_195" level="5">
+    <prompt lang="en">How can a file named -f be deleted?</prompt>
+    <answer correct="true">rm -- -f</answer>
+    <answer correct="false">rm -f</answer>
+    <answer correct="false">rm "-f"</answer>
+    <answer correct="false">rm '-f'</answer>
+    <explanation lang="en">Quotes are removed by the shell, so rm still sees an option. -- ends the options, and rm ./-f also works.</explanation>
+  </question>
+  <question id="prog_bash_196" level="5">
+    <prompt lang="en">What does printf '%s-%s\n' a b c print?</prompt>
+    <answer correct="false">a-b only, c is dropped</answer>
+    <answer correct="false">a-b-c</answer>
+    <answer correct="false">An error about too many arguments</answer>
+    <answer correct="true">a-b, then c- on a second line</answer>
+    <explanation lang="en">printf reuses the format until all arguments are used, filling missing ones with empty strings: a-b, then c-.</explanation>
+  </question>
+  <question id="prog_bash_197" level="5">
+    <prompt lang="en">What does &lt;(sort a.txt) give the command in diff &lt;(sort a.txt) &lt;(sort b.txt)?</prompt>
+    <answer correct="false">The sorted text as an argument</answer>
+    <answer correct="false">A copy of a.txt sorted on disk first</answer>
+    <answer correct="false">A temp file deleted before diff</answer>
+    <answer correct="true">A file path to read sort's output</answer>
+    <explanation lang="en">Process substitution runs sort and passes a path such as /dev/fd/63, so diff can read two command outputs as files.</explanation>
+  </question>
+  <question id="prog_bash_198" level="5">
+    <prompt lang="en">Why do many scripts start with #!/usr/bin/env bash and not #!/bin/bash?</prompt>
+    <answer correct="true">It uses the first bash in $PATH</answer>
+    <answer correct="false">env makes the script faster</answer>
+    <answer correct="false">env loads the user's .bashrc</answer>
+    <answer correct="false">It forces the system Bash 3.2</answer>
+    <explanation lang="en">env looks bash up in PATH, so the script finds a bash installed elsewhere, such as a newer one from Homebrew.</explanation>
+  </question>
+  <question id="prog_bash_199" level="5">
+    <prompt lang="en">No .bak files exist. What does for f in *.bak; do echo "$f"; done print by default?</prompt>
+    <answer correct="false">Nothing</answer>
+    <answer correct="true">*.bak</answer>
+    <answer correct="false">An error</answer>
+    <answer correct="false">.bak</answer>
+    <explanation lang="en">A glob that matches nothing stays as the literal text. shopt -s nullglob makes it expand to nothing instead.</explanation>
+  </question>
+  <question id="prog_bash_200" level="5">
+    <prompt lang="en">A script is stopped with Ctrl+C. Which exit status does the shell usually report?</prompt>
+    <answer correct="true">130</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">255</answer>
+    <explanation lang="en">A process killed by a signal reports 128 plus the signal number. SIGINT is 2, so the status is 130.</explanation>
+  </question>
+</question-bank>

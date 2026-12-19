@@ -50,7 +50,8 @@ final class MultiStageOneTests: XCTestCase {
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let preferences = MPPreferences(defaults)
-        XCTAssertEqual(MPLevel.beginner, preferences.control)
+        // Android 0b03418 `ControlChoice.stored`: nothing stored is Starter (the second option), no longer Beginner.
+        XCTAssertEqual(MPLevel.medium, preferences.control)
         let saved: [(Int, MPLevel)] = [(1, .medium), (2, .easy), (0, .easy), (3, .superHard), (4, .beginner), (7, .beginner)]
         for (stored, level) in saved {
             defaults.set(stored, forKey: "modern.pong.v2.control")
@@ -67,11 +68,12 @@ final class MultiStageOneTests: XCTestCase {
         XCTAssertEqual("Starter", MPControlChoice.title(1, hebrew: false))
         let help = "Starter: move into reach, then tap or swipe to aim. You have a longer window to return the ball."
         XCTAssertEqual(help, MPText.issue(help))
+        // Android 0a88c47 AppText.kt "Starter" row (v36, 4c4a339): a name distinct from Beginner's in every language.
         let expected: [String: (title: String, help: String)] = [
-            "es": ("Inicial", "Relajado: acércate a la pelota y toca o desliza para apuntar. Tienes más tiempo para devolverla."),
-            "ar": ("مبتدئ", "مريح: اقترب من الكرة، ثم انقر أو اسحب للتصويب. لديك وقت أطول لإعادة الكرة."),
-            "hi": ("शुरुआती", "आरामदायक: गेंद की पहुँच में आएँ, फिर निशाना लगाने के लिए टैप या स्वाइप करें। गेंद लौटाने के लिए ज़्यादा समय मिलता है।"),
-            "nl": ("Starter", "Ontspannen: ga binnen bereik staan en tik of veeg om te richten. Je hebt langer de tijd om de bal terug te slaan."),
+            "es": ("Relajado", "Relajado: acércate a la pelota y toca o desliza para apuntar. Tienes más tiempo para devolverla."),
+            "ar": ("مريح", "مريح: اقترب من الكرة، ثم انقر أو اسحب للتصويب. لديك وقت أطول لإعادة الكرة."),
+            "hi": ("आरामदायक", "आरामदायक: गेंद की पहुँच में आएँ, फिर निशाना लगाने के लिए टैप या स्वाइप करें। गेंद लौटाने के लिए ज़्यादा समय मिलता है।"),
+            "nl": ("Ontspannen", "Ontspannen: ga binnen bereik staan en tik of veeg om te richten. Je hebt langer de tijd om de bal terug te slaan."),
             "he": ("נינוחה", "נינוחה: נעים אל הכדור, ואז מקישים או מחליקים כדי לכוון. יש יותר זמן להחזיר את הכדור."),
         ]
         for (language, texts) in expected {
