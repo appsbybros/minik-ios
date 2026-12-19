@@ -526,53 +526,40 @@ extension MinikPretty {
         guard !ink.isNull, !ink.isEmpty, ink.midY.isFinite else { return 0 }
         // Both measured upwards from the baseline; the descender is negative.
         let lineBoxCenter = (font.ascender + font.descender) / 2
-        // Android 6562fb4 (LetterBody): a label that starts with Hebrew letters is centred on the letters' body,
-        // from the line to the top of ordinary letters (the height of ה). A ל's tall stroke pulled "לתרגול" low,
-        // and a ק, ך or niqqud below the line pulls a word up. The other scripts keep their ink centring.
-        let center = startsWithHebrewLetter(text) ? (hebrewBodyHeight(font) ?? ink.midY * 2) / 2 : ink.midY
-        let offset = center - lineBoxCenter
+        let offset = bodyMiddle(of: text, font: font, inkMiddle: ink.midY) - lineBoxCenter
         let limit = fontSize * 0.2
         return (min(limit, max(-limit, offset)) * 2).rounded() / 2
     }
 
-    /// How far to move a Fredoka Bold title up so Hebrew letters sit in the middle like Latin ones.
-    /// Titles are centred on the Latin capitals, and Hebrew letters are shorter, so Hebrew titles sat
-    /// about 2 points low in the menu's section pills and 1 point low in its card names (ui-rules rule 1:
-    /// centre the letters' body; ל and the final letters must not move it). 0 without Hebrew letters.
+    /// The middle of the letters' body of `text` in `font`, upwards from the baseline (ui-rules rule 1, step 4: a
+    /// descender, a tall stroke, a dot or niqqud must not pull a label off the middle). Android 6562fb4 (LetterBody)
+    /// did this for Hebrew: the line up to the top of ordinary letters, so a ל pulled "לתרגול" low and a ק, ך or
+    /// niqqud pulled a word up. Latin and Cyrillic need it too: "Finish for today" sat 2.2 pt high in the Magic Lab
+    /// because of its y. The body letters are TextInk's (Sources/Shared/TextInk.swift), with niqqud and other marks
+    /// left out first. Arabic and the other scripts keep their whole ink (`inkMiddle`).
+    static func bodyMiddle(of text: String, font: UIFont, inkMiddle: CGFloat) -> CGFloat {
+        var scalars = String.UnicodeScalarView()
+        scalars.append(contentsOf: text.unicodeScalars.filter { $0.properties.generalCategory != .nonspacingMark })
+        let plain = String(scalars)
+        let kind = TextInk.bodyKind(of: plain)
+        let body = String(plain.filter { TextInk.isBody($0, kind) })
+        guard kind != .all, !body.isEmpty else { return inkMiddle }
+        let line = CTLineCreateWithAttributedString(NSAttributedString(string: body, attributes: [.font: font]))
+        let bounds = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
+        guard !bounds.isNull, !bounds.isEmpty, bounds.midY.isFinite else { return inkMiddle }
+        return bounds.midY
+    }
+
+    /// How far to move a Fredoka Bold title up so its Hebrew letters sit in the middle of its pill or card.
+    /// These titles are centred on the font's line box, where Latin capitals happen to sit in the middle
+    /// but the shorter Hebrew letters sat 2 points low in the menu's section pills and 1.5 points low in
+    /// its card names (ui-rules rule 1). It centres the ink of Hebrew letters that have no part above or
+    /// below the line, so ל and the final letters do not move the title. 0 without Hebrew letters.
     /// Negative moves up.
     static func hebrewBodyOffset(_ text: String, fontSize: CGFloat) -> CGFloat {
-        guard fontSize > 0,
-              text.unicodeScalars.contains(where: { (0x05D0...0x05EA).contains($0.value) }) else { return 0 }
-        let font = UIFont(name: "Fredoka-Bold", size: fontSize)
-            ?? UIFont.systemFont(ofSize: fontSize, weight: .bold)
-        // Letters without a part above or below the line.
-        let line = CTLineCreateWithAttributedString(
-            NSAttributedString(string: "\u{05D0}\u{05D1}\u{05D2}\u{05D3}\u{05D4}\u{05D7}\u{05DE}\u{05E1}\u{05E9}\u{05EA}",
-                               attributes: [.font: font])
-        )
-        let ink = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
-        guard !ink.isNull, !ink.isEmpty, ink.maxY.isFinite, ink.maxY > 0, font.capHeight > 0 else { return 0 }
-        let offset = (min(ink.maxY, font.capHeight) - font.capHeight) / 2
-        return (max(-fontSize * 0.2, offset) * 2).rounded() / 2
-    }
-
-    /// The first letter (or digit) of `text` is a Hebrew letter (Android LetterBody.isHebrew).
-    static func startsWithHebrewLetter(_ text: String) -> Bool {
-        for scalar in text.unicodeScalars {
-            if CharacterSet.decimalDigits.contains(scalar) { return false }
-            if CharacterSet.letters.contains(scalar) {
-                return (0x05D0...0x05EA).contains(scalar.value) || (0xFB1D...0xFB4F).contains(scalar.value)
-            }
-        }
-        return false
-    }
-
-    /// The height of ordinary Hebrew letters above the line in `font` (the ink top of ה).
-    private static func hebrewBodyHeight(_ font: UIFont) -> CGFloat? {
-        let line = CTLineCreateWithAttributedString(NSAttributedString(string: "ה", attributes: [.font: font]))
-        let bounds = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
-        guard !bounds.isNull, bounds.maxY.isFinite, bounds.maxY > 0 else { return nil }
-        return bounds.maxY
+        guard text.unicodeScalars.contains(where: { (0x05D0...0x05EA).contains($0.value) }) else { return 0 }
+        let letters = "\u{05D0}\u{05D1}\u{05D2}\u{05D3}\u{05D4}\u{05D7}\u{05DE}\u{05E1}\u{05E9}\u{05EA}"
+        return min(0, inkCenterOffset(letters, fontSize: fontSize))
     }
 }
 

@@ -324,4 +324,35 @@ final class MagicLabScreenTests: XCTestCase {
             }
         }
     }
+
+    /// A QA screen's first layout already shows its scene: a scene that set its state after the layout was caught on
+    /// the entry by 8-second captures (runs 50444390717 and 50455047682).
+    @MainActor
+    func testTheQAScreensStartInTheirScene() {
+        let size = CGSize(width: 393, height: 760)
+        for scene in [MagicLabQAScene.sound, .potion, .word, .enCase, .enSentence] {
+            let game = MagicLabQAScreen.makeGame(scene, englishOnly: scene.course == .english)
+            game.update(size: size, fontScale: 1, locale: .english)
+            XCTAssertEqual(game.mode, .task, scene.rawValue)
+            XCTAssertNotNil(game.task, scene.rawValue)
+        }
+        let entry = MagicLabQAScreen.makeGame(.entry, englishOnly: false)
+        entry.update(size: size, fontScale: 1, locale: .english)
+        XCTAssertEqual(entry.mode, .entry)
+    }
+
+    /// Android breakStrategy="balanced": two lines about as long as each other, not one word alone on the second
+    /// (iPhone, English: "Find the big letter that matches the small / letter:").
+    @MainActor
+    func testTwoLineTextsAreBalancedAsOnAndroid() {
+        let text = LabTextStyle.styled("Find the big letter that matches the small letter:", size: 16, bold: false,
+                                       color: LabTextStyle.instruction, rtl: false)
+        let box = LabBox.of(10, 0, 300, 60)
+        let balanced = LabTextStyle.balanced(text, box)
+        XCTAssertLessThan(balanced.width, box.width)
+        XCTAssertEqual(ToyStoreTextMeasure.height(text, width: balanced.width), ToyStoreTextMeasure.height(text, width: box.width))
+        XCTAssertEqual(balanced.centerX, box.centerX, accuracy: 0.01)
+        let short = LabTextStyle.styled("Listen and choose", size: 16, bold: false, color: LabTextStyle.instruction, rtl: false)
+        XCTAssertEqual(LabTextStyle.balanced(short, box), box)
+    }
 }

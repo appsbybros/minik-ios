@@ -175,19 +175,14 @@ enum ToyStoreTextMeasure {
         height(text, width: width) <= height(text, width: 100_000) + 0.5
     }
 
-    /// Android ToyStoreFragment.centreBody (UI rule 1): how far to move a one-line text in a box
-    /// `height` tall so its letters' body (not the font's line box) sits in the middle. Zero for
-    /// a text of more lines.
+    /// Android ToyStoreFragment.centreBody (UI rule 1): how far to move a text in a box `width` x
+    /// `height` so its letters' body (not the font's line box) sits in the middle. Measured on the
+    /// pixels of the same UILabel (TextInk, Sources/Shared/TextInk.swift): Fredoka has no Hebrew, so
+    /// Hebrew is drawn in the system's Hebrew font, and placing the line by Fredoka's ascender left
+    /// Hebrew titles and instructions about 2 pt low (the catch games' screenshots, run 50443910604).
+    /// A text of two lines is centred the same way (it was not moved before, and sat 1.7 pt low).
     static func bodyOffset(_ text: ToyStoreStyledText, width: CGFloat, height: CGFloat) -> CGFloat {
-        guard text.attributed.length > 0, width > 0,
-              let font = text.attributed.attribute(.font, at: 0, effectiveRange: nil) as? UIFont else { return 0 }
-        let string = text.attributed.string
-        guard !string.contains(where: \.isNewline), isOneLine(text, width: width) else { return 0 }
-        let bodyTop = ToyStoreGlyphs.bodyTop(string, font: font)
-        // The label centres its one line in the box; the base line is the font's ascender below the line's top.
-        let lineHeight = self.height(text, width: width)
-        let baseline = (height - lineHeight) / 2 + font.ascender
-        return height / 2 - (baseline + bodyTop / 2)
+        TextInk.bodyOffset(text.attributed, width: width, height: height)
     }
 }
 
@@ -198,25 +193,54 @@ struct ToyStoreTextLabel: UIViewRepresentable {
     let height: CGFloat
     var offsetY: CGFloat = 0
 
-    func makeUIView(context: Context) -> UILabel {
-        let label = UILabel()
+    func makeUIView(context: Context) -> ToyStoreTextHost {
+        ToyStoreTextHost()
+    }
+
+    func updateUIView(_ host: ToyStoreTextHost, context: Context) {
+        if host.label.attributedText.map({ !$0.isEqual(to: text.attributed) }) ?? true {
+            host.label.attributedText = text.attributed
+        }
+        host.offsetY = offsetY
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: ToyStoreTextHost, context: Context) -> CGSize? {
+        CGSize(width: width, height: height)
+    }
+}
+
+/// The view SwiftUI places for a ToyStoreTextLabel. The label inside it is moved by `offsetY`.
+/// The move used to be the label's own transform, but SwiftUI sets the hosted view's frame after
+/// updateUIView, and setting a frame cancels a translation: the Hebrew texts stayed on the Latin
+/// line, 5.5 px low (catch screenshot run 50458998818). A frame inside a plain container is SwiftUI's
+/// to keep.
+final class ToyStoreTextHost: UIView {
+    let label = UILabel()
+
+    var offsetY: CGFloat = 0 {
+        didSet { if offsetY != oldValue { setNeedsLayout() } }
+    }
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        backgroundColor = .clear
         label.numberOfLines = 0
         label.backgroundColor = .clear
-        label.setContentHuggingPriority(.defaultLow, for: .horizontal)
-        label.setContentHuggingPriority(.defaultLow, for: .vertical)
-        label.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
-        label.setContentCompressionResistancePriority(.defaultLow, for: .vertical)
-        return label
-    }
-
-    func updateUIView(_ label: UILabel, context: Context) {
-        if label.attributedText.map({ !$0.isEqual(to: text.attributed) }) ?? true {
-            label.attributedText = text.attributed
+        addSubview(label)
+        for view in [self as UIView, label] {
+            view.setContentHuggingPriority(.defaultLow, for: .horizontal)
+            view.setContentHuggingPriority(.defaultLow, for: .vertical)
+            view.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+            view.setContentCompressionResistancePriority(.defaultLow, for: .vertical)
         }
-        label.transform = CGAffineTransform(translationX: 0, y: offsetY)
     }
 
-    func sizeThatFits(_ proposal: ProposedViewSize, uiView: UILabel, context: Context) -> CGSize? {
-        CGSize(width: width, height: height)
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) is not used")
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        label.frame = bounds.offsetBy(dx: 0, dy: offsetY)
     }
 }

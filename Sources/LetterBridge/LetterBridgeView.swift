@@ -353,6 +353,13 @@ struct LetterBridgeVideoLayer: View {
 
     @Environment(\.interfaceLocaleID) private var interfaceLocaleID
 
+    private var skip: String { interfaceLocaleID.text("Skip") }
+
+    /// The UIKit font MinikPretty.titleFont draws with.
+    private static func skipFont(_ size: CGFloat) -> UIFont {
+        UIFont(name: "Fredoka-Bold", size: size) ?? UIFont.systemFont(ofSize: size, weight: .bold)
+    }
+
     var body: some View {
         ZStack(alignment: .bottom) {
             MinikSkyBackground()
@@ -361,7 +368,10 @@ struct LetterBridgeVideoLayer: View {
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)
             Button(action: onSkip) {
-                MinikInkCenteredText(interfaceLocaleID.text("Skip"), fontSize: 19 * textScale)
+                // Centred on the letters' body (TextInk): centring the whole ink let the descender of "Skip"
+                // lift it 1.2 pt (screenshot run 50443947653).
+                Text(verbatim: skip)
+                    .offset(y: TextInk.bodyOffset(skip, font: Self.skipFont(19 * textScale)))
                     .font(MinikPretty.titleFont(19 * textScale))
                     .foregroundStyle(LetterBridgeText.titleColor)
                     .lineLimit(1)

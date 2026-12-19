@@ -721,7 +721,10 @@ final class CatchGame: ObservableObject {
             buttons.append((.startOver, copy.startOver, purple.0, purple.1))
         case .levelEnd(let finished):
             allDone = finished >= CatchRules.maxLevel
-            headingText = allDone ? copy.allDone : copy.levelDone(String(finished))
+            // The level's number stays on the line of the word before it ("Уровень 1", not "Уровень" / "1 пройден!",
+            // iPad, Russian, screenshot run 50443966791): a no-break space, on screen only (the spoken text is unchanged).
+            headingText = allDone ? copy.allDone
+                : copy.levelDone(String(finished)).replacingOccurrences(of: " \(finished)", with: "\u{00A0}\(finished)")
             if !allDone { buttons.append((.nextLevel, copy.nextLevel, green.0, green.1)) }
             buttons.append((.playAgain, copy.playAgain, purple.0, purple.1))
         case .focusEnd:
@@ -885,6 +888,9 @@ final class CatchGame: ObservableObject {
         next.finished = Set(CatchRules.minLevel...level)
         progress = next
         finishedLevel = level
+        // Behind the panel the bar is full at the finished level, as after the level's last right answer.
+        let tasks = CatchRules.level(mode, level).tasks
+        setProgress(done: tasks, tasks: tasks, level: level, animate: false)
         levelDone()
     }
 }

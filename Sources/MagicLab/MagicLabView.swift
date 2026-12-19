@@ -258,8 +258,9 @@ private struct MagicLabPlayArea: View {
         if let panel = p.unit {
             LanguageSkyWash()
                 .labPlace(panel)
-            if let box = p.unitTitle {
+            if let full = p.unitTitle {
                 let text = game.unitTitleStyled(s)
+                let box = LabTextStyle.balanced(text, full)
                 ToyStoreTextLabel(text: text, width: box.width, height: box.height,
                                   offsetY: ToyStoreTextMeasure.bodyOffset(text, width: box.width, height: box.height))
                     .labPlace(box)
@@ -272,7 +273,8 @@ private struct MagicLabPlayArea: View {
                 .labPlace(box)
                 .accessibilityHidden(true)
             }
-            if let box = p.unitMessage, let text = game.unitMessageStyled(s) {
+            if let full = p.unitMessage, let text = game.unitMessageStyled(s) {
+                let box = LabTextStyle.balanced(text, full)
                 ToyStoreTextLabel(text: text, width: box.width, height: box.height,
                                   offsetY: ToyStoreTextMeasure.bodyOffset(text, width: box.width, height: box.height))
                     .labPlace(box)

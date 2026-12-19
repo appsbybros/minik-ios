@@ -135,6 +135,14 @@ or changed): `entry`, `start`, `book`, `teach`, `teachShin`, `sound`, `alone`, `
 `en-book`, `en-teach`, `en-case`, `en-sounds`, `en-begin`, `en-vowels`, `en-blend`, `en-families`, `en-digraphs`,
 `en-hfw`, `en-sentence`, `en-hint`, `en-unit`, `en-card`.
 
+A scene is set in the lab's first layout (`MagicLabGame.startForQA`, QA only; nil in the app), not after it: a scene
+that set its state after a wait was caught on the entry by the 8-second captures (runs 50444390717, 50455047682).
+Those English captures were late because each task looked up the device's voices before it knew it had nothing to
+say (seconds per task on the CI simulators, English having dozens of voices); a quiet screen now builds no speech,
+and the lab asks once per language whether the device has a voice for it (`MagicLabVoice.hasVoice`). Every spoken
+line still picks its voice through the shared `MinikSpeechVoice.voice(for:)`, which scans the installed voices
+each time.
+
 ## Recorded Hebrew (Hila)
 
 `tools/hebrew-speech/magic_lab.py` lists every Hebrew text the lab says: 99 sounds (keys `magiclab sound …`),
@@ -151,3 +159,13 @@ device's Hebrew voice says them with Android's spellings.
   MagicLabSpeechTests 8). The 18 failing ProductConfigurationTests also fail on main or on the other ports' check
   branches (LanguageFirstLetter*, LanguageLetterPairs, LanguageTower, LanguageWordCatalog 1270 vs 1269,
   LanguageWordContentProvider, ModernPongParity); none is new.
+- Compile Check run 50453769609 (299a6f92): both apps build, the 51 Magic Lab tests pass. The same failures, plus
+  LanguageFirstLetterChoice testPromptUsesExactlyOneImageAssetForEnglishAndHebrew (passed in 50440318880; a
+  Language test on the word catalog, untouched here).
+- Compile Check run 50471080149 (63a5a1d1): both apps build; the 53 Magic Lab tests pass (MagicLabScreenTests 16,
+  with testTheQAScreensStartInTheirScene and testTwoLineTextsAreBalancedAsOnAndroid); the same 17 failures as
+  50453769609.
+- Screenshot runs 50469507906 (Minik Plus, en and ar: the seven Hebrew tasks, hint, lesson, unit end, book) and
+  50471152556 (Minik Plus English, en and de: entry, the six English tasks, unit end), iPhone and iPad: every scene
+  in its state, RTL mirrored, nothing clipped, German fits, balanced lines. The Arabic stage pill sits 2-2.7 pt low
+  here; the shared ToyStoreTextMeasure.bodyOffset change (trial/text-fixes) is meant to fix it.

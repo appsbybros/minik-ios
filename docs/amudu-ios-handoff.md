@@ -109,7 +109,8 @@ and QA captures skip the Ready screen unless the scene name contains ".ready".
   unmoved, 2 to 3 points low (Run Check 50442924141). Other FamilyKit apps set no sample and keep the mask.
 - The speech voice is looked up off the main thread after launch (like Android's asynchronous `onInit`); until it is
   found no phrase is offered and nothing is spoken. Looked up during launch, it kept a fresh device on a white screen
-  for minutes.
+  for minutes. The sound and stop-call players are prepared off the main thread too (`PreparedPlayers`, like
+  SoundPool's asynchronous `load`); on a new simulator the 35 players took about 16 s of the launch's main thread.
 - The adult gate's title also shares the X row (one dialog panel on iOS); Android's adult gate keeps its own close row.
 - Not ported: the device tests (`ReadyDeviceTest`, `ReadyOnlineDeviceTest`, `PlaytestDecemberDeviceTest`) and the debug
   intents (`qaReadySeconds` and the other QA extras); the QA scenes above replace them for screenshots.
