@@ -134,10 +134,16 @@ struct MagicLabQAScreen: View {
         }
     }
 
-    /// Waits for the screen's size, then puts the lab where the scene shows it.
+    /// Waits for the screen's first layout (which shows the entry), then puts the lab where the scene shows it. A
+    /// fixed wait was not enough on a slow first launch: the entry came after the scene's state and covered it.
     @MainActor
     private func prepare() async {
-        try? await Task.sleep(nanoseconds: 400_000_000)
+        var tries = 0
+        while !game.started && tries < 150 {
+            try? await Task.sleep(nanoseconds: 100_000_000)
+            tries += 1
+        }
+        try? await Task.sleep(nanoseconds: 300_000_000)
         switch scene {
         case .entry, .start, .enEntry, .card, .enCard:
             game.showEntry()

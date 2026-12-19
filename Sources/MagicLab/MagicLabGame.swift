@@ -226,7 +226,8 @@ final class MagicLabGame: ObservableObject {
     private var animationEnd = Date.distantPast
     private var size: CGSize = .zero
     private var fontScale: CGFloat = 1
-    private var started = false
+    /// The first layout has come (the entry, or a focused round, is on screen). The QA scenes wait for it.
+    private(set) var started = false
     private(set) var locale: InterfaceLocaleID = .english
 
     // The task on screen.
