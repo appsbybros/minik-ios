@@ -89,9 +89,11 @@ enum MinikVisualAsset {
         case .multipleChoice, .build, .pairs, .memory:
             return nil
         // The new Plus games draw their menu cards in code (LetterBridgeCardArt, ToyStoreCardArt,
-        // SyllablesCardArt), as Android draws them, so they have no artwork image; the picture games'
+        // SyllablesCardArt, CatchCardArt, MagicLabCardArt, SequenceBridgeCardArt, BigSmallEqualCardArt,
+        // CinemaCardArt), as Android draws them, so they have no artwork image; the picture games'
         // cards are MinikPretty art (LanguageMenuView.menuArtworkName).
-        case .letterBridge, .toyStore, .syllables, .rhymes, .opposites, .oddOneOut:
+        case .letterBridge, .toyStore, .syllables, .rhymes, .opposites, .oddOneOut, .catchLetters, .letterForms,
+             .magicLab, .catchNumbers, .numberBridge, .shapeBridge, .bigSmallEqual, .catchShapes, .cinema:
             return nil
         }
     }

@@ -50,6 +50,9 @@ struct MinikActivityHubView: View {
     @State private var gateOpensLearningProgress = false
     /// The next Toy Store is a Learning Progress focused round (change rounds only, nothing saved).
     @State private var toyStoreChangeRounds = false
+    /// The game opened from a Learning Progress suggestion plays its focused round (Android ARG_FOCUS): Catch the
+    /// Letters (the letters mixed up) and the Hebrew Magic Lab (one topic). Nil for a game opened from the menu.
+    @State private var learningFocus: LearningFocus?
     @State private var languageMenuIsPresented = false
     @State private var hasShownLanguageOpening = false
     /// The Top 20 opened by itself over the intro (RecordsAutoShowPolicy).
@@ -192,6 +195,18 @@ struct MinikActivityHubView: View {
                 // ended for a wrong one (Android scoreCorrect and scoreWrong).
                 if let rewardEvent = SyllablesRewardMapper.rewardEvent(for: event) {
                     _ = try rewardService.process(rewardEvent, policy: .androidSyllablesReference)
+                }
+                // The flying-Minik games, Big · Small · Equal and the Number and Shape Bridges: +1 point and the
+                // streak for a right answer, 0 and the streak ended for a wrong one (Android scoreCorrect and
+                // scoreWrong in each fragment).
+                if let rewardEvent = CatchGameRewardMapper.rewardEvent(for: event) {
+                    _ = try rewardService.process(rewardEvent, policy: .androidCatchGamesReference)
+                }
+                if let rewardEvent = BigSmallEqualRewardMapper.rewardEvent(for: event) {
+                    _ = try rewardService.process(rewardEvent, policy: .androidBigSmallEqualReference)
+                }
+                if let rewardEvent = SequenceBridgeRewardMapper.rewardEvent(for: event) {
+                    _ = try rewardService.process(rewardEvent, policy: .androidSequenceBridgeReference)
                 }
                 try wordRewardService.processAttempt(event)
             },
@@ -721,6 +736,8 @@ struct MinikActivityHubView: View {
         languageActivitySessionID = ActivitySessionID()
         try? wordRewardService.beginSession(languageActivitySessionID, product: configuration.variant)
         languageWordBonusRun = wordRewardService.cleanWordRun
+        // A game opened from the menu plays as usual; practiceFromLearningProgress sets its focus after this.
+        learningFocus = nil
         switch activity {
         case .ticTacToe:
             route = .ticTacToe(UUID())
@@ -739,8 +756,20 @@ struct MinikActivityHubView: View {
 
     private var newPlusGameIsOpen: Bool {
         switch route {
-        case .letterBridge, .toyStore, .language(.syllables, _, _): return true
+        case .letterBridge, .toyStore: return true
+        case .language(let activity, _, _): return Self.opensFullScreenOverMenu(activity)
         default: return false
+        }
+    }
+
+    /// The Plus games Android opens as a dialog over the menu, once (its gameIsShown guard), and iOS full screen.
+    private static func opensFullScreenOverMenu(_ activity: LanguageActivityKind) -> Bool {
+        switch activity {
+        case .syllables, .catchLetters, .letterForms, .magicLab, .catchNumbers, .numberBridge, .shapeBridge,
+             .bigSmallEqual, .catchShapes, .cinema:
+            return true
+        default:
+            return false
         }
     }
 
@@ -1632,7 +1661,71 @@ struct MinikActivityHubView: View {
             } else {
                 unavailableActivityView(title: activity.title)
             }
+        case .catchLetters, .letterForms, .catchNumbers, .catchShapes:
+            // Android CatchGameFragment: letters and forms in the learned language, numbers and shapes said in it;
+            // English Only always English. A Learning Progress suggestion opens Catch the Letters' focused round.
+            let learned = configuration.fixedLearnedLanguage ?? language
+            let game = Self.catchGame(of: activity)
+            CatchGameView(
+                game: game,
+                language: learned,
+                focus: game == .letters ? learningFocus : nil,
+                onAnswer: { recordCatchAnswer($0, game: game, language: learned) },
+                onExit: returnToHub
+            )
+        case .bigSmallEqual:
+            BigSmallEqualView(
+                language: configuration.fixedLearnedLanguage ?? language,
+                onAttempt: recordBigSmallEqualAttempt,
+                onExit: returnToHub
+            )
+        case .numberBridge, .shapeBridge:
+            SequenceBridgeView(
+                kind: activity == .numberBridge ? .numbers : .shapes,
+                language: configuration.fixedLearnedLanguage ?? language,
+                onAttempt: recordSequenceBridgeAttempt,
+                onExit: returnToHub
+            )
+        case .magicLab:
+            // Android openMagicLab: phonics for English Only and a child who learns English, else the nikud; only
+            // the Hebrew lab has a focused round. The screen follows the interface language.
+            let course = MagicLabCourseKind.forLearner(
+                englishOnly: configuration.variant == .minikPlusEnglish,
+                learned: configuration.fixedLearnedLanguage ?? language
+            )
+            MagicLabView(
+                course: course,
+                englishOnly: configuration.variant == .minikPlusEnglish,
+                focusTopic: course == .hebrew ? magicLabFocusTopic : nil,
+                onAnswer: recordMagicLabAnswer,
+                onLearning: { LearningRecorder.record(LearningGameReports.magicLabAnswer($0)) },
+                onExit: returnToHub
+            )
+        case .cinema:
+            // The films in the learned language (English Only: English); everything else follows the interface.
+            CinemaView(
+                learnedLanguage: configuration.fixedLearnedLanguage ?? language,
+                englishOnly: configuration.variant == .minikPlusEnglish,
+                onAnswer: recordCinemaAnswer,
+                onExit: returnToHub
+            )
         }
+    }
+
+    private static func catchGame(of activity: LanguageActivityKind) -> CatchGameKind {
+        switch activity {
+        case .letterForms: return .forms
+        case .catchNumbers: return .numbers
+        case .catchShapes: return .shapes
+        default: return .letters
+        }
+    }
+
+    /// The Hebrew Magic Lab's topic for a Learning Progress suggestion (Android MagicLabFragment.focusTopic); the lab
+    /// opens it only when the child has reached it.
+    private var magicLabFocusTopic: Int? {
+        guard let focus = learningFocus, focus.game == .magicLab else { return nil }
+        return MagicLabLearning.focusTopic(skill: focus.skill, item: focus.items.first)?.rawValue
     }
 
     /// Android GameVoice.learnsHebrew: the Toy Store speaks Hebrew to a child who learns Hebrew
@@ -2064,6 +2157,27 @@ struct MinikActivityHubView: View {
             learnedLanguage: configuration.fixedLearnedLanguage ?? selectedLanguage,
             wordLevel: LanguageVocabularyLevel.allCases.firstIndex(of: languageLevelSettings.wordLevel).map { $0 + 1 } ?? 1
         )
+        installLearningProgressFilms()
+    }
+
+    /// Learning Progress's Feelings & sequence: the films a child finished in either learning language, of the films
+    /// the app has (Android LearningScreen.filmsDone over CinemaLibrary), read for any child from ChildProfileStore.
+    private func installLearningProgressFilms() {
+        guard LearningRecorder.isAvailable(in: configuration.variant),
+              ActivityCatalog.isLanguageActivity(.cinema, availableIn: configuration) else {
+            LearningProgressFilms.progress = nil
+            return
+        }
+        let profiles = childProfiles
+        LearningProgressFilms.progress = { learner in
+            let films = CinemaLibrary.bundled?.films().map(\.film.id) ?? []
+            let done = LearningScreen.filmsDone(
+                films,
+                hebrewDone: profiles.storedValue(CinemaProgressRepository.key, of: learner) as? String,
+                englishDone: profiles.storedValue(CinemaProgressRepository.englishKey, of: learner) as? String
+            )
+            return (done: done, total: films.count)
+        }
     }
 
     /// A Learning Progress suggestion's Practice (Android IntroScreen.openFromLearningProgress): first the
@@ -2086,11 +2200,17 @@ struct MinikActivityHubView: View {
         route = nil
         guard activitiesAreUnlocked() else { return }
         languageMenuIsPresented = true
-        guard let activity = request.activity else { return }
+        let activity = request.activity
         launchLanguageActivity(activity)
         // The Toy Store's focused round: change rounds (subtraction), its level and stars untouched.
         if activity == .toyStore, request.focus?.game == .toyStore {
             toyStoreChangeRounds = true
+        }
+        // Catch the Letters and the Hebrew Magic Lab take the focus (Android openCatchGame and openMagicLab with
+        // requestedFocus); the other games open as from the menu.
+        if let focus = request.focus, focus.game == request.game,
+           activity == .catchLetters || activity == .magicLab {
+            learningFocus = focus
         }
     }
 
@@ -2427,6 +2547,74 @@ struct MinikActivityHubView: View {
         if let data = SyllablesProgressReporting.attemptData(for: attempt) {
             recordLanguageAttempt(data, activity: .syllables)
         }
+        // Learning Progress (Android SyllablesFragment.answer: LearningAnswers.syllablesAnswer).
+        LearningRecorder.record(LearningGameReports.syllablesAnswer(attempt))
+    }
+
+    /// A tap on a flying Minik, right or wrong: progress (language.catchLetters, .letterForms, .catchNumbers,
+    /// .catchShapes) and, through the reward handler, points and streak; then Learning Progress (Android
+    /// CatchGameFragment.onFlyerTapped). No ad opportunity, as on Android.
+    private func recordCatchAnswer(_ answer: CatchGameAnswer, game: CatchGameKind, language: LanguageIdentifier) {
+        if let data = CatchGameProgressReporting.attemptData(for: answer) {
+            recordLanguageAttempt(data, activity: Self.activity(ofCatch: game))
+        }
+        LearningRecorder.record(LearningGameReports.catchAnswer(answer, spokenHebrew: language == .hebrew))
+    }
+
+    private static func activity(ofCatch game: CatchGameKind) -> LanguageActivityKind {
+        switch game {
+        case .letters: return .catchLetters
+        case .forms: return .letterForms
+        case .numbers: return .catchNumbers
+        case .shapes: return .catchShapes
+        }
+    }
+
+    /// A sign put in the middle square of Big · Small · Equal: progress (language.bigSmallEqual), points and streak,
+    /// and Learning Progress (Android BigSmallEqualFragment.placeSign).
+    private func recordBigSmallEqualAttempt(_ attempt: BigSmallEqualAttempt) {
+        if let data = BigSmallEqualProgressReporting.attemptData(for: attempt) {
+            recordLanguageAttempt(data, activity: .bigSmallEqual)
+        }
+        LearningRecorder.record(LearningGameReports.bigSmallEqualAnswer(attempt))
+    }
+
+    /// A brick dropped on a gap of the Number or Shape Bridge: progress (language.numberBridge, .shapeBridge),
+    /// points and streak, and Learning Progress (Android SequenceBridgeFragment.drop).
+    private func recordSequenceBridgeAttempt(_ attempt: SequenceBridgeAttempt) {
+        if let data = SequenceBridgeProgressReporting.attemptData(for: attempt) {
+            recordLanguageAttempt(data, activity: attempt.kind == .numbers ? .numberBridge : .shapeBridge)
+        }
+        LearningRecorder.record(LearningGameReports.sequenceBridgeAnswer(attempt))
+    }
+
+    /// Every card or bottle chosen in the Magic Lab: +1 point and +1 streak when right, the streak reset when wrong
+    /// (Android MagicLabFragment.scoreCorrect / scoreWrong). Learning Progress comes through the lab's onLearning.
+    private func recordMagicLabAnswer(_ answer: MagicLabAnswer) {
+        if let reward = MagicLabRewardMapper.rewardEvent(
+            sourceEventID: UUID(),
+            product: configuration.variant,
+            answer: answer,
+            occurredAt: Date()
+        ) {
+            _ = try? rewardService.process(reward, policy: .androidMagicLabReference)
+        }
+        refreshLanguageRewardsAfterPlay()
+    }
+
+    /// A story picture dropped on a place or a feeling chosen in Minik's Cinema: points and streak (Android
+    /// CinemaFragment.scoreCorrect / scoreWrong) and Learning Progress (cinemaOrderAnswer / cinemaFeelingAnswer).
+    private func recordCinemaAnswer(_ answer: CinemaAnswer) {
+        if let reward = CinemaRewardMapper.rewardEvent(
+            sourceEventID: UUID(),
+            product: configuration.variant,
+            answer: answer,
+            occurredAt: Date()
+        ) {
+            _ = try? rewardService.process(reward, policy: .androidCinemaReference)
+        }
+        refreshLanguageRewardsAfterPlay()
+        LearningRecorder.record(LearningGameReports.cinemaAnswer(answer))
     }
 
     /// Every Done and Pay in the Toy Store: +1 point and +1 streak when right, 0 and the streak

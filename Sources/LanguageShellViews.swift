@@ -752,13 +752,29 @@ struct LanguageMenuView: View {
 
     /// The card's VoiceOver name: its caption on one line; the new games say their whole
     /// name, as Android's contentDescription (PlusMenuLook.description: letter_bridge_title,
-    /// toy_store_title, syllables_title).
+    /// toy_store_title, syllables_title, catch_*_title, magic_lab_title, number_bridge_title,
+    /// shape_bridge_title, big_small_equal_title, cinema_title).
     private func accessibilityName(for activity: LanguageActivityKind, caption: String) -> String {
         switch activity {
-        case .letterBridge, .toyStore, .syllables:
+        case .letterBridge, .toyStore, .syllables, .catchLetters, .magicLab, .catchNumbers, .numberBridge,
+             .shapeBridge, .bigSmallEqual, .catchShapes, .cinema:
             return interfaceLocaleID.text(activity.titleKey)
+        case .letterForms:
+            return interfaceLocaleID.text(LanguageActivityKind.letterFormsTitleKey(learnsEnglish: learnsEnglish))
         default:
             return caption.replacingOccurrences(of: "\n", with: " ")
+        }
+    }
+
+    /// Android PlusMenuLook.art's flying-Minik pictures: the game's kind for Catch the Letters, Letter Forms,
+    /// Catch the Numbers and Catch the Shapes.
+    private static func catchGame(of activity: LanguageActivityKind) -> CatchGameKind? {
+        switch activity {
+        case .catchLetters: return .letters
+        case .letterForms: return .forms
+        case .catchNumbers: return .numbers
+        case .catchShapes: return .shapes
+        default: return nil
         }
     }
 
@@ -781,6 +797,31 @@ struct LanguageMenuView: View {
         case .syllables:
             // Android SyllablesCardArt(hebrew = !learnsEnglish), drawn in code.
             SyllablesCardArt(hebrew: !learnsEnglish)
+                .frame(maxWidth: .infinity)
+                .frame(height: metrics.cardArtHeight)
+        case .catchLetters, .letterForms, .catchNumbers, .catchShapes:
+            // Android CatchCardArt: two flying Minik with the game's letters, numbers or shapes.
+            if let game = Self.catchGame(of: activity) {
+                CatchCardArt(game: game, learnsEnglish: learnsEnglish)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: metrics.cardArtHeight)
+            }
+        case .magicLab:
+            // Android MagicLabCardArt: "Bb" for a child who learns English, מָ for one who learns Hebrew.
+            MagicLabCardArt(made: learnsEnglish ? "Bb" : "מָ")
+                .frame(maxWidth: .infinity)
+                .frame(height: metrics.cardArtHeight)
+        case .numberBridge, .shapeBridge:
+            // Android LetterBridgeCardArt with 1, 2, 3 or with shapes.
+            SequenceBridgeCardArt(kind: activity == .numberBridge ? .numbers : .shapes)
+                .frame(maxWidth: .infinity)
+                .frame(height: metrics.cardArtHeight)
+        case .bigSmallEqual:
+            BigSmallEqualCardArt()
+                .frame(maxWidth: .infinity)
+                .frame(height: metrics.cardArtHeight)
+        case .cinema:
+            CinemaCardArt()
                 .frame(maxWidth: .infinity)
                 .frame(height: metrics.cardArtHeight)
         default:
@@ -834,7 +875,8 @@ struct LanguageMenuView: View {
             return MinikPretty.Art.oddOneOut
         case .multipleChoice, .build, .pairs, .memory:
             return MinikVisualAsset.activityArtwork(for: activity, language: learnedLanguage)
-        case .letterBridge, .toyStore, .syllables:
+        case .letterBridge, .toyStore, .syllables, .catchLetters, .letterForms, .magicLab, .catchNumbers,
+             .numberBridge, .shapeBridge, .bigSmallEqual, .catchShapes, .cinema:
             // Drawn in code (tileArtwork).
             return nil
         }
@@ -850,19 +892,19 @@ struct LanguageMenuView: View {
     /// Words, mint in Games).
     private func cardTint(for activity: LanguageActivityKind, inGames: Bool) -> MinikPretty.CardTint {
         switch activity {
-        case .learn, .wordToImage, .letterBridge:
+        case .learn, .wordToImage, .letterBridge, .catchNumbers, .cinema:
             return .pink
         case .tower:
             return inGames ? .mint : .yellow
-        case .letterPairs, .wordBuild, .oddOneOut:
+        case .letterPairs, .wordBuild, .oddOneOut, .shapeBridge:
             return .mint
         case .firstLetterChoices, .mixed, .toyStore, .rhymes:
             return .yellow
-        case .firstLetterPictures, .wordCards, .ticTacToe, .syllables:
+        case .firstLetterPictures, .wordCards, .ticTacToe, .syllables, .numberBridge:
             return .blue
-        case .imageToWord, .wordMemory, .opposites:
+        case .imageToWord, .wordMemory, .opposites, .catchLetters, .magicLab, .bigSmallEqual:
             return .lavender
-        case .soccer:
+        case .soccer, .letterForms, .catchShapes:
             return .peach
         case .multipleChoice, .build, .pairs, .memory:
             return .lavender
@@ -909,7 +951,20 @@ struct LanguageMenuView: View {
         switch activity {
         case .syllables:
             return interfaceLocaleID.text("plusMenu.card.syllables")
+        case .catchLetters, .letterForms, .catchNumbers, .catchShapes:
+            // Android catch_*_menu (two lines); the letter forms by the learned language.
+            guard let game = Self.catchGame(of: activity) else { return interfaceLocaleID.text(activity.titleKey) }
+            return CatchGameCopy(locale: interfaceLocaleID).menuLabel(CatchMode.of(game, learnsHebrew: !learnsEnglish))
+        case .numberBridge:
+            return interfaceLocaleID.text("sequenceBridge.numbers.menu")
+        case .shapeBridge:
+            return interfaceLocaleID.text("sequenceBridge.shapes.menu")
+        case .bigSmallEqual:
+            return BigSmallEqualCopy(locale: interfaceLocaleID).menu
+        case .cinema:
+            return CinemaCopy(locale: interfaceLocaleID).menu
         default:
+            // The Magic Lab's card says its title (Android magic_lab_title), as the picture games say theirs.
             return interfaceLocaleID.text(activity.titleKey)
         }
     }
@@ -1094,7 +1149,8 @@ struct LanguageMenuView: View {
     private static func opensOverMenu(_ activity: LanguageActivityKind) -> Bool {
         switch activity {
         case .letterPairs, .wordCards, .soccer, .tower, .wordMemory, .ticTacToe, .letterBridge, .toyStore,
-             .syllables:
+             .syllables, .catchLetters, .letterForms, .magicLab, .catchNumbers, .numberBridge, .shapeBridge,
+             .bigSmallEqual, .catchShapes, .cinema:
             return true
         case .learn, .firstLetterChoices, .firstLetterPictures, .imageToWord, .wordToImage,
              .wordBuild, .mixed, .multipleChoice, .build, .pairs, .memory, .rhymes, .opposites, .oddOneOut:

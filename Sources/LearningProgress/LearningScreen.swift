@@ -100,10 +100,16 @@ enum LearningScreen {
         return Set(parse(hebrewDone) + parse(englishDone)).filter { filmSet.contains($0) }.count
     }
 
-    /// The practice menu's game a suggestion opens (Android practiceOf). The games not on iOS yet open the practice
-    /// menu only (nil); the ports add their activity here.
-    static func activity(of game: LearningGame) -> LanguageActivityKind? {
+    /// The practice menu's game a suggestion opens (Android practiceOf): every game that reports answers is on the
+    /// iOS menu.
+    static func activity(of game: LearningGame) -> LanguageActivityKind {
         switch game {
+        case .catchLetters: return .catchLetters
+        case .letterForms: return .letterForms
+        case .catchNumbers: return .catchNumbers
+        case .catchShapes: return .catchShapes
+        case .magicLab: return .magicLab
+        case .bigSmallEqual: return .bigSmallEqual
         case .firstLetterPictures: return .firstLetterPictures
         case .firstLetterChoices: return .firstLetterChoices
         case .letterPairs: return .letterPairs
@@ -113,10 +119,14 @@ enum LearningScreen {
         case .buildWord: return .wordBuild
         case .letterTower: return .tower
         case .letterSoccer: return .soccer
+        case .opposites: return .opposites
+        case .oddOneOut: return .oddOneOut
+        case .syllables: return .syllables
+        case .rhymes: return .rhymes
+        case .numberBridge: return .numberBridge
+        case .shapeBridge: return .shapeBridge
         case .toyStore: return .toyStore
-        case .catchLetters, .letterForms, .catchNumbers, .catchShapes, .magicLab, .bigSmallEqual, .opposites,
-             .oddOneOut, .syllables, .rhymes, .numberBridge, .shapeBridge, .cinema:
-            return nil
+        case .cinema: return .cinema
         }
     }
 }
@@ -129,5 +139,5 @@ struct LearningPracticeRequest: Hashable, Sendable {
     let game: LearningGame
     let focus: LearningFocus?
 
-    var activity: LanguageActivityKind? { LearningScreen.activity(of: game) }
+    var activity: LanguageActivityKind { LearningScreen.activity(of: game) }
 }

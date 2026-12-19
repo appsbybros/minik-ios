@@ -2,8 +2,9 @@ import SwiftUI
 import UIKit
 
 // Android CatchGameFragment (f322517): the tasks, the flying Minik and their float, the taps, the progress, the
-// panels ("continue or start over", a level's end), the sounds and the speech. CatchGameView draws what this
-// model holds. Learning Progress's focused round (a560ac0) is not wired: its rules are in CatchRules.focusedTask.
+// panels ("continue or start over", a level's end, a focused round's end), the sounds and the speech. CatchGameView
+// draws what this model holds. Learning Progress's focused round (a560ac0): CatchRules.focusedTask, six tasks that
+// never touch the child's level or progress.
 
 /// The title and the instruction, styled at the layout's scale (Android catchTitle and catchInstruction).
 struct CatchScreenTexts: Equatable {
@@ -112,10 +113,12 @@ struct CatchProgressBar: Equatable {
     }
 }
 
-/// The panels over the game: "continue or start over" when a child who has played opens it, and a level's end.
+/// The panels over the game: "continue or start over" when a child who has played opens it, a level's end, and the
+/// end of a Learning Progress focused round (Android Panel.FOCUS_END).
 enum CatchPanelKind: Equatable {
     case resume
     case levelEnd(finished: Int)
+    case focusEnd
 }
 
 struct CatchPanelButton: Equatable, Identifiable {
@@ -124,6 +127,9 @@ struct CatchPanelButton: Equatable, Identifiable {
         case startOver
         case nextLevel
         case playAgain
+        /// The focused round's end: practise the letters again, or go on with the child's own level.
+        case focusAgain
+        case focusContinue
     }
 
     let action: Action
@@ -170,6 +176,8 @@ final class CatchGame: ObservableObject {
     static let wobbleSeconds: Double = 0.48
     static let sparkleSeconds: Double = 0.9
     static let levelConfettiSeconds: Double = 2.5
+    /// A focused round's end: confetti.start(2f).
+    static let focusConfettiSeconds: Double = 2
 
     let kind: CatchGameKind
     let mode: CatchMode
@@ -193,6 +201,11 @@ final class CatchGame: ObservableObject {
     @Published private(set) var panelLayout: CatchPanelLayout?
     @Published private(set) var shownInstruction: CatchInstruction
     @Published private(set) var progressBar = CatchProgressBar()
+    /// A Learning Progress focused round (the letter, or the pair the child mixes up): its tasks never touch
+    /// `progress`. Nil for the game as usual, and after "continue" or a level bubble at its end.
+    @Published private(set) var focus: LearningFocus? = nil
+    /// The focused round's tasks done, of CatchRules.focusTasks.
+    @Published private(set) var focusDone = 0
 
     var onAnswer: (CatchGameAnswer) -> Void
     /// The parents' "encouragement messages" (the hub's languageEncouragementEnabled): off, a right answer says only
@@ -226,7 +239,8 @@ final class CatchGame: ObservableObject {
     /// `learnedLanguage`: the language the child learns (Hebrew letters and Hebrew numbers and shapes when it is
     /// Hebrew; English otherwise; Minik Plus English passes English). `seed` repeats the tasks (QA screens);
     /// `speaks` false keeps the game quiet; `resumes` false skips "continue or start over"; `autoAdvance` false
-    /// keeps a right answer on the screen (QA screens).
+    /// keeps a right answer on the screen (QA screens). `focus`: a Learning Progress suggestion's focused round, taken
+    /// only by Catch the Letters, for letters of the language the child learns (Android ARG_FOCUS).
     init(
         kind: CatchGameKind,
         learnedLanguage: LanguageIdentifier,
@@ -235,6 +249,7 @@ final class CatchGame: ObservableObject {
         speaks: Bool = true,
         resumes: Bool = true,
         autoAdvance: Bool = true,
+        focus: LearningFocus? = nil,
         onAnswer: @escaping (CatchGameAnswer) -> Void = { _ in }
     ) {
         let hebrew = learnedLanguage == .hebrew
@@ -249,13 +264,23 @@ final class CatchGame: ObservableObject {
         self.onAnswer = onAnswer
         self.learnedVoiceTag = LearningSpeechVoiceLocale.identifier(for: learnedLanguage)
         let mode = CatchMode.of(kind, learnsHebrew: hebrew)
-        self.progress = CatchProgress.parse(store.load(kind, learnsHebrew: hebrew), mode: mode)
+        let saved = CatchProgress.parse(store.load(kind, learnsHebrew: hebrew), mode: mode)
+        self.progress = saved
         self.shownInstruction = CatchGameCopy.defaultInstruction(mode)
         self.speech = CatchGameSpeech(screen: .english, learnsHebrew: hebrew, learnedVoiceTag: LearningSpeechVoiceLocale.identifier(for: learnedLanguage))
+        self.focus = Self.acceptedFocus(focus, kind: kind, mode: mode, level: saved.level)
     }
 
     var copy: CatchGameCopy { CatchGameCopy(locale: locale) }
     var isRTL: Bool { locale.layoutDirection == .rightToLeft }
+
+    /// Android onViewCreated: only Catch the Letters takes a focus, a CATCH_LETTERS one with a letter of `mode`.
+    static func acceptedFocus(_ focus: LearningFocus?, kind: CatchGameKind, mode: CatchMode, level: Int) -> LearningFocus? {
+        guard let focus, kind == .letters, focus.game == .catchLetters,
+              CatchRules.focusedTask(mode, level: level, focus: focus.items, known: focus.known, index: 0,
+                                     random: CatchRandom(seed: 1)) != nil else { return nil }
+        return focus
+    }
 
     // MARK: The screen
 
@@ -272,8 +297,8 @@ final class CatchGame: ObservableObject {
         guard size.width > 0, size.height > 0 else { return }
         if !started {
             started = true
-            // Android doOnLayout: a child who has played chooses to continue or start over.
-            if resumes && progress.hasPlayed {
+            // Android doOnLayout: a child who has played chooses to continue or start over (not in a focused round).
+            if focus == nil && resumes && progress.hasPlayed {
                 showPanel(.resume)
             } else {
                 startTask()
@@ -359,9 +384,17 @@ final class CatchGame: ObservableObject {
 
     // MARK: Tasks
 
-    /// Android startTask: the next task of the level, its Minik popping in, its words after 450 ms.
+    /// Android startTask: the next task of the level (or of the focused round), its Minik popping in, its words after
+    /// 450 ms.
     func startTask() {
-        startTask(picking: { CatchRules.pickTask($0.mode, $0.progress, $0.random) })
+        startTask(picking: { game in
+            if let f = game.focus,
+               let focused = CatchRules.focusedTask(game.mode, level: game.progress.level, focus: f.items, known: f.known,
+                                                    index: game.focusDone, random: game.random) {
+                return focused
+            }
+            return CatchRules.pickTask(game.mode, game.progress, game.random)
+        })
     }
 
     private func startTask(picking pick: (CatchGame) -> CatchTask) {
@@ -375,8 +408,12 @@ final class CatchGame: ObservableObject {
         wobbles = [:]
         heldWobble = nil
         shownInstruction = CatchInstruction.of(next)
-        let spec = CatchRules.level(mode, progress.level)
-        setProgress(done: progress.done, tasks: spec.tasks, level: progress.level, animate: false)
+        if focus != nil {
+            setProgress(done: focusDone, tasks: CatchRules.focusTasks, level: progress.level, animate: false)
+        } else {
+            let spec = CatchRules.level(mode, progress.level)
+            setProgress(done: progress.done, tasks: spec.tasks, level: progress.level, animate: false)
+        }
         flyers = makeFlyers(next)
         paths = []
         applyLayout()
@@ -506,6 +543,27 @@ final class CatchGame: ObservableObject {
                 burst(x: m.x, y: m.y, radius: 0.75 * flyerSide, stars: 12)
             }
             rightTap = (index: index, start: now)
+            if focus != nil {
+                // A focused round: its own count; the child's level and progress stay as they were.
+                focusDone += 1
+                setProgress(done: focusDone, tasks: CatchRules.focusTasks, level: t.level, animate: true)
+                speakPraise(t)
+                let current = generation
+                if focusDone >= CatchRules.focusTasks {
+                    if autoAdvance {
+                        after(Self.levelEndSeconds) { game in
+                            guard game.generation == current else { return }
+                            game.focusEnd()
+                        }
+                    }
+                } else if autoAdvance {
+                    after(Self.nextTaskSeconds) { game in
+                        guard game.generation == current, game.panel == nil else { return }
+                        game.startTask()
+                    }
+                }
+                return
+            }
             let result = progress.afterTask(mode, target: t.target, wrongTaps: wrongTaps)
             progress = result.progress
             save()
@@ -541,6 +599,13 @@ final class CatchGame: ObservableObject {
             burst(x: l.width / 2, y: l.height * 0.45, radius: 0.3 * l.width, stars: 16)
         }
         showPanel(.levelEnd(finished: finishedLevel))
+    }
+
+    /// Android focusEnd: practise the letters again, or go on with the child's own level.
+    private func focusEnd() {
+        if speaks { sounds.play(.levelEnd) }
+        startConfetti(seconds: Self.focusConfettiSeconds)
+        showPanel(.focusEnd)
     }
 
     private func save() {
@@ -616,6 +681,10 @@ final class CatchGame: ObservableObject {
         case .playAgain:
             progress = progress.startLevel(finishedLevel)
             save()
+        case .focusAgain:
+            focusDone = 0
+        case .focusContinue:
+            focus = nil
         }
         startTask()
     }
@@ -623,6 +692,7 @@ final class CatchGame: ObservableObject {
     /// A level bubble: a finished level, the current one or the next one opens at its first task.
     func chooseLevel(_ level: Int) {
         guard panel != nil, progress.isOpen(level) else { return }
+        focus = nil
         progress = progress.startLevel(level)
         save()
         startTask()
@@ -654,6 +724,11 @@ final class CatchGame: ObservableObject {
             headingText = allDone ? copy.allDone : copy.levelDone(String(finished))
             if !allDone { buttons.append((.nextLevel, copy.nextLevel, green.0, green.1)) }
             buttons.append((.playAgain, copy.playAgain, purple.0, purple.1))
+        case .focusEnd:
+            allDone = false
+            headingText = copy.focusDone
+            buttons.append((.focusAgain, copy.playAgain, green.0, green.1))
+            buttons.append((.focusContinue, copy.continueLevel(progress.level), purple.0, purple.1))
         }
         let pw = min(l.width - 40 * s, 340 * s)
         let inner = pw - 40 * s
@@ -755,6 +830,8 @@ final class CatchGame: ObservableObject {
             speakParts(speech.welcomeBack())
         case .levelEnd(let finished)?:
             speakParts(speech.levelEnd(finished))
+        case .focusEnd?:
+            speakParts(speech.focusDone())
         case nil:
             break
         }
@@ -785,6 +862,20 @@ final class CatchGame: ObservableObject {
     func qaRightTap() {
         guard let t = task, let index = t.rightIndices.first else { return }
         tap(index)
+    }
+
+    /// A focused round with `done` of its tasks done, at a new task.
+    func qaFocusProgress(done: Int) {
+        guard focus != nil else { return }
+        focusDone = min(max(0, done), CatchRules.focusTasks - 1)
+        startTask()
+    }
+
+    /// The end of a focused round (all its tasks done).
+    func qaShowFocusEnd() {
+        guard focus != nil else { return }
+        focusDone = CatchRules.focusTasks
+        focusEnd()
     }
 
     /// The end of level `finished` (the last one: "you finished all the levels").

@@ -316,13 +316,67 @@ final class LearningProgressScreenTests: XCTestCase {
         ), 3)
     }
 
-    func testEverySuggestionOpensItsGameWhereIOSHasIt() {
+    func testEverySuggestionOpensItsGameOnTheMenu() {
         XCTAssertEqual(LearningScreen.activity(of: .firstLetterChoices), .firstLetterChoices)
         XCTAssertEqual(LearningScreen.activity(of: .buildWord), .wordBuild)
         XCTAssertEqual(LearningScreen.activity(of: .toyStore), .toyStore)
-        for game in LearningGame.allCases { _ = LearningScreen.activity(of: game) }
+        XCTAssertEqual(LearningScreen.activity(of: .catchLetters), .catchLetters)
+        XCTAssertEqual(LearningScreen.activity(of: .letterForms), .letterForms)
+        XCTAssertEqual(LearningScreen.activity(of: .catchNumbers), .catchNumbers)
+        XCTAssertEqual(LearningScreen.activity(of: .catchShapes), .catchShapes)
+        XCTAssertEqual(LearningScreen.activity(of: .magicLab), .magicLab)
+        XCTAssertEqual(LearningScreen.activity(of: .bigSmallEqual), .bigSmallEqual)
+        XCTAssertEqual(LearningScreen.activity(of: .numberBridge), .numberBridge)
+        XCTAssertEqual(LearningScreen.activity(of: .shapeBridge), .shapeBridge)
+        XCTAssertEqual(LearningScreen.activity(of: .syllables), .syllables)
+        XCTAssertEqual(LearningScreen.activity(of: .rhymes), .rhymes)
+        XCTAssertEqual(LearningScreen.activity(of: .opposites), .opposites)
+        XCTAssertEqual(LearningScreen.activity(of: .oddOneOut), .oddOneOut)
+        XCTAssertEqual(LearningScreen.activity(of: .cinema), .cinema)
+        // Every game Learning Progress can suggest is on both Plus apps' menus (Android practiceOf).
+        for product in [ProductVariant.minikPlus, .minikPlusEnglish] {
+            let configuration = ProductConfiguration.configuration(for: product)
+            for game in LearningGame.allCases {
+                XCTAssertTrue(
+                    ActivityCatalog.isLanguageActivity(LearningScreen.activity(of: game), availableIn: configuration),
+                    "\(product) \(game)"
+                )
+            }
+        }
         XCTAssertFalse(LearningScreen.needsLanguage(.bigSmallEqual), "Big · Small · Equal is the same in both languages")
         XCTAssertTrue(LearningScreen.needsLanguage(.catchNumbers))
+    }
+
+    /// The Cinema and the Magic Lab report as Android (CinemaFragment, MagicLabFragment): a feeling tried again on the
+    /// same question is not counted; the lab's own keys come through as they are.
+    func testTheCinemaAndTheMagicLabReportAsAndroid() {
+        let order = LearningGameReports.cinemaAnswer(CinemaAnswer(
+            kind: .order(film: "birthday_gift"), correct: false, firstTry: true, countsInLearningProgress: true,
+            language: "he"
+        ))
+        XCTAssertEqual(order?.game, .cinema)
+        XCTAssertEqual(order?.skill, LearningSkill.storyOrder)
+        XCTAssertEqual(order?.item, "birthday_gift")
+        XCTAssertEqual(order?.right, false)
+        let feeling = LearningGameReports.cinemaAnswer(CinemaAnswer(
+            kind: .feeling(answer: "happy", chosen: "sad"), correct: false, firstTry: true,
+            countsInLearningProgress: true, language: "en"
+        ))
+        XCTAssertEqual(feeling?.item, "happy")
+        XCTAssertEqual(feeling?.chosen, "sad")
+        XCTAssertEqual(feeling?.lang, "en")
+        XCTAssertNil(LearningGameReports.cinemaAnswer(CinemaAnswer(
+            kind: .feeling(answer: "happy", chosen: "sad"), correct: false, firstTry: false,
+            countsInLearningProgress: false, language: "en"
+        )))
+        let lab = LearningGameReports.magicLabAnswer(MagicLabLearningAnswer(
+            game: MagicLabLearning.game, areas: [MagicLabLearning.Area.reading], skill: MagicLabLearning.Skill.vowels,
+            item: "a", right: false, firstTry: true, helped: false, lang: "he", chosen: "i", level: 2
+        ))
+        XCTAssertEqual(lab?.game, .magicLab)
+        XCTAssertEqual(lab?.areas, [.reading])
+        XCTAssertEqual(lab?.chosen, "i")
+        XCTAssertEqual(lab?.level, 2)
     }
 
     // MARK: LearningFocusTest

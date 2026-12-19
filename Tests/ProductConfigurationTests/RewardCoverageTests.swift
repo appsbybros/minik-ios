@@ -116,7 +116,18 @@ final class RewardCoverageTests: XCTestCase {
             .rhymes,
             .opposites,
             .oddOneOut,
-            .syllables
+            .syllables,
+            // The flying-Minik games, Big · Small · Equal and the bridges (their *RewardMapper in the
+            // dispatcher), the Magic Lab and the Cinema (MagicLabRewardMapper, CinemaRewardMapper per answer).
+            .catchLetters,
+            .letterForms,
+            .catchNumbers,
+            .catchShapes,
+            .bigSmallEqual,
+            .numberBridge,
+            .shapeBridge,
+            .magicLab,
+            .cinema
         ]
         // Mixed Practice (rewarded) and Flash Cards (unrewarded) are switched off (dfa827a), so they
         // are no production activities now.

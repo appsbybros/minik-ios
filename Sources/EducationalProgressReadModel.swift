@@ -61,7 +61,7 @@ enum EducationalProgressReadModelBuilder {
             .map { summary in
                 EducationalActivityProgressRow(
                     activityID: summary.context.activityID,
-                    title: EducationalProgressActivityNames.title(for: summary.context.activityID),
+                    title: EducationalProgressActivityNames.title(for: summary.context.activityID, product: product),
                     totalAttempts: summary.gradedAttempts,
                     firstAttemptCount: summary.firstAttemptCorrectAnswers
                         + summary.firstAttemptIncorrectAnswers
@@ -119,7 +119,9 @@ enum EducationalProgressActivityPolicy {
 }
 
 enum EducationalProgressActivityNames {
-    static func title(for activityID: ProgressActivityID) -> String {
+    /// `product`: Letter Forms is UPPER and lower case in Minik Plus English; in Minik Plus its one row holds both
+    /// learning languages' forms, so it names both.
+    static func title(for activityID: ProgressActivityID, product: ProductVariant? = nil) -> String {
         let rawValue = activityID.rawValue
         if rawValue.hasPrefix("math."),
            let activity = MathProductionActivityID(rawValue: String(rawValue.dropFirst(5))) {
@@ -127,6 +129,11 @@ enum EducationalProgressActivityNames {
         }
         if rawValue.hasPrefix("language."),
            let activity = LanguageActivityKind(rawValue: String(rawValue.dropFirst(9))) {
+            if activity == .letterForms {
+                let english = String(localized: LanguageActivityKind.letterFormsTitleKey(learnsEnglish: true))
+                if product == .minikPlusEnglish { return english }
+                return String(localized: LanguageActivityKind.letterFormsTitleKey(learnsEnglish: false)) + " / " + english
+            }
             return activity.title
         }
 

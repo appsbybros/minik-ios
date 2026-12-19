@@ -109,8 +109,8 @@ Focused rounds (a560ac0), from a suggestion's Practice, given as `LearningPracti
   (`focusTopic`: the vowel by its key, or dagesh, shva, shin/sin, words, sentences).
 - Toy Store: done (change rounds only, at level 7, nothing saved).
 
-The films card: the Cinema port sets `LearningProgressFilms.progress = { learner in (done, total) }` (films
-finished in either language, counted once: `LearningScreen.filmsDone`). Until then Feelings shows "not practised".
+The films card: the hub sets `LearningProgressFilms.progress = { learner in (done, total) }` (films finished in
+either language, counted once: `LearningScreen.filmsDone`; `MinikActivityHubView.installLearningProgressFilms`).
 
 English twins the new games add to `twinnedBaseKeys` (Android): catchNumbers, catchShapes, pictureGames,
 bigSmallEqual, numberBridge(+Recent), shapeBridge(+Recent), syllables(+Recent), cinema. Catch the Letters and
@@ -122,7 +122,8 @@ Letter Forms keep "He" and "En" keys of their own.
 - Learning Progress is a full-screen route over the sky (Android: a dialog); the panel is at most 95% of the
   screen, so e463e79 (charts window taller than the screen) does not arise. The charts tab shows the chosen
   child's charts (read with `storedValue`).
-- A suggestion for a game not on iOS yet opens the practice menu only.
+- Every game Learning Progress can suggest is on the iOS menu since the ports were merged (2026-12-19,
+  `LearningScreen.activity(of:)`), so a suggestion's Practice always opens its game.
 - A child added while another learns English takes the language in use (the add dialog is modal on iOS).
 - 0c470ce: the iOS intro has no trial / code / privacy pills, so nothing to fit.
 - 6b3abf6: the iOS Parent Area already scrolls when the screen is short.

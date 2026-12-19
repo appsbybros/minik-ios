@@ -52,9 +52,23 @@ reminders. Off, code kept: Flash Cards, Mixed Practice (as Android).
 - **QA scenes:** `minikqa.menu` and `minikqa.menu.<letters|words|math|thinking|games>` (the menu scrolled to
   that category), `minikqa.syllables.*`, `minikqa.picturegames.*`.
 
+## The other ports' games on the menu (trial/merge-all, 2026-12-19)
+
+Catch the Letters, Letter Forms, the Magic Lab, Catch the Numbers, the Number Bridge, the Shape Bridge,
+Big · Small · Equal, Catch the Shapes and Minik's Cinema are `LanguageActivityKind` cases with their `PlusFeature`
+switches (on in both Plus apps), in Android's places in `PlusMenu` (Letter Forms after Catch the Letters for a child
+who learns English, last in Letters for one who learns Hebrew), with Android's card colours, captions, VoiceOver
+names and code-drawn art in `LanguageMenuView`. Each opens full screen on the `.language` route
+(`MinikActivityHubView.languageDestination`): points and streak through its reward mapper, Progress & Statistics
+through `recordLanguageAttempt` (the Magic Lab and the Cinema: points and streak only, as their ports left them),
+the records check on close, and Learning Progress through `LearningGameReports`. A Learning Progress suggestion's
+Practice opens every game; Catch the Letters and the Hebrew Magic Lab play their focused rounds
+(`CatchGame.focus`, QA `minikqa.catch.letters.focus` / `.focusend`; `MagicLabView(focusTopic:)`).
+
 ## Learning Progress (Android 03112d5): what each game reports there
 
-Not ported here (another port owns Learning Progress). On Android:
+Wired on trial/merge-all (`LearningGameReports`: the picture games through `choiceAnswer`, Clap the Syllables in
+`recordSyllablesAttempt`). On Android:
 
 - Letter Bridge: per slot, the first try: the picture's last letter against the brick.
 - Letter Pairs: the first card's letter against the other.

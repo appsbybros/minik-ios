@@ -42,13 +42,16 @@ to `recordLanguageAttempt` through each game's `*ProgressReporting.attemptData`,
 (+1 point and the streak when right, 0 and the streak ends when wrong); practice time while open; the records check
 on close, without the general "new record saved" message (Android 30570a4). Each game's handoff has the exact code.
 
-## Learning Progress (wired later)
+## Learning Progress (wired on trial/merge-all, 2026-12-19)
 
-Not wired on iOS. What Android reports for each answer, and the iOS value that carries it:
+The hub records every answer through `LearningGameReports` (`catchAnswer`, `bigSmallEqualAnswer`,
+`sequenceBridgeAnswer`), and Catch the Letters plays Learning Progress's focused round with its end panel
+(`CatchGame.focus`, `CatchPanelKind.focusEnd`: "again" or "continue level N"; QA `minikqa.catch.letters.focus` and
+`.focusend`). What Android reports for each answer, and the iOS value that carries it:
 
 - Catch games (856ec95, a560ac0): every tap; `CatchLearningAnswers.answer(...)`: games catch_letters, letter_forms,
   catch_numbers, catch_shapes; skills letter_by_ear, print_cursive / upper_lower, number_by_ear / count, shapes.
-  The focused round's rules are ported; its end panel is not.
+  The focused round (rules and end panel) is ported.
 - Big · Small · Equal (856ec95): every sign put in the middle square; `BigSmallEqualAttempt` (big_small_equal,
   MATH, COMPARE, item objects / numbers / big_numbers, chosen "<answer>_<chosen>").
 - Number and Shape Bridge (03112d5): every brick dropped on a gap; `SequenceBridgeProgressReporting.learningAnswer`

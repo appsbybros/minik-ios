@@ -1,10 +1,10 @@
 import SwiftUI
 
-/// The films a learner finished, of all (Android LearningScreen.filmsDone over CinemaLibrary). Minik's Cinema is not
-/// on iOS yet: its port sets this, and until then Feelings & sequence says "not practised yet".
+/// The films a learner finished, of all (Android LearningScreen.filmsDone over CinemaLibrary). The hub sets it in the
+/// Plus apps (MinikActivityHubView.installLearningProgressFilms); unset, Feelings & sequence says "not practised yet".
 @MainActor
 enum LearningProgressFilms {
-    static var progress: ((ChildProfileLearner) -> (done: Int, total: Int))?
+    static var progress: (@MainActor (ChildProfileLearner) -> (done: Int, total: Int))?
 }
 
 /// Everything the screen shows for one learner.

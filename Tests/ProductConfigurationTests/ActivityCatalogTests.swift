@@ -68,21 +68,25 @@ final class ActivityCatalogTests: XCTestCase {
         XCTAssertEqual(session.childMark, .cross)
     }
 
-    /// Android dfa827a (PlusMenu): the categories in order, a category with no cards left out
-    /// (Learning to Read waits for the Magic Lab), Games as it was, and Letter Bridge, Letter Tower,
-    /// Letter Soccer and the Toy Store also in their categories.
+    /// Android dfa827a (PlusMenu) with every game the ports brought: the categories in order, Games as it
+    /// was, and Letter Bridge, Letter Tower, Letter Soccer and the Toy Store also in their categories.
     func testThePlusMenuHasAndroidsCategoriesWithTheCopiedGames() throws {
         for product in [ProductVariant.minikPlus, .minikPlusEnglish] {
             let configuration = ProductConfiguration.configuration(for: product)
             let sections = ActivityCatalog.languageSections(for: configuration)
-            XCTAssertEqual(sections.map(\.id), ["letters", "words", "math", "thinking", "games"])
+            XCTAssertEqual(sections.map(\.id), ["letters", "words", "reading", "math", "thinking", "games"])
             XCTAssertEqual(sections.map(\.activities), [
-                [.learn, .firstLetterPictures, .firstLetterChoices, .letterPairs, .letterBridge, .rhymes, .syllables],
+                [.learn, .catchLetters, .firstLetterPictures, .firstLetterChoices, .letterPairs, .letterBridge, .rhymes,
+                 .syllables, .letterForms],
                 [.imageToWord, .wordToImage, .wordBuild, .tower, .soccer],
-                [.toyStore],
-                [.oddOneOut, .opposites],
+                [.magicLab],
+                [.catchNumbers, .numberBridge, .shapeBridge, .bigSmallEqual, .toyStore, .catchShapes],
+                [.oddOneOut, .opposites, .cinema],
                 [.letterBridge, .toyStore, .soccer, .tower, .wordMemory, .ticTacToe]
             ])
+            // Twenty-six practices, thirty cards (four games copied into their categories).
+            XCTAssertEqual(Set(sections.flatMap(\.activities)).count, 26)
+            XCTAssertEqual(sections.flatMap(\.activities).count, 30)
             // Flash Cards and Mixed Practice left the menu; their code stays.
             XCTAssertFalse(sections.flatMap(\.activities).contains(.wordCards))
             XCTAssertFalse(sections.flatMap(\.activities).contains(.mixed))
@@ -91,7 +95,7 @@ final class ActivityCatalogTests: XCTestCase {
             XCTAssertTrue(configuration.isOn(.playReminders))
         }
         XCTAssertEqual(PlusMenu.Section.allCases.map(\.rawValue), ["letters", "words", "reading", "math", "thinking", "games"])
-        XCTAssertTrue(PlusMenu.reading.isEmpty)
+        XCTAssertEqual(PlusMenu.reading, [.magicLab])
     }
 
     /// Android PLUS_FEATURES: each switched practice leaves every place it is in (its category and
@@ -114,17 +118,31 @@ final class ActivityCatalogTests: XCTestCase {
 
             let noStore = configuration.settingNewGames(letterBridge: true, toyStore: false)
             let noStoreSections = ActivityCatalog.languageSections(for: noStore)
-            XCTAssertEqual(noStoreSections.map(\.id), ["letters", "words", "thinking", "games"])
+            XCTAssertEqual(
+                noStoreSections.first { $0.id == "math" }?.activities,
+                [.catchNumbers, .numberBridge, .shapeBridge, .bigSmallEqual, .catchShapes]
+            )
             XCTAssertEqual(
                 noStoreSections.first { $0.id == "games" }?.activities,
                 [.letterBridge, .soccer, .tower, .wordMemory, .ticTacToe]
             )
             XCTAssertFalse(ActivityCatalog.isLanguageActivity(.toyStore, availableIn: noStore))
 
-            let noThinking = configuration.setting(.oddOneOut, on: false).setting(.opposites, on: false)
-            XCTAssertEqual(ActivityCatalog.languageSections(for: noThinking).map(\.id), ["letters", "words", "math", "games"])
+            // A category left with nothing is not shown.
+            let noMath = [PlusFeature.catchNumbers, .numberBridge, .shapeBridge, .bigSmallEqual, .catchShapes]
+                .reduce(noStore) { $0.setting($1, on: false) }
+            XCTAssertEqual(ActivityCatalog.languageSections(for: noMath).map(\.id), ["letters", "words", "reading", "thinking", "games"])
 
-            let noLetterGames = configuration.setting(.rhymes, on: false).setting(.syllables, on: false)
+            let noThinking = configuration.setting(.oddOneOut, on: false).setting(.opposites, on: false)
+                .setting(.cinema, on: false)
+            XCTAssertEqual(ActivityCatalog.languageSections(for: noThinking).map(\.id), ["letters", "words", "reading", "math", "games"])
+
+            let noReading = configuration.setting(.magicLab, on: false)
+            XCTAssertEqual(ActivityCatalog.languageSections(for: noReading).map(\.id), ["letters", "words", "math", "thinking", "games"])
+            XCTAssertFalse(ActivityCatalog.isLanguageActivity(.magicLab, availableIn: noReading))
+
+            let noLetterGames = [PlusFeature.rhymes, .syllables, .catchLetters, .letterForms]
+                .reduce(configuration) { $0.setting($1, on: false) }
             XCTAssertEqual(
                 ActivityCatalog.languageSections(for: noLetterGames).first?.activities,
                 [.learn, .firstLetterPictures, .firstLetterChoices, .letterPairs, .letterBridge]
@@ -149,14 +167,34 @@ final class ActivityCatalogTests: XCTestCase {
         XCTAssertEqual(LanguageActivityKind.opposites.rawValue, "opposites")
         XCTAssertEqual(LanguageActivityKind.oddOneOut.rawValue, "oddOneOut")
         XCTAssertEqual(LanguageActivityKind.syllables.rawValue, "syllables")
+        // The new games' activity ids are the ones their progress reporting uses.
+        for game in CatchGameKind.allCases {
+            let activity = LanguageActivityKind(rawValue: String(CatchGameProgressReporting.activityID(game).rawValue.dropFirst(9)))
+            XCTAssertNotNil(activity, "\(game)")
+        }
+        XCTAssertEqual(BigSmallEqualProgressReporting.activityID.rawValue, "language." + LanguageActivityKind.bigSmallEqual.rawValue)
+        XCTAssertEqual(SequenceBridgeProgressReporting.activityID(for: .numbers).rawValue, "language." + LanguageActivityKind.numberBridge.rawValue)
+        XCTAssertEqual(SequenceBridgeProgressReporting.activityID(for: .shapes).rawValue, "language." + LanguageActivityKind.shapeBridge.rawValue)
+        XCTAssertEqual(LanguageActivityKind.magicLab.rawValue, "magicLab")
+        XCTAssertEqual(LanguageActivityKind.cinema.rawValue, "cinema")
         XCTAssertEqual(LanguageActivityKind.letterBridge.title, "Minik's Letter Bridge")
         XCTAssertEqual(LanguageActivityKind.toyStore.title, "Minik's Toy Store")
     }
 
-    /// The letter forms' place depends on the learned language (Android PlusMenu.letters); until
-    /// that game is on iOS both lists are the same.
-    func testTheLettersListIsTheSameForBothLearnersUntilLetterFormsArrive() {
-        XCTAssertEqual(PlusMenu.letters(learnsEnglish: true), PlusMenu.letters(learnsEnglish: false))
+    /// The letter forms' place depends on the learned language (Android PlusMenu.letters): UPPER and lower case
+    /// right after Catch the Letters for a child who learns English, print and cursive last for one who learns
+    /// Hebrew.
+    func testTheLetterFormsFollowTheLearnedLanguage() {
+        XCTAssertEqual(PlusMenu.letters(learnsEnglish: true), [
+            .learn, .catchLetters, .letterForms, .firstLetterPictures, .firstLetterChoices, .letterPairs, .letterBridge,
+            .rhymes, .syllables
+        ])
+        XCTAssertEqual(PlusMenu.letters(learnsEnglish: false), [
+            .learn, .catchLetters, .firstLetterPictures, .firstLetterChoices, .letterPairs, .letterBridge, .rhymes,
+            .syllables, .letterForms
+        ])
+        let english = ActivityCatalog.languageSections(for: .configuration(for: .minikPlusEnglish), learnsEnglish: true)
+        XCTAssertEqual(english.first.map { Array($0.activities.prefix(3)) }, [.learn, .catchLetters, .letterForms])
     }
 
     func testMinikMathExposesPingPongOutsideMathCurriculumCatalog() {

@@ -11,6 +11,9 @@ import SwiftUI
 /// - `levelend`: "Well done! You finished level N!" with the confetti (`.l5`: all the levels finished).
 /// - `count`: a counting task of Catch the Numbers (default level 2; levels 2, 3 and 5 have them).
 /// - `card`: the menu card's picture and label.
+/// - `focus`: Catch the Letters' Learning Progress focused round (the child mixes up two letters: ב and כ in
+///   Hebrew, b and d in English), two of its six tasks done.
+/// - `focusend`: that round's end, "practise again" or "continue level N".
 ///
 /// `.he` / `.en` choose the learned language and the interface language (default: the app's; Minik Plus English
 /// always learns English and has no Hebrew interface). `.l1` to `.l5` choose the level (default 1, and 2 for
@@ -24,6 +27,8 @@ struct CatchGameQAScene: Equatable {
         case levelend
         case count
         case card
+        case focus
+        case focusend
     }
 
     let game: CatchGameKind
@@ -80,6 +85,14 @@ struct CatchGameQAScene: Equatable {
         level ?? (state == .count ? 2 : CatchRules.minLevel)
     }
 
+    /// The focused round of the `focus` and `focusend` scenes: a pair the child mixes up, beside letters known well.
+    func learningFocus(learnsHebrew: Bool) -> LearningFocus? {
+        guard state == .focus || state == .focusend else { return nil }
+        return learnsHebrew
+            ? LearningFocus(game: .catchLetters, skill: LearningSkill.letterByEar, items: ["ב", "כ"], known: ["א", "מ", "ש", "ל"])
+            : LearningFocus(game: .catchLetters, skill: LearningSkill.letterByEar, items: ["b", "d"], known: ["a", "m", "s", "t"])
+    }
+
     /// The saved progress the scene starts from.
     var progress: CatchProgress {
         let n = playedLevel
@@ -123,7 +136,8 @@ struct CatchGameQAScreen: View {
             seed: 20_261_219,
             speaks: false,
             resumes: scene.state == .resume,
-            autoAdvance: false
+            autoAdvance: false,
+            focus: scene.learningFocus(learnsHebrew: language == .hebrew)
         )
         model.onReady = { game in apply(scene, to: game) }
         return model
@@ -169,6 +183,10 @@ struct CatchGameQAScreen: View {
             }
         case .levelend:
             game.qaShowLevelEnd(finished: scene.playedLevel)
+        case .focus:
+            game.qaFocusProgress(done: 2)
+        case .focusend:
+            game.qaShowFocusEnd()
         }
     }
 }

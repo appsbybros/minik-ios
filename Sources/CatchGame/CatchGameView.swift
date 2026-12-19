@@ -11,7 +11,7 @@ import UIKit
 /// The hub shows it full screen. `language` is the learned language (Hebrew letters, numbers and shapes when it is
 /// Hebrew; English otherwise; Minik Plus English passes English). `onAnswer` reports every tap (points, streak,
 /// Progress & Statistics: CatchGameProgressReporting); `onExit` closes the game (the hub checks the records then,
-/// as for the other Plus games).
+/// as for the other Plus games). `focus`: a Learning Progress suggestion's focused round (Catch the Letters only).
 struct CatchGameView: View {
     @StateObject private var game: CatchGame
     private let onExit: () -> Void
@@ -20,10 +20,13 @@ struct CatchGameView: View {
         game kind: CatchGameKind,
         language: LanguageIdentifier,
         store: CatchProgressStoring = CatchUserDefaultsProgressStore(),
+        focus: LearningFocus? = nil,
         onAnswer: @escaping (CatchGameAnswer) -> Void = { _ in },
         onExit: @escaping () -> Void
     ) {
-        _game = StateObject(wrappedValue: CatchGame(kind: kind, learnedLanguage: language, store: store, onAnswer: onAnswer))
+        _game = StateObject(wrappedValue: CatchGame(
+            kind: kind, learnedLanguage: language, store: store, focus: focus, onAnswer: onAnswer
+        ))
         self.onExit = onExit
     }
 
@@ -183,6 +186,10 @@ private struct CatchPlayArea: View {
 
     private func progressDescription(_ copy: CatchGameCopy) -> String {
         let progress = game.progress
+        // A focused round says its own count (Android updateProgressDescription).
+        if game.focus != nil {
+            return copy.progress(level: progress.level, done: game.focusDone, tasks: CatchRules.focusTasks)
+        }
         let spec = CatchRules.level(game.mode, progress.level)
         return copy.progress(level: progress.level, done: progress.done, tasks: spec.tasks)
     }

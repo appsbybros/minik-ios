@@ -18,7 +18,7 @@ struct ActivitySection<Kind: Hashable & Sendable>: Identifiable, Sendable {
 enum ActivityCatalog {
     /// Android's Plus menu (PlusMenu.groups): the categories in order, each with the practices whose
     /// switch is on in this app; a category left with nothing is not shown. [learnsEnglish] places the
-    /// letter forms once that game is on iOS (PlusMenu.letters).
+    /// letter forms (PlusMenu.letters).
     static func languageSections(
         for configuration: ProductConfiguration,
         learnsEnglish: Bool = false
@@ -130,6 +130,18 @@ enum LanguageActivityKind: String, CaseIterable, Hashable, Identifiable, Sendabl
     case opposites
     case oddOneOut
     case syllables
+    // The flying-Minik games (Android b2cfe35), the Magic Lab (ccb5b61, c53aaed), the Number and Shape Bridges
+    // (ff0c637), Big · Small · Equal (81a1d4d) and Minik's Cinema (0791f93). Each opens full screen over the menu;
+    // the raw values are the games' progress ids (language.catchLetters, language.bigSmallEqual, ...).
+    case catchLetters
+    case letterForms
+    case magicLab
+    case catchNumbers
+    case numberBridge
+    case shapeBridge
+    case bigSmallEqual
+    case catchShapes
+    case cinema
 
     var id: String { rawValue }
 
@@ -142,6 +154,15 @@ enum LanguageActivityKind: String, CaseIterable, Hashable, Identifiable, Sendabl
         case .opposites: return .opposites
         case .oddOneOut: return .oddOneOut
         case .syllables: return .syllables
+        case .catchLetters: return .catchLetters
+        case .letterForms: return .letterForms
+        case .magicLab: return .magicLab
+        case .catchNumbers: return .catchNumbers
+        case .numberBridge: return .numberBridge
+        case .shapeBridge: return .shapeBridge
+        case .bigSmallEqual: return .bigSmallEqual
+        case .catchShapes: return .catchShapes
+        case .cinema: return .cinema
         case .wordCards: return .flashCards
         case .mixed: return .mixedPractice
         case .learn, .multipleChoice, .build, .pairs, .memory, .firstLetterChoices, .firstLetterPictures,
@@ -180,7 +201,25 @@ enum LanguageActivityKind: String, CaseIterable, Hashable, Identifiable, Sendabl
         case .opposites: return "plusMenu.card.opposites"
         case .oddOneOut: return "plusMenu.card.oddOneOut"
         case .syllables: return "plusMenu.title.syllables"
+        // The new games' titles (Android catch_*_title, magic_lab_title, number_bridge_title, shape_bridge_title,
+        // big_small_equal_title, cinema_title). Letter Forms' name follows the learned language
+        // (letterFormsTitleKey); Progress & Statistics names it by the app (EducationalProgressActivityNames).
+        case .catchLetters: return "catchGame.lettersTitle"
+        case .letterForms: return "catchGame.formsHeTitle"
+        case .magicLab: return "magicLab.title"
+        case .catchNumbers: return "catchGame.numbersTitle"
+        case .numberBridge: return "sequenceBridge.numbers.title"
+        case .shapeBridge: return "sequenceBridge.shapes.title"
+        case .bigSmallEqual: return "bigSmallEqual.title"
+        case .catchShapes: return "catchGame.shapesTitle"
+        case .cinema: return "cinema.title"
         }
+    }
+
+    /// Letter Forms' name: print and cursive for a child who learns Hebrew, UPPER and lower case for one who learns
+    /// English (Android PlusMenuLook.description: catch_forms_he_title or catch_forms_en_title).
+    static func letterFormsTitleKey(learnsEnglish: Bool) -> String.LocalizationValue {
+        learnsEnglish ? "catchGame.formsEnTitle" : "catchGame.formsHeTitle"
     }
 
     var subtitle: String {
@@ -204,7 +243,9 @@ enum LanguageActivityKind: String, CaseIterable, Hashable, Identifiable, Sendabl
         case .ticTacToe: return String(localized: "Just for Fun")
         case .letterBridge: return String(localized: "Drag the last letter to the right place on the bridge")
         case .toyStore: return String(localized: "toyStore.help")
-        case .rhymes, .opposites, .oddOneOut, .syllables: return title
+        case .rhymes, .opposites, .oddOneOut, .syllables, .catchLetters, .letterForms, .magicLab, .catchNumbers,
+             .numberBridge, .shapeBridge, .bigSmallEqual, .catchShapes, .cinema:
+            return title
         }
     }
 
@@ -233,20 +274,30 @@ enum LanguageActivityKind: String, CaseIterable, Hashable, Identifiable, Sendabl
         case .opposites: return "arrow.left.arrow.right"
         case .oddOneOut: return "questionmark.square"
         case .syllables: return "hands.clap"
+        case .catchLetters: return "hand.tap"
+        case .letterForms: return "textformat.size"
+        case .magicLab: return "wand.and.stars"
+        case .catchNumbers: return "number"
+        case .numberBridge: return "list.number"
+        case .shapeBridge: return "triangle"
+        case .bigSmallEqual: return "lessthan.square"
+        case .catchShapes: return "star"
+        case .cinema: return "film"
         }
     }
 
     var theme: ActivityTheme {
         switch self {
-        case .learn, .wordCards, .firstLetterPictures, .imageToWord, .wordToImage, .mixed, .syllables:
+        case .learn, .wordCards, .firstLetterPictures, .imageToWord, .wordToImage, .mixed, .syllables, .numberBridge:
             return .sky
-        case .multipleChoice, .firstLetterChoices, .toyStore, .rhymes:
+        case .multipleChoice, .firstLetterChoices, .toyStore, .rhymes, .catchShapes:
             return .sunshine
-        case .build, .wordBuild:
+        case .build, .wordBuild, .letterForms, .cinema:
             return .coral
-        case .pairs, .letterPairs, .tower, .ticTacToe, .letterBridge, .opposites:
+        case .pairs, .letterPairs, .tower, .ticTacToe, .letterBridge, .opposites, .catchLetters, .magicLab,
+             .bigSmallEqual:
             return .berry
-        case .memory, .wordMemory, .soccer, .oddOneOut:
+        case .memory, .wordMemory, .soccer, .oddOneOut, .catchNumbers, .shapeBridge:
             return .meadow
         }
     }
@@ -274,9 +325,9 @@ enum LanguageActivityKind: String, CaseIterable, Hashable, Identifiable, Sendabl
 /// owner: "it's fine to have them twice"); both cards open the same game. A practice whose switch is off is
 /// left out and a category left with nothing is not shown (ActivityCatalog.languageSections).
 ///
-/// The games still being ported to iOS each go in with ONE line at the place marked "<- PlusPractice.X"
-/// below (plus their LanguageActivityKind case, PlusFeature switch, card look in LanguageMenuView and hub
-/// route): see docs/plus-menu-ios-handoff.md.
+/// Every practice of Android's menu is on iOS (the ports merged 2026-12-19): a game added later goes in with its
+/// LanguageActivityKind case, PlusFeature switch, place here, card look in LanguageMenuView and hub route (see
+/// docs/plus-menu-ios-handoff.md).
 enum PlusMenu {
     /// Android PlusMenuSection, in order.
     enum Section: String, CaseIterable, Sendable {
@@ -291,37 +342,27 @@ enum PlusMenu {
     /// Android PlusMenu.letters: getting to know the letters first, the letter forms after Catch the
     /// Letters for an English learner (LOWER and UPPER case) and last for a Hebrew learner (print and cursive).
     static func letters(learnsEnglish: Bool) -> [LanguageActivityKind] {
-        var list: [LanguageActivityKind] = [.learn]
-        // <- PlusPractice.CATCH_LETTERS: list.append(.catchLetters)
-        // <- PlusPractice.LETTER_FORMS (English learners): if learnsEnglish { list.append(.letterForms) }
+        var list: [LanguageActivityKind] = [.learn, .catchLetters]
+        if learnsEnglish { list.append(.letterForms) } // LOWER and UPPER case right after Catch the Letters
         list += [.firstLetterPictures, .firstLetterChoices, .letterPairs, .letterBridge, .rhymes, .syllables]
-        // <- PlusPractice.LETTER_FORMS (Hebrew learners): if !learnsEnglish { list.append(.letterForms) }
+        if !learnsEnglish { list.append(.letterForms) } // print and cursive at the end
         return list
     }
 
     /// Android PlusMenu.WORDS. Mixed Practice and Flash Cards are switched off in every app.
     static let words: [LanguageActivityKind] = [.imageToWord, .wordToImage, .wordBuild, .tower, .soccer, .mixed, .wordCards]
 
-    /// Android PlusMenu.reading: the Magic Lab, in both learning languages.
-    static let reading: [LanguageActivityKind] = [
-        // <- PlusPractice.MAGIC_LAB: .magicLab
-    ]
+    /// Android PlusMenu.reading: the Magic Lab, in both learning languages (the nikud for a child who learns
+    /// Hebrew, phonics for one who learns English; the hub picks the course).
+    static let reading: [LanguageActivityKind] = [.magicLab]
 
     /// Android PlusMenu.MATH (the Shape Bridge right after the Number Bridge).
     static let math: [LanguageActivityKind] = [
-        // <- PlusPractice.CATCH_NUMBERS: .catchNumbers,
-        // <- PlusPractice.NUMBER_BRIDGE: .numberBridge,
-        // <- PlusPractice.SHAPE_BRIDGE: .shapeBridge,
-        // <- PlusPractice.BIG_SMALL_EQUAL: .bigSmallEqual,
-        .toyStore,
-        // <- PlusPractice.CATCH_SHAPES: .catchShapes,
+        .catchNumbers, .numberBridge, .shapeBridge, .bigSmallEqual, .toyStore, .catchShapes,
     ]
 
     /// Android PlusMenu.THINKING.
-    static let thinking: [LanguageActivityKind] = [
-        .oddOneOut, .opposites,
-        // <- PlusPractice.CINEMA: .cinema,
-    ]
+    static let thinking: [LanguageActivityKind] = [.oddOneOut, .opposites, .cinema]
 
     /// Android PlusMenu.GAMES: each game's original card.
     static let games: [LanguageActivityKind] = [.letterBridge, .toyStore, .soccer, .tower, .wordMemory, .ticTacToe]

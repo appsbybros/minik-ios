@@ -115,6 +115,8 @@ struct CatchGameCopy {
     var nextLevel: String { locale.text("catchGame.nextLevel") }
     var playAgain: String { locale.text("catchGame.playAgain") }
     var chooseLevel: String { locale.text("catchGame.chooseLevel") }
+    /// A Learning Progress focused round's end (Android lp_focus_done, Learning Progress's own text).
+    var focusDone: String { locale.text("learningProgress.focus_done") }
 
     func level(_ level: Int) -> String {
         locale.text("catchGame.level \(level)")
@@ -303,6 +305,10 @@ struct CatchGameSpeech {
         [say(spokenCopy.welcomeBack)]
     }
 
+    func focusDone() -> [CatchSpokenPart] {
+        [say(spokenCopy.focusDone)]
+    }
+
     /// The written instructions that are also said (the forms' tasks that show a card or both forms, and counting);
     /// the others are only shown, the letter, number or shape being said instead.
     static let spokenInstructions: [CatchInstruction] = [
@@ -346,6 +352,8 @@ struct CatchGameSpeech {
         }
         texts.append(copy.allDone)
         texts.append(copy.welcomeBack)
+        // Recorded with Learning Progress's texts (tools/hebrew-speech PHRASE_KEYS "learning progress").
+        texts.append(copy.focusDone)
         var seen = Set<String>()
         return texts.map { plain(InterfaceLocaleID.hebrew.spokenText(for: $0)) }.filter { seen.insert($0).inserted }
     }

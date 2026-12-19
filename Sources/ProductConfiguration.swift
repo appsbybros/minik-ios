@@ -194,6 +194,24 @@ enum PlusFeature: String, CaseIterable, Hashable, Sendable {
     case oddOneOut
     /// GAME_SYLLABLES (Clap the Syllables, in Letters).
     case syllables
+    /// GAME_CATCH_LETTERS (Catch the Letters, in Letters).
+    case catchLetters
+    /// GAME_LETTER_FORMS (print and cursive, or UPPER and lower case, in Letters).
+    case letterForms
+    /// GAME_MAGIC_LAB (the Magic Lab, Early reading: the nikud for a Hebrew learner, phonics for an English one).
+    case magicLab
+    /// GAME_CATCH_NUMBERS (Math).
+    case catchNumbers
+    /// GAME_NUMBER_BRIDGE (Math).
+    case numberBridge
+    /// GAME_SHAPE_BRIDGE (Math).
+    case shapeBridge
+    /// GAME_BIG_SMALL_EQUAL (Math).
+    case bigSmallEqual
+    /// GAME_CATCH_SHAPES (Math).
+    case catchShapes
+    /// GAME_CINEMA (Minik's Cinema, Thinking).
+    case cinema
     /// SHOW_FLASH_CARDS: Flash Cards left the menu (owner, 2026-12-11); the code stays, to bring them back.
     case flashCards
     /// SHOW_MIXED_PRACTICE: Mixed Practice left the menu too.
@@ -201,9 +219,10 @@ enum PlusFeature: String, CaseIterable, Hashable, Sendable {
     /// PLAY_REMINDERS: "Minik misses you" every 3 days, asked for right after the free week starts.
     case playReminders
 
-    /// The switches that are on in both Plus apps (Android's `plus` and `plus-english-only` columns, 1.25.0).
-    /// Flash Cards and Mixed Practice are off in all of them.
+    /// The switches that are on in both Plus apps (Android's `plus` and `plus-english-only` columns, 1.25.0;
+    /// GAME_MAGIC_LAB too since the English lab, 2026-12-16). Flash Cards and Mixed Practice are off in all of them.
     static let onInPlusApps: Set<PlusFeature> = [
-        .letterBridge, .toyStore, .rhymes, .opposites, .oddOneOut, .syllables, .playReminders,
+        .letterBridge, .toyStore, .rhymes, .opposites, .oddOneOut, .syllables, .catchLetters, .letterForms, .magicLab,
+        .catchNumbers, .numberBridge, .shapeBridge, .bigSmallEqual, .catchShapes, .cinema, .playReminders,
     ]
 }

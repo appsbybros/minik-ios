@@ -13,9 +13,9 @@ import Foundation
 /// The twinned keys are those of Android's twin families on iOS: the words level ("userLevel"), the words' ramp and
 /// answer counters ("userLevelRamp", "wordIdCorrect"/"wordIdWrong", the level gate: iOS keeps them together as the
 /// auto progress), the Toy Store ("toyStore") and the Letter Bridge ("letterBridge", "letterBridgeRecent"). The
-/// new games' ports add theirs to `twinnedBaseKeys` (Android: catchNumbers, catchShapes, pictureGames,
-/// bigSmallEqual, numberBridge(Recent), shapeBridge(Recent), syllables(Recent), cinema; Catch the Letters and Letter
-/// Forms keep "He" and "En" keys of their own).
+/// games Android twins later (catchNumbers, catchShapes, pictureGames, bigSmallEqual, numberBridge(Recent),
+/// shapeBridge(Recent), syllables(Recent), cinema) came to iOS with a key per learning language of their own (".he"
+/// and ".en", or the Cinema's two keys), so they need no twin; nor do the catch games and the Magic Lab.
 enum LearningLanguageProgress {
     static let englishSuffix = ".en"
     /// Set once the existing progress was split (Android "learningProgressSplitV1").
