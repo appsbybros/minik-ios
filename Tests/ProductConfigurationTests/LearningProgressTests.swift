@@ -477,6 +477,8 @@ final class LearningProgressScreenTests: XCTestCase {
         XCTAssertEqual(english.label(skill: LearningSkill.upperLower, item: "b"), "Bb")
         XCTAssertEqual(english.label(skill: LearningSkill.patterns, item: "AAB"), "●●■")
         XCTAssertEqual(english.percent(90), "90%")
+        XCTAssertNotEqual(english.label(skill: LearningSkill.compare, item: "numbers"), "numbers",
+                          "Big · Small · Equal's items are named, not shown as their keys")
         XCTAssertEqual(LearningTexts(locale: .arabic, englishOnly: false).number(30), "٣٠", "Arabic shows its own digits")
     }
 }

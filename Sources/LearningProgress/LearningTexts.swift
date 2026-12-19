@@ -188,8 +188,21 @@ struct LearningTexts {
             return Int(item).map { number($0) } ?? item
         case LearningSkill.storeCount, LearningSkill.coins, LearningSkill.subtraction:
             return skillName(skill)
+        // Android bug fixed on iOS: Android's label left Big · Small · Equal's items as their keys, so the details
+        // showed "numbers" on every screen; they are named as the suggestion names them.
+        case LearningSkill.compare:
+            return compareName(item)
         default:
             return item
+        }
+    }
+
+    /// Big · Small · Equal's levels: amounts, numbers to 10, numbers to 20 (in the language's own digits).
+    func compareName(_ item: String) -> String {
+        switch item {
+        case "objects": return text("compare_objects")
+        case "numbers": return text("compare_numbers", number(10))
+        default: return text("compare_big", number(20))
         }
     }
 
@@ -251,11 +264,7 @@ struct LearningTexts {
             return named
         // Big · Small · Equal's levels 2 (numbers to 10) and 3 (to 20); the limit in the language's own digits.
         case LearningSkill.compare:
-            switch firstItem {
-            case "objects": return text("compare_objects")
-            case "numbers": return text("compare_numbers", number(10))
-            default: return text("compare_big", number(20))
-            }
+            return compareName(firstItem)
         case LearningSkill.readWords:
             return text("magic_lab_topic_words")
         case LearningSkill.readSentences:

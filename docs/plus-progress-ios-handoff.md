@@ -133,6 +133,8 @@ Letter Forms keep "He" and "En" keys of their own.
 ## Android bugs fixed on iOS
 
 - Parent email: a skip while a sign-up is still sending no longer shows its answer later in another card.
+- An area's details: Big · Small · Equal's items showed their keys ("objects", "numbers", "big") in every
+  language (Android LearningTexts.label has no COMPARE case); iOS names them as the suggestion does.
 
 ## Hebrew voice
 
