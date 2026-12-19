@@ -26,9 +26,17 @@ final class IntegrationTests: XCTestCase {
 
     func testInfoPlistFollowsTheAndroidManifest() throws {
         let info = try rawInfoPlist()
-        // android:label="Triple Shot", the same in every language.
-        XCTAssertEqual(info["CFBundleDisplayName"] as? String, "Triple Shot")
-        XCTAssertEqual(info["CFBundleDisplayName"] as? String, TripleShotApp.label)
+        // Android 69f01a4: android:label="@string/app_name". The Info.plist has the default resources' (Hebrew) name;
+        // each language's home-screen name is in its InfoPlist.strings.
+        XCTAssertEqual(info["CFBundleDisplayName"] as? String, "קולעים ולומדים")
+        XCTAssertEqual(info["CFBundleDisplayName"] as? String, AResources.text(R.string.app_name, language: "he"))
+        for (language, name) in [("he", "קולעים ולומדים"), ("en", "Shoot & Learn")] {
+            let lproj = try XCTUnwrap(Bundle.main.path(forResource: language, ofType: "lproj"), language)
+            let bundle = try XCTUnwrap(Bundle(path: lproj), language)
+            let displayName = bundle.localizedString(forKey: "CFBundleDisplayName", value: nil, table: "InfoPlist")
+            XCTAssertEqual(displayName, name, language)
+            XCTAssertEqual(displayName, AResources.text(R.string.app_name, language: language), language)
+        }
         // res/values (the default resources) is Hebrew, res/values-en English.
         XCTAssertEqual(info["CFBundleDevelopmentRegion"] as? String, "he")
         XCTAssertEqual(info["CFBundleLocalizations"] as? [String], ["he", "en"])
@@ -76,7 +84,7 @@ final class IntegrationTests: XCTestCase {
         XCTAssertTrue(FileManager.default.fileExists(atPath: res.path, isDirectory: &isDirectory))
         XCTAssertTrue(isDirectory.boolValue)
         for path in ["strings/he.json", "strings/en.json", "strings/android.json", "drawable-sizes.json",
-                     "raw/basket_bounce.wav", "raw/basket_catch.wav", "raw/basket_swish.wav",
+                     "raw/basket_bounce.wav", "raw/basket_catch.wav", "raw/basket_net_swish.caf",
                      "assets/question_banks/arithmetic.xml", "assets/question_banks/en/arithmetic.xml"] {
             XCTAssertTrue(FileManager.default.fileExists(atPath: res.appendingPathComponent(path).path), path)
         }
@@ -88,7 +96,7 @@ final class IntegrationTests: XCTestCase {
         XCTAssertNil(Bundle.main.url(forResource: "arithmetic", withExtension: "xml"))
         XCTAssertNil(Bundle.main.url(forResource: "drawable-sizes", withExtension: "json"))
         XCTAssertNil(Bundle.main.url(forResource: "he", withExtension: "json"))
-        XCTAssertNil(Bundle.main.url(forResource: "basket_swish", withExtension: "wav"))
+        XCTAssertNil(Bundle.main.url(forResource: "basket_net_swish", withExtension: "caf"))
         // R.swift is compiled: its ids are the Android names.
         XCTAssertEqual(R.string.app_name, "app_name")
     }

@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="GENERAL_KNOWLEDGE" language="en">
+  <question id="bagrut_bible_001" level="1">
+    <prompt lang="en">What is the first book of the Torah?</prompt>
+    <answer correct="false">Exodus</answer>
+    <answer correct="true">Genesis</answer>
+    <answer correct="false">Leviticus</answer>
+    <answer correct="false">Deuteronomy</answer>
+    <explanation lang="en">The Torah opens with Genesis, followed by Exodus, Leviticus, Numbers and Deuteronomy.</explanation>
+  </question>
+  <question id="bagrut_bible_002" level="1">
+    <prompt lang="en">According to the creation story, on which day did God rest?</prompt>
+    <answer correct="false">The sixth day</answer>
+    <answer correct="false">The first day</answer>
+    <answer correct="true">The seventh day</answer>
+    <answer correct="false">The fourth day</answer>
+    <explanation lang="en">Genesis 2 says God finished the work and rested on the seventh day, then blessed it and made it holy.</explanation>
+  </question>
+  <question id="bagrut_bible_003" level="1">
+    <prompt lang="en">Who built an ark before the Flood?</prompt>
+    <answer correct="false">Abraham</answer>
+    <answer correct="false">Adam</answer>
+    <answer correct="false">Moses</answer>
+    <answer correct="true">Noah</answer>
+    <explanation lang="en">God told Noah to build an ark of gopher wood and bring his family and animals of every kind into it.</explanation>
+  </question>
+  <question id="bagrut_bible_004" level="1">
+    <prompt lang="en">Who killed his brother Abel?</prompt>
+    <answer correct="true">Cain</answer>
+    <answer correct="false">Seth</answer>
+    <answer correct="false">Ham</answer>
+    <answer correct="false">Lot</answer>
+    <explanation lang="en">Cain, the firstborn of Adam and Eve, rose up against his brother Abel in the field and killed him.</explanation>
+  </question>
+  <question id="bagrut_bible_005" level="1">
+    <prompt lang="en">What do the letters of the word Tanakh stand for?</prompt>
+    <answer correct="false">Talmud, Prophets, Writings</answer>
+    <answer correct="false">Torah, Mishnah, Writings</answer>
+    <answer correct="true">Torah, Prophets, Writings</answer>
+    <answer correct="false">Torah, Prophets, Kabbalah</answer>
+    <explanation lang="en">Tanakh is an acronym of its three parts: Torah (Teaching), Nevi'im (Prophets) and Ketuvim (Writings).</explanation>
+  </question>
+  <question id="bagrut_bible_006" level="2">
+    <prompt lang="en">Which book of the Torah comes right after Exodus?</prompt>
+    <answer correct="true">Leviticus</answer>
+    <answer correct="false">Numbers</answer>
+    <answer correct="false">Deuteronomy</answer>
+    <answer correct="false">Genesis</answer>
+    <explanation lang="en">The five books of the Torah run Genesis, Exodus, Leviticus, Numbers, Deuteronomy.</explanation>
+  </question>
+  <question id="bagrut_bible_007" level="2">
+    <prompt lang="en">What did God set in the clouds as the sign of the covenant after the Flood?</prompt>
+    <answer correct="true">A rainbow</answer>
+    <answer correct="false">A new star</answer>
+    <answer correct="false">A lunar eclipse</answer>
+    <answer correct="false">A pillar of fire</answer>
+    <explanation lang="en">God promised Noah there would be no more flood and set the rainbow in the clouds as the sign of the covenant.</explanation>
+  </question>
+  <question id="bagrut_bible_008" level="2">
+    <prompt lang="en">From which city did Abram's family set out before they reached Haran?</prompt>
+    <answer correct="false">Nineveh in Assyria</answer>
+    <answer correct="false">Damascus in Aram</answer>
+    <answer correct="false">Tyre in Phoenicia</answer>
+    <answer correct="true">Ur of the Chaldeans</answer>
+    <explanation lang="en">Terah took Abram, Sarai and Lot from Ur of the Chaldeans toward Canaan, and they settled in Haran (Genesis 11).</explanation>
+  </question>
+  <question id="bagrut_bible_009" level="2">
+    <prompt lang="en">Which two cities were overthrown by fire and brimstone in Abraham's time?</prompt>
+    <answer correct="false">Jericho and Ai</answer>
+    <answer correct="false">Nineveh and Babylon</answer>
+    <answer correct="false">Shechem and Bethel</answer>
+    <answer correct="true">Sodom and Gomorrah</answer>
+    <explanation lang="en">Sodom and Gomorrah were overthrown by fire and brimstone. Lot escaped; his wife looked back and became a pillar of salt.</explanation>
+  </question>
+  <question id="bagrut_bible_010" level="2">
+    <prompt lang="en">Who was Abraham's wife and the mother of Isaac?</prompt>
+    <answer correct="false">Hagar</answer>
+    <answer correct="true">Sarah</answer>
+    <answer correct="false">Rebekah</answer>
+    <answer correct="false">Keturah</answer>
+    <explanation lang="en">Sarah bore Isaac in her old age, as Abraham had been promised. Hagar, her maidservant, was the mother of Ishmael.</explanation>
+  </question>
+  <question id="bagrut_bible_011" level="3">
+    <prompt lang="en">How many books are in the Tanakh by the usual Jewish count?</prompt>
+    <answer correct="false">18</answer>
+    <answer correct="true">24</answer>
+    <answer correct="false">39</answer>
+    <answer correct="false">54</answer>
+    <explanation lang="en">The usual count is 24: 5 in the Torah, 8 in the Prophets and 11 in the Writings. The Twelve count as one book.</explanation>
+  </question>
+  <question id="bagrut_bible_012" level="3">
+    <prompt lang="en">Which of these books belongs to the Writings (Ketuvim)?</prompt>
+    <answer correct="false">Judges</answer>
+    <answer correct="true">Ruth</answer>
+    <answer correct="false">Isaiah</answer>
+    <answer correct="false">Kings</answer>
+    <explanation lang="en">Ruth is one of the Five Scrolls in the Writings. Judges and Kings are Former Prophets; Isaiah is a Latter Prophet.</explanation>
+  </question>
+  <question id="bagrut_bible_013" level="3">
+    <prompt lang="en">According to Genesis 11, why was the city of the tower called Babel?</prompt>
+    <answer correct="true">God confused their language there</answer>
+    <answer correct="false">It was named after its first king</answer>
+    <answer correct="false">Its tower reached up to the sky</answer>
+    <answer correct="false">It was named after a nearby river</answer>
+    <explanation lang="en">'It was called Babel, because there the LORD confused the language of all the earth' (Hebrew balal, Genesis 11).</explanation>
+  </question>
+  <question id="bagrut_bible_014" level="3">
+    <prompt lang="en">Where was Abraham told to go to offer up Isaac?</prompt>
+    <answer correct="true">To the land of Moriah</answer>
+    <answer correct="false">To Mount Sinai</answer>
+    <answer correct="false">To Mount Carmel</answer>
+    <answer correct="false">To Mount Nebo</answer>
+    <explanation lang="en">In the Binding of Isaac, Abraham is told to go to the land of Moriah and offer him on one of the mountains (Genesis 22).</explanation>
+  </question>
+  <question id="bagrut_bible_015" level="3">
+    <prompt lang="en">Which son of Noah saw his father's nakedness when Noah lay drunk?</prompt>
+    <answer correct="false">Shem</answer>
+    <answer correct="false">Japheth</answer>
+    <answer correct="false">Canaan</answer>
+    <answer correct="true">Ham</answer>
+    <explanation lang="en">Ham, the father of Canaan, saw his father's nakedness and told his brothers; Shem and Japheth covered Noah (Genesis 9).</explanation>
+  </question>
+  <question id="bagrut_bible_016" level="4">
+    <prompt lang="en">Which king of Salem brought out bread and wine to meet Abram?</prompt>
+    <answer correct="false">Abimelech</answer>
+    <answer correct="false">Chedorlaomer</answer>
+    <answer correct="true">Melchizedek</answer>
+    <answer correct="false">Amraphel</answer>
+    <explanation lang="en">After Abram defeated the kings, Melchizedek king of Salem brought out bread and wine and blessed him (Genesis 14).</explanation>
+  </question>
+  <question id="bagrut_bible_017" level="4">
+    <prompt lang="en">In the Covenant Between the Pieces, how long was Abram told his offspring would be oppressed?</prompt>
+    <answer correct="false">40 years</answer>
+    <answer correct="true">400 years</answer>
+    <answer correct="false">70 years</answer>
+    <answer correct="false">210 years</answer>
+    <explanation lang="en">Genesis 15: 'Your offspring will be strangers in a land not theirs, and they will be enslaved and oppressed 400 years.'</explanation>
+  </question>
+  <question id="bagrut_bible_018" level="4">
+    <prompt lang="en">According to Genesis 1, what was made on the fourth day?</prompt>
+    <answer correct="false">Plants and trees</answer>
+    <answer correct="false">Fish and birds</answer>
+    <answer correct="true">The sun, moon and stars</answer>
+    <answer correct="false">Land animals and humans</answer>
+    <explanation lang="en">On day four the lights were made 'to divide the day from the night'. Plants came on day three, fish and birds on day five.</explanation>
+  </question>
+  <question id="bagrut_bible_019" level="4">
+    <prompt lang="en">What is a Bible story that explains the origin of a name, custom or place called?</prompt>
+    <answer correct="false">A parable</answer>
+    <answer correct="false">A frame story</answer>
+    <answer correct="true">An etiological story</answer>
+    <answer correct="false">A call narrative</answer>
+    <explanation lang="en">An etiological story explains how a name, custom or landmark came to be, such as the name Babel or Lot's wife's pillar of salt.</explanation>
+  </question>
+  <question id="bagrut_bible_020" level="4">
+    <prompt lang="en">Where was Hagar, Sarah's maidservant, from?</prompt>
+    <answer correct="false">Moab</answer>
+    <answer correct="true">Egypt</answer>
+    <answer correct="false">Aram</answer>
+    <answer correct="false">Philistia</answer>
+    <explanation lang="en">Genesis 16: 'She had an Egyptian maidservant whose name was Hagar.' Hagar bore Abram's son Ishmael.</explanation>
+  </question>
+  <question id="bagrut_bible_021" level="5">
+    <prompt lang="en">From whom did Abraham buy the Cave of Machpelah?</prompt>
+    <answer correct="false">Abimelech king of Gerar</answer>
+    <answer correct="false">Melchizedek king of Salem</answer>
+    <answer correct="true">Ephron the Hittite</answer>
+    <answer correct="false">Laban the Aramean</answer>
+    <explanation lang="en">Abraham bought the Cave of Machpelah from Ephron the Hittite for 400 shekels of silver to bury Sarah (Genesis 23).</explanation>
+  </question>
+  <question id="bagrut_bible_022" level="5">
+    <prompt lang="en">Which of these is one of the four rivers that flow out of Eden?</prompt>
+    <answer correct="false">The Jordan</answer>
+    <answer correct="false">The Kishon</answer>
+    <answer correct="false">The Yarmouk</answer>
+    <answer correct="true">The Pishon</answer>
+    <explanation lang="en">In Genesis 2 a river flows out of Eden and divides into four: the Pishon, Gihon, Tigris (Hiddekel) and Euphrates.</explanation>
+  </question>
+  <question id="bagrut_bible_023" level="5">
+    <prompt lang="en">How old was Abraham when Isaac was born?</prompt>
+    <answer correct="true">100</answer>
+    <answer correct="false">75</answer>
+    <answer correct="false">86</answer>
+    <answer correct="false">120</answer>
+    <explanation lang="en">'Abraham was a hundred years old when his son Isaac was born' (Genesis 21). He was 86 when Ishmael was born.</explanation>
+  </question>
+  <question id="bagrut_bible_024" level="5">
+    <prompt lang="en">In literary analysis of a Bible story, what is a 'leading word' (Leitwort)?</prompt>
+    <answer correct="false">The first word of the story</answer>
+    <answer correct="false">A word that appears in the book's name</answer>
+    <answer correct="false">A rare word that appears only once</answer>
+    <answer correct="true">A repeated word that points to a theme</answer>
+    <explanation lang="en">A leading word (Martin Buber's Leitwort) recurs several times in a story and points the reader to its central idea.</explanation>
+  </question>
+  <question id="bagrut_bible_025" level="5">
+    <prompt lang="en">In the usual printed order, which book closes the Tanakh?</prompt>
+    <answer correct="true">Chronicles</answer>
+    <answer correct="false">Malachi</answer>
+    <answer correct="false">Nehemiah</answer>
+    <answer correct="false">Esther</answer>
+    <explanation lang="en">In the usual printed order the Writings end with Ezra-Nehemiah and then Chronicles, which closes the Tanakh.</explanation>
+  </question>
+  <question id="bagrut_bible_026" level="1">
+    <prompt lang="en">Who were the twin sons of Isaac and Rebekah?</prompt>
+    <answer correct="false">Cain and Abel</answer>
+    <answer correct="false">Isaac and Ishmael</answer>
+    <answer correct="true">Jacob and Esau</answer>
+    <answer correct="false">Ephraim and Manasseh</answer>
+    <explanation lang="en">Rebekah bore twins: Esau came out first, and Jacob followed holding on to his brother's heel.</explanation>
+  </question>
+  <question id="bagrut_bible_027" level="1">
+    <prompt lang="en">What gift from Jacob made Joseph's brothers jealous?</prompt>
+    <answer correct="true">A coat of many colors</answer>
+    <answer correct="false">A gold ring</answer>
+    <answer correct="false">An ornate sword</answer>
+    <answer correct="false">A white horse</answer>
+    <explanation lang="en">Jacob loved Joseph most of all his sons and made him a coat of many colors, and his brothers hated him (Genesis 37).</explanation>
+  </question>
+  <question id="bagrut_bible_028" level="1">
+    <prompt lang="en">How many sons did Jacob have?</prompt>
+    <answer correct="false">7</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">13</answer>
+    <answer correct="true">12</answer>
+    <explanation lang="en">Jacob had 12 sons by four women, the ancestors of the tribes of Israel. He also had a daughter, Dinah.</explanation>
+  </question>
+  <question id="bagrut_bible_029" level="1">
+    <prompt lang="en">To which country was Joseph taken after his brothers sold him?</prompt>
+    <answer correct="false">Babylon</answer>
+    <answer correct="true">Egypt</answer>
+    <answer correct="false">Assyria</answer>
+    <answer correct="false">Moab</answer>
+    <explanation lang="en">The brothers sold Joseph to Ishmaelite traders, who took him down to Egypt and sold him to Potiphar.</explanation>
+  </question>
+  <question id="bagrut_bible_030" level="1">
+    <prompt lang="en">What did Esau sell to Jacob for a bowl of lentil stew?</prompt>
+    <answer correct="false">His sword</answer>
+    <answer correct="true">His birthright</answer>
+    <answer correct="false">His field</answer>
+    <answer correct="false">His blessing</answer>
+    <explanation lang="en">Esau came in tired from the field and sold Jacob his birthright for bread and lentil stew: 'Esau despised his birthright.'</explanation>
+  </question>
+  <question id="bagrut_bible_031" level="2">
+    <prompt lang="en">What did Jacob see in his dream at Bethel?</prompt>
+    <answer correct="false">A burning bush</answer>
+    <answer correct="false">Seven fat cows</answer>
+    <answer correct="true">A ladder with angels</answer>
+    <answer correct="false">A vine with three branches</answer>
+    <explanation lang="en">Jacob dreamed of a ladder set on the earth reaching to heaven, with angels going up and down it. He named the place Bethel.</explanation>
+  </question>
+  <question id="bagrut_bible_032" level="2">
+    <prompt lang="en">Which of Laban's daughters did Jacob love and work for?</prompt>
+    <answer correct="false">Leah</answer>
+    <answer correct="true">Rachel</answer>
+    <answer correct="false">Dinah</answer>
+    <answer correct="false">Zilpah</answer>
+    <explanation lang="en">Jacob served seven years for Rachel, but Laban gave him Leah, so Jacob served another seven years for Rachel.</explanation>
+  </question>
+  <question id="bagrut_bible_033" level="2">
+    <prompt lang="en">What new name was Jacob given after he wrestled with the man at the Jabbok?</prompt>
+    <answer correct="false">Abraham</answer>
+    <answer correct="true">Israel</answer>
+    <answer correct="false">Judah</answer>
+    <answer correct="false">Edom</answer>
+    <explanation lang="en">'Your name shall no longer be Jacob but Israel, for you have striven with God and with men and prevailed' (Genesis 32).</explanation>
+  </question>
+  <question id="bagrut_bible_034" level="2">
+    <prompt lang="en">According to Joseph, what did Pharaoh's dream of seven fat and seven lean cows mean?</prompt>
+    <answer correct="false">Seven years of war</answer>
+    <answer correct="false">Seven kings in a row</answer>
+    <answer correct="false">Seven plagues on Egypt</answer>
+    <answer correct="true">Plenty followed by famine</answer>
+    <explanation lang="en">Joseph explained that seven years of great plenty would be followed by seven years of famine, and advised storing grain.</explanation>
+  </question>
+  <question id="bagrut_bible_035" level="2">
+    <prompt lang="en">Which brother proposed selling Joseph to the Ishmaelites instead of killing him?</prompt>
+    <answer correct="false">Reuben</answer>
+    <answer correct="false">Simeon</answer>
+    <answer correct="true">Judah</answer>
+    <answer correct="false">Levi</answer>
+    <explanation lang="en">Judah said, 'What profit is it if we kill our brother?' and proposed selling him. Reuben had urged them to throw him in a pit.</explanation>
+  </question>
+  <question id="bagrut_bible_036" level="3">
+    <prompt lang="en">How did Jacob get blind Isaac to bless him instead of Esau?</prompt>
+    <answer correct="false">He came at night and kept silent</answer>
+    <answer correct="false">He sent a servant in his place</answer>
+    <answer correct="true">He wore Esau's clothes and goatskins</answer>
+    <answer correct="false">He covered his face with a veil</answer>
+    <explanation lang="en">On Rebekah's advice Jacob wore Esau's clothes and put goatskins on his hands and neck, since Esau was a hairy man.</explanation>
+  </question>
+  <question id="bagrut_bible_037" level="3">
+    <prompt lang="en">In which region of Egypt did Jacob and his sons settle?</prompt>
+    <answer correct="false">The city of Memphis</answer>
+    <answer correct="true">The land of Goshen</answer>
+    <answer correct="false">The Sinai desert</answer>
+    <answer correct="false">The land of Cush</answer>
+    <explanation lang="en">Joseph asked Pharaoh to let his family settle in Goshen, good grazing land for their flocks (Genesis 46-47).</explanation>
+  </question>
+  <question id="bagrut_bible_038" level="3">
+    <prompt lang="en">Who was Joseph's younger brother, Rachel's second son?</prompt>
+    <answer correct="true">Benjamin</answer>
+    <answer correct="false">Reuben</answer>
+    <answer correct="false">Dan</answer>
+    <answer correct="false">Asher</answer>
+    <explanation lang="en">Rachel bore Joseph and Benjamin, and died giving birth to Benjamin on the way to Bethlehem (Genesis 35).</explanation>
+  </question>
+  <question id="bagrut_bible_039" level="3">
+    <prompt lang="en">What did Joseph hide in Benjamin's sack to test his brothers?</prompt>
+    <answer correct="true">His silver goblet</answer>
+    <answer correct="false">His signet ring</answer>
+    <answer correct="false">An Egyptian dagger</answer>
+    <answer correct="false">The coat of many colors</answer>
+    <explanation lang="en">Joseph had his silver goblet put in Benjamin's sack, then accused the brothers of theft to test them (Genesis 44).</explanation>
+  </question>
+  <question id="bagrut_bible_040" level="3">
+    <prompt lang="en">In whose house did Joseph serve as a slave in Egypt?</prompt>
+    <answer correct="false">The chief butler's</answer>
+    <answer correct="true">Potiphar's</answer>
+    <answer correct="false">Poti-phera's</answer>
+    <answer correct="false">The chief baker's</answer>
+    <explanation lang="en">Joseph was sold to Potiphar, Pharaoh's officer and captain of the guard. Potiphar's wife falsely accused him, and he was jailed.</explanation>
+  </question>
+  <question id="bagrut_bible_041" level="4">
+    <prompt lang="en">What did Jacob name the place where he wrestled, saying 'I have seen God face to face'?</prompt>
+    <answer correct="true">Peniel</answer>
+    <answer correct="false">Bethel</answer>
+    <answer correct="false">Mahanaim</answer>
+    <answer correct="false">Succoth</answer>
+    <explanation lang="en">Jacob named it Peniel, 'for I have seen God face to face.' Bethel, Mahanaim and Succoth were named in other episodes.</explanation>
+  </question>
+  <question id="bagrut_bible_042" level="4">
+    <prompt lang="en">Who were Joseph's two sons?</prompt>
+    <answer correct="false">Perez and Zerah</answer>
+    <answer correct="false">Er and Onan</answer>
+    <answer correct="false">Gershom and Eliezer</answer>
+    <answer correct="true">Manasseh and Ephraim</answer>
+    <explanation lang="en">Asenath bore Joseph Manasseh and Ephraim in Egypt. Jacob crossed his hands when blessing them, putting Ephraim first.</explanation>
+  </question>
+  <question id="bagrut_bible_043" level="4">
+    <prompt lang="en">What did Joseph's reading of the chief baker's dream foretell?</prompt>
+    <answer correct="false">He would get his post back</answer>
+    <answer correct="false">He would be freed and sent home</answer>
+    <answer correct="false">He would become Pharaoh's adviser</answer>
+    <answer correct="true">He would be hanged</answer>
+    <explanation lang="en">Joseph said the butler would be restored in three days and the baker hanged, as happened on Pharaoh's birthday (Genesis 40).</explanation>
+  </question>
+  <question id="bagrut_bible_044" level="4">
+    <prompt lang="en">Whose plea moved Joseph to reveal himself to his brothers?</prompt>
+    <answer correct="true">Judah's</answer>
+    <answer correct="false">Reuben's</answer>
+    <answer correct="false">Simeon's</answer>
+    <answer correct="false">Levi's</answer>
+    <explanation lang="en">Judah approached Joseph and offered to stay as a slave instead of Benjamin. Joseph could no longer hold back: 'I am Joseph.'</explanation>
+  </question>
+  <question id="bagrut_bible_045" level="4">
+    <prompt lang="en">Which brother did Joseph keep bound in Egypt until the others brought Benjamin?</prompt>
+    <answer correct="false">Reuben</answer>
+    <answer correct="false">Judah</answer>
+    <answer correct="false">Levi</answer>
+    <answer correct="true">Simeon</answer>
+    <explanation lang="en">Joseph took Simeon and bound him before their eyes, and sent the others home to bring Benjamin (Genesis 42).</explanation>
+  </question>
+  <question id="bagrut_bible_046" level="5">
+    <prompt lang="en">What Egyptian name did Pharaoh give Joseph?</prompt>
+    <answer correct="false">Potiphar</answer>
+    <answer correct="true">Zaphenath-paneah</answer>
+    <answer correct="false">Poti-phera</answer>
+    <answer correct="false">Shishak</answer>
+    <explanation lang="en">Pharaoh named Joseph Zaphenath-paneah and gave him Asenath, daughter of Poti-phera priest of On, as his wife (Genesis 41).</explanation>
+  </question>
+  <question id="bagrut_bible_047" level="5">
+    <prompt lang="en">How old was Joseph when he stood before Pharaoh?</prompt>
+    <answer correct="false">17</answer>
+    <answer correct="false">20</answer>
+    <answer correct="true">30</answer>
+    <answer correct="false">40</answer>
+    <explanation lang="en">'Joseph was thirty years old when he stood before Pharaoh' (Genesis 41). He was 17 when his brothers sold him.</explanation>
+  </question>
+  <question id="bagrut_bible_048" level="5">
+    <prompt lang="en">In Genesis 38, who was Tamar to Judah?</prompt>
+    <answer correct="false">His sister</answer>
+    <answer correct="false">His daughter</answer>
+    <answer correct="false">His wife</answer>
+    <answer correct="true">His daughter-in-law</answer>
+    <explanation lang="en">Tamar was Judah's daughter-in-law, the widow of his son Er. She bore Judah the twins Perez and Zerah.</explanation>
+  </question>
+  <question id="bagrut_bible_049" level="5">
+    <prompt lang="en">Which literary 'type-scene' links the stories of Rebekah, Rachel and Zipporah?</prompt>
+    <answer correct="false">A dream at night</answer>
+    <answer correct="false">A struggle at night</answer>
+    <answer correct="true">A meeting at a well</answer>
+    <answer correct="false">A blessing before death</answer>
+    <explanation lang="en">The betrothal at a well recurs: Abraham's servant meets Rebekah, Jacob meets Rachel, and Moses meets Zipporah.</explanation>
+  </question>
+  <question id="bagrut_bible_050" level="5">
+    <prompt lang="en">What did Rachel steal from her father Laban when she fled with Jacob?</prompt>
+    <answer correct="true">His household idols</answer>
+    <answer correct="false">His signet ring</answer>
+    <answer correct="false">His silver goblet</answer>
+    <answer correct="false">His shepherd's staff</answer>
+    <explanation lang="en">Rachel stole her father's household idols (teraphim) and hid them in the camel's saddle; Laban searched but did not find them.</explanation>
+  </question>
+  <question id="bagrut_bible_051" level="1">
+    <prompt lang="en">Who led the Israelites out of Egypt?</prompt>
+    <answer correct="false">Joshua</answer>
+    <answer correct="false">Aaron</answer>
+    <answer correct="false">Joseph</answer>
+    <answer correct="true">Moses</answer>
+    <explanation lang="en">Moses led the Israelites out of Egypt with his brother Aaron at his side. After Moses died, Joshua led them.</explanation>
+  </question>
+  <question id="bagrut_bible_052" level="1">
+    <prompt lang="en">How many plagues struck Egypt according to the Book of Exodus?</prompt>
+    <answer correct="false">7</answer>
+    <answer correct="true">10</answer>
+    <answer correct="false">12</answer>
+    <answer correct="false">40</answer>
+    <explanation lang="en">Ten plagues struck Egypt, from blood to the death of the firstborn; only after the last did Pharaoh let the people go.</explanation>
+  </question>
+  <question id="bagrut_bible_053" level="1">
+    <prompt lang="en">On which mountain were the Ten Commandments given?</prompt>
+    <answer correct="false">Mount Carmel</answer>
+    <answer correct="true">Mount Sinai</answer>
+    <answer correct="false">Mount Moriah</answer>
+    <answer correct="false">Mount Hermon</answer>
+    <explanation lang="en">The Israelites camped at Mount Sinai and heard the Ten Commandments there; Moses went up and received the tablets.</explanation>
+  </question>
+  <question id="bagrut_bible_054" level="1">
+    <prompt lang="en">Where was Moses hidden as a baby?</prompt>
+    <answer correct="true">In a basket in the Nile reeds</answer>
+    <answer correct="false">In a cave in the desert</answer>
+    <answer correct="false">In a tent in Midian</answer>
+    <answer correct="false">In a well in Goshen</answer>
+    <explanation lang="en">Moses' mother put him in a papyrus basket among the reeds by the Nile; Pharaoh's daughter found him and adopted him.</explanation>
+  </question>
+  <question id="bagrut_bible_055" level="1">
+    <prompt lang="en">What was the last of the ten plagues?</prompt>
+    <answer correct="true">Death of the firstborn</answer>
+    <answer correct="false">A plague of frogs</answer>
+    <answer correct="false">Three days of darkness</answer>
+    <answer correct="false">A swarm of locusts</answer>
+    <explanation lang="en">The tenth plague was the death of the firstborn. Darkness was the ninth plague, and locusts the eighth.</explanation>
+  </question>
+  <question id="bagrut_bible_056" level="2">
+    <prompt lang="en">What was the first of the ten plagues?</prompt>
+    <answer correct="false">Frogs</answer>
+    <answer correct="false">Hail</answer>
+    <answer correct="false">Lice</answer>
+    <answer correct="true">Blood</answer>
+    <explanation lang="en">In the first plague the waters of the Nile turned to blood and the fish died. Frogs came next.</explanation>
+  </question>
+  <question id="bagrut_bible_057" level="2">
+    <prompt lang="en">What bread-like food did the Israelites eat in the desert for forty years?</prompt>
+    <answer correct="false">Quail</answer>
+    <answer correct="false">Lentils</answer>
+    <answer correct="false">Matzah</answer>
+    <answer correct="true">Manna</answer>
+    <explanation lang="en">Manna appeared each morning with the dew, and the Israelites ate it for forty years until they reached Canaan (Exodus 16).</explanation>
+  </question>
+  <question id="bagrut_bible_058" level="2">
+    <prompt lang="en">Who was Moses' brother, who spoke for him before Pharaoh?</prompt>
+    <answer correct="false">Joshua</answer>
+    <answer correct="false">Caleb</answer>
+    <answer correct="true">Aaron</answer>
+    <answer correct="false">Hur</answer>
+    <explanation lang="en">Moses said he was 'slow of speech', so his brother Aaron was appointed to speak for him. Aaron became the first high priest.</explanation>
+  </question>
+  <question id="bagrut_bible_059" level="2">
+    <prompt lang="en">What did the Israelites make while Moses was up on the mountain?</prompt>
+    <answer correct="false">A bronze serpent</answer>
+    <answer correct="false">A golden menorah</answer>
+    <answer correct="false">A stone altar</answer>
+    <answer correct="true">A golden calf</answer>
+    <explanation lang="en">The people thought Moses was delayed, and Aaron made a golden calf. Moses came down, saw it and broke the tablets (Exodus 32).</explanation>
+  </question>
+  <question id="bagrut_bible_060" level="2">
+    <prompt lang="en">Which sea parted so the Israelites could cross it?</prompt>
+    <answer correct="false">The Dead Sea</answer>
+    <answer correct="false">The Mediterranean</answer>
+    <answer correct="false">The Sea of Galilee</answer>
+    <answer correct="true">The Red Sea (Yam Suf)</answer>
+    <explanation lang="en">The Israelites crossed Yam Suf on dry ground, and the waters returned over Pharaoh's chariots. Then they sang the Song of the Sea.</explanation>
+  </question>
+  <question id="bagrut_bible_061" level="3">
+    <prompt lang="en">From what did God first speak to Moses at Mount Horeb?</prompt>
+    <answer correct="false">A pillar of cloud</answer>
+    <answer correct="true">A burning bush</answer>
+    <answer correct="false">A whirlwind</answer>
+    <answer correct="false">A still, small voice</answer>
+    <explanation lang="en">Tending Jethro's flock, Moses saw a bush burning yet not consumed, and there he was called to his mission (Exodus 3).</explanation>
+  </question>
+  <question id="bagrut_bible_062" level="3">
+    <prompt lang="en">Who was Moses' father-in-law, the priest of Midian?</prompt>
+    <answer correct="false">Laban</answer>
+    <answer correct="true">Jethro</answer>
+    <answer correct="false">Balaam</answer>
+    <answer correct="false">Balak</answer>
+    <explanation lang="en">Moses fled to Midian, married Jethro's daughter Zipporah and tended his flock. Jethro later advised him to appoint judges.</explanation>
+  </question>
+  <question id="bagrut_bible_063" level="3">
+    <prompt lang="en">What did the Israelites put on their doorposts on the night of the last plague?</prompt>
+    <answer correct="false">Olive oil</answer>
+    <answer correct="false">Water</answer>
+    <answer correct="true">Lamb's blood</answer>
+    <answer correct="false">Wine</answer>
+    <explanation lang="en">Each household slaughtered a lamb and put its blood on the doorposts and lintel, so the destroyer would pass over (Exodus 12).</explanation>
+  </question>
+  <question id="bagrut_bible_064" level="3">
+    <prompt lang="en">Who held up Moses' hands during the battle against Amalek?</prompt>
+    <answer correct="false">Joshua and Caleb</answer>
+    <answer correct="true">Aaron and Hur</answer>
+    <answer correct="false">Nadab and Abihu</answer>
+    <answer correct="false">Eleazar and Ithamar</answer>
+    <explanation lang="en">When Moses raised his hands Israel prevailed. Aaron and Hur held up his hands until sunset as Joshua defeated Amalek (Exodus 17).</explanation>
+  </question>
+  <question id="bagrut_bible_065" level="3">
+    <prompt lang="en">In which book of the Torah does 'Hear, O Israel: the LORD is our God, the LORD is one' appear?</prompt>
+    <answer correct="false">Exodus</answer>
+    <answer correct="false">Leviticus</answer>
+    <answer correct="true">Deuteronomy</answer>
+    <answer correct="false">Numbers</answer>
+    <explanation lang="en">'Hear, O Israel' (the Shema) appears in Deuteronomy 6, in Moses' speeches to the people before they enter the land.</explanation>
+  </question>
+  <question id="bagrut_bible_066" level="4">
+    <prompt lang="en">At which plague did Pharaoh's magicians fail and say 'This is the finger of God'?</prompt>
+    <answer correct="false">Blood</answer>
+    <answer correct="false">Frogs</answer>
+    <answer correct="true">Lice</answer>
+    <answer correct="false">Boils</answer>
+    <explanation lang="en">The magicians copied blood and frogs but failed with lice, and told Pharaoh: 'This is the finger of God' (Exodus 8).</explanation>
+  </question>
+  <question id="bagrut_bible_067" level="4">
+    <prompt lang="en">Which two of the twelve spies spoke well of the land?</prompt>
+    <answer correct="false">Aaron and Hur</answer>
+    <answer correct="false">Nadab and Abihu</answer>
+    <answer correct="false">Eldad and Medad</answer>
+    <answer correct="true">Joshua and Caleb</answer>
+    <explanation lang="en">Ten spies gave a bad report of the land. Only Joshua son of Nun and Caleb son of Jephunneh said it could be taken (Numbers 13-14).</explanation>
+  </question>
+  <question id="bagrut_bible_068" level="4">
+    <prompt lang="en">From which mountain did Moses see the Promised Land before he died?</prompt>
+    <answer correct="false">Mount Sinai</answer>
+    <answer correct="false">Mount Hor</answer>
+    <answer correct="true">Mount Nebo</answer>
+    <answer correct="false">Mount Gerizim</answer>
+    <explanation lang="en">Moses went up from the plains of Moab to Mount Nebo and was shown the whole land; he died there in Moab (Deuteronomy 34).</explanation>
+  </question>
+  <question id="bagrut_bible_069" level="4">
+    <prompt lang="en">Which of these is one of the seven species listed in Deuteronomy?</prompt>
+    <answer correct="false">Apple</answer>
+    <answer correct="true">Pomegranate</answer>
+    <answer correct="false">Almond</answer>
+    <answer correct="false">Citron</answer>
+    <explanation lang="en">'A land of wheat and barley, vines, figs and pomegranates, a land of olive oil and honey' (Deuteronomy 8): the seven species.</explanation>
+  </question>
+  <question id="bagrut_bible_070" level="4">
+    <prompt lang="en">According to the law of the king in Deuteronomy 17, what must the king write for himself?</prompt>
+    <answer correct="false">A record of his wars</answer>
+    <answer correct="false">A law code of his own</answer>
+    <answer correct="true">A copy of the Torah</answer>
+    <answer correct="false">A victory song</answer>
+    <explanation lang="en">The king must write 'a copy of this Torah' and read it all his life. He must not multiply horses, wives, silver or gold.</explanation>
+  </question>
+  <question id="bagrut_bible_071" level="5">
+    <prompt lang="en">What answer did Moses get at the bush when he asked for God's name?</prompt>
+    <answer correct="false">El Shaddai</answer>
+    <answer correct="false">The LORD of Hosts</answer>
+    <answer correct="true">Ehyeh asher ehyeh</answer>
+    <answer correct="false">El Elyon</answer>
+    <explanation lang="en">Moses was answered: 'Ehyeh asher ehyeh' ('I am who I am') and 'say: Ehyeh has sent me to you' (Exodus 3).</explanation>
+  </question>
+  <question id="bagrut_bible_072" level="5">
+    <prompt lang="en">Who were the Hebrew midwives who defied Pharaoh?</prompt>
+    <answer correct="true">Shiphrah and Puah</answer>
+    <answer correct="false">Miriam and Jochebed</answer>
+    <answer correct="false">Bilhah and Zilpah</answer>
+    <answer correct="false">Adah and Zillah</answer>
+    <explanation lang="en">Pharaoh ordered Shiphrah and Puah to kill every newborn boy, but they feared God and let the children live (Exodus 1).</explanation>
+  </question>
+  <question id="bagrut_bible_073" level="5">
+    <prompt lang="en">Who was the chief craftsman who made the Tabernacle and its vessels?</prompt>
+    <answer correct="true">Bezalel son of Uri</answer>
+    <answer correct="false">Hiram of Tyre</answer>
+    <answer correct="false">Eleazar the priest</answer>
+    <answer correct="false">Korah son of Izhar</answer>
+    <explanation lang="en">Bezalel son of Uri, of the tribe of Judah, was filled with skill to make the Tabernacle, with Oholiab beside him (Exodus 31, 35).</explanation>
+  </question>
+  <question id="bagrut_bible_074" level="5">
+    <prompt lang="en">Whose daughters won the right to inherit their father's land, as he had no sons?</prompt>
+    <answer correct="true">Zelophehad's</answer>
+    <answer correct="false">Jethro's</answer>
+    <answer correct="false">Lot's</answer>
+    <answer correct="false">Laban's</answer>
+    <explanation lang="en">Zelophehad's daughters argued their father's name should not be lost; it was ruled that a daughter inherits if there is no son (Numbers 27).</explanation>
+  </question>
+  <question id="bagrut_bible_075" level="5">
+    <prompt lang="en">On which two mountains were the blessing and the curse to be pronounced?</prompt>
+    <answer correct="true">Gerizim and Ebal</answer>
+    <answer correct="false">Tabor and Gilboa</answer>
+    <answer correct="false">Carmel and Hermon</answer>
+    <answer correct="false">Nebo and Hor</answer>
+    <explanation lang="en">Deuteronomy 11 and 27 command placing the blessing on Mount Gerizim and the curse on Mount Ebal, near Shechem.</explanation>
+  </question>
+  <question id="bagrut_bible_076" level="1">
+    <prompt lang="en">Who led the Israelites into Canaan after Moses died?</prompt>
+    <answer correct="true">Joshua</answer>
+    <answer correct="false">Aaron</answer>
+    <answer correct="false">Caleb</answer>
+    <answer correct="false">Gideon</answer>
+    <explanation lang="en">Joshua son of Nun, Moses' assistant, led the people across the Jordan and in the conquest of the land (Book of Joshua).</explanation>
+  </question>
+  <question id="bagrut_bible_077" level="1">
+    <prompt lang="en">Whose walls fell after the Israelites circled the city and blew shofars?</prompt>
+    <answer correct="false">Ai's</answer>
+    <answer correct="false">Hebron's</answer>
+    <answer correct="true">Jericho's</answer>
+    <answer correct="false">Shechem's</answer>
+    <explanation lang="en">They circled Jericho for seven days, seven times on the seventh. The priests blew shofars, the people shouted and the wall fell.</explanation>
+  </question>
+  <question id="bagrut_bible_078" level="1">
+    <prompt lang="en">What was the secret of Samson's great strength?</prompt>
+    <answer correct="false">His iron sword</answer>
+    <answer correct="false">His special armor</answer>
+    <answer correct="true">His uncut hair</answer>
+    <answer correct="false">His father's blessing</answer>
+    <explanation lang="en">Samson was a Nazirite from birth and no razor touched his head. When his hair was shaved, his strength left him (Judges 16).</explanation>
+  </question>
+  <question id="bagrut_bible_079" level="1">
+    <prompt lang="en">Who revealed the secret of Samson's strength to the Philistines?</prompt>
+    <answer correct="true">Delilah</answer>
+    <answer correct="false">Deborah</answer>
+    <answer correct="false">Jael</answer>
+    <answer correct="false">Jezebel</answer>
+    <explanation lang="en">Delilah coaxed Samson into revealing the secret of his strength and handed him to the Philistine lords for silver (Judges 16).</explanation>
+  </question>
+  <question id="bagrut_bible_080" level="1">
+    <prompt lang="en">Which prophetess and judge led Israel in the war against Sisera?</prompt>
+    <answer correct="true">Deborah</answer>
+    <answer correct="false">Miriam</answer>
+    <answer correct="false">Hannah</answer>
+    <answer correct="false">Ruth</answer>
+    <explanation lang="en">Deborah the prophetess judged Israel under a palm tree and sent Barak son of Abinoam to fight Sisera, Jabin's commander (Judges 4).</explanation>
+  </question>
+  <question id="bagrut_bible_081" level="2">
+    <prompt lang="en">Who hid the two spies in Jericho?</prompt>
+    <answer correct="false">Deborah</answer>
+    <answer correct="true">Rahab</answer>
+    <answer correct="false">Jael</answer>
+    <answer correct="false">Ruth</answer>
+    <explanation lang="en">Rahab hid the spies on her roof and let them down by a rope; in return she and her family were spared when the city fell (Joshua 2, 6).</explanation>
+  </question>
+  <question id="bagrut_bible_082" level="2">
+    <prompt lang="en">What did Jael use to kill Sisera?</prompt>
+    <answer correct="false">A sword</answer>
+    <answer correct="true">A tent peg</answer>
+    <answer correct="false">A millstone</answer>
+    <answer correct="false">A spear</answer>
+    <explanation lang="en">Sisera fled to the tent of Jael, wife of Heber the Kenite. She gave him milk and, as he slept, drove a tent peg into his temple (Judges 4).</explanation>
+  </question>
+  <question id="bagrut_bible_083" level="2">
+    <prompt lang="en">With how many men did Gideon go against Midian after the water test?</prompt>
+    <answer correct="true">300</answer>
+    <answer correct="false">3,000</answer>
+    <answer correct="false">10,000</answer>
+    <answer correct="false">32,000</answer>
+    <explanation lang="en">Of 32,000 men, 10,000 remained, and Gideon kept the 300 who lapped water from their hands. With them he defeated Midian (Judges 7).</explanation>
+  </question>
+  <question id="bagrut_bible_084" level="2">
+    <prompt lang="en">What did Samson find in the carcass of the lion he had killed?</prompt>
+    <answer correct="false">Gold coins</answer>
+    <answer correct="false">A rusty sword</answer>
+    <answer correct="false">An old scroll</answer>
+    <answer correct="true">Bees and honey</answer>
+    <explanation lang="en">Samson found bees and honey in the lion's carcass, the source of his riddle: 'Out of the eater came food, out of the strong came sweetness.'</explanation>
+  </question>
+  <question id="bagrut_bible_085" level="2">
+    <prompt lang="en">With what did Samson strike down a thousand Philistines?</prompt>
+    <answer correct="true">A donkey's jawbone</answer>
+    <answer correct="false">An ox goad</answer>
+    <answer correct="false">A tent peg</answer>
+    <answer correct="false">A millstone</answer>
+    <explanation lang="en">Samson found a fresh donkey's jawbone and struck down a thousand men (Judges 15). Shamgar had killed 600 with an ox goad.</explanation>
+  </question>
+  <question id="bagrut_bible_086" level="3">
+    <prompt lang="en">What happened when the priests carrying the Ark stepped into the Jordan?</prompt>
+    <answer correct="false">A great storm broke out</answer>
+    <answer correct="true">The river stopped flowing</answer>
+    <answer correct="false">The Ark was swept away</answer>
+    <answer correct="false">A stone bridge appeared</answer>
+    <explanation lang="en">When the priests' feet touched the water, the Jordan stood still 'in one heap' and the people crossed on dry ground (Joshua 3).</explanation>
+  </question>
+  <question id="bagrut_bible_087" level="3">
+    <prompt lang="en">Whose sin caused Israel's defeat in the first battle for Ai?</prompt>
+    <answer correct="false">Korah's</answer>
+    <answer correct="true">Achan's</answer>
+    <answer correct="false">Balaam's</answer>
+    <answer correct="false">Gehazi's</answer>
+    <explanation lang="en">Achan son of Carmi took from the devoted spoil of Jericho and hid it in his tent; because of this Israel was beaten at Ai (Joshua 7).</explanation>
+  </question>
+  <question id="bagrut_bible_088" level="3">
+    <prompt lang="en">What sign did Gideon ask for with a fleece of wool?</prompt>
+    <answer correct="false">That it burn yet not be consumed</answer>
+    <answer correct="false">That it float on the river</answer>
+    <answer correct="false">That it turn red overnight</answer>
+    <answer correct="true">That only it be wet with dew</answer>
+    <explanation lang="en">Gideon asked for dew on the fleece alone with dry ground around, then the reverse the next night. Both signs came true (Judges 6).</explanation>
+  </question>
+  <question id="bagrut_bible_089" level="3">
+    <prompt lang="en">How did Samson die?</prompt>
+    <answer correct="false">Killed by a sword in battle</answer>
+    <answer correct="false">Drowned at sea</answer>
+    <answer correct="false">Of old age at home in Zorah</answer>
+    <answer correct="true">Pulling down Dagon's temple</answer>
+    <explanation lang="en">Blind Samson braced against two pillars of Dagon's temple in Gaza, said 'Let me die with the Philistines' and brought it down (Judges 16).</explanation>
+  </question>
+  <question id="bagrut_bible_090" level="3">
+    <prompt lang="en">What repeating pattern shapes the stories in the Book of Judges?</prompt>
+    <answer correct="false">Wars of the tribes against Egypt</answer>
+    <answer correct="true">Sin, oppression, outcry, a savior</answer>
+    <answer correct="false">A king, a prophet, then a priest</answer>
+    <answer correct="false">Exile and return to the land</answer>
+    <explanation lang="en">Judges repeats a cycle: the people sin, an enemy oppresses them, they cry out, a judge saves them, and the land has rest.</explanation>
+  </question>
+  <question id="bagrut_bible_091" level="4">
+    <prompt lang="en">Where did Joshua tell the sun to stand still?</prompt>
+    <answer correct="false">Over Jericho</answer>
+    <answer correct="false">Over Shiloh</answer>
+    <answer correct="false">Over Mount Ebal</answer>
+    <answer correct="true">Over Gibeon</answer>
+    <explanation lang="en">In the battle for Gibeon Joshua said: 'Sun, stand still over Gibeon, and moon, in the Valley of Aijalon' (Joshua 10).</explanation>
+  </question>
+  <question id="bagrut_bible_092" level="4">
+    <prompt lang="en">How did the Gibeonites deceive Joshua?</prompt>
+    <answer correct="false">They bribed the elders with gold</answer>
+    <answer correct="false">They claimed to be an Israelite tribe</answer>
+    <answer correct="false">They hid in caves until peace came</answer>
+    <answer correct="true">They posed as envoys from far away</answer>
+    <explanation lang="en">The Gibeonites came in worn clothes with dry, moldy bread as if from a far country, and so won a treaty with Israel (Joshua 9).</explanation>
+  </question>
+  <question id="bagrut_bible_093" level="4">
+    <prompt lang="en">Which left-handed judge killed Eglon king of Moab?</prompt>
+    <answer correct="false">Othniel</answer>
+    <answer correct="false">Shamgar</answer>
+    <answer correct="true">Ehud</answer>
+    <answer correct="false">Tola</answer>
+    <explanation lang="en">Ehud son of Gera, a left-handed man, hid a sword on his right thigh, went in to Eglon king of Moab and stabbed him (Judges 3).</explanation>
+  </question>
+  <question id="bagrut_bible_094" level="4">
+    <prompt lang="en">Which word did the Gileadites use to test the Ephraimites at the Jordan fords?</prompt>
+    <answer correct="false">Shalom</answer>
+    <answer correct="true">Shibboleth</answer>
+    <answer correct="false">Selah</answer>
+    <answer correct="false">Shekel</answer>
+    <explanation lang="en">Jephthah's men had each fugitive say 'Shibboleth'. Anyone who said 'Sibboleth' was exposed as an Ephraimite and killed (Judges 12).</explanation>
+  </question>
+  <question id="bagrut_bible_095" level="4">
+    <prompt lang="en">Which judge made a vow that cost him his daughter?</prompt>
+    <answer correct="false">Gideon</answer>
+    <answer correct="false">Samson</answer>
+    <answer correct="true">Jephthah</answer>
+    <answer correct="false">Ehud</answer>
+    <explanation lang="en">Jephthah vowed to offer up whoever first came out of his house to greet him after victory; his daughter came out with timbrels (Judges 11).</explanation>
+  </question>
+  <question id="bagrut_bible_096" level="5">
+    <prompt lang="en">In Jotham's fable, which plant agreed to be king over the trees?</prompt>
+    <answer correct="false">The olive tree</answer>
+    <answer correct="false">The fig tree</answer>
+    <answer correct="true">The bramble</answer>
+    <answer correct="false">The vine</answer>
+    <explanation lang="en">The olive, fig and vine refused to rule; only the bramble agreed. Jotham aimed the fable at Abimelech, made king at Shechem (Judges 9).</explanation>
+  </question>
+  <question id="bagrut_bible_097" level="5">
+    <prompt lang="en">Which tribe moved north, captured the city of Laish and renamed it?</prompt>
+    <answer correct="true">Dan</answer>
+    <answer correct="false">Asher</answer>
+    <answer correct="false">Naphtali</answer>
+    <answer correct="false">Zebulun</answer>
+    <explanation lang="en">The tribe of Dan, lacking land, went north, captured Laish and renamed it Dan; there they set up Micah's idol, taken on the way (Judges 18).</explanation>
+  </question>
+  <question id="bagrut_bible_098" level="5">
+    <prompt lang="en">According to the Song of Deborah, which river swept Sisera's army away?</prompt>
+    <answer correct="false">The Jordan</answer>
+    <answer correct="false">The Yarkon</answer>
+    <answer correct="true">The Kishon</answer>
+    <answer correct="false">The Jabbok</answer>
+    <explanation lang="en">'The torrent Kishon swept them away, that ancient torrent, the Kishon' (Judges 5). Barak went down to battle from Mount Tabor.</explanation>
+  </question>
+  <question id="bagrut_bible_099" level="5">
+    <prompt lang="en">Where did Joshua declare 'As for me and my house, we will serve the LORD'?</prompt>
+    <answer correct="false">At Jericho</answer>
+    <answer correct="false">At Shiloh</answer>
+    <answer correct="false">At Gilgal</answer>
+    <answer correct="true">At Shechem</answer>
+    <explanation lang="en">Joshua gathered the tribes at Shechem, made a covenant and said: 'As for me and my house, we will serve the LORD' (Joshua 24).</explanation>
+  </question>
+  <question id="bagrut_bible_100" level="5">
+    <prompt lang="en">Who was the first judge, who saved Israel from Cushan-rishathaim?</prompt>
+    <answer correct="false">Ehud son of Gera</answer>
+    <answer correct="false">Tola son of Puah</answer>
+    <answer correct="false">Ibzan of Bethlehem</answer>
+    <answer correct="true">Othniel son of Kenaz</answer>
+    <explanation lang="en">Othniel son of Kenaz is the book's first judge. He saved Israel from Cushan-rishathaim, king of Aram-naharaim (Judges 3).</explanation>
+  </question>
+  <question id="bagrut_bible_101" level="1">
+    <prompt lang="en">Who defeated the giant Goliath?</prompt>
+    <answer correct="false">Saul</answer>
+    <answer correct="false">Jonathan</answer>
+    <answer correct="true">David</answer>
+    <answer correct="false">Samson</answer>
+    <explanation lang="en">Young David faced Goliath the Philistine with a sling and five stones, struck him on the forehead and felled him (1 Samuel 17).</explanation>
+  </question>
+  <question id="bagrut_bible_102" level="1">
+    <prompt lang="en">Who was the first king of Israel?</prompt>
+    <answer correct="true">Saul</answer>
+    <answer correct="false">David</answer>
+    <answer correct="false">Solomon</answer>
+    <answer correct="false">Samuel</answer>
+    <explanation lang="en">The prophet Samuel anointed Saul son of Kish, of the tribe of Benjamin, as Israel's first king. David reigned after him.</explanation>
+  </question>
+  <question id="bagrut_bible_103" level="1">
+    <prompt lang="en">Which instrument did David play for Saul?</prompt>
+    <answer correct="false">The shofar</answer>
+    <answer correct="true">The lyre</answer>
+    <answer correct="false">The drum</answer>
+    <answer correct="false">The flute</answer>
+    <explanation lang="en">When an evil spirit troubled Saul, David played the lyre (kinnor) for him, and Saul felt relief (1 Samuel 16).</explanation>
+  </question>
+  <question id="bagrut_bible_104" level="1">
+    <prompt lang="en">Which town did David son of Jesse come from?</prompt>
+    <answer correct="false">Jerusalem</answer>
+    <answer correct="false">Hebron</answer>
+    <answer correct="true">Bethlehem</answer>
+    <answer correct="false">Shiloh</answer>
+    <explanation lang="en">Jesse and his sons lived in Bethlehem, where Samuel anointed David, Jesse's youngest son, as king (1 Samuel 16).</explanation>
+  </question>
+  <question id="bagrut_bible_105" level="1">
+    <prompt lang="en">Which son of Saul was David's close friend?</prompt>
+    <answer correct="true">Jonathan</answer>
+    <answer correct="false">Absalom</answer>
+    <answer correct="false">Abner</answer>
+    <answer correct="false">Ish-bosheth</answer>
+    <explanation lang="en">Jonathan son of Saul loved David 'as his own soul', made a covenant with him and shielded him from his father's anger (1 Samuel 18-20).</explanation>
+  </question>
+  <question id="bagrut_bible_106" level="2">
+    <prompt lang="en">Who was Samuel's mother, who prayed for a son at Shiloh?</prompt>
+    <answer correct="false">Peninnah</answer>
+    <answer correct="false">Rachel</answer>
+    <answer correct="true">Hannah</answer>
+    <answer correct="false">Michal</answer>
+    <explanation lang="en">Childless Hannah prayed at Shiloh and vowed to dedicate a son to the LORD. She then bore Samuel (1 Samuel 1).</explanation>
+  </question>
+  <question id="bagrut_bible_107" level="2">
+    <prompt lang="en">Who said to whom 'Where you go I will go, and where you lodge I will lodge'?</prompt>
+    <answer correct="true">Ruth to Naomi</answer>
+    <answer correct="false">Orpah to Naomi</answer>
+    <answer correct="false">Naomi to Ruth</answer>
+    <answer correct="false">Ruth to Boaz</answer>
+    <explanation lang="en">Ruth the Moabite refused to leave her mother-in-law Naomi: 'Your people shall be my people, and your God my God' (Ruth 1).</explanation>
+  </question>
+  <question id="bagrut_bible_108" level="2">
+    <prompt lang="en">The women sang 'Saul has slain his thousands, and David...' what?</prompt>
+    <answer correct="false">his hundreds</answer>
+    <answer correct="false">his giants</answer>
+    <answer correct="false">his enemies</answer>
+    <answer correct="true">his tens of thousands</answer>
+    <explanation lang="en">'Saul has slain his thousands, and David his tens of thousands.' The song angered Saul, who grew jealous of David (1 Samuel 18).</explanation>
+  </question>
+  <question id="bagrut_bible_109" level="2">
+    <prompt lang="en">Which city did David take from the Jebusites and make his capital?</prompt>
+    <answer correct="false">Hebron</answer>
+    <answer correct="true">Jerusalem</answer>
+    <answer correct="false">Shiloh</answer>
+    <answer correct="false">Bethlehem</answer>
+    <explanation lang="en">David first reigned in Hebron, then took Jerusalem from the Jebusites, called it the City of David and brought the Ark there (2 Samuel 5-6).</explanation>
+  </question>
+  <question id="bagrut_bible_110" level="2">
+    <prompt lang="en">Which prophet anointed both Saul and David as king?</prompt>
+    <answer correct="true">Samuel</answer>
+    <answer correct="false">Nathan</answer>
+    <answer correct="false">Elijah</answer>
+    <answer correct="false">Gad</answer>
+    <explanation lang="en">Samuel anointed Saul as the first king, and after Saul was rejected he secretly anointed David in Bethlehem (1 Samuel 10, 16).</explanation>
+  </question>
+  <question id="bagrut_bible_111" level="3">
+    <prompt lang="en">Which tribe was King Saul from?</prompt>
+    <answer correct="false">Judah</answer>
+    <answer correct="true">Benjamin</answer>
+    <answer correct="false">Ephraim</answer>
+    <answer correct="false">Levi</answer>
+    <explanation lang="en">Saul son of Kish was from Benjamin, the smallest of Israel's tribes, and his home was in Gibeah (1 Samuel 9-10).</explanation>
+  </question>
+  <question id="bagrut_bible_112" level="3">
+    <prompt lang="en">What was Saul looking for when he first met Samuel?</prompt>
+    <answer correct="false">A wife for himself</answer>
+    <answer correct="false">A lost sheep</answer>
+    <answer correct="true">His father's donkeys</answer>
+    <answer correct="false">A place to settle</answer>
+    <explanation lang="en">Saul went looking for his father Kish's lost donkeys and came to Samuel the seer, who anointed him king (1 Samuel 9-10).</explanation>
+  </question>
+  <question id="bagrut_bible_113" level="3">
+    <prompt lang="en">How did David show Saul he had spared his life in the cave at En Gedi?</prompt>
+    <answer correct="false">He took Saul's spear</answer>
+    <answer correct="true">He cut off a corner of his robe</answer>
+    <answer correct="false">He took Saul's water jug</answer>
+    <answer correct="false">He left his own sword there</answer>
+    <explanation lang="en">David secretly cut off a corner of Saul's robe instead of harming him, then showed it to him (1 Samuel 24). The spear and jug came later.</explanation>
+  </question>
+  <question id="bagrut_bible_114" level="3">
+    <prompt lang="en">What did Samuel tell Saul after the war against Amalek?</prompt>
+    <answer correct="false">'The fear of the LORD is wisdom'</answer>
+    <answer correct="false">'Justice, justice shall you pursue'</answer>
+    <answer correct="false">'Love your neighbor as yourself'</answer>
+    <answer correct="true">'To obey is better than sacrifice'</answer>
+    <explanation lang="en">Saul spared Agag and the best of the flocks. Samuel told him: 'To obey is better than sacrifice' (1 Samuel 15).</explanation>
+  </question>
+  <question id="bagrut_bible_115" level="3">
+    <prompt lang="en">In whose field did Ruth glean?</prompt>
+    <answer correct="false">Elimelech's</answer>
+    <answer correct="true">Boaz's</answer>
+    <answer correct="false">Obed's</answer>
+    <answer correct="false">Jesse's</answer>
+    <explanation lang="en">Ruth gleaned in the field of Boaz, a relative of Elimelech. Boaz married her, and their great-grandson was King David (Ruth 2, 4).</explanation>
+  </question>
+  <question id="bagrut_bible_116" level="4">
+    <prompt lang="en">In Nathan's parable to David, what did the rich man take from the poor man?</prompt>
+    <answer correct="true">His only ewe lamb</answer>
+    <answer correct="false">His small vineyard</answer>
+    <answer correct="false">His beloved wife</answer>
+    <answer correct="false">His wheat field</answer>
+    <explanation lang="en">David raged at the rich man who took the poor man's lamb; Nathan said 'You are the man', meaning Bathsheba and Uriah (2 Samuel 12).</explanation>
+  </question>
+  <question id="bagrut_bible_117" level="4">
+    <prompt lang="en">Whom did Saul consult on the night before his last battle?</prompt>
+    <answer correct="true">The medium at En-dor</answer>
+    <answer correct="false">The priests of Nob</answer>
+    <answer correct="false">Nathan the prophet</answer>
+    <answer correct="false">Gad the seer</answer>
+    <explanation lang="en">Samuel had died and Saul got no answer, so he went in disguise to the medium at En-dor and asked her to bring up Samuel (1 Samuel 28).</explanation>
+  </question>
+  <question id="bagrut_bible_118" level="4">
+    <prompt lang="en">Where did Saul and Jonathan fall in battle against the Philistines?</prompt>
+    <answer correct="false">On Mount Tabor</answer>
+    <answer correct="false">On Mount Carmel</answer>
+    <answer correct="false">In the Valley of Elah</answer>
+    <answer correct="true">On Mount Gilboa</answer>
+    <explanation lang="en">Saul and his sons fell on Mount Gilboa. David's lament says: 'How the mighty have fallen!' (1 Samuel 31, 2 Samuel 1).</explanation>
+  </question>
+  <question id="bagrut_bible_119" level="4">
+    <prompt lang="en">Whose head was caught in an oak during a battle, before Joab killed him?</prompt>
+    <answer correct="false">Samson's</answer>
+    <answer correct="false">Amnon's</answer>
+    <answer correct="true">Absalom's</answer>
+    <answer correct="false">Adonijah's</answer>
+    <explanation lang="en">Absalom rebelled against David. In the forest of Ephraim his head caught in an oak, and Joab killed him against David's wish (2 Samuel 18).</explanation>
+  </question>
+  <question id="bagrut_bible_120" level="4">
+    <prompt lang="en">Who was Uriah the Hittite?</prompt>
+    <answer correct="false">David's army commander</answer>
+    <answer correct="false">A Philistine king</answer>
+    <answer correct="true">Bathsheba's husband</answer>
+    <answer correct="false">A prophet at David's court</answer>
+    <explanation lang="en">David took Bathsheba, Uriah's wife, then had Joab place Uriah at the front of the fiercest fighting so he would be killed (2 Samuel 11).</explanation>
+  </question>
+  <question id="bagrut_bible_121" level="5">
+    <prompt lang="en">Who were the sons of Eli the priest, killed when the Ark was captured?</prompt>
+    <answer correct="false">Nadab and Abihu</answer>
+    <answer correct="false">Joel and Abijah</answer>
+    <answer correct="false">Amnon and Absalom</answer>
+    <answer correct="true">Hophni and Phinehas</answer>
+    <explanation lang="en">Hophni and Phinehas, Eli's sons, were killed when the Philistines captured the Ark. Hearing the news, Eli fell and died (1 Samuel 4).</explanation>
+  </question>
+  <question id="bagrut_bible_122" level="5">
+    <prompt lang="en">Whose wife was Abigail before she married David?</prompt>
+    <answer correct="false">Uriah's</answer>
+    <answer correct="true">Nabal's</answer>
+    <answer correct="false">Abner's</answer>
+    <answer correct="false">Palti's</answer>
+    <explanation lang="en">Nabal rebuffed David's men; his wise wife Abigail prevented bloodshed, and after Nabal died she married David (1 Samuel 25).</explanation>
+  </question>
+  <question id="bagrut_bible_123" level="5">
+    <prompt lang="en">Who was Mephibosheth?</prompt>
+    <answer correct="false">Saul's army commander</answer>
+    <answer correct="false">David's eldest son</answer>
+    <answer correct="false">A Philistine giant</answer>
+    <answer correct="true">Jonathan's lame son</answer>
+    <explanation lang="en">Mephibosheth, Jonathan's son, was lame in both feet. David gave him Saul's lands, and he always ate at the king's table (2 Samuel 9).</explanation>
+  </question>
+  <question id="bagrut_bible_124" level="5">
+    <prompt lang="en">Who killed Abner son of Ner, Saul's army commander?</prompt>
+    <answer correct="true">Joab</answer>
+    <answer correct="false">Absalom</answer>
+    <answer correct="false">Benaiah</answer>
+    <answer correct="false">Ish-bosheth</answer>
+    <explanation lang="en">Joab killed Abner at the gate of Hebron to avenge his brother Asahel. David mourned Abner and disowned the killing (2 Samuel 3).</explanation>
+  </question>
+  <question id="bagrut_bible_125" level="5">
+    <prompt lang="en">Who was the son of Ruth and Boaz?</prompt>
+    <answer correct="false">Jesse</answer>
+    <answer correct="false">Perez</answer>
+    <answer correct="false">Mahlon</answer>
+    <answer correct="true">Obed</answer>
+    <explanation lang="en">The neighbor women named the boy Obed: 'he is the father of Jesse, the father of David.' Mahlon was Ruth's first husband (Ruth 4).</explanation>
+  </question>
+  <question id="bagrut_bible_126" level="1">
+    <prompt lang="en">Which king, a son of David, was famous for his wisdom?</prompt>
+    <answer correct="true">Solomon</answer>
+    <answer correct="false">Saul</answer>
+    <answer correct="false">Ahab</answer>
+    <answer correct="false">Hezekiah</answer>
+    <explanation lang="en">Solomon asked God for 'an understanding heart' to judge the people and received great wisdom, with riches and honor too (1 Kings 3).</explanation>
+  </question>
+  <question id="bagrut_bible_127" level="1">
+    <prompt lang="en">Who built the First Temple in Jerusalem?</prompt>
+    <answer correct="false">David</answer>
+    <answer correct="false">Saul</answer>
+    <answer correct="true">Solomon</answer>
+    <answer correct="false">Hezekiah</answer>
+    <explanation lang="en">David wished to build the Temple, but it was his son Solomon who built it, over seven years (1 Kings 6).</explanation>
+  </question>
+  <question id="bagrut_bible_128" level="1">
+    <prompt lang="en">Which prophet went up to heaven in a whirlwind after a chariot of fire appeared?</prompt>
+    <answer correct="false">Elisha</answer>
+    <answer correct="false">Isaiah</answer>
+    <answer correct="true">Elijah</answer>
+    <answer correct="false">Jonah</answer>
+    <explanation lang="en">A chariot of fire and horses of fire parted Elijah from Elisha, and Elijah went up to heaven in a whirlwind (2 Kings 2).</explanation>
+  </question>
+  <question id="bagrut_bible_129" level="1">
+    <prompt lang="en">What did Solomon order when two women fought over a baby?</prompt>
+    <answer correct="false">To ask their neighbors</answer>
+    <answer correct="false">To give him to the older woman</answer>
+    <answer correct="false">To raise him in the palace</answer>
+    <answer correct="true">To cut the child in two</answer>
+    <explanation lang="en">Solomon ordered the child cut in two. The real mother gave him up to save his life, and so Solomon knew who she was (1 Kings 3).</explanation>
+  </question>
+  <question id="bagrut_bible_130" level="1">
+    <prompt lang="en">What brought Elijah bread and meat when he hid by the Brook Cherith?</prompt>
+    <answer correct="false">Shepherds</answer>
+    <answer correct="true">Ravens</answer>
+    <answer correct="false">Doves</answer>
+    <answer correct="false">Eagles</answer>
+    <explanation lang="en">During the drought Elijah hid by the Brook Cherith, and ravens brought him bread and meat morning and evening (1 Kings 17).</explanation>
+  </question>
+  <question id="bagrut_bible_131" level="2">
+    <prompt lang="en">Which queen came to test Solomon with riddles?</prompt>
+    <answer correct="false">Queen Jezebel</answer>
+    <answer correct="true">The Queen of Sheba</answer>
+    <answer correct="false">Queen Esther</answer>
+    <answer correct="false">Queen Vashti</answer>
+    <explanation lang="en">The Queen of Sheba heard of Solomon's wisdom and came to test him with riddles; impressed, she gave him gold, spices and gems (1 Kings 10).</explanation>
+  </question>
+  <question id="bagrut_bible_132" level="2">
+    <prompt lang="en">On which mountain did Elijah face the prophets of Baal?</prompt>
+    <answer correct="false">Mount Sinai</answer>
+    <answer correct="false">Mount Tabor</answer>
+    <answer correct="true">Mount Carmel</answer>
+    <answer correct="false">Mount Hermon</answer>
+    <explanation lang="en">Each side prepared a bull; fire fell only on Elijah's altar, and the people cried 'The LORD is God!' (1 Kings 18).</explanation>
+  </question>
+  <question id="bagrut_bible_133" level="2">
+    <prompt lang="en">Who was Ahab's wife, who promoted the worship of Baal?</prompt>
+    <answer correct="true">Jezebel</answer>
+    <answer correct="false">Athaliah</answer>
+    <answer correct="false">Michal</answer>
+    <answer correct="false">Delilah</answer>
+    <explanation lang="en">Ahab king of Israel married Jezebel, daughter of Ethbaal king of the Sidonians, and under her influence served Baal (1 Kings 16).</explanation>
+  </question>
+  <question id="bagrut_bible_134" level="2">
+    <prompt lang="en">After Solomon died the kingdom split. What were the two kingdoms called?</prompt>
+    <answer correct="false">Israel and Edom</answer>
+    <answer correct="true">Israel and Judah</answer>
+    <answer correct="false">Judah and Benjamin</answer>
+    <answer correct="false">Samaria and Moab</answer>
+    <explanation lang="en">The northern tribes made Jeroboam king of Israel, while David's house kept ruling Judah, with Jerusalem as its capital.</explanation>
+  </question>
+  <question id="bagrut_bible_135" level="2">
+    <prompt lang="en">Which empire destroyed the First Temple?</prompt>
+    <answer correct="false">Assyria</answer>
+    <answer correct="false">Persia</answer>
+    <answer correct="true">Babylon</answer>
+    <answer correct="false">Egypt</answer>
+    <explanation lang="en">The army of Nebuchadnezzar king of Babylon burned the Temple and Jerusalem, and many of Judah's people were exiled to Babylon (2 Kings 25).</explanation>
+  </question>
+  <question id="bagrut_bible_136" level="3">
+    <prompt lang="en">Why did the northern tribes break away from King Rehoboam?</prompt>
+    <answer correct="true">He refused to ease their burden</answer>
+    <answer correct="false">He moved the capital to Hebron</answer>
+    <answer correct="false">He married a foreign queen</answer>
+    <answer correct="false">He lost a war to Egypt</answer>
+    <explanation lang="en">Rehoboam followed the young men: 'My father chastised you with whips, I will use scorpions,' and ten tribes broke away (1 Kings 12).</explanation>
+  </question>
+  <question id="bagrut_bible_137" level="3">
+    <prompt lang="en">In which two cities did Jeroboam set up golden calves?</prompt>
+    <answer correct="false">Shiloh and Shechem</answer>
+    <answer correct="false">Samaria and Jezreel</answer>
+    <answer correct="false">Gilgal and Mizpah</answer>
+    <answer correct="true">Bethel and Dan</answer>
+    <explanation lang="en">So the people would not go up to Jerusalem, Jeroboam made two golden calves and put one in Bethel and one in Dan (1 Kings 12).</explanation>
+  </question>
+  <question id="bagrut_bible_138" level="3">
+    <prompt lang="en">Whose vineyard did Ahab covet?</prompt>
+    <answer correct="true">Naboth the Jezreelite's</answer>
+    <answer correct="false">Nabal the Carmelite's</answer>
+    <answer correct="false">Boaz of Bethlehem's</answer>
+    <answer correct="false">Uriah the Hittite's</answer>
+    <explanation lang="en">Naboth refused to sell his family land, and Jezebel had him killed by false witness. Elijah: 'Have you murdered and also inherited?'</explanation>
+  </question>
+  <question id="bagrut_bible_139" level="3">
+    <prompt lang="en">According to 1 Kings 19, how did the LORD appear to Elijah at Horeb?</prompt>
+    <answer correct="false">In a great wind</answer>
+    <answer correct="false">In an earthquake</answer>
+    <answer correct="true">In a still, small voice</answer>
+    <answer correct="false">In a fire</answer>
+    <explanation lang="en">'The LORD was not in the wind... not in the earthquake... not in the fire; and after the fire, a still, small voice' (1 Kings 19).</explanation>
+  </question>
+  <question id="bagrut_bible_140" level="3">
+    <prompt lang="en">Which prophet healed Naaman, the Aramean army commander, of leprosy?</prompt>
+    <answer correct="true">Elisha</answer>
+    <answer correct="false">Elijah</answer>
+    <answer correct="false">Isaiah</answer>
+    <answer correct="false">Nathan</answer>
+    <explanation lang="en">Elisha told Naaman to dip seven times in the Jordan. Angry at first, Naaman did so, and his flesh became like a young boy's (2 Kings 5).</explanation>
+  </question>
+  <question id="bagrut_bible_141" level="4">
+    <prompt lang="en">Which empire conquered the Kingdom of Israel and exiled the ten tribes?</prompt>
+    <answer correct="false">Babylon</answer>
+    <answer correct="true">Assyria</answer>
+    <answer correct="false">Persia</answer>
+    <answer correct="false">Egypt</answer>
+    <explanation lang="en">The king of Assyria captured Samaria and exiled the Israelites to Assyria, more than a century before Judah fell (2 Kings 17).</explanation>
+  </question>
+  <question id="bagrut_bible_142" level="4">
+    <prompt lang="en">Which king bought the hill of Samaria and built Israel's capital on it?</prompt>
+    <answer correct="false">Ahab</answer>
+    <answer correct="false">Jeroboam</answer>
+    <answer correct="false">Jehu</answer>
+    <answer correct="true">Omri</answer>
+    <explanation lang="en">Omri bought the hill of Samaria from Shemer for two talents of silver, built a city on it and named it Samaria (1 Kings 16).</explanation>
+  </question>
+  <question id="bagrut_bible_143" level="4">
+    <prompt lang="en">What did Elisha ask of Elijah before Elijah was taken?</prompt>
+    <answer correct="false">To go up to heaven with him</answer>
+    <answer correct="true">A double portion of his spirit</answer>
+    <answer correct="false">A blessing for his family</answer>
+    <answer correct="false">The kingship over Israel</answer>
+    <explanation lang="en">Elisha asked, 'Let a double portion of your spirit be upon me.' After Elijah went up, Elisha took up his mantle (2 Kings 2).</explanation>
+  </question>
+  <question id="bagrut_bible_144" level="4">
+    <prompt lang="en">Which king of Judah led a religious reform after a Torah scroll was found in the Temple?</prompt>
+    <answer correct="true">Josiah</answer>
+    <answer correct="false">Hezekiah</answer>
+    <answer correct="false">Manasseh</answer>
+    <answer correct="false">Jehoshaphat</answer>
+    <explanation lang="en">Hilkiah the priest found a Torah scroll in the Temple; Josiah read it to the people, made a covenant and purged idolatry (2 Kings 22-23).</explanation>
+  </question>
+  <question id="bagrut_bible_145" level="4">
+    <prompt lang="en">Which Assyrian king besieged Jerusalem in the days of Hezekiah?</prompt>
+    <answer correct="false">Nebuchadnezzar</answer>
+    <answer correct="true">Sennacherib</answer>
+    <answer correct="false">Cyrus</answer>
+    <answer correct="false">Shishak</answer>
+    <explanation lang="en">Sennacherib king of Assyria took cities in Judah and besieged Jerusalem, but the city did not fall and his army withdrew (2 Kings 18-19).</explanation>
+  </question>
+  <question id="bagrut_bible_146" level="5">
+    <prompt lang="en">Who was made governor of Judah after the destruction and was murdered at Mizpah?</prompt>
+    <answer correct="false">Zerubbabel</answer>
+    <answer correct="false">King Zedekiah</answer>
+    <answer correct="true">Gedaliah son of Ahikam</answer>
+    <answer correct="false">Ishmael son of Nethaniah</answer>
+    <explanation lang="en">Babylon's king put Gedaliah son of Ahikam over those left in Judah; Ishmael son of Nethaniah murdered him at Mizpah (2 Kings 25).</explanation>
+  </question>
+  <question id="bagrut_bible_147" level="5">
+    <prompt lang="en">What happened to Zedekiah, the last king of Judah?</prompt>
+    <answer correct="false">He died in battle at Megiddo</answer>
+    <answer correct="false">He fled to Egypt with Jeremiah</answer>
+    <answer correct="false">Cyrus restored him to the throne</answer>
+    <answer correct="true">He was blinded and taken to Babylon</answer>
+    <explanation lang="en">Zedekiah's sons were slaughtered before his eyes; then he was blinded, bound in bronze chains and taken to Babylon (2 Kings 25).</explanation>
+  </question>
+  <question id="bagrut_bible_148" level="5">
+    <prompt lang="en">In how many days was Jerusalem's wall finished in Nehemiah's time?</prompt>
+    <answer correct="false">40</answer>
+    <answer correct="false">70</answer>
+    <answer correct="false">120</answer>
+    <answer correct="true">52</answer>
+    <explanation lang="en">'The wall was finished... in fifty-two days' (Nehemiah 6), despite opposition from Sanballat the Horonite and Tobiah the Ammonite.</explanation>
+  </question>
+  <question id="bagrut_bible_149" level="5">
+    <prompt lang="en">What was Nehemiah's post at the Persian court?</prompt>
+    <answer correct="false">The king's scribe</answer>
+    <answer correct="true">The king's cupbearer</answer>
+    <answer correct="false">Army commander</answer>
+    <answer correct="false">Royal treasurer</answer>
+    <explanation lang="en">Nehemiah was cupbearer to Artaxerxes of Persia at Susa. Hearing of Jerusalem's ruin, he asked leave to rebuild its walls (Nehemiah 1-2).</explanation>
+  </question>
+  <question id="bagrut_bible_150" level="5">
+    <prompt lang="en">Besides 'the priest', what title is Ezra given?</prompt>
+    <answer correct="false">The prophet</answer>
+    <answer correct="false">The judge</answer>
+    <answer correct="false">The governor</answer>
+    <answer correct="true">The scribe</answer>
+    <explanation lang="en">Ezra is called 'a scribe skilled in the Torah of Moses'. In Nehemiah 8 he reads the Torah to all the people before the Water Gate.</explanation>
+  </question>
+  <question id="bagrut_bible_151" level="1">
+    <prompt lang="en">Which prophet was swallowed by a great fish?</prompt>
+    <answer correct="true">Jonah</answer>
+    <answer correct="false">Elijah</answer>
+    <answer correct="false">Amos</answer>
+    <answer correct="false">Jeremiah</answer>
+    <explanation lang="en">Jonah fled his mission by ship, was thrown into the sea and swallowed by a great fish, staying inside three days and nights (Jonah 2).</explanation>
+  </question>
+  <question id="bagrut_bible_152" level="1">
+    <prompt lang="en">To which city was Jonah sent to warn its people?</prompt>
+    <answer correct="false">Babylon</answer>
+    <answer correct="false">Tarshish</answer>
+    <answer correct="true">Nineveh</answer>
+    <answer correct="false">Jerusalem</answer>
+    <explanation lang="en">Jonah was sent to cry out against Nineveh, the great Assyrian city. Instead he went down to Jaffa and fled by ship to Tarshish (Jonah 1).</explanation>
+  </question>
+  <question id="bagrut_bible_153" level="1">
+    <prompt lang="en">Complete Isaiah's vision: 'They shall beat their swords into...'</prompt>
+    <answer correct="false">shields</answer>
+    <answer correct="false">spears</answer>
+    <answer correct="false">crowns</answer>
+    <answer correct="true">plowshares</answer>
+    <explanation lang="en">'They shall beat their swords into plowshares and their spears into pruning hooks; nation shall not lift sword against nation' (Isaiah 2).</explanation>
+  </question>
+  <question id="bagrut_bible_154" level="1">
+    <prompt lang="en">In Isaiah's vision of peace (Isaiah 11), which animal will live with the lamb?</prompt>
+    <answer correct="false">The lion</answer>
+    <answer correct="true">The wolf</answer>
+    <answer correct="false">The bear</answer>
+    <answer correct="false">The snake</answer>
+    <explanation lang="en">'The wolf shall dwell with the lamb, and the leopard lie down with the kid' (Isaiah 11), a vision of peace even among animals.</explanation>
+  </question>
+  <question id="bagrut_bible_155" level="1">
+    <prompt lang="en">What did the people of Nineveh do after Jonah warned them?</prompt>
+    <answer correct="false">They attacked Jonah</answer>
+    <answer correct="false">They ignored him</answer>
+    <answer correct="true">They fasted and repented</answer>
+    <answer correct="false">They fled the city</answer>
+    <explanation lang="en">The people of Nineveh believed, proclaimed a fast, put on sackcloth and turned from their evil ways, so the city was spared (Jonah 3).</explanation>
+  </question>
+  <question id="bagrut_bible_156" level="2">
+    <prompt lang="en">From which port did Jonah sail when he fled his mission?</prompt>
+    <answer correct="false">Acre</answer>
+    <answer correct="false">Tyre</answer>
+    <answer correct="true">Jaffa</answer>
+    <answer correct="false">Ashkelon</answer>
+    <explanation lang="en">Jonah went down to Jaffa, found a ship bound for Tarshish, paid the fare and boarded to flee 'from the presence of the LORD' (Jonah 1).</explanation>
+  </question>
+  <question id="bagrut_bible_157" level="2">
+    <prompt lang="en">Where did the officials throw Jeremiah during the siege of Jerusalem?</prompt>
+    <answer correct="false">Into a lions' den</answer>
+    <answer correct="false">Into a fiery furnace</answer>
+    <answer correct="false">Into the sea</answer>
+    <answer correct="true">Into a muddy pit</answer>
+    <explanation lang="en">The officials lowered Jeremiah into a cistern with only mud in it; Ebed-melech the Cushite pulled him out with ropes (Jeremiah 38).</explanation>
+  </question>
+  <question id="bagrut_bible_158" level="2">
+    <prompt lang="en">What did the seraphim call to one another in Isaiah's vision?</prompt>
+    <answer correct="false">Hallelujah, hallelujah</answer>
+    <answer correct="false">Blessed is the coming king</answer>
+    <answer correct="true">Holy, holy, holy</answer>
+    <answer correct="false">Amen and amen</answer>
+    <explanation lang="en">In his call vision Isaiah saw seraphim calling: 'Holy, holy, holy is the LORD of hosts; the whole earth is full of His glory' (Isaiah 6).</explanation>
+  </question>
+  <question id="bagrut_bible_159" level="2">
+    <prompt lang="en">Which words open Isaiah 40, the famous chapter of consolation?</prompt>
+    <answer correct="true">Comfort, comfort my people</answer>
+    <answer correct="false">Hear, O heavens, and give ear</answer>
+    <answer correct="false">Ah, sinful nation</answer>
+    <answer correct="false">Arise, shine, for your light has come</answer>
+    <explanation lang="en">'Comfort, comfort my people, says your God' opens the consolation prophecies of Isaiah 40; 'Hear, O heavens' comes from chapter 1.</explanation>
+  </question>
+  <question id="bagrut_bible_160" level="2">
+    <prompt lang="en">Which town did Jeremiah come from?</prompt>
+    <answer correct="false">Tekoa</answer>
+    <answer correct="false">Bethel</answer>
+    <answer correct="false">Shiloh</answer>
+    <answer correct="true">Anathoth</answer>
+    <explanation lang="en">Jeremiah son of Hilkiah was 'of the priests in Anathoth, in the land of Benjamin' (Jeremiah 1). Amos, by contrast, came from Tekoa.</explanation>
+  </question>
+  <question id="bagrut_bible_161" level="3">
+    <prompt lang="en">What was Amos's work before he was called to prophesy?</prompt>
+    <answer correct="false">A Temple priest</answer>
+    <answer correct="true">A herdsman and fig grower</answer>
+    <answer correct="false">The king's scribe</answer>
+    <answer correct="false">A soldier in the king's army</answer>
+    <explanation lang="en">Amos told Amaziah: 'I am no prophet, nor a prophet's son; I am a herdsman and a tender of sycamore figs' (Amos 7).</explanation>
+  </question>
+  <question id="bagrut_bible_162" level="3">
+    <prompt lang="en">What did Jeremiah write to the exiles in Babylon in his letter?</prompt>
+    <answer correct="true">Build houses, seek the city's peace</answer>
+    <answer correct="false">Rebel against Babylon at once</answer>
+    <answer correct="false">Return home within two years</answer>
+    <answer correct="false">Do not marry or have children</answer>
+    <explanation lang="en">Jeremiah wrote: 'Build houses and live in them, plant gardens... seek the peace of the city,' as exile would last 70 years (Jeremiah 29).</explanation>
+  </question>
+  <question id="bagrut_bible_163" level="3">
+    <prompt lang="en">What plant was made to grow to shade Jonah outside Nineveh?</prompt>
+    <answer correct="false">A young fig tree</answer>
+    <answer correct="true">A kikayon plant</answer>
+    <answer correct="false">A grapevine</answer>
+    <answer correct="false">A date palm</answer>
+    <explanation lang="en">The kikayon grew overnight and withered next day when a worm struck it; through it Jonah is shown why God spared Nineveh (Jonah 4).</explanation>
+  </question>
+  <question id="bagrut_bible_164" level="3">
+    <prompt lang="en">Who wrote down Jeremiah's words on a scroll as he dictated them?</prompt>
+    <answer correct="false">Hilkiah son of Shallum</answer>
+    <answer correct="false">Shaphan son of Azaliah</answer>
+    <answer correct="false">Gedaliah son of Ahikam</answer>
+    <answer correct="true">Baruch son of Neriah</answer>
+    <explanation lang="en">Baruch son of Neriah wrote Jeremiah's words on a scroll. King Jehoiakim cut it up and burned it in the fire (Jeremiah 36).</explanation>
+  </question>
+  <question id="bagrut_bible_165" level="3">
+    <prompt lang="en">Against which kingdom did Amos of Tekoa in Judah mainly prophesy?</prompt>
+    <answer correct="false">Judah</answer>
+    <answer correct="true">Israel</answer>
+    <answer correct="false">Edom</answer>
+    <answer correct="false">Assyria</answer>
+    <explanation lang="en">Amos of Tekoa prophesied mainly against the Kingdom of Israel, in the days of Jeroboam son of Joash, even at Bethel (Amos 1, 7).</explanation>
+  </question>
+  <question id="bagrut_bible_166" level="4">
+    <prompt lang="en">Who told Amos 'Seer, go, flee to the land of Judah'?</prompt>
+    <answer correct="false">Jeroboam, king of Israel</answer>
+    <answer correct="true">Amaziah, priest of Bethel</answer>
+    <answer correct="false">Hananiah son of Azzur</answer>
+    <answer correct="false">Pashhur son of Immer, priest</answer>
+    <explanation lang="en">Amaziah, priest of Bethel, reported Amos to Jeroboam and drove him out: 'Never again prophesy at Bethel' (Amos 7).</explanation>
+  </question>
+  <question id="bagrut_bible_167" level="4">
+    <prompt lang="en">In Jeremiah's call vision, what did the almond branch point to?</prompt>
+    <answer correct="false">Spring and renewal</answer>
+    <answer correct="false">The beauty of Zion</answer>
+    <answer correct="true">God watching over His word</answer>
+    <answer correct="false">The bitter years of exile</answer>
+    <explanation lang="en">A wordplay: Jeremiah saw an almond rod (shaked) and was told 'for I am watching (shoked) over My word to perform it' (Jeremiah 1).</explanation>
+  </question>
+  <question id="bagrut_bible_168" level="4">
+    <prompt lang="en">What name is given to the child in Isaiah's sign to King Ahaz (Isaiah 7)?</prompt>
+    <answer correct="true">Immanuel</answer>
+    <answer correct="false">Maher-shalal-hash-baz</answer>
+    <answer correct="false">Shear-jashub</answer>
+    <answer correct="false">Hephzibah</answer>
+    <explanation lang="en">In Isaiah 7 the sign for Ahaz is a child to be named Immanuel ('God is with us'). Shear-jashub was Isaiah's own son.</explanation>
+  </question>
+  <question id="bagrut_bible_169" level="4">
+    <prompt lang="en">In Isaiah's Song of the Vineyard, what did the vineyard yield instead of grapes?</prompt>
+    <answer correct="false">Figs</answer>
+    <answer correct="false">Olives</answer>
+    <answer correct="true">Wild grapes</answer>
+    <answer correct="false">Pomegranates</answer>
+    <explanation lang="en">'He looked for grapes, but it yielded wild grapes.' The vineyard is the house of Israel, from which justice was expected (Isaiah 5).</explanation>
+  </question>
+  <question id="bagrut_bible_170" level="4">
+    <prompt lang="en">Which formula opens Amos's prophecies against the nations?</prompt>
+    <answer correct="true">For three transgressions... and four</answer>
+    <answer correct="false">Woe to those at ease in Zion</answer>
+    <answer correct="false">Hear this, you cows of Bashan</answer>
+    <answer correct="false">Seek Me and live</answer>
+    <explanation lang="en">Each oracle in Amos 1-2 opens 'For three transgressions of... and for four, I will not revoke it', from Damascus to Israel itself.</explanation>
+  </question>
+  <question id="bagrut_bible_171" level="5">
+    <prompt lang="en">In Amos's vision of a basket of summer fruit (kayitz), what does the word hint at?</prompt>
+    <answer correct="false">A rich harvest season</answer>
+    <answer correct="false">The feast of Sukkot</answer>
+    <answer correct="false">Exile to the land of Assyria</answer>
+    <answer correct="true">The end (ketz) has come</answer>
+    <explanation lang="en">A wordplay: Amos saw a basket of summer fruit (kayitz) and was told 'The end (ketz) has come upon My people Israel' (Amos 8).</explanation>
+  </question>
+  <question id="bagrut_bible_172" level="5">
+    <prompt lang="en">Which Persian king does Isaiah 45 call the LORD's 'anointed'?</prompt>
+    <answer correct="false">Darius</answer>
+    <answer correct="false">Artaxerxes</answer>
+    <answer correct="false">Ahasuerus</answer>
+    <answer correct="true">Cyrus</answer>
+    <explanation lang="en">'Thus says the LORD to His anointed, to Cyrus' (Isaiah 45). Cyrus let the exiles return and rebuild the Temple (Ezra 1).</explanation>
+  </question>
+  <question id="bagrut_bible_173" level="5">
+    <prompt lang="en">At the end of Jonah, Nineveh has more than how many people who can't tell right from left?</prompt>
+    <answer correct="false">12,000</answer>
+    <answer correct="true">120,000</answer>
+    <answer correct="false">1,200</answer>
+    <answer correct="false">1,200,000</answer>
+    <explanation lang="en">Nineveh has 'more than 120,000 people who cannot tell their right hand from their left, and also much cattle' (Jonah 4).</explanation>
+  </question>
+  <question id="bagrut_bible_174" level="5">
+    <prompt lang="en">What did Jeremiah wear on his neck as a symbolic act urging surrender to Babylon?</prompt>
+    <answer correct="true">A wooden yoke</answer>
+    <answer correct="false">A linen loincloth</answer>
+    <answer correct="false">A clay jar</answer>
+    <answer correct="false">A gold chain</answer>
+    <explanation lang="en">Jeremiah wore bars and a yoke on his neck as a sign of Babylon's yoke; the prophet Hananiah son of Azzur broke them (Jeremiah 27-28).</explanation>
+  </question>
+  <question id="bagrut_bible_175" level="5">
+    <prompt lang="en">Where did Jeremiah buy a field during the siege, as a sign of hope?</prompt>
+    <answer correct="false">In Ramah, from Baruch</answer>
+    <answer correct="false">In Mizpah, from Gedaliah</answer>
+    <answer correct="true">In Anathoth, from Hanamel</answer>
+    <answer correct="false">In Tekoa, from Pashhur</answer>
+    <explanation lang="en">Jeremiah bought his cousin Hanamel's field in Anathoth: 'Houses, fields and vineyards shall again be bought in this land' (Jeremiah 32).</explanation>
+  </question>
+  <question id="bagrut_bible_176" level="1">
+    <prompt lang="en">Which book tells the story of Purim?</prompt>
+    <answer correct="true">Esther</answer>
+    <answer correct="false">Ruth</answer>
+    <answer correct="false">Judges</answer>
+    <answer correct="false">Daniel</answer>
+    <explanation lang="en">The Book of Esther tells how the Jews of Ahasuerus's empire were saved from Haman's plot, which led to the festival of Purim.</explanation>
+  </question>
+  <question id="bagrut_bible_177" level="1">
+    <prompt lang="en">Which psalm opens with 'The LORD is my shepherd'?</prompt>
+    <answer correct="true">Psalm 23</answer>
+    <answer correct="false">Psalm 1</answer>
+    <answer correct="false">Psalm 100</answer>
+    <answer correct="false">Psalm 150</answer>
+    <explanation lang="en">'The LORD is my shepherd, I shall not want; He makes me lie down in green pastures' opens Psalm 23, one of the best-known psalms.</explanation>
+  </question>
+  <question id="bagrut_bible_178" level="1">
+    <prompt lang="en">Who raised Esther as his own daughter?</prompt>
+    <answer correct="false">Haman</answer>
+    <answer correct="false">Ahasuerus</answer>
+    <answer correct="false">Hegai</answer>
+    <answer correct="true">Mordecai</answer>
+    <explanation lang="en">Mordecai the Jew, of the tribe of Benjamin, adopted his cousin Hadassah, that is Esther, after her parents died (Esther 2).</explanation>
+  </question>
+  <question id="bagrut_bible_179" level="1">
+    <prompt lang="en">Which book tells of a blameless man who lost his children, wealth and health?</prompt>
+    <answer correct="false">Jonah</answer>
+    <answer correct="false">Ruth</answer>
+    <answer correct="true">Job</answer>
+    <answer correct="false">Ecclesiastes</answer>
+    <explanation lang="en">The Book of Job tells of Job from the land of Uz, 'blameless and upright', who lost everything and asked why the righteous suffer.</explanation>
+  </question>
+  <question id="bagrut_bible_180" level="1">
+    <prompt lang="en">How many psalms are in the Book of Psalms?</prompt>
+    <answer correct="false">100</answer>
+    <answer correct="true">150</answer>
+    <answer correct="false">120</answer>
+    <answer correct="false">176</answer>
+    <explanation lang="en">The Book of Psalms has 150 psalms and is traditionally divided into five books.</explanation>
+  </question>
+  <question id="bagrut_bible_181" level="2">
+    <prompt lang="en">Which book says 'Vanity of vanities, all is vanity'?</prompt>
+    <answer correct="false">Song of Songs</answer>
+    <answer correct="false">Psalms</answer>
+    <answer correct="false">Job</answer>
+    <answer correct="true">Ecclesiastes</answer>
+    <explanation lang="en">'Vanity of vanities, says Koheleth, all is vanity' (Ecclesiastes 1). The book asks what people gain from all their toil.</explanation>
+  </question>
+  <question id="bagrut_bible_182" level="2">
+    <prompt lang="en">Who plotted to destroy all the Jews in the empire of Ahasuerus?</prompt>
+    <answer correct="false">Mordecai</answer>
+    <answer correct="true">Haman</answer>
+    <answer correct="false">Bigthan</answer>
+    <answer correct="false">Hegai</answer>
+    <explanation lang="en">Haman the Agagite was furious that Mordecai would not bow down to him and decided to destroy all the Jews (Esther 3).</explanation>
+  </question>
+  <question id="bagrut_bible_183" level="2">
+    <prompt lang="en">Who was Naomi to Ruth?</prompt>
+    <answer correct="false">Her birth mother</answer>
+    <answer correct="false">Her older sister</answer>
+    <answer correct="true">Her mother-in-law</answer>
+    <answer correct="false">Her father's sister</answer>
+    <explanation lang="en">Ruth had married Mahlon, Naomi's son. After he died she stayed with her mother-in-law and went with her to Bethlehem (Ruth 1).</explanation>
+  </question>
+  <question id="bagrut_bible_184" level="2">
+    <prompt lang="en">Complete Ecclesiastes 3: 'A time to be born, and...'</prompt>
+    <answer correct="false">a time to grow</answer>
+    <answer correct="false">a time to learn</answer>
+    <answer correct="true">a time to die</answer>
+    <answer correct="false">a time to rejoice</answer>
+    <explanation lang="en">'To everything there is a season... a time to be born and a time to die, a time to plant and a time to uproot' (Ecclesiastes 3).</explanation>
+  </question>
+  <question id="bagrut_bible_185" level="2">
+    <prompt lang="en">To which king does the opening verse of Proverbs attribute the book?</prompt>
+    <answer correct="false">David</answer>
+    <answer correct="true">Solomon</answer>
+    <answer correct="false">Hezekiah</answer>
+    <answer correct="false">Josiah</answer>
+    <explanation lang="en">Proverbs opens with 'The proverbs of Solomon son of David, king of Israel' and deals with wisdom, discipline and right conduct.</explanation>
+  </question>
+  <question id="bagrut_bible_186" level="3">
+    <prompt lang="en">According to Psalm 137, what did the exiles hang on the willows in Babylon?</prompt>
+    <answer correct="false">Their swords</answer>
+    <answer correct="false">Their garments</answer>
+    <answer correct="false">Their shofars</answer>
+    <answer correct="true">Their lyres</answer>
+    <explanation lang="en">'By the rivers of Babylon, there we sat down and wept... on the willows there we hung up our lyres' (Psalm 137).</explanation>
+  </question>
+  <question id="bagrut_bible_187" level="3">
+    <prompt lang="en">What is the main feature of biblical poetry, as in Psalms and Proverbs?</prompt>
+    <answer correct="false">Rhyme at the end of each line</answer>
+    <answer correct="false">A fixed number of syllables per line</answer>
+    <answer correct="false">Stanzas of fourteen lines</answer>
+    <answer correct="true">Parallelism between half-lines</answer>
+    <explanation lang="en">In parallelism the second half of a verse echoes, contrasts or completes the first, as in 'Hear, O heavens, and give ear, O earth.'</explanation>
+  </question>
+  <question id="bagrut_bible_188" level="3">
+    <prompt lang="en">Who were Job's three friends who came to comfort him?</prompt>
+    <answer correct="false">Shem, Ham and Japheth</answer>
+    <answer correct="false">Hananiah, Mishael and Azariah</answer>
+    <answer correct="false">Abner, Joab and Amasa</answer>
+    <answer correct="true">Eliphaz, Bildad and Zophar</answer>
+    <explanation lang="en">Eliphaz the Temanite, Bildad the Shuhite and Zophar the Naamathite came to comfort Job, then argued with him over his suffering (Job 2).</explanation>
+  </question>
+  <question id="bagrut_bible_189" level="3">
+    <prompt lang="en">What is the festival of Purim named after?</prompt>
+    <answer correct="true">The lot (pur) Haman cast</answer>
+    <answer correct="false">The king's great feast</answer>
+    <answer correct="false">Esther's fast</answer>
+    <answer correct="false">The written scroll</answer>
+    <explanation lang="en">'Therefore they called these days Purim, after the pur.' Haman cast the pur, a lot, to pick the day of destruction (Esther 3, 9).</explanation>
+  </question>
+  <question id="bagrut_bible_190" level="3">
+    <prompt lang="en">What is the alphabetic poem that closes the Book of Proverbs called?</prompt>
+    <answer correct="true">Woman of Valor</answer>
+    <answer correct="false">Song of the Sea</answer>
+    <answer correct="false">Hannah's Prayer</answer>
+    <answer correct="false">Song of the Vineyard</answer>
+    <explanation lang="en">'A woman of valor, who can find?' (Proverbs 31) is an acrostic: each verse begins with the next letter of the Hebrew alphabet.</explanation>
+  </question>
+  <question id="bagrut_bible_191" level="4">
+    <prompt lang="en">Complete Job's words: 'The LORD gave, and...'</prompt>
+    <answer correct="true">the LORD has taken away</answer>
+    <answer correct="false">the LORD will give again</answer>
+    <answer correct="false">the LORD will judge</answer>
+    <answer correct="false">the LORD will have mercy</answer>
+    <explanation lang="en">'Naked I came from my mother's womb... The LORD gave, and the LORD has taken away; blessed be the name of the LORD' (Job 1).</explanation>
+  </question>
+  <question id="bagrut_bible_192" level="4">
+    <prompt lang="en">What are Psalms 120-134 called?</prompt>
+    <answer correct="false">The Psalms of David</answer>
+    <answer correct="false">The Hallel</answer>
+    <answer correct="true">The Songs of Ascents</answer>
+    <answer correct="false">The Psalms of Asaph</answer>
+    <explanation lang="en">The fifteen Psalms 120-134 are known as the Songs of Ascents, among them 'I lift up my eyes to the hills' (Psalm 121).</explanation>
+  </question>
+  <question id="bagrut_bible_193" level="4">
+    <prompt lang="en">For which day did Haman's decree set the destruction of the Jews?</prompt>
+    <answer correct="false">The 14th of Adar</answer>
+    <answer correct="false">The 15th of Adar</answer>
+    <answer correct="false">The 1st of Adar</answer>
+    <answer correct="true">The 13th of Adar</answer>
+    <explanation lang="en">The lot fell on the 13th of Adar. On that day the Jews fought their enemies, and on the 14th they rested and feasted (Esther 9).</explanation>
+  </question>
+  <question id="bagrut_bible_194" level="4">
+    <prompt lang="en">How is Koheleth introduced in the opening verse of Ecclesiastes?</prompt>
+    <answer correct="false">A prophet from Bethel in Israel</answer>
+    <answer correct="true">Son of David, king in Jerusalem</answer>
+    <answer correct="false">A priest serving at Shiloh</answer>
+    <answer correct="false">A scribe among the exiles in Babylon</answer>
+    <explanation lang="en">The book opens with 'The words of Koheleth, son of David, king in Jerusalem', which is why tradition linked it to Solomon.</explanation>
+  </question>
+  <question id="bagrut_bible_195" level="4">
+    <prompt lang="en">Out of what did the LORD answer Job at the end of the debate?</prompt>
+    <answer correct="false">A burning bush</answer>
+    <answer correct="false">A dream at night</answer>
+    <answer correct="true">The whirlwind</answer>
+    <answer correct="false">A still, small voice</answer>
+    <explanation lang="en">'Then the LORD answered Job out of the whirlwind': 'Where were you when I laid the foundations of the earth?' (Job 38).</explanation>
+  </question>
+  <question id="bagrut_bible_196" level="5">
+    <prompt lang="en">What is the structure of the Book of Job?</prompt>
+    <answer correct="false">All prose, told in time order</answer>
+    <answer correct="false">All poetry, with no story</answer>
+    <answer correct="true">Poetry inside a prose frame story</answer>
+    <answer correct="false">Letters between Job and God</answer>
+    <explanation lang="en">The opening (chapters 1-2) and ending (42) are a prose story; between them the debate of Job and his friends is poetry.</explanation>
+  </question>
+  <question id="bagrut_bible_197" level="5">
+    <prompt lang="en">Which is the longest psalm, with eight verses for each letter?</prompt>
+    <answer correct="false">Psalm 23</answer>
+    <answer correct="true">Psalm 119</answer>
+    <answer correct="false">Psalm 150</answer>
+    <answer correct="false">Psalm 145</answer>
+    <explanation lang="en">Psalm 119 is an acrostic with eight verses for each of the 22 Hebrew letters, 176 verses in all.</explanation>
+  </question>
+  <question id="bagrut_bible_198" level="5">
+    <prompt lang="en">Complete Ecclesiastes: 'Cast your bread upon the waters...'</prompt>
+    <answer correct="false">and the fish of the sea will eat it</answer>
+    <answer correct="false">for the sea will never be full</answer>
+    <answer correct="false">and return to your own house in peace</answer>
+    <answer correct="true">for after many days you will find it</answer>
+    <explanation lang="en">'Cast your bread upon the waters, for after many days you will find it' (Ecclesiastes 11). 'The sea is not full' is from chapter 1.</explanation>
+  </question>
+  <question id="bagrut_bible_199" level="5">
+    <prompt lang="en">Complete Proverbs 6: 'Go to the ant, you sluggard...'</prompt>
+    <answer correct="true">consider her ways and be wise</answer>
+    <answer correct="false">and learn from her to build</answer>
+    <answer correct="false">and see how small she is</answer>
+    <answer correct="false">and rest in the shade</answer>
+    <explanation lang="en">'Go to the ant, you sluggard; consider her ways and be wise' (Proverbs 6). The ant stores food in summer with no ruler over it.</explanation>
+  </question>
+  <question id="bagrut_bible_200" level="5">
+    <prompt lang="en">What custom sealed the deal between Boaz and the redeemer at the city gate?</prompt>
+    <answer correct="false">Breaking a jar</answer>
+    <answer correct="true">Taking off a sandal</answer>
+    <answer correct="false">Exchanging gold rings</answer>
+    <answer correct="false">Planting a tree</answer>
+    <explanation lang="en">'This was the custom in former times in Israel concerning redeeming: a man drew off his sandal and gave it to the other' (Ruth 4).</explanation>
+  </question>
+</question-bank>

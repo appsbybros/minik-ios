@@ -122,7 +122,8 @@ enum AResources {
     // MARK: Language (DESIGN 2.7)
 
     /// Resources' `configuration.locales[0]`: the device locale the resources act for (strings, plural rules,
-    /// format locale). The app window's configuration, i.e. the first of Locale.preferredLanguages.
+    /// format locale). The app window's configuration, i.e. the first of Locale.preferredLanguages, or the texts'
+    /// language the activities gave it (AConfiguration.contextLocale, Android b472e60's AppLanguageContext).
     static var configurationLocale: ALocale {
         if let locale = localeOverride {
             return locale

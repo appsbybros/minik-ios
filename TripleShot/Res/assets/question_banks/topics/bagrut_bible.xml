@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="GENERAL_KNOWLEDGE" language="he">
+  <question id="bagrut_bible_001" level="1">
+    <prompt lang="he">מהו הספר הראשון בתורה?</prompt>
+    <answer correct="false">שמות</answer>
+    <answer correct="true">בראשית</answer>
+    <answer correct="false">ויקרא</answer>
+    <answer correct="false">דברים</answer>
+    <explanation lang="he">התורה פותחת בספר בראשית, ואחריו באים שמות, ויקרא, במדבר ודברים.</explanation>
+  </question>
+  <question id="bagrut_bible_002" level="1">
+    <prompt lang="he">לפי סיפור הבריאה, באיזה יום שבת אלוהים ממלאכתו?</prompt>
+    <answer correct="false">ביום השישי</answer>
+    <answer correct="false">ביום הראשון</answer>
+    <answer correct="true">ביום השביעי</answer>
+    <answer correct="false">ביום הרביעי</answer>
+    <explanation lang="he">בבראשית ב נאמר שאלוהים כילה את מלאכתו וביום השביעי שבת, ולכן בירך וקידש אותו.</explanation>
+  </question>
+  <question id="bagrut_bible_003" level="1">
+    <prompt lang="he">מי בנה תיבה לפני המבול?</prompt>
+    <answer correct="false">אברהם</answer>
+    <answer correct="false">אדם</answer>
+    <answer correct="false">משה</answer>
+    <answer correct="true">נח</answer>
+    <explanation lang="he">אלוהים ציווה על נח לבנות תיבה מעצי גופר ולהכניס אליה את משפחתו ובעלי חיים מכל המינים.</explanation>
+  </question>
+  <question id="bagrut_bible_004" level="1">
+    <prompt lang="he">מי הרג את אחיו הבל?</prompt>
+    <answer correct="true">קין</answer>
+    <answer correct="false">שת</answer>
+    <answer correct="false">חם</answer>
+    <answer correct="false">לוט</answer>
+    <explanation lang="he">קין, בנם הבכור של אדם וחוה, קם על הבל אחיו בשדה והרג אותו.</explanation>
+  </question>
+  <question id="bagrut_bible_005" level="1">
+    <prompt lang="he">ממה מורכבות ראשי התיבות תנ״ך?</prompt>
+    <answer correct="false">תלמוד, נביאים, כתובים</answer>
+    <answer correct="false">תורה, משנה, כתובים</answer>
+    <answer correct="true">תורה, נביאים, כתובים</answer>
+    <answer correct="false">תורה, נביאים, קבלה</answer>
+    <explanation lang="he">תנ״ך הוא ראשי תיבות של שלושת חלקיו: תורה, נביאים וכתובים.</explanation>
+  </question>
+  <question id="bagrut_bible_006" level="2">
+    <prompt lang="he">איזה ספר בתורה בא מיד אחרי ספר שמות?</prompt>
+    <answer correct="true">ויקרא</answer>
+    <answer correct="false">במדבר</answer>
+    <answer correct="false">דברים</answer>
+    <answer correct="false">בראשית</answer>
+    <explanation lang="he">סדר חמשת חומשי התורה: בראשית, שמות, ויקרא, במדבר ודברים.</explanation>
+  </question>
+  <question id="bagrut_bible_007" level="2">
+    <prompt lang="he">מה נתן אלוהים בענן כאות לברית אחרי המבול?</prompt>
+    <answer correct="true">את הקשת</answer>
+    <answer correct="false">כוכב חדש</answer>
+    <answer correct="false">ליקוי ירח</answer>
+    <answer correct="false">עמוד אש</answer>
+    <explanation lang="he">אלוהים הבטיח לנח שלא יהיה עוד מבול, ונתן את הקשת בענן כאות הברית.</explanation>
+  </question>
+  <question id="bagrut_bible_008" level="2">
+    <prompt lang="he">מאיזו עיר יצאה משפחת אברם לפני שהגיעה לחרן?</prompt>
+    <answer correct="false">נינוה שבאשור</answer>
+    <answer correct="false">דמשק שבארם</answer>
+    <answer correct="false">צור שבפניקיה</answer>
+    <answer correct="true">אור כשדים</answer>
+    <explanation lang="he">תרח לקח את אברם, את שרי ואת לוט מאור כשדים בדרך לכנען, והם התיישבו בחרן (בראשית יא).</explanation>
+  </question>
+  <question id="bagrut_bible_009" level="2">
+    <prompt lang="he">אילו שתי ערים נהפכו בגופרית ואש בימי אברהם?</prompt>
+    <answer correct="false">יריחו והעי</answer>
+    <answer correct="false">נינוה ובבל</answer>
+    <answer correct="false">שכם ובית אל</answer>
+    <answer correct="true">סדום ועמורה</answer>
+    <explanation lang="he">סדום ועמורה נהפכו בגופרית ואש. לוט ניצל, ואשתו, שהביטה אחורה, הפכה לנציב מלח.</explanation>
+  </question>
+  <question id="bagrut_bible_010" level="2">
+    <prompt lang="he">מי הייתה אשת אברהם ואמו של יצחק?</prompt>
+    <answer correct="false">הגר</answer>
+    <answer correct="true">שרה</answer>
+    <answer correct="false">רבקה</answer>
+    <answer correct="false">קטורה</answer>
+    <explanation lang="he">שרה ילדה את יצחק בזקנתה, כפי שהובטח לאברהם. הגר, שפחתה, הייתה אמו של ישמעאל.</explanation>
+  </question>
+  <question id="bagrut_bible_011" level="3">
+    <prompt lang="he">כמה ספרים יש בתנ״ך לפי המניין היהודי המקובל?</prompt>
+    <answer correct="false">18</answer>
+    <answer correct="true">24</answer>
+    <answer correct="false">39</answer>
+    <answer correct="false">54</answer>
+    <explanation lang="he">המניין המקובל הוא 24: חמישה בתורה, שמונה בנביאים ו-11 בכתובים. תרי עשר נחשב לספר אחד.</explanation>
+  </question>
+  <question id="bagrut_bible_012" level="3">
+    <prompt lang="he">איזה מהספרים הבאים שייך לכתובים?</prompt>
+    <answer correct="false">שופטים</answer>
+    <answer correct="true">רות</answer>
+    <answer correct="false">ישעיהו</answer>
+    <answer correct="false">מלכים</answer>
+    <explanation lang="he">רות היא אחת מחמש המגילות שבכתובים. שופטים ומלכים הם נביאים ראשונים, וישעיהו מהנביאים האחרונים.</explanation>
+  </question>
+  <question id="bagrut_bible_013" level="3">
+    <prompt lang="he">לפי בראשית יא, מדוע נקראה העיר שבה נבנה המגדל בשם בבל?</prompt>
+    <answer correct="true">כי שם בלל אלוהים את שפתם</answer>
+    <answer correct="false">על שם המלך הראשון שמלך בה</answer>
+    <answer correct="false">כי המגדל הגיע עד השמים</answer>
+    <answer correct="false">על שם הנהר שזרם לידה</answer>
+    <explanation lang="he">"על כן קרא שמה בבל כי שם בלל ה׳ שפת כל הארץ" (בראשית יא). זהו הסבר אטיולוגי לשם.</explanation>
+  </question>
+  <question id="bagrut_bible_014" level="3">
+    <prompt lang="he">לאן נצטווה אברהם ללכת כדי להעלות את יצחק לעולה?</prompt>
+    <answer correct="true">אל ארץ המוריה</answer>
+    <answer correct="false">אל הר סיני</answer>
+    <answer correct="false">אל הר הכרמל</answer>
+    <answer correct="false">אל הר נבו</answer>
+    <explanation lang="he">בעקדה נאמר לאברהם: "לך לך אל ארץ המוריה והעלהו שם לעולה על אחד ההרים" (בראשית כב).</explanation>
+  </question>
+  <question id="bagrut_bible_015" level="3">
+    <prompt lang="he">איזה מבני נח ראה את ערוות אביו כשנח שכב שיכור?</prompt>
+    <answer correct="false">שם</answer>
+    <answer correct="false">יפת</answer>
+    <answer correct="false">כנען</answer>
+    <answer correct="true">חם</answer>
+    <explanation lang="he">חם, אבי כנען, ראה את ערוות אביו וסיפר לאחיו. שם ויפת כיסו את נח בשמלה (בראשית ט).</explanation>
+  </question>
+  <question id="bagrut_bible_016" level="4">
+    <prompt lang="he">מי היה מלך שלם שהוציא לחם ויין לקראת אברם?</prompt>
+    <answer correct="false">אבימלך</answer>
+    <answer correct="false">כדרלעומר</answer>
+    <answer correct="true">מלכי־צדק</answer>
+    <answer correct="false">אמרפל</answer>
+    <explanation lang="he">אחרי ניצחונו של אברם על המלכים, מלכי־צדק מלך שלם הוציא לחם ויין ובירך אותו (בראשית יד).</explanation>
+  </question>
+  <question id="bagrut_bible_017" level="4">
+    <prompt lang="he">בברית בין הבתרים, כמה שנים נאמר לאברם שזרעו יעונה בארץ לא להם?</prompt>
+    <answer correct="false">40 שנה</answer>
+    <answer correct="true">400 שנה</answer>
+    <answer correct="false">70 שנה</answer>
+    <answer correct="false">210 שנים</answer>
+    <explanation lang="he">בבראשית טו נאמר: "גר יהיה זרעך בארץ לא להם, ועבדום וענו אתם ארבע מאות שנה".</explanation>
+  </question>
+  <question id="bagrut_bible_018" level="4">
+    <prompt lang="he">לפי בראשית א, מה נברא ביום הרביעי?</prompt>
+    <answer correct="false">הצמחים והעצים</answer>
+    <answer correct="false">הדגים והעופות</answer>
+    <answer correct="true">השמש, הירח והכוכבים</answer>
+    <answer correct="false">חיות היבשה והאדם</answer>
+    <explanation lang="he">ביום הרביעי נבראו המאורות "להבדיל בין היום ובין הלילה". הצמחים ביום השלישי, הדגים והעופות בחמישי.</explanation>
+  </question>
+  <question id="bagrut_bible_019" level="4">
+    <prompt lang="he">איך נקרא סיפור מקראי שמסביר את מקורו של שם, מנהג או מקום?</prompt>
+    <answer correct="false">משל</answer>
+    <answer correct="false">סיפור מסגרת</answer>
+    <answer correct="true">סיפור אטיולוגי</answer>
+    <answer correct="false">סיפור הקדשה</answer>
+    <explanation lang="he">סיפור אטיולוגי (סיבתי) מסביר איך נוצרו שם, מנהג או תופעה, כמו השם בבל או נציב המלח של אשת לוט.</explanation>
+  </question>
+  <question id="bagrut_bible_020" level="4">
+    <prompt lang="he">מאיזו ארץ הייתה הגר, שפחת שרה?</prompt>
+    <answer correct="false">מואב</answer>
+    <answer correct="true">מצרים</answer>
+    <answer correct="false">ארם</answer>
+    <answer correct="false">פלשת</answer>
+    <explanation lang="he">בבראשית טז נאמר: "ולה שפחה מצרית ושמה הגר". הגר ילדה לאברם את ישמעאל.</explanation>
+  </question>
+  <question id="bagrut_bible_021" level="5">
+    <prompt lang="he">ממי קנה אברהם את מערת המכפלה?</prompt>
+    <answer correct="false">אבימלך מלך גרר</answer>
+    <answer correct="false">מלכי־צדק מלך שלם</answer>
+    <answer correct="true">עפרון החתי</answer>
+    <answer correct="false">לבן הארמי</answer>
+    <explanation lang="he">אברהם קנה את מערת המכפלה מעפרון החתי בארבע מאות שקל כסף, כדי לקבור בה את שרה (בראשית כג).</explanation>
+  </question>
+  <question id="bagrut_bible_022" level="5">
+    <prompt lang="he">איזה מהבאים הוא אחד מארבעת הנהרות שיוצאים מגן עדן?</prompt>
+    <answer correct="false">הירדן</answer>
+    <answer correct="false">הקישון</answer>
+    <answer correct="false">הירמוך</answer>
+    <answer correct="true">פישון</answer>
+    <explanation lang="he">בבראשית ב נהר יוצא מעדן ונפרד לארבעה ראשים: פישון, גיחון, חידקל ופרת.</explanation>
+  </question>
+  <question id="bagrut_bible_023" level="5">
+    <prompt lang="he">בן כמה היה אברהם כשנולד לו יצחק?</prompt>
+    <answer correct="true">100</answer>
+    <answer correct="false">75</answer>
+    <answer correct="false">86</answer>
+    <answer correct="false">120</answer>
+    <explanation lang="he">"ואברהם בן מאת שנה בהולד לו את יצחק בנו" (בראשית כא). בן 86 היה כשנולד לו ישמעאל.</explanation>
+  </question>
+  <question id="bagrut_bible_024" level="5">
+    <prompt lang="he">מהי "מילה מנחה" בניתוח ספרותי של סיפור מקראי?</prompt>
+    <answer correct="false">המילה הראשונה של הסיפור</answer>
+    <answer correct="false">מילה שמופיעה בשם הספר</answer>
+    <answer correct="false">מילה נדירה שמופיעה פעם אחת</answer>
+    <answer correct="true">מילה שחוזרת ומכוונת לרעיון</answer>
+    <explanation lang="he">מילה מנחה (מונח של מרטין בובר) חוזרת בסיפור כמה פעמים ומכוונת את הקורא אל הרעיון המרכזי שלו.</explanation>
+  </question>
+  <question id="bagrut_bible_025" level="5">
+    <prompt lang="he">לפי הסדר המקובל בדפוס, באיזה ספר מסתיים התנ״ך?</prompt>
+    <answer correct="true">דברי הימים</answer>
+    <answer correct="false">מלאכי</answer>
+    <answer correct="false">נחמיה</answer>
+    <answer correct="false">אסתר</answer>
+    <explanation lang="he">בסדר המודפס המקובל, הכתובים מסתיימים בעזרא-נחמיה ואחריו בדברי הימים, החותם את התנ״ך.</explanation>
+  </question>
+  <question id="bagrut_bible_026" level="1">
+    <prompt lang="he">מי היו בניהם התאומים של יצחק ורבקה?</prompt>
+    <answer correct="false">קין והבל</answer>
+    <answer correct="false">יצחק וישמעאל</answer>
+    <answer correct="true">יעקב ועשו</answer>
+    <answer correct="false">אפרים ומנשה</answer>
+    <explanation lang="he">רבקה ילדה תאומים: עשו יצא ראשון, ויעקב יצא אחריו כשידו אוחזת בעקב אחיו.</explanation>
+  </question>
+  <question id="bagrut_bible_027" level="1">
+    <prompt lang="he">איזו מתנה נתן יעקב ליוסף ועוררה את קנאת אחיו?</prompt>
+    <answer correct="true">כתונת פסים</answer>
+    <answer correct="false">טבעת זהב</answer>
+    <answer correct="false">חרב מעוטרת</answer>
+    <answer correct="false">סוס לבן</answer>
+    <explanation lang="he">יעקב אהב את יוסף מכל בניו ועשה לו כתונת פסים, והאחים שנאו אותו (בראשית לז).</explanation>
+  </question>
+  <question id="bagrut_bible_028" level="1">
+    <prompt lang="he">כמה בנים היו ליעקב?</prompt>
+    <answer correct="false">7</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">13</answer>
+    <answer correct="true">12</answer>
+    <explanation lang="he">ליעקב היו 12 בנים מארבע נשים, ומהם יצאו שבטי ישראל. הייתה לו גם בת, דינה.</explanation>
+  </question>
+  <question id="bagrut_bible_029" level="1">
+    <prompt lang="he">לאיזו ארץ הורד יוסף אחרי שאחיו מכרו אותו?</prompt>
+    <answer correct="false">בבל</answer>
+    <answer correct="true">מצרים</answer>
+    <answer correct="false">אשור</answer>
+    <answer correct="false">מואב</answer>
+    <explanation lang="he">האחים מכרו את יוסף לישמעאלים, ואלה הורידו אותו מצרימה ומכרו אותו לפוטיפר.</explanation>
+  </question>
+  <question id="bagrut_bible_030" level="1">
+    <prompt lang="he">מה מכר עשו ליעקב תמורת נזיד עדשים?</prompt>
+    <answer correct="false">את חרבו</answer>
+    <answer correct="true">את הבכורה</answer>
+    <answer correct="false">את שדהו</answer>
+    <answer correct="false">את הברכה</answer>
+    <explanation lang="he">עשו חזר עייף מהשדה ומכר ליעקב את בכורתו תמורת לחם ונזיד עדשים: "ויבז עשו את הבכורה".</explanation>
+  </question>
+  <question id="bagrut_bible_031" level="2">
+    <prompt lang="he">מה ראה יעקב בחלומו בבית אל?</prompt>
+    <answer correct="false">סנה בוער באש</answer>
+    <answer correct="false">שבע פרות בריאות</answer>
+    <answer correct="true">סולם ומלאכים עליו</answer>
+    <answer correct="false">גפן עם שלושה שריגים</answer>
+    <explanation lang="he">יעקב חלם על סולם מוצב ארצה וראשו מגיע השמימה, ומלאכים עולים ויורדים בו. הוא קרא למקום בית אל.</explanation>
+  </question>
+  <question id="bagrut_bible_032" level="2">
+    <prompt lang="he">באיזו מבנות לבן התאהב יעקב ועבד בעבורה?</prompt>
+    <answer correct="false">לאה</answer>
+    <answer correct="true">רחל</answer>
+    <answer correct="false">דינה</answer>
+    <answer correct="false">זלפה</answer>
+    <explanation lang="he">יעקב עבד שבע שנים בעבור רחל, אך לבן נתן לו את לאה, ויעקב עבד עוד שבע שנים בעבור רחל.</explanation>
+  </question>
+  <question id="bagrut_bible_033" level="2">
+    <prompt lang="he">איזה שם חדש קיבל יעקב אחרי שנאבק עם האיש במעבר יבוק?</prompt>
+    <answer correct="false">אברהם</answer>
+    <answer correct="true">ישראל</answer>
+    <answer correct="false">יהודה</answer>
+    <answer correct="false">אדום</answer>
+    <explanation lang="he">"לא יעקב ייאמר עוד שמך כי אם ישראל, כי שרית עם אלוהים ועם אנשים ותוכל" (בראשית לב).</explanation>
+  </question>
+  <question id="bagrut_bible_034" level="2">
+    <prompt lang="he">לפי יוסף, מה פירוש חלום פרעה על שבע הפרות הטובות ושבע הרעות?</prompt>
+    <answer correct="false">שבע שנות מלחמה</answer>
+    <answer correct="false">שבעה מלכים ברצף</answer>
+    <answer correct="false">שבע מכות על מצרים</answer>
+    <answer correct="true">שנות שובע ואחריהן רעב</answer>
+    <explanation lang="he">יוסף פתר שיבואו שבע שנות שובע גדול ואחריהן שבע שנות רעב, והציע לאגור תבואה בשנים הטובות.</explanation>
+  </question>
+  <question id="bagrut_bible_035" level="2">
+    <prompt lang="he">מי מהאחים הציע למכור את יוסף לישמעאלים במקום להרוג אותו?</prompt>
+    <answer correct="false">ראובן</answer>
+    <answer correct="false">שמעון</answer>
+    <answer correct="true">יהודה</answer>
+    <answer correct="false">לוי</answer>
+    <explanation lang="he">יהודה אמר: "מה בצע כי נהרוג את אחינו" והציע למכור אותו. ראובן הציע קודם להשליכו לבור כדי להצילו.</explanation>
+  </question>
+  <question id="bagrut_bible_036" level="3">
+    <prompt lang="he">איך גרם יעקב ליצחק העיוור לברך אותו במקום את עשו?</prompt>
+    <answer correct="false">הגיע בלילה ולא דיבר</answer>
+    <answer correct="false">שלח משרת במקומו</answer>
+    <answer correct="true">לבש בגדי עשו ועורות גדיים</answer>
+    <answer correct="false">כיסה את פניו בצעיף</answer>
+    <explanation lang="he">בעצת רבקה לבש יעקב את בגדי עשו ושם עורות גדיים על ידיו ועל צווארו, כי עשו היה איש שעיר.</explanation>
+  </question>
+  <question id="bagrut_bible_037" level="3">
+    <prompt lang="he">באיזה אזור במצרים התיישבו יעקב ובניו?</prompt>
+    <answer correct="false">בעיר נוף</answer>
+    <answer correct="true">בארץ גושן</answer>
+    <answer correct="false">במדבר סיני</answer>
+    <answer correct="false">בארץ כוש</answer>
+    <explanation lang="he">יוסף ביקש מפרעה שבני משפחתו ישבו בארץ גושן, אזור מרעה טוב לצאנם (בראשית מו-מז).</explanation>
+  </question>
+  <question id="bagrut_bible_038" level="3">
+    <prompt lang="he">מי היה אחיו הצעיר של יוסף, בנה השני של רחל?</prompt>
+    <answer correct="true">בנימין</answer>
+    <answer correct="false">ראובן</answer>
+    <answer correct="false">דן</answer>
+    <answer correct="false">אשר</answer>
+    <explanation lang="he">רחל ילדה את יוסף ואת בנימין, ומתה בלידת בנימין בדרך לבית לחם (בראשית לה).</explanation>
+  </question>
+  <question id="bagrut_bible_039" level="3">
+    <prompt lang="he">מה הטמין יוסף באמתחת בנימין כדי לבחון את אחיו?</prompt>
+    <answer correct="true">את גביע הכסף שלו</answer>
+    <answer correct="false">את טבעת החותם שלו</answer>
+    <answer correct="false">פגיון מצרי</answer>
+    <answer correct="false">את כתונת הפסים</answer>
+    <explanation lang="he">יוסף ציווה לשים את גביע הכסף שלו באמתחת בנימין, ואז האשים את האחים בגניבה כדי לבחון אותם (בראשית מד).</explanation>
+  </question>
+  <question id="bagrut_bible_040" level="3">
+    <prompt lang="he">בבית מי שימש יוסף עבד במצרים?</prompt>
+    <answer correct="false">שר המשקים</answer>
+    <answer correct="true">פוטיפר</answer>
+    <answer correct="false">פוטי פרע</answer>
+    <answer correct="false">שר האופים</answer>
+    <explanation lang="he">יוסף נמכר לפוטיפר, סריס פרעה ושר הטבחים. אשת פוטיפר העלילה עליו, והוא הושלך לבית הסוהר.</explanation>
+  </question>
+  <question id="bagrut_bible_041" level="4">
+    <prompt lang="he">איך קרא יעקב למקום שבו נאבק, באומרו "ראיתי אלוהים פנים אל פנים"?</prompt>
+    <answer correct="true">פניאל</answer>
+    <answer correct="false">בית אל</answer>
+    <answer correct="false">מחניים</answer>
+    <answer correct="false">סוכות</answer>
+    <explanation lang="he">יעקב קרא למקום פניאל, "כי ראיתי אלוהים פנים אל פנים". בית אל, מחניים וסוכות נקראו כך בסיפורים אחרים.</explanation>
+  </question>
+  <question id="bagrut_bible_042" level="4">
+    <prompt lang="he">מי היו שני בניו של יוסף?</prompt>
+    <answer correct="false">פרץ וזרח</answer>
+    <answer correct="false">ער ואונן</answer>
+    <answer correct="false">גרשם ואליעזר</answer>
+    <answer correct="true">מנשה ואפרים</answer>
+    <explanation lang="he">אסנת ילדה ליוסף במצרים את מנשה ואת אפרים. יעקב שיכל את ידיו בברכתם ושם את אפרים לפני מנשה.</explanation>
+  </question>
+  <question id="bagrut_bible_043" level="4">
+    <prompt lang="he">מה ניבא פתרונו של יוסף לחלום שר האופים?</prompt>
+    <answer correct="false">שישוב לתפקידו</answer>
+    <answer correct="false">שישוחרר ויחזור לביתו</answer>
+    <answer correct="false">שימונה ליועץ של פרעה</answer>
+    <answer correct="true">שייתלה על עץ</answer>
+    <explanation lang="he">יוסף פתר ששר המשקים ישוב לכנו בעוד שלושה ימים ושר האופים ייתלה, וכך קרה ביום הולדת פרעה (בראשית מ).</explanation>
+  </question>
+  <question id="bagrut_bible_044" level="4">
+    <prompt lang="he">מי נשא את הנאום שבעקבותיו התוודע יוסף לאחיו?</prompt>
+    <answer correct="true">יהודה</answer>
+    <answer correct="false">ראובן</answer>
+    <answer correct="false">שמעון</answer>
+    <answer correct="false">לוי</answer>
+    <explanation lang="he">יהודה ניגש ליוסף והציע להישאר עבד במקום בנימין. יוסף לא יכול עוד להתאפק ואמר: "אני יוסף" (בראשית מד-מה).</explanation>
+  </question>
+  <question id="bagrut_bible_045" level="4">
+    <prompt lang="he">את מי מהאחים השאיר יוסף אסור במצרים עד שיביאו את בנימין?</prompt>
+    <answer correct="false">ראובן</answer>
+    <answer correct="false">יהודה</answer>
+    <answer correct="false">לוי</answer>
+    <answer correct="true">שמעון</answer>
+    <explanation lang="he">יוסף לקח את שמעון ואסר אותו לעיני אחיו, ושלח את האחרים להביא את בנימין (בראשית מב).</explanation>
+  </question>
+  <question id="bagrut_bible_046" level="5">
+    <prompt lang="he">איזה שם מצרי נתן פרעה ליוסף?</prompt>
+    <answer correct="false">פוטיפר</answer>
+    <answer correct="true">צפנת פענח</answer>
+    <answer correct="false">פוטי פרע</answer>
+    <answer correct="false">שישק</answer>
+    <explanation lang="he">פרעה קרא ליוסף צפנת פענח ונתן לו לאישה את אסנת בת פוטי פרע כהן און (בראשית מא).</explanation>
+  </question>
+  <question id="bagrut_bible_047" level="5">
+    <prompt lang="he">בן כמה היה יוסף כשעמד לפני פרעה?</prompt>
+    <answer correct="false">17</answer>
+    <answer correct="false">20</answer>
+    <answer correct="true">30</answer>
+    <answer correct="false">40</answer>
+    <explanation lang="he">"ויוסף בן שלושים שנה בעמדו לפני פרעה" (בראשית מא). כשאחיו מכרו אותו היה בן 17.</explanation>
+  </question>
+  <question id="bagrut_bible_048" level="5">
+    <prompt lang="he">בבראשית לח, מה הייתה תמר ליהודה?</prompt>
+    <answer correct="false">אחותו</answer>
+    <answer correct="false">בתו</answer>
+    <answer correct="false">אשתו</answer>
+    <answer correct="true">כלתו</answer>
+    <explanation lang="he">תמר הייתה כלתו של יהודה, אשת בנו ער. היא ילדה ליהודה את התאומים פרץ וזרח.</explanation>
+  </question>
+  <question id="bagrut_bible_049" level="5">
+    <prompt lang="he">איזו "סצנת דפוס" משותפת לסיפורי רבקה, רחל וציפורה?</prompt>
+    <answer correct="false">חלום בלילה</answer>
+    <answer correct="false">מאבק בלילה</answer>
+    <answer correct="true">פגישה ליד באר</answer>
+    <answer correct="false">ברכה לפני מוות</answer>
+    <explanation lang="he">סצנת האירוסין ליד הבאר חוזרת: עבד אברהם פוגש את רבקה, יעקב את רחל ומשה את ציפורה.</explanation>
+  </question>
+  <question id="bagrut_bible_050" level="5">
+    <prompt lang="he">מה גנבה רחל מאביה לבן כשברחה עם יעקב?</prompt>
+    <answer correct="true">את התרפים</answer>
+    <answer correct="false">את טבעת החותם</answer>
+    <answer correct="false">את גביע הכסף</answer>
+    <answer correct="false">את מקל הרועים</answer>
+    <explanation lang="he">רחל גנבה את התרפים של אביה והסתירה אותם בכר הגמל. לבן חיפש ולא מצא אותם (בראשית לא).</explanation>
+  </question>
+  <question id="bagrut_bible_051" level="1">
+    <prompt lang="he">מי הוביל את בני ישראל ביציאת מצרים?</prompt>
+    <answer correct="false">יהושע</answer>
+    <answer correct="false">אהרן</answer>
+    <answer correct="false">יוסף</answer>
+    <answer correct="true">משה</answer>
+    <explanation lang="he">משה הוציא את בני ישראל ממצרים, ולצדו אהרן אחיו. אחרי מותו של משה הנהיג אותם יהושע.</explanation>
+  </question>
+  <question id="bagrut_bible_052" level="1">
+    <prompt lang="he">כמה מכות הובאו על מצרים לפי ספר שמות?</prompt>
+    <answer correct="false">7</answer>
+    <answer correct="true">10</answer>
+    <answer correct="false">12</answer>
+    <answer correct="false">40</answer>
+    <explanation lang="he">עשר מכות פגעו במצרים, מדם ועד מכת בכורות, ורק אחרי האחרונה שילח פרעה את העם.</explanation>
+  </question>
+  <question id="bagrut_bible_053" level="1">
+    <prompt lang="he">על איזה הר ניתנו עשרת הדיברות?</prompt>
+    <answer correct="false">הר הכרמל</answer>
+    <answer correct="true">הר סיני</answer>
+    <answer correct="false">הר המוריה</answer>
+    <answer correct="false">הר החרמון</answer>
+    <explanation lang="he">בני ישראל חנו מול הר סיני ושמעו שם את עשרת הדיברות, ומשה עלה להר וקיבל את לוחות הברית.</explanation>
+  </question>
+  <question id="bagrut_bible_054" level="1">
+    <prompt lang="he">היכן הוסתר משה כשהיה תינוק?</prompt>
+    <answer correct="true">בתיבה בין הסוף ביאור</answer>
+    <answer correct="false">במערה במדבר</answer>
+    <answer correct="false">באוהל בארץ מדין</answer>
+    <answer correct="false">בבאר בארץ גושן</answer>
+    <explanation lang="he">אמו של משה שמה אותו בתיבת גומא בין הסוף על שפת היאור, ובת פרעה מצאה אותו ואימצה אותו.</explanation>
+  </question>
+  <question id="bagrut_bible_055" level="1">
+    <prompt lang="he">מהי האחרונה מבין עשר המכות?</prompt>
+    <answer correct="true">מכת בכורות</answer>
+    <answer correct="false">מכת צפרדע</answer>
+    <answer correct="false">מכת חושך</answer>
+    <answer correct="false">מכת ארבה</answer>
+    <explanation lang="he">המכה העשירית הייתה מכת בכורות. חושך הייתה המכה התשיעית, וארבה השמינית.</explanation>
+  </question>
+  <question id="bagrut_bible_056" level="2">
+    <prompt lang="he">מהי הראשונה מבין עשר המכות?</prompt>
+    <answer correct="false">צפרדע</answer>
+    <answer correct="false">ברד</answer>
+    <answer correct="false">כינים</answer>
+    <answer correct="true">דם</answer>
+    <explanation lang="he">במכה הראשונה הפכו מי היאור לדם, והדגה מתה. אחריה באה מכת הצפרדע.</explanation>
+  </question>
+  <question id="bagrut_bible_057" level="2">
+    <prompt lang="he">מה היה המזון דמוי הלחם שאכלו בני ישראל במדבר ארבעים שנה?</prompt>
+    <answer correct="false">שליו</answer>
+    <answer correct="false">עדשים</answer>
+    <answer correct="false">מצות</answer>
+    <answer correct="true">המן</answer>
+    <explanation lang="he">המן הופיע בכל בוקר עם הטל, ובני ישראל אכלו אותו ארבעים שנה עד שהגיעו לגבול ארץ כנען (שמות טז).</explanation>
+  </question>
+  <question id="bagrut_bible_058" level="2">
+    <prompt lang="he">מי היה אחיו של משה, ששימש לו פה מול פרעה?</prompt>
+    <answer correct="false">יהושע</answer>
+    <answer correct="false">כלב</answer>
+    <answer correct="true">אהרן</answer>
+    <answer correct="false">חור</answer>
+    <explanation lang="he">משה אמר שהוא "כבד פה", ואהרן אחיו מונה לדבר בשמו. אהרן היה לכהן הגדול הראשון.</explanation>
+  </question>
+  <question id="bagrut_bible_059" level="2">
+    <prompt lang="he">מה עשו בני ישראל בזמן שמשה שהה על ההר?</prompt>
+    <answer correct="false">נחש נחושת</answer>
+    <answer correct="false">מנורת זהב</answer>
+    <answer correct="false">מזבח אבנים</answer>
+    <answer correct="true">עגל זהב</answer>
+    <explanation lang="he">העם חשב שמשה מתמהמה, ואהרן עשה עגל זהב. משה ירד, ראה את העגל ושבר את הלוחות (שמות לב).</explanation>
+  </question>
+  <question id="bagrut_bible_060" level="2">
+    <prompt lang="he">איזה ים נבקע כדי שבני ישראל יעברו בו?</prompt>
+    <answer correct="false">ים המלח</answer>
+    <answer correct="false">הים התיכון</answer>
+    <answer correct="false">ים כנרת</answer>
+    <answer correct="true">ים סוף</answer>
+    <explanation lang="he">בני ישראל עברו ביבשה בתוך ים סוף, והמים שבו וכיסו את רכב פרעה. אחר כך שרו את שירת הים.</explanation>
+  </question>
+  <question id="bagrut_bible_061" level="3">
+    <prompt lang="he">מתוך מה דיבר אלוהים עם משה לראשונה, בהר חורב?</prompt>
+    <answer correct="false">מתוך עמוד ענן</answer>
+    <answer correct="true">מתוך הסנה הבוער</answer>
+    <answer correct="false">מתוך סערה</answer>
+    <answer correct="false">מתוך קול דממה דקה</answer>
+    <explanation lang="he">משה רעה את צאן יתרו וראה סנה בוער באש ואיננו אוכל, ושם נקרא לשליחותו (שמות ג).</explanation>
+  </question>
+  <question id="bagrut_bible_062" level="3">
+    <prompt lang="he">מי היה חותנו של משה, כהן מדין?</prompt>
+    <answer correct="false">לבן</answer>
+    <answer correct="true">יתרו</answer>
+    <answer correct="false">בלעם</answer>
+    <answer correct="false">בלק</answer>
+    <explanation lang="he">משה ברח למדין, נשא את ציפורה בת יתרו ורעה את צאנו. יתרו יעץ לו אחר כך למנות שופטים לעם.</explanation>
+  </question>
+  <question id="bagrut_bible_063" level="3">
+    <prompt lang="he">במה סימנו בני ישראל את המשקוף והמזוזות בליל מכת בכורות?</prompt>
+    <answer correct="false">בשמן זית</answer>
+    <answer correct="false">במים</answer>
+    <answer correct="true">בדם השה</answer>
+    <answer correct="false">ביין</answer>
+    <explanation lang="he">כל משפחה שחטה שה ונתנה מדמו על המשקוף ועל המזוזות, כדי שהמשחית יפסח על בתיה (שמות יב).</explanation>
+  </question>
+  <question id="bagrut_bible_064" level="3">
+    <prompt lang="he">מי תמכו בידי משה במלחמה בעמלק?</prompt>
+    <answer correct="false">יהושע וכלב</answer>
+    <answer correct="true">אהרן וחור</answer>
+    <answer correct="false">נדב ואביהוא</answer>
+    <answer correct="false">אלעזר ואיתמר</answer>
+    <explanation lang="he">כשמשה הרים את ידו גבר ישראל. אהרן וחור תמכו בידיו עד בוא השמש, ויהושע ניצח את עמלק (שמות יז).</explanation>
+  </question>
+  <question id="bagrut_bible_065" level="3">
+    <prompt lang="he">באיזה ספר בתורה מופיע הפסוק "שמע ישראל, ה׳ אלוהינו, ה׳ אחד"?</prompt>
+    <answer correct="false">שמות</answer>
+    <answer correct="false">ויקרא</answer>
+    <answer correct="true">דברים</answer>
+    <answer correct="false">במדבר</answer>
+    <explanation lang="he">"שמע ישראל" מופיע בספר דברים, פרק ו, בנאומי משה לעם לפני הכניסה לארץ.</explanation>
+  </question>
+  <question id="bagrut_bible_066" level="4">
+    <prompt lang="he">באיזו מכה לא הצליחו החרטומים לחקות את משה ואמרו "אצבע אלוהים היא"?</prompt>
+    <answer correct="false">דם</answer>
+    <answer correct="false">צפרדע</answer>
+    <answer correct="true">כינים</answer>
+    <answer correct="false">שחין</answer>
+    <explanation lang="he">החרטומים חיקו את הדם ואת הצפרדע, אך בכינים לא הצליחו ואמרו לפרעה: "אצבע אלוהים היא" (שמות ח).</explanation>
+  </question>
+  <question id="bagrut_bible_067" level="4">
+    <prompt lang="he">אילו שניים מבין המרגלים דיברו בשבח הארץ?</prompt>
+    <answer correct="false">אהרן וחור</answer>
+    <answer correct="false">נדב ואביהוא</answer>
+    <answer correct="false">אלדד ומידד</answer>
+    <answer correct="true">יהושע וכלב</answer>
+    <explanation lang="he">עשרה מרגלים הוציאו את דיבת הארץ רעה. רק יהושע בן נון וכלב בן יפונה אמרו שאפשר לרשת אותה (במדבר יג-יד).</explanation>
+  </question>
+  <question id="bagrut_bible_068" level="4">
+    <prompt lang="he">מאיזה הר ראה משה את הארץ לפני מותו?</prompt>
+    <answer correct="false">הר סיני</answer>
+    <answer correct="false">הר ההר</answer>
+    <answer correct="true">הר נבו</answer>
+    <answer correct="false">הר גריזים</answer>
+    <explanation lang="he">משה עלה מערבות מואב אל הר נבו, ומשם הראה לו אלוהים את כל הארץ. הוא מת שם בארץ מואב (דברים לד).</explanation>
+  </question>
+  <question id="bagrut_bible_069" level="4">
+    <prompt lang="he">איזה מהבאים הוא אחד משבעת המינים שבספר דברים?</prompt>
+    <answer correct="false">תפוח</answer>
+    <answer correct="true">רימון</answer>
+    <answer correct="false">שקד</answer>
+    <answer correct="false">אתרוג</answer>
+    <explanation lang="he">"ארץ חיטה ושעורה וגפן ותאנה ורימון, ארץ זית שמן ודבש" (דברים ח). אלה שבעת המינים.</explanation>
+  </question>
+  <question id="bagrut_bible_070" level="4">
+    <prompt lang="he">לפי "פרשת המלך" בדברים יז, מה על המלך לכתוב לעצמו?</prompt>
+    <answer correct="false">ספר תולדות מלחמותיו</answer>
+    <answer correct="false">ספר חוקים משלו</answer>
+    <answer correct="true">משנה התורה הזאת</answer>
+    <answer correct="false">שירת ניצחון</answer>
+    <explanation lang="he">המלך יכתוב לו "את משנה התורה הזאת על ספר" ויקרא בו כל ימי חייו. אסור לו להרבות סוסים, נשים, כסף וזהב.</explanation>
+  </question>
+  <question id="bagrut_bible_071" level="5">
+    <prompt lang="he">מה ענה אלוהים למשה בסנה כששאל מה שמו?</prompt>
+    <answer correct="false">אל שדי</answer>
+    <answer correct="false">ה׳ צבאות</answer>
+    <answer correct="true">אהיה אשר אהיה</answer>
+    <answer correct="false">אל עליון</answer>
+    <explanation lang="he">משה שאל מה יאמר לבני ישראל ונענה: "אהיה אשר אהיה... כה תאמר לבני ישראל אהיה שלחני אליכם" (שמות ג).</explanation>
+  </question>
+  <question id="bagrut_bible_072" level="5">
+    <prompt lang="he">מי היו המיילדות העבריות שלא צייתו לפרעה?</prompt>
+    <answer correct="true">שפרה ופועה</answer>
+    <answer correct="false">מרים ויוכבד</answer>
+    <answer correct="false">בלהה וזלפה</answer>
+    <answer correct="false">עדה וצלה</answer>
+    <explanation lang="he">פרעה ציווה על שפרה ופועה להמית כל בן זכר, אך הן יראו את האלוהים והחיו את הילדים (שמות א).</explanation>
+  </question>
+  <question id="bagrut_bible_073" level="5">
+    <prompt lang="he">מי היה האומן הראשי שבנה את המשכן וכליו?</prompt>
+    <answer correct="true">בצלאל בן אורי</answer>
+    <answer correct="false">חירם מצור</answer>
+    <answer correct="false">אלעזר הכהן</answer>
+    <answer correct="false">קורח בן יצהר</answer>
+    <explanation lang="he">בצלאל בן אורי בן חור, משבט יהודה, מולא "בחכמה ובתבונה" לעשות את המשכן, ואיתו אהליאב (שמות לא, לה).</explanation>
+  </question>
+  <question id="bagrut_bible_074" level="5">
+    <prompt lang="he">בנות מי זכו לרשת את נחלת אביהן, כי לא היו לו בנים?</prompt>
+    <answer correct="true">בנות צלפחד</answer>
+    <answer correct="false">בנות יתרו</answer>
+    <answer correct="false">בנות לוט</answer>
+    <answer correct="false">בנות לבן</answer>
+    <explanation lang="he">בנות צלפחד טענו ששם אביהן לא ייגרע, ונקבע שבת יורשת את נחלת אביה כשאין לו בן (במדבר כז).</explanation>
+  </question>
+  <question id="bagrut_bible_075" level="5">
+    <prompt lang="he">על אילו שני הרים נצטוו לתת את הברכה ואת הקללה?</prompt>
+    <answer correct="true">גריזים ועיבל</answer>
+    <answer correct="false">תבור וגלבוע</answer>
+    <answer correct="false">כרמל וחרמון</answer>
+    <answer correct="false">נבו וההר</answer>
+    <explanation lang="he">בדברים יא ו-כז נצטוו לתת את הברכה על הר גריזים ואת הקללה על הר עיבל, ליד שכם.</explanation>
+  </question>
+  <question id="bagrut_bible_076" level="1">
+    <prompt lang="he">מי הנהיג את בני ישראל בכניסה לארץ כנען אחרי מות משה?</prompt>
+    <answer correct="true">יהושע</answer>
+    <answer correct="false">אהרן</answer>
+    <answer correct="false">כלב</answer>
+    <answer correct="false">גדעון</answer>
+    <explanation lang="he">יהושע בן נון, משרתו של משה, הנהיג את העם במעבר הירדן ובכיבוש הארץ (ספר יהושע).</explanation>
+  </question>
+  <question id="bagrut_bible_077" level="1">
+    <prompt lang="he">חומות איזו עיר נפלו אחרי שבני ישראל הקיפו אותה ותקעו בשופרות?</prompt>
+    <answer correct="false">העי</answer>
+    <answer correct="false">חברון</answer>
+    <answer correct="true">יריחו</answer>
+    <answer correct="false">שכם</answer>
+    <explanation lang="he">שבעה ימים הקיפו את יריחו, וביום השביעי שבע פעמים. הכוהנים תקעו בשופרות, העם הריע והחומה נפלה.</explanation>
+  </question>
+  <question id="bagrut_bible_078" level="1">
+    <prompt lang="he">במה היה תלוי כוחו הגדול של שמשון?</prompt>
+    <answer correct="false">בחרב הברזל שלו</answer>
+    <answer correct="false">בשריון מיוחד</answer>
+    <answer correct="true">בשערו שלא גולח</answer>
+    <answer correct="false">בברכת אביו</answer>
+    <explanation lang="he">שמשון היה נזיר מבטן, ומורה לא עלה על ראשו. כשגילחו את שערו, כוחו סר ממנו (שופטים טז).</explanation>
+  </question>
+  <question id="bagrut_bible_079" level="1">
+    <prompt lang="he">מי גילתה לפלשתים את סוד כוחו של שמשון?</prompt>
+    <answer correct="true">דלילה</answer>
+    <answer correct="false">דבורה</answer>
+    <answer correct="false">יעל</answer>
+    <answer correct="false">איזבל</answer>
+    <explanation lang="he">דלילה פיתתה את שמשון לגלות את סוד כוחו, ומסרה אותו לסרני פלשתים תמורת כסף (שופטים טז).</explanation>
+  </question>
+  <question id="bagrut_bible_080" level="1">
+    <prompt lang="he">איזו נביאה ושופטת הנהיגה את ישראל במלחמה בסיסרא?</prompt>
+    <answer correct="true">דבורה</answer>
+    <answer correct="false">מרים</answer>
+    <answer correct="false">חנה</answer>
+    <answer correct="false">רות</answer>
+    <explanation lang="he">דבורה הנביאה שפטה את ישראל תחת התומר, ושלחה את ברק בן אבינועם להילחם בסיסרא, שר צבא יבין (שופטים ד).</explanation>
+  </question>
+  <question id="bagrut_bible_081" level="2">
+    <prompt lang="he">מי הסתירה את שני המרגלים ביריחו?</prompt>
+    <answer correct="false">דבורה</answer>
+    <answer correct="true">רחב</answer>
+    <answer correct="false">יעל</answer>
+    <answer correct="false">רות</answer>
+    <explanation lang="he">רחב הסתירה את המרגלים על הגג והורידה אותם בחבל. בתמורה ניצלו היא ובני ביתה כשהעיר נכבשה (יהושע ב, ו).</explanation>
+  </question>
+  <question id="bagrut_bible_082" level="2">
+    <prompt lang="he">במה הרגה יעל את סיסרא?</prompt>
+    <answer correct="false">בחרב</answer>
+    <answer correct="true">ביתד של אוהל</answer>
+    <answer correct="false">באבן ריחיים</answer>
+    <answer correct="false">בחנית</answer>
+    <explanation lang="he">סיסרא ברח לאוהל יעל אשת חבר הקיני. היא השקתה אותו חלב, ובשנתו תקעה יתד ברקתו (שופטים ד).</explanation>
+  </question>
+  <question id="bagrut_bible_083" level="2">
+    <prompt lang="he">עם כמה לוחמים יצא גדעון נגד מדין אחרי מבחן המים?</prompt>
+    <answer correct="true">300</answer>
+    <answer correct="false">3,000</answer>
+    <answer correct="false">10,000</answer>
+    <answer correct="false">32,000</answer>
+    <explanation lang="he">מתוך 32,000 נשארו 10,000, ומהם השאיר גדעון את 300 שליקקו את המים בידם. איתם הביס את מדין (שופטים ז).</explanation>
+  </question>
+  <question id="bagrut_bible_084" level="2">
+    <prompt lang="he">מה מצא שמשון בגווית האריה שהרג?</prompt>
+    <answer correct="false">מטבעות זהב</answer>
+    <answer correct="false">חרב חלודה</answer>
+    <answer correct="false">מגילה עתיקה</answer>
+    <answer correct="true">עדת דבורים ודבש</answer>
+    <explanation lang="he">שמשון מצא דבורים ודבש בגווית האריה, ומכאן חידתו: "מהאוכל יצא מאכל ומעז יצא מתוק" (שופטים יד).</explanation>
+  </question>
+  <question id="bagrut_bible_085" level="2">
+    <prompt lang="he">במה היכה שמשון אלף איש מן הפלשתים?</prompt>
+    <answer correct="true">בלחי חמור</answer>
+    <answer correct="false">במלמד הבקר</answer>
+    <answer correct="false">ביתד אוהל</answer>
+    <answer correct="false">באבן ריחיים</answer>
+    <explanation lang="he">שמשון מצא לחי חמור טרייה והכה בה אלף איש (שופטים טו). שמגר בן ענת היכה 600 פלשתים במלמד הבקר.</explanation>
+  </question>
+  <question id="bagrut_bible_086" level="3">
+    <prompt lang="he">מה קרה כשהכוהנים נושאי הארון נכנסו למי הירדן?</prompt>
+    <answer correct="false">פרצה סערה גדולה</answer>
+    <answer correct="true">מי הירדן נעצרו</answer>
+    <answer correct="false">הארון נסחף במים</answer>
+    <answer correct="false">הופיע גשר אבן</answer>
+    <explanation lang="he">כשרגלי הכוהנים נגעו במים, מי הירדן עמדו "נד אחד", והעם עבר בחרבה מול יריחו (יהושע ג).</explanation>
+  </question>
+  <question id="bagrut_bible_087" level="3">
+    <prompt lang="he">חטאו של מי גרם לתבוסת ישראל בקרב הראשון על העי?</prompt>
+    <answer correct="false">קורח</answer>
+    <answer correct="true">עכן</answer>
+    <answer correct="false">בלעם</answer>
+    <answer correct="false">גיחזי</answer>
+    <explanation lang="he">עכן בן כרמי לקח מן החרם של יריחו והטמין אותו באוהלו, ובגלל חטאו הובסו בני ישראל בעי (יהושע ז).</explanation>
+  </question>
+  <question id="bagrut_bible_088" level="3">
+    <prompt lang="he">מה ביקש גדעון כאות בגיזת הצמר?</prompt>
+    <answer correct="false">שתבער ולא תתכלה</answer>
+    <answer correct="false">שתצוף על פני המים</answer>
+    <answer correct="false">שתאדים במשך הלילה</answer>
+    <answer correct="true">שטל יהיה רק עליה</answer>
+    <explanation lang="he">גדעון ביקש שטל יהיה רק על הגיזה והאדמה תהיה יבשה, ולמחרת ביקש את ההפך. שני האותות התקיימו (שופטים ו).</explanation>
+  </question>
+  <question id="bagrut_bible_089" level="3">
+    <prompt lang="he">איך מת שמשון?</prompt>
+    <answer correct="false">נהרג בחרב בקרב</answer>
+    <answer correct="false">טבע בים</answer>
+    <answer correct="false">מת בשיבה טובה בצרעה</answer>
+    <answer correct="true">הפיל את בית דגון בעזה</answer>
+    <explanation lang="he">שמשון העיוור נשען על שני עמודי בית דגון בעזה, אמר "תמות נפשי עם פלשתים" והפיל את הבית (שופטים טז).</explanation>
+  </question>
+  <question id="bagrut_bible_090" level="3">
+    <prompt lang="he">איזה מבנה חוזר מארגן את סיפורי ספר שופטים?</prompt>
+    <answer correct="false">מלחמות השבטים במצרים</answer>
+    <answer correct="true">חטא, שעבוד, זעקה ומושיע</answer>
+    <answer correct="false">מלך, נביא ואחריו כוהן</answer>
+    <answer correct="false">גלות ושיבה לארץ</answer>
+    <explanation lang="he">בספר שופטים חוזר מחזור: העם חוטא, אויב משעבד אותו, העם זועק, קם שופט מושיע, והארץ שוקטת.</explanation>
+  </question>
+  <question id="bagrut_bible_091" level="4">
+    <prompt lang="he">היכן ציווה יהושע על השמש לעמוד במקומה?</prompt>
+    <answer correct="false">ביריחו</answer>
+    <answer correct="false">בשילה</answer>
+    <answer correct="false">בהר עיבל</answer>
+    <answer correct="true">בגבעון</answer>
+    <explanation lang="he">בקרב על גבעון אמר יהושע: "שמש בגבעון דום, וירח בעמק אילון" (יהושע י).</explanation>
+  </question>
+  <question id="bagrut_bible_092" level="4">
+    <prompt lang="he">איך הטעו אנשי גבעון את יהושע?</prompt>
+    <answer correct="false">שיחדו את הזקנים בזהב</answer>
+    <answer correct="false">טענו שהם משבט ישראלי</answer>
+    <answer correct="false">הסתתרו במערות עד השלום</answer>
+    <answer correct="true">התחזו לשליחים מארץ רחוקה</answer>
+    <explanation lang="he">הגבעונים באו בבגדים בלויים ועם לחם יבש ומעופש, כאילו מארץ רחוקה, וכך כרתו ברית עם ישראל (יהושע ט).</explanation>
+  </question>
+  <question id="bagrut_bible_093" level="4">
+    <prompt lang="he">איזה שופט, "איטר יד ימינו", הרג את עגלון מלך מואב?</prompt>
+    <answer correct="false">עתניאל</answer>
+    <answer correct="false">שמגר</answer>
+    <answer correct="true">אהוד</answer>
+    <answer correct="false">תולע</answer>
+    <explanation lang="he">אהוד בן גרא, איטר יד ימינו, הסתיר חרב על ירכו הימנית, נכנס אל עגלון מלך מואב ודקר אותו (שופטים ג).</explanation>
+  </question>
+  <question id="bagrut_bible_094" level="4">
+    <prompt lang="he">באיזו מילה בחנו אנשי גלעד את אנשי אפרים במעברות הירדן?</prompt>
+    <answer correct="false">שלום</answer>
+    <answer correct="true">שיבולת</answer>
+    <answer correct="false">סלה</answer>
+    <answer correct="false">שקל</answer>
+    <explanation lang="he">אנשי יפתח ביקשו מכל עובר לומר "שיבולת". מי שאמר "סיבולת" זוהה כאפרתי ונהרג (שופטים יב).</explanation>
+  </question>
+  <question id="bagrut_bible_095" level="4">
+    <prompt lang="he">איזה שופט נדר נדר שהביא לאובדן בתו?</prompt>
+    <answer correct="false">גדעון</answer>
+    <answer correct="false">שמשון</answer>
+    <answer correct="true">יפתח</answer>
+    <answer correct="false">אהוד</answer>
+    <explanation lang="he">יפתח נדר להעלות לעולה את מי שיצא ראשון מביתו לקראתו אחרי הניצחון, ובתו יצאה בתופים ובמחולות (שופטים יא).</explanation>
+  </question>
+  <question id="bagrut_bible_096" level="5">
+    <prompt lang="he">במשל יותם, איזה עץ הסכים למלוך על העצים?</prompt>
+    <answer correct="false">הזית</answer>
+    <answer correct="false">התאנה</answer>
+    <answer correct="true">האטד</answer>
+    <answer correct="false">הגפן</answer>
+    <explanation lang="he">הזית, התאנה והגפן סירבו למלוך, ורק האטד הסכים. יותם כיוון את המשל נגד אבימלך, שהומלך בשכם (שופטים ט).</explanation>
+  </question>
+  <question id="bagrut_bible_097" level="5">
+    <prompt lang="he">איזה שבט נדד צפונה, כבש את העיר ליש וקרא לה בשמו?</prompt>
+    <answer correct="true">דן</answer>
+    <answer correct="false">אשר</answer>
+    <answer correct="false">נפתלי</answer>
+    <answer correct="false">זבולון</answer>
+    <explanation lang="he">שבט דן לא מצא נחלה, יצא צפונה, כבש את ליש וקרא לה דן. שם הוצב פסל מיכה שלקחו בדרך (שופטים יח).</explanation>
+  </question>
+  <question id="bagrut_bible_098" level="5">
+    <prompt lang="he">לפי שירת דבורה, איזה נחל גרף את צבא סיסרא?</prompt>
+    <answer correct="false">הירדן</answer>
+    <answer correct="false">הירקון</answer>
+    <answer correct="true">הקישון</answer>
+    <answer correct="false">היבוק</answer>
+    <explanation lang="he">"נחל קישון גרפם, נחל קדומים נחל קישון" (שופטים ה). ברק יצא לקרב מהר תבור.</explanation>
+  </question>
+  <question id="bagrut_bible_099" level="5">
+    <prompt lang="he">היכן הכריז יהושע "ואנוכי וביתי נעבוד את ה׳"?</prompt>
+    <answer correct="false">ביריחו</answer>
+    <answer correct="false">בשילה</answer>
+    <answer correct="false">בגלגל</answer>
+    <answer correct="true">בשכם</answer>
+    <explanation lang="he">יהושע אסף את כל שבטי ישראל שכמה, כרת עמם ברית ואמר: "ואנוכי וביתי נעבוד את ה׳" (יהושע כד).</explanation>
+  </question>
+  <question id="bagrut_bible_100" level="5">
+    <prompt lang="he">מי היה השופט הראשון, שהושיע את ישראל מיד כושן רשעתיים?</prompt>
+    <answer correct="false">אהוד בן גרא</answer>
+    <answer correct="false">תולע בן פואה</answer>
+    <answer correct="false">אבצן מבית לחם</answer>
+    <answer correct="true">עתניאל בן קנז</answer>
+    <explanation lang="he">עתניאל בן קנז הוא השופט הראשון בספר. הוא הושיע את ישראל מיד כושן רשעתיים מלך ארם נהריים (שופטים ג).</explanation>
+  </question>
+  <question id="bagrut_bible_101" level="1">
+    <prompt lang="he">מי ניצח את הענק גוליית?</prompt>
+    <answer correct="false">שאול</answer>
+    <answer correct="false">יהונתן</answer>
+    <answer correct="true">דוד</answer>
+    <answer correct="false">שמשון</answer>
+    <explanation lang="he">דוד הנער יצא מול גוליית הפלשתי עם קלע וחמש אבנים, פגע במצחו והפיל אותו (שמואל א יז).</explanation>
+  </question>
+  <question id="bagrut_bible_102" level="1">
+    <prompt lang="he">מי היה המלך הראשון של ישראל?</prompt>
+    <answer correct="true">שאול</answer>
+    <answer correct="false">דוד</answer>
+    <answer correct="false">שלמה</answer>
+    <answer correct="false">שמואל</answer>
+    <explanation lang="he">שמואל הנביא משח את שאול בן קיש, משבט בנימין, למלך הראשון על ישראל. אחריו מלך דוד.</explanation>
+  </question>
+  <question id="bagrut_bible_103" level="1">
+    <prompt lang="he">על איזה כלי נגן דוד לפני שאול?</prompt>
+    <answer correct="false">שופר</answer>
+    <answer correct="true">כינור</answer>
+    <answer correct="false">תוף</answer>
+    <answer correct="false">חליל</answer>
+    <explanation lang="he">כשרוח רעה בעתה את שאול, דוד ניגן לפניו בכינור, ורווח לשאול (שמואל א טז).</explanation>
+  </question>
+  <question id="bagrut_bible_104" level="1">
+    <prompt lang="he">מאיזו עיר בא דוד בן ישי?</prompt>
+    <answer correct="false">ירושלים</answer>
+    <answer correct="false">חברון</answer>
+    <answer correct="true">בית לחם</answer>
+    <answer correct="false">שילה</answer>
+    <explanation lang="he">ישי ובניו ישבו בבית לחם, ושם משח שמואל את דוד, הצעיר בבני ישי, למלך (שמואל א טז).</explanation>
+  </question>
+  <question id="bagrut_bible_105" level="1">
+    <prompt lang="he">איזה מבני שאול היה חברו הקרוב של דוד?</prompt>
+    <answer correct="true">יהונתן</answer>
+    <answer correct="false">אבשלום</answer>
+    <answer correct="false">אבנר</answer>
+    <answer correct="false">איש בושת</answer>
+    <explanation lang="he">יהונתן בן שאול אהב את דוד "כנפשו", כרת עמו ברית והגן עליו מפני זעם אביו (שמואל א יח-כ).</explanation>
+  </question>
+  <question id="bagrut_bible_106" level="2">
+    <prompt lang="he">מי הייתה אמו של שמואל, שהתפללה לבן בשילה?</prompt>
+    <answer correct="false">פנינה</answer>
+    <answer correct="false">רחל</answer>
+    <answer correct="true">חנה</answer>
+    <answer correct="false">מיכל</answer>
+    <explanation lang="he">חנה העקרה התפללה בשילה ונדרה שאם ייוולד לה בן תקדיש אותו לה׳. אחר כך ילדה את שמואל (שמואל א א).</explanation>
+  </question>
+  <question id="bagrut_bible_107" level="2">
+    <prompt lang="he">מי אמרה למי "אל אשר תלכי אלך ובאשר תליני אלין"?</prompt>
+    <answer correct="true">רות לנעמי</answer>
+    <answer correct="false">ערפה לנעמי</answer>
+    <answer correct="false">נעמי לרות</answer>
+    <answer correct="false">רות לבועז</answer>
+    <explanation lang="he">רות המואבייה סירבה לעזוב את חמותה נעמי: "עמך עמי ואלוהייך אלוהיי" (רות א).</explanation>
+  </question>
+  <question id="bagrut_bible_108" level="2">
+    <prompt lang="he">הנשים שרו "הכה שאול באלפיו, ודוד...". איך נמשך השיר?</prompt>
+    <answer correct="false">במאותיו</answer>
+    <answer correct="false">בענקיו</answer>
+    <answer correct="false">באויביו</answer>
+    <answer correct="true">ברבבותיו</answer>
+    <explanation lang="he">"הכה שאול באלפיו ודוד ברבבותיו". השיר הכעיס את שאול, ומאותו יום קינא בדוד (שמואל א יח).</explanation>
+  </question>
+  <question id="bagrut_bible_109" level="2">
+    <prompt lang="he">איזו עיר כבש דוד מן היבוסי ועשה לבירתו?</prompt>
+    <answer correct="false">חברון</answer>
+    <answer correct="true">ירושלים</answer>
+    <answer correct="false">שילה</answer>
+    <answer correct="false">בית לחם</answer>
+    <explanation lang="he">דוד מלך תחילה בחברון, ואחר כך כבש את ירושלים מן היבוסי, קרא לה עיר דוד והעלה אליה את ארון ה׳ (שמואל ב ה-ו).</explanation>
+  </question>
+  <question id="bagrut_bible_110" level="2">
+    <prompt lang="he">איזה נביא משח גם את שאול וגם את דוד למלך?</prompt>
+    <answer correct="true">שמואל</answer>
+    <answer correct="false">נתן</answer>
+    <answer correct="false">אליהו</answer>
+    <answer correct="false">גד</answer>
+    <explanation lang="he">שמואל משח את שאול למלך הראשון, ואחרי ששאול נדחה משח בסתר את דוד בבית לחם (שמואל א י, טז).</explanation>
+  </question>
+  <question id="bagrut_bible_111" level="3">
+    <prompt lang="he">מאיזה שבט היה שאול המלך?</prompt>
+    <answer correct="false">יהודה</answer>
+    <answer correct="true">בנימין</answer>
+    <answer correct="false">אפרים</answer>
+    <answer correct="false">לוי</answer>
+    <explanation lang="he">שאול בן קיש היה משבט בנימין, הקטן בשבטי ישראל, ומושבו היה בגבעה (שמואל א ט-י).</explanation>
+  </question>
+  <question id="bagrut_bible_112" level="3">
+    <prompt lang="he">מה חיפש שאול כשפגש לראשונה את שמואל?</prompt>
+    <answer correct="false">אישה לעצמו</answer>
+    <answer correct="false">כבשה שאבדה</answer>
+    <answer correct="true">את אתונות אביו</answer>
+    <answer correct="false">מקום להתיישב בו</answer>
+    <explanation lang="he">שאול יצא לחפש את האתונות שאבדו לקיש אביו, והגיע אל שמואל הרואה, שמשח אותו למלך (שמואל א ט-י).</explanation>
+  </question>
+  <question id="bagrut_bible_113" level="3">
+    <prompt lang="he">איך הוכיח דוד לשאול שחס על חייו במערה בעין גדי?</prompt>
+    <answer correct="false">לקח את חניתו של שאול</answer>
+    <answer correct="true">כרת את כנף מעילו</answer>
+    <answer correct="false">לקח את צפחת המים</answer>
+    <answer correct="false">השאיר שם את חרבו</answer>
+    <explanation lang="he">דוד כרת בסתר את כנף מעיל שאול ולא פגע בו, ואחר כך הראה לו אותה (שמואל א כד). את החנית והצפחת לקח בפעם אחרת.</explanation>
+  </question>
+  <question id="bagrut_bible_114" level="3">
+    <prompt lang="he">איזה משפט אמר שמואל לשאול אחרי המלחמה בעמלק?</prompt>
+    <answer correct="false">"ראשית חכמה יראת ה׳"</answer>
+    <answer correct="false">"צדק צדק תרדוף"</answer>
+    <answer correct="false">"ואהבת לרעך כמוך"</answer>
+    <answer correct="true">"הנה שמע מזבח טוב"</answer>
+    <explanation lang="he">שאול חס על אגג ועל מיטב הצאן. שמואל אמר לו: "הנה שמע מזבח טוב, להקשיב מחלב אילים" (שמואל א טו).</explanation>
+  </question>
+  <question id="bagrut_bible_115" level="3">
+    <prompt lang="he">בשדה של מי ליקטה רות שיבולים?</prompt>
+    <answer correct="false">אלימלך</answer>
+    <answer correct="true">בועז</answer>
+    <answer correct="false">עובד</answer>
+    <answer correct="false">ישי</answer>
+    <explanation lang="he">רות ליקטה בשדה בועז, קרוב משפחת אלימלך. בועז נשא אותה לאישה, ונינם היה דוד המלך (רות ב, ד).</explanation>
+  </question>
+  <question id="bagrut_bible_116" level="4">
+    <prompt lang="he">במשל של נתן לדוד, מה לקח העשיר מן האיש הרש?</prompt>
+    <answer correct="true">את כבשתו היחידה</answer>
+    <answer correct="false">את כרם הגפנים שלו</answer>
+    <answer correct="false">את אשתו האהובה</answer>
+    <answer correct="false">את שדה החיטה שלו</answer>
+    <explanation lang="he">דוד כעס על העשיר שלקח את כבשת הרש, ונתן אמר לו: "אתה האיש". המשל כוון לחטא בת שבע ואוריה (שמואל ב יב).</explanation>
+  </question>
+  <question id="bagrut_bible_117" level="4">
+    <prompt lang="he">אל מי פנה שאול בלילה שלפני הקרב האחרון שלו?</prompt>
+    <answer correct="true">אל בעלת האוב בעין דור</answer>
+    <answer correct="false">אל הכוהנים בעיר נוב</answer>
+    <answer correct="false">אל הנביא נתן</answer>
+    <answer correct="false">אל גד החוזה</answer>
+    <explanation lang="he">שמואל כבר מת ושאול לא נענה, ולכן הלך בתחפושת אל בעלת האוב בעין דור וביקש להעלות את שמואל (שמואל א כח).</explanation>
+  </question>
+  <question id="bagrut_bible_118" level="4">
+    <prompt lang="he">היכן נפלו שאול ויהונתן בקרב מול הפלשתים?</prompt>
+    <answer correct="false">בהר תבור</answer>
+    <answer correct="false">בהר הכרמל</answer>
+    <answer correct="false">בעמק האלה</answer>
+    <answer correct="true">בהר הגלבוע</answer>
+    <explanation lang="he">שאול ובניו נפלו בהר הגלבוע, ודוד קונן: "הרי בגלבוע אל טל ואל מטר עליכם... איך נפלו גיבורים" (שמואל ב א).</explanation>
+  </question>
+  <question id="bagrut_bible_119" level="4">
+    <prompt lang="he">ראשו של מי נתפס באלה בזמן הקרב, לפני שיואב הרג אותו?</prompt>
+    <answer correct="false">שמשון</answer>
+    <answer correct="false">אמנון</answer>
+    <answer correct="true">אבשלום</answer>
+    <answer correct="false">אדוניה</answer>
+    <explanation lang="he">אבשלום מרד באביו דוד. בקרב ביער אפרים נתפס ראשו באלה, ויואב הרג אותו בניגוד לבקשת דוד (שמואל ב יח).</explanation>
+  </question>
+  <question id="bagrut_bible_120" level="4">
+    <prompt lang="he">מי היה אוריה החתי?</prompt>
+    <answer correct="false">שר צבאו של דוד</answer>
+    <answer correct="false">מלך פלשתי</answer>
+    <answer correct="true">בעלה של בת שבע</answer>
+    <answer correct="false">נביא בחצר דוד</answer>
+    <explanation lang="he">דוד לקח את בת שבע אשת אוריה, ואז ציווה על יואב להציב את אוריה בחזית הקרב כדי שייהרג (שמואל ב יא).</explanation>
+  </question>
+  <question id="bagrut_bible_121" level="5">
+    <prompt lang="he">מי היו בני עלי הכוהן, שנהרגו כשנשבה ארון ה׳?</prompt>
+    <answer correct="false">נדב ואביהוא</answer>
+    <answer correct="false">יואל ואביה</answer>
+    <answer correct="false">אמנון ואבשלום</answer>
+    <answer correct="true">חפני ופנחס</answer>
+    <explanation lang="he">חפני ופנחס, בני עלי, נהרגו כשהפלשתים לקחו את הארון. כששמע עלי את הבשורה, נפל ומת (שמואל א ד).</explanation>
+  </question>
+  <question id="bagrut_bible_122" level="5">
+    <prompt lang="he">אשת מי הייתה אביגיל לפני שנישאה לדוד?</prompt>
+    <answer correct="false">אוריה</answer>
+    <answer correct="true">נבל</answer>
+    <answer correct="false">אבנר</answer>
+    <answer correct="false">פלטי</answer>
+    <explanation lang="he">נבל סירב לעזור לאנשי דוד. אשתו הנבונה אביגיל מנעה שפיכות דמים, ואחרי מות נבל נישאה לדוד (שמואל א כה).</explanation>
+  </question>
+  <question id="bagrut_bible_123" level="5">
+    <prompt lang="he">מי היה מפיבושת?</prompt>
+    <answer correct="false">שר צבאו של שאול</answer>
+    <answer correct="false">בנו הבכור של דוד</answer>
+    <answer correct="false">ענק פלשתי</answer>
+    <answer correct="true">בנו הנכה של יהונתן</answer>
+    <explanation lang="he">מפיבושת בן יהונתן היה נכה ברגליו. דוד השיב לו את שדות שאול, והוא אכל תמיד על שולחן המלך (שמואל ב ט).</explanation>
+  </question>
+  <question id="bagrut_bible_124" level="5">
+    <prompt lang="he">מי הרג את אבנר בן נר, שר צבאו של שאול?</prompt>
+    <answer correct="true">יואב</answer>
+    <answer correct="false">אבשלום</answer>
+    <answer correct="false">בניהו</answer>
+    <answer correct="false">איש בושת</answer>
+    <explanation lang="he">יואב הרג את אבנר בשער חברון כנקמה על מות עשהאל אחיו. דוד קונן על אבנר והתנער מהרצח (שמואל ב ג).</explanation>
+  </question>
+  <question id="bagrut_bible_125" level="5">
+    <prompt lang="he">מי היה בנם של רות ובועז?</prompt>
+    <answer correct="false">ישי</answer>
+    <answer correct="false">פרץ</answer>
+    <answer correct="false">מחלון</answer>
+    <answer correct="true">עובד</answer>
+    <explanation lang="he">השכנות קראו לבן עובד, "הוא אבי ישי אבי דוד". מחלון היה בעלה הראשון של רות (רות ד).</explanation>
+  </question>
+  <question id="bagrut_bible_126" level="1">
+    <prompt lang="he">איזה מלך, בנו של דוד, התפרסם בחוכמתו?</prompt>
+    <answer correct="true">שלמה</answer>
+    <answer correct="false">שאול</answer>
+    <answer correct="false">אחאב</answer>
+    <answer correct="false">חזקיהו</answer>
+    <explanation lang="he">שלמה ביקש מאלוהים "לב שומע" כדי לשפוט את העם, וקיבל חוכמה רבה וגם עושר וכבוד (מלכים א ג).</explanation>
+  </question>
+  <question id="bagrut_bible_127" level="1">
+    <prompt lang="he">מי בנה את בית המקדש הראשון בירושלים?</prompt>
+    <answer correct="false">דוד</answer>
+    <answer correct="false">שאול</answer>
+    <answer correct="true">שלמה</answer>
+    <answer correct="false">חזקיהו</answer>
+    <explanation lang="he">דוד רצה לבנות את המקדש, אך שלמה בנו הוא שבנה אותו, במשך שבע שנים (מלכים א ו).</explanation>
+  </question>
+  <question id="bagrut_bible_128" level="1">
+    <prompt lang="he">איזה נביא עלה בסערה השמימה, אחרי שהופיע רכב אש?</prompt>
+    <answer correct="false">אלישע</answer>
+    <answer correct="false">ישעיהו</answer>
+    <answer correct="true">אליהו</answer>
+    <answer correct="false">יונה</answer>
+    <explanation lang="he">רכב אש וסוסי אש הפרידו בין אליהו לאלישע, ואליהו עלה בסערה השמימה. אלישע לקח את אדרתו (מלכים ב ב).</explanation>
+  </question>
+  <question id="bagrut_bible_129" level="1">
+    <prompt lang="he">מה ציווה שלמה במשפט שתי הנשים שרבו על תינוק?</prompt>
+    <answer correct="false">לשאול את השכנים</answer>
+    <answer correct="false">למסור אותו לבכירה מביניהן</answer>
+    <answer correct="false">לגדל אותו בארמון</answer>
+    <answer correct="true">לגזור את הילד לשניים</answer>
+    <explanation lang="he">שלמה ציווה לגזור את הילד לשניים. האם האמיתית ויתרה עליו כדי להצילו, וכך זיהה אותה (מלכים א ג).</explanation>
+  </question>
+  <question id="bagrut_bible_130" level="1">
+    <prompt lang="he">מי הביאו לאליהו לחם ובשר כשהתחבא בנחל כרית?</prompt>
+    <answer correct="false">רועים</answer>
+    <answer correct="true">עורבים</answer>
+    <answer correct="false">יונים</answer>
+    <answer correct="false">נשרים</answer>
+    <explanation lang="he">בימי הבצורת התחבא אליהו בנחל כרית, והעורבים הביאו לו לחם ובשר בבוקר ובערב (מלכים א יז).</explanation>
+  </question>
+  <question id="bagrut_bible_131" level="2">
+    <prompt lang="he">איזו מלכה באה לנסות את שלמה בחידות?</prompt>
+    <answer correct="false">המלכה איזבל</answer>
+    <answer correct="true">מלכת שבא</answer>
+    <answer correct="false">המלכה אסתר</answer>
+    <answer correct="false">המלכה ושתי</answer>
+    <explanation lang="he">מלכת שבא שמעה על חוכמת שלמה ובאה לנסותו בחידות. היא התפעלה ונתנה לו זהב, בשמים ואבנים יקרות (מלכים א י).</explanation>
+  </question>
+  <question id="bagrut_bible_132" level="2">
+    <prompt lang="he">על איזה הר התמודד אליהו עם נביאי הבעל?</prompt>
+    <answer correct="false">הר סיני</answer>
+    <answer correct="false">הר תבור</answer>
+    <answer correct="true">הר הכרמל</answer>
+    <answer correct="false">הר חרמון</answer>
+    <explanation lang="he">אליהו ונביאי הבעל הכינו פרים על מזבחות. רק על מזבח אליהו ירדה אש, והעם קרא: "ה׳ הוא האלוהים" (מלכים א יח).</explanation>
+  </question>
+  <question id="bagrut_bible_133" level="2">
+    <prompt lang="he">מי הייתה אשת אחאב, שקידמה את עבודת הבעל?</prompt>
+    <answer correct="true">איזבל</answer>
+    <answer correct="false">עתליה</answer>
+    <answer correct="false">מיכל</answer>
+    <answer correct="false">דלילה</answer>
+    <explanation lang="he">אחאב מלך ישראל נשא את איזבל בת אתבעל מלך צידונים, ובהשפעתה עבד את הבעל (מלכים א טז).</explanation>
+  </question>
+  <question id="bagrut_bible_134" level="2">
+    <prompt lang="he">אחרי מות שלמה התפלגה הממלכה. מה היו שמות שתי הממלכות?</prompt>
+    <answer correct="false">ישראל ואדום</answer>
+    <answer correct="true">ישראל ויהודה</answer>
+    <answer correct="false">יהודה ובנימין</answer>
+    <answer correct="false">שומרון ומואב</answer>
+    <explanation lang="he">שבטי הצפון המליכו את ירבעם על ממלכת ישראל, ובית דוד המשיך למלוך על יהודה, וירושלים בירתה.</explanation>
+  </question>
+  <question id="bagrut_bible_135" level="2">
+    <prompt lang="he">איזו אימפריה החריבה את בית המקדש הראשון?</prompt>
+    <answer correct="false">אשור</answer>
+    <answer correct="false">פרס</answer>
+    <answer correct="true">בבל</answer>
+    <answer correct="false">מצרים</answer>
+    <explanation lang="he">צבא נבוכדנאצר מלך בבל שרף את בית המקדש ואת ירושלים, ורבים מתושבי יהודה הוגלו לבבל (מלכים ב כה).</explanation>
+  </question>
+  <question id="bagrut_bible_136" level="3">
+    <prompt lang="he">מדוע פרשו שבטי הצפון ממלכות רחבעם?</prompt>
+    <answer correct="true">סירב להקל את עולם</answer>
+    <answer correct="false">העביר את הבירה לחברון</answer>
+    <answer correct="false">נשא מלכה נוכרייה</answer>
+    <answer correct="false">הפסיד במלחמה מול מצרים</answer>
+    <explanation lang="he">רחבעם שמע לעצת הילדים ואמר: "אבי ייסר אתכם בשוטים ואני איסר אתכם בעקרבים", ועשרה שבטים פרשו (מלכים א יב).</explanation>
+  </question>
+  <question id="bagrut_bible_137" level="3">
+    <prompt lang="he">באילו שתי ערים הציב ירבעם עגלי זהב?</prompt>
+    <answer correct="false">שילה ושכם</answer>
+    <answer correct="false">שומרון ויזרעאל</answer>
+    <answer correct="false">גלגל ומצפה</answer>
+    <answer correct="true">בית אל ודן</answer>
+    <explanation lang="he">כדי שהעם לא יעלה לירושלים, עשה ירבעם שני עגלי זהב, ושם אחד בבית אל ואחד בדן (מלכים א יב).</explanation>
+  </question>
+  <question id="bagrut_bible_138" level="3">
+    <prompt lang="he">את כרמו של מי חמד אחאב?</prompt>
+    <answer correct="true">נבות היזרעאלי</answer>
+    <answer correct="false">נבל הכרמלי</answer>
+    <answer correct="false">בועז מבית לחם</answer>
+    <answer correct="false">אוריה החתי</answer>
+    <explanation lang="he">נבות סירב למכור את נחלת אבותיו, ואיזבל דאגה שיומת בעדות שקר. אליהו אמר לאחאב: "הרצחת וגם ירשת?" (מלכים א כא).</explanation>
+  </question>
+  <question id="bagrut_bible_139" level="3">
+    <prompt lang="he">לפי מלכים א יט, במה נגלה ה׳ לאליהו בהר חורב?</prompt>
+    <answer correct="false">ברוח גדולה</answer>
+    <answer correct="false">ברעש</answer>
+    <answer correct="true">בקול דממה דקה</answer>
+    <answer correct="false">באש</answer>
+    <explanation lang="he">"לא ברוח ה׳... לא ברעש ה׳... לא באש ה׳, ואחר האש קול דממה דקה" (מלכים א יט).</explanation>
+  </question>
+  <question id="bagrut_bible_140" level="3">
+    <prompt lang="he">איזה נביא ריפא את נעמן, שר צבא ארם, מצרעתו?</prompt>
+    <answer correct="true">אלישע</answer>
+    <answer correct="false">אליהו</answer>
+    <answer correct="false">ישעיהו</answer>
+    <answer correct="false">נתן</answer>
+    <explanation lang="he">אלישע שלח את נעמן לטבול שבע פעמים בירדן. נעמן כעס תחילה, אך טבל, ובשרו נעשה כבשר נער קטן (מלכים ב ה).</explanation>
+  </question>
+  <question id="bagrut_bible_141" level="4">
+    <prompt lang="he">איזו אימפריה כבשה את ממלכת ישראל והגלתה את עשרת השבטים?</prompt>
+    <answer correct="false">בבל</answer>
+    <answer correct="true">אשור</answer>
+    <answer correct="false">פרס</answer>
+    <answer correct="false">מצרים</answer>
+    <explanation lang="he">מלך אשור כבש את שומרון והגלה את בני ישראל לאשור, יותר ממאה שנה לפני חורבן יהודה (מלכים ב יז).</explanation>
+  </question>
+  <question id="bagrut_bible_142" level="4">
+    <prompt lang="he">איזה מלך קנה את הר שומרון ובנה עליו את בירת ממלכת ישראל?</prompt>
+    <answer correct="false">אחאב</answer>
+    <answer correct="false">ירבעם</answer>
+    <answer correct="false">יהוא</answer>
+    <answer correct="true">עמרי</answer>
+    <explanation lang="he">עמרי קנה את הר שומרון משמר בכיכרים של כסף, בנה עליו עיר וקרא לה שומרון (מלכים א טז).</explanation>
+  </question>
+  <question id="bagrut_bible_143" level="4">
+    <prompt lang="he">מה ביקש אלישע מאליהו לפני שנלקח?</prompt>
+    <answer correct="false">לעלות איתו השמימה</answer>
+    <answer correct="true">פי שניים ברוחו</answer>
+    <answer correct="false">ברכה למשפחתו</answer>
+    <answer correct="false">את המלוכה על ישראל</answer>
+    <explanation lang="he">אלישע ביקש: "ויהי נא פי שניים ברוחך אליי". אחרי שאליהו עלה בסערה, הרים אלישע את אדרתו (מלכים ב ב).</explanation>
+  </question>
+  <question id="bagrut_bible_144" level="4">
+    <prompt lang="he">איזה מלך יהודה ערך רפורמה דתית אחרי שנמצא ספר התורה במקדש?</prompt>
+    <answer correct="true">יאשיהו</answer>
+    <answer correct="false">חזקיהו</answer>
+    <answer correct="false">מנשה</answer>
+    <answer correct="false">יהושפט</answer>
+    <explanation lang="he">חלקיהו הכוהן מצא ספר תורה בבית ה׳. יאשיהו קרא אותו לפני העם, כרת ברית וביער את העבודה הזרה (מלכים ב כב-כג).</explanation>
+  </question>
+  <question id="bagrut_bible_145" level="4">
+    <prompt lang="he">איזה מלך אשור עלה על ירושלים בימי חזקיהו?</prompt>
+    <answer correct="false">נבוכדנאצר</answer>
+    <answer correct="true">סנחריב</answer>
+    <answer correct="false">כורש</answer>
+    <answer correct="false">שישק</answer>
+    <explanation lang="he">סנחריב מלך אשור כבש ערים ביהודה ושם מצור על ירושלים, אך העיר לא נכבשה וצבאו נסוג (מלכים ב יח-יט).</explanation>
+  </question>
+  <question id="bagrut_bible_146" level="5">
+    <prompt lang="he">מי מונה לנציב ביהודה אחרי החורבן, ונרצח במצפה?</prompt>
+    <answer correct="false">זרובבל בן שאלתיאל</answer>
+    <answer correct="false">צדקיהו המלך</answer>
+    <answer correct="true">גדליה בן אחיקם</answer>
+    <answer correct="false">ישמעאל בן נתניה</answer>
+    <explanation lang="he">מלך בבל הפקיד את גדליה בן אחיקם על הנשארים ביהודה, וישמעאל בן נתניה רצח אותו במצפה (מלכים ב כה).</explanation>
+  </question>
+  <question id="bagrut_bible_147" level="5">
+    <prompt lang="he">מה עלה בגורלו של צדקיהו, מלך יהודה האחרון?</prompt>
+    <answer correct="false">נהרג בקרב במגידו</answer>
+    <answer correct="false">ברח למצרים עם ירמיהו</answer>
+    <answer correct="false">הומלך מחדש בידי כורש</answer>
+    <answer correct="true">עוור והוגלה לבבל</answer>
+    <explanation lang="he">בניו של צדקיהו נשחטו לעיניו, ואז עיוורו את עיניו, אסרו אותו בנחושתיים והביאו אותו לבבל (מלכים ב כה).</explanation>
+  </question>
+  <question id="bagrut_bible_148" level="5">
+    <prompt lang="he">בכמה ימים הושלמה בניית חומת ירושלים בימי נחמיה?</prompt>
+    <answer correct="false">40</answer>
+    <answer correct="false">70</answer>
+    <answer correct="false">120</answer>
+    <answer correct="true">52</answer>
+    <explanation lang="he">"ותשלם החומה... לחמישים ושניים יום" (נחמיה ו), למרות התנגדות סנבלט החורוני וטוביה העמוני.</explanation>
+  </question>
+  <question id="bagrut_bible_149" level="5">
+    <prompt lang="he">מה היה תפקידו של נחמיה בחצר מלך פרס?</prompt>
+    <answer correct="false">סופר המלך</answer>
+    <answer correct="true">משקה המלך</answer>
+    <answer correct="false">שר הצבא</answer>
+    <answer correct="false">גזבר המלך</answer>
+    <explanation lang="he">נחמיה היה משקה לארתחשסתא מלך פרס בשושן הבירה. כששמע על מצב ירושלים, ביקש רשות לבנות את חומותיה (נחמיה א-ב).</explanation>
+  </question>
+  <question id="bagrut_bible_150" level="5">
+    <prompt lang="he">איזה תואר ניתן לעזרא, נוסף על "הכוהן"?</prompt>
+    <answer correct="false">הנביא</answer>
+    <answer correct="false">השופט</answer>
+    <answer correct="false">הפחה</answer>
+    <answer correct="true">הסופר</answer>
+    <explanation lang="he">עזרא מתואר כ"סופר מהיר בתורת משה". בנחמיה ח הוא קורא בתורה לפני כל העם ברחוב שלפני שער המים.</explanation>
+  </question>
+  <question id="bagrut_bible_151" level="1">
+    <prompt lang="he">איזה נביא נבלע בבטן דג גדול?</prompt>
+    <answer correct="true">יונה</answer>
+    <answer correct="false">אליהו</answer>
+    <answer correct="false">עמוס</answer>
+    <answer correct="false">ירמיהו</answer>
+    <explanation lang="he">יונה ברח משליחותו באונייה, הושלך לים ונבלע בדג גדול. הוא היה במעי הדג שלושה ימים ושלושה לילות (יונה ב).</explanation>
+  </question>
+  <question id="bagrut_bible_152" level="1">
+    <prompt lang="he">לאיזו עיר נשלח יונה כדי להזהיר את תושביה?</prompt>
+    <answer correct="false">בבל</answer>
+    <answer correct="false">תרשיש</answer>
+    <answer correct="true">נינוה</answer>
+    <answer correct="false">ירושלים</answer>
+    <explanation lang="he">יונה נשלח לקרוא על נינוה, העיר הגדולה של אשור. במקום ללכת, ירד ליפו וברח באונייה לתרשיש (יונה א).</explanation>
+  </question>
+  <question id="bagrut_bible_153" level="1">
+    <prompt lang="he">השלימו את חזון ישעיהו: "וכיתתו חרבותם ל..."</prompt>
+    <answer correct="false">מגינים</answer>
+    <answer correct="false">חניתות</answer>
+    <answer correct="false">עטרות</answer>
+    <answer correct="true">אתים</answer>
+    <explanation lang="he">"וכיתתו חרבותם לאתים וחניתותיהם למזמרות, לא ישא גוי אל גוי חרב" (ישעיהו ב; וגם מיכה ד).</explanation>
+  </question>
+  <question id="bagrut_bible_154" level="1">
+    <prompt lang="he">לפי חזון השלום בישעיהו יא, מי יגור עם הכבש?</prompt>
+    <answer correct="false">האריה</answer>
+    <answer correct="true">הזאב</answer>
+    <answer correct="false">הדוב</answer>
+    <answer correct="false">הנחש</answer>
+    <explanation lang="he">"וגר זאב עם כבש, ונמר עם גדי ירבץ" (ישעיהו יא). החזון מתאר שלום גם בעולם החי.</explanation>
+  </question>
+  <question id="bagrut_bible_155" level="1">
+    <prompt lang="he">מה עשו אנשי נינוה אחרי שיונה הזהיר אותם?</prompt>
+    <answer correct="false">תקפו את יונה</answer>
+    <answer correct="false">התעלמו ממנו</answer>
+    <answer correct="true">צמו וחזרו בתשובה</answer>
+    <answer correct="false">ברחו מהעיר</answer>
+    <explanation lang="he">אנשי נינוה האמינו, קראו צום ולבשו שקים ושבו מדרכם הרעה, ולכן העיר לא נהפכה (יונה ג).</explanation>
+  </question>
+  <question id="bagrut_bible_156" level="2">
+    <prompt lang="he">מאיזה נמל הפליג יונה כשברח משליחותו?</prompt>
+    <answer correct="false">עכו</answer>
+    <answer correct="false">צור</answer>
+    <answer correct="true">יפו</answer>
+    <answer correct="false">אשקלון</answer>
+    <explanation lang="he">יונה ירד ליפו, מצא אונייה באה תרשיש, נתן את שכרה וירד בה כדי לברוח "מלפני ה׳" (יונה א).</explanation>
+  </question>
+  <question id="bagrut_bible_157" level="2">
+    <prompt lang="he">לאן השליכו השרים את ירמיהו בזמן המצור על ירושלים?</prompt>
+    <answer correct="false">לגוב האריות</answer>
+    <answer correct="false">לכבשן האש</answer>
+    <answer correct="false">אל הים</answer>
+    <answer correct="true">לבור מלא טיט</answer>
+    <explanation lang="he">השרים השליכו את ירמיהו לבור שהיה בו רק טיט, ועבד מלך הכושי משה אותו משם בחבלים (ירמיהו לח).</explanation>
+  </question>
+  <question id="bagrut_bible_158" level="2">
+    <prompt lang="he">מה קראו השרפים זה אל זה בחזון ישעיהו?</prompt>
+    <answer correct="false">הללויה, הללויה</answer>
+    <answer correct="false">ברוך המלך הבא</answer>
+    <answer correct="true">קדוש, קדוש, קדוש</answer>
+    <answer correct="false">אמן ואמן</answer>
+    <explanation lang="he">בחזון ההקדשה ראה ישעיהו שרפים שקראו: "קדוש קדוש קדוש ה׳ צבאות, מלוא כל הארץ כבודו" (ישעיהו ו).</explanation>
+  </question>
+  <question id="bagrut_bible_159" level="2">
+    <prompt lang="he">באילו מילים פותח ישעיהו פרק מ, פרק הנחמה הידוע?</prompt>
+    <answer correct="true">נחמו נחמו עמי</answer>
+    <answer correct="false">שמעו שמיים והאזיני ארץ</answer>
+    <answer correct="false">הוי גוי חוטא</answer>
+    <answer correct="false">קומי אורי כי בא אורך</answer>
+    <explanation lang="he">"נחמו נחמו עמי יאמר אלוהיכם" פותח את נבואות הנחמה בישעיהו מ. "שמעו שמיים" לקוח מפרק א.</explanation>
+  </question>
+  <question id="bagrut_bible_160" level="2">
+    <prompt lang="he">מאיזו עיר בא ירמיהו?</prompt>
+    <answer correct="false">תקוע</answer>
+    <answer correct="false">בית אל</answer>
+    <answer correct="false">שילה</answer>
+    <answer correct="true">ענתות</answer>
+    <explanation lang="he">ירמיהו בן חלקיהו היה "מן הכוהנים אשר בענתות בארץ בנימין" (ירמיהו א). עמוס, לעומתו, בא מתקוע.</explanation>
+  </question>
+  <question id="bagrut_bible_161" level="3">
+    <prompt lang="he">מה היה עיסוקו של עמוס לפני שנקרא לנבואה?</prompt>
+    <answer correct="false">כוהן במקדש</answer>
+    <answer correct="true">בוקר ובולס שקמים</answer>
+    <answer correct="false">סופר המלך</answer>
+    <answer correct="false">חייל בצבא המלך</answer>
+    <explanation lang="he">עמוס אמר לאמציה: "לא נביא אנוכי ולא בן נביא אנוכי, כי בוקר אנוכי ובולס שקמים" (עמוס ז).</explanation>
+  </question>
+  <question id="bagrut_bible_162" level="3">
+    <prompt lang="he">מה כתב ירמיהו לגולים בבבל באיגרתו?</prompt>
+    <answer correct="true">בנו בתים ודרשו את שלום העיר</answer>
+    <answer correct="false">מרדו מיד במלך בבל</answer>
+    <answer correct="false">שובו לירושלים בתוך שנתיים</answer>
+    <answer correct="false">אל תינשאו ואל תלדו ילדים</answer>
+    <explanation lang="he">ירמיהו כתב: "בנו בתים ושבו, ונטעו גנות... ודרשו את שלום העיר", כי הגלות תימשך שבעים שנה (ירמיהו כט).</explanation>
+  </question>
+  <question id="bagrut_bible_163" level="3">
+    <prompt lang="he">מה הצמיח אלוהים כדי להצל על יונה מחוץ לנינוה?</prompt>
+    <answer correct="false">עץ תאנה</answer>
+    <answer correct="true">קיקיון</answer>
+    <answer correct="false">גפן</answer>
+    <answer correct="false">דקל</answer>
+    <explanation lang="he">הקיקיון צמח בלילה ויבש למחרת, כשתולעת הכתה אותו. בעזרתו מוסבר ליונה מדוע אלוהים חס על נינוה (יונה ד).</explanation>
+  </question>
+  <question id="bagrut_bible_164" level="3">
+    <prompt lang="he">מי כתב מפי ירמיהו את דבריו במגילה?</prompt>
+    <answer correct="false">חלקיהו בן שלום</answer>
+    <answer correct="false">שפן בן אצליהו</answer>
+    <answer correct="false">גדליה בן אחיקם</answer>
+    <answer correct="true">ברוך בן נריה</answer>
+    <explanation lang="he">ברוך בן נריה כתב מפי ירמיהו את דבריו במגילה. המלך יהויקים קרע את המגילה ושרף אותה באש (ירמיהו לו).</explanation>
+  </question>
+  <question id="bagrut_bible_165" level="3">
+    <prompt lang="he">נגד איזו ממלכה ניבא בעיקר עמוס, שבא מתקוע שביהודה?</prompt>
+    <answer correct="false">יהודה</answer>
+    <answer correct="true">ישראל</answer>
+    <answer correct="false">אדום</answer>
+    <answer correct="false">אשור</answer>
+    <explanation lang="he">עמוס מתקוע ניבא בעיקר נגד ממלכת ישראל, בימי ירבעם בן יואש, ואף הוכיח את העם בבית אל (עמוס א, ז).</explanation>
+  </question>
+  <question id="bagrut_bible_166" level="4">
+    <prompt lang="he">מי אמר לעמוס "חוזה, לך ברח לך אל ארץ יהודה"?</prompt>
+    <answer correct="false">ירבעם מלך ישראל</answer>
+    <answer correct="true">אמציה כוהן בית אל</answer>
+    <answer correct="false">חנניה בן עזור</answer>
+    <answer correct="false">פשחור בן אמר הכוהן</answer>
+    <explanation lang="he">אמציה, כוהן בית אל, הלשין על עמוס לפני ירבעם וגירש אותו: "ובית אל לא תוסיף עוד להינבא" (עמוס ז).</explanation>
+  </question>
+  <question id="bagrut_bible_167" level="4">
+    <prompt lang="he">בחזון ההקדשה של ירמיהו, על מה רמז "מקל השקד"?</prompt>
+    <answer correct="false">על האביב וההתחדשות</answer>
+    <answer correct="false">על יופייה של ציון</answer>
+    <answer correct="true">שה׳ שוקד על דברו</answer>
+    <answer correct="false">על מרירות הגלות</answer>
+    <explanation lang="he">משחק מילים: ירמיהו ראה "מקל שקד", ונאמר לו "כי שוקד אני על דברי לעשותו" (ירמיהו א).</explanation>
+  </question>
+  <question id="bagrut_bible_168" level="4">
+    <prompt lang="he">איזה שם ניתן לילד שעליו דיבר ישעיהו כאות לאחז (ישעיהו ז)?</prompt>
+    <answer correct="true">עמנואל</answer>
+    <answer correct="false">מהר שלל חש בז</answer>
+    <answer correct="false">שאר ישוב</answer>
+    <answer correct="false">חפצי בה</answer>
+    <explanation lang="he">באות לאחז (ישעיהו ז) ייוולד ילד ושמו עמנואל, "עמנו אל". שאר ישוב היה בנו של ישעיהו.</explanation>
+  </question>
+  <question id="bagrut_bible_169" level="4">
+    <prompt lang="he">בשירת הכרם של ישעיהו, מה הניב הכרם במקום ענבים?</prompt>
+    <answer correct="false">תאנים</answer>
+    <answer correct="false">זיתים</answer>
+    <answer correct="true">באושים</answer>
+    <answer correct="false">רימונים</answer>
+    <explanation lang="he">"ויקו לעשות ענבים ויעש באושים". הנמשל: "כי כרם ה׳ צבאות בית ישראל", שציפו ממנו למשפט (ישעיהו ה).</explanation>
+  </question>
+  <question id="bagrut_bible_170" level="4">
+    <prompt lang="he">באיזו נוסחה פותחות נבואות עמוס על העמים?</prompt>
+    <answer correct="true">על שלושה פשעי... ועל ארבעה</answer>
+    <answer correct="false">הוי השאננים בציון</answer>
+    <answer correct="false">שמעו הדבר הזה פרות הבשן</answer>
+    <answer correct="false">דרשוני וחיו</answer>
+    <explanation lang="he">כל נבואה בעמוס א-ב פותחת ב"על שלושה פשעי... ועל ארבעה לא אשיבנו", מדמשק ועד ישראל עצמה.</explanation>
+  </question>
+  <question id="bagrut_bible_171" level="5">
+    <prompt lang="he">בחזון כלוב הקיץ של עמוס, על מה רומזת המילה "קיץ"?</prompt>
+    <answer correct="false">על יבול שופע</answer>
+    <answer correct="false">על חג הסוכות</answer>
+    <answer correct="false">על גלות אשור</answer>
+    <answer correct="true">על הקץ שבא</answer>
+    <explanation lang="he">משחק מילים: עמוס ראה "כלוב קיץ", ונאמר לו "בא הקץ אל עמי ישראל" (עמוס ח).</explanation>
+  </question>
+  <question id="bagrut_bible_172" level="5">
+    <prompt lang="he">איזה מלך פרס מכונה בישעיהו מה "משיחו" של ה׳?</prompt>
+    <answer correct="false">דריווש</answer>
+    <answer correct="false">ארתחשסתא</answer>
+    <answer correct="false">אחשוורוש</answer>
+    <answer correct="true">כורש</answer>
+    <explanation lang="he">"כה אמר ה׳ למשיחו לכורש" (ישעיהו מה). כורש התיר לגולים לשוב ולבנות את בית המקדש (עזרא א).</explanation>
+  </question>
+  <question id="bagrut_bible_173" level="5">
+    <prompt lang="he">לפי סוף ספר יונה, בנינוה יש יותר מכמה אדם "אשר לא ידע בין ימינו לשמאלו"?</prompt>
+    <answer correct="false">12,000</answer>
+    <answer correct="true">120,000</answer>
+    <answer correct="false">1,200</answer>
+    <answer correct="false">1,200,000</answer>
+    <explanation lang="he">"אשר יש בה הרבה משתים עשרה רבו אדם, אשר לא ידע בין ימינו לשמאלו" (יונה ד). רבו היא עשרת אלפים.</explanation>
+  </question>
+  <question id="bagrut_bible_174" level="5">
+    <prompt lang="he">מה שם ירמיהו על צווארו כמעשה סמלי, כדי לקרוא להיכנע לבבל?</prompt>
+    <answer correct="true">מוטות ועול</answer>
+    <answer correct="false">אזור פשתים</answer>
+    <answer correct="false">בקבוק חרס</answer>
+    <answer correct="false">שרשרת זהב</answer>
+    <explanation lang="he">ירמיהו נשא מוטות ועול על צווארו כסמל לעול מלך בבל. הנביא חנניה בן עזור שבר את המוטות (ירמיהו כז-כח).</explanation>
+  </question>
+  <question id="bagrut_bible_175" level="5">
+    <prompt lang="he">היכן קנה ירמיהו שדה בזמן המצור, כאות לתקווה?</prompt>
+    <answer correct="false">ברמה, מברוך</answer>
+    <answer correct="false">במצפה, מגדליה</answer>
+    <answer correct="true">בענתות, מחנמאל</answer>
+    <answer correct="false">בתקוע, מפשחור</answer>
+    <explanation lang="he">ירמיהו קנה את שדה חנמאל בן דודו בענתות: "עוד ייקנו בתים ושדות וכרמים בארץ הזאת" (ירמיהו לב).</explanation>
+  </question>
+  <question id="bagrut_bible_176" level="1">
+    <prompt lang="he">באיזה ספר מסופר סיפור חג הפורים?</prompt>
+    <answer correct="true">אסתר</answer>
+    <answer correct="false">רות</answer>
+    <answer correct="false">שופטים</answer>
+    <answer correct="false">דניאל</answer>
+    <explanation lang="he">מגילת אסתר מספרת כיצד ניצלו יהודי ממלכת אחשוורוש ממזימת המן, ובעקבות זאת נקבע חג הפורים.</explanation>
+  </question>
+  <question id="bagrut_bible_177" level="1">
+    <prompt lang="he">איזה מזמור בתהלים פותח ב"ה׳ רועי לא אחסר"?</prompt>
+    <answer correct="true">מזמור כג</answer>
+    <answer correct="false">מזמור א</answer>
+    <answer correct="false">מזמור ק</answer>
+    <answer correct="false">מזמור קנ</answer>
+    <explanation lang="he">"מזמור לדוד, ה׳ רועי לא אחסר, בנאות דשא ירביצני" פותח את מזמור כג, מהמוכרים שבתהלים.</explanation>
+  </question>
+  <question id="bagrut_bible_178" level="1">
+    <prompt lang="he">מי גידל את אסתר כבתו?</prompt>
+    <answer correct="false">המן</answer>
+    <answer correct="false">אחשוורוש</answer>
+    <answer correct="false">הגי</answer>
+    <answer correct="true">מרדכי</answer>
+    <explanation lang="he">מרדכי היהודי, משבט בנימין, אימץ את הדסה, היא אסתר, בת דודו, אחרי מות הוריה (אסתר ב).</explanation>
+  </question>
+  <question id="bagrut_bible_179" level="1">
+    <prompt lang="he">איזה ספר מספר על אדם תם וישר שאיבד את ילדיו, רכושו ובריאותו?</prompt>
+    <answer correct="false">יונה</answer>
+    <answer correct="false">רות</answer>
+    <answer correct="true">איוב</answer>
+    <answer correct="false">קהלת</answer>
+    <explanation lang="he">ספר איוב מספר על איוב מארץ עוץ, "תם וישר", שאיבד הכול ושאל מדוע סובל הצדיק.</explanation>
+  </question>
+  <question id="bagrut_bible_180" level="1">
+    <prompt lang="he">כמה מזמורים יש בספר תהלים?</prompt>
+    <answer correct="false">100</answer>
+    <answer correct="true">150</answer>
+    <answer correct="false">120</answer>
+    <answer correct="false">176</answer>
+    <explanation lang="he">בספר תהלים 150 מזמורים, ונהוג לחלק אותו לחמישה ספרים.</explanation>
+  </question>
+  <question id="bagrut_bible_181" level="2">
+    <prompt lang="he">באיזה ספר נאמר "הבל הבלים, הכול הבל"?</prompt>
+    <answer correct="false">שיר השירים</answer>
+    <answer correct="false">תהלים</answer>
+    <answer correct="false">איוב</answer>
+    <answer correct="true">קהלת</answer>
+    <explanation lang="he">"הבל הבלים אמר קהלת, הבל הבלים הכול הבל" (קהלת א). הספר שואל מה יתרון לאדם בכל עמלו.</explanation>
+  </question>
+  <question id="bagrut_bible_182" level="2">
+    <prompt lang="he">מי זמם להשמיד את כל היהודים בממלכת אחשוורוש?</prompt>
+    <answer correct="false">מרדכי</answer>
+    <answer correct="true">המן</answer>
+    <answer correct="false">בגתן</answer>
+    <answer correct="false">הגי</answer>
+    <explanation lang="he">המן האגגי כעס על כך שמרדכי לא כרע ולא השתחווה לו, והחליט להשמיד את כל היהודים (אסתר ג).</explanation>
+  </question>
+  <question id="bagrut_bible_183" level="2">
+    <prompt lang="he">מה הייתה נעמי לרות?</prompt>
+    <answer correct="false">אמה</answer>
+    <answer correct="false">אחותה</answer>
+    <answer correct="true">חמותה</answer>
+    <answer correct="false">דודתה</answer>
+    <explanation lang="he">רות נישאה למחלון, בנה של נעמי. אחרי מות בעלה נשארה עם חמותה ושבה איתה לבית לחם (רות א).</explanation>
+  </question>
+  <question id="bagrut_bible_184" level="2">
+    <prompt lang="he">השלימו מקהלת ג: "עת ללדת ו..."</prompt>
+    <answer correct="false">עת לגדול</answer>
+    <answer correct="false">עת ללמוד</answer>
+    <answer correct="true">עת למות</answer>
+    <answer correct="false">עת לשמוח</answer>
+    <explanation lang="he">"לכול זמן ועת לכל חפץ תחת השמיים: עת ללדת ועת למות, עת לטעת ועת לעקור נטוע" (קהלת ג).</explanation>
+  </question>
+  <question id="bagrut_bible_185" level="2">
+    <prompt lang="he">לאיזה מלך מייחס ספר משלי את משליו בפסוק הפותח?</prompt>
+    <answer correct="false">דוד</answer>
+    <answer correct="true">שלמה</answer>
+    <answer correct="false">חזקיהו</answer>
+    <answer correct="false">יאשיהו</answer>
+    <explanation lang="he">ספר משלי פותח ב"משלי שלמה בן דוד מלך ישראל", ועוסק בחוכמה, במוסר ובדרך הישרה.</explanation>
+  </question>
+  <question id="bagrut_bible_186" level="3">
+    <prompt lang="he">לפי תהלים קלז, מה תלו הגולים על הערבים בבבל?</prompt>
+    <answer correct="false">את חרבותיהם</answer>
+    <answer correct="false">את בגדיהם</answer>
+    <answer correct="false">את שופרותיהם</answer>
+    <answer correct="true">את כינורותיהם</answer>
+    <explanation lang="he">"על נהרות בבל, שם ישבנו גם בכינו... על ערבים בתוכה תלינו כינורותינו" (תהלים קלז).</explanation>
+  </question>
+  <question id="bagrut_bible_187" level="3">
+    <prompt lang="he">מהו המאפיין הבולט של השירה המקראית, כמו בתהלים ובמשלי?</prompt>
+    <answer correct="false">חריזה בסוף כל שורה</answer>
+    <answer correct="false">מספר הברות קבוע</answer>
+    <answer correct="false">בתים של 14 שורות</answer>
+    <answer correct="true">תקבולת בין צלעות הפסוק</answer>
+    <explanation lang="he">בתקבולת הצלע השנייה חוזרת על הראשונה, מנוגדת לה או משלימה אותה, כמו "שמעו שמיים והאזיני ארץ".</explanation>
+  </question>
+  <question id="bagrut_bible_188" level="3">
+    <prompt lang="he">מי היו שלושת רעי איוב שבאו לנחמו?</prompt>
+    <answer correct="false">שם, חם ויפת</answer>
+    <answer correct="false">חנניה, מישאל ועזריה</answer>
+    <answer correct="false">אבנר, יואב ועמשא</answer>
+    <answer correct="true">אליפז, בלדד וצופר</answer>
+    <explanation lang="he">אליפז התימני, בלדד השוחי וצופר הנעמתי באו לנחם את איוב, ואחר כך התווכחו איתו על סיבת סבלו (איוב ב).</explanation>
+  </question>
+  <question id="bagrut_bible_189" level="3">
+    <prompt lang="he">על שם מה נקרא חג הפורים?</prompt>
+    <answer correct="true">על שם הפור שהפיל המן</answer>
+    <answer correct="false">על שם המשתה של המלך</answer>
+    <answer correct="false">על שם צום אסתר</answer>
+    <answer correct="false">על שם המגילה הכתובה</answer>
+    <explanation lang="he">"על כן קראו לימים האלה פורים על שם הפור". המן הפיל פור, הוא הגורל, כדי לבחור את יום ההשמדה (אסתר ג, ט).</explanation>
+  </question>
+  <question id="bagrut_bible_190" level="3">
+    <prompt lang="he">איך נקרא השיר האלפביתי החותם את ספר משלי?</prompt>
+    <answer correct="true">אשת חיל</answer>
+    <answer correct="false">שירת הים</answer>
+    <answer correct="false">תפילת חנה</answer>
+    <answer correct="false">שירת הכרם</answer>
+    <explanation lang="he">"אשת חיל מי ימצא" (משלי לא) הוא אקרוסטיכון: כל פסוק פותח באות הבאה של האלף-בית.</explanation>
+  </question>
+  <question id="bagrut_bible_191" level="4">
+    <prompt lang="he">השלימו את דברי איוב: "ה׳ נתן ו..."</prompt>
+    <answer correct="true">ה׳ לקח</answer>
+    <answer correct="false">ה׳ יחזיר</answer>
+    <answer correct="false">ה׳ ישפוט</answer>
+    <answer correct="false">ה׳ ירחם</answer>
+    <explanation lang="he">"ערום יצאתי מבטן אמי וערום אשוב שמה; ה׳ נתן וה׳ לקח, יהי שם ה׳ מבורך" (איוב א).</explanation>
+  </question>
+  <question id="bagrut_bible_192" level="4">
+    <prompt lang="he">איך נקראים מזמורי תהלים קכ-קלד?</prompt>
+    <answer correct="false">מזמורי דוד</answer>
+    <answer correct="false">ההלל</answer>
+    <answer correct="true">שירי המעלות</answer>
+    <answer correct="false">מזמורי אסף</answer>
+    <explanation lang="he">חמישה עשר המזמורים קכ-קלד נקראים "שירי המעלות", ובהם "אשא עיניי אל ההרים, מאין יבוא עזרי" (קכא).</explanation>
+  </question>
+  <question id="bagrut_bible_193" level="4">
+    <prompt lang="he">לאיזה יום נקבעה ההשמדה בגזרת המן?</prompt>
+    <answer correct="false">י״ד באדר</answer>
+    <answer correct="false">ט״ו באדר</answer>
+    <answer correct="false">א׳ באדר</answer>
+    <answer correct="true">י״ג באדר</answer>
+    <explanation lang="he">הפור נפל על י״ג באדר. ביום זה נלחמו היהודים באויביהם, ובי״ד נחו ועשו משתה ושמחה (אסתר ט).</explanation>
+  </question>
+  <question id="bagrut_bible_194" level="4">
+    <prompt lang="he">כיצד מוצג קהלת בפסוק הפותח של הספר?</prompt>
+    <answer correct="false">נביא מבית אל שבישראל</answer>
+    <answer correct="true">בן דוד, מלך בירושלים</answer>
+    <answer correct="false">כוהן ששירת בשילה</answer>
+    <answer correct="false">סופר בין גולי בבל</answer>
+    <explanation lang="he">הספר פותח ב"דברי קהלת בן דוד מלך בירושלים", ומכאן המסורת שייחסה אותו לשלמה.</explanation>
+  </question>
+  <question id="bagrut_bible_195" level="4">
+    <prompt lang="he">מתוך מה ענה ה׳ לאיוב בסוף הוויכוח?</prompt>
+    <answer correct="false">מתוך הסנה</answer>
+    <answer correct="false">מתוך חלום הלילה</answer>
+    <answer correct="true">מן הסערה</answer>
+    <answer correct="false">מתוך קול דממה</answer>
+    <explanation lang="he">"ויען ה׳ את איוב מן הסערה" ושאל אותו: "איפה היית ביוסדי ארץ?" (איוב לח).</explanation>
+  </question>
+  <question id="bagrut_bible_196" level="5">
+    <prompt lang="he">מהו המבנה של ספר איוב?</prompt>
+    <answer correct="false">כולו פרוזה לפי סדר הזמן</answer>
+    <answer correct="false">כולו שירה ללא סיפור</answer>
+    <answer correct="true">שירה בתוך סיפור מסגרת בפרוזה</answer>
+    <answer correct="false">מכתבים בין איוב לאלוהים</answer>
+    <explanation lang="he">הפתיחה (א-ב) והסיום (מב) כתובים כסיפור בפרוזה, וביניהם הוויכוח בין איוב לרעיו כתוב בשירה.</explanation>
+  </question>
+  <question id="bagrut_bible_197" level="5">
+    <prompt lang="he">איזה מזמור הוא הארוך בתהלים, ובו שמונה פסוקים לכל אות?</prompt>
+    <answer correct="false">מזמור כג</answer>
+    <answer correct="true">מזמור קיט</answer>
+    <answer correct="false">מזמור קנ</answer>
+    <answer correct="false">מזמור קמה</answer>
+    <explanation lang="he">מזמור קיט הוא אקרוסטיכון: לכל אחת מ-22 האותיות יש שמונה פסוקים, ובסך הכול 176 פסוקים.</explanation>
+  </question>
+  <question id="bagrut_bible_198" level="5">
+    <prompt lang="he">השלימו מקהלת: "שלח לחמך על פני המים..."</prompt>
+    <answer correct="false">והדגים יאכלוהו</answer>
+    <answer correct="false">כי הים איננו מלא</answer>
+    <answer correct="false">ושוב אל ביתך בשלום</answer>
+    <answer correct="true">כי ברוב הימים תמצאנו</answer>
+    <explanation lang="he">"שלח לחמך על פני המים, כי ברוב הימים תמצאנו" (קהלת יא). "והים איננו מלא" מופיע בקהלת א.</explanation>
+  </question>
+  <question id="bagrut_bible_199" level="5">
+    <prompt lang="he">השלימו ממשלי ו: "לך אל נמלה עצל..."</prompt>
+    <answer correct="true">ראה דרכיה וחכם</answer>
+    <answer correct="false">ולמד ממנה לבנות</answer>
+    <answer correct="false">ראה כמה היא קטנה</answer>
+    <answer correct="false">ונוח בצל ביום חם</answer>
+    <explanation lang="he">"לך אל נמלה עצל, ראה דרכיה וחכם" (משלי ו). הנמלה אוגרת את מזונה בקיץ, אף שאין לה קצין ומושל.</explanation>
+  </question>
+  <question id="bagrut_bible_200" level="5">
+    <prompt lang="he">איזה מנהג אישר את העסקה בין בועז לגואל בשער העיר?</prompt>
+    <answer correct="false">שבירת כד</answer>
+    <answer correct="true">שליפת נעל</answer>
+    <answer correct="false">החלפת טבעות זהב</answer>
+    <answer correct="false">נטיעת עץ</answer>
+    <explanation lang="he">"וזאת לפנים בישראל על הגאולה... שלף איש נעלו ונתן לרעהו". הגואל שלף את נעלו, ובועז קנה את השדה (רות ד).</explanation>
+  </question>
+</question-bank>

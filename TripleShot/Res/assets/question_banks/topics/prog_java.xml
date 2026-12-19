@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_java_001" level="1">
+    <prompt lang="he">איזו מתודה רצה ראשונה כשתוכנית Java מתחילה לפעול?</prompt>
+    <answer correct="false">start()</answer>
+    <answer correct="false">init()</answer>
+    <answer correct="false">run()</answer>
+    <answer correct="true">main(String[] args)</answer>
+    <explanation lang="he">ההרצה של תוכנית Java מתחילה תמיד במתודה public static void main(String[] args).</explanation>
+  </question>
+  <question id="prog_java_002" level="1">
+    <prompt lang="he">איזו פקודה מדפיסה Hello ואז עוברת לשורה חדשה?</prompt>
+    <answer correct="false">System.out.print("Hello");</answer>
+    <answer correct="false">console.log("Hello");</answer>
+    <answer correct="false">print("Hello");</answer>
+    <answer correct="true">System.out.println("Hello");</answer>
+    <explanation lang="he">println מדפיסה את הערך ואחריו מעבר שורה. print מדפיסה את הטקסט בלי לעבור שורה.</explanation>
+  </question>
+  <question id="prog_java_003" level="1">
+    <prompt lang="he">איך כותבים ב-Java הערה שנמשכת על פני כמה שורות?</prompt>
+    <answer correct="false"># ... #</answer>
+    <answer correct="true">/* ... */</answer>
+    <answer correct="false">&lt;!-- ... --&gt;</answer>
+    <answer correct="false">{- ... -}</answer>
+    <explanation lang="he">כל מה שבין /* ל-*/ הוא הערה, גם לאורך כמה שורות. הערה של שורה אחת מתחילה ב-//.</explanation>
+  </question>
+  <question id="prog_java_004" level="1">
+    <prompt lang="he">באיזה תו מסתיימות רוב הפקודות ב-Java?</prompt>
+    <answer correct="false">.</answer>
+    <answer correct="false">:</answer>
+    <answer correct="true">;</answer>
+    <answer correct="false">,</answer>
+    <explanation lang="he">פקודות כמו int x = 5; מסתיימות בנקודה-פסיק. בלעדיה הקוד לא עובר קומפילציה.</explanation>
+  </question>
+  <question id="prog_java_005" level="1">
+    <prompt lang="he">איזה טיפוס פרימיטיבי משמש בדרך כלל למספרים שלמים כמו 42?</prompt>
+    <answer correct="false">boolean</answer>
+    <answer correct="false">char</answer>
+    <answer correct="true">int</answer>
+    <answer correct="false">String</answer>
+    <explanation lang="he">int שומר מספרים שלמים ב-32 ביט. String היא מחלקה לטקסט ולא טיפוס פרימיטיבי.</explanation>
+  </question>
+  <question id="prog_java_006" level="1">
+    <prompt lang="he">איזה טיפוס יכול להכיל רק את הערכים true ו-false?</prompt>
+    <answer correct="false">bool</answer>
+    <answer correct="true">boolean</answer>
+    <answer correct="false">bit</answer>
+    <answer correct="false">flag</answer>
+    <explanation lang="he">הטיפוס הלוגי ב-Java נקרא boolean. בניגוד לשפות אחרות, אין ב-Java מילת מפתח bool.</explanation>
+  </question>
+  <question id="prog_java_007" level="1">
+    <prompt lang="he">int a = 7, b = 2; מה הערך של a / b?</prompt>
+    <answer correct="false">3.5</answer>
+    <answer correct="false">4</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">3.0</answer>
+    <explanation lang="he">חילוק של שני int נותן int: החלק השברי נחתך, ולכן 7 / 2 הוא 3.</explanation>
+  </question>
+  <question id="prog_java_008" level="1">
+    <prompt lang="he">מה הערך של 17 % 5?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">3.4</answer>
+    <answer correct="false">12</answer>
+    <explanation lang="he">האופרטור % מחזיר את השארית של החילוק: 17 = 3 * 5 + 2, ולכן השארית היא 2.</explanation>
+  </question>
+  <question id="prog_java_009" level="1">
+    <prompt lang="he">איזו סיומת יש לקובצי קוד מקור של Java?</prompt>
+    <answer correct="false">.class</answer>
+    <answer correct="false">.jar</answer>
+    <answer correct="true">.java</answer>
+    <answer correct="false">.js</answer>
+    <explanation lang="he">קוד המקור נשמר בקובצי .java. הקומפיילר הופך אותם לקובצי .class עם bytecode.</explanation>
+  </question>
+  <question id="prog_java_010" level="1">
+    <prompt lang="he">איזו פקודה מקמפלת את הקובץ Hello.java?</prompt>
+    <answer correct="true">javac Hello.java</answer>
+    <answer correct="false">java -build Hello.java</answer>
+    <answer correct="false">jar Hello.java</answer>
+    <answer correct="false">jvm Hello.java</answer>
+    <explanation lang="he">javac הוא הקומפיילר של Java. הוא יוצר את Hello.class, ואותו מריצים עם java Hello.</explanation>
+  </question>
+  <question id="prog_java_011" level="1">
+    <prompt lang="he">איזה מהבאים הוא ליטרל char תקין?</prompt>
+    <answer correct="false">"A"</answer>
+    <answer correct="false">`A`</answer>
+    <answer correct="false">A'</answer>
+    <answer correct="true">'A'</answer>
+    <explanation lang="he">ערך char נכתב בין גרשיים בודדים, כמו 'A'. מירכאות כפולות יוצרות String.</explanation>
+  </question>
+  <question id="prog_java_012" level="1">
+    <prompt lang="he">int[] a = {4, 5, 6}; מה הערך של a[1]?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="true">5</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">האינדקסים במערך מתחילים מ-0, ולכן a[0] הוא 4 ו-a[1] הוא 5.</explanation>
+  </question>
+  <question id="prog_java_013" level="1">
+    <prompt lang="he">איך מקבלים את מספר האיברים במערך arr?</prompt>
+    <answer correct="true">arr.length</answer>
+    <answer correct="false">arr.length()</answer>
+    <answer correct="false">arr.size()</answer>
+    <answer correct="false">arr.count()</answer>
+    <explanation lang="he">length הוא שדה של כל מערך ונכתב בלי סוגריים. ברשימות משתמשים במתודה size().</explanation>
+  </question>
+  <question id="prog_java_014" level="1">
+    <prompt lang="he">מה מחזיר "Java".length()?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">5</answer>
+    <answer correct="true">4</answer>
+    <answer correct="false">8</answer>
+    <explanation lang="he">המתודה length() סופרת את התווים במחרוזת. ב-"Java" יש 4 תווים.</explanation>
+  </question>
+  <question id="prog_java_015" level="1">
+    <prompt lang="he">באיזו מילת מפתח יוצרים אובייקט חדש ממחלקה?</prompt>
+    <answer correct="false">create</answer>
+    <answer correct="false">make</answer>
+    <answer correct="false">alloc</answer>
+    <answer correct="true">new</answer>
+    <explanation lang="he">new מקצה את האובייקט ומריצה את הבנאי שלו, למשל new Scanner(System.in).</explanation>
+  </question>
+  <question id="prog_java_016" level="1">
+    <prompt lang="he">באיזו מילת מפתח מחלקה יורשת ממחלקה אחרת?</prompt>
+    <answer correct="false">implements</answer>
+    <answer correct="false">inherits</answer>
+    <answer correct="true">extends</answer>
+    <answer correct="false">super</answer>
+    <explanation lang="he">class Dog extends Animal הופך את Dog למחלקת-בת של Animal. את implements כותבים עבור ממשקים.</explanation>
+  </question>
+  <question id="prog_java_017" level="1">
+    <prompt lang="he">קובץ מכיל public class Hello. איך הקובץ חייב להיקרא?</prompt>
+    <answer correct="true">Hello.java</answer>
+    <answer correct="false">hello.java</answer>
+    <answer correct="false">Main.java</answer>
+    <answer correct="false">כל שם שמסתיים ב-.java</answer>
+    <explanation lang="he">מחלקה public חייבת להיות בקובץ ששמו זהה בדיוק לשם שלה, כולל אותיות גדולות וקטנות.</explanation>
+  </question>
+  <question id="prog_java_018" level="1">
+    <prompt lang="he">איזה אופרטור פירושו "וגם" לוגי בתנאי?</prompt>
+    <answer correct="false">||</answer>
+    <answer correct="true">&amp;&amp;</answer>
+    <answer correct="false">and</answer>
+    <answer correct="false">**</answer>
+    <explanation lang="he">a &amp;&amp; b הוא true רק כששני הצדדים true. האופרטור || פירושו "או".</explanation>
+  </question>
+  <question id="prog_java_019" level="1">
+    <prompt lang="he">מה ההבדל בין = ל-== ב-Java?</prompt>
+    <answer correct="true">= מציב ערך, == משווה</answer>
+    <answer correct="false">= משווה, == מציב ערך</answer>
+    <answer correct="false">אין ביניהם הבדל</answer>
+    <answer correct="false">== עובד רק על מחרוזות</answer>
+    <explanation lang="he">x = 5 שומר 5 ב-x, ואילו x == 5 בודק אם x שווה ל-5 ומחזיר boolean.</explanation>
+  </question>
+  <question id="prog_java_020" level="1">
+    <prompt lang="he">int x = 5; x++; מה הערך של x עכשיו?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">10</answer>
+    <answer correct="true">6</answer>
+    <explanation lang="he">x++ מגדיל את x ב-1, ולכן x עובר מ-5 ל-6.</explanation>
+  </question>
+  <question id="prog_java_021" level="1">
+    <prompt lang="he">כמה פעמים רץ גוף הלולאה for (int i = 0; i &lt; 3; i++)?</prompt>
+    <answer correct="true">3</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">לנצח</answer>
+    <explanation lang="he">i מקבל את הערכים 0, 1 ו-2. כש-i מגיע ל-3, התנאי i &lt; 3 כבר לא מתקיים והלולאה נעצרת.</explanation>
+  </question>
+  <question id="prog_java_022" level="1">
+    <prompt lang="he">איזו מילת מפתח יוצאת מלולאה מיד?</prompt>
+    <answer correct="false">stop</answer>
+    <answer correct="false">exit</answer>
+    <answer correct="false">end</answer>
+    <answer correct="true">break</answer>
+    <explanation lang="he">break מסיים מיד את הלולאה (או את ה-switch) הקרובה, והתוכנית ממשיכה אחריה.</explanation>
+  </question>
+  <question id="prog_java_023" level="1">
+    <prompt lang="he">מה עושה continue בתוך לולאה?</prompt>
+    <answer correct="true">מדלג לסיבוב הבא של הלולאה</answer>
+    <answer correct="false">מסיים את הלולאה</answer>
+    <answer correct="false">מתחיל את הלולאה מההתחלה</answer>
+    <answer correct="false">מסיים את התוכנית</answer>
+    <explanation lang="he">continue מדלג על שאר הסיבוב הנוכחי וממשיך ישר לסיבוב הבא.</explanation>
+  </question>
+  <question id="prog_java_024" level="1">
+    <prompt lang="he">מה טיפוס ההחזרה של מתודה שלא מחזירה כלום?</prompt>
+    <answer correct="false">null</answer>
+    <answer correct="true">void</answer>
+    <answer correct="false">empty</answer>
+    <answer correct="false">none</answer>
+    <explanation lang="he">void פירושו שהמתודה לא מחזירה ערך, כמו ב-public static void main.</explanation>
+  </question>
+  <question id="prog_java_025" level="1">
+    <prompt lang="he">מה פירוש הקיצור JVM?</prompt>
+    <answer correct="true">Java Virtual Machine</answer>
+    <answer correct="false">Java Version Manager</answer>
+    <answer correct="false">Java Visual Module</answer>
+    <answer correct="false">Joint Virtual Memory</answer>
+    <explanation lang="he">ה-Java Virtual Machine מריצה את ה-bytecode המקומפל ומנהלת את הזיכרון של התוכנית.</explanation>
+  </question>
+  <question id="prog_java_026" level="1">
+    <prompt lang="he">מה צריך להתקין כדי לקמפל תוכניות Java?</prompt>
+    <answer correct="false">דפדפן אינטרנט</answer>
+    <answer correct="false">רק את ה-JRE</answer>
+    <answer correct="true">את ה-JDK</answer>
+    <answer correct="false">את Node.js</answer>
+    <explanation lang="he">ה-JDK (Java Development Kit) כולל את הקומפיילר javac. סביבת ריצה לבדה יכולה רק להריץ תוכניות.</explanation>
+  </question>
+  <question id="prog_java_027" level="1">
+    <prompt lang="he">מה פירוש הסיסמה של Java "Write once, run anywhere"?</prompt>
+    <answer correct="false">אפשר לכתוב את הקוד רק פעם אחת, בלי לערוך אותו</answer>
+    <answer correct="true">קוד מקומפל רץ בכל מערכת שיש בה JVM</answer>
+    <answer correct="false">Java רצה רק בדפדפנים</answer>
+    <answer correct="false">קוד Java לא צריך קומפילציה</answer>
+    <explanation lang="he">javac מייצר bytecode שלא תלוי במערכת, ו-JVM שמותאם לכל מערכת מריץ את אותו bytecode.</explanation>
+  </question>
+  <question id="prog_java_028" level="1">
+    <prompt lang="he">איזה טיפוס משמש בדרך כלל למספר עם שבר, כמו 3.14?</prompt>
+    <answer correct="true">double</answer>
+    <answer correct="false">int</answer>
+    <answer correct="false">char</answer>
+    <answer correct="false">boolean</answer>
+    <explanation lang="he">double שומר מספרים עשרוניים ב-64 ביט. ליטרל כמו 3.14 הוא double כברירת מחדל.</explanation>
+  </question>
+  <question id="prog_java_029" level="1">
+    <prompt lang="he">איזה אופרטור הופך true ל-false ו-false ל-true?</prompt>
+    <answer correct="false">~</answer>
+    <answer correct="false">-</answer>
+    <answer correct="true">!</answer>
+    <answer correct="false">?</answer>
+    <explanation lang="he">! הוא "לא" לוגי: !true הוא false, ו-!false הוא true.</explanation>
+  </question>
+  <question id="prog_java_030" level="1">
+    <prompt lang="he">איזו מילת מפתח מונעת ממשתנה לקבל ערך חדש אחרי שהוצב בו ערך?</prompt>
+    <answer correct="false">const</answer>
+    <answer correct="true">final</answer>
+    <answer correct="false">static</answer>
+    <answer correct="false">fixed</answer>
+    <explanation lang="he">למשתנה final אפשר להציב ערך פעם אחת בלבד. const היא מילה שמורה ב-Java, אבל אין לה שימוש.</explanation>
+  </question>
+  <question id="prog_java_031" level="1">
+    <prompt lang="he">מה הקשר בין מחלקה לאובייקט?</prompt>
+    <answer correct="false">מחלקה היא מופע של אובייקט</answer>
+    <answer correct="false">אלה שני שמות לאותו דבר</answer>
+    <answer correct="false">מחלקה היא משתנה בתוך אובייקט</answer>
+    <answer correct="true">אובייקט הוא מופע של מחלקה</answer>
+    <explanation lang="he">מחלקה מתארת שדות ומתודות. כל אובייקט שנוצר ממנה עם new הוא מופע (instance) של המחלקה.</explanation>
+  </question>
+  <question id="prog_java_032" level="1">
+    <prompt lang="he">איזו מילת מפתח מחזירה ערך ממתודה למי שקרא לה?</prompt>
+    <answer correct="false">send</answer>
+    <answer correct="false">back</answer>
+    <answer correct="false">output</answer>
+    <answer correct="true">return</answer>
+    <explanation lang="he">return מסיימת את המתודה ומעבירה את הערך חזרה, למשל return a + b;.</explanation>
+  </question>
+  <question id="prog_java_033" level="1">
+    <prompt lang="he">מה המשמעות של משתנה הפניה שערכו null?</prompt>
+    <answer correct="true">הוא לא מפנה לשום אובייקט</answer>
+    <answer correct="false">הוא מכיל את המספר 0</answer>
+    <answer correct="false">הוא מכיל מחרוזת ריקה</answer>
+    <answer correct="false">הוא מכיל את הערך false</answer>
+    <explanation lang="he">null פירושו שהמשתנה לא מצביע על שום אובייקט. זה גם ערך ברירת המחדל של שדות מטיפוס הפניה.</explanation>
+  </question>
+  <question id="prog_java_034" level="1">
+    <prompt lang="he">איזו מילת מפתח מאפשרת להשתמש במחלקה מחבילה אחרת בשם הקצר שלה?</prompt>
+    <answer correct="false">include</answer>
+    <answer correct="false">using</answer>
+    <answer correct="false">require</answer>
+    <answer correct="true">import</answer>
+    <explanation lang="he">import java.util.ArrayList; מאפשרת לכתוב ArrayList במקום השם המלא java.util.ArrayList.</explanation>
+  </question>
+  <question id="prog_java_035" level="1">
+    <prompt lang="he">מה מחזיר Math.max(3, 7)?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="true">7</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">true</answer>
+    <explanation lang="he">Math.max מחזירה את הגדול מבין שני הארגומנטים, כאן 7. Math.min הייתה מחזירה 3.</explanation>
+  </question>
+  <question id="prog_java_036" level="1">
+    <prompt lang="he">מה מקבצים הסוגריים המסולסלים { } בתוך מתודה ב-Java?</prompt>
+    <answer correct="true">בלוק של פקודות</answer>
+    <answer correct="false">הערה</answer>
+    <answer correct="false">מחרוזת טקסט</answer>
+    <answer correct="false">אינדקס במערך</answer>
+    <explanation lang="he">סוגריים מסולסלים מסמנים בלוק, למשל גוף של מתודה, של if או של לולאה.</explanation>
+  </question>
+  <question id="prog_java_037" level="1">
+    <prompt lang="he">איזו מחלקה היא רשימה שגדלה ככל שמוסיפים לה איברים?</prompt>
+    <answer correct="false">int[]</answer>
+    <answer correct="true">ArrayList</answer>
+    <answer correct="false">Math</answer>
+    <answer correct="false">String</answer>
+    <explanation lang="he">ArrayList מגדילה את עצמה לפי הצורך. למערך רגיל כמו int[] יש אורך קבוע.</explanation>
+  </question>
+  <question id="prog_java_038" level="1">
+    <prompt lang="he">איזה בלוק מטפל בחריגה שנזרקה בתוך בלוק try?</prompt>
+    <answer correct="true">catch</answer>
+    <answer correct="false">finally</answer>
+    <answer correct="false">throw</answer>
+    <answer correct="false">else</answer>
+    <explanation lang="he">catch (Exception e) { ... } רץ כשנזרקת בבלוק ה-try חריגה מהסוג המתאים.</explanation>
+  </question>
+  <question id="prog_java_039" level="1">
+    <prompt lang="he">למערך יש אורך 5. מה האינדקס של האיבר האחרון שלו?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">6</answer>
+    <answer correct="true">4</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="he">האינדקסים הם מ-0 עד length - 1, ולכן האחרון מבין 5 איברים נמצא באינדקס 4.</explanation>
+  </question>
+  <question id="prog_java_040" level="1">
+    <prompt lang="he">איזה מהבאים הוא שם משתנה תקין ב-Java?</prompt>
+    <answer correct="false">2total</answer>
+    <answer correct="false">my-total</answer>
+    <answer correct="false">class</answer>
+    <answer correct="true">myTotal</answer>
+    <explanation lang="he">שם יכול לכלול אותיות, ספרות, _ ו-$, אבל אסור שיתחיל בספרה או שיהיה מילת מפתח כמו class.</explanation>
+  </question>
+  <question id="prog_java_041" level="2">
+    <prompt lang="he">מה מדפיס System.out.println(1 + 2 + "3");?</prompt>
+    <answer correct="true">33</answer>
+    <answer correct="false">123</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">15</answer>
+    <explanation lang="he">החישוב משמאל לימין: 1 + 2 הוא המספר 3, ואז 3 + "3" מתחבר כטקסט ל-"33".</explanation>
+  </question>
+  <question id="prog_java_042" level="2">
+    <prompt lang="he">מה הערך של 10 / 4.0?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">2.0</answer>
+    <answer correct="true">2.5</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="he">כשאחד האופרנדים הוא double, גם השני מומר ל-double, והחילוק שומר על החלק השברי.</explanation>
+  </question>
+  <question id="prog_java_043" level="2">
+    <prompt lang="he">כמה טיפוסים פרימיטיביים יש ב-Java?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">10</answer>
+    <answer correct="true">8</answer>
+    <explanation lang="he">byte, short, int, long, float, double, char ו-boolean. כל שאר הטיפוסים הם טיפוסי הפניה.</explanation>
+  </question>
+  <question id="prog_java_044" level="2">
+    <prompt lang="he">למה כותבים List&lt;Integer&gt; ולא List&lt;int&gt;?</prompt>
+    <answer correct="false">int קטן מדי בשביל רשימה</answer>
+    <answer correct="true">Generics מקבלים רק טיפוסי הפניה</answer>
+    <answer correct="false">רשימות מחזיקות רק מחרוזות</answer>
+    <answer correct="false">List&lt;int&gt; מהיר יותר אבל deprecated</answer>
+    <explanation lang="he">ארגומנט של טיפוס חייב להיות מחלקה, ולכן במקום טיפוס פרימיטיבי משתמשים במחלקה העוטפת שלו, כאן Integer.</explanation>
+  </question>
+  <question id="prog_java_045" level="2">
+    <prompt lang="he">מה זה autoboxing?</prompt>
+    <answer correct="false">אריזת מחלקות מקומפלות לתוך קובץ JAR</answer>
+    <answer correct="false">המרה של double ל-int</answer>
+    <answer correct="true">המרה אוטומטית של int ל-Integer</answer>
+    <answer correct="false">יצירת אובייקטים בלי new</answer>
+    <explanation lang="he">הקומפיילר עוטף ערכים פרימיטיביים במחלקה העוטפת לפי הצורך. למשל, list.add(5) הופך ל-Integer.valueOf(5).</explanation>
+  </question>
+  <question id="prog_java_046" level="2">
+    <prompt lang="he">String s = "hi"; s.toUpperCase(); System.out.println(s); מה יודפס?</prompt>
+    <answer correct="true">hi</answer>
+    <answer correct="false">HI</answer>
+    <answer correct="false">Hi</answer>
+    <answer correct="false">שום דבר</answer>
+    <explanation lang="he">מחרוזות הן immutable. toUpperCase מחזירה String חדש, וכאן התוצאה פשוט לא נשמרת.</explanation>
+  </question>
+  <question id="prog_java_047" level="2">
+    <prompt lang="he">איזו מחלקה הכי מתאימה לבניית טקסט ארוך חלק אחר חלק בתוך לולאה?</prompt>
+    <answer correct="false">String</answer>
+    <answer correct="false">Character</answer>
+    <answer correct="false">StringPool</answer>
+    <answer correct="true">StringBuilder</answer>
+    <explanation lang="he">StringBuilder משנה חוצץ (buffer) אחד בלי ליצור עותקים. שימוש ב-+ על String בלולאה יוצר אובייקט חדש בכל סיבוב.</explanation>
+  </question>
+  <question id="prog_java_048" level="2">
+    <prompt lang="he">למה משווים שני אובייקטי String עם equals ולא עם ==?</prompt>
+    <answer correct="false">== איטי יותר במחרוזות</answer>
+    <answer correct="true">== משווה הפניות, equals משווה טקסט</answer>
+    <answer correct="false">equals מתעלם מאותיות גדולות וקטנות</answer>
+    <answer correct="false">== לא עובר קומפילציה במחרוזות</answer>
+    <explanation lang="he">== בודק אם שני המשתנים מצביעים על אותו אובייקט. equals בודק אם התווים זהים.</explanation>
+  </question>
+  <question id="prog_java_049" level="2">
+    <prompt lang="he">מה מיוחד בבנאי (constructor)?</prompt>
+    <answer correct="false">חובה להגדיר אותו static</answer>
+    <answer correct="false">הוא חייב להחזיר את האובייקט החדש עם return</answer>
+    <answer correct="true">שמו כשם המחלקה ואין לו טיפוס החזרה</answer>
+    <answer correct="false">אפשר להריץ אותו רק פעם אחת בתוכנית</answer>
+    <explanation lang="he">בנאי רץ כש-new יוצר אובייקט. שמו זהה לשם המחלקה ואין לו טיפוס החזרה, אפילו לא void.</explanation>
+  </question>
+  <question id="prog_java_050" level="2">
+    <prompt lang="he">מה נכון לגבי מחלקה אבסטרקטית (abstract)?</prompt>
+    <answer correct="false">כל המתודות שלה חייבות להיות מוגדרות abstract</answer>
+    <answer correct="false">אין לה בנאים</answer>
+    <answer correct="true">אי אפשר ליצור ממנה אובייקט ישירות עם new</answer>
+    <answer correct="false">אין לה שדות</answer>
+    <explanation lang="he">במחלקה אבסטרקטית יכולים להיות מתודות רגילות ואבסטרקטיות, שדות ובנאים, אבל אובייקטים יוצרים רק ממחלקות-הבת שלה.</explanation>
+  </question>
+  <question id="prog_java_051" level="2">
+    <prompt lang="he">מה המשמעות של static במתודה?</prompt>
+    <answer correct="false">אי אפשר לשנות את המתודה לעולם</answer>
+    <answer correct="false">המתודה רצה פעם אחת בלבד</answer>
+    <answer correct="true">היא שייכת למחלקה ולא לאובייקט</answer>
+    <answer correct="false">אפשר לקרוא לה רק מתוך המתודה main</answer>
+    <explanation lang="he">למתודה static קוראים דרך המחלקה, כמו Math.max(1, 2), בלי צורך באובייקט. אין לה this.</explanation>
+  </question>
+  <question id="prog_java_052" level="2">
+    <prompt lang="he">איזה משנה גישה הופך איבר לנגיש רק מתוך המחלקה שלו?</prompt>
+    <answer correct="false">public</answer>
+    <answer correct="false">protected</answer>
+    <answer correct="false">static</answer>
+    <answer correct="true">private</answer>
+    <explanation lang="he">לאיברי private אפשר לגשת רק מקוד באותה מחלקה. זו הבחירה המקובלת לשדות.</explanation>
+  </question>
+  <question id="prog_java_053" level="2">
+    <prompt lang="he">מה זה העמסת מתודות (overloading)?</prompt>
+    <answer correct="false">מחלקת-בת שמחליפה מתודה של ההורה</answer>
+    <answer correct="false">קריאה למתודה יותר מדי פעמים</answer>
+    <answer correct="true">אותו שם עם רשימות פרמטרים שונות</answer>
+    <answer correct="false">מתודה עם יותר מדי שורות</answer>
+    <explanation lang="he">print(int) ו-print(String) יכולות להתקיים זו לצד זו. הקומפיילר בוחר ביניהן לפי טיפוסי הארגומנטים.</explanation>
+  </question>
+  <question id="prog_java_054" level="2">
+    <prompt lang="he">מה האנוטציה @Override מבקשת מהקומפיילר לבדוק?</prompt>
+    <answer correct="true">שהמתודה דורסת מתודה של ההורה</answer>
+    <answer correct="false">שהמתודה היא final</answer>
+    <answer correct="false">שהמתודה רצה לפני כל המתודות האחרות</answer>
+    <answer correct="false">שהמתודה היא private</answer>
+    <explanation lang="he">אם אין מתודה מתאימה במחלקת-העל או בממשק, למשל בגלל שגיאת כתיב בשם, הקומפילציה נכשלת.</explanation>
+  </question>
+  <question id="prog_java_055" level="2">
+    <prompt lang="he">מה עושה super(...) כשורה הראשונה של בנאי?</prompt>
+    <answer correct="true">קורא לבנאי של מחלקת ההורה</answer>
+    <answer correct="false">יוצר אובייקט הורה נפרד</answer>
+    <answer correct="false">קורא למתודה static</answer>
+    <answer correct="false">הופך את המחלקה לאבסטרקטית</answer>
+    <explanation lang="he">super(...) מריץ קודם את הבנאי של מחלקת-העל. אם לא כותבים אותו, הקומפיילר מוסיף super() בעצמו.</explanation>
+  </question>
+  <question id="prog_java_056" level="2">
+    <prompt lang="he">מכמה מחלקות יכולה מחלקה ב-Java לרשת ישירות?</prompt>
+    <answer correct="false">שתיים</answer>
+    <answer correct="false">כמה שצריך</answer>
+    <answer correct="false">אף אחת</answer>
+    <answer correct="true">אחת</answer>
+    <explanation lang="he">ב-Java יש ירושה יחידה של מחלקות, אבל מחלקה יכולה לממש כמה ממשקים שרוצים.</explanation>
+  </question>
+  <question id="prog_java_057" level="2">
+    <prompt lang="he">מאיזו מחלקה יורשת בסופו של דבר כל מחלקה ב-Java?</prompt>
+    <answer correct="false">Base</answer>
+    <answer correct="false">Class</answer>
+    <answer correct="false">Main</answer>
+    <answer correct="true">Object</answer>
+    <explanation lang="he">java.lang.Object היא שורש ההיררכיה. ממנה מגיעות מתודות כמו equals, hashCode ו-toString.</explanation>
+  </question>
+  <question id="prog_java_058" level="2">
+    <prompt lang="he">ב-switch קלאסי עם case ונקודתיים, מה קורה כשאין break?</prompt>
+    <answer correct="false">ה-switch נגמר מיד אחרי ה-case המתאים</answer>
+    <answer correct="true">הביצוע ממשיך גם ל-case הבא</answer>
+    <answer correct="false">הקוד לא עובר קומפילציה</answer>
+    <answer correct="false">רק ה-default רץ</answer>
+    <explanation lang="he">בלי break, גם הפקודות של ה-case הבאים רצות, עד break או עד סוף ה-switch.</explanation>
+  </question>
+  <question id="prog_java_059" level="2">
+    <prompt lang="he">מה מיוחד בלולאת do-while?</prompt>
+    <answer correct="false">היא בודקת את התנאי קודם</answer>
+    <answer correct="true">הגוף שלה רץ לפחות פעם אחת</answer>
+    <answer correct="false">היא אף פעם לא נגמרת</answer>
+    <answer correct="false">היא יכולה רק לספור כלפי מעלה</answer>
+    <explanation lang="he">do { ... } while (cond); בודקת את התנאי אחרי כל סיבוב, ולכן הגוף רץ פעם אחת גם אם cond הוא false.</explanation>
+  </question>
+  <question id="prog_java_060" level="2">
+    <prompt lang="he">int[] a = new int[3]; a[3] = 1; מה קורה?</prompt>
+    <answer correct="false">המערך גדל ל-4 איברים</answer>
+    <answer correct="false">כלום, הערך פשוט לא נשמר</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">ArrayIndexOutOfBoundsException</answer>
+    <explanation lang="he">האינדקסים התקינים הם 0 עד 2. הבדיקה נעשית בזמן ריצה, ולכן הקוד עובר קומפילציה ואז זורק חריגה.</explanation>
+  </question>
+  <question id="prog_java_061" level="2">
+    <prompt lang="he">String s = null; int n = s.length(); מה קורה?</prompt>
+    <answer correct="true">NullPointerException</answer>
+    <answer correct="false">n מקבל 0</answer>
+    <answer correct="false">n מקבל null</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">s לא מצביע על אובייקט, אז אין על מה לקרוא ל-length(), ונזרקת NullPointerException.</explanation>
+  </question>
+  <question id="prog_java_062" level="2">
+    <prompt lang="he">Map&lt;String, Integer&gt; m = new HashMap&lt;&gt;(); מה מחזיר m.get("x")?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">חריגה</answer>
+    <answer correct="true">null</answer>
+    <answer correct="false">""</answer>
+    <explanation lang="he">get מחזירה null כשהמפתח לא קיים. עם getOrDefault אפשר לבחור ערך אחר במקום.</explanation>
+  </question>
+  <question id="prog_java_063" level="2">
+    <prompt lang="he">מה אף פעם לא יכול להופיע ב-Set?</prompt>
+    <answer correct="false">null</answer>
+    <answer correct="true">איברים כפולים</answer>
+    <answer correct="false">יותר מ-100 איברים</answer>
+    <answer correct="false">מחרוזות</answer>
+    <explanation lang="he">הוספה של איבר ששווה (equals) לאיבר שכבר נמצא בקבוצה לא משנה אותה, ו-add מחזירה false.</explanation>
+  </question>
+  <question id="prog_java_064" level="2">
+    <prompt lang="he">מתי רץ בלוק finally?</prompt>
+    <answer correct="false">רק כשנזרקה חריגה כלשהי בתוך בלוק ה-try</answer>
+    <answer correct="false">רק כשלא נזרקה חריגה</answer>
+    <answer correct="true">אחרי ה-try, אם נזרקה חריגה ואם לא</answer>
+    <answer correct="false">רק כשאין catch</answer>
+    <explanation lang="he">finally רץ אחרי ה-try (ואחרי catch, אם יש) גם בהצלחה וגם בכישלון, ולכן משתמשים בו לניקוי משאבים.</explanation>
+  </question>
+  <question id="prog_java_065" level="2">
+    <prompt lang="he">איזו מילה בכותרת של מתודה מצהירה שהיא עלולה לזרוק checked exception?</prompt>
+    <answer correct="false">throw</answer>
+    <answer correct="false">catch</answer>
+    <answer correct="false">raises</answer>
+    <answer correct="true">throws</answer>
+    <explanation lang="he">void read() throws IOException מזהירה את מי שקורא לה. throw (בלי s) היא הפקודה שזורקת בפועל.</explanation>
+  </question>
+  <question id="prog_java_066" level="2">
+    <prompt lang="he">int x = 10; int y = x &gt; 5 ? 1 : 2; מה הערך של y?</prompt>
+    <answer correct="true">1</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">5</answer>
+    <explanation lang="he">cond ? a : b נותן את a כשהתנאי true. התנאי 10 &gt; 5 מתקיים, ולכן y הוא 1.</explanation>
+  </question>
+  <question id="prog_java_067" level="2">
+    <prompt lang="he">מה קורה כשמריצים Integer.parseInt("abc")?</prompt>
+    <answer correct="false">מוחזר 0</answer>
+    <answer correct="true">NumberFormatException</answer>
+    <answer correct="false">מוחזר null</answer>
+    <answer correct="false">מוחזר מינוס 1</answer>
+    <explanation lang="he">parseInt הופכת טקסט של ספרות ל-int. טקסט שאינו מספר תקין גורם לה לזרוק חריגה.</explanation>
+  </question>
+  <question id="prog_java_068" level="2">
+    <prompt lang="he">מה מדפיס System.out.println(Math.pow(2, 3));?</prompt>
+    <answer correct="false">8</answer>
+    <answer correct="false">6</answer>
+    <answer correct="true">8.0</answer>
+    <answer correct="false">9.0</answer>
+    <explanation lang="he">Math.pow תמיד מחזירה double, ולכן התוצאה 8 מודפסת כ-8.0.</explanation>
+  </question>
+  <question id="prog_java_069" level="2">
+    <prompt lang="he">מה הערך של (int) 3.99?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">3.99</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">3</answer>
+    <explanation lang="he">המרה של double ל-int חותכת את השבר ולא מעגלת. לעיגול משתמשים ב-Math.round.</explanation>
+  </question>
+  <question id="prog_java_070" level="2">
+    <prompt lang="he">מה עושה var בשורה var count = 10;?</prompt>
+    <answer correct="false">מאפשר ל-count לקבל כל טיפוס בהמשך</answer>
+    <answer correct="true">הקומפיילר מסיק שהטיפוס הוא int</answer>
+    <answer correct="false">הופך את count למשתנה גלובלי</answer>
+    <answer correct="false">הופך את count לקבוע</answer>
+    <explanation lang="he">var (מ-Java 10) נותן לקומפיילר להסיק את הטיפוס מהערך. count עדיין int רגיל.</explanation>
+  </question>
+  <question id="prog_java_071" level="2">
+    <prompt lang="he">איזה קובץ מתאר פרויקט Maven ואת התלויות שלו?</prompt>
+    <answer correct="true">pom.xml</answer>
+    <answer correct="false">build.gradle</answer>
+    <answer correct="false">package.json</answer>
+    <answer correct="false">MANIFEST.MF</answer>
+    <explanation lang="he">Maven קורא את ה-Project Object Model מהקובץ pom.xml. ב-Gradle משתמשים ב-build.gradle או ב-build.gradle.kts.</explanation>
+  </question>
+  <question id="prog_java_072" level="2">
+    <prompt lang="he">איזו אנוטציה של JUnit מסמנת מתודה כבדיקה?</prompt>
+    <answer correct="false">@Check</answer>
+    <answer correct="true">@Test</answer>
+    <answer correct="false">@Run</answer>
+    <answer correct="false">@Assert</answer>
+    <explanation lang="he">JUnit מוצא ומריץ כל מתודה שמסומנת ב-@Test, ומדווח אילו בדיקות עברו ואילו נכשלו.</explanation>
+  </question>
+  <question id="prog_java_073" level="2">
+    <prompt lang="he">איך משתחרר ב-Java הזיכרון של אובייקטים שכבר לא בשימוש?</prompt>
+    <answer correct="false">בקריאה ל-delete</answer>
+    <answer correct="false">בקריאה ל-free() על כל אובייקט שלא בשימוש</answer>
+    <answer correct="false">הוא אף פעם לא משתחרר</answer>
+    <answer correct="true">אוטומטית, על ידי ה-garbage collector</answer>
+    <explanation lang="he">ה-garbage collector מוצא אובייקטים שהתוכנית כבר לא יכולה להגיע אליהם ומפנה את הזיכרון שלהם.</explanation>
+  </question>
+  <question id="prog_java_074" level="2">
+    <prompt lang="he">מה javac מייצר מקוד מקור של Java?</prompt>
+    <answer correct="true">bytecode בקובצי .class</answer>
+    <answer correct="false">קוד מכונה למעבד אחד</answer>
+    <answer correct="false">קובצי JavaScript</answer>
+    <answer correct="false">דפי HTML</answer>
+    <explanation lang="he">javac מייצר bytecode שכל JVM יכול להריץ, והוא לא קשור למעבד או למערכת הפעלה מסוימים.</explanation>
+  </question>
+  <question id="prog_java_075" level="2">
+    <prompt lang="he">איזה מהבאים הוא lambda תקין ב-Java שמחבר שני מספרים?</prompt>
+    <answer correct="false">(a, b) =&gt; a + b</answer>
+    <answer correct="false">lambda a, b: a + b</answer>
+    <answer correct="true">(a, b) -&gt; a + b</answer>
+    <answer correct="false">fn(a, b) { a + b }</answer>
+    <explanation lang="he">ב-Java כותבים lambda עם החץ -&gt;. החץ =&gt; שייך ל-JavaScript ול-C#, והצורה lambda ... : שייכת ל-Python.</explanation>
+  </question>
+  <question id="prog_java_076" level="2">
+    <prompt lang="he">int i = 5; int j = i++; מה הערכים של i ו-j אחרי זה?</prompt>
+    <answer correct="false">i = 6, j = 6</answer>
+    <answer correct="false">i = 5, j = 5</answer>
+    <answer correct="false">i = 5, j = 6</answer>
+    <answer correct="true">i = 6, j = 5</answer>
+    <explanation lang="he">i++ מחזיר את הערך הישן (5) ל-j, ורק אז מוסיף 1 ל-i. ++i היה מחזיר את הערך החדש.</explanation>
+  </question>
+  <question id="prog_java_077" level="2">
+    <prompt lang="he">בתנאי a &amp;&amp; b, מתי b לא מחושב בכלל?</prompt>
+    <answer correct="false">כש-a הוא true</answer>
+    <answer correct="true">כש-a הוא false</answer>
+    <answer correct="false">אף פעם, שניהם תמיד מחושבים</answer>
+    <answer correct="false">כש-b הוא קבוע</answer>
+    <explanation lang="he">&amp;&amp; מקצר: אם a הוא false התוצאה בהכרח false, ולכן b לא מחושב. כך אפשר לכתוב x != null &amp;&amp; x.ok().</explanation>
+  </question>
+  <question id="prog_java_078" level="2">
+    <prompt lang="he">איזו מילת מפתח מונעת ממחלקה לקבל מחלקות-בת?</prompt>
+    <answer correct="false">static</answer>
+    <answer correct="true">final</answer>
+    <answer correct="false">const</answer>
+    <answer correct="false">abstract</answer>
+    <explanation lang="he">אי אפשר לרשת ממחלקה final, כמו String. final על מתודה מונע לדרוס אותה.</explanation>
+  </question>
+  <question id="prog_java_079" level="2">
+    <prompt lang="he">איזו חבילה מיובאת אוטומטית, כך ש-String ו-Math לא צריכות import?</prompt>
+    <answer correct="true">java.lang</answer>
+    <answer correct="false">java.util</answer>
+    <answer correct="false">java.io</answer>
+    <answer correct="false">java.base</answer>
+    <explanation lang="he">כל קובץ Java רואה אוטומטית את java.lang. מחלקות כמו ArrayList מ-java.util דורשות import.</explanation>
+  </question>
+  <question id="prog_java_080" level="2">
+    <prompt lang="he">int[] a = {1, 2}; int[] b = a; b[0] = 9; מה הערך של a[0]?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">שגיאה</answer>
+    <answer correct="true">9</answer>
+    <explanation lang="he">מערכים הם אובייקטים. b = a מעתיק את ההפניה, ולכן שני השמות מצביעים על אותו מערך.</explanation>
+  </question>
+  <question id="prog_java_081" level="3">
+    <prompt lang="he">מה הערך של Integer.MAX_VALUE + 1?</prompt>
+    <answer correct="true">Integer.MIN_VALUE</answer>
+    <answer correct="false">ArithmeticException</answer>
+    <answer correct="false">Integer.MAX_VALUE</answer>
+    <answer correct="false">2147483648</answer>
+    <explanation lang="he">חשבון int "מתגלגל" בשקט כשיש גלישה (overflow). כשזה חשוב, Math.addExact זורקת חריגה במקום.</explanation>
+  </question>
+  <question id="prog_java_082" level="3">
+    <prompt lang="he">אם a.equals(b) מחזיר true, מה חייב להתקיים לגבי ה-hash code שלהם?</prompt>
+    <answer correct="false">הם חייבים להיות שונים</answer>
+    <answer correct="true">a.hashCode() == b.hashCode()</answer>
+    <answer correct="false">אין שום כלל</answer>
+    <answer correct="false">שניהם חייבים להיות 0</answer>
+    <explanation lang="he">לפי החוזה, לאובייקטים שווים חייב להיות hash code זהה. לאובייקטים שונים מותר שיהיה אותו hash code.</explanation>
+  </question>
+  <question id="prog_java_083" level="3">
+    <prompt lang="he">String a = "hi"; String b = "hi"; מה הערך של a == b?</prompt>
+    <answer correct="false">false</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">true</answer>
+    <answer correct="false">משתנה מהרצה להרצה</answer>
+    <explanation lang="he">ליטרלים זהים של מחרוזות נשמרים פעם אחת ב-string pool, ולכן a ו-b מפנים לאותו אובייקט.</explanation>
+  </question>
+  <question id="prog_java_084" level="3">
+    <prompt lang="he">למה השוואה של שני אובייקטי Integer עם == היא באג מוכר?</prompt>
+    <answer correct="false">== פותח את העטיפה ומאבד דיוק</answer>
+    <answer correct="false">== על Integer לא עובר קומפילציה</answer>
+    <answer correct="false">== על Integer תמיד זורק חריגה</answer>
+    <answer correct="true">היא משווה הפניות ולא ערכים</answer>
+    <explanation lang="he">ערכים קטנים (ממינוס 128 עד 127) מגיעים מ-cache, אז == נראה תקין ואז נכשל ב-1000. צריך equals.</explanation>
+  </question>
+  <question id="prog_java_085" level="3">
+    <prompt lang="he">Integer x = null; int y = x; מה קורה?</prompt>
+    <answer correct="false">y מקבל 0</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">NullPointerException</answer>
+    <answer correct="false">y מקבל null</answer>
+    <explanation lang="he">int y = x פותח את העטיפה בקריאה ל-x.intValue(). כש-x הוא null, נזרקת NullPointerException.</explanation>
+  </question>
+  <question id="prog_java_086" level="3">
+    <prompt lang="he">record Point(int x, int y) {} איך קוראים את x מתוך Point p?</prompt>
+    <answer correct="false">p.getX()</answer>
+    <answer correct="true">p.x()</answer>
+    <answer correct="false">Point.x</answer>
+    <answer correct="false">p.get("x")</answer>
+    <explanation lang="he">כל record מקבל מתודת גישה לכל רכיב, בשם זהה לשם הרכיב: x() ו-y(), בלי הקידומת get.</explanation>
+  </question>
+  <question id="prog_java_087" level="3">
+    <prompt lang="he">מה מהבאים record לא מייצר אוטומטית?</prompt>
+    <answer correct="false">equals()</answer>
+    <answer correct="true">מתודות set</answer>
+    <answer correct="false">hashCode()</answer>
+    <answer correct="false">toString()</answer>
+    <explanation lang="he">הרכיבים של record הם שדות private final. record הוא נשא נתונים שלא משתנה, ולכן אין לו מתודות set.</explanation>
+  </question>
+  <question id="prog_java_088" level="3">
+    <prompt lang="he">enum Color { RED, GREEN } מה מחזיר Color.values()?</prompt>
+    <answer correct="false">את מספר הקבועים</answer>
+    <answer correct="false">List של כל הקבועים, ממוינת לפי שם</answer>
+    <answer correct="true">מערך של כל הקבועים לפי הסדר</answer>
+    <answer correct="false">Set של שמות הקבועים</answer>
+    <explanation lang="he">values() מחזירה מערך Color[] חדש עם הקבועים לפי סדר ההגדרה, וזה נוח למעבר בלולאה.</explanation>
+  </question>
+  <question id="prog_java_089" level="3">
+    <prompt lang="he">מה משתנה כש-switch משתמש ב-case X -&gt; במקום case X:?</prompt>
+    <answer correct="false">כל case צריך break</answer>
+    <answer correct="true">אין מעבר (fall-through) בין המקרים</answer>
+    <answer correct="false">מותרים רק ערכי int</answer>
+    <answer correct="false">אסור להשתמש ב-default</answer>
+    <explanation lang="he">עם -&gt; רץ רק ה-case המתאים, ולכן אין צורך ב-break. הצורה הזאת עובדת גם בביטויי switch.</explanation>
+  </question>
+  <question id="prog_java_090" level="3">
+    <prompt lang="he">מאז Java 8, מה מאפשרת מילת המפתח default בתוך ממשק?</prompt>
+    <answer correct="true">מתודות עם גוף שהמחלקות יורשות</answer>
+    <answer correct="false">ערכי ברירת מחדל לשדות של הממשק</answer>
+    <answer correct="false">בנאי ברירת מחדל</answer>
+    <answer correct="false">מקרה default ל-switch</answer>
+    <explanation lang="he">מתודות default מאפשרות להוסיף התנהגות לממשק בלי לשבור מחלקות שכבר מממשות אותו.</explanation>
+  </question>
+  <question id="prog_java_091" level="3">
+    <prompt lang="he">Animal a = new Dog(); a.speak(); המחלקה Dog דורסת את speak(). איזו גרסה תרוץ?</prompt>
+    <answer correct="false">של Animal</answer>
+    <answer correct="false">שתיהן, קודם של Animal</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">של Dog</answer>
+    <explanation lang="he">מתודה דרוסה נבחרת בזמן ריצה לפי המחלקה האמיתית של האובייקט, ולא לפי טיפוס המשתנה.</explanation>
+  </question>
+  <question id="prog_java_092" level="3">
+    <prompt lang="he">למתודה במחלקה אין שום משנה גישה. איפה אפשר להשתמש בה?</prompt>
+    <answer correct="false">בכל מקום</answer>
+    <answer correct="false">רק במחלקה שלה</answer>
+    <answer correct="true">רק באותה חבילה (package)</answer>
+    <answer correct="false">רק במחלקות-בת</answer>
+    <explanation lang="he">בלי משנה גישה, האיבר הוא package-private: נגיש למחלקות באותה חבילה, גם אם הן לא מחלקות-בת.</explanation>
+  </question>
+  <question id="prog_java_093" level="3">
+    <prompt lang="he">מי יכול לגשת לאיבר protected?</prompt>
+    <answer correct="false">רק המחלקה שלו</answer>
+    <answer correct="true">אותה חבילה ומחלקות-בת</answer>
+    <answer correct="false">רק אותה חבילה</answer>
+    <answer correct="false">כולם</answer>
+    <explanation lang="he">protected מוסיף לגישה של החבילה גם מחלקות-בת בחבילות אחרות. הוא רחב יותר מ-package-private.</explanation>
+  </question>
+  <question id="prog_java_094" level="3">
+    <prompt lang="he">באיזו רשימה get(i) באינדקס אקראי מהיר יותר?</prompt>
+    <answer correct="true">ArrayList</answer>
+    <answer correct="false">LinkedList</answer>
+    <answer correct="false">בשתיהן זה לוקח אותו זמן</answer>
+    <answer correct="false">אף אחת לא תומכת ב-get(i)</answer>
+    <explanation lang="he">ArrayList קוראת ממערך ב-O(1). ב-LinkedList צריך לעבור צומת אחרי צומת, וזה O(n).</explanation>
+  </question>
+  <question id="prog_java_095" level="3">
+    <prompt lang="he">מה TreeMap מציעה ש-HashMap לא?</prompt>
+    <answer correct="true">מפתחות שנשמרים ממוינים</answer>
+    <answer correct="false">מפתחות כפולים</answer>
+    <answer correct="false">חיפוש תמיד מהיר יותר</answer>
+    <answer correct="false">בטיחות בין threads</answer>
+    <explanation lang="he">TreeMap היא עץ אדום-שחור עם מפתחות ממוינים ופעולות ב-O(log n). ב-HashMap אין סדר, אבל הפעולות O(1) בממוצע.</explanation>
+  </question>
+  <question id="prog_java_096" level="3">
+    <prompt lang="he">הסרת איברים מ-ArrayList בתוך לולאת for-each שעוברת עליה זורקת בדרך כלל מה?</prompt>
+    <answer correct="false">IndexOutOfBoundsException</answer>
+    <answer correct="false">NullPointerException</answer>
+    <answer correct="true">ConcurrentModificationException</answer>
+    <answer correct="false">כלום, זה עובד בסדר</answer>
+    <explanation lang="he">האיטרטור של הרשימה מזהה שינוי שהוא עצמו לא ביצע, וזורק חריגה בצעד הבא.</explanation>
+  </question>
+  <question id="prog_java_097" level="3">
+    <prompt lang="he">מהי דרך בטוחה להסיר את כל המספרים השליליים מ-List&lt;Integer&gt; list?</prompt>
+    <answer correct="false">list.remove(x) בתוך לולאת for-each</answer>
+    <answer correct="false">להגדיר קודם את הרשימה כ-final</answer>
+    <answer correct="false">לעטוף את הלולאה ב-synchronized</answer>
+    <answer correct="true">list.removeIf(x -&gt; x &lt; 0)</answer>
+    <explanation lang="he">removeIf עוברת על הרשימה ומסירה בעצמה. גם Iterator.remove() בתוך לולאה מפורשת היא דרך בטוחה.</explanation>
+  </question>
+  <question id="prog_java_098" level="3">
+    <prompt lang="he">try (var in = new FileInputStream(f)) { ... } מה זה מבטיח?</prompt>
+    <answer correct="true">in.close() נקרא אוטומטית</answer>
+    <answer correct="false">מתעלמים מחריגות בתוך הבלוק</answer>
+    <answer correct="false">הקובץ נטען כולו לזיכרון</answer>
+    <answer correct="false">הקובץ נמחק אחרי השימוש</answer>
+    <explanation lang="he">try-with-resources סוגר כל AutoCloseable שהוגדר בו כשהבלוק מסתיים, גם אחרי חריגה.</explanation>
+  </question>
+  <question id="prog_java_099" level="3">
+    <prompt lang="he">אילו חריגות הקומפיילר מחייב לתפוס או להצהיר עליהן?</prompt>
+    <answer correct="false">RuntimeException ומחלקות-הבת שלה</answer>
+    <answer correct="false">Error ומחלקות-הבת שלה</answer>
+    <answer correct="false">רק NullPointerException</answer>
+    <answer correct="true">חריגות checked, כמו IOException</answer>
+    <explanation lang="he">חריגות checked יורשות מ-Exception אבל לא מ-RuntimeException. חריגות unchecked לא דורשות catch או throws.</explanation>
+  </question>
+  <question id="prog_java_100" level="3">
+    <prompt lang="he">מה הופך ממשק ל-functional interface?</prompt>
+    <answer correct="false">יש בו רק מתודות static</answer>
+    <answer correct="false">אין בו מתודות בכלל</answer>
+    <answer correct="true">יש בו בדיוק מתודה אבסטרקטית אחת</answer>
+    <answer correct="false">השם שלו חייב לכלול את המילה Function</answer>
+    <explanation lang="he">מתודה אבסטרקטית אחת מאפשרת לממש אותו עם lambda. האנוטציה @FunctionalInterface אופציונלית, אבל בודקת זאת.</explanation>
+  </question>
+  <question id="prog_java_101" level="3">
+    <prompt lang="he">איזה functional interface מקבל T ומחזיר boolean?</prompt>
+    <answer correct="false">Supplier&lt;T&gt;</answer>
+    <answer correct="false">Consumer&lt;T&gt;</answer>
+    <answer correct="false">Runnable</answer>
+    <answer correct="true">Predicate&lt;T&gt;</answer>
+    <explanation lang="he">ל-Predicate&lt;T&gt; יש boolean test(T t), וזה מה ש-filter() מצפה לקבל. Supplier מספק ערך ו-Consumer מקבל ערך.</explanation>
+  </question>
+  <question id="prog_java_102" level="3">
+    <prompt lang="he">איזה method reference שקול ל-s -&gt; s.length()?</prompt>
+    <answer correct="false">String.length</answer>
+    <answer correct="false">s::length()</answer>
+    <answer correct="true">String::length</answer>
+    <answer correct="false">String-&gt;length</answer>
+    <explanation lang="he">Class::method מפנה למתודת מופע, והארגומנט של ה-lambda הופך לאובייקט שעליו היא נקראת.</explanation>
+  </question>
+  <question id="prog_java_103" level="3">
+    <prompt lang="he">מה מחזיר List.of(1, 2, 3, 4).stream().filter(n -&gt; n % 2 == 0).map(n -&gt; n * 10).toList()?</prompt>
+    <answer correct="false">[10, 30]</answer>
+    <answer correct="true">[20, 40]</answer>
+    <answer correct="false">[2, 4]</answer>
+    <answer correct="false">[10, 20, 30, 40]</answer>
+    <explanation lang="he">filter משאירה את המספרים הזוגיים 2 ו-4, ואז map מכפילה כל אחד מהם ב-10.</explanation>
+  </question>
+  <question id="prog_java_104" level="3">
+    <prompt lang="he">ב-stream יש filter ו-map, אבל אין פעולה סופית (terminal). מה רץ?</prompt>
+    <answer correct="false">filter רצה על כל איבר, ו-map לא רצה</answer>
+    <answer correct="false">רק map רצה</answer>
+    <answer correct="true">כלום, השלבים האמצעיים עצלים (lazy)</answer>
+    <answer correct="false">נזרקת חריגה</answer>
+    <explanation lang="he">filter ו-map רק בונות את הצינור. העבודה מתחילה כשקוראים לפעולה סופית, כמו toList או forEach.</explanation>
+  </question>
+  <question id="prog_java_105" level="3">
+    <prompt lang="he">מה מחזיר Optional.ofNullable(null).orElse("none")?</prompt>
+    <answer correct="false">null</answer>
+    <answer correct="false">Optional.empty</answer>
+    <answer correct="false">NullPointerException</answer>
+    <answer correct="true">"none"</answer>
+    <explanation lang="he">ofNullable(null) יוצרת Optional ריק, ו-orElse מחזירה את ערך הגיבוי כשאין ערך.</explanation>
+  </question>
+  <question id="prog_java_106" level="3">
+    <prompt lang="he">מה נכון בזמן ריצה לגבי ArrayList&lt;String&gt; ו-ArrayList&lt;Integer&gt;?</prompt>
+    <answer correct="true">אותה מחלקה, ארגומנטי הטיפוס נמחקים</answer>
+    <answer correct="false">אלה שתי מחלקות שונות</answer>
+    <answer correct="false">ArrayList&lt;Integer&gt; שומרת int פרימיטיביים</answer>
+    <answer correct="false">רק אחת מהן יכולה להתקיים בכל רגע</answer>
+    <explanation lang="he">הקומפיילר בודק את ה-generics ואז מוחק אותם (type erasure), ולכן getClass() של שתיהן הוא ArrayList.class.</explanation>
+  </question>
+  <question id="prog_java_107" level="3">
+    <prompt lang="he">מה המשמעות של sealed interface Shape permits Circle, Square?</prompt>
+    <answer correct="false">אי אפשר לממש את Shape</answer>
+    <answer correct="false">אסור ל-Shape מתודות default</answer>
+    <answer correct="true">רק Circle ו-Square רשאיות לממש אותו</answer>
+    <answer correct="false">Shape נראה רק בחבילה שלו</answer>
+    <explanation lang="he">טיפוס sealed מונה את תת-הטיפוסים המותרים. כל מחלקה אחרת שמנסה לממש אותו לא תעבור קומפילציה.</explanation>
+  </question>
+  <question id="prog_java_108" level="3">
+    <prompt lang="he">ב-if (obj instanceof String s) { ... }, מה זה s?</prompt>
+    <answer correct="false">עותק חדש של הטקסט של obj</answer>
+    <answer correct="false">התוצאה הבוליאנית של בדיקת ה-instanceof</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">obj כ-String, זמין בגוף ה-if</answer>
+    <explanation lang="he">pattern matching בודק את הטיפוס ויוצר משתנה מהטיפוס הזה בצעד אחד, כך שאין צורך ב-cast נפרד.</explanation>
+  </question>
+  <question id="prog_java_109" level="3">
+    <prompt lang="he">איך מתחיל text block ב-Java?</prompt>
+    <answer correct="false">ב-''' (שלושה גרשיים בודדים)</answer>
+    <answer correct="true">ב-""" ומעבר שורה</answer>
+    <answer correct="false">ב-``` (שלושה backticks)</answer>
+    <answer correct="false">ב-&lt;&lt;&lt; ואחריו שם</answer>
+    <explanation lang="he">text block נפתח ב-""" ואחריו מעבר שורה, ונסגר ב-""". הוא שומר על מעברי השורה בלי \n.</explanation>
+  </question>
+  <question id="prog_java_110" level="3">
+    <prompt lang="he">איפה אפשר להשתמש ב-var?</prompt>
+    <answer correct="true">משתנים מקומיים עם ערך התחלתי</answer>
+    <answer correct="false">שדות של מחלקה שיש להם ערך התחלתי</answer>
+    <answer correct="false">פרמטרים של מתודה</answer>
+    <answer correct="false">טיפוסי החזרה של מתודה</answer>
+    <explanation lang="he">var עובד רק במשתנים מקומיים (גם במשתני לולאה) שהקומפיילר יכול להסיק את הטיפוס שלהם מהערך.</explanation>
+  </question>
+  <question id="prog_java_111" level="3">
+    <prompt lang="he">איפה נשמרים אובייקטים שנוצרים עם new?</prompt>
+    <answer correct="false">על ה-stack</answer>
+    <answer correct="false">בקובץ ה-.class</answer>
+    <answer correct="true">על ה-heap</answer>
+    <answer correct="false">ברגיסטרים של המעבד</answer>
+    <explanation lang="he">אובייקטים נמצאים ב-heap המשותף. ה-stack של כל thread מחזיק משתנים מקומיים, כולל הפניות לאובייקטים.</explanation>
+  </question>
+  <question id="prog_java_112" level="3">
+    <prompt lang="he">מתי אובייקט הופך לזמין לאיסוף על ידי ה-garbage collector?</prompt>
+    <answer correct="false">תמיד כשהמתודה שלו מסתיימת</answer>
+    <answer correct="true">כשאף קוד פעיל לא יכול להגיע אליו</answer>
+    <answer correct="false">כשהוא מוגדר final</answer>
+    <answer correct="false">דקה אחרי שנוצר</answer>
+    <explanation lang="he">ה-GC משחרר אובייקטים שאי אפשר להגיע אליהם בשום שרשרת הפניות מקוד שרץ או משדות static.</explanation>
+  </question>
+  <question id="prog_java_113" level="3">
+    <prompt lang="he">מה עושה קריאה ל-System.gc()?</prompt>
+    <answer correct="true">מציעה איסוף, וה-JVM רשאי להתעלם</answer>
+    <answer correct="false">מכריחה הרצה מיידית של איסוף זבל מלא</answer>
+    <answer correct="false">מוחקת את כל האובייקטים בזיכרון</answer>
+    <answer correct="false">עוצרת את ה-JVM בבטחה</answer>
+    <explanation lang="he">System.gc() היא רק המלצה. תוכנית נכונה לא צריכה להסתמך על מתי ה-GC רץ, או אם הוא רץ בכלל.</explanation>
+  </question>
+  <question id="prog_java_114" level="3">
+    <prompt lang="he">מה קורה כשקוראים ל-thread.run() במקום ל-thread.start()?</prompt>
+    <answer correct="false">מתחילים שני threads</answer>
+    <answer correct="false">נזרקת חריגה</answer>
+    <answer correct="true">run() רצה ב-thread הנוכחי</answer>
+    <answer correct="false">זה מתנהג בדיוק כמו start()</answer>
+    <explanation lang="he">start() יוצרת thread חדש שקורא ל-run(). קריאה ישירה ל-run() היא סתם קריאה רגילה למתודה.</explanation>
+  </question>
+  <question id="prog_java_115" level="3">
+    <prompt lang="he">מה מבטיח סימון של מתודת מופע כ-synchronized?</prompt>
+    <answer correct="false">היא רצה ב-thread חדש</answer>
+    <answer correct="true">רק thread אחד בכל פעם, לכל אובייקט</answer>
+    <answer correct="false">היא רצה מהר יותר</answer>
+    <answer correct="false">היא אף פעם לא זורקת חריגות</answer>
+    <explanation lang="he">thread צריך להחזיק במנעול של האובייקט כדי להיכנס, והאחרים ממתינים. כך נמנעים מ-race conditions על מצב משותף.</explanation>
+  </question>
+  <question id="prog_java_116" level="3">
+    <prompt lang="he">איזו קריאה יוצרת מאגר (pool) של 4 threads?</prompt>
+    <answer correct="true">Executors.newFixedThreadPool(4)</answer>
+    <answer correct="false">new ThreadPool(4)</answer>
+    <answer correct="false">Thread.pool(4)</answer>
+    <answer correct="false">Executors.threads(4)</answer>
+    <explanation lang="he">Executors מספקת מאגרי ExecutorService מוכנים. משימות שנשלחות עם submit() חולקות את 4 ה-threads.</explanation>
+  </question>
+  <question id="prog_java_117" level="3">
+    <prompt lang="he">איך Java מעבירה ארגומנטים למתודות?</prompt>
+    <answer correct="false">אובייקטים לפי הפניה, פרימיטיבים לפי ערך</answer>
+    <answer correct="false">הכול לפי הפניה</answer>
+    <answer correct="false">לפי שם, כמו מאקרו</answer>
+    <answer correct="true">הכול לפי ערך; באובייקט מועתקת ההפניה</answer>
+    <explanation lang="he">מתודה יכולה לשנות אובייקט דרך ההפניה שהועתקה, אבל הצבה לפרמטר לא משפיעה על מי שקרא לה.</explanation>
+  </question>
+  <question id="prog_java_118" level="3">
+    <prompt lang="he">בפרויקט Maven סטנדרטי, איפה נמצא קוד ה-Java הראשי?</prompt>
+    <answer correct="false">src/java</answer>
+    <answer correct="false">main/src</answer>
+    <answer correct="false">java/src/main</answer>
+    <answer correct="true">src/main/java</answer>
+    <explanation lang="he">המוסכמה של Maven היא src/main/java לקוד ו-src/test/java לבדיקות. גם Gradle משתמש באותו מבנה.</explanation>
+  </question>
+  <question id="prog_java_119" level="3">
+    <prompt lang="he">איזו assertion של JUnit 5 בודקת שקוד מסוים זורק חריגה?</prompt>
+    <answer correct="true">assertThrows</answer>
+    <answer correct="false">assertException</answer>
+    <answer correct="false">expectThrow</answer>
+    <answer correct="false">assertFails</answer>
+    <explanation lang="he">assertThrows(IllegalArgumentException.class, () -&gt; parse("x")) עוברת רק אם נזרקת החריגה הזו.</explanation>
+  </question>
+  <question id="prog_java_120" level="3">
+    <prompt lang="he">מה הם virtual threads, שנכנסו רשמית ל-Java 21?</prompt>
+    <answer correct="false">threads שרצים על כרטיס המסך</answer>
+    <answer correct="true">threads קלים שה-JVM מנהל</answer>
+    <answer correct="false">threads מדומים לבדיקות בלבד</answer>
+    <answer correct="false">threads שכל אחד מהם רץ ב-JVM נפרד</answer>
+    <explanation lang="he">ה-JVM מריץ הרבה virtual threads על מעט threads של מערכת ההפעלה, כך שאפליקציה יכולה להחזיק מיליונים מהם.</explanation>
+  </question>
+  <question id="prog_java_121" level="4">
+    <prompt lang="he">מה הערך של (byte) 200?</prompt>
+    <answer correct="false">200</answer>
+    <answer correct="false">127</answer>
+    <answer correct="true">-56</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">byte מחזיק ערכים ממינוס 128 עד 127. ההמרה שומרת את 8 הביטים התחתונים, ולכן 200 פחות 256 נותן מינוס 56.</explanation>
+  </question>
+  <question id="prog_java_122" level="4">
+    <prompt lang="he">short s = 1; s = s + 1; מה קורה?</prompt>
+    <answer correct="false">s מקבל 2</answer>
+    <answer correct="false">גלישה בזמן ריצה</answer>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <answer correct="false">s נשאר 1</answer>
+    <explanation lang="he">s + 1 הוא int, ואי אפשר להציב int ב-short בלי cast. לעומת זאת s += 1 עובר קומפילציה, כי יש בו המרה מובלעת.</explanation>
+  </question>
+  <question id="prog_java_123" level="4">
+    <prompt lang="he">long ms = 30 * 24 * 60 * 60 * 1000; למה הערך של ms שגוי?</prompt>
+    <answer correct="false">long קטן מדי בשביל להכיל מספר כזה</answer>
+    <answer correct="true">הכפל ב-int גולש עוד לפני ההמרה</answer>
+    <answer correct="false">אין בו שום בעיה</answer>
+    <answer correct="false">ליטרלים הם תמיד double</answer>
+    <explanation lang="he">כל האופרנדים הם int, ולכן המכפלה גולשת לפני שהיא מומרת ל-long. צריך לכתוב 30L * 24 * ...</explanation>
+  </question>
+  <question id="prog_java_124" level="4">
+    <prompt lang="he">גם A וגם B (שיורשת מ-A) מגדירות static void hi(). A a = new B(); a.hi(); מה ירוץ?</prompt>
+    <answer correct="false">B.hi(), לפי האובייקט בזמן ריצה</answer>
+    <answer correct="false">שתיהן, קודם של A</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">A.hi(), לפי הטיפוס המוצהר</answer>
+    <explanation lang="he">מתודות static מוסתרות (hidden) ולא נדרסות. הקריאה נקבעת בזמן קומפילציה לפי טיפוס המשתנה.</explanation>
+  </question>
+  <question id="prog_java_125" level="4">
+    <prompt lang="he">במחלקה יש m(Object o) ו-m(String s). לאיזו מהן קוראת m(null)?</prompt>
+    <answer correct="true">m(String s)</answer>
+    <answer correct="false">m(Object o)</answer>
+    <answer correct="false">לאף אחת, זה דו-משמעי</answer>
+    <answer correct="false">לאף אחת, נזרקת NPE</answer>
+    <explanation lang="he">null מתאים לשתיהן, והקומפיילר בוחר בטיפוס הספציפי ביותר. String ספציפי יותר מ-Object.</explanation>
+  </question>
+  <question id="prog_java_126" level="4">
+    <prompt lang="he">A() קורא ל-show(). מחלקה B יורשת מ-A, עם int x = 5 ו-show() שמדפיסה את x. מה ידפיס new B()?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">כלום</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">הבנאי של A רץ לפני אתחול השדות של B, ולכן show() של B רואה את x עדיין בערך ברירת המחדל 0.</explanation>
+  </question>
+  <question id="prog_java_127" level="4">
+    <prompt lang="he">מחלקה מממשת את הממשקים I ו-J, ובשניהם יש default void hi(). מה המחלקה חייבת לעשות?</prompt>
+    <answer correct="false">כלום, הגרסה של I מנצחת</answer>
+    <answer correct="false">לשנות שם של אחד הממשקים</answer>
+    <answer correct="false">כלום, זה לעולם לא יעבור קומפילציה</answer>
+    <answer correct="true">לדרוס את hi(), למשל עם I.super.hi()</answer>
+    <explanation lang="he">שתי מתודות default עם אותה חתימה מתנגשות. המחלקה חייבת לדרוס, ויכולה לבחור אחת מהן עם I.super.hi().</explanation>
+  </question>
+  <question id="prog_java_128" level="4">
+    <prompt lang="he">למה משמש בעיקר ה-compact constructor של record, למשל Age { ... }?</prompt>
+    <answer correct="false">ליצירת record שאין בו רכיבים בכלל</answer>
+    <answer correct="true">לבדיקה או לנרמול של הרכיבים</answer>
+    <answer correct="false">להקטנת הזיכרון של ה-record</answer>
+    <answer correct="false">להעתקת record אחד לאחר</answer>
+    <explanation lang="he">הוא רץ לפני שהשדות מוצבים, למשל Age { if (v &lt; 0) throw new IllegalArgumentException(); }.</explanation>
+  </question>
+  <question id="prog_java_129" level="4">
+    <prompt lang="he">ביטוי switch על enum Color {RED, GREEN, BLUE} מטפל רק ב-RED וב-GREEN, בלי default. מה התוצאה?</prompt>
+    <answer correct="false">עבור BLUE מוחזר null</answer>
+    <answer correct="false">עבור BLUE מוחזר 0</answer>
+    <answer correct="true">שגיאת קומפילציה: הכיסוי לא מלא</answer>
+    <answer correct="false">חריגה רק עבור BLUE</answer>
+    <explanation lang="he">ביטוי switch חייב לכסות כל ערך אפשרי, ולכן הקומפיילר דוחה אותו עד שמוסיפים את BLUE או default.</explanation>
+  </question>
+  <question id="prog_java_130" level="4">
+    <prompt lang="he">מחלקה רגילה יורשת ממחלקה sealed. איזה משנה היא חייבת להצהיר?</prompt>
+    <answer correct="false">abstract</answer>
+    <answer correct="false">static</answer>
+    <answer correct="false">public</answer>
+    <answer correct="true">final, sealed או non-sealed</answer>
+    <explanation lang="he">כל תת-מחלקה מותרת קובעת איך ההיררכיה ממשיכה: סגורה (final), מוגבלת (sealed) או פתוחה (non-sealed).</explanation>
+  </question>
+  <question id="prog_java_131" level="4">
+    <prompt lang="he">Shape הוא sealed ומתיר רק את Circle ו-Square. האם switch עם שני המקרים האלה צריך default?</prompt>
+    <answer correct="false">כן, switch תמיד צריך default</answer>
+    <answer correct="true">לא, הקומפיילר יודע שהכיסוי מלא</answer>
+    <answer correct="false">רק כשהמקרים הם records</answer>
+    <answer correct="false">כן, אחרת תיזרק חריגה עבור Square</answer>
+    <explanation lang="he">טיפוסי sealed מאפשרים לקומפיילר להוכיח שכל המקרים מכוסים. תת-טיפוס חדש ישבור את הבנייה ולא את הפרודקשן.</explanation>
+  </question>
+  <question id="prog_java_132" level="4">
+    <prompt lang="he">איזו תווית case ב-Java 21 מפרקת את record Point(int x, int y)?</prompt>
+    <answer correct="true">case Point(int x, int y) -&gt;</answer>
+    <answer correct="false">case new Point(x, y) -&gt;</answer>
+    <answer correct="false">case Point{x, y} -&gt;</answer>
+    <answer correct="false">case Point p(x, y) -&gt;</answer>
+    <explanation lang="he">record patterns בודקים את הטיפוס ומחלצים את הרכיבים למשתנים חדשים בצעד אחד.</explanation>
+  </question>
+  <question id="prog_java_133" level="4">
+    <prompt lang="he">ב-switch של Java 21, איזו מילת מפתח מוסיפה תנאי ל-case עם pattern?</prompt>
+    <answer correct="true">when</answer>
+    <answer correct="false">if</answer>
+    <answer correct="false">where</answer>
+    <answer correct="false">and</answer>
+    <explanation lang="he">case String s when s.length() &gt; 3 -&gt; ... מתאים רק למחרוזות שארוכות מ-3 תווים.</explanation>
+  </question>
+  <question id="prog_java_134" level="4">
+    <prompt lang="he">ל-switch על String יש default אבל אין case null. מה קורה אם הערך הוא null?</prompt>
+    <answer correct="false">ענף ה-default רץ</answer>
+    <answer correct="false">שום דבר לא רץ</answer>
+    <answer correct="true">NullPointerException</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">אלא אם יש ב-switch case null (מותר מאז Java 21), ערך null זורק NullPointerException, גם כשיש default.</explanation>
+  </question>
+  <question id="prog_java_135" level="4">
+    <prompt lang="he">מחלקה מגדירה גם m(List&lt;String&gt; a) וגם m(List&lt;Integer&gt; a). מה קורה?</prompt>
+    <answer correct="false">זה עובד, הבחירה לפי הטיפוס</answer>
+    <answer correct="true">שגיאת קומפילציה: לשתיהן אותה erasure</answer>
+    <answer correct="false">השנייה מחליפה את הראשונה</answer>
+    <answer correct="false">הבחירה נעשית בזמן ריצה</answer>
+    <explanation lang="he">אחרי erasure שתיהן הופכות ל-m(List), ובמחלקה אחת אסור שיהיו שתי מתודות עם אותה חתימה אחרי המחיקה.</explanation>
+  </question>
+  <question id="prog_java_136" level="4">
+    <prompt lang="he">איזה פרמטר מקבל List&lt;Integer&gt;, List&lt;Number&gt; ו-List&lt;Object&gt;, ומאפשר להוסיף לו Integer?</prompt>
+    <answer correct="false">List&lt;? extends Integer&gt;</answer>
+    <answer correct="false">List&lt;Number&gt;</answer>
+    <answer correct="true">List&lt;? super Integer&gt;</answer>
+    <answer correct="false">List&lt;?&gt;</answer>
+    <explanation lang="he">לפי PECS, רשימה שצורכת Integer מוגדרת עם ? super Integer. מ-? extends אפשר לקרוא, אבל אי אפשר להוסיף אליה.</explanation>
+  </question>
+  <question id="prog_java_137" level="4">
+    <prompt lang="he">List&lt;Number&gt; nums = new ArrayList&lt;Integer&gt;(); מה קורה?</prompt>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <answer correct="false">זה עובר קומפילציה ועובד</answer>
+    <answer correct="false">ClassCastException בזמן ריצה</answer>
+    <answer correct="false">עובר קומפילציה עם אזהרה בלבד</answer>
+    <explanation lang="he">Generics הם invariant: List&lt;Integer&gt; אינה List&lt;Number&gt;, אחרת היה אפשר להוסיף לה Double.</explanation>
+  </question>
+  <question id="prog_java_138" level="4">
+    <prompt lang="he">מחלקה דורסת את equals() אבל לא את hashCode(). מה משתבש ב-HashSet של האובייקטים שלה?</prompt>
+    <answer correct="false">שום דבר לא משתבש</answer>
+    <answer correct="true">אובייקטים שווים עלולים להישמר פעמיים</answer>
+    <answer correct="false">המחלקה לא עוברת קומפילציה</answer>
+    <answer correct="false">add() זורקת חריגה כשמנסים להוסיף כפילות</answer>
+    <explanation lang="he">לאובייקטים שווים נשאר hash code שונה כברירת מחדל, ולכן בדרך כלל הם נופלים בדליים (buckets) שונים.</explanation>
+  </question>
+  <question id="prog_java_139" level="4">
+    <prompt lang="he">מפתח שכבר נמצא ב-HashMap משתנה כך שה-hashCode() שלו משתנה. מה עלול לקרות?</prompt>
+    <answer correct="false">המפה מחשבת מחדש את מיקומו אוטומטית</answer>
+    <answer correct="true">get() כבר לא מוצאת את הרשומה</answer>
+    <answer correct="false">הרשומה נמחקת</answer>
+    <answer correct="false">נזרקת חריגה מיד</answer>
+    <explanation lang="he">הרשומה נשארת בדלי של ה-hash הישן, והחיפוש מתבצע בדלי החדש. לכן מפתחות צריכים להיות immutable.</explanation>
+  </question>
+  <question id="prog_java_140" level="4">
+    <prompt lang="he">List&lt;String&gt; list = Arrays.asList("a", "b"); איזו קריאה תעבוד?</prompt>
+    <answer correct="false">list.add("c")</answer>
+    <answer correct="false">list.remove(0)</answer>
+    <answer correct="false">list.clear()</answer>
+    <answer correct="true">list.set(0, "z")</answer>
+    <explanation lang="he">Arrays.asList מחזירה תצוגה בגודל קבוע של המערך. set משנה איבר, אבל add, remove ו-clear זורקות חריגה.</explanation>
+  </question>
+  <question id="prog_java_141" level="4">
+    <prompt lang="he">List&lt;Integer&gt; list = new ArrayList&lt;&gt;(List.of(1, 2, 3)); list.remove(1); מה יש ב-list?</prompt>
+    <answer correct="false">[2, 3]</answer>
+    <answer correct="false">[1, 2, 3]</answer>
+    <answer correct="true">[1, 3]</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">remove(int) מסירה לפי אינדקס, ולכן באינדקס 1 (הערך 2) נמחק. להסרה לפי ערך: remove(Integer.valueOf(1)).</explanation>
+  </question>
+  <question id="prog_java_142" level="4">
+    <prompt lang="he">איזו רשימה אפשר לשנות בזמן שלולאת for-each עוברת עליה, בלי שתיזרק חריגה?</prompt>
+    <answer correct="true">CopyOnWriteArrayList</answer>
+    <answer correct="false">ArrayList</answer>
+    <answer correct="false">LinkedList</answer>
+    <answer correct="false">Vector</answer>
+    <explanation lang="he">האיטרטורים שלה עוברים על עותק קבוע של המערך, וכל שינוי מעתיק אותו מחדש. האחרות הן fail-fast.</explanation>
+  </question>
+  <question id="prog_java_143" level="4">
+    <prompt lang="he">int f() { try { return 1; } finally { return 2; } } מה מחזירה f()?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">3</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">finally רץ אחרי ה-return של ה-try, וה-return שלו מחליף את התוצאה. עדיף להימנע מ-return בתוך finally.</explanation>
+  </question>
+  <question id="prog_java_144" level="4">
+    <prompt lang="he">try (A a = new A(); B b = new B()) { } באיזה סדר נסגרים המשאבים?</prompt>
+    <answer correct="false">קודם a, אחר כך b</answer>
+    <answer correct="true">קודם b, אחר כך a</answer>
+    <answer correct="false">במקביל</answer>
+    <answer correct="false">רק b נסגר</answer>
+    <explanation lang="he">המשאבים נסגרים בסדר הפוך ליצירתם, ולכן b, שאולי תלוי ב-a, נסגר ראשון.</explanation>
+  </question>
+  <question id="prog_java_145" level="4">
+    <prompt lang="he">catch (Exception e) מופיע לפני catch (IOException e) באותו try. מה קורה?</prompt>
+    <answer correct="false">IOException מגיעה ל-catch השני</answer>
+    <answer correct="true">שגיאת קומפילציה: היא כבר נתפסה</answer>
+    <answer correct="false">שני בלוקי ה-catch רצים</answer>
+    <answer correct="false">הסדר לא משנה</answer>
+    <explanation lang="he">ה-catch הראשון כבר מכסה את IOException, ולכן השני לא נגיש. צריך לכתוב קודם את הטיפוסים הספציפיים.</explanation>
+  </question>
+  <question id="prog_java_146" level="4">
+    <prompt lang="he">lambda קורא את המשתנה המקומי count, ובהמשך המתודה רץ count++. מה התוצאה?</prompt>
+    <answer correct="false">ה-lambda רואה את הערך העדכני</answer>
+    <answer correct="false">ה-lambda רואה את הערך הראשון</answer>
+    <answer correct="false">חריגה בזמן ריצה</answer>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <explanation lang="he">lambda יכול ללכוד רק משתנים מקומיים שהם final או effectively final. שינוי של count בכל מקום שובר את זה.</explanation>
+  </question>
+  <question id="prog_java_147" level="4">
+    <prompt lang="he">Stream.of(1, 2, 3).peek(System.out::print).filter(n -&gt; n &gt; 1).findFirst(); מה יודפס?</prompt>
+    <answer correct="false">123</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">12</answer>
+    <explanation lang="he">stream מעבד איבר אחד בכל פעם. findFirst עוצר אחרי ש-2 עובר את הסינון, ולכן 3 לא נקרא בכלל.</explanation>
+  </question>
+  <question id="prog_java_148" level="4">
+    <prompt lang="he">מה מחזיר Stream.of(1, 2, 3, 4).reduce(0, Integer::sum)?</prompt>
+    <answer correct="true">10</answer>
+    <answer correct="false">24</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">Optional[10]</answer>
+    <explanation lang="he">כשיש ערך התחלתי, reduce מחזירה ערך רגיל: 0+1+2+3+4 = 10. בלי ערך כזה היא מחזירה Optional.</explanation>
+  </question>
+  <question id="prog_java_149" level="4">
+    <prompt lang="he">במה opt.orElse(load()) שונה מ-opt.orElseGet(() -&gt; load())?</prompt>
+    <answer correct="true">קוראת ל-load() גם כשיש ערך</answer>
+    <answer correct="false">אף פעם לא קוראת ל-load()</answer>
+    <answer correct="false">זורקת NoSuchElementException כש-opt ריק</answer>
+    <answer correct="false">כלום, הן מתנהגות אותו דבר</answer>
+    <explanation lang="he">הארגומנט של orElse מחושב לפני הקריאה. orElseGet מריצה את ה-supplier רק כשה-Optional ריק.</explanation>
+  </question>
+  <question id="prog_java_150" level="4">
+    <prompt lang="he">מתי עדיף להשתמש ב-Optional.flatMap במקום ב-Optional.map?</prompt>
+    <answer correct="false">כשה-Optional ריק</answer>
+    <answer correct="false">כשהערך הוא List</answer>
+    <answer correct="false">כשצריך ערך ברירת מחדל אם הוא ריק</answer>
+    <answer correct="true">כשהפונקציה מחזירה Optional</answer>
+    <explanation lang="he">map הייתה עוטפת את התוצאה שוב ויוצרת Optional&lt;Optional&lt;T&gt;&gt;. flatMap מחזירה את ה-Optional של הפונקציה כמו שהוא.</explanation>
+  </question>
+  <question id="prog_java_151" level="4">
+    <prompt lang="he">שני threads מריצים count++ על volatile int count משותף. האם זה בטוח?</prompt>
+    <answer correct="true">לא, count++ אינה פעולה אטומית</answer>
+    <answer correct="false">כן, volatile הופך אותה לאטומית</answer>
+    <answer correct="false">רק ב-JVM של 64 ביט</answer>
+    <answer correct="false">רק כשיש בדיוק שני threads</answer>
+    <explanation lang="he">volatile דואג שכתיבות ייראו ב-threads אחרים, אבל count++ היא קריאה, חיבור וכתיבה, ולכן עדכונים יכולים ללכת לאיבוד.</explanation>
+  </question>
+  <question id="prog_java_152" level="4">
+    <prompt lang="he">איזו מחלקה מספקת מונה שבטוח בין threads, בלי לכתוב מנעולים?</prompt>
+    <answer correct="false">Integer</answer>
+    <answer correct="false">VolatileInteger</answer>
+    <answer correct="true">AtomicInteger</answer>
+    <answer correct="false">SynchronizedInt</answer>
+    <explanation lang="he">AtomicInteger.incrementAndGet() משתמשת בפקודות compare-and-set, ולכן אף הגדלה לא הולכת לאיבוד.</explanation>
+  </question>
+  <question id="prog_java_153" level="4">
+    <prompt lang="he">איזה שינוי מותר כשדורסים מתודה?</prompt>
+    <answer correct="false">הקטנת הנראות, למשל מ-public ל-private</answer>
+    <answer correct="true">החזרת תת-טיפוס של טיפוס ההחזרה</answer>
+    <answer correct="false">זריקת checked exception רחבה יותר</answer>
+    <answer correct="false">שינוי טיפוסי הפרמטרים</answer>
+    <explanation lang="he">מותר להחזיר טיפוס צר יותר (covariant). נראות נמוכה או חריגות checked רחבות נכשלות, ופרמטרים חדשים יוצרים overloading.</explanation>
+  </question>
+  <question id="prog_java_154" level="4">
+    <prompt lang="he">איזו קריאה ב-Java 21 מחזירה ExecutorService שמפעיל virtual thread חדש לכל משימה?</prompt>
+    <answer correct="false">Executors.newCachedThreadPool()</answer>
+    <answer correct="false">Executors.newVirtualThreadPool(10)</answer>
+    <answer correct="true">Executors.newVirtualThreadPerTaskExecutor()</answer>
+    <answer correct="false">Thread.ofVirtual().pool()</answer>
+    <explanation lang="he">virtual threads זולים, ולכן במקום מאגר, כל משימה שנשלחת פשוט מקבלת thread חדש משלה.</explanation>
+  </question>
+  <question id="prog_java_155" level="4">
+    <prompt lang="he">מה עושה קומפיילר ה-JIT של ה-JVM?</prompt>
+    <answer correct="false">מקמפל קובצי .java לקובצי .class</answer>
+    <answer correct="true">מקמפל bytecode שרץ הרבה לקוד מכונה</answer>
+    <answer correct="false">אוסף אובייקטים שלא בשימוש</answer>
+    <answer correct="false">בודק את סגנון הקוד לפני הריצה</answer>
+    <explanation lang="he">ה-JIT עוקב אחרי מתודות שרצות הרבה ומקמפל אותן לקוד מכונה ממוטב בזמן שהתוכנית רצה.</explanation>
+  </question>
+  <question id="prog_java_156" level="4">
+    <prompt lang="he">var f = () -&gt; 42; מה קורה?</prompt>
+    <answer correct="false">f הופך ל-Supplier&lt;Integer&gt;</answer>
+    <answer correct="false">f הופך ל-Object</answer>
+    <answer correct="false">f הופך ל-Runnable</answer>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <explanation lang="he">lambda צריך טיפוס יעד של functional interface, ו-var לא נותן כזה. צריך להצהיר למשל Supplier&lt;Integer&gt; f.</explanation>
+  </question>
+  <question id="prog_java_157" level="4">
+    <prompt lang="he">מה text block עושה עם ההזחה המשותפת לכל השורות שלו?</prompt>
+    <answer correct="false">שומר עליה בדיוק כמו שנכתבה</answer>
+    <answer correct="false">הופך אותה לתווי tab</answer>
+    <answer correct="true">מסיר אותה מכל השורות</answer>
+    <answer correct="false">דוחה אותה בשגיאת קומפילציה</answer>
+    <explanation lang="he">ההזחה המקרית מוסרת לפי השורה הכי פחות מוזחת או לפי ה-""" הסוגר. הזחה יחסית בין השורות נשמרת.</explanation>
+  </question>
+  <question id="prog_java_158" level="4">
+    <prompt lang="he">איזה scope ב-Maven הופך תלות לזמינה רק בקומפילציה ובהרצה של בדיקות?</prompt>
+    <answer correct="false">provided</answer>
+    <answer correct="true">test</answer>
+    <answer correct="false">runtime</answer>
+    <answer correct="false">compile</answer>
+    <explanation lang="he">לתלות של JUnit יש בדרך כלל &lt;scope&gt;test&lt;/scope&gt;, ולכן היא לא נמצאת ב-classpath הראשי ולא בחבילה הסופית.</explanation>
+  </question>
+  <question id="prog_java_159" level="4">
+    <prompt lang="he">איזו אנוטציה של JUnit 5 מריצה מתודה לפני כל אחת ממתודות הבדיקה?</prompt>
+    <answer correct="false">@Before</answer>
+    <answer correct="false">@BeforeAll</answer>
+    <answer correct="false">@Setup</answer>
+    <answer correct="true">@BeforeEach</answer>
+    <explanation lang="he">@BeforeEach רצה לפני כל בדיקה, ו-@BeforeAll פעם אחת לכל מחלקה. @Before הוא השם הישן מ-JUnit 4.</explanation>
+  </question>
+  <question id="prog_java_160" level="4">
+    <prompt lang="he">איזו מתודה, שנוספה ל-List עם ה-sequenced collections של Java 21, מחזירה את האיבר האחרון?</prompt>
+    <answer correct="false">list.last()</answer>
+    <answer correct="true">list.getLast()</answer>
+    <answer correct="false">list.peekEnd()</answer>
+    <answer correct="false">list.tail()</answer>
+    <explanation lang="he">SequencedCollection מוסיף לרשימות ול-deques את getFirst(), getLast(), addFirst(), addLast() ו-reversed().</explanation>
+  </question>
+  <question id="prog_java_161" level="5">
+    <prompt lang="he">מה מחזיר Math.abs(Integer.MIN_VALUE)?</prompt>
+    <answer correct="false">Integer.MAX_VALUE</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">ArithmeticException</answer>
+    <answer correct="true">Integer.MIN_VALUE</answer>
+    <explanation lang="he">2147483648 לא נכנס ב-int, ולכן היפוך הסימן של MIN_VALUE גולש בחזרה אליו. Math.absExact זורקת חריגה במקום.</explanation>
+  </question>
+  <question id="prog_java_162" level="5">
+    <prompt lang="he">מה ערך ה-int של 1 &lt;&lt; 33?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">8589934592</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">2</answer>
+    <explanation lang="he">בהזזה של int משתמשים רק ב-5 הביטים התחתונים של המרחק, ולכן 33 מתנהג כמו 33 % 32 = 1.</explanation>
+  </question>
+  <question id="prog_java_163" level="5">
+    <prompt lang="he">Integer i = null; Integer r = true ? i : 0; מה קורה?</prompt>
+    <answer correct="true">NullPointerException</answer>
+    <answer correct="false">r מקבל null</answer>
+    <answer correct="false">r מקבל 0</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">כשאופרנד אחד Integer והשני int, הטיפוס של הביטוי הוא int. לכן i עובר unboxing, וה-null זורק חריגה.</explanation>
+  </question>
+  <question id="prog_java_164" level="5">
+    <prompt lang="he">final String a = "x"; String b = a + "y"; מה הערך של b == "xy"?</prompt>
+    <answer correct="true">true</answer>
+    <answer correct="false">false</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">משתנה בין הרצות</answer>
+    <explanation lang="he">a הוא קבוע בזמן קומפילציה, ולכן a + "y" מחושב מראש לליטרל "xy" שב-pool. בלי final התוצאה false.</explanation>
+  </question>
+  <question id="prog_java_165" level="5">
+    <prompt lang="he">NaN == NaN מחזיר false. מה מחזיר Double.valueOf(Double.NaN).equals(Double.NaN)?</prompt>
+    <answer correct="false">false</answer>
+    <answer correct="false">NullPointerException</answer>
+    <answer correct="false">זה לא עובר קומפילציה</answer>
+    <answer correct="true">true</answer>
+    <explanation lang="he">Double.equals משווה את תבנית הביטים, ולכן NaN שווה ל-NaN, ו-0.0 לא שווה למינוס 0.0. כך מפות hash מתנהגות נכון.</explanation>
+  </question>
+  <question id="prog_java_166" level="5">
+    <prompt lang="he">איך Math.round מעגלת ערך שנמצא בדיוק באמצע בין שני שלמים, כמו 2.5?</prompt>
+    <answer correct="false">הרחק מאפס</answer>
+    <answer correct="false">למספר הזוגי הקרוב</answer>
+    <answer correct="true">כלפי אינסוף חיובי</answer>
+    <answer correct="false">כלפי אפס</answer>
+    <explanation lang="he">Math.round(x) הוא floor(x + 0.5): 2.5 הופך ל-3, אבל מינוס 2.5 הופך למינוס 2. עיגול לזוגי עושה Math.rint.</explanation>
+  </question>
+  <question id="prog_java_167" level="5">
+    <prompt lang="he">ב-Java, איזה סימן יש לתוצאה של a % b כשהיא לא אפס?</prompt>
+    <answer correct="false">תמיד חיובי</answer>
+    <answer correct="false">הסימן של b</answer>
+    <answer correct="false">חיובי אם a &gt; b</answer>
+    <answer correct="true">הסימן של a</answer>
+    <explanation lang="he">החילוק נחתך לכיוון אפס, ולכן לשארית יש הסימן של המחולק: השארית של מינוס 7 חלקי 3 היא מינוס 1, ושל 7 חלקי מינוס 3 היא 1.</explanation>
+  </question>
+  <question id="prog_java_168" level="5">
+    <prompt lang="he">C מממשת Comparable&lt;C&gt; עם compareTo(C). איזו מתודה נוספת javac מוסיף ל-C?</prompt>
+    <answer correct="false">עותק של equals(Object)</answer>
+    <answer correct="true">bridge בשם compareTo(Object)</answer>
+    <answer correct="false">compareTo(C, C) סטטית</answer>
+    <answer correct="false">שום מתודה</answer>
+    <explanation lang="he">אחרי erasure המתודה בממשק היא compareTo(Object), ולכן javac מוסיף מתודת bridge סינתטית שממירה וקוראת ל-compareTo(C).</explanation>
+  </question>
+  <question id="prog_java_169" level="5">
+    <prompt lang="he">Object o = ...; if (o instanceof List&lt;String&gt; l) { } מה קורה?</prompt>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <answer correct="false">זה עובד כמו בדיקה רגילה</answer>
+    <answer correct="false">זה תמיד false</answer>
+    <answer correct="false">עובר קומפילציה עם אזהרה</answer>
+    <explanation lang="he">ה-JVM לא יכול לבדוק String בזמן ריצה, וההמרה מ-Object ל-List&lt;String&gt; לא בטוחה, ולכן javac דוחה זאת. אפשר List&lt;?&gt;.</explanation>
+  </question>
+  <question id="prog_java_170" level="5">
+    <prompt lang="he">ב-switch על Object מופיע case CharSequence cs -&gt; לפני case String s -&gt;. מה קורה?</prompt>
+    <answer correct="false">מחרוזות מגיעות ל-case String s הספציפי יותר</answer>
+    <answer correct="false">מחרוזות מתאימות לשני המקרים</answer>
+    <answer correct="false">חריגה בזמן ריצה</answer>
+    <answer correct="true">שגיאת קומפילציה: ה-case נשלט (dominated)</answer>
+    <explanation lang="he">כל String הוא CharSequence, ולכן ה-case המאוחר לעולם לא יתאים. javac דורש לכתוב קודם patterns ספציפיים.</explanation>
+  </question>
+  <question id="prog_java_171" level="5">
+    <prompt lang="he">record R(int[] a) {} מה מחזיר new R(new int[]{1}).equals(new R(new int[]{1}))?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">false</answer>
+    <answer correct="false">חריגה</answer>
+    <explanation lang="he">ה-equals של record משווה כל רכיב עם ה-equals שלו, ומערכים משווים לפי הפניה.</explanation>
+  </question>
+  <question id="prog_java_172" level="5">
+    <prompt lang="he">ב-double-checked locking של singleton עצל, למה השדה של המופע חייב להיות volatile?</prompt>
+    <answer correct="true">threads אחרים עלולים לראות אובייקט חצי בנוי</answer>
+    <answer correct="false">synchronized מחייב שדות volatile</answer>
+    <answer correct="false">זה מאיץ את מתודת הגישה</answer>
+    <answer correct="false">זה מאפשר לשדה להיות null</answer>
+    <explanation lang="he">בלי volatile, ההפניה יכולה להתפרסם לפני שהכתיבות של הבנאי נראות ל-threads אחרים.</explanation>
+  </question>
+  <question id="prog_java_173" level="5">
+    <prompt lang="he">מה מודל הזיכרון של Java מתיר לשדה long או double שאינו volatile?</prompt>
+    <answer correct="true">כתיבה שמפוצלת לשני חצאים של 32 ביט</answer>
+    <answer correct="false">עיגול הערכים ל-32 ביט</answer>
+    <answer correct="false">כתיבות שתמיד אטומיות</answer>
+    <answer correct="false">קריאות שתמיד רואות את הערך העדכני</answer>
+    <explanation lang="he">כתיבה כזו יכולה להתבצע כשתי כתיבות של 32 ביט, וקורא עלול לראות ערך "קרוע". volatile הופך אותה לאטומית.</explanation>
+  </question>
+  <question id="prog_java_174" level="5">
+    <prompt lang="he">ב-Java 21, מה גורם ל-virtual thread להיות מקובע (pinned) ל-carrier thread שלו בזמן חסימה?</prompt>
+    <answer correct="false">קריאה ל-Thread.sleep()</answer>
+    <answer correct="true">חסימה בתוך בלוק synchronized</answer>
+    <answer correct="false">שימוש ב-ReentrantLock</answer>
+    <answer correct="false">הקצאת אובייקטים גדולים</answer>
+    <explanation lang="he">ב-Java 21, virtual thread שנחסם בתוך synchronized לא יכול לרדת מה-carrier ותופס אותו. Java 24 תיקנה זאת.</explanation>
+  </question>
+  <question id="prog_java_175" level="5">
+    <prompt lang="he">מהי הדרך המומלצת לאפשר רק ל-10 מתוך virtual threads רבים לגשת למסד נתונים בבת אחת?</prompt>
+    <answer correct="false">להגדיר את שדה החיבור כ-volatile</answer>
+    <answer correct="false">Thread.setPriority לכל thread</answer>
+    <answer correct="true">Semaphore עם 10 היתרים</answer>
+    <answer correct="false">לקרוא הרבה ל-Thread.yield()</answer>
+    <explanation lang="he">לא מחזיקים virtual threads במאגר. Semaphore מגביל כמה נכנסים לקריאה, והשאר ממתינים בעלות זניחה.</explanation>
+  </question>
+  <question id="prog_java_176" level="5">
+    <prompt lang="he">איך javac מקמפל בדרך כלל ביטוי lambda?</prompt>
+    <answer correct="true">לנקודת קריאה של invokedynamic</answer>
+    <answer correct="false">לקובץ .class של מחלקה אנונימית</answer>
+    <answer correct="false">לקריאה דרך reflection</answer>
+    <answer correct="false">למחרוזת שמפוענחת בזמן ריצה</answer>
+    <explanation lang="he">בקריאה הראשונה LambdaMetafactory מקשר אותה ובונה בזמן ריצה את האובייקט המממש, מתוך מתודה פרטית שנוצרה.</explanation>
+  </question>
+  <question id="prog_java_177" level="5">
+    <prompt lang="he">מאז Java 8, איפה HotSpot שומר את המטא-דאטה של המחלקות?</prompt>
+    <answer correct="true">ב-Metaspace, בזיכרון native</answer>
+    <answer correct="false">ב-PermGen, בתוך ה-heap</answer>
+    <answer correct="false">ב-young generation</answer>
+    <answer correct="false">ב-stack של כל thread</answer>
+    <explanation lang="he">ב-Java 8 הוסר PermGen. ה-Metaspace גדל בזיכרון native, ואפשר להגביל את הגודל שלו בדגל של ה-JVM.</explanation>
+  </question>
+  <question id="prog_java_178" level="5">
+    <prompt lang="he">איזה garbage collector הוא ברירת המחדל של HotSpot במחשבים מסוג שרת מאז Java 9?</prompt>
+    <answer correct="false">Parallel GC</answer>
+    <answer correct="false">CMS</answer>
+    <answer correct="false">ZGC</answer>
+    <answer correct="true">G1</answer>
+    <explanation lang="he">G1 מחלק את ה-heap לאזורים ושואף להפסקות קצרות וצפויות. CMS הוסר ב-Java 14.</explanation>
+  </question>
+  <question id="prog_java_179" level="5">
+    <prompt lang="he">מה Java 21 הוסיפה ל-garbage collector בשם ZGC?</prompt>
+    <answer correct="true">מצב דורי (generational)</answer>
+    <answer correct="false">את הגרסה הראשונה שלו</answer>
+    <answer correct="false">דחיסה עם עצירה מלאה</answer>
+    <answer correct="false">ספירת הפניות</answer>
+    <explanation lang="he">Generational ZGC (JEP 439) אוסף אובייקטים צעירים לעיתים קרובות יותר, ושומר על ההפסקות הקצרות מאוד של ZGC בעלות נמוכה יותר.</explanation>
+  </question>
+  <question id="prog_java_180" level="5">
+    <prompt lang="he">מה ה-JIT של HotSpot יכול לעשות עם אובייקט שלא יוצא מהמתודה שיצרה אותו?</prompt>
+    <answer correct="false">להעביר אותו ל-Metaspace</answer>
+    <answer correct="true">לוותר על הקצאה ב-heap (scalar replacement)</answer>
+    <answer correct="false">להפוך אותו לשדה static</answer>
+    <answer correct="false">לשמור אותו לדיסק</answer>
+    <explanation lang="he">escape analysis מוכיח שאף קוד אחר לא יכול לראות את האובייקט, ולכן השדות שלו יכולים להפוך למשתנים מקומיים פשוטים.</explanation>
+  </question>
+  <question id="prog_java_181" level="5">
+    <prompt lang="he">מה מעמדה של Object.finalize() מאז Java 18?</prompt>
+    <answer correct="false">הדרך המומלצת לשחרר משאבים</answer>
+    <answer correct="true">deprecated ומיועדת להסרה</answer>
+    <answer correct="false">נקראת מיד אחרי כל GC</answer>
+    <answer correct="false">חובה עבור AutoCloseable</answer>
+    <explanation lang="he">JEP 421 סימן את מנגנון ה-finalization כמיועד להסרה. במקומו משתמשים ב-try-with-resources או ב-java.lang.ref.Cleaner.</explanation>
+  </question>
+  <question id="prog_java_182" level="5">
+    <prompt lang="he">מה קורה לרשומה ב-WeakHashMap שהמפתח שלה כבר לא מוחזק בהפניה חזקה בשום מקום אחר?</prompt>
+    <answer correct="true">היא עשויה להימחק אחרי GC</answer>
+    <answer correct="false">היא נשארת עד שמוחקים אותה ידנית</answer>
+    <answer correct="false">המפתח שלה הופך ל-null</answer>
+    <answer correct="false">המפה זורקת חריגה</answer>
+    <explanation lang="he">המפתחות מוחזקים דרך weak references, ולכן ה-GC רשאי לפנות אותם, והמפה מסירה אז את הרשומות האלה.</explanation>
+  </question>
+  <question id="prog_java_183" level="5">
+    <prompt lang="he">במודל parent delegation, מה עושה class loader קודם כול כשמבקשים ממנו מחלקה?</prompt>
+    <answer correct="false">טוען אותה מהנתיב שלו</answer>
+    <answer correct="false">מקמפל את קובץ המקור</answer>
+    <answer correct="false">זורק ClassNotFoundException</answer>
+    <answer correct="true">מבקש אותה מה-loader ההורה</answer>
+    <explanation lang="he">הבקשות עולות קודם עד ל-bootstrap loader, ולכן אי אפשר להחליף מחלקות ליבה כמו java.lang.String.</explanation>
+  </question>
+  <question id="prog_java_184" level="5">
+    <prompt lang="he">מתי רצים המאתחלים של שדות המופע בזמן new Foo()?</prompt>
+    <answer correct="false">לפני הבנאי של מחלקת-העל</answer>
+    <answer correct="false">אחרי שכל גוף הבנאי מסיים לרוץ עד הסוף</answer>
+    <answer correct="true">אחרי super(), לפני שאר גוף הבנאי</answer>
+    <answer correct="false">כשהמחלקה נטענת</answer>
+    <explanation lang="he">קודם רץ הבנאי של מחלקת-העל, אחר כך מאתחלי השדות ובלוקי האתחול לפי הסדר, ובסוף שאר גוף הבנאי.</explanation>
+  </question>
+  <question id="prog_java_185" level="5">
+    <prompt lang="he">למה (a, b) -&gt; a - b הוא Comparator&lt;Integer&gt; מסוכן?</prompt>
+    <answer correct="false">הוא ממיין בסדר יורד</answer>
+    <answer correct="true">החיסור עלול לגלוש ולהפוך את הסימן</answer>
+    <answer correct="false">הוא לא עובר קומפילציה</answer>
+    <answer correct="false">הוא לא מטפל כמו שצריך בשני ערכים שווים</answer>
+    <explanation lang="he">MIN_VALUE פחות 1 גולש למספר חיובי, והסדר יוצא שגוי. משתמשים ב-Integer.compare(a, b).</explanation>
+  </question>
+  <question id="prog_java_186" level="5">
+    <prompt lang="he">איך javac מקמפל switch על String?</prompt>
+    <answer correct="true">switch על hashCode() ואז equals()</answer>
+    <answer correct="false">intern ובדיקות ==</answer>
+    <answer correct="false">שרשרת קריאות ל-compareTo</answer>
+    <answer correct="false">התאמה לביטוי רגולרי</answer>
+    <explanation lang="he">javac עושה switch על ה-hash code כדי למצוא מועמדים, ואז קורא ל-equals כדי לשלול התנגשויות.</explanation>
+  </question>
+  <question id="prog_java_187" level="5">
+    <prompt lang="he">מאז ה-compact strings של Java 9, איך String שכולו טקסט Latin-1 שומר אותו?</prompt>
+    <answer correct="true">בית אחד לכל תו</answer>
+    <answer correct="false">שני בתים לכל תו</answer>
+    <answer correct="false">כבתים של UTF-8</answer>
+    <answer correct="false">כ-int לכל code point</answer>
+    <explanation lang="he">String מחזיק byte[] ודגל קידוד: ב-Latin-1 כל תו תופס בית אחד, ושאר הטקסטים נשמרים ב-UTF-16 עם שני בתים.</explanation>
+  </question>
+  <question id="prog_java_188" level="5">
+    <prompt lang="he">שתי תלויות טרנזיטיביות דורשות גרסאות שונות של אותה ספרייה. באיזו Maven בוחר?</prompt>
+    <answer correct="false">תמיד בגרסה הגבוהה ביותר</answer>
+    <answer correct="false">תמיד בגרסה הנמוכה ביותר</answer>
+    <answer correct="true">בקרובה ביותר בעץ התלויות</answer>
+    <answer correct="false">הבנייה נכשלת</answer>
+    <explanation lang="he">הכלל של Maven הוא "הקרוב מנצח": נבחרת הגרסה הקרובה ביותר לפרויקט, ובשוויון, זו שהוצהרה ראשונה.</explanation>
+  </question>
+  <question id="prog_java_189" level="5">
+    <prompt lang="he">בתוסף java-library של Gradle, מה ההבדל בין api ל-implementation?</prompt>
+    <answer correct="false">api מיועד רק לבדיקות</answer>
+    <answer correct="true">תלויות api נחשפות גם לצרכני הספרייה</answer>
+    <answer correct="false">תלויות implementation לא נארזות</answer>
+    <answer correct="false">אין ביניהן הבדל</answer>
+    <explanation lang="he">implementation שומרת את התלות פנימית, כך שהצרכנים מתקמפלים מהר יותר ולא נעשים תלויים בה בטעות.</explanation>
+  </question>
+  <question id="prog_java_190" level="5">
+    <prompt lang="he">ב-JUnit 5 עם מחזור החיים הרגיל, מה חייבת להיות מתודת @BeforeAll?</prompt>
+    <answer correct="false">private</answer>
+    <answer correct="false">abstract</answer>
+    <answer correct="false">מחזירה boolean</answer>
+    <answer correct="true">static</answer>
+    <explanation lang="he">היא רצה לפני שקיים מופע כלשהו של מחלקת הבדיקה, ולכן חייבת להיות static, אלא אם משתמשים ב-@TestInstance(PER_CLASS).</explanation>
+  </question>
+  <question id="prog_java_191" level="5">
+    <prompt lang="he">כברירת מחדל, באיזו תדירות JUnit 5 יוצר מופע חדש של מחלקת בדיקה?</prompt>
+    <answer correct="false">פעם אחת לכל מחלקת בדיקה</answer>
+    <answer correct="false">פעם אחת לכל JVM</answer>
+    <answer correct="true">פעם אחת לכל מתודת בדיקה</answer>
+    <answer correct="false">פעם אחת לכל suite</answer>
+    <explanation lang="he">מופע חדש לכל בדיקה שומר על בדיקות בלתי תלויות, כי שדות שבדיקה אחת שינתה לא דולפים לבדיקה אחרת.</explanation>
+  </question>
+  <question id="prog_java_192" level="5">
+    <prompt lang="he">בממשק I יש static void util(). המחלקה C מממשת את I. האם C.util() עובר קומפילציה?</prompt>
+    <answer correct="false">כן, היא עוברת בירושה</answer>
+    <answer correct="false">כן, אבל עם אזהרה</answer>
+    <answer correct="true">לא, קוראים לה I.util()</answer>
+    <answer correct="false">רק מתוך C</answer>
+    <explanation lang="he">בניגוד למתודות static של מחלקות, מתודות static של ממשק לא עוברות בירושה למחלקות שמממשות אותו.</explanation>
+  </question>
+  <question id="prog_java_193" level="5">
+    <prompt lang="he">איפה חייבות להיות מוגדרות תת-המחלקות המותרות של מחלקה sealed?</prompt>
+    <answer correct="false">בכל מקום ב-classpath</answer>
+    <answer correct="true">באותו מודול, או באותה חבילה</answer>
+    <answer correct="false">רק באותו קובץ</answer>
+    <answer correct="false">רק כמחלקות מקוננות</answer>
+    <explanation lang="he">המחלקה ה-sealed ותת-המחלקות שלה חייבות להיות באותו מודול, ואם הן במודול ללא שם, באותה חבילה.</explanation>
+  </question>
+  <question id="prog_java_194" level="5">
+    <prompt lang="he">למה enum עם ערך יחיד נחשב לעיתים קרובות לדרך הטובה ביותר לכתוב singleton?</prompt>
+    <answer correct="false">enum מהיר יותר ממחלקה</answer>
+    <answer correct="true">ה-JVM מבטיח מופע אחד בדיוק</answer>
+    <answer correct="false">אפשר לרשת מ-enum</answer>
+    <answer correct="false">enum נטען מחדש בכל קריאה</answer>
+    <explanation lang="he">קבועי enum נוצרים פעם אחת, ו-serialization או reflection לא יכולים ליצור עותקים נוספים שלהם.</explanation>
+  </question>
+  <question id="prog_java_195" level="5">
+    <prompt lang="he">האם אפשר להסתמך על ConcurrentModificationException כדי לזהות שינויים מקבילים?</prompt>
+    <answer correct="false">כן, היא תמיד נזרקת</answer>
+    <answer correct="false">כן, אבל רק ב-LinkedList</answer>
+    <answer correct="true">לא, בדיקות fail-fast הן best-effort</answer>
+    <answer correct="false">לא, היא אף פעם לא נזרקת</answer>
+    <explanation lang="he">לפי ה-Javadoc, התנהגות fail-fast לא מובטחת, ולכן משתמשים בה רק כדי לגלות באגים.</explanation>
+  </question>
+  <question id="prog_java_196" level="5">
+    <prompt lang="he">מה קורה ב-map.put("k", null) על ConcurrentHashMap?</prompt>
+    <answer correct="false">הערך נשמר כ-null</answer>
+    <answer correct="false">המפתח נמחק</answer>
+    <answer correct="false">שום דבר לא קורה</answer>
+    <answer correct="true">NullPointerException</answer>
+    <explanation lang="he">אסור בה מפתחות וערכים null, כי בסביבה מקבילית null מ-get() חייב לסמן בבירור שהמפתח לא קיים.</explanation>
+  </question>
+  <question id="prog_java_197" level="5">
+    <prompt lang="he">ב-try-with-resources הגוף זורק חריגה, ואז גם close() זורקת. מה יגיע לקוד הקורא?</prompt>
+    <answer correct="true">את חריגת הגוף, ואת זו של close() כ-suppressed</answer>
+    <answer correct="false">רק את החריגה של close()</answer>
+    <answer correct="false">את שתיהן, אחת אחרי השנייה</answer>
+    <answer correct="false">כלום, שתיהן נבלעות</answer>
+    <explanation lang="he">החריגה של close() מצורפת לחריגה הראשונה, ואפשר לקרוא אותה עם getSuppressed().</explanation>
+  </question>
+  <question id="prog_java_198" level="5">
+    <prompt lang="he">במחלקה יש m(long x) ו-m(Integer x). לאיזו מהן קוראת m(5)?</prompt>
+    <answer correct="false">m(Integer x)</answer>
+    <answer correct="false">לאף אחת, זה דו-משמעי</answer>
+    <answer correct="false">הבחירה נעשית בזמן ריצה</answer>
+    <answer correct="true">m(long x)</answer>
+    <explanation lang="he">בחירת overload מנסה קודם בלי boxing. ההרחבה מ-int ל-long נמצאת כבר בשלב הזה, לפני ש-Integer נבדק.</explanation>
+  </question>
+  <question id="prog_java_199" level="5">
+    <prompt lang="he">A ומחלקת-הבת שלה B מגדירות שתיהן שדה name. A a = new B(); איזה שדה a.name קורא?</prompt>
+    <answer correct="false">של B, נבחר בזמן ריצה</answer>
+    <answer correct="false">של שתיהן, מחוברים יחד</answer>
+    <answer correct="true">של A, לפי הטיפוס המוצהר</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">שדות לא נדרסים אלא רק מוסתרים. הגישה לשדה נקבעת בזמן קומפילציה לפי טיפוס המשתנה.</explanation>
+  </question>
+  <question id="prog_java_200" level="5">
+    <prompt lang="he">כברירת מחדל, אילו threads מבצעים את העבודה של parallel stream?</prompt>
+    <answer correct="false">thread חדש מסוג platform שנוצר לכל איבר</answer>
+    <answer correct="false">רק virtual threads</answer>
+    <answer correct="false">רק ה-thread הראשי</answer>
+    <answer correct="true">ה-ForkJoinPool המשותף וה-thread הקורא</answer>
+    <explanation lang="he">parallel streams משתמשים ב-ForkJoinPool.commonPool() וב-thread הקורא, ולכן משימות חוסמות שם פוגעות בכל ה-JVM.</explanation>
+  </question>
+</question-bank>

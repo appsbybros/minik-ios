@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="GENERAL_KNOWLEDGE" language="he">
+  <question id="bagrut_hebrew_001" level="1">
+    <prompt lang="he">מכמה אותיות בנוי בדרך כלל שורש בעברית?</prompt>
+    <answer correct="false">משתיים</answer>
+    <answer correct="false">מארבע</answer>
+    <answer correct="false">מחמש</answer>
+    <answer correct="true">משלוש</answer>
+    <explanation lang="he">רוב השורשים בעברית בנויים משלוש אותיות (עיצורים), כמו כ-ת-ב. יש גם שורשים מרובעים, כמו ת-ר-ג-ם.</explanation>
+  </question>
+  <question id="bagrut_hebrew_002" level="1">
+    <prompt lang="he">מהו השורש של המילה 'מכתב'?</prompt>
+    <answer correct="false">מ-כ-ת</answer>
+    <answer correct="false">כ-ת-ת</answer>
+    <answer correct="true">כ-ת-ב</answer>
+    <answer correct="false">מ-ת-ב</answer>
+    <explanation lang="he">האות מ' שייכת למשקל מִקְטָל; השורש הוא כ-ת-ב, כמו בכתיבה ובכתובת.</explanation>
+  </question>
+  <question id="bagrut_hebrew_003" level="1">
+    <prompt lang="he">מהו השורש של המילה 'שמירה'?</prompt>
+    <answer correct="true">ש-מ-ר</answer>
+    <answer correct="false">ש-מ-ה</answer>
+    <answer correct="false">מ-י-ר</answer>
+    <answer correct="false">ש-י-ר</answer>
+    <explanation lang="he">שמירה היא שם הפעולה של 'שמר' (משקל קְטִילָה), ולכן השורש הוא ש-מ-ר.</explanation>
+  </question>
+  <question id="bagrut_hebrew_004" level="1">
+    <prompt lang="he">כמה בניינים יש לפועל בעברית?</prompt>
+    <answer correct="false">חמישה</answer>
+    <answer correct="true">שבעה</answer>
+    <answer correct="false">שישה</answer>
+    <answer correct="false">שמונה</answer>
+    <explanation lang="he">שבעת הבניינים: פעל (קל), נפעל, פיעל, פועל, הפעיל, הופעל והתפעל.</explanation>
+  </question>
+  <question id="bagrut_hebrew_005" level="1">
+    <prompt lang="he">איזו מן המילים היא פועל?</prompt>
+    <answer correct="false">שולחן</answer>
+    <answer correct="false">מהר</answer>
+    <answer correct="true">כתבנו</answer>
+    <answer correct="false">יפה</answer>
+    <explanation lang="he">'כתבנו' מציינת פעולה בזמן עבר. שולחן הוא שם עצם, מהר תואר הפועל ויפה שם תואר.</explanation>
+  </question>
+  <question id="bagrut_hebrew_006" level="1">
+    <prompt lang="he">איזו מילה היא שם תואר?</prompt>
+    <answer correct="false">ירק</answer>
+    <answer correct="false">הלך</answer>
+    <answer correct="true">ירוק</answer>
+    <answer correct="false">אצל</answer>
+    <explanation lang="he">שם תואר מתאר שם עצם: 'כדור ירוק'. ירק הוא שם עצם, הלך פועל ואצל מילת יחס.</explanation>
+  </question>
+  <question id="bagrut_hebrew_007" level="1">
+    <prompt lang="he">איזו מילה היא שם עצם?</prompt>
+    <answer correct="false">קפץ</answer>
+    <answer correct="false">כחול</answer>
+    <answer correct="false">לאט</answer>
+    <answer correct="true">חלון</answer>
+    <explanation lang="he">חלון הוא שם עצם – שם של דבר. קפץ הוא פועל, כחול שם תואר ולאט תואר הפועל.</explanation>
+  </question>
+  <question id="bagrut_hebrew_008" level="1">
+    <prompt lang="he">מהו המין הדקדוקי של המילה 'שולחן'?</prompt>
+    <answer correct="true">זכר</answer>
+    <answer correct="false">נקבה</answer>
+    <answer correct="false">זכר ונקבה</answer>
+    <answer correct="false">אין לה מין</answer>
+    <explanation lang="he">אומרים 'שולחן גדול' ולא 'שולחן גדולה', ולכן שולחן הוא שם ממין זכר.</explanation>
+  </question>
+  <question id="bagrut_hebrew_009" level="1">
+    <prompt lang="he">מהי צורת הרבים של 'אישה'?</prompt>
+    <answer correct="false">אישות</answer>
+    <answer correct="false">אישיות</answer>
+    <answer correct="true">נשים</answer>
+    <answer correct="false">אישים</answer>
+    <explanation lang="he">הרבים של 'אישה' הוא 'נשים' – צורה חריגה. 'אישים' הוא רבים של 'איש' במובן אנשים חשובים.</explanation>
+  </question>
+  <question id="bagrut_hebrew_010" level="1">
+    <prompt lang="he">איזה סימן פיסוק בא בסוף משפט שאלה?</prompt>
+    <answer correct="false">נקודה</answer>
+    <answer correct="false">פסיק</answer>
+    <answer correct="false">נקודתיים</answer>
+    <answer correct="true">סימן שאלה</answer>
+    <explanation lang="he">משפט שאלה מסתיים בסימן שאלה (?), למשל: 'מתי מתחיל השיעור?'</explanation>
+  </question>
+  <question id="bagrut_hebrew_011" level="1">
+    <prompt lang="he">מהו הנושא במשפט 'דני אוכל תפוח'?</prompt>
+    <answer correct="false">אוכל</answer>
+    <answer correct="false">תפוח</answer>
+    <answer correct="true">דני</answer>
+    <answer correct="false">אוכל תפוח</answer>
+    <explanation lang="he">הנושא הוא מי שעושה את הפעולה או שעליו מדובר: דני. 'אוכל' הוא הנשוא ו'תפוח' הוא המושא.</explanation>
+  </question>
+  <question id="bagrut_hebrew_012" level="1">
+    <prompt lang="he">מהו הנשוא במשפט 'הכלב נובח בחצר'?</prompt>
+    <answer correct="false">הכלב</answer>
+    <answer correct="false">בחצר</answer>
+    <answer correct="false">הכלב נובח</answer>
+    <answer correct="true">נובח</answer>
+    <explanation lang="he">הנשוא אומר מה הנושא עושה: 'נובח'. 'הכלב' הוא הנושא ו'בחצר' הוא תיאור מקום.</explanation>
+  </question>
+  <question id="bagrut_hebrew_013" level="1">
+    <prompt lang="he">מהו ההפך של המילה 'גבוה'?</prompt>
+    <answer correct="false">רחב</answer>
+    <answer correct="false">כבד</answer>
+    <answer correct="false">ארוך</answer>
+    <answer correct="true">נמוך</answer>
+    <explanation lang="he">ההפך (הניגוד) של 'גבוה' הוא 'נמוך': 'בניין גבוה' לעומת 'בניין נמוך'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_014" level="1">
+    <prompt lang="he">איזו מילה קרובה במשמעותה למילה 'שמח'?</prompt>
+    <answer correct="false">עצוב</answer>
+    <answer correct="false">כועס</answer>
+    <answer correct="true">עליז</answer>
+    <answer correct="false">עייף</answer>
+    <explanation lang="he">'עליז' פירושו שמח ומלא חיים, ולכן הוא מילה נרדפת ל'שמח'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_015" level="1">
+    <prompt lang="he">איזו מילה היא כינוי גוף?</prompt>
+    <answer correct="false">אדם</answer>
+    <answer correct="false">ספר</answer>
+    <answer correct="true">אנחנו</answer>
+    <answer correct="false">אבל</answer>
+    <explanation lang="he">כינוי גוף בא במקום שם: אני, הוא, היא, אנחנו... 'אנחנו' הוא גוף ראשון רבים.</explanation>
+  </question>
+  <question id="bagrut_hebrew_016" level="1">
+    <prompt lang="he">איזו מילה היא מילת יחס?</prompt>
+    <answer correct="false">ספר</answer>
+    <answer correct="true">על</answer>
+    <answer correct="false">יפה</answer>
+    <answer correct="false">כתב</answer>
+    <explanation lang="he">מילת יחס מקשרת בין מילים ומציינת יחס, למשל מקום: 'הספר על השולחן'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_017" level="1">
+    <prompt lang="he">איזה שם עצם הוא ממין נקבה?</prompt>
+    <answer correct="false">ספר</answer>
+    <answer correct="false">עט</answer>
+    <answer correct="true">מחברת</answer>
+    <answer correct="false">תיק</answer>
+    <explanation lang="he">אומרים 'מחברת חדשה' – שם נקבה. ספר, עט ותיק הם שמות זכר: 'ספר חדש'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_018" level="1">
+    <prompt lang="he">איזה פועל הוא בזמן עתיד?</prompt>
+    <answer correct="false">כתבו</answer>
+    <answer correct="true">אכתוב</answer>
+    <answer correct="false">כותב</answer>
+    <answer correct="false">כתוב</answer>
+    <explanation lang="he">'אכתוב' הוא עתיד, גוף ראשון יחיד. כתבו – עבר, כותב – הווה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_019" level="1">
+    <prompt lang="he">איזה פועל הוא בזמן עבר?</prompt>
+    <answer correct="false">נלך</answer>
+    <answer correct="false">הולך</answer>
+    <answer correct="true">הלכנו</answer>
+    <answer correct="false">לכו</answer>
+    <explanation lang="he">'הלכנו' הוא עבר, גוף ראשון רבים. נלך – עתיד, הולך – הווה, לכו – ציווי.</explanation>
+  </question>
+  <question id="bagrut_hebrew_020" level="1">
+    <prompt lang="he">מהו שם הפועל של 'כתב'?</prompt>
+    <answer correct="false">כותב</answer>
+    <answer correct="false">כתיבה</answer>
+    <answer correct="false">יכתוב</answer>
+    <answer correct="true">לכתוב</answer>
+    <explanation lang="he">שם הפועל פותח בדרך כלל באות ל': לכתוב. 'כתיבה' היא שם פעולה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_021" level="1">
+    <prompt lang="he">איזה סימן פיסוק מפריד בין פריטים ברשימה?</prompt>
+    <answer correct="false">נקודה</answer>
+    <answer correct="true">פסיק</answer>
+    <answer correct="false">סימן קריאה</answer>
+    <answer correct="false">מירכאות</answer>
+    <explanation lang="he">בין פריטים ברשימה שמים פסיק: 'קנינו לחם, חלב, ביצים וגבינה'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_022" level="1">
+    <prompt lang="he">מה מציינת המילה 'למשל'?</prompt>
+    <answer correct="false">סיבה</answer>
+    <answer correct="false">ניגוד</answer>
+    <answer correct="true">דוגמה</answer>
+    <answer correct="false">תוצאה</answer>
+    <explanation lang="he">'למשל' (וגם 'לדוגמה', 'כגון') מציגה דוגמה: 'פירות הדר, למשל תפוזים'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_023" level="1">
+    <prompt lang="he">מהו השורש של המילה 'מגדל'?</prompt>
+    <answer correct="true">ג-ד-ל</answer>
+    <answer correct="false">מ-ג-ד</answer>
+    <answer correct="false">ג-ד-ד</answer>
+    <answer correct="false">מ-ד-ל</answer>
+    <explanation lang="he">מגדל הוא מבנה גבוה וגדול. המ' שייכת למשקל מִקְטָל, והשורש הוא ג-ד-ל.</explanation>
+  </question>
+  <question id="bagrut_hebrew_024" level="1">
+    <prompt lang="he">מהו השורש של המילה 'משחק'?</prompt>
+    <answer correct="true">ש-ח-ק</answer>
+    <answer correct="false">מ-ש-ח</answer>
+    <answer correct="false">ש-ח-ה</answer>
+    <answer correct="false">מ-ח-ק</answer>
+    <explanation lang="he">המ' בתחילת המילה היא חלק מהמשקל; השורש הוא ש-ח-ק, כמו בשחקן ובשיחק.</explanation>
+  </question>
+  <question id="bagrut_hebrew_025" level="1">
+    <prompt lang="he">מהו השורש של המילה 'מסעדה'?</prompt>
+    <answer correct="false">מ-ס-ע</answer>
+    <answer correct="true">ס-ע-ד</answer>
+    <answer correct="false">ס-ע-ה</answer>
+    <answer correct="false">ע-ד-ה</answer>
+    <explanation lang="he">מסעדה היא מקום שבו סועדים (אוכלים ארוחה). השורש ס-ע-ד, והמשקל מִקְטָלָה מציין מקום.</explanation>
+  </question>
+  <question id="bagrut_hebrew_026" level="1">
+    <prompt lang="he">מהי צורת הרבים של 'שולחן'?</prompt>
+    <answer correct="false">שולחנים</answer>
+    <answer correct="true">שולחנות</answer>
+    <answer correct="false">שולחניות</answer>
+    <answer correct="false">שולחות</answer>
+    <explanation lang="he">הרבים של שולחן הוא 'שולחנות', אף שזה שם זכר. כך גם חלון – חלונות.</explanation>
+  </question>
+  <question id="bagrut_hebrew_027" level="1">
+    <prompt lang="he">איזו מילה היא בצורת רבים?</prompt>
+    <answer correct="true">ספרים</answer>
+    <answer correct="false">ספר</answer>
+    <answer correct="false">ספרייה</answer>
+    <answer correct="false">סופרת</answer>
+    <explanation lang="he">'ספרים' מסתיימת בסופית הרבים ־ים. השאר ביחיד: ספר, ספרייה, סופרת.</explanation>
+  </question>
+  <question id="bagrut_hebrew_028" level="1">
+    <prompt lang="he">איזו מילה היא מילת שלילה?</prompt>
+    <answer correct="false">כן</answer>
+    <answer correct="false">גם</answer>
+    <answer correct="false">רק</answer>
+    <answer correct="true">לא</answer>
+    <explanation lang="he">'לא' שוללת את הנאמר: 'הוא לא בא'. מילות שלילה נוספות: אין, אל.</explanation>
+  </question>
+  <question id="bagrut_hebrew_029" level="1">
+    <prompt lang="he">איזו מילה היא שם מספר?</prompt>
+    <answer correct="false">שבוע</answer>
+    <answer correct="false">שבת</answer>
+    <answer correct="false">שבט</answer>
+    <answer correct="true">שבע</answer>
+    <explanation lang="he">'שבע' היא שם מספר (7). שבוע, שבת ושבט הם שמות עצם, אף שהם דומים בכתיבתם.</explanation>
+  </question>
+  <question id="bagrut_hebrew_030" level="1">
+    <prompt lang="he">איזו מילת קישור מבטאת ניגוד?</prompt>
+    <answer correct="false">ולכן</answer>
+    <answer correct="false">כי</answer>
+    <answer correct="true">אבל</answer>
+    <answer correct="false">כמו</answer>
+    <explanation lang="he">'אבל' מציגה ניגוד: 'רציתי לבוא, אבל לא היה לי זמן'. לכן – תוצאה, כי – סיבה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_031" level="1">
+    <prompt lang="he">איזו מילה היא מילת שאלה?</prompt>
+    <answer correct="false">אחרי</answer>
+    <answer correct="false">בגלל</answer>
+    <answer correct="false">כאשר</answer>
+    <answer correct="true">מתי</answer>
+    <explanation lang="he">'מתי' שואלת על זמן: 'מתי תבואו?'. 'כאשר' מציינת זמן אך אינה מילת שאלה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_032" level="1">
+    <prompt lang="he">מהו ההפך של המילה 'התחלה'?</prompt>
+    <answer correct="false">פתיחה</answer>
+    <answer correct="false">ראשית</answer>
+    <answer correct="true">סוף</answer>
+    <answer correct="false">מקור</answer>
+    <explanation lang="he">ההפך של 'התחלה' הוא 'סוף'. פתיחה וראשית הן מילים נרדפות להתחלה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_033" level="1">
+    <prompt lang="he">לאיזו מילה יש אותו שורש כמו לפועל 'כתב'?</prompt>
+    <answer correct="true">כתובת</answer>
+    <answer correct="false">כותרת</answer>
+    <answer correct="false">כתף</answer>
+    <answer correct="false">כתום</answer>
+    <explanation lang="he">'כתובת' בנויה מהשורש כ-ת-ב. כותרת – כ-ת-ר, כתף – כ-ת-ף, כתום – כ-ת-ם.</explanation>
+  </question>
+  <question id="bagrut_hebrew_034" level="1">
+    <prompt lang="he">לאיזו מילה יש אותו שורש כמו לפועל 'למד'?</prompt>
+    <answer correct="false">תמיד</answer>
+    <answer correct="false">מדליה</answer>
+    <answer correct="false">מלון</answer>
+    <answer correct="true">תלמיד</answer>
+    <explanation lang="he">תלמיד הוא מי שלומד: השורש ל-מ-ד, והת' שייכת למשקל. 'תמיד' רק נראית דומה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_035" level="1">
+    <prompt lang="he">איזה פועל הוא בזמן הווה?</prompt>
+    <answer correct="false">כתבה</answer>
+    <answer correct="true">כותבת</answer>
+    <answer correct="false">תכתוב</answer>
+    <answer correct="false">כתיבה</answer>
+    <explanation lang="he">'כותבת' היא הווה, נקבה יחידה. כתבה – עבר, תכתוב – עתיד, כתיבה – שם פעולה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_036" level="1">
+    <prompt lang="he">איזה סימן פיסוק מתאים בסוף הפקודה 'שבו בשקט'?</prompt>
+    <answer correct="true">סימן קריאה</answer>
+    <answer correct="false">סימן שאלה</answer>
+    <answer correct="false">נקודתיים</answer>
+    <answer correct="false">פסיק</answer>
+    <explanation lang="he">בסוף ציווי, קריאה או רגש חזק שמים סימן קריאה: 'שבו בשקט!'</explanation>
+  </question>
+  <question id="bagrut_hebrew_037" level="1">
+    <prompt lang="he">לאיזו אות יש צורה סופית?</prompt>
+    <answer correct="false">ל</answer>
+    <answer correct="false">ב</answer>
+    <answer correct="false">ש</answer>
+    <answer correct="true">מ</answer>
+    <explanation lang="he">לחמש אותיות יש צורה סופית: כ-ך, מ-ם, נ-ן, פ-ף, צ-ץ. בסוף מילה כותבים ם במקום מ.</explanation>
+  </question>
+  <question id="bagrut_hebrew_038" level="1">
+    <prompt lang="he">איזו מילה פירושה כמו 'למה'?</prompt>
+    <answer correct="true">מדוע</answer>
+    <answer correct="false">כיצד</answer>
+    <answer correct="false">היכן</answer>
+    <answer correct="false">מתי</answer>
+    <explanation lang="he">'מדוע' היא מילה נרדפת ל'למה', במשלב מעט גבוה יותר. כיצד = איך, היכן = איפה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_039" level="1">
+    <prompt lang="he">איזו מילת קישור מבטאת סיבה?</prompt>
+    <answer correct="false">אבל</answer>
+    <answer correct="false">או</answer>
+    <answer correct="true">כי</answer>
+    <answer correct="false">גם</answer>
+    <explanation lang="he">'כי' פותחת סיבה: 'נשארנו בבית כי ירד גשם'. אבל – ניגוד, או – ברירה, גם – הוספה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_040" level="1">
+    <prompt lang="he">באיזה גוף הפועל 'הלכתי'?</prompt>
+    <answer correct="false">גוף שני יחיד</answer>
+    <answer correct="true">גוף ראשון יחיד</answer>
+    <answer correct="false">גוף שלישי יחיד</answer>
+    <answer correct="false">גוף ראשון רבים</answer>
+    <explanation lang="he">הסופית ־תי מציינת גוף ראשון יחיד בעבר: אני הלכתי.</explanation>
+  </question>
+  <question id="bagrut_hebrew_041" level="2">
+    <prompt lang="he">איזה שם עצם הוא ממין נקבה, אף שאינו מסתיים ב־ה או ב־ת?</prompt>
+    <answer correct="false">קיר</answer>
+    <answer correct="false">שער</answer>
+    <answer correct="false">חלון</answer>
+    <answer correct="true">עיר</answer>
+    <explanation lang="he">אומרים 'עיר גדולה' – עיר היא שם נקבה. קיר, שער וחלון הם שמות זכר.</explanation>
+  </question>
+  <question id="bagrut_hebrew_042" level="2">
+    <prompt lang="he">מהי צורת הרבים של 'לילה'?</prompt>
+    <answer correct="false">לילים</answer>
+    <answer correct="false">ליליות</answer>
+    <answer correct="false">לילהים</answer>
+    <answer correct="true">לילות</answer>
+    <explanation lang="he">לילה הוא שם זכר ('לילה טוב'), והרבים שלו 'לילות', כמו 'לילות ארוכים'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_043" level="2">
+    <prompt lang="he">איזה צירוף תקין לציון 5 שקלים?</prompt>
+    <answer correct="false">חמש שקלים</answer>
+    <answer correct="false">חמשת שקלים</answer>
+    <answer correct="true">חמישה שקלים</answer>
+    <answer correct="false">חמישה שקלות</answer>
+    <explanation lang="he">שקל הוא שם זכר, ועם שם זכר המספר מסתיים ב־ה: חמישה שקלים, שלושה ספרים.</explanation>
+  </question>
+  <question id="bagrut_hebrew_044" level="2">
+    <prompt lang="he">איזה צירוף תקין לציון משך של 3 שעות?</prompt>
+    <answer correct="true">שלוש שעות</answer>
+    <answer correct="false">שלושה שעות</answer>
+    <answer correct="false">שלושת שעות</answer>
+    <answer correct="false">שלוש שעה</answer>
+    <explanation lang="he">שעה היא שם נקבה, ועם שם נקבה המספר בא בלי ה': שלוש שעות, חמש דקות.</explanation>
+  </question>
+  <question id="bagrut_hebrew_045" level="2">
+    <prompt lang="he">איזה צירוף תקין לציון 2 בנות?</prompt>
+    <answer correct="false">שני בנות</answer>
+    <answer correct="false">שתיים בנות</answer>
+    <answer correct="true">שתי בנות</answer>
+    <answer correct="false">שניים בנות</answer>
+    <explanation lang="he">לפני שם נקבה אומרים 'שתי': שתי בנות. 'שתיים' באה בספירה או כשהמספר עומד לבדו.</explanation>
+  </question>
+  <question id="bagrut_hebrew_046" level="2">
+    <prompt lang="he">מהו שם הפועל של 'נתן'?</prompt>
+    <answer correct="false">לנתון</answer>
+    <answer correct="false">לנתת</answer>
+    <answer correct="true">לתת</answer>
+    <answer correct="false">לתנות</answer>
+    <explanation lang="he">בשורש נ-ת-ן הנו"ן הראשונה נופלת בשם הפועל, והוא 'לתת'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_047" level="2">
+    <prompt lang="he">מהו שם הפועל של 'ישב'?</prompt>
+    <answer correct="false">לישוב</answer>
+    <answer correct="true">לשבת</answer>
+    <answer correct="false">לישב</answer>
+    <answer correct="false">לשוב</answer>
+    <explanation lang="he">בגזרת פ"י הי' נופלת בשם הפועל: לשבת, כמו לרדת ולדעת. 'לשוב' הוא מהשורש ש-ו-ב.</explanation>
+  </question>
+  <question id="bagrut_hebrew_048" level="2">
+    <prompt lang="he">איזה פועל הוא בבניין פיעל?</prompt>
+    <answer correct="false">הלך</answer>
+    <answer correct="true">דיבר</answer>
+    <answer correct="false">נכנס</answer>
+    <answer correct="false">התלבש</answer>
+    <explanation lang="he">'דיבר' הוא פיעל, כמו סיפר ושילם. הלך – פעל, נכנס – נפעל, התלבש – התפעל.</explanation>
+  </question>
+  <question id="bagrut_hebrew_049" level="2">
+    <prompt lang="he">באיזה בניין הפועל 'התלבש'?</prompt>
+    <answer correct="false">פיעל</answer>
+    <answer correct="false">הפעיל</answer>
+    <answer correct="true">התפעל</answer>
+    <answer correct="false">נפעל</answer>
+    <explanation lang="he">התחילית הת־ מאפיינת את בניין התפעל: התלבש, התרחץ, התכתב.</explanation>
+  </question>
+  <question id="bagrut_hebrew_050" level="2">
+    <prompt lang="he">באיזה בניין הפועל 'נכנס'?</prompt>
+    <answer correct="false">פעל</answer>
+    <answer correct="true">נפעל</answer>
+    <answer correct="false">פיעל</answer>
+    <answer correct="false">התפעל</answer>
+    <explanation lang="he">בזמן עבר בניין נפעל פותח באות נ': נכנס, נשאר, נפגש.</explanation>
+  </question>
+  <question id="bagrut_hebrew_051" level="2">
+    <prompt lang="he">באיזה בניין הפועל 'הסביר'?</prompt>
+    <answer correct="false">פעל</answer>
+    <answer correct="false">פיעל</answer>
+    <answer correct="false">הופעל</answer>
+    <answer correct="true">הפעיל</answer>
+    <explanation lang="he">הפעיל פותח בעבר ב־ה ויש בו י' לפני האות האחרונה של השורש: הסביר, הדליק, הזמין.</explanation>
+  </question>
+  <question id="bagrut_hebrew_052" level="2">
+    <prompt lang="he">איזה סימן פיסוק בא לפני פירוט של רשימה?</prompt>
+    <answer correct="false">פסיק</answer>
+    <answer correct="true">נקודתיים</answer>
+    <answer correct="false">נקודה</answer>
+    <answer correct="false">מירכאות</answer>
+    <explanation lang="he">נקודתיים באות לפני פירוט, ציטוט או הסבר: 'קנינו שלושה דברים: לחם, חלב וגבינה'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_053" level="2">
+    <prompt lang="he">איזה סימן מופיע בראשי תיבות כמו צה"ל?</prompt>
+    <answer correct="false">גרש</answer>
+    <answer correct="false">מקף</answer>
+    <answer correct="true">גרשיים</answer>
+    <answer correct="false">נקודה</answer>
+    <explanation lang="he">בראשי תיבות שמים גרשיים לפני האות האחרונה: צה"ל, ארה"ב, דו"ח.</explanation>
+  </question>
+  <question id="bagrut_hebrew_054" level="2">
+    <prompt lang="he">מה פירוש ראשי התיבות עו"ד?</prompt>
+    <answer correct="true">עורך דין</answer>
+    <answer correct="false">עובד דואר</answer>
+    <answer correct="false">עוזר דיקן</answer>
+    <answer correct="false">עורך דברים</answer>
+    <explanation lang="he">עו"ד הם ראשי התיבות של 'עורך דין', כמו ב'עו"ד כהן'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_055" level="2">
+    <prompt lang="he">איזה משפט בזמן עתיד תקין?</prompt>
+    <answer correct="false">מחר אני ילך</answer>
+    <answer correct="true">מחר אני אלך</answer>
+    <answer correct="false">מחר אני תלך</answer>
+    <answer correct="false">מחר אני נלך</answer>
+    <explanation lang="he">בעתיד, גוף ראשון יחיד פותח באות א': אני אלך, אני אכתוב. 'אני ילך' היא שגיאה נפוצה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_056" level="2">
+    <prompt lang="he">איזו מילת שאלה מתאימה לשאלה על כיוון: '___ אתם נוסעים בחופש?'</prompt>
+    <answer correct="false">איפה</answer>
+    <answer correct="false">מתי</answer>
+    <answer correct="true">לאן</answer>
+    <answer correct="false">כמה</answer>
+    <explanation lang="he">'לאן' שואלת על כיוון התנועה; 'איפה' שואלת על מקום: 'איפה אתם גרים?'</explanation>
+  </question>
+  <question id="bagrut_hebrew_057" level="2">
+    <prompt lang="he">באיזה משפט חסרה המילה 'את'?</prompt>
+    <answer correct="false">קראתי ספר</answer>
+    <answer correct="false">קראתי עיתון</answer>
+    <answer correct="true">קראתי הסיפור</answer>
+    <answer correct="false">קראתי ספרים</answer>
+    <explanation lang="he">לפני מושא ישיר מיודע באה המילה 'את': 'קראתי את הסיפור'. לפני מושא לא מיודע – בלי 'את'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_058" level="2">
+    <prompt lang="he">מהו ההפך של 'קמצן'?</prompt>
+    <answer correct="true">נדיב</answer>
+    <answer correct="false">עשיר</answer>
+    <answer correct="false">חסכן</answer>
+    <answer correct="false">עני</answer>
+    <explanation lang="he">קמצן נמנע מלתת; נדיב נותן ברצון ובשפע. 'חסכן' דווקא קרוב במשמעותו לקמצן.</explanation>
+  </question>
+  <question id="bagrut_hebrew_059" level="2">
+    <prompt lang="he">איזו מילה קרובה במשמעותה ל'מהיר'?</prompt>
+    <answer correct="false">איטי</answer>
+    <answer correct="false">כבד</answer>
+    <answer correct="false">עייף</answer>
+    <answer correct="true">זריז</answer>
+    <explanation lang="he">'זריז' פירושו מהיר ונמרץ בתנועה או בפעולה. 'איטי' הוא ההפך.</explanation>
+  </question>
+  <question id="bagrut_hebrew_060" level="2">
+    <prompt lang="he">איזה יחס מבטאת המילה 'לכן'?</prompt>
+    <answer correct="false">סיבה</answer>
+    <answer correct="false">זמן</answer>
+    <answer correct="true">תוצאה</answer>
+    <answer correct="false">תנאי</answer>
+    <explanation lang="he">'לכן' פותחת תוצאה של מה שנאמר לפניה: 'ירד גשם, לכן נשארנו בבית'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_061" level="2">
+    <prompt lang="he">מה התפקיד של 'בחצר' במשפט 'הילדים שיחקו בחצר'?</prompt>
+    <answer correct="false">נושא</answer>
+    <answer correct="false">נשוא</answer>
+    <answer correct="true">תיאור מקום</answer>
+    <answer correct="false">מושא</answer>
+    <explanation lang="he">'בחצר' עונה על השאלה 'איפה?', ולכן הוא תיאור מקום.</explanation>
+  </question>
+  <question id="bagrut_hebrew_062" level="2">
+    <prompt lang="he">מה התפקיד של 'ספר' במשפט 'דנה קנתה ספר'?</prompt>
+    <answer correct="false">נושא</answer>
+    <answer correct="false">נשוא</answer>
+    <answer correct="false">לוואי</answer>
+    <answer correct="true">מושא ישיר</answer>
+    <explanation lang="he">'ספר' משלים את הפועל 'קנתה' בלי מילת יחס, ולכן הוא מושא ישיר.</explanation>
+  </question>
+  <question id="bagrut_hebrew_063" level="2">
+    <prompt lang="he">מה התפקיד של 'החדש' במשפט 'הספר החדש מונח על השולחן'?</prompt>
+    <answer correct="false">נושא</answer>
+    <answer correct="false">נשוא</answer>
+    <answer correct="false">מושא</answer>
+    <answer correct="true">לוואי</answer>
+    <explanation lang="he">'החדש' מתאר את שם העצם 'הספר' ומתאים לו במין, במספר ובידוע – זה לוואי.</explanation>
+  </question>
+  <question id="bagrut_hebrew_064" level="2">
+    <prompt lang="he">איזו מילה היא בצורת זוגי?</prompt>
+    <answer correct="false">שבועות</answer>
+    <answer correct="false">שבועי</answer>
+    <answer correct="true">שבועיים</answer>
+    <answer correct="false">שבוע</answer>
+    <explanation lang="he">הסופית ־יים מציינת זוגי: שבועיים = שני שבועות. כך גם יומיים ושעתיים.</explanation>
+  </question>
+  <question id="bagrut_hebrew_065" level="2">
+    <prompt lang="he">מהי צורת הרבים של 'אחות'?</prompt>
+    <answer correct="true">אחיות</answer>
+    <answer correct="false">אחותות</answer>
+    <answer correct="false">אחותים</answer>
+    <answer correct="false">אחויות</answer>
+    <explanation lang="he">הרבים של 'אחות' הוא 'אחיות' – צורה חריגה, כמו 'אחים' לאח.</explanation>
+  </question>
+  <question id="bagrut_hebrew_066" level="2">
+    <prompt lang="he">באיזו מילה השורש הוא ר-כ-ב?</prompt>
+    <answer correct="false">מרכז</answer>
+    <answer correct="false">רכוש</answer>
+    <answer correct="false">כרוב</answer>
+    <answer correct="true">מרכבה</answer>
+    <explanation lang="he">מרכבה היא כלי רכב: השורש ר-כ-ב. מרכז – ר-כ-ז, רכוש – ר-כ-ש, כרוב – כ-ר-ב.</explanation>
+  </question>
+  <question id="bagrut_hebrew_067" level="2">
+    <prompt lang="he">מהו השורש של המילה 'הלבשה'?</prompt>
+    <answer correct="false">ה-ל-ב</answer>
+    <answer correct="false">ל-ב-ה</answer>
+    <answer correct="false">ב-ש-ה</answer>
+    <answer correct="true">ל-ב-ש</answer>
+    <explanation lang="he">הלבשה היא שם הפעולה של 'הלביש' (משקל הַקְטָלָה); השורש הוא ל-ב-ש.</explanation>
+  </question>
+  <question id="bagrut_hebrew_068" level="2">
+    <prompt lang="he">איך אומרים 'הספר שלי' במילה אחת?</prompt>
+    <answer correct="false">ספרו</answer>
+    <answer correct="true">ספרי</answer>
+    <answer correct="false">ספרים</answer>
+    <answer correct="false">ספרנו</answer>
+    <explanation lang="he">כינוי הקניין ־י מצטרף לשם: ספרי = הספר שלי. ספרו = שלו, ספרנו = שלנו.</explanation>
+  </question>
+  <question id="bagrut_hebrew_069" level="2">
+    <prompt lang="he">מהי הצורה של מילת המושא 'את' עם 'הם'?</prompt>
+    <answer correct="false">אתם</answer>
+    <answer correct="true">אותם</answer>
+    <answer correct="false">איתם</answer>
+    <answer correct="false">אותן</answer>
+    <explanation lang="he">'את' + הם = 'אותם': 'פגשנו אותם'. 'איתם' = עם הם, ו'אותן' היא צורת הנקבה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_070" level="2">
+    <prompt lang="he">מהי הצורה של 'עם' + 'אנחנו'?</prompt>
+    <answer correct="true">איתנו</answer>
+    <answer correct="false">אותנו</answer>
+    <answer correct="false">אלינו</answer>
+    <answer correct="false">עלינו</answer>
+    <explanation lang="he">'עם' + אנחנו = 'איתנו' (או 'עימנו'): 'בואו איתנו'. 'אותנו' = את + אנחנו.</explanation>
+  </question>
+  <question id="bagrut_hebrew_071" level="2">
+    <prompt lang="he">מה מציינת הסופית ־אי במילים 'עיתונאי' ו'חשמלאי'?</prompt>
+    <answer correct="false">הקטנה</answer>
+    <answer correct="false">מקום</answer>
+    <answer correct="true">בעל מקצוע</answer>
+    <answer correct="false">ריבוי</answer>
+    <explanation lang="he">הסופית ־אי מצטרפת לבסיס ויוצרת בעל מקצוע: עיתון ← עיתונאי, חשמל ← חשמלאי.</explanation>
+  </question>
+  <question id="bagrut_hebrew_072" level="2">
+    <prompt lang="he">השלימו: 'בחדר יש חלונות ___'.</prompt>
+    <answer correct="false">גדולות</answer>
+    <answer correct="true">גדולים</answer>
+    <answer correct="false">גדולה</answer>
+    <answer correct="false">גדול</answer>
+    <explanation lang="he">חלון הוא שם זכר, ולכן התואר בא בזכר רבים: 'חלונות גדולים', אף שהסופית היא ־ות.</explanation>
+  </question>
+  <question id="bagrut_hebrew_073" level="2">
+    <prompt lang="he">איזו מילה שייכת למשלב הגבוה?</prompt>
+    <answer correct="false">אז</answer>
+    <answer correct="true">לפיכך</answer>
+    <answer correct="false">יאללה</answer>
+    <answer correct="false">סבבה</answer>
+    <explanation lang="he">'לפיכך' (=לכן) שייכת ללשון הכתובה והרשמית. 'יאללה' ו'סבבה' הן סלנג, ו'אז' – לשון דיבור.</explanation>
+  </question>
+  <question id="bagrut_hebrew_074" level="2">
+    <prompt lang="he">מהי צורת הרבים של 'בית ספר'?</prompt>
+    <answer correct="true">בתי ספר</answer>
+    <answer correct="false">בתי ספרים</answer>
+    <answer correct="false">בית ספרים</answer>
+    <answer correct="false">ביתי ספר</answer>
+    <explanation lang="he">בצירוף סמיכות רק הנסמך (המילה הראשונה) משתנה לרבים: בית ספר ← בתי ספר.</explanation>
+  </question>
+  <question id="bagrut_hebrew_075" level="2">
+    <prompt lang="he">איך מיידעים את הצירוף 'בית ספר'?</prompt>
+    <answer correct="false">הבית ספר</answer>
+    <answer correct="false">הבית הספר</answer>
+    <answer correct="false">בית ספרה</answer>
+    <answer correct="true">בית הספר</answer>
+    <explanation lang="he">בסמיכות ה' הידיעה באה לפני הסומך (המילה השנייה): בית הספר, כמו חדר האוכל.</explanation>
+  </question>
+  <question id="bagrut_hebrew_076" level="2">
+    <prompt lang="he">מה התפקיד של 'אתמול' במשפט 'אתמול הלכנו לים'?</prompt>
+    <answer correct="false">תיאור מקום</answer>
+    <answer correct="false">נושא</answer>
+    <answer correct="true">תיאור זמן</answer>
+    <answer correct="false">מושא</answer>
+    <explanation lang="he">'אתמול' עונה על השאלה 'מתי?', ולכן הוא תיאור זמן. 'לים' הוא תיאור מקום.</explanation>
+  </question>
+  <question id="bagrut_hebrew_077" level="2">
+    <prompt lang="he">באיזה משפט מילת היחס אחרי 'עזר' נכונה?</prompt>
+    <answer correct="false">הוא עזר אותי</answer>
+    <answer correct="false">הוא עזר עליי</answer>
+    <answer correct="true">הוא עזר לי</answer>
+    <answer correct="false">הוא עזר בי</answer>
+    <explanation lang="he">הפועל 'עזר' בא עם מילת היחס ל־: 'עזר לי', 'עזרנו לשכנים'. 'עזר אותי' שגוי.</explanation>
+  </question>
+  <question id="bagrut_hebrew_078" level="2">
+    <prompt lang="he">מה פירוש הביטוי 'ההחלטה התקבלה פה אחד'?</prompt>
+    <answer correct="true">כל המצביעים הסכימו</answer>
+    <answer correct="false">הוכרזה בקול רם</answer>
+    <answer correct="false">איש לא דיבר עליה</answer>
+    <answer correct="false">רוב קטן תמך בה</answer>
+    <explanation lang="he">'פה אחד' פירושו שכל המצביעים הסכימו, בלי מתנגדים.</explanation>
+  </question>
+  <question id="bagrut_hebrew_079" level="2">
+    <prompt lang="he">'בניגוד לציפיות, הקבוצה ניצחה.' למה ציפו?</prompt>
+    <answer correct="false">שהקבוצה תנצח בקלות</answer>
+    <answer correct="false">שהמשחק יבוטל</answer>
+    <answer correct="false">שהקבוצה תנצח בקושי</answer>
+    <answer correct="true">שהקבוצה תפסיד במשחק</answer>
+    <explanation lang="he">'בניגוד לציפיות' פירושו שקרה ההפך ממה שציפו. הקבוצה ניצחה, ולכן ציפו שתפסיד.</explanation>
+  </question>
+  <question id="bagrut_hebrew_080" level="2">
+    <prompt lang="he">השלימו: 'אנחנו גרים בקומה ___'.</prompt>
+    <answer correct="false">השלוש</answer>
+    <answer correct="true">השלישית</answer>
+    <answer correct="false">השלישי</answer>
+    <answer correct="false">השלושה</answer>
+    <explanation lang="he">קומה היא שם נקבה, ולכן המספר הסודר בא בנקבה: 'הקומה השלישית'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_081" level="3">
+    <prompt lang="he">מהו השורש של המילה 'הודעה'?</prompt>
+    <answer correct="false">ה-ו-ד</answer>
+    <answer correct="false">ו-ד-ע</answer>
+    <answer correct="true">י-ד-ע</answer>
+    <answer correct="false">ד-ע-ה</answer>
+    <explanation lang="he">הודעה היא שם הפעולה של 'הודיע' (הפעיל). בגזרת פ"י הי' הופכת ל־ו: השורש י-ד-ע, כמו ב'ידע'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_082" level="3">
+    <prompt lang="he">מהו השורש של המילה 'מקום'?</prompt>
+    <answer correct="false">מ-ק-ם</answer>
+    <answer correct="true">ק-ו-ם</answer>
+    <answer correct="false">ק-מ-ם</answer>
+    <answer correct="false">מ-ק-ו</answer>
+    <explanation lang="he">מקום נגזר מהשורש ק-ו-ם, כמו קם, הקים וקומה. המ' היא חלק מהמשקל.</explanation>
+  </question>
+  <question id="bagrut_hebrew_083" level="3">
+    <prompt lang="he">מהו השורש של המילה 'תשובה'?</prompt>
+    <answer correct="true">ש-ו-ב</answer>
+    <answer correct="false">ת-ש-ב</answer>
+    <answer correct="false">ש-ב-ה</answer>
+    <answer correct="false">י-ש-ב</answer>
+    <explanation lang="he">תשובה נגזרת מ'השיב' – השורש ש-ו-ב (גזרת ע"ו). הת' בראש המילה שייכת למשקל.</explanation>
+  </question>
+  <question id="bagrut_hebrew_084" level="3">
+    <prompt lang="he">מהו השורש של המילה 'מבנה'?</prompt>
+    <answer correct="true">ב-נ-ה</answer>
+    <answer correct="false">מ-ב-נ</answer>
+    <answer correct="false">ב-נ-ן</answer>
+    <answer correct="false">ב-י-ן</answer>
+    <explanation lang="he">מבנה הוא דבר שנבנה: השורש ב-נ-ה (גזרת ל"י), כמו בנה ובניין.</explanation>
+  </question>
+  <question id="bagrut_hebrew_085" level="3">
+    <prompt lang="he">מהו השורש של המילה 'מסע'?</prompt>
+    <answer correct="false">מ-ס-ע</answer>
+    <answer correct="false">ס-ו-ע</answer>
+    <answer correct="true">נ-ס-ע</answer>
+    <answer correct="false">ס-ע-ה</answer>
+    <explanation lang="he">מסע קשור ל'נסע'. הנ' של השורש נ-ס-ע נבלעת, ובמקומה יש דגש: מַסָּע.</explanation>
+  </question>
+  <question id="bagrut_hebrew_086" level="3">
+    <prompt lang="he">מהו השורש של הפועל 'תרגם'?</prompt>
+    <answer correct="true">ת-ר-ג-ם</answer>
+    <answer correct="false">ר-ג-ם</answer>
+    <answer correct="false">ת-ר-ג</answer>
+    <answer correct="false">ת-ג-ם</answer>
+    <explanation lang="he">'תרגם' בנוי משורש מרובע, בן ארבע אותיות: ת-ר-ג-ם, כמו בתרגום ובמתרגם.</explanation>
+  </question>
+  <question id="bagrut_hebrew_087" level="3">
+    <prompt lang="he">באיזה בניין הפועל 'הוסבר'?</prompt>
+    <answer correct="true">הופעל</answer>
+    <answer correct="false">הפעיל</answer>
+    <answer correct="false">פועל</answer>
+    <answer correct="false">נפעל</answer>
+    <explanation lang="he">'הוסבר' הוא הסביל של 'הסביר': בניין הופעל, שפותח בעבר ב־הו.</explanation>
+  </question>
+  <question id="bagrut_hebrew_088" level="3">
+    <prompt lang="he">איזה בניין הוא הסביל של בניין פיעל?</prompt>
+    <answer correct="false">נפעל</answer>
+    <answer correct="true">פועל</answer>
+    <answer correct="false">הופעל</answer>
+    <answer correct="false">התפעל</answer>
+    <explanation lang="he">פועל הוא הסביל של פיעל: סידר ← סודר, ביטל ← בוטל.</explanation>
+  </question>
+  <question id="bagrut_hebrew_089" level="3">
+    <prompt lang="he">מהי צורת הסביל של 'הזמין'?</prompt>
+    <answer correct="false">נזמן</answer>
+    <answer correct="true">הוזמן</answer>
+    <answer correct="false">זומן</answer>
+    <answer correct="false">התזמן</answer>
+    <explanation lang="he">הסביל של הפעיל הוא הופעל: הזמין ← הוזמן ('האורחים הוזמנו').</explanation>
+  </question>
+  <question id="bagrut_hebrew_090" level="3">
+    <prompt lang="he">לאיזה בניין אין שם פועל?</prompt>
+    <answer correct="false">פיעל</answer>
+    <answer correct="false">הפעיל</answer>
+    <answer correct="false">התפעל</answer>
+    <answer correct="true">פועל</answer>
+    <explanation lang="he">לבנייני הסביל פועל והופעל אין שם פועל. לפיעל יש (לסדר), וכך גם להפעיל (להסביר) ולהתפעל (להתלבש).</explanation>
+  </question>
+  <question id="bagrut_hebrew_091" level="3">
+    <prompt lang="he">מהו שם הפעולה של הפועל 'התרגש'?</prompt>
+    <answer correct="false">הרגשה</answer>
+    <answer correct="false">רגש</answer>
+    <answer correct="true">התרגשות</answer>
+    <answer correct="false">ריגוש</answer>
+    <explanation lang="he">שם הפעולה של התפעל בא במשקל הִתְקַטְּלוּת: התרגש ← התרגשות, התלבש ← התלבשות.</explanation>
+  </question>
+  <question id="bagrut_hebrew_092" level="3">
+    <prompt lang="he">איזה שם פעולה שייך לבניין פיעל?</prompt>
+    <answer correct="true">דיבור</answer>
+    <answer correct="false">כתיבה</answer>
+    <answer correct="false">הדלקה</answer>
+    <answer correct="false">התלבשות</answer>
+    <explanation lang="he">שם הפעולה של פיעל בא במשקל קִטּוּל: דיבור, סיפור. כתיבה – פעל, הדלקה – הפעיל.</explanation>
+  </question>
+  <question id="bagrut_hebrew_093" level="3">
+    <prompt lang="he">באיזה משקל באות המילים נַגָּר, טַבָּח וצַבָּע?</prompt>
+    <answer correct="true">קַטָּל</answer>
+    <answer correct="false">קָטִיל</answer>
+    <answer correct="false">מִקְטָל</answer>
+    <answer correct="false">קְטִילָה</answer>
+    <explanation lang="he">משקל קַטָּל מציין לרוב בעלי מקצוע: נגר, טבח, צבע, ספר.</explanation>
+  </question>
+  <question id="bagrut_hebrew_094" level="3">
+    <prompt lang="he">איזה משפט הוא 'דני ורותי הלכו הביתה'?</prompt>
+    <answer correct="false">משפט מאוחה</answer>
+    <answer correct="false">משפט מורכב</answer>
+    <answer correct="false">משפט חד־איברי</answer>
+    <answer correct="true">משפט פשוט</answer>
+    <explanation lang="he">יש בו נשוא אחד ונושא כולל (דני ורותי), ולכן זה משפט פשוט.</explanation>
+  </question>
+  <question id="bagrut_hebrew_095" level="3">
+    <prompt lang="he">איזה משפט הוא 'רציתי לצאת, אבל ירד גשם'?</prompt>
+    <answer correct="true">משפט מאוחה</answer>
+    <answer correct="false">משפט מורכב</answer>
+    <answer correct="false">משפט פשוט</answer>
+    <answer correct="false">משפט חד־איברי</answer>
+    <explanation lang="he">שני משפטים שווי מעמד מחוברים במילת הקישור 'אבל' – זה משפט מאוחה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_096" level="3">
+    <prompt lang="he">איזה משפט הוא 'דני אמר שרותי הלכה הביתה'?</prompt>
+    <answer correct="true">משפט מורכב</answer>
+    <answer correct="false">משפט מאוחה</answer>
+    <answer correct="false">משפט פשוט</answer>
+    <answer correct="false">משפט חד־איברי</answer>
+    <explanation lang="he">'שרותי הלכה הביתה' היא פסוקית (מושא) התלויה במשפט העיקרי – זה משפט מורכב.</explanation>
+  </question>
+  <question id="bagrut_hebrew_097" level="3">
+    <prompt lang="he">איזה יחס מבטא הצירוף 'אף על פי ש־'?</prompt>
+    <answer correct="false">סיבה</answer>
+    <answer correct="true">ויתור</answer>
+    <answer correct="false">תכלית</answer>
+    <answer correct="false">תוצאה</answer>
+    <explanation lang="he">'אף על פי ש־' מבטא ויתור: דבר קרה למרות מה שהיה עשוי למנוע אותו. 'יצאנו אף על פי שירד גשם'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_098" level="3">
+    <prompt lang="he">איזה יחס מבטא הצירוף 'כדי ש־'?</prompt>
+    <answer correct="true">תכלית</answer>
+    <answer correct="false">סיבה</answer>
+    <answer correct="false">זמן</answer>
+    <answer correct="false">תנאי</answer>
+    <explanation lang="he">'כדי ש־' מציג מטרה (תכלית): 'דיברנו בשקט כדי שהתינוק יישן'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_099" level="3">
+    <prompt lang="he">איזה יחס מבטאת המילה 'ואילו' במשפט 'דני אוהב ים, ואילו רותי אוהבת הרים'?</prompt>
+    <answer correct="false">סיבה</answer>
+    <answer correct="false">תנאי</answer>
+    <answer correct="false">זמן</answer>
+    <answer correct="true">ניגוד</answer>
+    <explanation lang="he">'ואילו' מעמידה שני דברים זה מול זה – יחס של ניגוד, כמו 'לעומת זאת'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_100" level="3">
+    <prompt lang="he">מה מציינת המילה 'כלומר'?</prompt>
+    <answer correct="false">ניגוד</answer>
+    <answer correct="true">הסבר</answer>
+    <answer correct="false">תוצאה</answer>
+    <answer correct="false">דוגמה</answer>
+    <explanation lang="he">'כלומר' פותחת הסבר או ניסוח אחר של מה שנאמר: 'הוא אחיין שלי, כלומר בן של אחי'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_101" level="3">
+    <prompt lang="he">איזה משפט תקין מבחינת ההתאמה בין הנושא לנשוא?</prompt>
+    <answer correct="false">כל אחד מהם קיבלו פרס</answer>
+    <answer correct="true">כל אחד מהם קיבל פרס</answer>
+    <answer correct="false">כל אחד מהם קיבלה פרס</answer>
+    <answer correct="false">כל אחד מהם מקבלים פרס</answer>
+    <explanation lang="he">'כל אחד' הוא נושא ביחיד, ולכן הנשוא בא ביחיד: 'כל אחד מהם קיבל פרס'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_102" level="3">
+    <prompt lang="he">השלימו בצורה התקינה: '___ הילדים הגיעו בזמן'.</prompt>
+    <answer correct="false">שלוש</answer>
+    <answer correct="false">השלושה</answer>
+    <answer correct="false">שלושה</answer>
+    <answer correct="true">שלושת</answer>
+    <explanation lang="he">לפני שם זכר מיודע המספר בא בצורת נסמך: שלושת הילדים, חמשת הספרים.</explanation>
+  </question>
+  <question id="bagrut_hebrew_103" level="3">
+    <prompt lang="he">מהי צורת הנסמך של 'שנה' ביחיד, כמו ב'___ לימודים'?</prompt>
+    <answer correct="false">שנות</answer>
+    <answer correct="true">שנת</answer>
+    <answer correct="false">שנתי</answer>
+    <answer correct="false">שני</answer>
+    <explanation lang="he">שמות נקבה המסתיימים ב־ה מקבלים ־ת בנסמך: שנה ← שנת, מדינה ← מדינת.</explanation>
+  </question>
+  <question id="bagrut_hebrew_104" level="3">
+    <prompt lang="he">השלימו: 'עוגת השוקולד ___ נגמרה מהר'.</prompt>
+    <answer correct="false">הטעים</answer>
+    <answer correct="false">טעימה</answer>
+    <answer correct="true">הטעימה</answer>
+    <answer correct="false">טעים</answer>
+    <explanation lang="he">התואר מתאים לנסמך 'עוגה' (נקבה) ולא לשוקולד, ובא מיודע כמו הצירוף: 'הטעימה'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_105" level="3">
+    <prompt lang="he">איך אומרים 'הבית שלהם' במילה אחת?</prompt>
+    <answer correct="false">ביתן</answer>
+    <answer correct="false">בתיהם</answer>
+    <answer correct="false">ביתו</answer>
+    <answer correct="true">ביתם</answer>
+    <explanation lang="he">כינוי הקניין ־ם מציין 'שלהם': ביתם. ביתן = הבית שלהן, בתיהם = הבתים שלהם.</explanation>
+  </question>
+  <question id="bagrut_hebrew_106" level="3">
+    <prompt lang="he">מהי הצורה של 'אל' + 'היא'?</prompt>
+    <answer correct="true">אליה</answer>
+    <answer correct="false">אליו</answer>
+    <answer correct="false">אלה</answer>
+    <answer correct="false">אליהן</answer>
+    <explanation lang="he">'אל' + היא = 'אליה': 'פנינו אליה'. אליו = אל + הוא, ו'אלה' היא כינוי רמז.</explanation>
+  </question>
+  <question id="bagrut_hebrew_107" level="3">
+    <prompt lang="he">באיזה משפט הפסיקים במקומם?</prompt>
+    <answer correct="true">דני, השכן שלנו, נסע לים.</answer>
+    <answer correct="false">הילדים, שיחקו בחצר.</answer>
+    <answer correct="false">אני חושבת, שהוא צודק.</answer>
+    <answer correct="false">הוא קנה, תפוחים בשוק.</answer>
+    <explanation lang="he">צירוף שמוסיף מידע על השם (תמורה) מוקף בפסיקים. אין פסיק בין נושא לנשוא או לפני פסוקית מושא.</explanation>
+  </question>
+  <question id="bagrut_hebrew_108" level="3">
+    <prompt lang="he">איזה סימן מציין קיצור של מילה אחת, כמו פרופ' (פרופסור)?</prompt>
+    <answer correct="false">גרשיים</answer>
+    <answer correct="false">מקף</answer>
+    <answer correct="true">גרש</answer>
+    <answer correct="false">נקודה</answer>
+    <explanation lang="he">קיצור של מילה אחת מסומן בגרש: פרופ', גב', מס'. ראשי תיבות של כמה מילים – בגרשיים.</explanation>
+  </question>
+  <question id="bagrut_hebrew_109" level="3">
+    <prompt lang="he">איזה חלק דיבר הוא 'יפה' במשפט 'היא שרה יפה'?</prompt>
+    <answer correct="false">שם תואר</answer>
+    <answer correct="true">תואר הפועל</answer>
+    <answer correct="false">שם עצם</answer>
+    <answer correct="false">פועל</answer>
+    <explanation lang="he">כאן 'יפה' מתאר את הפעולה (איך היא שרה?) ולא שם עצם, ולכן הוא תואר הפועל.</explanation>
+  </question>
+  <question id="bagrut_hebrew_110" level="3">
+    <prompt lang="he">איזו מילה נוצרה בהלחם של שתי מילים?</prompt>
+    <answer correct="false">מכתב</answer>
+    <answer correct="false">עיתונאי</answer>
+    <answer correct="true">רמזור</answer>
+    <answer correct="false">דו"ח</answer>
+    <explanation lang="he">רמזור = רמז + אור. מכתב נוצר משורש ומשקל, עיתונאי מבסיס וסופית, ודו"ח מראשי תיבות.</explanation>
+  </question>
+  <question id="bagrut_hebrew_111" level="3">
+    <prompt lang="he">מה התפקיד של 'נחמדה' במשפט 'המורה נחמדה'?</prompt>
+    <answer correct="false">נשוא פועלי</answer>
+    <answer correct="true">נשוא שמני</answer>
+    <answer correct="false">לוואי</answer>
+    <answer correct="false">תיאור אופן</answer>
+    <explanation lang="he">'נחמדה' אומרת משהו על הנושא בלי פועל – נשוא שמני. ב'המורה הנחמדה' (מיודע) היא הייתה לוואי.</explanation>
+  </question>
+  <question id="bagrut_hebrew_112" level="3">
+    <prompt lang="he">מה התפקיד של 'הוא' במשפט 'הים הוא כחול'?</prompt>
+    <answer correct="false">נושא</answer>
+    <answer correct="false">לוואי</answer>
+    <answer correct="true">אוגד</answer>
+    <answer correct="false">מושא</answer>
+    <explanation lang="he">'הוא' מקשר בין הנושא (הים) לבין הנשוא השמני (כחול) – זהו אוגד.</explanation>
+  </question>
+  <question id="bagrut_hebrew_113" level="3">
+    <prompt lang="he">מה התפקיד של 'לדני' במשפט 'נתתי ספר לדני'?</prompt>
+    <answer correct="true">מושא עקיף</answer>
+    <answer correct="false">מושא ישיר</answer>
+    <answer correct="false">נושא</answer>
+    <answer correct="false">תיאור מקום</answer>
+    <explanation lang="he">'לדני' משלים את הפועל 'נתתי' בעזרת מילת היחס ל־, ולכן הוא מושא עקיף.</explanation>
+  </question>
+  <question id="bagrut_hebrew_114" level="3">
+    <prompt lang="he">מה התפקיד של 'בגלל הגשם' במשפט 'הוא נשאר בבית בגלל הגשם'?</prompt>
+    <answer correct="false">תיאור זמן</answer>
+    <answer correct="true">תיאור סיבה</answer>
+    <answer correct="false">תיאור מקום</answer>
+    <answer correct="false">תיאור תכלית</answer>
+    <explanation lang="he">'בגלל הגשם' עונה על השאלה 'מדוע?' – תיאור סיבה. 'בבית' הוא תיאור מקום.</explanation>
+  </question>
+  <question id="bagrut_hebrew_115" level="3">
+    <prompt lang="he">לאיזו גזרה שייך הפועל 'נפל' (יפול, הפיל)?</prompt>
+    <answer correct="false">גזרת השלמים</answer>
+    <answer correct="true">גזרת פ"נ</answer>
+    <answer correct="false">גזרת ל"י</answer>
+    <answer correct="false">גזרת ע"ו</answer>
+    <explanation lang="he">בגזרת פ"נ האות הראשונה בשורש היא נ', והיא נופלת בחלק מהצורות: יפול, הפיל.</explanation>
+  </question>
+  <question id="bagrut_hebrew_116" level="3">
+    <prompt lang="he">לאיזו גזרה שייך הפועל 'בנה'?</prompt>
+    <answer correct="false">גזרת פ"י</answer>
+    <answer correct="false">גזרת ע"ו</answer>
+    <answer correct="true">גזרת ל"י</answer>
+    <answer correct="false">גזרת הכפולים</answer>
+    <explanation lang="he">בגזרת ל"י (ל"ה) הה' שבסוף איננה עיצור: בנה, בניתי, בנייה. כך גם קנה, ראה ושתה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_117" level="3">
+    <prompt lang="he">איזו מילה במשלב גבוה פירושה 'עדיין לא'?</prompt>
+    <answer correct="true">טרם</answer>
+    <answer correct="false">אפוא</answer>
+    <answer correct="false">שמא</answer>
+    <answer correct="false">אכן</answer>
+    <explanation lang="he">'טרם' פירושה עדיין לא: 'הוא טרם הגיע' = הוא עדיין לא הגיע. שמא = אולי, אכן = באמת.</explanation>
+  </question>
+  <question id="bagrut_hebrew_118" level="3">
+    <prompt lang="he">'הוא לא נח עד שסיים את העבודה.' מה נכון?</prompt>
+    <answer correct="false">הוא נח לפני שסיים</answer>
+    <answer correct="false">הוא לא נח כלל</answer>
+    <answer correct="true">הוא נח רק אחרי שסיים</answer>
+    <answer correct="false">הוא נח באמצע העבודה</answer>
+    <explanation lang="he">'לא... עד ש־' פירושו שהדבר קרה רק לאחר מכן: הוא נח רק כשסיים.</explanation>
+  </question>
+  <question id="bagrut_hebrew_119" level="3">
+    <prompt lang="he">'רק מי שנרשם מראש יוכל להשתתף.' מה נובע מכך?</prompt>
+    <answer correct="false">כל אחד יוכל להשתתף</answer>
+    <answer correct="false">הנרשמים חייבים לבוא</answer>
+    <answer correct="false">ההרשמה אינה חובה</answer>
+    <answer correct="true">מי שלא נרשם לא ישתתף</answer>
+    <explanation lang="he">'רק' קובעת תנאי הכרחי: בלי הרשמה אין השתתפות. אין מכאן שכל הנרשמים חייבים להשתתף.</explanation>
+  </question>
+  <question id="bagrut_hebrew_120" level="3">
+    <prompt lang="he">מה פירוש הביטוי 'סיפר על כך על קצה המזלג'?</prompt>
+    <answer correct="true">סיפר בקצרה ובתמצית</answer>
+    <answer correct="false">סיפר בפירוט רב</answer>
+    <answer correct="false">סיפר בחוסר רצון</answer>
+    <answer correct="false">סיפר בשמחה</answer>
+    <explanation lang="he">'על קצה המזלג' פירושו בקצרה ובתמצית, רק מעט מן העניין.</explanation>
+  </question>
+  <question id="bagrut_hebrew_121" level="4">
+    <prompt lang="he">מהו השורש של הפועל 'הביט'?</prompt>
+    <answer correct="false">ב-י-ט</answer>
+    <answer correct="true">נ-ב-ט</answer>
+    <answer correct="false">ה-ב-ט</answer>
+    <answer correct="false">ב-ט-ט</answer>
+    <explanation lang="he">'הביט' הוא הפעיל מגזרת פ"נ: הנ' נבלעה, כמו במילה מבט. השורש נ-ב-ט.</explanation>
+  </question>
+  <question id="bagrut_hebrew_122" level="4">
+    <prompt lang="he">מהו השורש של הפועל 'הוריד'?</prompt>
+    <answer correct="false">ה-ו-ר</answer>
+    <answer correct="true">י-ר-ד</answer>
+    <answer correct="false">ו-ר-ד</answer>
+    <answer correct="false">ר-ו-ד</answer>
+    <explanation lang="he">בגזרת פ"י הי' הופכת ל־ו בהפעיל: ירד ← הוריד, ישב ← הושיב. השורש י-ר-ד.</explanation>
+  </question>
+  <question id="bagrut_hebrew_123" level="4">
+    <prompt lang="he">מהו השורש של המילה 'מגן'?</prompt>
+    <answer correct="false">מ-ג-ן</answer>
+    <answer correct="false">ג-ו-ן</answer>
+    <answer correct="false">ג-י-ן</answer>
+    <answer correct="true">ג-נ-ן</answer>
+    <explanation lang="he">מגן קשור ל'הגן' ול'גנן': השורש ג-נ-ן מגזרת הכפולים, ששתי האותיות האחרונות בה זהות.</explanation>
+  </question>
+  <question id="bagrut_hebrew_124" level="4">
+    <prompt lang="he">מהו השורש של הפועל 'הצטרף'?</prompt>
+    <answer correct="true">צ-ר-ף</answer>
+    <answer correct="false">ה-צ-ט</answer>
+    <answer correct="false">צ-ט-ר</answer>
+    <answer correct="false">ט-ר-ף</answer>
+    <explanation lang="he">ה' וט' שייכות לתבנית התפעל (הת' עברה אחרי הצ' והפכה לט'). השורש צ-ר-ף, כמו בצירוף.</explanation>
+  </question>
+  <question id="bagrut_hebrew_125" level="4">
+    <prompt lang="he">מהו השורש של הפועל 'הזדקן'?</prompt>
+    <answer correct="false">ז-ד-ק</answer>
+    <answer correct="false">ה-ז-ד</answer>
+    <answer correct="false">ד-ק-ן</answer>
+    <answer correct="true">ז-ק-ן</answer>
+    <explanation lang="he">'הזדקן' הוא התפעל מהשורש ז-ק-ן (זקן). הד' היא הת' של הבניין, שהשתנתה אחרי ז'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_126" level="4">
+    <prompt lang="he">מהו השורש של המילה 'תוצאה'?</prompt>
+    <answer correct="false">ת-צ-א</answer>
+    <answer correct="false">צ-א-ה</answer>
+    <answer correct="true">י-צ-א</answer>
+    <answer correct="false">צ-ו-א</answer>
+    <explanation lang="he">תוצאה קשורה ל'יצא' ו'הוציא'. הת' שייכת למשקל, והי' של השורש הפכה ל־ו: י-צ-א.</explanation>
+  </question>
+  <question id="bagrut_hebrew_127" level="4">
+    <prompt lang="he">מהו השורש של המילה 'מסיבה'?</prompt>
+    <answer correct="true">ס-ב-ב</answer>
+    <answer correct="false">ס-י-ב</answer>
+    <answer correct="false">מ-ס-ב</answer>
+    <answer correct="false">ס-ב-ה</answer>
+    <explanation lang="he">מסיבה נגזרת מהשורש הכפול ס-ב-ב, כמו 'הסבו לשולחן' – ישבו סביב השולחן.</explanation>
+  </question>
+  <question id="bagrut_hebrew_128" level="4">
+    <prompt lang="he">מהו השורש של המילה 'תפילה'?</prompt>
+    <answer correct="false">ת-פ-ל</answer>
+    <answer correct="true">פ-ל-ל</answer>
+    <answer correct="false">פ-ל-ה</answer>
+    <answer correct="false">נ-פ-ל</answer>
+    <explanation lang="he">תפילה קשורה ל'התפלל'. השורש הכפול פ-ל-ל, והת' בתחילת המילה שייכת למשקל.</explanation>
+  </question>
+  <question id="bagrut_hebrew_129" level="4">
+    <prompt lang="he">מהו השורש של הפועל 'הגיע'?</prompt>
+    <answer correct="false">ה-ג-ע</answer>
+    <answer correct="false">ג-י-ע</answer>
+    <answer correct="false">ג-ו-ע</answer>
+    <answer correct="true">נ-ג-ע</answer>
+    <explanation lang="he">'הגיע' הוא הפעיל מגזרת פ"נ: הנ' נבלעה בדגש (הִגִּיעַ). השורש נ-ג-ע, כמו במילה מגע.</explanation>
+  </question>
+  <question id="bagrut_hebrew_130" level="4">
+    <prompt lang="he">מהו השורש של הפועל 'השתמש'?</prompt>
+    <answer correct="true">ש-מ-ש</answer>
+    <answer correct="false">ש-ת-מ</answer>
+    <answer correct="false">ת-מ-ש</answer>
+    <answer correct="false">מ-ש-ש</answer>
+    <explanation lang="he">בהתפעל, כשהשורש פותח בש', הת' מחליפה איתה מקום: התשמש ← השתמש. השורש ש-מ-ש.</explanation>
+  </question>
+  <question id="bagrut_hebrew_131" level="4">
+    <prompt lang="he">באיזה בניין הפועל 'נולד'?</prompt>
+    <answer correct="false">פעל</answer>
+    <answer correct="false">הופעל</answer>
+    <answer correct="true">נפעל</answer>
+    <answer correct="false">פועל</answer>
+    <explanation lang="he">'נולד' הוא נפעל מהשורש י-ל-ד. בגזרת פ"י נפעל פותח ב־נו: נולד, נודע, נוסד.</explanation>
+  </question>
+  <question id="bagrut_hebrew_132" level="4">
+    <prompt lang="he">באיזה בניין הפועל 'הוקם'?</prompt>
+    <answer correct="false">הפעיל</answer>
+    <answer correct="false">פועל</answer>
+    <answer correct="false">נפעל</answer>
+    <answer correct="true">הופעל</answer>
+    <explanation lang="he">'הוקם' הוא הסביל של 'הקים' (השורש ק-ו-ם), ולכן הוא בבניין הופעל.</explanation>
+  </question>
+  <question id="bagrut_hebrew_133" level="4">
+    <prompt lang="he">באיזה בניין הפועל 'התחיל'?</prompt>
+    <answer correct="false">התפעל</answer>
+    <answer correct="false">פיעל</answer>
+    <answer correct="true">הפעיל</answer>
+    <answer correct="false">נפעל</answer>
+    <explanation lang="he">השורש הוא ת-ח-ל, כך שהת' שייכת לשורש. ה' בעבר ו־י' לפני האות האחרונה – הפעיל, כמו הזמין.</explanation>
+  </question>
+  <question id="bagrut_hebrew_134" level="4">
+    <prompt lang="he">באיזה בניין צורת העבר וצורת ההווה (הוא) זהות בכתב, כמו 'נשאר'?</prompt>
+    <answer correct="false">פעל</answer>
+    <answer correct="false">פיעל</answer>
+    <answer correct="true">נפעל</answer>
+    <answer correct="false">התפעל</answer>
+    <explanation lang="he">בנפעל 'נשאר' משמש גם לעבר (נִשְׁאַר) וגם להווה (נִשְׁאָר); ההקשר מבחין ביניהם.</explanation>
+  </question>
+  <question id="bagrut_hebrew_135" level="4">
+    <prompt lang="he">איזה פועל שייך לגזרת נחי פ"א, שבה הא' אינה נשמעת בעתיד?</prompt>
+    <answer correct="false">אסף</answer>
+    <answer correct="false">ארז</answer>
+    <answer correct="false">אסר</answer>
+    <answer correct="true">אכל</answer>
+    <explanation lang="he">ב'אכל' הא' נחה בעתיד: יֹאכַל, תֹּאכַל. באסף, ארז ואסר היא נשמעת: יֶאֱסֹף.</explanation>
+  </question>
+  <question id="bagrut_hebrew_136" level="4">
+    <prompt lang="he">איזה פועל שייך לגזרת ל"א?</prompt>
+    <answer correct="false">קנה</answer>
+    <answer correct="true">מצא</answer>
+    <answer correct="false">שתה</answer>
+    <answer correct="false">רצה</answer>
+    <explanation lang="he">ב'מצא' האות האחרונה בשורש היא א' (מ-צ-א). קנה, שתה ורצה שייכים לגזרת ל"י.</explanation>
+  </question>
+  <question id="bagrut_hebrew_137" level="4">
+    <prompt lang="he">לאיזו גזרה שייך הפועל 'קם' (יקום, הקים)?</prompt>
+    <answer correct="false">גזרת פ"נ</answer>
+    <answer correct="false">גזרת ל"י</answer>
+    <answer correct="true">גזרת ע"ו</answer>
+    <answer correct="false">גזרת השלמים</answer>
+    <explanation lang="he">השורש ק-ו-ם: האות האמצעית ו' מופיעה רק בחלק מהצורות – קם, יקום, מקום.</explanation>
+  </question>
+  <question id="bagrut_hebrew_138" level="4">
+    <prompt lang="he">לאיזו גזרה שייך הפועל 'ישב' (יושב, הושיב)?</prompt>
+    <answer correct="true">גזרת פ"י</answer>
+    <answer correct="false">גזרת פ"נ</answer>
+    <answer correct="false">גזרת ע"ו</answer>
+    <answer correct="false">גזרת הכפולים</answer>
+    <explanation lang="he">האות הראשונה בשורש היא י': היא נופלת בחלק מהצורות (שב, יֵשֵׁב) או הופכת ל־ו (הושיב, מושב).</explanation>
+  </question>
+  <question id="bagrut_hebrew_139" level="4">
+    <prompt lang="he">איזה פועל שייך לגזרת הכפולים?</prompt>
+    <answer correct="false">גדל</answer>
+    <answer correct="true">גלל</answer>
+    <answer correct="false">גנב</answer>
+    <answer correct="false">גזר</answer>
+    <explanation lang="he">בגזרת הכפולים שתי האותיות האחרונות בשורש זהות: ג-ל-ל (גלל, מגילה), כמו ס-ב-ב.</explanation>
+  </question>
+  <question id="bagrut_hebrew_140" level="4">
+    <prompt lang="he">מה מבטא בניין התפעל במשפט 'דני ורותי התכתבו'?</prompt>
+    <answer correct="true">פעולה הדדית בין שניים</answer>
+    <answer correct="false">פעולה חוזרת אל העושה</answer>
+    <answer correct="false">גרימה של פעולה</answer>
+    <answer correct="false">פעולה סבילה</answer>
+    <explanation lang="he">'התכתבו' – כל אחד כתב לשני: פעולה הדדית. 'התלבש', לעומת זאת, מבטא פעולה חוזרת.</explanation>
+  </question>
+  <question id="bagrut_hebrew_141" level="4">
+    <prompt lang="he">מה מוסיף בניין הפעיל בפועל 'הלביש' לעומת 'לבש'?</prompt>
+    <answer correct="true">גרימה של הפעולה</answer>
+    <answer correct="false">פעולה הדדית</answer>
+    <answer correct="false">פעולה חוזרת</answer>
+    <answer correct="false">פעולה סבילה</answer>
+    <explanation lang="he">'הלביש' פירושו גרם למישהו ללבוש: הפעיל מבטא לעיתים קרובות גרימה, כמו הצחיק והרקיד.</explanation>
+  </question>
+  <question id="bagrut_hebrew_142" level="4">
+    <prompt lang="he">איזו תופעה חלה בפועל 'הסתדר' (במקום 'התסדר')?</prompt>
+    <answer correct="false">הידמות</answer>
+    <answer correct="false">השמטה</answer>
+    <answer correct="false">הכפלה</answer>
+    <answer correct="true">שיכול</answer>
+    <explanation lang="he">בשיכול הת' של התפעל מחליפה מקום עם אות שורקת בראש השורש (ס, ש, שׂ): התסדר ← הסתדר.</explanation>
+  </question>
+  <question id="bagrut_hebrew_143" level="4">
+    <prompt lang="he">איזו מילה נוצרה מבסיס ומצורן סופי?</prompt>
+    <answer correct="false">מכתב</answer>
+    <answer correct="false">רמזור</answer>
+    <answer correct="false">צה"ל</answer>
+    <answer correct="true">ילדות</answer>
+    <explanation lang="he">ילדות = ילד + הסופית ־ות. מכתב – שורש ומשקל, רמזור – הלחם, צה"ל – ראשי תיבות.</explanation>
+  </question>
+  <question id="bagrut_hebrew_144" level="4">
+    <prompt lang="he">מה תפקידה של 'מי שמקדים' במשפט 'מי שמקדים – מרוויח'?</prompt>
+    <answer correct="false">פסוקית מושא</answer>
+    <answer correct="true">פסוקית נושא</answer>
+    <answer correct="false">פסוקית לוואי</answer>
+    <answer correct="false">פסוקית תיאור</answer>
+    <explanation lang="he">הפסוקית עונה על השאלה 'מי מרוויח?' – היא הנושא של המשפט, ולכן זו פסוקית נושא.</explanation>
+  </question>
+  <question id="bagrut_hebrew_145" level="4">
+    <prompt lang="he">מה תפקידה של 'שתצליחו' במשפט 'ידעתי שתצליחו'?</prompt>
+    <answer correct="false">פסוקית נושא</answer>
+    <answer correct="true">פסוקית מושא</answer>
+    <answer correct="false">פסוקית לוואי</answer>
+    <answer correct="false">פסוקית תיאור</answer>
+    <explanation lang="he">הפסוקית עונה על השאלה 'מה ידעתי?' ומשלימה את הפועל – פסוקית מושא.</explanation>
+  </question>
+  <question id="bagrut_hebrew_146" level="4">
+    <prompt lang="he">מה תפקידה של 'שקראתי' במשפט 'הספר שקראתי מרתק'?</prompt>
+    <answer correct="false">פסוקית נושא</answer>
+    <answer correct="false">פסוקית מושא</answer>
+    <answer correct="false">פסוקית נשוא</answer>
+    <answer correct="true">פסוקית לוואי</answer>
+    <explanation lang="he">הפסוקית מתארת את שם העצם 'הספר' (איזה ספר?) – פסוקית לוואי.</explanation>
+  </question>
+  <question id="bagrut_hebrew_147" level="4">
+    <prompt lang="he">מה תפקידה של 'כשהגשם פסק' במשפט 'כשהגשם פסק, יצאנו'?</prompt>
+    <answer correct="false">פסוקית תיאור סיבה</answer>
+    <answer correct="false">פסוקית תיאור תנאי</answer>
+    <answer correct="false">פסוקית מושא</answer>
+    <answer correct="true">פסוקית תיאור זמן</answer>
+    <explanation lang="he">הפסוקית, הפותחת ב'כש־', עונה על השאלה 'מתי יצאנו?' – פסוקית תיאור זמן.</explanation>
+  </question>
+  <question id="bagrut_hebrew_148" level="4">
+    <prompt lang="he">איזה משפט הוא 'דני הלך הביתה ונרדם'?</prompt>
+    <answer correct="false">משפט מאוחה</answer>
+    <answer correct="true">משפט פשוט בעל נשוא כולל</answer>
+    <answer correct="false">משפט מורכב</answer>
+    <answer correct="false">משפט חסר נושא</answer>
+    <explanation lang="he">יש בו נושא אחד ושני נשואים לאותו נושא (הלך, נרדם) – משפט פשוט בעל נשוא כולל.</explanation>
+  </question>
+  <question id="bagrut_hebrew_149" level="4">
+    <prompt lang="he">איזה סוג משפט הוא 'בעיתון כתבו על התחרות'?</prompt>
+    <answer correct="false">משפט מאוחה</answer>
+    <answer correct="true">משפט סתמי</answer>
+    <answer correct="false">משפט מורכב</answer>
+    <answer correct="false">משפט שמני</answer>
+    <explanation lang="he">הנושא אינו מוזכר, והנשוא בא בגוף שלישי רבים ('כתבו') – משפט סתמי.</explanation>
+  </question>
+  <question id="bagrut_hebrew_150" level="4">
+    <prompt lang="he">איזה צירוף תקין לציון 13 ילדים?</prompt>
+    <answer correct="false">שלוש־עשרה ילדים</answer>
+    <answer correct="false">שלוש־עשר ילדים</answer>
+    <answer correct="true">שלושה־עשר ילדים</answer>
+    <answer correct="false">שלושה־עשרה ילדים</answer>
+    <explanation lang="he">עם שם זכר אומרים שלושה־עשר (שלושה + עשר); עם שם נקבה – שלוש־עשרה ילדות.</explanation>
+  </question>
+  <question id="bagrut_hebrew_151" level="4">
+    <prompt lang="he">השלימו בצורה התקינה: '___ הבנות שרו במקהלה'.</prompt>
+    <answer correct="false">שלושת</answer>
+    <answer correct="true">שלוש</answer>
+    <answer correct="false">השלוש</answer>
+    <answer correct="false">שלושה</answer>
+    <explanation lang="he">עם שם נקבה מיודע המספר 'שלוש' לא משתנה: שלוש הבנות. 'שלושת' באה לפני שם זכר: שלושת הבנים.</explanation>
+  </question>
+  <question id="bagrut_hebrew_152" level="4">
+    <prompt lang="he">איזה צירוף תקין לציון 3 פעמים?</prompt>
+    <answer correct="false">שלושה פעמים</answer>
+    <answer correct="true">שלוש פעמים</answer>
+    <answer correct="false">שלושת פעמים</answer>
+    <answer correct="false">שלוש פעם</answer>
+    <explanation lang="he">'פעם' היא שם נקבה ('פעם אחת'), ולכן אומרים: שלוש פעמים, חמש פעמים.</explanation>
+  </question>
+  <question id="bagrut_hebrew_153" level="4">
+    <prompt lang="he">באיזה צירוף יש כפל משמעות מיותר (יתור)?</prompt>
+    <answer correct="true">עלה למעלה</answer>
+    <answer correct="false">עלה לגג</answer>
+    <answer correct="false">ירד מהרכב</answer>
+    <answer correct="false">נכנס לחדר</answer>
+    <explanation lang="he">'עלה' כבר מציין תנועה כלפי מעלה, ולכן 'למעלה' מיותר. כך גם 'ירד למטה' ו'חזר בחזרה'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_154" level="4">
+    <prompt lang="he">'אילו ידעתי על המסיבה, הייתי בא.' האם הדובר ידע על המסיבה?</prompt>
+    <answer correct="false">כן, והוא בא</answer>
+    <answer correct="false">כן, אבל לא בא</answer>
+    <answer correct="false">אי אפשר לדעת</answer>
+    <answer correct="true">לא, ולכן הוא לא בא</answer>
+    <explanation lang="he">'אילו' פותחת תנאי שלא התקיים: הדובר לא ידע, ולכן לא בא.</explanation>
+  </question>
+  <question id="bagrut_hebrew_155" level="4">
+    <prompt lang="he">'אומנם הוא מוכשר, אך הוא עצלן.' על מה מושם הדגש?</prompt>
+    <answer correct="false">על כישרונו</answer>
+    <answer correct="false">על שניהם</answer>
+    <answer correct="false">על הצלחתו</answer>
+    <answer correct="true">על היותו עצלן</answer>
+    <explanation lang="he">במבנה 'אומנם... אך' החלק הראשון מוּדה כנכון, והדגש עובר לחלק שאחרי 'אך'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_156" level="4">
+    <prompt lang="he">היכן נכון לשים פסיק במשפט 'כשהגענו לתחנה האוטובוס כבר יצא'?</prompt>
+    <answer correct="false">כשהגענו לתחנה האוטובוס, כבר יצא</answer>
+    <answer correct="false">כשהגענו, לתחנה האוטובוס כבר יצא</answer>
+    <answer correct="true">כשהגענו לתחנה, האוטובוס כבר יצא</answer>
+    <answer correct="false">כשהגענו לתחנה האוטובוס כבר, יצא</answer>
+    <explanation lang="he">כשפסוקית (כאן פסוקית זמן) באה לפני המשפט העיקרי, מפרידים ביניהם בפסיק.</explanation>
+  </question>
+  <question id="bagrut_hebrew_157" level="4">
+    <prompt lang="he">איזה סימן מחבר את 'דו' ו'לשוני' במילה 'דו־לשוני'?</prompt>
+    <answer correct="false">גרש</answer>
+    <answer correct="true">מקף</answer>
+    <answer correct="false">קו מפריד</answer>
+    <answer correct="false">נקודתיים</answer>
+    <explanation lang="he">המקף (־) מחבר שתי מילים לצירוף אחד, למשל אחרי 'דו', 'רב' ו'בין': דו־לשוני, בין־לאומי.</explanation>
+  </question>
+  <question id="bagrut_hebrew_158" level="4">
+    <prompt lang="he">מה התפקיד של 'אחותי' במשפט 'רותי, אחותי, נסעה לים'?</prompt>
+    <answer correct="true">תמורה</answer>
+    <answer correct="false">נושא</answer>
+    <answer correct="false">מושא</answer>
+    <answer correct="false">נשוא</answer>
+    <explanation lang="he">'אחותי' נותנת שם נוסף לאותו אדם (רותי) ובאה בין פסיקים – תמורה, שהיא סוג של לוואי.</explanation>
+  </question>
+  <question id="bagrut_hebrew_159" level="4">
+    <prompt lang="he">המילים אַדֶּמֶת, צַהֶבֶת וסַכֶּרֶת באות במשקל קַטֶּלֶת. מה הוא מציין?</prompt>
+    <answer correct="false">בעלי מקצוע</answer>
+    <answer correct="false">כלים</answer>
+    <answer correct="false">מקומות</answer>
+    <answer correct="true">מחלות</answer>
+    <explanation lang="he">משקל קַטֶּלֶת מציין לרוב מחלות: אדמת, צהבת, סכרת, קדחת ושפעת.</explanation>
+  </question>
+  <question id="bagrut_hebrew_160" level="4">
+    <prompt lang="he">מה מציין משקל קָטִיל במילים שָׁבִיר, אָכִיל וקָרִיא?</prompt>
+    <answer correct="true">שאפשר לעשות בו את הפעולה</answer>
+    <answer correct="false">מי שעושה את הפעולה</answer>
+    <answer correct="false">מקום הפעולה</answer>
+    <answer correct="false">כלי לביצוע הפעולה</answer>
+    <explanation lang="he">שביר = אפשר לשבור אותו, אכיל = אפשר לאכול אותו, קריא = אפשר לקרוא אותו.</explanation>
+  </question>
+  <question id="bagrut_hebrew_161" level="5">
+    <prompt lang="he">מהו השורש של הפועל 'התבונן'?</prompt>
+    <answer correct="false">ב-נ-ן</answer>
+    <answer correct="false">ת-ב-ן</answer>
+    <answer correct="true">ב-י-ן</answer>
+    <answer correct="false">ב-ו-ן</answer>
+    <explanation lang="he">'התבונן' הוא התפעל מהשורש ב-י-ן (הבין, בינה, תבונה), בצורה המיוחדת לגזרה זו, כמו התקומם.</explanation>
+  </question>
+  <question id="bagrut_hebrew_162" level="5">
+    <prompt lang="he">מהו השורש של הפועל 'הצית' (הדליק אש)?</prompt>
+    <answer correct="false">נ-צ-ת</answer>
+    <answer correct="false">צ-ו-ת</answer>
+    <answer correct="false">צ-י-ת</answer>
+    <answer correct="true">י-צ-ת</answer>
+    <explanation lang="he">'הצית' מהשורש י-צ-ת, שבו הי' נבלעת כמו נ' (הִצִּית, הַצָּתָה). כך גם הציע והציג.</explanation>
+  </question>
+  <question id="bagrut_hebrew_163" level="5">
+    <prompt lang="he">מהו השורש של המילה 'מטרה'?</prompt>
+    <answer correct="false">מ-ט-ר</answer>
+    <answer correct="false">ט-ר-ה</answer>
+    <answer correct="false">ט-ו-ר</answer>
+    <answer correct="true">נ-ט-ר</answer>
+    <explanation lang="he">מַטָּרָה נגזרת מהשורש נ-ט-ר; הנ' נבלעה בדגש שבט'. 'מטר' (גשם) הוא שורש אחר.</explanation>
+  </question>
+  <question id="bagrut_hebrew_164" level="5">
+    <prompt lang="he">מהו השורש של המילה 'תוכנית'?</prompt>
+    <answer correct="false">כ-נ-ה</answer>
+    <answer correct="false">ת-כ-נ-ת</answer>
+    <answer correct="true">ת-כ-ן</answer>
+    <answer correct="false">כ-ו-ן</answer>
+    <explanation lang="he">הת' בתוכנית שייכת לשורש ת-כ-ן, כמו בתכנון ובמתכון – בניגוד ל'תבנית' מהשורש ב-נ-ה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_165" level="5">
+    <prompt lang="he">מהו השורש של הפועל 'הקיף'?</prompt>
+    <answer correct="false">ק-י-ף</answer>
+    <answer correct="true">נ-ק-ף</answer>
+    <answer correct="false">ק-ו-ף</answer>
+    <answer correct="false">ה-ק-ף</answer>
+    <explanation lang="he">'הקיף' הוא הפעיל מגזרת פ"נ: הנ' נבלעה בדגש (הִקִּיף, מַקִּיף, הֶקֵּף). השורש נ-ק-ף.</explanation>
+  </question>
+  <question id="bagrut_hebrew_166" level="5">
+    <prompt lang="he">מהו השורש של הפועל 'הנחית'?</prompt>
+    <answer correct="false">ח-ת-ת</answer>
+    <answer correct="false">ה-נ-ח</answer>
+    <answer correct="false">נ-ו-ח</answer>
+    <answer correct="true">נ-ח-ת</answer>
+    <explanation lang="he">'הנחית' הוא הפעיל של 'נחת'. הנ' לא נבלעה, כי אחריה באה האות הגרונית ח'. השורש נ-ח-ת.</explanation>
+  </question>
+  <question id="bagrut_hebrew_167" level="5">
+    <prompt lang="he">מהו השורש של הפועל 'הֵחֵל' (התחיל)?</prompt>
+    <answer correct="false">ה-ח-ל</answer>
+    <answer correct="true">ח-ל-ל</answer>
+    <answer correct="false">ח-ו-ל</answer>
+    <answer correct="false">י-ח-ל</answer>
+    <explanation lang="he">'הֵחֵל' הוא הפעיל מגזרת הכפולים ח-ל-ל, כמו במילה 'תחילה'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_168" level="5">
+    <prompt lang="he">מהו השורש של הפועל 'הֵפֵר' (הפר את ההסכם)?</prompt>
+    <answer correct="true">פ-ר-ר</answer>
+    <answer correct="false">פ-ו-ר</answer>
+    <answer correct="false">ה-פ-ר</answer>
+    <answer correct="false">פ-ר-ה</answer>
+    <explanation lang="he">'הֵפֵר' הוא הפעיל מגזרת הכפולים פ-ר-ר, כמו במילה 'הֲפָרָה' (הפרת חוזה).</explanation>
+  </question>
+  <question id="bagrut_hebrew_169" level="5">
+    <prompt lang="he">מהו השורש של המילה 'מוּכָּר' (ידוע, שמכירים אותו)?</prompt>
+    <answer correct="false">מ-כ-ר</answer>
+    <answer correct="true">נ-כ-ר</answer>
+    <answer correct="false">כ-ו-ר</answer>
+    <answer correct="false">י-כ-ר</answer>
+    <explanation lang="he">'מוּכָּר' הוא בינוני הופעל של 'הכיר' – השורש נ-כ-ר. 'מוֹכֵר' (בעל חנות) הוא מהשורש מ-כ-ר.</explanation>
+  </question>
+  <question id="bagrut_hebrew_170" level="5">
+    <prompt lang="he">מהו השורש של המילה 'מַשָּׁב' (משב רוח)?</prompt>
+    <answer correct="true">נ-ש-ב</answer>
+    <answer correct="false">ש-ו-ב</answer>
+    <answer correct="false">י-ש-ב</answer>
+    <answer correct="false">מ-ש-ב</answer>
+    <explanation lang="he">משב קשור ל'הרוח נָשְׁבָה'. הנ' של נ-ש-ב נבלעה בדגש שבש': מַשָּׁב.</explanation>
+  </question>
+  <question id="bagrut_hebrew_171" level="5">
+    <prompt lang="he">מהו השורש של הפועל 'הִטָּה' (הטה את הראש)?</prompt>
+    <answer correct="true">נ-ט-ה</answer>
+    <answer correct="false">ה-ט-ה</answer>
+    <answer correct="false">ט-ו-ה</answer>
+    <answer correct="false">ט-ה-ה</answer>
+    <explanation lang="he">ב'הִטָּה' חסרות שתי אותיות שורש: הנ' נבלעה, והה' בסוף היא של ל"י. השורש נ-ט-ה, כמו בנטייה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_172" level="5">
+    <prompt lang="he">מהו השורש של הפועל 'הצטנן'?</prompt>
+    <answer correct="false">צ-ט-ן</answer>
+    <answer correct="false">צ-נ-ה</answer>
+    <answer correct="false">ט-נ-ן</answer>
+    <answer correct="true">צ-נ-ן</answer>
+    <explanation lang="he">'הצטנן' הוא התפעל של צ-נ-ן (צונן = קר). הט' היא הת' של הבניין, שבאה אחרי הצ'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_173" level="5">
+    <prompt lang="he">באיזה בניין הפועל 'קוֹמֵם' (קומם את העם)?</prompt>
+    <answer correct="false">התפעל</answer>
+    <answer correct="false">הפעיל</answer>
+    <answer correct="true">פיעל</answer>
+    <answer correct="false">פעל</answer>
+    <explanation lang="he">בגזרת ע"ו בא פיעל בצורה מיוחדת, הכופלת את האות האחרונה: קוֹמֵם (ק-ו-ם), עוֹדֵד, כּוֹנֵן.</explanation>
+  </question>
+  <question id="bagrut_hebrew_174" level="5">
+    <prompt lang="he">באיזה בניין הפועל 'ניצל' במשפט 'הנוסע ניצל מהתאונה'?</prompt>
+    <answer correct="true">נפעל</answer>
+    <answer correct="false">פיעל</answer>
+    <answer correct="false">פועל</answer>
+    <answer correct="false">התפעל</answer>
+    <explanation lang="he">השורש נ-צ-ל. בנפעל הנ' של השורש נבלעת: נִצַּל, כמו נִגַּשׁ. 'נִצֵּל' (פיעל) פירושו השתמש לטובתו.</explanation>
+  </question>
+  <question id="bagrut_hebrew_175" level="5">
+    <prompt lang="he">באיזה בניין הפועל 'יובא' במשפט 'הרכב יובא מיפן'?</prompt>
+    <answer correct="false">הפעיל</answer>
+    <answer correct="false">נפעל</answer>
+    <answer correct="false">הופעל</answer>
+    <answer correct="true">פועל</answer>
+    <explanation lang="he">'יובא' הוא עבר סביל של 'ייבא' (פיעל, השורש י-ב-א), ולכן הוא בבניין פועל.</explanation>
+  </question>
+  <question id="bagrut_hebrew_176" level="5">
+    <prompt lang="he">אילו תופעות חלו בפועל 'הצטלם' (במקום 'התצלם')?</prompt>
+    <answer correct="false">שיכול בלבד</answer>
+    <answer correct="false">הידמות בלבד</answer>
+    <answer correct="true">שיכול והידמות חלקית</answer>
+    <answer correct="false">השמטה והכפלה</answer>
+    <explanation lang="he">הת' החליפה מקום עם הצ' (שיכול) והפכה לט', הקרובה לצ' בהגייה (הידמות חלקית).</explanation>
+  </question>
+  <question id="bagrut_hebrew_177" level="5">
+    <prompt lang="he">באיזה פועל הת' של התפעל נבלעה באות הראשונה של השורש (הידמות מלאה)?</prompt>
+    <answer correct="false">הִסְתַּדֵּר</answer>
+    <answer correct="false">הִשְׁתַּמֵּשׁ</answer>
+    <answer correct="true">הִדַּרְדֵּר</answer>
+    <answer correct="false">הִתְלַבֵּשׁ</answer>
+    <explanation lang="he">ב'הִדַּרְדֵּר' (ד-ר-ד-ר) הת' נטמעה בד' והפכה לדגש. כך גם 'הִטַּהֵר'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_178" level="5">
+    <prompt lang="he">מה תפקידה של 'שאין לנו זמן' במשפט 'הבעיה היא שאין לנו זמן'?</prompt>
+    <answer correct="false">פסוקית נושא</answer>
+    <answer correct="true">פסוקית נשוא</answer>
+    <answer correct="false">פסוקית מושא</answer>
+    <answer correct="false">פסוקית לוואי</answer>
+    <explanation lang="he">'הבעיה' היא הנושא, 'היא' אוגד, והפסוקית אומרת מה הבעיה – פסוקית נשוא.</explanation>
+  </question>
+  <question id="bagrut_hebrew_179" level="5">
+    <prompt lang="he">מה תפקידה של 'שתגיעו בזמן' במשפט 'חשוב שתגיעו בזמן'?</prompt>
+    <answer correct="true">פסוקית נושא</answer>
+    <answer correct="false">פסוקית מושא</answer>
+    <answer correct="false">פסוקית לוואי</answer>
+    <answer correct="false">פסוקית תיאור תכלית</answer>
+    <explanation lang="he">'חשוב' הוא הנשוא, והפסוקית עונה על השאלה 'מה חשוב?' – היא הנושא: פסוקית נושא.</explanation>
+  </question>
+  <question id="bagrut_hebrew_180" level="5">
+    <prompt lang="he">מהו הנושא במשפט 'יש לי ספר חדש'?</prompt>
+    <answer correct="true">ספר</answer>
+    <answer correct="false">לי</answer>
+    <answer correct="false">יש</answer>
+    <answer correct="false">חדש</answer>
+    <explanation lang="he">במשפט קיום 'יש' הוא הנשוא, והדבר הקיים – 'ספר' – הוא הנושא. 'חדש' הוא לוואי.</explanation>
+  </question>
+  <question id="bagrut_hebrew_181" level="5">
+    <prompt lang="he">איזה חלק דיבר הוא 'הכותב' במשפט 'הכותב קיבל פרס'?</prompt>
+    <answer correct="false">פועל</answer>
+    <answer correct="true">שם עצם</answer>
+    <answer correct="false">שם תואר</answer>
+    <answer correct="false">תואר הפועל</answer>
+    <explanation lang="he">צורת הבינוני 'כותב' משמשת כאן כשם של אדם (הכותב = הסופר), ולכן היא שם עצם.</explanation>
+  </question>
+  <question id="bagrut_hebrew_182" level="5">
+    <prompt lang="he">מה מבטאת המילה 'לבל' במשפט 'הזהרנו אותם לבל ייפלו'?</prompt>
+    <answer correct="false">סיבה</answer>
+    <answer correct="false">ויתור</answer>
+    <answer correct="false">תנאי</answer>
+    <answer correct="true">תכלית שלילית</answer>
+    <explanation lang="he">'לבל' פירושה 'כדי שלא': הזהרנו אותם כדי שלא ייפלו – תכלית שלילית.</explanation>
+  </question>
+  <question id="bagrut_hebrew_183" level="5">
+    <prompt lang="he">'אלמלא הגשם, היינו יוצאים לטיול.' מה קרה בפועל?</prompt>
+    <answer correct="false">לא ירד גשם, ויצאו</answer>
+    <answer correct="false">ירד גשם, והם יצאו</answer>
+    <answer correct="false">לא ירד גשם, ונשארו</answer>
+    <answer correct="true">ירד גשם, והם לא יצאו</answer>
+    <explanation lang="he">'אלמלא' = אילו לא. התנאי לא התקיים: ירד גשם, ולכן לא יצאו לטיול.</explanation>
+  </question>
+  <question id="bagrut_hebrew_184" level="5">
+    <prompt lang="he">איזה שם עצם משמש גם בזכר וגם בנקבה?</prompt>
+    <answer correct="false">קיר</answer>
+    <answer correct="true">סכין</answer>
+    <answer correct="false">עיר</answer>
+    <answer correct="false">עט</answer>
+    <explanation lang="he">'סכין' משמשת בשני המינים: 'סכין חד' ו'סכין חדה' תקינים. קיר ועט זכר, עיר נקבה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_185" level="5">
+    <prompt lang="he">באיזה משפט 'אם' פותחת פסוקית תנאי?</prompt>
+    <answer correct="false">הוא שאל אם נבוא</answer>
+    <answer correct="false">בדקנו אם הדלת נעולה</answer>
+    <answer correct="false">לא ידעתי אם תגיעו</answer>
+    <answer correct="true">אם תבואו, נשמח</answer>
+    <explanation lang="he">'אם תבואו, נשמח' – תנאי. בשאר המשפטים 'אם' פירושה 'האם' ופותחת פסוקית מושא.</explanation>
+  </question>
+  <question id="bagrut_hebrew_186" level="5">
+    <prompt lang="he">איזה שם פעולה שייך לבניין נפעל?</prompt>
+    <answer correct="false">כניסה</answer>
+    <answer correct="true">היכנסות</answer>
+    <answer correct="false">הכנסה</answer>
+    <answer correct="false">התכנסות</answer>
+    <explanation lang="he">שם הפעולה של נפעל בא במשקל הִקָּטְלוּת: היכנסות. כניסה – פעל, הכנסה – הפעיל, התכנסות – התפעל.</explanation>
+  </question>
+  <question id="bagrut_hebrew_187" level="5">
+    <prompt lang="he">באיזה משקל באה המילה 'תַּלְמִיד'?</prompt>
+    <answer correct="false">מִקְטָל</answer>
+    <answer correct="false">קַטָּל</answer>
+    <answer correct="false">קָטִיל</answer>
+    <answer correct="true">תַּקְטִיל</answer>
+    <explanation lang="he">תַּלְמִיד: השורש ל-מ-ד במשקל תַּקְטִיל, כמו תַּקְצִיר ותַּכְשִׁיט.</explanation>
+  </question>
+  <question id="bagrut_hebrew_188" level="5">
+    <prompt lang="he">מה פירוש המילה 'אדרבה' במשפט 'הוא לא נעלב; אדרבה, הוא שמח'?</prompt>
+    <answer correct="false">שוב</answer>
+    <answer correct="true">להפך</answer>
+    <answer correct="false">אולי</answer>
+    <answer correct="false">מיד</answer>
+    <explanation lang="he">'אדרבה' (מארמית) פירושה להפך: ההפך ממה שאפשר היה לחשוב הוא הנכון.</explanation>
+  </question>
+  <question id="bagrut_hebrew_189" level="5">
+    <prompt lang="he">איזו מילה פירושה 'פן' או 'אולי', כמו ב'הוא חשש ___ יאחר'?</prompt>
+    <answer correct="true">שמא</answer>
+    <answer correct="false">אילו</answer>
+    <answer correct="false">אפוא</answer>
+    <answer correct="false">הואיל</answer>
+    <explanation lang="he">'שמא' פירושה פן או אולי: 'חשש שמא יאחר' = חשש שאולי יאחר.</explanation>
+  </question>
+  <question id="bagrut_hebrew_190" level="5">
+    <prompt lang="he">איזה יחס מבטא הצירוף 'מה גם ש־' במשפט 'לא נצא, מה גם שכבר מאוחר'?</prompt>
+    <answer correct="true">הוספה</answer>
+    <answer correct="false">ניגוד</answer>
+    <answer correct="false">ויתור</answer>
+    <answer correct="false">תנאי</answer>
+    <explanation lang="he">'מה גם ש־' מוסיפה נימוק נוסף לנאמר (ונוסף על כך) – יחס של הוספה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_191" level="5">
+    <prompt lang="he">מתי משתמשים בנקודה ופסיק (;)?</prompt>
+    <answer correct="false">לפני ציטוט</answer>
+    <answer correct="false">בסוף שאלה</answer>
+    <answer correct="true">בין שני משפטים קרובים בתוכנם</answer>
+    <answer correct="false">בראשי תיבות</answer>
+    <explanation lang="he">נקודה ופסיק מפרידה בין משפטים עצמאיים הקשורים זה לזה – הפרדה חזקה מפסיק וחלשה מנקודה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_192" level="5">
+    <prompt lang="he">מה פירוש הביטוי 'ערך השוויון היה נר לרגליו'?</prompt>
+    <answer correct="true">עיקרון שהנחה אותו</answer>
+    <answer correct="false">דבר שהפחיד אותו</answer>
+    <answer correct="false">טעות שחזר עליה</answer>
+    <answer correct="false">מכשול בדרכו</answer>
+    <explanation lang="he">'נר לרגליו' – דבר שמאיר לאדם את הדרך, כלומר עיקרון מנחה. הביטוי מבוסס על ספר תהלים.</explanation>
+  </question>
+  <question id="bagrut_hebrew_193" level="5">
+    <prompt lang="he">מהו השורש של המילה 'תודה'?</prompt>
+    <answer correct="false">ת-ו-ד</answer>
+    <answer correct="false">ד-ו-ה</answer>
+    <answer correct="true">י-ד-ה</answer>
+    <answer correct="false">ה-ד-ה</answer>
+    <explanation lang="he">תודה קשורה ל'הודה' (הפעיל). השורש י-ד-ה, והת' שייכת למשקל.</explanation>
+  </question>
+  <question id="bagrut_hebrew_194" level="5">
+    <prompt lang="he">מהו השורש של המילה 'מַכָּה'?</prompt>
+    <answer correct="false">מ-כ-ה</answer>
+    <answer correct="false">כ-ו-ה</answer>
+    <answer correct="false">כ-ה-ה</answer>
+    <answer correct="true">נ-כ-ה</answer>
+    <explanation lang="he">מַכָּה קשורה ל'הִכָּה'. הנ' נבלעה בדגש שבכ', והה' שבסוף היא של ל"י: נ-כ-ה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_195" level="5">
+    <prompt lang="he">מהו השורש של המילה 'מַשָּׂא'?</prompt>
+    <answer correct="true">נ-ש-א</answer>
+    <answer correct="false">מ-ש-א</answer>
+    <answer correct="false">ש-א-ה</answer>
+    <answer correct="false">ש-ו-א</answer>
+    <explanation lang="he">מַשָּׂא הוא מה שנושאים: הנ' של נ-ש-א נבלעה בדגש שבשׂ.</explanation>
+  </question>
+  <question id="bagrut_hebrew_196" level="5">
+    <prompt lang="he">איזו מילה אינה מהשורש ש-ו-ב?</prompt>
+    <answer correct="false">תשובה</answer>
+    <answer correct="true">מושב</answer>
+    <answer correct="false">השיב</answer>
+    <answer correct="false">משוב</answer>
+    <explanation lang="he">'מושב' מהשורש י-ש-ב (ישב, הושיב). תשובה, השיב ומשוב הם מהשורש ש-ו-ב.</explanation>
+  </question>
+  <question id="bagrut_hebrew_197" level="5">
+    <prompt lang="he">מה פירוש הביטוי 'יש לקבל את הדברים בעירבון מוגבל'?</prompt>
+    <answer correct="false">בהתלהבות</answer>
+    <answer correct="false">בלי לחשוב</answer>
+    <answer correct="false">בהסכמה מלאה</answer>
+    <answer correct="true">בספקנות ובהסתייגות</answer>
+    <explanation lang="he">'בעירבון מוגבל' – בלי לסמוך על הדברים לגמרי, בזהירות ובספקנות.</explanation>
+  </question>
+  <question id="bagrut_hebrew_198" level="5">
+    <prompt lang="he">מהי הצורה התקנית של 'אכל' בעתיד, בגוף ראשון יחיד (אני)?</prompt>
+    <answer correct="false">אֶאֱכֹל</answer>
+    <answer correct="false">אוֹכֵל</answer>
+    <answer correct="true">אֹכַל</answer>
+    <answer correct="false">אֲאַכֵּל</answer>
+    <explanation lang="he">ב'אכל', מגזרת נחי פ"א, הא' של השורש נבלעת בא' של העתיד: אֹכַל, כמו אֹמַר. 'אוֹכֵל' הוא הווה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_199" level="5">
+    <prompt lang="he">איזו מילת סלנג הגיעה לעברית מיידיש?</prompt>
+    <answer correct="true">פרייר</answer>
+    <answer correct="false">אחלה</answer>
+    <answer correct="false">סבבה</answer>
+    <answer correct="false">יאללה</answer>
+    <explanation lang="he">'פרייר' באה מיידיש (ובמקורה מגרמנית). אחלה, סבבה ויאללה שאולות מערבית.</explanation>
+  </question>
+  <question id="bagrut_hebrew_200" level="5">
+    <prompt lang="he">לאיזה בניין שייך שם הפעולה 'הֲכָנָה'?</prompt>
+    <answer correct="true">הפעיל</answer>
+    <answer correct="false">פעל</answer>
+    <answer correct="false">נפעל</answer>
+    <answer correct="false">פיעל</answer>
+    <explanation lang="he">'הכנה' היא שם הפעולה של 'הכין' (הפעיל, השורש כ-ו-ן), כמו הבנה מ'הבין' והקמה מ'הקים'.</explanation>
+  </question>
+</question-bank>

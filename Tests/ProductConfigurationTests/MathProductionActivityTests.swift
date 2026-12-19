@@ -20,9 +20,10 @@ final class MathProductionActivityTests: XCTestCase {
         XCTAssertFalse(MathActivityKind.allCases.map(\.rawValue).contains("pingPong"))
     }
 
-    func testLanguageProductionContractRemainsExactlyThirteen() {
-        XCTAssertEqual(LanguageActivityKind.productionKinds.count, 13)
-        XCTAssertEqual(Set(LanguageActivityKind.productionKinds).count, 13)
+    func testLanguageProductionContractRemainsExactlyFifteen() {
+        // Thirteen activities, and Letter Bridge and the Toy Store (Android 81f1b67).
+        XCTAssertEqual(LanguageActivityKind.productionKinds.count, 15)
+        XCTAssertEqual(Set(LanguageActivityKind.productionKinds).count, 15)
         XCTAssertEqual(
             Set(LanguageActivityKind.productionKinds),
             Set(LanguageActivityKind.sections.flatMap(\.activities))

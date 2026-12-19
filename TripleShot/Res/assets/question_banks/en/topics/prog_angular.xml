@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_angular_001" level="1">
+    <prompt lang="en">What is Angular?</prompt>
+    <answer correct="false">A database engine that stores web app data</answer>
+    <answer correct="false">A CSS framework for responsive page layouts</answer>
+    <answer correct="true">A TypeScript framework for building web apps</answer>
+    <answer correct="false">A server-side JavaScript runtime like Node</answer>
+    <explanation lang="en">Angular is a web framework built on TypeScript. It includes components, routing, forms and HTTP tools out of the box.</explanation>
+  </question>
+  <question id="prog_angular_002" level="1">
+    <prompt lang="en">Which company leads the development of Angular?</prompt>
+    <answer correct="false">Meta</answer>
+    <answer correct="true">Google</answer>
+    <answer correct="false">Microsoft</answer>
+    <answer correct="false">Mozilla</answer>
+    <explanation lang="en">Angular is developed by a team at Google, together with the open-source community.</explanation>
+  </question>
+  <question id="prog_angular_003" level="1">
+    <prompt lang="en">Which language are Angular apps written in?</prompt>
+    <answer correct="true">TypeScript</answer>
+    <answer correct="false">Python</answer>
+    <answer correct="false">Dart</answer>
+    <answer correct="false">Kotlin</answer>
+    <explanation lang="en">Angular is written in TypeScript, and new projects use it for components, services and the rest of the code.</explanation>
+  </question>
+  <question id="prog_angular_004" level="1">
+    <prompt lang="en">Which command creates a new Angular project?</prompt>
+    <answer correct="false">ng start my-app</answer>
+    <answer correct="false">ng create-project my-app</answer>
+    <answer correct="false">ng init my-app</answer>
+    <answer correct="true">ng new my-app</answer>
+    <explanation lang="en">ng new creates a workspace with a starter app, installs packages and sets up building, testing and serving.</explanation>
+  </question>
+  <question id="prog_angular_005" level="1">
+    <prompt lang="en">Which command runs the app on a local development server?</prompt>
+    <answer correct="false">ng run-dev</answer>
+    <answer correct="true">ng serve</answer>
+    <answer correct="false">ng launch</answer>
+    <answer correct="false">ng host</answer>
+    <explanation lang="en">ng serve builds the app in memory, serves it locally and reloads the browser when files change.</explanation>
+  </question>
+  <question id="prog_angular_006" level="1">
+    <prompt lang="en">By default, at which address does ng serve serve the app?</prompt>
+    <answer correct="false">http://localhost:3000</answer>
+    <answer correct="false">http://localhost:8080</answer>
+    <answer correct="true">http://localhost:4200</answer>
+    <answer correct="false">http://localhost:5173</answer>
+    <explanation lang="en">The dev server listens on port 4200 by default. The --port option changes it.</explanation>
+  </question>
+  <question id="prog_angular_007" level="1">
+    <prompt lang="en">What does ng generate component header do?</prompt>
+    <answer correct="true">Creates a new header component's files</answer>
+    <answer correct="false">Downloads a header from the Angular site</answer>
+    <answer correct="false">Renames the app to header</answer>
+    <answer correct="false">Adds a header to every page automatically</answer>
+    <explanation lang="en">The CLI creates the component's class, template, styles and test file. The short form is ng g c header.</explanation>
+  </question>
+  <question id="prog_angular_008" level="1">
+    <prompt lang="en">What does ng build do?</prompt>
+    <answer correct="false">Starts the app on a public server</answer>
+    <answer correct="true">Compiles the app into deployable files</answer>
+    <answer correct="false">Deletes all unused components</answer>
+    <answer correct="false">Upgrades Angular to the latest version</answer>
+    <explanation lang="en">ng build compiles and optimizes the app and writes the output to the dist folder. It uses the production configuration by default.</explanation>
+  </question>
+  <question id="prog_angular_009" level="1">
+    <prompt lang="en">Which decorator turns a class into an Angular component?</prompt>
+    <answer correct="false">@Injectable</answer>
+    <answer correct="false">@Directive</answer>
+    <answer correct="false">@Pipe</answer>
+    <answer correct="true">@Component</answer>
+    <explanation lang="en">@Component gives the class a selector and a template, so Angular can render it as part of the UI.</explanation>
+  </question>
+  <question id="prog_angular_010" level="1">
+    <prompt lang="en">A component has selector: 'app-header'. How is it used in a template?</prompt>
+    <answer correct="true">&lt;app-header /&gt;</answer>
+    <answer correct="false">{{ app-header }}</answer>
+    <answer correct="false">&lt;component name="app-header"&gt;</answer>
+    <answer correct="false">@app-header()</answer>
+    <explanation lang="en">The selector is the tag name. Angular renders the component wherever &lt;app-header /&gt; appears in a template.</explanation>
+  </question>
+  <question id="prog_angular_011" level="1">
+    <prompt lang="en">Which syntax shows a component property as text in a template?</prompt>
+    <answer correct="false">[title]</answer>
+    <answer correct="false">(title)</answer>
+    <answer correct="true">{{ title }}</answer>
+    <answer correct="false">#title</answer>
+    <explanation lang="en">Double curly braces are interpolation. Angular evaluates the expression and inserts the result as text.</explanation>
+  </question>
+  <question id="prog_angular_012" level="1">
+    <prompt lang="en">What does &lt;img [src]="photoUrl"&gt; do?</prompt>
+    <answer correct="false">Sets src to the literal text photoUrl</answer>
+    <answer correct="true">Binds the src property to photoUrl's value</answer>
+    <answer correct="false">Listens for an event named src on the image</answer>
+    <answer correct="false">Creates a template variable named src</answer>
+    <explanation lang="en">Square brackets are property binding. Angular evaluates photoUrl and keeps the element's src in sync with it.</explanation>
+  </question>
+  <question id="prog_angular_013" level="1">
+    <prompt lang="en">Which syntax runs save() when a button is clicked?</prompt>
+    <answer correct="false">&lt;button [click]="save()"&gt;</answer>
+    <answer correct="false">&lt;button {click}="save()"&gt;</answer>
+    <answer correct="false">&lt;button #click="save()"&gt;</answer>
+    <answer correct="true">&lt;button (click)="save()"&gt;</answer>
+    <explanation lang="en">Parentheses are event binding. Angular listens for the click event and runs the statement each time it fires.</explanation>
+  </question>
+  <question id="prog_angular_014" level="1">
+    <prompt lang="en">What kind of binding is [(ngModel)]="name"?</prompt>
+    <answer correct="true">Two-way binding</answer>
+    <answer correct="false">One-time binding</answer>
+    <answer correct="false">Attribute binding</answer>
+    <answer correct="false">Style binding</answer>
+    <explanation lang="en">The [( )] "banana in a box" syntax combines a property binding and an event binding, so data flows both ways.</explanation>
+  </question>
+  <question id="prog_angular_015" level="1">
+    <prompt lang="en">Which built-in block shows content only when a condition is true?</prompt>
+    <answer correct="false">@for</answer>
+    <answer correct="true">@if</answer>
+    <answer correct="false">@defer</answer>
+    <answer correct="false">@let</answer>
+    <explanation lang="en">@if (condition) { ... } renders its content only while the condition is truthy. An @else block can follow it.</explanation>
+  </question>
+  <question id="prog_angular_016" level="1">
+    <prompt lang="en">Which built-in block repeats a template for each item in a list?</prompt>
+    <answer correct="false">@switch</answer>
+    <answer correct="false">@if</answer>
+    <answer correct="false">@repeat</answer>
+    <answer correct="true">@for</answer>
+    <explanation lang="en">@for (item of items; track item.id) { ... } renders its content once for each item in the collection.</explanation>
+  </question>
+  <question id="prog_angular_017" level="1">
+    <prompt lang="en">What is a pipe in an Angular template?</prompt>
+    <answer correct="false">A channel that sends data to the server</answer>
+    <answer correct="false">A link that connects two routes together</answer>
+    <answer correct="true">A function that formats a value for display</answer>
+    <answer correct="false">A CSS rule that controls the page layout</answer>
+    <explanation lang="en">A pipe transforms a value in a template before it is shown, for example {{ price | currency }} shows a number as money.</explanation>
+  </question>
+  <question id="prog_angular_018" level="1">
+    <prompt lang="en">What does {{ 'angular' | uppercase }} display?</prompt>
+    <answer correct="true">ANGULAR</answer>
+    <answer correct="false">Angular</answer>
+    <answer correct="false">angular</answer>
+    <answer correct="false">aNGULAR</answer>
+    <explanation lang="en">The built-in uppercase pipe converts the whole string to capital letters.</explanation>
+  </question>
+  <question id="prog_angular_019" level="1">
+    <prompt lang="en">What is a service in Angular?</prompt>
+    <answer correct="false">A component with no template of its own</answer>
+    <answer correct="false">A server that hosts the app</answer>
+    <answer correct="false">A special kind of route</answer>
+    <answer correct="true">A class for shared logic or data</answer>
+    <explanation lang="en">Services hold logic that many parts of the app need, such as loading data, and Angular injects them where they are used.</explanation>
+  </question>
+  <question id="prog_angular_020" level="1">
+    <prompt lang="en">Which function gets a service inside a component in modern Angular?</prompt>
+    <answer correct="false">require()</answer>
+    <answer correct="true">inject()</answer>
+    <answer correct="false">import()</answer>
+    <answer correct="false">provide()</answer>
+    <explanation lang="en">private api = inject(ApiService); asks Angular's dependency injection for an instance of the service.</explanation>
+  </question>
+  <question id="prog_angular_021" level="1">
+    <prompt lang="en">Which @Component property points to a separate HTML file for the template?</prompt>
+    <answer correct="true">templateUrl</answer>
+    <answer correct="false">htmlFile</answer>
+    <answer correct="false">templatePath</answer>
+    <answer correct="false">view</answer>
+    <explanation lang="en">templateUrl: './header.html' loads the template from a file. The template property holds inline HTML instead.</explanation>
+  </question>
+  <question id="prog_angular_022" level="1">
+    <prompt lang="en">What is a signal in Angular?</prompt>
+    <answer correct="false">A message the app sends to the server</answer>
+    <answer correct="false">A browser event such as a click or a keydown</answer>
+    <answer correct="true">A value that notifies its readers on change</answer>
+    <answer correct="false">A route that loads only when needed</answer>
+    <explanation lang="en">A signal holds a value and tells Angular which parts of the app read it, so they update when the value changes.</explanation>
+  </question>
+  <question id="prog_angular_023" level="1">
+    <prompt lang="en">count = signal(0). How do you read its value?</prompt>
+    <answer correct="false">count.value</answer>
+    <answer correct="false">count.get</answer>
+    <answer correct="false">count[0]</answer>
+    <answer correct="true">count()</answer>
+    <explanation lang="en">A signal is a getter function. Calling count() returns the current value, also in templates: {{ count() }}.</explanation>
+  </question>
+  <question id="prog_angular_024" level="1">
+    <prompt lang="en">count = signal(0). Which line sets its value to 5?</prompt>
+    <answer correct="false">count = 5</answer>
+    <answer correct="false">count(5)</answer>
+    <answer correct="true">count.set(5)</answer>
+    <answer correct="false">count.value = 5</answer>
+    <explanation lang="en">set() replaces the value of a writable signal and notifies everything that reads it.</explanation>
+  </question>
+  <question id="prog_angular_025" level="1">
+    <prompt lang="en">Where does the router display the component of the current route?</prompt>
+    <answer correct="false">In &lt;router-view&gt;</answer>
+    <answer correct="true">In &lt;router-outlet /&gt;</answer>
+    <answer correct="false">In &lt;ng-route&gt;</answer>
+    <answer correct="false">Directly in the &lt;body&gt; tag</answer>
+    <explanation lang="en">&lt;router-outlet /&gt; marks where routed content goes. The router renders the matched component right next to it.</explanation>
+  </question>
+  <question id="prog_angular_026" level="1">
+    <prompt lang="en">Which link goes to /about without reloading the page?</prompt>
+    <answer correct="false">&lt;a href="/about"&gt;</answer>
+    <answer correct="true">&lt;a routerLink="/about"&gt;</answer>
+    <answer correct="false">&lt;a ng-href="/about"&gt;</answer>
+    <answer correct="false">&lt;a (go)="/about"&gt;</answer>
+    <explanation lang="en">routerLink lets the Angular router swap the view in the browser. A plain href makes the browser load the page again.</explanation>
+  </question>
+  <question id="prog_angular_027" level="1">
+    <prompt lang="en">How do you install the Angular CLI globally with npm?</prompt>
+    <answer correct="true">npm install -g @angular/cli</answer>
+    <answer correct="false">npm install -g angular</answer>
+    <answer correct="false">npm install -g ng-tools</answer>
+    <answer correct="false">npm install -g @angular/core</answer>
+    <explanation lang="en">The CLI lives in the @angular/cli package. After installing it, the ng command is available in the terminal.</explanation>
+  </question>
+  <question id="prog_angular_028" level="1">
+    <prompt lang="en">Components are standalone by default in today's Angular. What does that mean?</prompt>
+    <answer correct="false">They cannot use any other component</answer>
+    <answer correct="false">They run without a browser or server</answer>
+    <answer correct="true">They import what they need, no NgModule</answer>
+    <answer correct="false">Each one must live in a separate project</answer>
+    <explanation lang="en">A standalone component lists its own dependencies in imports, so it does not have to be declared in an NgModule.</explanation>
+  </question>
+  <question id="prog_angular_029" level="1">
+    <prompt lang="en">App's template uses &lt;app-card /&gt;. Where must Card be listed?</prompt>
+    <answer correct="false">In index.html</answer>
+    <answer correct="false">In the styles array</answer>
+    <answer correct="false">In package.json</answer>
+    <answer correct="true">In App's imports array</answer>
+    <explanation lang="en">A standalone component must import every component, directive and pipe its template uses, for example imports: [Card].</explanation>
+  </question>
+  <question id="prog_angular_030" level="1">
+    <prompt lang="en">What is a directive in Angular?</prompt>
+    <answer correct="false">A command you run with the Angular CLI</answer>
+    <answer correct="false">A file that lists the app's routing rules</answer>
+    <answer correct="true">A class that adds behavior to elements</answer>
+    <answer correct="false">A special type of HTTP request</answer>
+    <explanation lang="en">Directives change how elements look or behave. Components are directives that also have their own template.</explanation>
+  </question>
+  <question id="prog_angular_031" level="1">
+    <prompt lang="en">The component class has title = 'Shop'. What does &lt;h1&gt;{{ title }}&lt;/h1&gt; show?</prompt>
+    <answer correct="false">title</answer>
+    <answer correct="false">{{ title }}</answer>
+    <answer correct="true">Shop</answer>
+    <answer correct="false">Nothing until you call title()</answer>
+    <explanation lang="en">The template can read the component's properties. Interpolation inserts the current value, so the heading reads Shop.</explanation>
+  </question>
+  <question id="prog_angular_032" level="1">
+    <prompt lang="en">Older Angular code uses *ngIf. What do current templates use instead?</prompt>
+    <answer correct="false">ng-if="..."</answer>
+    <answer correct="false">v-if="..."</answer>
+    <answer correct="false">{#if ...}</answer>
+    <answer correct="true">@if (...) { }</answer>
+    <explanation lang="en">The built-in @if block replaced *ngIf, which is deprecated since v20. Likewise @for and @switch replace *ngFor and *ngSwitch.</explanation>
+  </question>
+  <question id="prog_angular_033" level="1">
+    <prompt lang="en">Which Angular service sends HTTP requests to a server?</prompt>
+    <answer correct="true">HttpClient</answer>
+    <answer correct="false">FetchService</answer>
+    <answer correct="false">Router</answer>
+    <answer correct="false">XhrModule</answer>
+    <explanation lang="en">HttpClient from @angular/common/http has methods like get and post that return an Observable of the response.</explanation>
+  </question>
+  <question id="prog_angular_034" level="1">
+    <prompt lang="en">What does ng test do?</prompt>
+    <answer correct="false">Checks the code style</answer>
+    <answer correct="true">Runs the project's unit tests</answer>
+    <answer correct="false">Tests the internet connection</answer>
+    <answer correct="false">Deploys the app to a test server</answer>
+    <explanation lang="en">ng test builds the app for testing and runs the unit tests, running them again when files change.</explanation>
+  </question>
+  <question id="prog_angular_035" level="1">
+    <prompt lang="en">Which block can follow @for to show content when the list is empty?</prompt>
+    <answer correct="false">@else</answer>
+    <answer correct="true">@empty</answer>
+    <answer correct="false">@none</answer>
+    <answer correct="false">@default</answer>
+    <explanation lang="en">@for (...) { ... } @empty { &lt;p&gt;No items&lt;/p&gt; } renders the @empty content when the collection has no items.</explanation>
+  </question>
+  <question id="prog_angular_036" level="1">
+    <prompt lang="en">How do you write an alternative block for @if (loggedIn)?</prompt>
+    <answer correct="true">@if (loggedIn) {...} @else {...}</answer>
+    <answer correct="false">@if (loggedIn) {...} else {...}</answer>
+    <answer correct="false">@if (loggedIn) {...} @otherwise {...}</answer>
+    <answer correct="false">@if (!loggedIn) @then {...}</answer>
+    <explanation lang="en">An @else block right after the @if block renders when the condition is falsy, and @else if adds more conditions.</explanation>
+  </question>
+  <question id="prog_angular_037" level="1">
+    <prompt lang="en">Which command adds a library and runs its setup, like Angular Material?</prompt>
+    <answer correct="false">ng install @angular/material</answer>
+    <answer correct="true">ng add @angular/material</answer>
+    <answer correct="false">ng import @angular/material</answer>
+    <answer correct="false">ng get @angular/material</answer>
+    <explanation lang="en">ng add installs the package and runs its setup schematic, which can update config files and add providers.</explanation>
+  </question>
+  <question id="prog_angular_038" level="1">
+    <prompt lang="en">Which @Component property holds CSS for that component only?</prompt>
+    <answer correct="false">css</answer>
+    <answer correct="false">theme</answer>
+    <answer correct="true">styles</answer>
+    <answer correct="false">classList</answer>
+    <explanation lang="en">styles holds inline CSS and styleUrl points to a CSS file. By default these styles apply only to the component's own template.</explanation>
+  </question>
+  <question id="prog_angular_039" level="1">
+    <prompt lang="en">What does a component's template contain?</prompt>
+    <answer correct="false">The unit tests for the component</answer>
+    <answer correct="false">The address of the backend server</answer>
+    <answer correct="false">The list of npm packages it uses</answer>
+    <answer correct="true">The HTML that the component renders</answer>
+    <explanation lang="en">The template is HTML with Angular syntax such as bindings and control flow. It describes what the component shows.</explanation>
+  </question>
+  <question id="prog_angular_040" level="1">
+    <prompt lang="en">How is AngularJS related to today's Angular?</prompt>
+    <answer correct="false">It is the same framework under a new name</answer>
+    <answer correct="true">It is the old 1.x framework, now unsupported</answer>
+    <answer correct="false">It is Angular's testing library</answer>
+    <answer correct="false">It is the version of Angular for mobile apps</answer>
+    <explanation lang="en">AngularJS is the original 1.x framework. Angular, from version 2 on, is a full rewrite, and AngularJS support ended in 2021.</explanation>
+  </question>
+  <question id="prog_angular_041" level="2">
+    <prompt lang="en">How do you declare a signal input named label in a component?</prompt>
+    <answer correct="false">label = signal.input('');</answer>
+    <answer correct="false">@Prop() label: string;</answer>
+    <answer correct="false">label = output&lt;string&gt;();</answer>
+    <answer correct="true">label = input&lt;string&gt;();</answer>
+    <explanation lang="en">input() creates a read-only signal that receives the value the parent binds, as in &lt;app-tag [label]="name" /&gt;.</explanation>
+  </question>
+  <question id="prog_angular_042" level="2">
+    <prompt lang="en">A child has saved = output&lt;string&gt;(). How does it send an event to the parent?</prompt>
+    <answer correct="true">this.saved.emit('done')</answer>
+    <answer correct="false">this.saved.set('done')</answer>
+    <answer correct="false">this.saved.next('done')</answer>
+    <answer correct="false">this.saved('done')</answer>
+    <explanation lang="en">output() returns an OutputEmitterRef. Calling emit() sends the value to the parent's (saved) listener.</explanation>
+  </question>
+  <question id="prog_angular_043" level="2">
+    <prompt lang="en">How does the parent run onSaved with the value of the child's saved output?</prompt>
+    <answer correct="false">&lt;app-form [saved]="onSaved($event)" /&gt;</answer>
+    <answer correct="false">&lt;app-form saved="onSaved($event)" /&gt;</answer>
+    <answer correct="true">&lt;app-form (saved)="onSaved($event)" /&gt;</answer>
+    <answer correct="false">&lt;app-form #saved="onSaved($event)" /&gt;</answer>
+    <explanation lang="en">Outputs use event binding. $event holds the value the child passed to emit().</explanation>
+  </question>
+  <question id="prog_angular_044" level="2">
+    <prompt lang="en">Which line declares an input that the parent must always provide?</prompt>
+    <answer correct="true">id = input.required&lt;string&gt;();</answer>
+    <answer correct="false">id = input&lt;string&gt;({ must: true });</answer>
+    <answer correct="false">id = input&lt;string&gt;(required);</answer>
+    <answer correct="false">id = required(input&lt;string&gt;());</answer>
+    <explanation lang="en">input.required() makes the compiler report an error when a parent uses the component without binding that input.</explanation>
+  </question>
+  <question id="prog_angular_045" level="2">
+    <prompt lang="en">What does the older @Input() decorator do on a class property?</prompt>
+    <answer correct="false">Reads a value from a form text field</answer>
+    <answer correct="false">Marks the property as private</answer>
+    <answer correct="false">Saves it in local storage</answer>
+    <answer correct="true">Lets a parent bind a value into it</answer>
+    <explanation lang="en">@Input() is the decorator-based way to declare an input. It still works, but new code usually uses the input() function.</explanation>
+  </question>
+  <question id="prog_angular_046" level="2">
+    <prompt lang="en">What does computed() create?</prompt>
+    <answer correct="false">A writable signal you change with set()</answer>
+    <answer correct="true">A read-only signal based on other signals</answer>
+    <answer correct="false">An Observable that emits a value over time</answer>
+    <answer correct="false">A timer that recalculates every second</answer>
+    <explanation lang="en">const total = computed(() =&gt; price() * qty()); recalculates when price or qty changes. It has no set method.</explanation>
+  </question>
+  <question id="prog_angular_047" level="2">
+    <prompt lang="en">Which line adds 1 to count = signal(0) based on its current value?</prompt>
+    <answer correct="false">count.set(c =&gt; c + 1)</answer>
+    <answer correct="false">count.next(count() + 1)</answer>
+    <answer correct="true">count.update(c =&gt; c + 1)</answer>
+    <answer correct="false">count.value++</answer>
+    <explanation lang="en">update() passes the current value to a function and stores what it returns, while set() just replaces the value.</explanation>
+  </question>
+  <question id="prog_angular_048" level="2">
+    <prompt lang="en">Why does @for require a track expression?</prompt>
+    <answer correct="false">To sort the list by the tracked field</answer>
+    <answer correct="false">To limit how many items are rendered</answer>
+    <answer correct="false">To make the list read-only in the template</answer>
+    <answer correct="true">To know each item's identity and reuse DOM</answer>
+    <explanation lang="en">track item.id tells Angular which item is which, so on changes it keeps or moves existing DOM nodes instead of rebuilding them.</explanation>
+  </question>
+  <question id="prog_angular_049" level="2">
+    <prompt lang="en">Inside @for, which variable holds the current item's position?</prompt>
+    <answer correct="true">$index</answer>
+    <answer correct="false">$position</answer>
+    <answer correct="false">$i</answer>
+    <answer correct="false">$key</answer>
+    <explanation lang="en">@for provides $index, $first, $last, $even, $odd and $count. $index starts at 0.</explanation>
+  </question>
+  <question id="prog_angular_050" level="2">
+    <prompt lang="en">Which built-in block picks one of several cases by a value?</prompt>
+    <answer correct="false">@if with @case and @else</answer>
+    <answer correct="false">@for with @when and @empty</answer>
+    <answer correct="true">@switch with @case and @default</answer>
+    <answer correct="false">@match with @arm and @default</answer>
+    <explanation lang="en">@switch (status) { @case ('ok') {...} @default {...} } renders the case equal to the value, with no fall-through.</explanation>
+  </question>
+  <question id="prog_angular_051" level="2">
+    <prompt lang="en">What does effect() do?</prompt>
+    <answer correct="false">Creates a new signal from other signals</answer>
+    <answer correct="true">Reruns code when signals it reads change</answer>
+    <answer correct="false">Delays a signal update by a second</answer>
+    <answer correct="false">Sends a signal's value to the server</answer>
+    <explanation lang="en">effect runs a side effect, such as logging or saving to localStorage, and reruns it whenever a signal it read changes.</explanation>
+  </question>
+  <question id="prog_angular_052" level="2">
+    <prompt lang="en">{{ today | date:'shortDate' }}: what is 'shortDate'?</prompt>
+    <answer correct="true">A parameter passed to the date pipe</answer>
+    <answer correct="false">A second pipe applied after date</answer>
+    <answer correct="false">The name of a CSS class for dates</answer>
+    <answer correct="false">A variable defined in the component</answer>
+    <explanation lang="en">A colon after the pipe name passes a parameter to it. More parameters are separated by more colons.</explanation>
+  </question>
+  <question id="prog_angular_053" level="2">
+    <prompt lang="en">Why does ng build report {{ usr.name }} when the class has no usr field?</prompt>
+    <answer correct="false">The browser checks the HTML during each build</answer>
+    <answer correct="false">Angular runs every template in tests</answer>
+    <answer correct="true">Templates are type-checked against the class</answer>
+    <answer correct="false">ESLint runs on every build by default</answer>
+    <explanation lang="en">The Angular compiler turns templates into TypeScript code and type-checks it, so a name the class lacks fails the build.</explanation>
+  </question>
+  <question id="prog_angular_054" level="2">
+    <prompt lang="en">What does the async pipe do with an Observable in a template?</prompt>
+    <answer correct="false">Converts it to a Promise</answer>
+    <answer correct="false">Delays rendering until the page loads</answer>
+    <answer correct="false">Runs it on a background thread</answer>
+    <answer correct="true">Subscribes and shows the latest value</answer>
+    <explanation lang="en">{{ user$ | async }} subscribes, shows each new value and unsubscribes automatically when the component is destroyed.</explanation>
+  </question>
+  <question id="prog_angular_055" level="2">
+    <prompt lang="en">Which binding sets an HTML attribute that has no matching DOM property?</prompt>
+    <answer correct="false">[data-id]="id"</answer>
+    <answer correct="true">[attr.data-id]="id"</answer>
+    <answer correct="false">(data-id)="id"</answer>
+    <answer correct="false">{data-id}="id"</answer>
+    <explanation lang="en">Property binding targets DOM properties. The attr. prefix sets the HTML attribute itself, as data-* attributes need.</explanation>
+  </question>
+  <question id="prog_angular_056" level="2">
+    <prompt lang="en">What does [class.active]="isActive" do?</prompt>
+    <answer correct="true">Adds class active while isActive is truthy</answer>
+    <answer correct="false">Sets the class attribute to the text isActive</answer>
+    <answer correct="false">Removes all other classes</answer>
+    <answer correct="false">Creates a CSS class named active</answer>
+    <explanation lang="en">A class binding adds or removes one CSS class on the element and leaves the other classes alone.</explanation>
+  </question>
+  <question id="prog_angular_057" level="2">
+    <prompt lang="en">What does [style.width.px]="size" do when size is 200?</prompt>
+    <answer correct="false">Sets the width to 200%</answer>
+    <answer correct="false">Adds a class named width</answer>
+    <answer correct="true">Sets the width to 200px</answer>
+    <answer correct="false">Sets the width attribute to the text size</answer>
+    <explanation lang="en">A style binding can include a unit. Here Angular sets the element's inline style to width: 200px.</explanation>
+  </question>
+  <question id="prog_angular_058" level="2">
+    <prompt lang="en">In (input)="onType($event)", what is $event?</prompt>
+    <answer correct="false">The component instance</answer>
+    <answer correct="true">The DOM event object</answer>
+    <answer correct="false">The field's previous value</answer>
+    <answer correct="false">An Observable of keystrokes</answer>
+    <explanation lang="en">For DOM events, $event is the native event object, so onType can read event.target and the new value.</explanation>
+  </question>
+  <question id="prog_angular_059" level="2">
+    <prompt lang="en">What does (keyup.enter)="search()" do?</prompt>
+    <answer correct="true">Runs search() when Enter is released</answer>
+    <answer correct="false">Runs search() on every key</answer>
+    <answer correct="false">Blocks the Enter key in the field</answer>
+    <answer correct="false">Runs search() once when the page loads</answer>
+    <explanation lang="en">Angular supports key filters on keyboard events, so the handler runs only for the Enter key.</explanation>
+  </question>
+  <question id="prog_angular_060" level="2">
+    <prompt lang="en">What does #email in &lt;input #email&gt; create?</prompt>
+    <answer correct="false">A CSS id selector for styling the input</answer>
+    <answer correct="false">A rule that makes the field required</answer>
+    <answer correct="true">A template variable that refers to the input</answer>
+    <answer correct="false">A new signal named email in the class</answer>
+    <explanation lang="en">A template reference variable lets other parts of the template use the element, for example (click)="send(email.value)".</explanation>
+  </question>
+  <question id="prog_angular_061" level="2">
+    <prompt lang="en">Why put setup that uses inputs in ngOnInit and not in the constructor?</prompt>
+    <answer correct="false">The constructor cannot access this yet</answer>
+    <answer correct="false">ngOnInit always runs before the constructor</answer>
+    <answer correct="false">Components may not have constructors</answer>
+    <answer correct="true">Inputs are not yet set in the constructor</answer>
+    <explanation lang="en">Angular creates the class first and sets inputs afterward. ngOnInit runs once after the inputs are first set.</explanation>
+  </question>
+  <question id="prog_angular_062" level="2">
+    <prompt lang="en">Which lifecycle hook is the place to clean up timers and subscriptions?</prompt>
+    <answer correct="false">ngOnInit</answer>
+    <answer correct="true">ngOnDestroy</answer>
+    <answer correct="false">ngAfterViewInit</answer>
+    <answer correct="false">ngDoCheck</answer>
+    <explanation lang="en">ngOnDestroy runs right before Angular destroys the component, so it is the place to stop work that would keep running.</explanation>
+  </question>
+  <question id="prog_angular_063" level="2">
+    <prompt lang="en">What does @Injectable({ providedIn: 'root' }) give a service?</prompt>
+    <answer correct="false">A fresh instance for each component using it</answer>
+    <answer correct="false">Access to files in the root folder</answer>
+    <answer correct="true">One shared instance for the whole app</answer>
+    <answer correct="false">A separate copy for every route</answer>
+    <explanation lang="en">The root injector creates one instance on first use. If nothing injects the service, the build can drop it (tree shaking).</explanation>
+  </question>
+  <question id="prog_angular_064" level="2">
+    <prompt lang="en">Which route matches the URL /user/42 and captures 42?</prompt>
+    <answer correct="true">{ path: 'user/:id', component: User }</answer>
+    <answer correct="false">{ path: 'user/{id}', component: User }</answer>
+    <answer correct="false">{ path: 'user/*id', component: User }</answer>
+    <answer correct="false">{ path: 'user?id', component: User }</answer>
+    <explanation lang="en">A colon marks a route parameter. The router stores the value under the name id, for example in ActivatedRoute.paramMap.</explanation>
+  </question>
+  <question id="prog_angular_065" level="2">
+    <prompt lang="en">What is the route { path: '**', component: NotFound } used for?</prompt>
+    <answer correct="false">Matching the home page URL and nothing else</answer>
+    <answer correct="true">A page for any URL no other route matched</answer>
+    <answer correct="false">Loading every route of the app at once</answer>
+    <answer correct="false">Sending all requests to the server</answer>
+    <explanation lang="en">** matches any URL. The router picks the first match in order, so the wildcard route goes last.</explanation>
+  </question>
+  <question id="prog_angular_066" level="2">
+    <prompt lang="en">Why add pathMatch: 'full' to { path: '', redirectTo: 'home' }?</prompt>
+    <answer correct="false">redirectTo works only with pathMatch 'full'</answer>
+    <answer correct="false">It makes the redirect run faster</answer>
+    <answer correct="true">Otherwise '' matches the start of every URL</answer>
+    <answer correct="false">It keeps the query string after redirecting</answer>
+    <explanation lang="en">With the default 'prefix', an empty path matches the start of every URL. 'full' redirects only when the whole URL is empty.</explanation>
+  </question>
+  <question id="prog_angular_067" level="2">
+    <prompt lang="en">How does a component navigate to /home from code?</prompt>
+    <answer correct="false">window.route('/home')</answer>
+    <answer correct="false">inject(HttpClient).get('/home')</answer>
+    <answer correct="false">this.redirect('/home')</answer>
+    <answer correct="true">inject(Router).navigate(['/home'])</answer>
+    <explanation lang="en">Router.navigate takes an array of path segments, such as ['/user', id], while navigateByUrl takes a full URL string.</explanation>
+  </question>
+  <question id="prog_angular_068" level="2">
+    <prompt lang="en">A template uses [formControl]="name". What must the component import?</prompt>
+    <answer correct="true">ReactiveFormsModule</answer>
+    <answer correct="false">FormsModule</answer>
+    <answer correct="false">HttpClientModule</answer>
+    <answer correct="false">RouterModule</answer>
+    <explanation lang="en">The reactive form directives, such as formControl, formGroup and formControlName, come from ReactiveFormsModule.</explanation>
+  </question>
+  <question id="prog_angular_069" level="2">
+    <prompt lang="en">[(ngModel)] fails with "Can't bind to 'ngModel'". What is usually missing?</prompt>
+    <answer correct="false">ReactiveFormsModule in the app's main.ts</answer>
+    <answer correct="true">FormsModule in the component's imports</answer>
+    <answer correct="false">A name attribute on the component</answer>
+    <answer correct="false">An @Input called ngModel</answer>
+    <explanation lang="en">ngModel belongs to FormsModule, the template-driven forms module. The component must import it to use the directive.</explanation>
+  </question>
+  <question id="prog_angular_070" level="2">
+    <prompt lang="en">What does new FormControl('', Validators.required) do?</prompt>
+    <answer correct="true">Marks the control invalid while empty</answer>
+    <answer correct="false">Prevents typing in the field</answer>
+    <answer correct="false">Fills the field with the word required</answer>
+    <answer correct="false">Hides the field until it is clicked</answer>
+    <explanation lang="en">Validators.required adds a required error when the value is empty, so control.valid is false and errors has a required key.</explanation>
+  </question>
+  <question id="prog_angular_071" level="2">
+    <prompt lang="en">Inside &lt;form [formGroup]="form"&gt;, how is an input linked to the email control?</prompt>
+    <answer correct="false">ngModel="form.email"</answer>
+    <answer correct="false">[control]="form.email"</answer>
+    <answer correct="false">name="form.controls.email"</answer>
+    <answer correct="true">formControlName="email"</answer>
+    <explanation lang="en">formControlName looks up the control by name in the parent FormGroup and keeps the input and the control in sync.</explanation>
+  </question>
+  <question id="prog_angular_072" level="2">
+    <prompt lang="en">What does http.get&lt;User[]&gt;('/api/users') return?</prompt>
+    <answer correct="false">The array of users, returned right away</answer>
+    <answer correct="false">A Promise that resolves to the users</answer>
+    <answer correct="true">An Observable that emits the response</answer>
+    <answer correct="false">A signal that holds the users</answer>
+    <explanation lang="en">HttpClient methods return Observables. The request is sent when something subscribes, for example the async pipe.</explanation>
+  </question>
+  <question id="prog_angular_073" level="2">
+    <prompt lang="en">What is an RxJS Observable?</prompt>
+    <answer correct="false">A constant value that can never change</answer>
+    <answer correct="true">A stream that can emit many values over time</answer>
+    <answer correct="false">A list of values stored in the browser</answer>
+    <answer correct="false">A function that runs exactly once, at startup</answer>
+    <explanation lang="en">An Observable delivers values, an error or completion to its subscribers. Angular uses it for HTTP, router events and forms.</explanation>
+  </question>
+  <question id="prog_angular_074" level="2">
+    <prompt lang="en">Which RxJS operator changes each emitted value, like Array.map?</prompt>
+    <answer correct="false">filter</answer>
+    <answer correct="false">tap</answer>
+    <answer correct="false">take</answer>
+    <answer correct="true">map</answer>
+    <explanation lang="en">obs.pipe(map(x =&gt; x * 2)) emits each source value multiplied by 2.</explanation>
+  </question>
+  <question id="prog_angular_075" level="2">
+    <prompt lang="en">What does &lt;ng-content /&gt; do in a component's template?</prompt>
+    <answer correct="false">Loads content for the page from the server</answer>
+    <answer correct="false">Creates an empty div as a placeholder</answer>
+    <answer correct="false">Repeats the component's template twice</answer>
+    <answer correct="true">Shows content placed between its tags</answer>
+    <explanation lang="en">Content projection: in &lt;app-card&gt;&lt;p&gt;Hi&lt;/p&gt;&lt;/app-card&gt;, the &lt;p&gt; appears where the card's template has &lt;ng-content /&gt;.</explanation>
+  </question>
+  <question id="prog_angular_076" level="2">
+    <prompt lang="en">What does ViewEncapsulation.Emulated, the default, do to component styles?</prompt>
+    <answer correct="false">Applies them to every element on the page</answer>
+    <answer correct="false">Ignores them in production builds</answer>
+    <answer correct="true">Scopes them to the component's template</answer>
+    <answer correct="false">Moves them into the global styles.css</answer>
+    <explanation lang="en">Angular adds unique attributes to the component's elements and rewrites its CSS selectors, so the styles do not leak out.</explanation>
+  </question>
+  <question id="prog_angular_077" level="2">
+    <prompt lang="en">In component styles, what does the :host selector target?</prompt>
+    <answer correct="true">The component's host element</answer>
+    <answer correct="false">The first element in the template</answer>
+    <answer correct="false">The &lt;body&gt; element</answer>
+    <answer correct="false">The server that hosts the app</answer>
+    <explanation lang="en">:host styles the element that matches the component's selector, such as &lt;app-card&gt; itself, from inside the component's CSS.</explanation>
+  </question>
+  <question id="prog_angular_078" level="2">
+    <prompt lang="en">What does a structural directive do that an attribute directive does not?</prompt>
+    <answer correct="false">Changes an element's color and font</answer>
+    <answer correct="false">Listens to click events on the element</answer>
+    <answer correct="false">Reads the element's attributes</answer>
+    <answer correct="true">Adds or removes elements from the DOM</answer>
+    <explanation lang="en">Attribute directives change the look or behavior of an existing element. Structural ones, like the older *ngIf, change the DOM layout.</explanation>
+  </question>
+  <question id="prog_angular_079" level="2">
+    <prompt lang="en">How is a custom pipe defined?</prompt>
+    <answer correct="false">A function named pipe() exported from a file</answer>
+    <answer correct="true">A class with @Pipe and a transform() method</answer>
+    <answer correct="false">A CSS rule that has the same name as the pipe</answer>
+    <answer correct="false">A component with an empty template</answer>
+    <explanation lang="en">@Pipe({ name: 'initials' }) on a class that implements PipeTransform. Angular calls transform(value, ...args) to get the output.</explanation>
+  </question>
+  <question id="prog_angular_080" level="2">
+    <prompt lang="en">What is &lt;ng-container&gt; useful for?</prompt>
+    <answer correct="true">Grouping elements without a DOM element</answer>
+    <answer correct="false">Lazy loading a component on demand</answer>
+    <answer correct="false">Holding the app's global styles</answer>
+    <answer correct="false">Defining a new route inside the template</answer>
+    <explanation lang="en">&lt;ng-container&gt; renders no element of its own, so it can hold directives or group content without an extra wrapper.</explanation>
+  </question>
+  <question id="prog_angular_081" level="3">
+    <prompt lang="en">A child has value = model(0). How does the parent bind it two-way to count?</prompt>
+    <answer correct="false">&lt;app-stepper [value]="count" /&gt;</answer>
+    <answer correct="false">&lt;app-stepper (value)="count" /&gt;</answer>
+    <answer correct="false">&lt;app-stepper [[value]]="count" /&gt;</answer>
+    <answer correct="true">&lt;app-stepper [(value)]="count" /&gt;</answer>
+    <explanation lang="en">model() is a writable input. When the child calls value.set(), the parent's count updates through [(value)].</explanation>
+  </question>
+  <question id="prog_angular_082" level="3">
+    <prompt lang="en">What does [(size)]="s" expand to?</prompt>
+    <answer correct="false">[size]="s" (size)="s = $event"</answer>
+    <answer correct="true">[size]="s" (sizeChange)="s = $event"</answer>
+    <answer correct="false">[sizeChange]="s" (size)="s"</answer>
+    <answer correct="false">[size]="s" (change)="s = $event"</answer>
+    <explanation lang="en">Two-way binding is a property binding plus an event binding. The event name is the property name with Change added.</explanation>
+  </question>
+  <question id="prog_angular_083" level="3">
+    <prompt lang="en">What does disabled = input(false, { transform: booleanAttribute }) allow?</prompt>
+    <answer correct="true">Writing &lt;app-btn disabled /&gt; to get true</answer>
+    <answer correct="false">Binding only numbers to the input</answer>
+    <answer correct="false">Changing the input from inside the button</answer>
+    <answer correct="false">Hiding the input from the parent</answer>
+    <explanation lang="en">booleanAttribute turns a present attribute, even an empty string, into true, like the native disabled attribute.</explanation>
+  </question>
+  <question id="prog_angular_084" level="3">
+    <prompt lang="en">A component has name = input(''). What happens on this.name.set('x')?</prompt>
+    <answer correct="false">It updates the parent's bound value too</answer>
+    <answer correct="false">It works but logs a warning</answer>
+    <answer correct="true">A compile error: inputs are read-only</answer>
+    <answer correct="false">It resets the input to its default</answer>
+    <explanation lang="en">input() returns an InputSignal, which has no set method. Use model() for a value the component itself may change.</explanation>
+  </question>
+  <question id="prog_angular_085" level="3">
+    <prompt lang="en">When is linkedSignal a better fit than computed?</prompt>
+    <answer correct="false">When the value never changes after startup</answer>
+    <answer correct="true">When the derived value must be writable</answer>
+    <answer correct="false">When reading values from an Observable</answer>
+    <answer correct="false">When the value comes from a route</answer>
+    <explanation lang="en">linkedSignal(() =&gt; options()[0]) can be set by hand, and it resets to a new computed value when options changes.</explanation>
+  </question>
+  <question id="prog_angular_086" level="3">
+    <prompt lang="en">Inside computed(), what does untracked(() =&gt; b()) do?</prompt>
+    <answer correct="false">Deletes the signal b after reading it</answer>
+    <answer correct="false">Reads the value b had before the change</answer>
+    <answer correct="false">Delays reading b until the browser is idle</answer>
+    <answer correct="true">Reads b without making it a dependency</answer>
+    <explanation lang="en">Signals read inside untracked are not tracked, so later changes to b do not make the computed recalculate.</explanation>
+  </question>
+  <question id="prog_angular_087" level="3">
+    <prompt lang="en">What does toSignal(user$) return when no initialValue is given?</prompt>
+    <answer correct="false">An Observable that emits signals</answer>
+    <answer correct="false">A writable signal with set and update</answer>
+    <answer correct="true">A signal whose type includes undefined</answer>
+    <answer correct="false">A Promise that resolves with the first value</answer>
+    <explanation lang="en">Until user$ emits, the signal has no value and returns undefined. initialValue or requireSync: true removes the undefined.</explanation>
+  </question>
+  <question id="prog_angular_088" level="3">
+    <prompt lang="en">const s = new Subject(); s.next(1); s.subscribe(v =&gt; log(v)); s.next(2); What is logged?</prompt>
+    <answer correct="false">1 and 2</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">Nothing</answer>
+    <answer correct="false">1</answer>
+    <explanation lang="en">A Subject does not store values. The subscriber joined after 1 was sent, so it receives only 2.</explanation>
+  </question>
+  <question id="prog_angular_089" level="3">
+    <prompt lang="en">const s = new BehaviorSubject(0); s.next(1); s.subscribe(v =&gt; log(v)); s.next(2); What is logged?</prompt>
+    <answer correct="false">0, 1, 2</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">0, 2</answer>
+    <answer correct="true">1, 2</answer>
+    <explanation lang="en">A BehaviorSubject keeps its current value and gives it to each new subscriber, so it logs 1 and then 2.</explanation>
+  </question>
+  <question id="prog_angular_090" level="3">
+    <prompt lang="en">Why is switchMap common for search-as-you-type HTTP calls?</prompt>
+    <answer correct="true">It cancels the previous request</answer>
+    <answer correct="false">It runs all requests in parallel and merges</answer>
+    <answer correct="false">It retries failed requests</answer>
+    <answer correct="false">It caches all results</answer>
+    <explanation lang="en">switchMap unsubscribes from the previous inner Observable, so a slow old response can never overwrite newer results.</explanation>
+  </question>
+  <question id="prog_angular_091" level="3">
+    <prompt lang="en">What does debounceTime(300) do to a stream of keystrokes?</prompt>
+    <answer correct="false">Emits every 300 ms no matter what</answer>
+    <answer correct="false">Delays each value by 300 ms</answer>
+    <answer correct="true">Emits only after 300 ms of silence</answer>
+    <answer correct="false">Drops values older than 300 ms</answer>
+    <explanation lang="en">Each new value restarts the timer. Only the last value is emitted once 300 ms pass without a new one.</explanation>
+  </question>
+  <question id="prog_angular_092" level="3">
+    <prompt lang="en">What does takeUntilDestroyed() do in obs$.pipe(takeUntilDestroyed())?</prompt>
+    <answer correct="false">Destroys the component after one value</answer>
+    <answer correct="true">Unsubscribes when the component is destroyed</answer>
+    <answer correct="false">Stops the stream after the first error</answer>
+    <answer correct="false">Makes the Observable never complete or fail</answer>
+    <explanation lang="en">It uses the current DestroyRef to complete the stream on destroy. Outside an injection context, pass it a DestroyRef.</explanation>
+  </question>
+  <question id="prog_angular_093" level="3">
+    <prompt lang="en">A component calls http.get('/api/items') but never subscribes. What happens?</prompt>
+    <answer correct="false">The request is sent once</answer>
+    <answer correct="false">The request is sent and cached</answer>
+    <answer correct="false">Angular throws an error</answer>
+    <answer correct="true">No request is sent</answer>
+    <explanation lang="en">HttpClient Observables are cold: the request goes out only when something subscribes, and again for each new subscription.</explanation>
+  </question>
+  <question id="prog_angular_094" level="3">
+    <prompt lang="en">What does a functional HTTP interceptor look like?</prompt>
+    <answer correct="false">(req) =&gt; req.send()</answer>
+    <answer correct="false">(res) =&gt; res.json()</answer>
+    <answer correct="true">(req, next) =&gt; next(req)</answer>
+    <answer correct="false">() =&gt; fetch(req)</answer>
+    <explanation lang="en">An HttpInterceptorFn gets the request and next and returns next(req). Register it with provideHttpClient(withInterceptors([...])).</explanation>
+  </question>
+  <question id="prog_angular_095" level="3">
+    <prompt lang="en">Why does an interceptor use req.clone({ setHeaders: {...} }) to add a header?</prompt>
+    <answer correct="true">HttpRequest objects are immutable</answer>
+    <answer correct="false">clone() is faster than editing</answer>
+    <answer correct="false">Headers can be set only once per app</answer>
+    <answer correct="false">The original request was already sent</answer>
+    <explanation lang="en">Requests are immutable, so an interceptor makes a changed copy with clone() and passes that copy to next().</explanation>
+  </question>
+  <question id="prog_angular_096" level="3">
+    <prompt lang="en">What does loadComponent: () =&gt; import('./admin').then(m =&gt; m.Admin) do in a route?</prompt>
+    <answer correct="false">Loads Admin's code before the app starts</answer>
+    <answer correct="false">Renders Admin only on the server side</answer>
+    <answer correct="false">Imports Admin into every component file</answer>
+    <answer correct="true">Loads Admin's code only when the route opens</answer>
+    <explanation lang="en">The dynamic import puts Admin in a separate chunk that the browser downloads on the first navigation to the route.</explanation>
+  </question>
+  <question id="prog_angular_097" level="3">
+    <prompt lang="en">What can a CanActivateFn guard return to redirect to /login?</prompt>
+    <answer correct="false">The plain URL string '/login'</answer>
+    <answer correct="true">router.createUrlTree(['/login'])</answer>
+    <answer correct="false">null, so the router picks a route</answer>
+    <answer correct="false">throw new Error('/login')</answer>
+    <explanation lang="en">With router = inject(Router), the guard returns a UrlTree to redirect. true allows, false blocks, and RedirectCommand also redirects.</explanation>
+  </question>
+  <question id="prog_angular_098" level="3">
+    <prompt lang="en">Which guard helps warn about unsaved changes before leaving a page?</prompt>
+    <answer correct="false">canActivate</answer>
+    <answer correct="false">canMatch</answer>
+    <answer correct="true">canDeactivate</answer>
+    <answer correct="false">resolve</answer>
+    <explanation lang="en">canDeactivate runs when navigating away from the route and receives the component, so it can ask before leaving.</explanation>
+  </question>
+  <question id="prog_angular_099" level="3">
+    <prompt lang="en">What does a route resolver do?</prompt>
+    <answer correct="true">Loads data before the route activates</answer>
+    <answer correct="false">Fixes broken or misspelled URLs</answer>
+    <answer correct="false">Resolves CSS conflicts between pages</answer>
+    <answer correct="false">Picks the fastest server for the request</answer>
+    <explanation lang="en">A ResolveFn runs during navigation. The router waits for its data and passes it to the route, for example in route data.</explanation>
+  </question>
+  <question id="prog_angular_100" level="3">
+    <prompt lang="en">A route has children. What must the parent component's template contain?</prompt>
+    <answer correct="false">A list of routerLinks</answer>
+    <answer correct="false">An @for over the children</answer>
+    <answer correct="false">Nothing, children render automatically</answer>
+    <answer correct="true">Its own &lt;router-outlet /&gt;</answer>
+    <explanation lang="en">Child route components render inside the parent's own &lt;router-outlet /&gt;, nested within the parent's view.</explanation>
+  </question>
+  <question id="prog_angular_101" level="3">
+    <prompt lang="en">In template-driven forms, where is the form model created?</prompt>
+    <answer correct="true">By ngModel and other template directives</answer>
+    <answer correct="false">Explicitly, in the component class</answer>
+    <answer correct="false">On the server, when the form is submitted</answer>
+    <answer correct="false">In angular.json, under the forms options</answer>
+    <explanation lang="en">In template-driven forms, directives create the controls. Reactive forms build FormControl and FormGroup objects in the class.</explanation>
+  </question>
+  <question id="prog_angular_102" level="3">
+    <prompt lang="en">What is the difference between setValue and patchValue on a FormGroup?</prompt>
+    <answer correct="false">Only patchValue runs the validators</answer>
+    <answer correct="false">setValue is async and patchValue is sync</answer>
+    <answer correct="true">setValue needs all keys, patchValue some</answer>
+    <answer correct="false">patchValue resets the form first</answer>
+    <explanation lang="en">setValue throws if a control is missing from the object, while patchValue updates only the controls it is given.</explanation>
+  </question>
+  <question id="prog_angular_103" level="3">
+    <prompt lang="en">A user clicks into a field and leaves without typing. What is true of the control?</prompt>
+    <answer correct="false">dirty is true, touched is false</answer>
+    <answer correct="true">touched is true, dirty is false</answer>
+    <answer correct="false">Both are true</answer>
+    <answer correct="false">Both are false</answer>
+    <explanation lang="en">touched becomes true on blur. dirty becomes true only when the user changes the value through the UI.</explanation>
+  </question>
+  <question id="prog_angular_104" level="3">
+    <prompt lang="en">What should a custom validator function return when the value is valid?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">An empty string</answer>
+    <answer correct="false">{ valid: true }</answer>
+    <answer correct="true">null</answer>
+    <explanation lang="en">A ValidatorFn returns null for a valid value, or an errors object such as { tooShort: true } when it is invalid.</explanation>
+  </question>
+  <question id="prog_angular_105" level="3">
+    <prompt lang="en">When is a FormArray the right tool?</prompt>
+    <answer correct="true">For a list of controls whose length changes</answer>
+    <answer correct="false">For a single checkbox or toggle</answer>
+    <answer correct="false">For a form with a fixed set of named fields</answer>
+    <answer correct="false">For sending the form to the server</answer>
+    <explanation lang="en">A FormArray holds controls by index, so items can be pushed or removed, like a list of phone numbers.</explanation>
+  </question>
+  <question id="prog_angular_106" level="3">
+    <prompt lang="en">What does a pure pipe do differently from an impure one?</prompt>
+    <answer correct="false">Reruns on every change detection cycle</answer>
+    <answer correct="false">Can only format strings</answer>
+    <answer correct="true">Reruns only when its inputs change</answer>
+    <answer correct="false">Cannot take parameters</answer>
+    <explanation lang="en">Pipes are pure by default. pure: false makes Angular call transform on every change detection, which costs more.</explanation>
+  </question>
+  <question id="prog_angular_107" level="3">
+    <prompt lang="en">In a directive's metadata, what does host: { '(mouseenter)': 'show()' } do?</prompt>
+    <answer correct="false">Shows the host element when the page loads</answer>
+    <answer correct="true">Runs show() when the mouse enters the host</answer>
+    <answer correct="false">Adds an attribute named mouseenter</answer>
+    <answer correct="false">Binds show() to a CSS class on the host</answer>
+    <explanation lang="en">The host property adds listeners and bindings to the host element. Angular recommends it over @HostListener and @HostBinding.</explanation>
+  </question>
+  <question id="prog_angular_108" level="3">
+    <prompt lang="en">What does Angular turn &lt;div *appUnless="done"&gt; into?</prompt>
+    <answer correct="false">A div with a hidden attribute</answer>
+    <answer correct="false">Two divs, one of them hidden</answer>
+    <answer correct="false">A div with a class named done</answer>
+    <answer correct="true">An &lt;ng-template&gt; wrapping the div</answer>
+    <explanation lang="en">The * prefix is shorthand. The element moves into an &lt;ng-template&gt;, and the directive decides when to render it.</explanation>
+  </question>
+  <question id="prog_angular_109" level="3">
+    <prompt lang="en">What does ViewEncapsulation.None do to a component's styles?</prompt>
+    <answer correct="true">Makes them global for the whole page</answer>
+    <answer correct="false">Removes all of the component's styles</answer>
+    <answer correct="false">Puts them inside a native shadow root</answer>
+    <answer correct="false">Applies them only while running tests</answer>
+    <explanation lang="en">With None, Angular adds the CSS to the page as written, so its selectors can match elements anywhere.</explanation>
+  </question>
+  <question id="prog_angular_110" level="3">
+    <prompt lang="en">What does ViewEncapsulation.ShadowDom use?</prompt>
+    <answer correct="false">An iframe per component</answer>
+    <answer correct="false">Random class names</answer>
+    <answer correct="true">The browser's native Shadow DOM</answer>
+    <answer correct="false">A separate CSS file per page</answer>
+    <explanation lang="en">Angular attaches a shadow root to the host element and puts the component's view and styles inside it.</explanation>
+  </question>
+  <question id="prog_angular_111" level="3">
+    <prompt lang="en">What does ChangeDetectionStrategy.OnPush do?</prompt>
+    <answer correct="false">Checks the component on every browser event</answer>
+    <answer correct="true">Checks the component only when notified</answer>
+    <answer correct="false">Turns off change detection forever</answer>
+    <answer correct="false">Moves rendering to the server</answer>
+    <explanation lang="en">It is the default since v22. The component is checked after new inputs, an event in it, a read signal changing, or markForCheck.</explanation>
+  </question>
+  <question id="prog_angular_112" level="3">
+    <prompt lang="en">In an app that uses zone.js, what does zone.js do for change detection?</prompt>
+    <answer correct="false">Stores the app's state between pages</answer>
+    <answer correct="false">Handles routing between the app's pages</answer>
+    <answer correct="false">Compiles templates in the browser at runtime</answer>
+    <answer correct="true">Tells Angular when async tasks finish</answer>
+    <explanation lang="en">zone.js patches browser APIs like setTimeout, promises and events, so Angular can run change detection after them.</explanation>
+  </question>
+  <question id="prog_angular_113" level="3">
+    <prompt lang="en">New Angular v21+ apps are zoneless. What schedules change detection in them?</prompt>
+    <answer correct="true">Signal updates, template events, markForCheck</answer>
+    <answer correct="false">Every setTimeout, Promise and fetch call</answer>
+    <answer correct="false">Angular's built-in timer, every 100 ms</answer>
+    <answer correct="false">Only manual detectChanges calls in code</answer>
+    <explanation lang="en">Without zone.js, Angular reacts to notifications: signals read in templates, template or host listeners, markForCheck and setInput.</explanation>
+  </question>
+  <question id="prog_angular_114" level="3">
+    <prompt lang="en">What does ngOnChanges receive?</prompt>
+    <answer correct="false">The DOM event that caused the input change</answer>
+    <answer correct="false">A list of changed CSS classes</answer>
+    <answer correct="true">SimpleChanges with old and new values</answer>
+    <answer correct="false">The router's current URL</answer>
+    <explanation lang="en">Each changed input has previousValue, currentValue and firstChange. With bound inputs, the first call comes before ngOnInit.</explanation>
+  </question>
+  <question id="prog_angular_115" level="3">
+    <prompt lang="en">Why use afterNextRender to set up a chart library on a canvas?</prompt>
+    <answer correct="false">It runs before the component's constructor</answer>
+    <answer correct="false">It runs on the server to save time</answer>
+    <answer correct="false">It runs again on every keystroke</answer>
+    <answer correct="true">It runs after rendering, only in the browser</answer>
+    <explanation lang="en">afterNextRender runs once after the next render, when the DOM exists, and never runs during server-side rendering.</explanation>
+  </question>
+  <question id="prog_angular_116" level="3">
+    <prompt lang="en">How does a card component place a header apart from the rest of its projected content?</prompt>
+    <answer correct="false">&lt;ng-content name="card-header" /&gt;</answer>
+    <answer correct="true">&lt;ng-content select="[card-header]" /&gt;</answer>
+    <answer correct="false">&lt;ng-slot name="card-header" /&gt;</answer>
+    <answer correct="false">&lt;ng-content [slot]="card-header" /&gt;</answer>
+    <explanation lang="en">select takes a CSS selector. Matching children go to that slot, and a plain &lt;ng-content /&gt; takes everything else.</explanation>
+  </question>
+  <question id="prog_angular_117" level="3">
+    <prompt lang="en">A template has &lt;input #box&gt;. What does box = viewChild&lt;ElementRef&gt;('box') give?</prompt>
+    <answer correct="true">A signal of the input's ElementRef</answer>
+    <answer correct="false">The current text typed in the input</answer>
+    <answer correct="false">A copy of the component's template</answer>
+    <answer correct="false">An Observable of key presses</answer>
+    <explanation lang="en">viewChild returns a signal that holds the query result. Its value is undefined until the view is created.</explanation>
+  </question>
+  <question id="prog_angular_118" level="3">
+    <prompt lang="en">A component lists CartService in its own providers. What does each instance of it get?</prompt>
+    <answer correct="false">The app-wide CartService</answer>
+    <answer correct="false">No service until bootstrap</answer>
+    <answer correct="false">A read-only proxy</answer>
+    <answer correct="true">Its own CartService instance</answer>
+    <explanation lang="en">Component providers create one instance per component instance, shared with its children and destroyed with it.</explanation>
+  </question>
+  <question id="prog_angular_119" level="3">
+    <prompt lang="en">How do you inject a config value such as an API URL string?</prompt>
+    <answer correct="false">Inject it by the type string directly</answer>
+    <answer correct="false">Put it in a global window variable</answer>
+    <answer correct="true">Create an InjectionToken and provide it</answer>
+    <answer correct="false">Add @Injectable to the string constant</answer>
+    <explanation lang="en">const API_URL = new InjectionToken&lt;string&gt;('API_URL'); then { provide: API_URL, useValue: '...' } and inject(API_URL).</explanation>
+  </question>
+  <question id="prog_angular_120" level="3">
+    <prompt lang="en">Where can inject() be called?</prompt>
+    <answer correct="false">Anywhere, even in a setTimeout callback</answer>
+    <answer correct="true">In a constructor or a field initializer</answer>
+    <answer correct="false">Only inside ngOnInit</answer>
+    <answer correct="false">Only in main.ts</answer>
+    <explanation lang="en">inject() needs an injection context, such as construction, a provider factory or runInInjectionContext. Otherwise it throws.</explanation>
+  </question>
+  <question id="prog_angular_121" level="4">
+    <prompt lang="en">A pure pipe gets an array. The component calls items.push(x). What does the pipe do?</prompt>
+    <answer correct="false">Reruns and shows the new item</answer>
+    <answer correct="true">Does not rerun: same array reference</answer>
+    <answer correct="false">Throws an error about the mutation</answer>
+    <answer correct="false">Reruns only in production builds</answer>
+    <explanation lang="en">A pure pipe reruns only when the input reference changes. Write items = [...items, x] or use an impure pipe.</explanation>
+  </question>
+  <question id="prog_angular_122" level="4">
+    <prompt lang="en">A parent mutates user.name on an object bound to an OnPush child's input. Does the child update?</prompt>
+    <answer correct="false">Yes, always</answer>
+    <answer correct="false">Only if the child uses ngOnChanges</answer>
+    <answer correct="true">No, the input reference did not change</answer>
+    <answer correct="false">Yes, but only in dev mode</answer>
+    <explanation lang="en">Angular compares inputs with Object.is. A mutated object is the same reference, so the OnPush child is not checked.</explanation>
+  </question>
+  <question id="prog_angular_123" level="4">
+    <prompt lang="en">s = signal({ n: 1 }); s.update(o =&gt; { o.n = 2; return o; }); Does computed(() =&gt; s().n) rerun?</prompt>
+    <answer correct="false">Yes, update always notifies readers</answer>
+    <answer correct="false">Yes, but only on the next render</answer>
+    <answer correct="false">It throws a mutation error</answer>
+    <answer correct="true">No, it is the same object reference</answer>
+    <explanation lang="en">Signals compare with Object.is by default. Returning the same object is no change, so dependents keep the old value.</explanation>
+  </question>
+  <question id="prog_angular_124" level="4">
+    <prompt lang="en">const d = computed(() =&gt; heavy(a())); Nothing reads d. How often does heavy run?</prompt>
+    <answer correct="true">Never, computed is lazy</answer>
+    <answer correct="false">Once, when d is created</answer>
+    <answer correct="false">Every time a changes</answer>
+    <answer correct="false">On every change detection</answer>
+    <explanation lang="en">A computed runs only when read, then caches the result until a dependency changes.</explanation>
+  </question>
+  <question id="prog_angular_125" level="4">
+    <prompt lang="en">A login button calls the API on every click. Which operator ignores clicks while a request runs?</prompt>
+    <answer correct="false">switchMap</answer>
+    <answer correct="false">mergeMap</answer>
+    <answer correct="false">concatMap</answer>
+    <answer correct="true">exhaustMap</answer>
+    <explanation lang="en">exhaustMap ignores new source values while its inner Observable is active, while switchMap would cancel and restart the request.</explanation>
+  </question>
+  <question id="prog_angular_126" level="4">
+    <prompt lang="en">An effect reads count. One handler calls set(1), set(2), set(3). How many times does it rerun?</prompt>
+    <answer correct="true">Once, with 3</answer>
+    <answer correct="false">Three times</answer>
+    <answer correct="false">Twice</answer>
+    <answer correct="false">Never</answer>
+    <explanation lang="en">Effects run asynchronously, during change detection, after being scheduled, so they see only the latest value, 3.</explanation>
+  </question>
+  <question id="prog_angular_127" level="4">
+    <prompt lang="en">An effect reads a signal inside a setTimeout callback. Is that signal tracked?</prompt>
+    <answer correct="false">Yes, every read of a signal is tracked</answer>
+    <answer correct="false">Only if the signal is a computed</answer>
+    <answer correct="true">No, only synchronous reads are tracked</answer>
+    <answer correct="false">Yes, but only after the first timeout</answer>
+    <explanation lang="en">Dependencies are recorded only while the effect function runs. Reads in later callbacks happen outside that tracking.</explanation>
+  </question>
+  <question id="prog_angular_128" level="4">
+    <prompt lang="en">selected = linkedSignal(() =&gt; options()[0]). selected is set to 'b', then options changes. Value?</prompt>
+    <answer correct="false">Still 'b', the value that was set</answer>
+    <answer correct="true">The first item of the new options</answer>
+    <answer correct="false">undefined until it is set again</answer>
+    <answer correct="false">An error, since the source changed</answer>
+    <explanation lang="en">A manual set holds until the source changes. Then linkedSignal recomputes, unless a computation option keeps the old value.</explanation>
+  </question>
+  <question id="prog_angular_129" level="4">
+    <prompt lang="en">When does toSignal(obs$) subscribe to obs$?</prompt>
+    <answer correct="false">The first time the signal is read</answer>
+    <answer correct="false">When the template renders</answer>
+    <answer correct="false">Only after obs$ completes</answer>
+    <answer correct="true">Immediately when toSignal is called</answer>
+    <explanation lang="en">toSignal subscribes right away and unsubscribes when its injection context is destroyed, such as the component.</explanation>
+  </question>
+  <question id="prog_angular_130" level="4">
+    <prompt lang="en">Two async pipes in a template read the same http.get Observable. How many requests are sent?</prompt>
+    <answer correct="true">Two, one per subscription</answer>
+    <answer correct="false">One, HttpClient caches it</answer>
+    <answer correct="false">None until a button is clicked</answer>
+    <answer correct="false">One, the async pipe shares it</answer>
+    <explanation lang="en">Each subscription to a cold HttpClient Observable sends its own request. shareReplay(1), or @let with one async pipe, avoids that.</explanation>
+  </question>
+  <question id="prog_angular_131" level="4">
+    <prompt lang="en">What does forkJoin([a$, b$]) emit?</prompt>
+    <answer correct="false">Every value from each source as it arrives</answer>
+    <answer correct="false">The first value that either one emits</answer>
+    <answer correct="true">The last value of each, once all complete</answer>
+    <answer correct="false">A new pair each time both of them emit</answer>
+    <explanation lang="en">forkJoin waits for all sources to complete and emits one array. It fits parallel HTTP calls, which emit once and complete.</explanation>
+  </question>
+  <question id="prog_angular_132" level="4">
+    <prompt lang="en">What does combineLatest([a$, b$]) do?</prompt>
+    <answer correct="false">Waits for both to complete, then emits once</answer>
+    <answer correct="true">Emits both latest values when either emits</answer>
+    <answer correct="false">Emits only when both emit together</answer>
+    <answer correct="false">Emits all of a$ first, and then all of b$</answer>
+    <explanation lang="en">After each source has emitted once, every new value from either one emits an array of the latest values.</explanation>
+  </question>
+  <question id="prog_angular_133" level="4">
+    <prompt lang="en">With user: User | null, {{ user.name }} fails type checking. Which template fixes it?</prompt>
+    <answer correct="false">{{ user-&gt;name }}</answer>
+    <answer correct="false">{{ (user).name }}</answer>
+    <answer correct="false">{{ user.name ?? }}</answer>
+    <answer correct="true">{{ user?.name }}</answer>
+    <explanation lang="en">Strict template checking knows user may be null. ?. returns undefined instead of failing, and @if (user) also narrows the type.</explanation>
+  </question>
+  <question id="prog_angular_134" level="4">
+    <prompt lang="en">Interceptors [a, b] are registered. In which order do they handle the request and response?</prompt>
+    <answer correct="true">Request a then b; response b then a</answer>
+    <answer correct="false">Request a then b; response a then b</answer>
+    <answer correct="false">Request b then a; response a then b</answer>
+    <answer correct="false">In random order</answer>
+    <explanation lang="en">Each interceptor wraps the next one. The request passes a, then b, then the backend, and the response flows back via b, then a.</explanation>
+  </question>
+  <question id="prog_angular_135" level="4">
+    <prompt lang="en">http.get&lt;User&gt;('/api/me') returns JSON with a missing field. What does Angular do?</prompt>
+    <answer correct="false">Throws a validation error for the field</answer>
+    <answer correct="false">Fills the missing field with null</answer>
+    <answer correct="true">Nothing: &lt;User&gt; is a compile-time type only</answer>
+    <answer correct="false">Resends the request to get the missing field</answer>
+    <explanation lang="en">The type parameter only tells TypeScript what to expect. HttpClient does not check the response, so validate it in code if needed.</explanation>
+  </question>
+  <question id="prog_angular_136" level="4">
+    <prompt lang="en">How can a request tell an interceptor to skip adding the auth header?</prompt>
+    <answer correct="false">Set the request's HTTP method to SKIP</answer>
+    <answer correct="true">Pass an HttpContextToken in its context</answer>
+    <answer correct="false">Use a second HttpClient instance</answer>
+    <answer correct="false">Call next() twice inside the interceptor</answer>
+    <explanation lang="en">HttpContext carries metadata that interceptors read with req.context.get(TOKEN), and it is never sent to the server.</explanation>
+  </question>
+  <question id="prog_angular_137" level="4">
+    <prompt lang="en">How does canMatch differ from canActivate?</prompt>
+    <answer correct="false">It runs after the component loads</answer>
+    <answer correct="false">It can only return true, never false</answer>
+    <answer correct="false">It runs only during server rendering</answer>
+    <answer correct="true">On false, the router tries other routes</answer>
+    <explanation lang="en">canMatch decides whether the route matches at all. On false the router keeps matching, and a lazy route's code is not loaded.</explanation>
+  </question>
+  <question id="prog_angular_138" level="4">
+    <prompt lang="en">UserPage reads route.snapshot.paramMap once. The app goes from /user/1 to /user/2. Result?</prompt>
+    <answer correct="true">It is reused and still shows user 1</answer>
+    <answer correct="false">A new instance is created for user 2</answer>
+    <answer correct="false">The whole page reloads from the server</answer>
+    <answer correct="false">The router throws a navigation error</answer>
+    <explanation lang="en">By default the router reuses the component when only params change. To react, use the paramMap Observable or a route input.</explanation>
+  </question>
+  <question id="prog_angular_139" level="4">
+    <prompt lang="en">With withComponentInputBinding(), how does a routed component get the :id param?</prompt>
+    <answer correct="false">id = inject(ID)</answer>
+    <answer correct="false">id = route('id')</answer>
+    <answer correct="true">id = input&lt;string&gt;()</answer>
+    <answer correct="false">@Param() id</answer>
+    <explanation lang="en">The router binds path and query params, static data and resolver results to inputs with matching names.</explanation>
+  </question>
+  <question id="prog_angular_140" level="4">
+    <prompt lang="en">new FormControl('') with no options. What is the type of its value?</prompt>
+    <answer correct="false">string</answer>
+    <answer correct="true">string | null</answer>
+    <answer correct="false">any</answer>
+    <answer correct="false">string | undefined</answer>
+    <explanation lang="en">reset() sets a control to null unless it is nonNullable, so the type is string | null. With { nonNullable: true } it is string.</explanation>
+  </question>
+  <question id="prog_angular_141" level="4">
+    <prompt lang="en">A FormGroup has a disabled control. How do value and getRawValue() differ?</prompt>
+    <answer correct="false">getRawValue skips all the validators</answer>
+    <answer correct="false">value is a JSON string of the form</answer>
+    <answer correct="false">None, they return the same object</answer>
+    <answer correct="true">value leaves out disabled controls</answer>
+    <explanation lang="en">Disabled controls are excluded from value, which is why its type is Partial. getRawValue() includes every control.</explanation>
+  </question>
+  <question id="prog_angular_142" level="4">
+    <prompt lang="en">A control has sync validators and an async validator. When does the async one run?</prompt>
+    <answer correct="true">Only after all sync validators pass</answer>
+    <answer correct="false">Before the sync validators run</answer>
+    <answer correct="false">Only when the form is submitted</answer>
+    <answer correct="false">In parallel with the sync validators</answer>
+    <explanation lang="en">Angular skips async validators while sync errors exist. While one runs, the control's status is PENDING.</explanation>
+  </question>
+  <question id="prog_angular_143" level="4">
+    <prompt lang="en">Which interface lets a custom component work with formControlName and ngModel?</prompt>
+    <answer correct="false">Validator</answer>
+    <answer correct="false">OnChanges</answer>
+    <answer correct="true">ControlValueAccessor</answer>
+    <answer correct="false">FormControlDirective</answer>
+    <explanation lang="en">Implement writeValue, registerOnChange and registerOnTouched, and provide the class as NG_VALUE_ACCESSOR.</explanation>
+  </question>
+  <question id="prog_angular_144" level="4">
+    <prompt lang="en">How do viewProviders differ from providers in a component?</prompt>
+    <answer correct="false">viewProviders are app-wide</answer>
+    <answer correct="true">Projected content cannot see viewProviders</answer>
+    <answer correct="false">providers are visible only in tests</answer>
+    <answer correct="false">viewProviders exist only on the server</answer>
+    <explanation lang="en">viewProviders are visible to the component's own view, but not to content projected into it with &lt;ng-content&gt;.</explanation>
+  </question>
+  <question id="prog_angular_145" level="4">
+    <prompt lang="en">What does inject(Logger, { optional: true }) return when there is no provider?</prompt>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">A new Logger</answer>
+    <answer correct="false">It throws NullInjectorError</answer>
+    <answer correct="true">null</answer>
+    <explanation lang="en">Without optional, a missing provider throws NullInjectorError. With optional: true, inject returns null instead.</explanation>
+  </question>
+  <question id="prog_angular_146" level="4">
+    <prompt lang="en">What does { provide: Logger, useExisting: FileLogger } do?</prompt>
+    <answer correct="false">Creates a second FileLogger for Logger</answer>
+    <answer correct="true">Aliases Logger to the FileLogger instance</answer>
+    <answer correct="false">Uses Logger only if FileLogger fails</answer>
+    <answer correct="false">Copies all of FileLogger's methods to Logger</answer>
+    <explanation lang="en">useExisting returns the instance already provided for FileLogger, while useClass: FileLogger would create a separate one.</explanation>
+  </question>
+  <question id="prog_angular_147" level="4">
+    <prompt lang="en">What does multi: true do on a provider?</prompt>
+    <answer correct="true">Adds the value to an array for the token</answer>
+    <answer correct="false">Creates many instances of a class</answer>
+    <answer correct="false">Shares it across apps on the same page</answer>
+    <answer correct="false">Provides it in every injector of the app</answer>
+    <explanation lang="en">Several multi providers for one token are collected, so inject(TOKEN) returns an array of all their values.</explanation>
+  </question>
+  <question id="prog_angular_148" level="4">
+    <prompt lang="en">A child component reads a required input in its constructor. What happens?</prompt>
+    <answer correct="false">It returns undefined for now</answer>
+    <answer correct="false">It returns the input's default value</answer>
+    <answer correct="true">It throws: the input has no value yet</answer>
+    <answer correct="false">It waits until the parent sets a value</answer>
+    <explanation lang="en">Inputs are set after construction. Reading input.required() before that throws, so read it in computed, an effect or ngOnInit.</explanation>
+  </question>
+  <question id="prog_angular_149" level="4">
+    <prompt lang="en">What does contentChild() find that viewChild() does not?</prompt>
+    <answer correct="false">Elements in the component's own template</answer>
+    <answer correct="false">Elements in index.html</answer>
+    <answer correct="false">Elements of other routes</answer>
+    <answer correct="true">Elements projected into the component</answer>
+    <explanation lang="en">viewChild searches the component's own template, while contentChild searches the content the parent placed between its tags.</explanation>
+  </question>
+  <question id="prog_angular_150" level="4">
+    <prompt lang="en">When does ExpressionChangedAfterItHasBeenCheckedError appear?</prompt>
+    <answer correct="true">In dev mode, after a checked value changes</answer>
+    <answer correct="false">In production, on every slow render</answer>
+    <answer correct="false">When an HTTP request fails during render</answer>
+    <answer correct="false">When two components share one selector</answer>
+    <explanation lang="en">In dev mode Angular checks bindings a second time. If a value changed, for example a child changed parent state, it reports this.</explanation>
+  </question>
+  <question id="prog_angular_151" level="4">
+    <prompt lang="en">What does ChangeDetectorRef.markForCheck() do?</prompt>
+    <answer correct="true">Marks it and its ancestors for checking</answer>
+    <answer correct="false">Runs change detection right now</answer>
+    <answer correct="false">Detaches the component from checks</answer>
+    <answer correct="false">Re-creates the component</answer>
+    <explanation lang="en">markForCheck schedules a check of the component and its ancestors, while detectChanges checks the view right away, synchronously.</explanation>
+  </question>
+  <question id="prog_angular_152" level="4">
+    <prompt lang="en">In a zoneless app, setTimeout(() =&gt; this.msg = 'done') changes a plain field. What happens?</prompt>
+    <answer correct="false">The view updates right away</answer>
+    <answer correct="true">The view does not update on its own</answer>
+    <answer correct="false">Angular throws an error</answer>
+    <answer correct="false">zone.js is loaded automatically</answer>
+    <explanation lang="en">Without zone.js, nothing tells Angular about the change. Make msg a signal, or call markForCheck, to schedule an update.</explanation>
+  </question>
+  <question id="prog_angular_153" level="4">
+    <prompt lang="en">A signal read in an OnPush component's template changes. Which components are refreshed?</prompt>
+    <answer correct="false">Every component in the whole app</answer>
+    <answer correct="false">Only the app's root component</answer>
+    <answer correct="true">Only components whose templates read it</answer>
+    <answer correct="false">All OnPush components currently on the page</answer>
+    <explanation lang="en">Angular refreshes only the views that read the changed signal, not every component on the path to them.</explanation>
+  </question>
+  <question id="prog_angular_154" level="4">
+    <prompt lang="en">Which dependencies of a @defer block are actually lazy loaded?</prompt>
+    <answer correct="false">All of them, including services</answer>
+    <answer correct="false">Only services injected inside the block</answer>
+    <answer correct="false">Only NgModules imported by the component</answer>
+    <answer correct="true">Standalone ones used only inside @defer</answer>
+    <explanation lang="en">Components, directives and pipes must be standalone and not referenced outside @defer in the same file, or they load eagerly.</explanation>
+  </question>
+  <question id="prog_angular_155" level="4">
+    <prompt lang="en">During SSR without incremental hydration, what does the server render for a @defer block?</prompt>
+    <answer correct="true">Its @placeholder content, or nothing</answer>
+    <answer correct="false">The deferred content itself, fully rendered</answer>
+    <answer correct="false">The @loading block, until it hydrates</answer>
+    <answer correct="false">An error message in place of the block</answer>
+    <explanation lang="en">Triggers do not run on the server, so it renders the placeholder. The browser then hydrates and runs the triggers.</explanation>
+  </question>
+  <question id="prog_angular_156" level="4">
+    <prompt lang="en">A @defer (when ready()) block has rendered. ready() becomes false. What happens?</prompt>
+    <answer correct="false">It goes back to the placeholder</answer>
+    <answer correct="true">It stays rendered</answer>
+    <answer correct="false">It shows @loading again</answer>
+    <answer correct="false">It throws an error</answer>
+    <explanation lang="en">Defer triggers fire once. After the content loads and renders, the block does not revert to the placeholder.</explanation>
+  </question>
+  <question id="prog_angular_157" level="4">
+    <prompt lang="en">With SSR, where should code that uses localStorage run?</prompt>
+    <answer correct="false">In the component's constructor, as usual</answer>
+    <answer correct="false">In a class field initializer</answer>
+    <answer correct="true">Inside afterNextRender or a browser check</answer>
+    <answer correct="false">In the route definition's data</answer>
+    <explanation lang="en">Browser globals like window and localStorage do not exist on the server. afterNextRender and isPlatformBrowser run code only in the browser.</explanation>
+  </question>
+  <question id="prog_angular_158" level="4">
+    <prompt lang="en">What does hydration, enabled with provideClientHydration(), do?</prompt>
+    <answer correct="false">Sends the app's state back to the server</answer>
+    <answer correct="false">Downloads all lazy routes in advance</answer>
+    <answer correct="false">Compresses the images in the server's HTML</answer>
+    <answer correct="true">Reuses server DOM instead of redrawing it</answer>
+    <explanation lang="en">The client attaches to the existing DOM nodes and adds listeners, which avoids flicker and helps metrics like LCP and CLS.</explanation>
+  </question>
+  <question id="prog_angular_159" level="4">
+    <prompt lang="en">By default, how does the keyvalue pipe order an object's entries?</prompt>
+    <answer correct="false">In insertion order</answer>
+    <answer correct="false">Sorted by value</answer>
+    <answer correct="true">Sorted by key</answer>
+    <answer correct="false">In random order</answer>
+    <explanation lang="en">keyvalue sorts entries by key in Unicode order. Pass a compareFn to change that, or null to keep the input's own order.</explanation>
+  </question>
+  <question id="prog_angular_160" level="4">
+    <prompt lang="en">How does {{ isVip ? 'gold' : 'basic' | uppercase }} parse?</prompt>
+    <answer correct="true">isVip ? 'gold' : ('basic' | uppercase)</answer>
+    <answer correct="false">(isVip ? 'gold' : 'basic') | uppercase</answer>
+    <answer correct="false">It is a syntax error</answer>
+    <answer correct="false">uppercase applies to isVip</answer>
+    <explanation lang="en">The pipe operator binds tighter than the ternary, so only 'basic' is uppercased. Add parentheses to pipe the whole result.</explanation>
+  </question>
+  <question id="prog_angular_161" level="5">
+    <prompt lang="en">A computed's function throws. It is read again before any dependency changes. What happens?</prompt>
+    <answer correct="false">The function runs again right away</answer>
+    <answer correct="false">It returns undefined this time</answer>
+    <answer correct="true">It rethrows the cached error, no rerun</answer>
+    <answer correct="false">It returns the last good value</answer>
+    <explanation lang="en">computed memoizes errors like values. It rethrows the same error until a dependency changes and triggers a new run.</explanation>
+  </question>
+  <question id="prog_angular_162" level="5">
+    <prompt lang="en">a, b derive from x; total = computed(() =&gt; a() + b()). When x changes, can total mix new a, old b?</prompt>
+    <answer correct="false">Yes, briefly</answer>
+    <answer correct="true">No, signals are glitch-free</answer>
+    <answer correct="false">Only in zoneless apps</answer>
+    <answer correct="false">Only if a is read first</answer>
+    <explanation lang="en">A change only marks dependents stale, and values are recomputed when read, so total never sees an inconsistent mix.</explanation>
+  </question>
+  <question id="prog_angular_163" level="5">
+    <prompt lang="en">What does the onCleanup function passed to an effect do?</prompt>
+    <answer correct="false">Stops the effect forever after one run</answer>
+    <answer correct="false">Resets all the signals the effect read</answer>
+    <answer correct="false">Clears the browser cache for the page</answer>
+    <answer correct="true">Runs code before the next run or on destroy</answer>
+    <explanation lang="en">effect((onCleanup) =&gt; { const t = setInterval(...); onCleanup(() =&gt; clearInterval(t)); }) avoids leaks between runs.</explanation>
+  </question>
+  <question id="prog_angular_164" level="5">
+    <prompt lang="en">s = signal(0); toObservable(s).subscribe(log); s.set(1); s.set(2); s.set(3); What gets logged?</prompt>
+    <answer correct="true">Only 3</answer>
+    <answer correct="false">1, 2, 3</answer>
+    <answer correct="false">Nothing</answer>
+    <answer correct="false">0, 1, 2, 3</answer>
+    <explanation lang="en">toObservable uses an effect, which runs later and sees only the final value. Signals never notify about changes synchronously.</explanation>
+  </question>
+  <question id="prog_angular_165" level="5">
+    <prompt lang="en">term$.pipe(switchMap(t =&gt; http.get(t)), catchError(() =&gt; of([]))). One request fails. Result?</prompt>
+    <answer correct="false">It emits [] and keeps searching</answer>
+    <answer correct="false">It retries the failed request</answer>
+    <answer correct="true">It emits [] and the stream completes</answer>
+    <answer correct="false">The error is silently ignored</answer>
+    <explanation lang="en">catchError on the outer stream swaps it for of([]), which completes. Put catchError inside switchMap to keep searching.</explanation>
+  </question>
+  <question id="prog_angular_166" level="5">
+    <prompt lang="en">@let total = price() * qty(); Can (click)="total = 0" change it?</prompt>
+    <answer correct="false">Yes, like any class field</answer>
+    <answer correct="false">Only inside an @if block</answer>
+    <answer correct="false">Yes, but only once per render</answer>
+    <answer correct="true">No, @let values are read-only</answer>
+    <explanation lang="en">@let declares a read-only template variable. It updates itself when price or qty changes, but it cannot be assigned.</explanation>
+  </question>
+  <question id="prog_angular_167" level="5">
+    <prompt lang="en">A root service injects a token provided only in a lazy route's providers. What happens?</prompt>
+    <answer correct="false">It quietly gets the value from the lazy route</answer>
+    <answer correct="true">It fails: root cannot see route providers</answer>
+    <answer correct="false">It gets undefined for the token</answer>
+    <answer correct="false">Angular copies the provider to root</answer>
+    <explanation lang="en">Lookup goes from an injector up to its parents only. The root injector has no access to a lazy route's child injector.</explanation>
+  </question>
+  <question id="prog_angular_168" level="5">
+    <prompt lang="en">Which option makes inject() start looking at the parent injector?</prompt>
+    <answer correct="false">{ self: true }</answer>
+    <answer correct="false">{ host: true }</answer>
+    <answer correct="true">{ skipSelf: true }</answer>
+    <answer correct="false">{ optional: true }</answer>
+    <explanation lang="en">skipSelf ignores the current element's own providers. A common use is a nested menu that injects its parent menu.</explanation>
+  </question>
+  <question id="prog_angular_169" level="5">
+    <prompt lang="en">In which order do ngAfterViewInit, ngOnInit and ngAfterContentInit first run?</prompt>
+    <answer correct="true">ngOnInit, ngAfterContentInit, ngAfterViewInit</answer>
+    <answer correct="false">ngOnInit, ngAfterViewInit, ngAfterContentInit</answer>
+    <answer correct="false">ngAfterContentInit, ngOnInit, ngAfterViewInit</answer>
+    <answer correct="false">ngAfterViewInit, ngAfterContentInit, ngOnInit</answer>
+    <explanation lang="en">Angular initializes the component, then the content projected into it, and finally its own view and child components.</explanation>
+  </question>
+  <question id="prog_angular_170" level="5">
+    <prompt lang="en">Why does afterNextRender accept phases such as write and read?</prompt>
+    <answer correct="false">To run the same code on the server and client</answer>
+    <answer correct="false">To choose between zone.js and zoneless</answer>
+    <answer correct="false">To set the order in which routes load</answer>
+    <answer correct="true">To avoid forced layouts by ordering DOM work</answer>
+    <explanation lang="en">Angular runs earlyRead, then write, then mixedReadWrite, then read callbacks, so DOM writes are not mixed with layout reads.</explanation>
+  </question>
+  <question id="prog_angular_171" level="5">
+    <prompt lang="en">afterRender was renamed in Angular v20. What is it called now?</prompt>
+    <answer correct="false">afterAllRender</answer>
+    <answer correct="true">afterEveryRender</answer>
+    <answer correct="false">onRender</answer>
+    <answer correct="false">afterViewRender</answer>
+    <explanation lang="en">afterEveryRender runs after every render, and afterNextRender runs once after the next one. Both run only in the browser.</explanation>
+  </question>
+  <question id="prog_angular_172" level="5">
+    <prompt lang="en">A route has a guard and a resolver. Which runs first?</prompt>
+    <answer correct="false">The resolver, so guards can read its data</answer>
+    <answer correct="false">Both run at the same time, in parallel</answer>
+    <answer correct="true">The guard; resolvers run only if guards pass</answer>
+    <answer correct="false">Whichever one is declared first in the route</answer>
+    <explanation lang="en">The router checks guards such as canDeactivate and canActivate first. Resolvers run only after every guard allows the navigation.</explanation>
+  </question>
+  <question id="prog_angular_173" level="5">
+    <prompt lang="en">With withComponentInputBinding(), a query param and a resolver both supply id. Which wins?</prompt>
+    <answer correct="true">The resolver</answer>
+    <answer correct="false">The query param</answer>
+    <answer correct="false">The path param</answer>
+    <answer correct="false">Neither; it is an error</answer>
+    <explanation lang="en">Inputs are bound from query params, path params, static data, then resolvers. Later sources win, so the resolver's value wins.</explanation>
+  </question>
+  <question id="prog_angular_174" level="5">
+    <prompt lang="en">A route has providers: [CartService] and loadChildren. Where does the CartService instance live?</prompt>
+    <answer correct="false">In the root injector, like providedIn root</answer>
+    <answer correct="false">In each child component's own injector</answer>
+    <answer correct="false">In the platform injector shared by apps</answer>
+    <answer correct="true">In an environment injector for that route</answer>
+    <explanation lang="en">Route providers create an environment injector for the route. The route and its children share one instance there.</explanation>
+  </question>
+  <question id="prog_angular_175" level="5">
+    <prompt lang="en">What does @Component({ hostDirectives: [Tooltip] }) do?</prompt>
+    <answer correct="false">Imports Tooltip for use in the template</answer>
+    <answer correct="true">Applies Tooltip to its host element</answer>
+    <answer correct="false">Creates a service named Tooltip</answer>
+    <answer correct="false">Lazy loads Tooltip</answer>
+    <explanation lang="en">The directive composition API attaches standalone directives to the host. Their inputs and outputs are exposed only if listed.</explanation>
+  </question>
+  <question id="prog_angular_176" level="5">
+    <prompt lang="en">Since Angular v22, which change detection strategy does a component use by default?</prompt>
+    <answer correct="false">Eager</answer>
+    <answer correct="true">OnPush</answer>
+    <answer correct="false">Default</answer>
+    <answer correct="false">Zoneless</answer>
+    <explanation lang="en">OnPush became the default in v22. ChangeDetectionStrategy.Eager keeps the old always-check behavior, and Default is deprecated.</explanation>
+  </question>
+  <question id="prog_angular_177" level="5">
+    <prompt lang="en">In Angular v22, which API does HttpClient use by default to send requests?</prompt>
+    <answer correct="true">fetch</answer>
+    <answer correct="false">XMLHttpRequest</answer>
+    <answer correct="false">WebSocket</answer>
+    <answer correct="false">navigator.sendBeacon</answer>
+    <explanation lang="en">FetchBackend is the default, so withFetch() is no longer needed. withXhr() switches to XMLHttpRequest, for example for upload progress.</explanation>
+  </question>
+  <question id="prog_angular_178" level="5">
+    <prompt lang="en">In a zoneless app, does a reactive form's setValue('x') schedule change detection by itself?</prompt>
+    <answer correct="false">Yes, every form update does</answer>
+    <answer correct="false">Only inside an OnPush component</answer>
+    <answer correct="true">No, it does not notify Angular</answer>
+    <answer correct="false">Only in dev mode builds</answer>
+    <explanation lang="en">Reactive form updates do not schedule change detection. Template bindings that read the form need a signal or markForCheck.</explanation>
+  </question>
+  <question id="prog_angular_179" level="5">
+    <prompt lang="en">What happens to NgZone.onStable in a zoneless app?</prompt>
+    <answer correct="false">It emits after every render</answer>
+    <answer correct="false">It emits once at startup</answer>
+    <answer correct="false">It throws when subscribed to</answer>
+    <answer correct="true">It never emits</answer>
+    <explanation lang="en">Without zone.js, onStable and onMicrotaskEmpty never emit. Use afterNextRender or afterEveryRender instead.</explanation>
+  </question>
+  <question id="prog_angular_180" level="5">
+    <prompt lang="en">In a TestBed test, what does fixture.componentRef.setInput('name', 'Ann') do?</prompt>
+    <answer correct="true">Sets an input as a parent binding would</answer>
+    <answer correct="false">Writes directly to a private class field</answer>
+    <answer correct="false">Replaces the component's template</answer>
+    <answer correct="false">Replaces the input with a test spy</answer>
+    <explanation lang="en">setInput also works for signal inputs, which cannot be set directly, and it marks the component for change detection.</explanation>
+  </question>
+  <question id="prog_angular_181" level="5">
+    <prompt lang="en">How does a test check that a service sent GET /api/users?</prompt>
+    <answer correct="false">router.navigate(['/api/users'])</answer>
+    <answer correct="false">fixture.detectChanges('/api/users')</answer>
+    <answer correct="true">httpTesting.expectOne('/api/users')</answer>
+    <answer correct="false">TestBed.request('/api/users')</answer>
+    <explanation lang="en">With provideHttpClientTesting(), HttpTestingController.expectOne finds the request, flush() answers it and verify() checks for extras.</explanation>
+  </question>
+  <question id="prog_angular_182" level="5">
+    <prompt lang="en">New Angular v21+ CLI projects run unit tests with which runner by default?</prompt>
+    <answer correct="false">Karma</answer>
+    <answer correct="true">Vitest</answer>
+    <answer correct="false">Jest</answer>
+    <answer correct="false">Mocha</answer>
+    <explanation lang="en">New projects include Vitest with jsdom. Karma with Jasmine was the default before and is still supported.</explanation>
+  </question>
+  <question id="prog_angular_183" level="5">
+    <prompt lang="en">In Angular v22, which change detection does TestBed use by default, even with zone.js loaded?</prompt>
+    <answer correct="true">Zoneless</answer>
+    <answer correct="false">zone.js-based</answer>
+    <answer correct="false">None until detectChanges is called</answer>
+    <answer correct="false">Whatever main.ts configures</answer>
+    <explanation lang="en">TestBed is zoneless by default. To test zone.js-based behavior, add provideZoneChangeDetection() to its providers.</explanation>
+  </question>
+  <question id="prog_angular_184" level="5">
+    <prompt lang="en">A component is declared in an NgModule (legacy). What must its decorator say since Angular v19?</prompt>
+    <answer correct="false">module: true</answer>
+    <answer correct="false">declared: true</answer>
+    <answer correct="false">standalone: 'module'</answer>
+    <answer correct="true">standalone: false</answer>
+    <explanation lang="en">Since v19 components are standalone by default, so a component declared in an NgModule must set standalone: false.</explanation>
+  </question>
+  <question id="prog_angular_185" level="5">
+    <prompt lang="en">In the legacy NgModule system, can one component be declared in two NgModules?</prompt>
+    <answer correct="true">No, it belongs to one; export it to share</answer>
+    <answer correct="false">Yes, in as many NgModules as needed</answer>
+    <answer correct="false">Yes, but in two NgModules at most</answer>
+    <answer correct="false">Only if both NgModules are lazy loaded</answer>
+    <explanation lang="en">A declarable belongs to exactly one NgModule. Other modules use it by importing a module that exports it.</explanation>
+  </question>
+  <question id="prog_angular_186" level="5">
+    <prompt lang="en">How does a standalone app use the providers of a legacy NgModule?</prompt>
+    <answer correct="false">provideModule(LegacyModule)</answer>
+    <answer correct="false">inject(LegacyModule)</answer>
+    <answer correct="true">importProvidersFrom(LegacyModule)</answer>
+    <answer correct="false">bootstrapModule(LegacyModule)</answer>
+    <explanation lang="en">importProvidersFrom collects the providers of NgModules for use in bootstrapApplication or in route providers.</explanation>
+  </question>
+  <question id="prog_angular_187" level="5">
+    <prompt lang="en">@for (item of items; track $index) has inputs inside. The list is reordered. What can go wrong?</prompt>
+    <answer correct="false">Angular throws a duplicate track key error</answer>
+    <answer correct="true">Typed text stays at the old positions</answer>
+    <answer correct="false">The list stops rendering</answer>
+    <answer correct="false">Items are sorted back automatically</answer>
+    <explanation lang="en">Tracking by index ties DOM nodes to positions, not items. After a reorder, nodes and their state stay put while the data moves.</explanation>
+  </question>
+  <question id="prog_angular_188" level="5">
+    <prompt lang="en">A @defer (on viewport) block has no trigger reference. What must its @placeholder have?</prompt>
+    <answer correct="false">A minimum time</answer>
+    <answer correct="false">An id attribute</answer>
+    <answer correct="false">No content at all</answer>
+    <answer correct="true">A single root element</answer>
+    <explanation lang="en">Without a reference, Angular watches the placeholder itself with IntersectionObserver, so it needs exactly one root element.</explanation>
+  </question>
+  <question id="prog_angular_189" level="5">
+    <prompt lang="en">What does @defer (on interaction; prefetch on idle) do?</prompt>
+    <answer correct="false">Renders when idle, loads on interaction</answer>
+    <answer correct="true">Loads code when idle, shows on interaction</answer>
+    <answer correct="false">Renders the block twice, server and client</answer>
+    <answer correct="false">Prefetches the code on the server</answer>
+    <explanation lang="en">prefetch sets when the dependencies download, and the main trigger sets when the block renders, ideally with the code already loaded.</explanation>
+  </question>
+  <question id="prog_angular_190" level="5">
+    <prompt lang="en">What does incremental hydration add with @defer (hydrate on viewport)?</prompt>
+    <answer correct="false">The block is skipped on the server</answer>
+    <answer correct="false">The block renders twice, server and browser</answer>
+    <answer correct="true">Server HTML hydrates once it is visible</answer>
+    <answer correct="false">The block's CSS loads in the viewport</answer>
+    <explanation lang="en">The server renders the block's real content. Its code loads and hydrates only when the hydrate trigger fires in the browser.</explanation>
+  </question>
+  <question id="prog_angular_191" level="5">
+    <prompt lang="en">With hydration, a component edits the DOM directly through native APIs. What is the risk?</prompt>
+    <answer correct="true">A hydration mismatch error</answer>
+    <answer correct="false">Hydration becomes faster</answer>
+    <answer correct="false">The component loses its CSS</answer>
+    <answer correct="false">Every HTTP request is sent twice</answer>
+    <explanation lang="en">Hydration expects the DOM to match what Angular rendered. Direct edits break that, and ngSkipHydration opts a component out.</explanation>
+  </question>
+  <question id="prog_angular_192" level="5">
+    <prompt lang="en">With SSR, why does an HttpClient GET made during rendering often not repeat in the browser?</prompt>
+    <answer correct="false">The browser itself caches every GET request</answer>
+    <answer correct="true">The transfer cache reuses that response</answer>
+    <answer correct="false">The server blocks the second request</answer>
+    <answer correct="false">GET requests never run in the browser</answer>
+    <explanation lang="en">provideClientHydration includes the HTTP transfer cache: server responses are embedded in the page and reused during hydration.</explanation>
+  </question>
+  <question id="prog_angular_193" level="5">
+    <prompt lang="en">In server routes, what does RenderMode.Prerender do?</prompt>
+    <answer correct="false">Renders on each request</answer>
+    <answer correct="false">Renders only in the browser</answer>
+    <answer correct="false">Skips the route on the server</answer>
+    <answer correct="true">Renders static HTML at build time</answer>
+    <explanation lang="en">Prerender (SSG) creates HTML during the build. RenderMode.Server renders per request, and RenderMode.Client renders in the browser.</explanation>
+  </question>
+  <question id="prog_angular_194" level="5">
+    <prompt lang="en">What does event replay do during hydration?</prompt>
+    <answer correct="true">Replays clicks made before hydration ends</answer>
+    <answer correct="false">Records user sessions for analytics</answer>
+    <answer correct="false">Repeats failed HTTP requests</answer>
+    <answer correct="false">Re-runs the page's animations after loading</answer>
+    <explanation lang="en">Before the app is hydrated, Angular captures user events on the server-rendered HTML and replays them once handlers exist.</explanation>
+  </question>
+  <question id="prog_angular_195" level="5">
+    <prompt lang="en">Which &lt;img&gt; attribute makes NgOptimizedImage treat an image as high priority (LCP)?</prompt>
+    <answer correct="false">eager</answer>
+    <answer correct="false">important</answer>
+    <answer correct="true">priority</answer>
+    <answer correct="false">lcp</answer>
+    <explanation lang="en">With ngSrc, priority sets fetchpriority=high and eager loading. Use it for the largest image above the fold.</explanation>
+  </question>
+  <question id="prog_angular_196" level="5">
+    <prompt lang="en">A template calls a plain method, {{ getTotal() }}. Why can this be slow?</prompt>
+    <answer correct="false">It is compiled again at runtime each time</answer>
+    <answer correct="false">It blocks HTTP requests while running</answer>
+    <answer correct="false">It turns off OnPush for the component</answer>
+    <answer correct="true">It runs on every check of the component</answer>
+    <explanation lang="en">Angular cannot know if a method's result changed, so it calls it on every check. A computed signal or a pure pipe caches it.</explanation>
+  </question>
+  <question id="prog_angular_197" level="5">
+    <prompt lang="en">A child wraps &lt;ng-content /&gt; in @if (open()); open() is false. Is the projected component created?</prompt>
+    <answer correct="true">Yes, projected content is always created</answer>
+    <answer correct="false">No, @if keeps it from being created</answer>
+    <answer correct="false">Only during server-side rendering</answer>
+    <answer correct="false">Only once open() first becomes true</answer>
+    <explanation lang="en">The parent creates projected content and the child only places it. For content created only when needed, pass an &lt;ng-template&gt;.</explanation>
+  </question>
+  <question id="prog_angular_198" level="5">
+    <prompt lang="en">What does content inside &lt;ng-content&gt;Default&lt;/ng-content&gt; do?</prompt>
+    <answer correct="false">Always shows before projected content</answer>
+    <answer correct="true">Shows when nothing matching is projected</answer>
+    <answer correct="false">Angular ignores it</answer>
+    <answer correct="false">Replaces the projected content</answer>
+    <explanation lang="en">Children of &lt;ng-content&gt; are fallback content. Angular renders them only when the slot gets no matching projected nodes.</explanation>
+  </question>
+  <question id="prog_angular_199" level="5">
+    <prompt lang="en">What is the status of ::ng-deep in component styles?</prompt>
+    <answer correct="false">Recommended for theming child components</answer>
+    <answer correct="false">Required whenever ShadowDom is used</answer>
+    <answer correct="true">Discouraged; kept only for compatibility</answer>
+    <answer correct="false">Removed from Angular in v20</answer>
+    <explanation lang="en">::ng-deep turns off scoping for the rest of a selector. Angular discourages new use and keeps it only for backwards compatibility.</explanation>
+  </question>
+  <question id="prog_angular_200" level="5">
+    <prompt lang="en">Signal Forms (@angular/forms/signals, stable in v22): what does form() take?</prompt>
+    <answer correct="false">A FormGroup built with FormBuilder</answer>
+    <answer correct="false">An Observable of the form's values</answer>
+    <answer correct="false">A reference to the HTML form element</answer>
+    <answer correct="true">A WritableSignal holding the model</answer>
+    <explanation lang="en">form(signal({ email: '' })) builds a field tree over the model and writes to it directly, and [formField] binds a field to an input.</explanation>
+  </question>
+</question-bank>
