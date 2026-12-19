@@ -622,6 +622,17 @@ final class MinikPlusAccessTests: XCTestCase {
         }
     }
 
+    func testOnlyHebrewMenuTitlesMoveUpAndOnlyALittle() {
+        for title in ["Thinking & Logic", "Réflexion et logique", "التفكير والمنطق", "Мышление и логика", ""] {
+            XCTAssertEqual(MinikPretty.hebrewBodyOffset(title, fontSize: 23), 0, title)
+        }
+        for title in ["חשיבה והיגיון", "מילים", "לומדים לקרוא"] {
+            let offset = MinikPretty.hebrewBodyOffset(title, fontSize: 23)
+            XCTAssertLessThanOrEqual(offset, 0, title)
+            XCTAssertGreaterThanOrEqual(offset, -23 * 0.2, title)
+        }
+    }
+
     func testStoreDeadlinePassesAnswersAndErrorsAndStopsWaiting() async throws {
         let value = try await MinikStoreDeadline.value(within: .seconds(5)) { 42 }
         XCTAssertEqual(value, 42)

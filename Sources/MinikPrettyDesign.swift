@@ -530,6 +530,27 @@ extension MinikPretty {
         let limit = fontSize * 0.2
         return (min(limit, max(-limit, offset)) * 2).rounded() / 2
     }
+
+    /// How far to move a Fredoka Bold title up so Hebrew letters sit in the middle like Latin ones.
+    /// Titles are centred on the Latin capitals, and Hebrew letters are shorter, so Hebrew titles sat
+    /// about 2 points low in the menu's section pills and 1 point low in its card names (ui-rules rule 1:
+    /// centre the letters' body; ל and the final letters must not move it). 0 without Hebrew letters.
+    /// Negative moves up.
+    static func hebrewBodyOffset(_ text: String, fontSize: CGFloat) -> CGFloat {
+        guard fontSize > 0,
+              text.unicodeScalars.contains(where: { (0x05D0...0x05EA).contains($0.value) }) else { return 0 }
+        let font = UIFont(name: "Fredoka-Bold", size: fontSize)
+            ?? UIFont.systemFont(ofSize: fontSize, weight: .bold)
+        // Letters without a part above or below the line.
+        let line = CTLineCreateWithAttributedString(
+            NSAttributedString(string: "\u{05D0}\u{05D1}\u{05D2}\u{05D3}\u{05D4}\u{05D7}\u{05DE}\u{05E1}\u{05E9}\u{05EA}",
+                               attributes: [.font: font])
+        )
+        let ink = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
+        guard !ink.isNull, !ink.isEmpty, ink.maxY.isFinite, ink.maxY > 0, font.capHeight > 0 else { return 0 }
+        let offset = (min(ink.maxY, font.capHeight) - font.capHeight) / 2
+        return (max(-fontSize * 0.2, offset) * 2).rounded() / 2
+    }
 }
 
 /// A Fredoka Bold button label whose visible letters are centered (see `MinikPretty.inkCenterOffset`).
@@ -736,6 +757,7 @@ extension MinikPretty {
                     .shadow(color: look.inkShadow, radius: 1.5, x: 0, y: 1)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
+                    .offset(y: MinikPretty.hebrewBodyOffset(title, fontSize: value(23, 30)))
                     .padding(.leading, textStart)
                 Spacer(minLength: value(8, 12))
                 stars

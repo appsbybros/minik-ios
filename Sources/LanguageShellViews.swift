@@ -692,6 +692,7 @@ struct LanguageMenuView: View {
                     .lineSpacing(1)
                     .minimumScaleFactor(0.75)
                     .fixedSize(horizontal: false, vertical: true)
+                    .offset(y: MinikPretty.hebrewBodyOffset(title, fontSize: captionFontSize(metrics)))
                     .padding(.horizontal, 6)
                     .padding(.vertical, 4)
                     .frame(maxWidth: .infinity, minHeight: metrics.cardLabelMinHeight, maxHeight: .infinity)
