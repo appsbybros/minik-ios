@@ -105,22 +105,12 @@ final class RewardCoverageTests: XCTestCase {
             .imageToWord,
             .wordToImage,
             .wordMemory,
+            .mixed,
             .soccer,
             .tower,
-            .ticTacToe,
-            // LetterBridgeRewardMapper (each brick dropped on a slot) and ToyStoreRewardMapper
-            // (each Done and Pay), Android scoreCorrect and scoreWrong.
-            .letterBridge,
-            .toyStore,
-            // The picture games (WriteScreen's answers, Android 4241394) and Clap the Syllables.
-            .rhymes,
-            .opposites,
-            .oddOneOut,
-            .syllables
+            .ticTacToe
         ]
-        // Mixed Practice (rewarded) and Flash Cards (unrewarded) are switched off (dfa827a), so they
-        // are no production activities now.
-        let intentionallyUnrewarded: Set<LanguageActivityKind> = [.learn]
+        let intentionallyUnrewarded: Set<LanguageActivityKind> = [.learn, .wordCards]
 
         XCTAssertEqual(Set(LanguageActivityKind.productionKinds), rewarded.union(intentionallyUnrewarded))
         XCTAssertTrue(rewarded.isDisjoint(with: intentionallyUnrewarded))

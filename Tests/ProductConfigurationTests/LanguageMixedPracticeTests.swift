@@ -171,13 +171,9 @@ final class LanguageMixedPracticeTests: XCTestCase {
         XCTAssertNil(mathFactory.makeMixedPracticeSession(for: .english))
     }
 
-    /// Android dfa827a: Mixed Practice left the menu (SHOW_MIXED_PRACTICE off in every app); its
-    /// code stays, and with the switch on it is back in Words only.
-    func testMixedIsAWordsActivityBehindItsSwitch() throws {
-        XCTAssertFalse(ActivityCatalog.languageSections(for: .configuration(for: .minikPlus))
-            .contains { $0.activities.contains(.mixed) })
+    func testMixedIsAProductionWordsActivity() throws {
         let sections = ActivityCatalog.languageSections(
-            for: ProductConfiguration.configuration(for: .minikPlus).setting(.mixedPractice, on: true)
+            for: .configuration(for: .minikPlus)
         )
         let words = try XCTUnwrap(sections.first { $0.id == "words" })
 

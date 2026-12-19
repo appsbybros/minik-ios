@@ -8,8 +8,6 @@ struct RootView: View {
     @StateObject private var learningReminderController: LearningReminderController
     @StateObject private var commerceController: MinikCommerceController
     @StateObject private var removeAdsReminderController: RemoveAdsReminderController
-    /// Minik Plus: "Minik misses you!" every 3 days after the free week starts (Android 6095509).
-    @StateObject private var playReminderController: PlayReminderController
     private let adCoordinator: MinikAdCoordinator
     private let pingPongHostServices: MinikPingPongHostServices
     /// Minik Plus: the thank-you note after full access was bought or restored.
@@ -42,7 +40,6 @@ struct RootView: View {
             product: configuration.variant
         )
         _commerceController = StateObject(wrappedValue: resolvedCommerceController)
-        _playReminderController = StateObject(wrappedValue: PlayReminderController(configuration: configuration))
         _removeAdsReminderController = StateObject(wrappedValue:
             removeAdsReminderController ?? RemoveAdsReminderController(product: configuration.variant)
         )
@@ -65,15 +62,6 @@ struct RootView: View {
         Group {
             if configuration.launchExperience == .pingPong {
                 PingPongOnlyRootView(commerce: commerceController)
-            } else if configuration.contentDomain == .language, let letterBridgeQA = LetterBridgeQAScene.current {
-                // QA only (-MinikScreenshotScene minikqa.letterbridge.*): the Letter Bridge game in a set state.
-                LetterBridgeQAScreen(scene: letterBridgeQA, configuration: configuration)
-            } else if configuration.contentDomain == .language, let syllablesQA = SyllablesQAScene.current {
-                // QA only (-MinikScreenshotScene minikqa.syllables.*): Clap the Syllables in a set state.
-                SyllablesQAScreen(scene: syllablesQA, configuration: configuration)
-            } else if configuration.contentDomain == .language, let pictureGameQA = PictureGameQAScene.current {
-                // QA only (-MinikScreenshotScene minikqa.picturegames.*): a picture game in a set state.
-                PictureGameQAScreen(scene: pictureGameQA, configuration: configuration)
             } else {
                 MinikActivityHubView(
                     configuration: configuration,
@@ -91,20 +79,9 @@ struct RootView: View {
             if commerceController.showsPaywall {
                 MinikPlusPaywallView(
                     commerce: commerceController,
-                    variant: configuration.variant,
-                    onFreeWeekStarted: {
-                        // Android PaywallActivity: right after the week starts, while the parent is
-                        // here, the system's own notification prompt only.
-                        Task { await playReminderController.startAfterFreeWeek(locale: interfaceLocaleController.selectedLocale) }
-                    }
+                    variant: configuration.variant
                 )
                 .transition(.opacity)
-            }
-        }
-        // QA captures of the Toy Store (minikqa.toystore.*, Sources/ToyStore/ToyStoreQAScenes.swift).
-        .overlay {
-            if let scene = ToyStoreQAScene.current {
-                ToyStoreQAScreen(scene: scene)
             }
         }
         .overlay(alignment: .top) {
@@ -135,7 +112,6 @@ struct RootView: View {
             // the week the window opens by itself the first time the app is used each day.
             commerceController.evaluateAccessOnBecomingActive()
             await learningReminderController.synchronize(locale: interfaceLocaleController.selectedLocale)
-            await playReminderController.appOpened(locale: interfaceLocaleController.selectedLocale)
             await commerceController.start()
             // Modern Ping Pong runs its own match-based ads (MPAds); the shared coordinator
             // would only preload an interstitial it never shows. Minik Plus has no ads.
@@ -151,7 +127,6 @@ struct RootView: View {
                 commerceController.evaluateAccessOnBecomingActive()
                 Task {
                     await learningReminderController.synchronize(locale: interfaceLocaleController.selectedLocale)
-                    await playReminderController.appOpened(locale: interfaceLocaleController.selectedLocale)
                     await commerceController.refreshEntitlements()
                     await evaluateRemoveAdsReminder()
                 }
@@ -160,10 +135,7 @@ struct RootView: View {
             }
         }
         .onChange(of: interfaceLocaleController.selectedLocale) { _, newLocale in
-            Task {
-                await learningReminderController.rescheduleForLocaleChange(newLocale)
-                await playReminderController.languageChanged(newLocale)
-            }
+            Task { await learningReminderController.rescheduleForLocaleChange(newLocale) }
             applyFamilyLanguage()
         }
         .onAppear { applyFamilyLanguage() }

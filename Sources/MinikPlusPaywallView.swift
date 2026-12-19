@@ -3,11 +3,9 @@ import SwiftUI
 /// Minik Plus and Minik Plus English: the texts of the free week and the buy wall, in the
 /// interface language.
 enum MinikPlusPaywallText {
-    /// The app's name inside the texts: since Android dfa827a one name in both apps, minik_app_title
-    /// ("Minik's Learning Adventure", "הרפתקת הלמידה של מיניק"); the store name is set in the store.
-    /// The longer name was checked on the buy screen in every language (Android 44d5719).
+    /// The app's name inside the texts: Minik Plus (מיניק פלוס in Hebrew) or Minik English.
     static func brandName(_ variant: ProductVariant, locale: InterfaceLocaleID) -> String {
-        locale.text("minik.appTitle")
+        variant == .minikPlusEnglish ? locale.text("Minik English") : locale.text("Minik Plus")
     }
 
     /// "N days left in your free week", with each language's plural forms.
@@ -29,8 +27,6 @@ enum MinikPlusPaywallText {
 struct MinikPlusPaywallView: View {
     @ObservedObject var commerce: MinikCommerceController
     let variant: ProductVariant
-    /// The parent started the free week here (RootView starts the play reminders, Android 6095509).
-    let onFreeWeekStarted: () -> Void
 
     @Environment(\.interfaceLocaleID) private var interfaceLocale
     @Environment(\.openURL) private var openURL
@@ -41,10 +37,9 @@ struct MinikPlusPaywallView: View {
     @State private var restoreFoundNothing = false
     private let releaseInformation = MinikReleaseInformation.load()
 
-    init(commerce: MinikCommerceController, variant: ProductVariant, onFreeWeekStarted: @escaping () -> Void = {}) {
+    init(commerce: MinikCommerceController, variant: ProductVariant) {
         self.commerce = commerce
         self.variant = variant
-        self.onFreeWeekStarted = onFreeWeekStarted
     }
 
     var body: some View {
@@ -418,12 +413,7 @@ struct MinikPlusPaywallView: View {
         pendingAction = nil
         switch action {
         case .startFreeWeek:
-            Task {
-                await commerce.startFreeWeek()
-                if case .trial = commerce.plusAccess {
-                    onFreeWeekStarted()
-                }
-            }
+            Task { await commerce.startFreeWeek() }
         case .unlock:
             Task { await commerce.purchaseFullAccess() }
         case .restore:

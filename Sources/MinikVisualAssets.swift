@@ -88,11 +88,6 @@ enum MinikVisualAsset {
             return "minik_activity_tic_tac_toe"
         case .multipleChoice, .build, .pairs, .memory:
             return nil
-        // The new Plus games draw their menu cards in code (LetterBridgeCardArt, ToyStoreCardArt,
-        // SyllablesCardArt), as Android draws them, so they have no artwork image; the picture games'
-        // cards are MinikPretty art (LanguageMenuView.menuArtworkName).
-        case .letterBridge, .toyStore, .syllables, .rhymes, .opposites, .oddOneOut:
-            return nil
         }
     }
 }
