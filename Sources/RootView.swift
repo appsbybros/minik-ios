@@ -93,6 +93,8 @@ struct RootView: View {
                 ToyStoreQAScreen(scene: scene)
             }
         }
+        // QA captures of the catch games, Big · Small · Equal and the sequence bridges (Sources/PlusCatch).
+        .overlay { PlusCatchQAOverlay(configuration: configuration) }
         .overlay(alignment: .top) {
             if showsUnlockThanks {
                 MinikPlusUnlockThanks()

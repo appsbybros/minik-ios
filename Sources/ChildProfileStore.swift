@@ -122,7 +122,7 @@ struct ChildProfileStoredKey: Hashable, Sendable {
             // LetterBridgeUserDefaultsStore (Android letterBridge_<slot> and its recent pictures).
             ChildProfileStoredKey(name: LetterBridgeStoredKeys.progress, kind: .string),
             ChildProfileStoredKey(name: LetterBridgeStoredKeys.recent, kind: .string)
-        ]
+        ] + PlusCatchGames.learnerKeys // the catch games, Big · Small · Equal, the sequence bridges (he / en apart)
     }
 
     static func learnedLanguage(for product: ProductVariant) -> ChildProfileStoredKey {

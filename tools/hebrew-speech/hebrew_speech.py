@@ -299,6 +299,140 @@ def toy_store_texts(hebrew):
     return out
 
 
+# ---- The plus-catch games (Sources/SequenceBridge, Sources/BigSmallEqual, Sources/CatchGame), 2026-12-19 ----------------
+# Android Minik Plus 1.21-1.25. Each sentence is said whole (one clip). How Hila is told to say their words (rules.md;
+# trying: not on a check page yet, so not in respellings.tsv). The owner's decisions on Android's voice rounds
+# (60be866 ... 73c1a3a) are taken over where they are about the word, not about Google's voice.
+PLUS_CATCH_SAID = {
+    'גררו': '{ɡʁʁe.ˈʁu|גררו}',                 # gre-RU with both R's, as the approved Letter Bridge clip (page 4)
+    'למקום': 'לַמָּקוֹם',                        # la-ma-KOM: "המקום שלו" is definite (the Letter Bridge override)
+    'בגשר': 'בַּגשר',                            # ba-GE-sher at the end, only the ב pointed (Letter Bridge, approved)
+    'חסר': 'חָסֵר', 'חסרה': 'חֲסֵרָה', 'חסרים': 'חֲסֵרִים',  # missing: cha-SER (not CHE-ser "lack")
+    'חסרות': 'חֲסֵרוֹת',                         # cha-se-ROT (the owner on Android, fc2ac27)
+    'הסדרה': 'הַסִּדְרָה',                        # the series, ha-sid-RA
+    'השוו': '{haʃ.ˈvu|השוו}',                  # compare! hash-VU (approved; Android d626b07 had hish-VO)
+    'לריבוע': '{la.ʁi.ˈbu.a|לריבוע}',          # into the (middle) square: la-ri-BU-a (Android 4c7c1b2 / b3349dc)
+    # The catch games (Android CatchSpeech.hebrewVoice, the owner's rounds 2-5).
+    'ומצאו': '{u.mits.ˈʔu|ומצאו}',             # approved (rules.md 1)
+    'בכתב': '{biχ.ˈtav|בכתב}', 'ובכתב': '{u.viχ.ˈtav|ובכתב}',  # in cursive: bich-TAV (IPA: a pointed בִּ at the start
+                                               # of a word gets an extra "e", rules.md 6b)
+    'בדפוס': '{bi.ˈdfus|בדפוס}',               # in print: bi-DFUS, not be-dfus (the owner on Android)
+    'מלבן': 'מַלְבֵּן', 'המלבן': 'הַמַּלְבֵּן',     # mal-BEN (Android)
+    'אליפסה': '{ʔe.ˈlip.sa|אליפסה}', 'האליפסה': '{ha.ʔe.ˈlip.sa|האליפסה}',  # e-LIP-sa (the owner)
+    'מעוין': '{me.ʔu.ˈjan|מעוין}', 'המעוין': '{ha.me.ʔu.ˈjan|המעוין}',      # me-u-YAN (Android מְעֻיָּן)
+    'מחומש': '{me.χu.ˈmaʃ|מחומש}', 'המחומש': '{ha.me.χu.ˈmaʃ|המחומש}',      # me-chu-MASH (Android מְחֻמָּשׁ)
+    'משושה': '{me.ʃu.ˈʃe|משושה}', 'המשושה': '{ha.me.ʃu.ˈʃe|המשושה}',        # me-shu-SHE (Android מְשֻׁשֶּׁה)
+    'טרפז': '{tʁa.ˈpez|טרפז}', 'הטרפז': '{ha.tʁa.ˈpez|הטרפז}',              # tra-PEZ (not heard by the owner yet)
+    # Numbers, the feminine counting form (as the Toy Store's): E-ser, shmo-NE, the teens one word with one stress.
+    **{word: said for word, said in TOY_STORE_SAID.items() if 'עשר' in word or word == 'שמונה'},
+    'ושמונה': '{u.ʃmo.ˈne|ושמונה}',            # 28, 38 ...: u- before a shva (rules.md 8), shmo-NE (feminine)
+}
+# A catch-game sentence starts with מצאו: in a short phrase the ʔ of the approved {mits.ˈʔu} gives an echo on the א,
+# so there it is {mits.ˈu|מצאו} (rules.md 1). Also after a sentence break ("…ובכתב. מצאו אותה בכתב!").
+PLUS_CATCH_FIND_START = re.compile(r'(^|[.!?]\s+)מצאו(?=\s)')
+PLUS_CATCH_TENS = ['', '', 'עשרים', 'שלושים', 'ארבעים', 'חמישים', 'שישים', 'שבעים', 'שמונים', 'תשעים']
+# CatchRules.hebrewAll: every letter, each final right after its letter; a final is said "כ' סופית" (spokenLetter).
+PLUS_CATCH_LETTERS = 'אבגדהוזחטיכלמנסעפצקרשת'
+PLUS_CATCH_FINALS = {'כ': 'ך', 'מ': 'ם', 'נ': 'ן', 'פ': 'ף', 'צ': 'ץ'}
+PLUS_CATCH_SHAPES = ['Circle', 'Square', 'Triangle', 'Star', 'Heart', 'Rectangle', 'Oval', 'Rhombus', 'Pentagon',
+                     'Hexagon', 'Trapezoid']
+# CatchGameCopy.spokenInstructions: the instructions said aloud (the others are only shown).
+PLUS_CATCH_INSTRUCTIONS = {
+    'catchGame.meetCursive': 'This is the letter in print and in cursive. Catch it in cursive!',
+    'catchGame.meetLower': 'Here are the big letter and the small letter. Catch the small one!',
+    'catchGame.findCursive': 'Catch the matching letter in cursive!', 'catchGame.findPrint': 'Catch the matching letter in print!',
+    'catchGame.findLower': 'Catch the matching lowercase letter!', 'catchGame.findUpper': 'Catch the matching uppercase letter!',
+    'catchGame.countNumber': 'Count and catch the correct number!',
+}
+PLUS_CATCH_MAX_LEVEL = 5  # CatchRules.maxLevel: "you finished level N" for 1-4, then "all the levels"
+SEQUENCE_BRIDGE_INSTRUCTIONS = {  # Sources/SequenceBridge (SequenceBridgeSpeechTexts.instructionKeys)
+    'sequenceBridge.numbers.instructionOne': 'Which number is missing? Drag it to its place on the bridge',
+    'sequenceBridge.numbers.instructionMany': 'Which numbers are missing? Drag them to their places on the bridge',
+    'sequenceBridge.shapes.instructionOne': 'Which shape is missing? Drag it to complete the pattern on the bridge',
+    'sequenceBridge.shapes.instructionMany': 'Which shapes are missing? Drag them to complete the pattern on the bridge',
+}
+# Big · Small · Equal says one text per stage: the stage's sentence, a space, then bigSmallEqual.drag
+# (BigSmallEqualCopy.instruction, BigSmallEqualSpeech.allHebrewSpokenTexts).
+BIG_SMALL_EQUAL_STAGES = {'bigSmallEqual.level1': 'Compare the amounts.', 'bigSmallEqual.level2': 'Now compare the numbers.',
+                          'bigSmallEqual.level3': 'Now bigger numbers.', 'bigSmallEqual.mixed': 'Now everything together!'}
+# The Number Bridge says its numbers in the learned language: a brick tapped or placed, and the hint's counting
+# ("4, 5, 6" finds the clip of each number). The same texts as Math Plus's numbers (said from the digits).
+PLUS_CATCH_NUMBERS = range(0, 101)
+
+
+def plus_catch_said(text):
+    return respell(text, PLUS_CATCH_SAID)
+
+
+def plus_catch_texts(hebrew):
+    """[(text, record, english, source)]: every whole sentence the plus-catch games say, as recorded."""
+    out = []
+    for catalog_key, english in SEQUENCE_BRIDGE_INSTRUCTIONS.items():
+        text = hebrew(catalog_key)
+        out.append((text, plus_catch_said(text), english, 'sequence bridge'))
+    for catalog_key, english in BIG_SMALL_EQUAL_STAGES.items():
+        text = hebrew(catalog_key) + ' ' + hebrew('bigSmallEqual.drag')
+        out.append((text, plus_catch_said(text), english + ' Drag the right sign into the middle square.',
+                    'big small equal'))
+    for number in PLUS_CATCH_NUMBERS:
+        out.append((str(number), str(number), str(number), 'number'))
+    out += catch_game_texts(hebrew)
+    return out
+
+
+def catch_counting(n):
+    """ToyStoreHebrewNumbers.counting, 1 to 99 (the catch games say their numbers as Hebrew words)."""
+    if 1 <= n <= 19:
+        return TOY_STORE_FEMININE[n]
+    return PLUS_CATCH_TENS[n // 10] + ('' if n % 10 == 0 else ' ו' + TOY_STORE_FEMININE[n % 10])
+
+
+def catch_said(text):
+    return plus_catch_said(PLUS_CATCH_FIND_START.sub(lambda m: m.group(1) + '{mits.ˈu|מצאו}', text))
+
+
+def catch_game_texts(hebrew):
+    """[(text, record, english, source)]: CatchGameCopy.allHebrewSpokenTexts (Sources/CatchGame), as recorded."""
+    out = []
+
+    def fill(catalog_key, value):
+        return hebrew(catalog_key).replace('%1$@', value)
+
+    def letter_said(letter, final=None):  # a letter inside a sentence is said by its approved name (LETTER_NAMES)
+        return LETTER_NAMES[letter] + (' סוֹפִית' if final else '')
+
+    for letter in PLUS_CATCH_LETTERS:
+        for final in ([None, PLUS_CATCH_FINALS[letter]] if letter in PLUS_CATCH_FINALS else [None]):
+            shown = letter + "' סופית" if final else letter  # CatchRules.spokenLetter
+            name = f'the letter {"final " if final else ""}{letter}'
+            for key, english in (('catchGame.sayFindLetter', 'Find'), ('catchGame.sayFindCursive', 'Find in cursive')):
+                text = hebrew(key) + ' ' + shown
+                record = catch_said(hebrew(key)) + ' ' + letter_said(letter, final)
+                out.append((text, record, f'{english} {name}', 'catch letters'))
+    for key, english in (('catchGame.sayFindLetter', 'Find the letter (then an English letter)'),
+                         ('catchGame.sayFindLower', 'Find the small letter (then an English letter)')):
+        out.append((hebrew(key), catch_said(hebrew(key)), english, 'catch letters'))
+    for key, english in PLUS_CATCH_INSTRUCTIONS.items():
+        out.append((hebrew(key), catch_said(hebrew(key)), english, 'catch letters'))
+    for n in range(1, 100):
+        word = catch_counting(n)
+        text = fill('catchGame.sayFindNumber %@', word)
+        out.append((text, catch_said(text), f'Find the number {n}', 'catch numbers'))
+        out.append((word, catch_said(word), str(n), 'catch numbers'))
+    for shape in PLUS_CATCH_SHAPES:
+        for key, english in ((f'catchGame.sayShape{shape}', f'Find the {shape.lower()}!'),
+                             (f'catchGame.shape{shape}', shape)):
+            out.append((hebrew(key), catch_said(hebrew(key)), english, 'catch shapes'))
+    for key, english in (('catchGame.tryAgain', 'Try again!'), ('catchGame.tryAlmost', 'Almost! Try once more.'),
+                         ('catchGame.allDone', 'Amazing! You finished all the levels!'),
+                         ('catchGame.welcomeBack', 'Welcome back!')):
+        out.append((hebrew(key), catch_said(hebrew(key)), english, 'catch games'))
+    for level in range(1, PLUS_CATCH_MAX_LEVEL):
+        text = fill('catchGame.levelDone %@', catch_counting(level))
+        out.append((text, catch_said(text), f'Well done! You finished level {level}!', 'catch games'))
+    return out
+
+
 def catalog_hebrew():
     strings = json.loads(CATALOG.read_text(encoding='utf-8'))['strings']
 
@@ -393,6 +527,9 @@ def collect():
     for part_key, english in toy_store_part_keys().items():
         if part_key in parts:
             add(part_key, 'toy store part', record=parts[part_key], english=english)
+    for text, record, english, source in plus_catch_texts(hebrew):  # the catch games, Big · Small · Equal, the bridges
+        # A text the app already says elsewhere (a word: מחומש, שמונה, עשר) keeps its recording.
+        add(text, source, record=None if key(text) in texts else record, english=english)
 
     for entry in texts.values():
         record = entry['record'] or entry['text']
