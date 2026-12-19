@@ -146,7 +146,7 @@ private struct BigSmallEqualPlayArea: View {
             textLabel(texts.instruction, box: l.instruction, width: texts.instructionWidth, offset: texts.instructionOffset)
 
             Canvas { context, size in
-                BigSmallEqualPainter.drawStarPill(context, size: size, stars: stars, popIndex: popIndex, popScale: popScale)
+                BigSmallEqualPainter.drawStarPill(context, size: size, stars: stars, popIndex: popIndex, popScale: popScale, rtl: l.rtl)
             }
             .bigSmallEqualPlace(l.pill)
             .accessibilityElement()
