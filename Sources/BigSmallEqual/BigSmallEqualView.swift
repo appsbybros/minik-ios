@@ -188,7 +188,11 @@ private struct BigSmallEqualPlayArea: View {
     }
 
     private func textLabel(_ text: ToyStoreStyledText, box: BigSmallEqualBox, width: CGFloat, offset: CGFloat) -> some View {
-        ToyStoreTextLabel(text: text, width: width, height: box.height, offsetY: offset)
+        // The offset as a SwiftUI offset, not ToyStoreTextLabel's offsetY (the label's own translation): on screen
+        // the Hebrew title stayed on the English base line, 5.5 px low, while Skip, moved by .offset, was centred
+        // (screenshot run 50458998818). SwiftUI likely sets the hosted label's frame, undoing the translation.
+        ToyStoreTextLabel(text: text, width: width, height: box.height)
+            .offset(y: offset)
             .frame(width: max(0, width), height: max(0, box.height))
             .position(x: box.centerX, y: box.centerY)
             .allowsHitTesting(false)

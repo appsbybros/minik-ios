@@ -188,7 +188,11 @@ private struct CatchPlayArea: View {
     }
 
     private func textLabel(_ text: ToyStoreStyledText, box: CatchBox, width: CGFloat, offset: CGFloat) -> some View {
-        ToyStoreTextLabel(text: text, width: width, height: box.height, offsetY: offset)
+        // The offset as a SwiftUI offset, not ToyStoreTextLabel's offsetY (the label's own translation): on screen
+        // the Hebrew title stayed on the English base line, 5.5 px low, while Skip, moved by .offset, was centred
+        // (screenshot run 50458998818). SwiftUI likely sets the hosted label's frame, undoing the translation.
+        ToyStoreTextLabel(text: text, width: width, height: box.height)
+            .offset(y: offset)
             .frame(width: max(0, width), height: max(0, box.height))
             .position(x: box.centerX, y: box.centerY)
             .allowsHitTesting(false)
@@ -402,7 +406,9 @@ private struct CatchPanelView: View {
                 .catchPlace(panel.minik)
                 .accessibilityHidden(true)
 
-            ToyStoreTextLabel(text: panel.heading, width: panel.headingWidth, height: panel.headingBox.height, offsetY: panel.headingOffset)
+            // Offsets as SwiftUI offsets (see textLabel).
+            ToyStoreTextLabel(text: panel.heading, width: panel.headingWidth, height: panel.headingBox.height)
+                .offset(y: panel.headingOffset)
                 .frame(width: max(0, panel.headingWidth), height: max(0, panel.headingBox.height))
                 .position(x: panel.headingBox.centerX, y: panel.headingBox.centerY)
                 .allowsHitTesting(false)
@@ -415,7 +421,8 @@ private struct CatchPanelView: View {
                     .accessibilityLabel(Text(verbatim: button.label))
             }
 
-            ToyStoreTextLabel(text: panel.label, width: panel.labelWidth, height: panel.labelBox.height, offsetY: panel.labelOffset)
+            ToyStoreTextLabel(text: panel.label, width: panel.labelWidth, height: panel.labelBox.height)
+                .offset(y: panel.labelOffset)
                 .frame(width: max(0, panel.labelWidth), height: max(0, panel.labelBox.height))
                 .position(x: panel.labelBox.centerX, y: panel.labelBox.centerY)
                 .allowsHitTesting(false)
