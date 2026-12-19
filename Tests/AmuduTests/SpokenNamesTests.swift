@@ -15,7 +15,21 @@ final class SpokenNamesTests: XCTestCase {
         XCTAssertFalse(SpokenNames.isHebrewMinik("מיניק הגדול"))
     }
 
-    @MainActor func testTheRecordingIsInTheApp() {
-        XCTAssertTrue(HebrewStopCalls().isMinikNameReady)
+    @MainActor func testTheRecordingIsInTheApp() async {
+        let calls = HebrewStopCalls()
+        await calls.loaded()
+        XCTAssertTrue(calls.isMinikNameReady)
+        XCTAssertTrue(calls.isReady(.funny))
+        XCTAssertTrue(calls.isReady(.regular))
+        XCTAssertTrue(calls.isReady(.female))
+    }
+
+    /// The sounds are prepared off the main thread (2026-12-19), and all of them still load.
+    @MainActor func testEverySoundIsPreparedAfterLaunch() async {
+        let audio = GameAudio()
+        await audio.loaded()
+        for kind in GameAudio.files.keys {
+            XCTAssertTrue(audio.hasSound(kind), kind)
+        }
     }
 }
