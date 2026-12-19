@@ -179,6 +179,11 @@ struct MinikActivityHubView: View {
                 if let rewardEvent = LetterBridgeRewardMapper.rewardEvent(for: event) {
                     _ = try rewardService.process(rewardEvent, policy: .androidLetterBridgeReference)
                 }
+                // Clap the Syllables: +1 point and the streak for a right answer, 0 and the streak
+                // ended for a wrong one (Android scoreCorrect and scoreWrong).
+                if let rewardEvent = SyllablesRewardMapper.rewardEvent(for: event) {
+                    _ = try rewardService.process(rewardEvent, policy: .androidSyllablesReference)
+                }
                 try wordRewardService.processAttempt(event)
             },
             practiceClock: practiceClock
@@ -680,7 +685,7 @@ struct MinikActivityHubView: View {
 
     private var newPlusGameIsOpen: Bool {
         switch route {
-        case .letterBridge, .toyStore: return true
+        case .letterBridge, .toyStore, .language(.syllables, _, _): return true
         default: return false
         }
     }
@@ -1554,9 +1559,25 @@ struct MinikActivityHubView: View {
             } else {
                 ToyStoreView(learnsHebrew: toyStoreLearnsHebrew, onAnswer: recordToyStoreAnswer, onExit: returnToHub)
             }
-        case .rhymes, .opposites, .oddOneOut, .syllables:
-            // PLUS-MENU-WIRING: replaced by the games' views when their ports are merged in.
-            unavailableActivityView(title: activity.title)
+        case .syllables:
+            // English Only always plays the English words (Android englishOnly).
+            SyllablesView(
+                language: configuration.fixedLearnedLanguage ?? language,
+                onAttempt: recordSyllablesAttempt,
+                onExit: returnToHub
+            )
+        case .rhymes, .opposites, .oddOneOut:
+            if let game = PictureGame(rawValue: activity.rawValue) {
+                // English Only always plays the English words (Android englishOnly).
+                PictureGameView(
+                    game: game,
+                    language: configuration.fixedLearnedLanguage ?? language,
+                    onAttempt: { recordLanguageAttempt($0, activity: activity) },
+                    onExit: returnToHub
+                )
+            } else {
+                unavailableActivityView(title: activity.title)
+            }
         }
     }
 
@@ -2289,6 +2310,15 @@ struct MinikActivityHubView: View {
     private func recordLetterBridgeAttempt(_ attempt: LetterBridgeAttempt) {
         if let data = LetterBridgeProgressReporting.attemptData(for: attempt) {
             recordLanguageAttempt(data, activity: .letterBridge)
+        }
+    }
+
+    /// An answer in Clap the Syllables (a tap on a number that was not tried yet): progress
+    /// (language.syllables) and, through the reward handler, points and streak. No ad
+    /// opportunity, as Android's SyllablesFragment.
+    private func recordSyllablesAttempt(_ attempt: SyllablesAttempt) {
+        if let data = SyllablesProgressReporting.attemptData(for: attempt) {
+            recordLanguageAttempt(data, activity: .syllables)
         }
     }
 

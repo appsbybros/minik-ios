@@ -68,6 +68,12 @@ struct RootView: View {
             } else if configuration.contentDomain == .language, let letterBridgeQA = LetterBridgeQAScene.current {
                 // QA only (-MinikScreenshotScene minikqa.letterbridge.*): the Letter Bridge game in a set state.
                 LetterBridgeQAScreen(scene: letterBridgeQA, configuration: configuration)
+            } else if configuration.contentDomain == .language, let syllablesQA = SyllablesQAScene.current {
+                // QA only (-MinikScreenshotScene minikqa.syllables.*): Clap the Syllables in a set state.
+                SyllablesQAScreen(scene: syllablesQA, configuration: configuration)
+            } else if configuration.contentDomain == .language, let pictureGameQA = PictureGameQAScene.current {
+                // QA only (-MinikScreenshotScene minikqa.picturegames.*): a picture game in a set state.
+                PictureGameQAScreen(scene: pictureGameQA, configuration: configuration)
             } else {
                 MinikActivityHubView(
                     configuration: configuration,

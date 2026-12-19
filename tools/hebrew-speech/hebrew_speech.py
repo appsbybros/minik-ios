@@ -106,6 +106,13 @@ PHRASE_KEYS = {
     'letter bridge': [
         'Drag the last letter to the right place on the bridge', 'Well done! You helped Minik finish the bridge!',
     ],
+    # SyllablesGame.speakWord (SyllablesSpeech.sayInterface): the instruction, level 1 and from level 2
+    'syllables': ['syllables.instruction.guided', 'syllables.instruction.alone'],
+    # PictureGameSession.roundSpeech (Sources/PictureGames): each picture game's instruction, said when the game
+    # opens and with the speaker button
+    'picture games': [
+        'pictureGames.rhymes.instruction', 'pictureGames.opposites.instruction', 'pictureGames.oddOneOut.instruction',
+    ],
 }
 
 # LanguageSoccerView.soccerIntroductionText: these lines, then the closing line, one per line.
@@ -123,6 +130,37 @@ FIXED_HEBREW = {
     'menu': 'בחרו תרגול כדי להתחיל',                     # LanguageMenuAndroidText.selectScreenVoice
 }
 FIXED_ENGLISH = {'memory': 'Tap a tile to turn it over', 'menu': 'Choose a practice to start'}
+
+# The picture games' words that the word catalogue lacks (Sources/PictureGames/PictureGameBanks.swift): said alone
+# as a card's word to a child who learns Hebrew (PictureGameSession). word -> (recording or None for plain, English).
+PICTURE_GAME_WORDS = {
+    'לול': ('{lul|לול}', 'chicken coop'),
+    'ברוקולי': ('{ˈbʁo.ko.li|ברוקולי}', 'broccoli'),
+    'גמל': (None, 'camel'),
+    'חבית': (None, 'barrel'),
+    'כפית': (None, 'teaspoon'),
+    'מעיל': (None, 'coat'),
+    'דובדבנים': (None, 'cherries'),
+    'סוכריות': (None, 'candies'),
+    'צבעים': (None, 'crayons'),
+    'קטן': (None, 'small'),
+    'ארוך': (None, 'long'),
+    'נקי': (None, 'clean'),
+    'מלוכלך': (None, 'dirty'),
+    'דולק': (None, '(the light is) on'),
+    'חם': ('{χam|חם}', 'hot'),
+    'קר': ('{kaʁ|קר}', 'cold'),
+    'מלא': ('{ma.ˈle|מלא}', 'full'),
+    'ריק': ('{ʁek|ריק}', 'empty'),
+    'קצר': ('{ka.ˈtsaʁ|קצר}', 'short'),
+    'פתוח': ('{pa.ˈtu.aχ|פתוח}', 'open'),
+    'סגור': ('{sa.ˈguʁ|סגור}', 'closed'),
+    'מהר': ('{ma.ˈheʁ|מהר}', 'fast'),
+    'לאט': ('לְאַט', 'slow'),
+    'הרבה': ('{haʁ.ˈbe|הרבה}', 'many'),
+    'מעט': ('מְעַט', 'few'),
+    'כבוי': ('כָּבוּי', '(the light is) off'),
+}
 
 # LearningSpeechPlayer.enqueuePracticeEncouragement: "<run> correct answers in a row" from 3 on.
 STREAK_RUNS = range(3, 51)
@@ -269,6 +307,112 @@ def toy_store_part_keys():
     return keys
 
 
+# Clap the Syllables (Sources/Syllables/SyllablesRules.swift, SyllablesWords.hebrewSpeech): each part of a word
+# said on its own, filed under "syllables part <sound>" (SyllablesWord.partClipKey). One syllable each, in IPA
+# (as the approved {dag|דג}, {dov|דב}, {ʔez|עז}: ʁ for ר, χ for ח and a soft כ, ʃ for ש, j for י, ʔ before a
+# vowel that starts a closed part); a vowel alone with the approved points (rules.md: אִי, אוֹ, אוּ; אָה is new).
+# The words' own clips are the vocabulary's (already recorded).
+SYLLABLES_PARTS = {
+    'ke': ('{ke|כֶּ}', 'dog כֶּ-לֶב part 1; train רַ-כֶּ-בֶת part 2'),
+    'lev': ('{lev|לֶב}', 'dog כֶּ-לֶב part 2'),
+    'cha': ('{χa|חָ}', 'cat חָ-תוּל part 1; window חַ-לּוֹן part 1; pig חֲ-זִיר part 1'),
+    'tul': ('{tul|תוּל}', 'cat חָ-תוּל part 2'),
+    'ka': ('{ka|כַּ}', 'ball כַּ-דּוּר part 1; avocado אָ-בוֹ-קָ-דוֹ part 3'),
+    'dur': ('{duʁ|דּוּר}', 'ball כַּ-דּוּר part 2'),
+    'ba': ('{ba|בַּ}', 'balloon בַּ-לּוֹן part 1; house בַּ-יִת part 1; banana בָּ-נָ-נָה part 1'),
+    'lon': ('{lon|לּוֹן}', 'balloon בַּ-לּוֹן part 2; window חַ-לּוֹן part 2'),
+    'ge': ('{ge|גֶּ}', 'carrot גֶּ-זֶר part 1'),
+    'zer': ('{zeʁ|זֶר}', 'carrot גֶּ-זֶר part 2'),
+    'li': ('{li|לִי}', 'lemon לִי-מוֹן part 1'),
+    'mon': ('{mon|מוֹן}', 'lemon לִי-מוֹן part 2'),
+    'ar': ('{ʔaʁ|אַר}', 'rabbit אַר-נָב part 1; lion אַרְ-יֵה part 1'),
+    'nav': ('{nav|נָב}', 'rabbit אַר-נָב part 2'),
+    'zeb': ('{zeb|זֶבְּ}', 'zebra זֶבְּ-רָה part 1'),
+    'ra': ('{ʁa|רָה}', 'zebra זֶבְּ-רָה part 2; boat סִי-רָה part 2; cow פָּ-רָה part 2; castle טִי-רָה part 2; train רַ-כֶּ-בֶת part 1'),
+    'na': ('{na|נָ}', 'tiger נָ-מֵר part 1; snake נָ-חָשׁ part 1; banana בָּ-נָ-נָה part 2; banana בָּ-נָ-נָה part 3; pineapple אֲ-נָ-נָס part 2; bicycle אוֹ-פַ-נַּ-יִם part 3'),
+    'mer': ('{meʁ|מֵר}', 'tiger נָ-מֵר part 2'),
+    'man': ('{man|מַנְ}', 'mango מַנְ-גּוֹ part 1'),
+    'go': ('{go|גּוֹ}', 'mango מַנְ-גּוֹ part 2'),
+    'ki': ('{ki|קִי}', 'kiwi קִי-וִי part 1; chair כִּ-סֵּא part 1; violin כִּ-נּוֹר part 1'),
+    'vi': ('{vi|וִי}', 'kiwi קִי-וִי part 2'),
+    'ro': ('{ʁo|רוֹ}', 'robot רוֹ-בּוֹט part 1'),
+    'bot': ('{bot|בּוֹט}', 'robot רוֹ-בּוֹט part 2'),
+    'pi': ('{pi|פִּי}', 'pizza פִּי-צָה part 1'),
+    'tsa': ('{tsa|צָה}', 'pizza פִּי-צָה part 2'),
+    'sha': ('{ʃa|שָׁ}', 'clock שָׁ-עוֹן part 1'),
+    'on': ('{ʔon|עוֹן}', 'clock שָׁ-עוֹן part 2'),
+    'se': ('{se|סֵ}', 'book סֵ-פֶר part 1; chair כִּ-סֵּא part 2'),
+    'fer': ('{feʁ|פֶר}', 'book סֵ-פֶר part 2'),
+    'shul': ('{ʃul|שֻׁלְ}', 'table שֻׁלְ-חָן part 1'),
+    'chan': ('{χan|חָן}', 'table שֻׁלְ-חָן part 2'),
+    'si': ('{si|סִי}', 'boat סִי-רָה part 1'),
+    'ach': ('{ʔaχ|עַכְ}', 'mouse עַכְ-בָּר part 1'),
+    'bar': ('{baʁ|בָּר}', 'mouse עַכְ-בָּר part 2; duck בַּרְ-וָז part 1'),
+    'ye': ('{je|יֵה}', 'lion אַרְ-יֵה part 2'),
+    'chash': ('{χaʃ|חָשׁ}', 'snake נָ-חָשׁ part 2'),
+    'pa': ('{pa|פָּ}', 'cow פָּ-רָה part 1; pencil עִ-פָּ-רוֹן part 2; papaya פַּ-פָּא-יָה part 1; papaya פַּ-פָּא-יָה part 2'),
+    'vaz': ('{vaz|וָז}', 'duck בַּרְ-וָז part 2'),
+    'ko': ('{ko|כּוֹ}', 'star כּוֹ-כָב part 1; chocolate שׁוֹ-קוֹ-לָד part 2'),
+    'chav': ('{χav|כָב}', 'star כּוֹ-כָב part 2'),
+    'she': ('{ʃe|שֶׁ}', 'sun שֶׁ-מֶשׁ part 1'),
+    'mesh': ('{meʃ|מֶשׁ}', 'sun שֶׁ-מֶשׁ part 2'),
+    'u': ('אוּ', 'cake עוּ-גָה part 1; cookie עוּ-גִ-יָּה part 1'),
+    'ga': ('{ga|גָה}', 'cake עוּ-גָה part 2'),
+    'shu': ('{ʃu|שׁוּ}', 'fox שׁוּ-עָל part 1'),
+    'al': ('{ʔal|עָל}', 'fox שׁוּ-עָל part 2'),
+    'de': ('{de|דֶּ}', 'door דֶּ-לֶת part 1'),
+    'let': ('{let|לֶת}', 'door דֶּ-לֶת part 2'),
+    'mi': ('{mi|מִ}', 'bed מִ-טָּה part 1'),
+    'ta': ('{ta|טָּה}', 'bed מִ-טָּה part 2; alligator תַּ-נִּין part 1; orange תַּ-פּוּז part 1'),
+    'yit': ('{jit|יִת}', 'house בַּ-יִת part 2'),
+    'ti': ('{ti|טִי}', 'castle טִי-רָה part 1'),
+    'bak': ('{bak|בַּקְ}', 'bottle בַּקְ-בּוּק part 1'),
+    'buk': ('{buk|בּוּק}', 'bottle בַּקְ-בּוּק part 2'),
+    'nin': ('{nin|נִּין}', 'alligator תַּ-נִּין part 2'),
+    'puz': ('{puz|פּוּז}', 'orange תַּ-פּוּז part 2'),
+    'mach': ('{maχ|מַחְ}', 'computer מַחְ-שֵׁב part 1'),
+    'shev': ('{ʃev|שֵׁב}', 'computer מַחְ-שֵׁב part 2'),
+    'zir': ('{ziʁ|זִיר}', 'pig חֲ-זִיר part 2'),
+    'kiv': ('{kiv|כִּבְ}', 'sheep כִּבְ-שָׂה part 1'),
+    'sa': ('{sa|שָׂה}', 'sheep כִּבְ-שָׂה part 2'),
+    'nor': ('{noʁ|נּוֹר}', 'violin כִּ-נּוֹר part 2'),
+    'dol': ('{dol|דּוֹלְ}', 'dolphin דּוֹלְ-פִין part 1'),
+    'fin': ('{fin|פִין}', 'dolphin דּוֹלְ-פִין part 2'),
+    'a': ('אָה', 'pear אַ-גָּס part 1; pineapple אֲ-נָ-נָס part 1; avocado אָ-בוֹ-קָ-דוֹ part 1'),
+    'gas': ('{gas|גָּס}', 'pear אַ-גָּס part 2'),
+    'sho': ('{ʃo|שׁוֹ}', 'chocolate שׁוֹ-קוֹ-לָד part 1'),
+    'lad': ('{lad|לָד}', 'chocolate שׁוֹ-קוֹ-לָד part 3'),
+    'i': ('אִי', 'pencil עִ-פָּ-רוֹן part 1'),
+    'ron': ('{ʁon|רוֹן}', 'pencil עִ-פָּ-רוֹן part 3'),
+    'ken': ('{ken|קֶנְ}', 'kangaroo קֶנְ-גּוּ-רוּ part 1'),
+    'gu': ('{gu|גּוּ}', 'kangaroo קֶנְ-גּוּ-רוּ part 2'),
+    'ru': ('{ʁu|רוּ}', 'kangaroo קֶנְ-גּוּ-רוּ part 3'),
+    'nas': ('{nas|נָס}', 'pineapple אֲ-נָ-נָס part 3'),
+    'ya': ('{ja|יָה}', 'papaya פַּ-פָּא-יָה part 3; cookie עוּ-גִ-יָּה part 3; television טֶ-לֶ-וִיזְ-יָה part 4; tomato עַגְ-בָ-נִ-יָּה part 4'),
+    'vet': ('{vet|בֶת}', 'train רַ-כֶּ-בֶת part 3'),
+    'o': ('אוֹ', 'bus אוֹ-טוֹ-בּוּס part 1; bicycle אוֹ-פַ-נַּ-יִם part 1'),
+    'to': ('{to|טוֹ}', 'bus אוֹ-טוֹ-בּוּס part 2'),
+    'bus': ('{bus|בּוּס}', 'bus אוֹ-טוֹ-בּוּס part 3'),
+    'gi': ('{gi|גִ}', 'cookie עוּ-גִ-יָּה part 2'),
+    'vo': ('{vo|בוֹ}', 'avocado אָ-בוֹ-קָ-דוֹ part 2'),
+    'do': ('{do|דוֹ}', 'avocado אָ-בוֹ-קָ-דוֹ part 4'),
+    'te': ('{te|טֶ}', 'television טֶ-לֶ-וִיזְ-יָה part 1'),
+    'le': ('{le|לֶ}', 'television טֶ-לֶ-וִיזְ-יָה part 2'),
+    'viz': ('{viz|וִיזְ}', 'television טֶ-לֶ-וִיזְ-יָה part 3'),
+    'fa': ('{fa|פַ}', 'bicycle אוֹ-פַ-נַּ-יִם part 2'),
+    'yim': ('{jim|יִם}', 'bicycle אוֹ-פַ-נַּ-יִם part 4'),
+    'ag': ('{ʔag|עַגְ}', 'tomato עַגְ-בָ-נִ-יָּה part 1'),
+    'va': ('{va|בָ}', 'tomato עַגְ-בָ-נִ-יָּה part 2'),
+    'ni': ('{ni|נִ}', 'tomato עַגְ-בָ-נִ-יָּה part 3'),
+}
+
+
+def syllables_part_keys():
+    """key -> (recording, English) of every part sound Clap the Syllables says (SyllablesSpeech.sayPart)."""
+    return {f'syllables part {sound}': (record, f'syllable "{sound}" alone: {where}')
+            for sound, (record, where) in SYLLABLES_PARTS.items()}
+
+
 def toy_store_texts(hebrew):
     """[(text, record, english)]: every whole sentence the store says, as recorded."""
     out = [(hebrew(k), toy_store_said(hebrew(k)), TOY_STORE_ENGLISH[k]) for k in TOY_STORE_FIXED]
@@ -388,6 +532,8 @@ def collect():
         english=' '.join(SOCCER_INTRODUCTION))
     for source, text in FIXED_HEBREW.items():
         add(text, source, english=FIXED_ENGLISH[source])
+    for word, (record, english) in PICTURE_GAME_WORDS.items():
+        add(word, 'picture games', record=record, english=english)
     for run in STREAK_RUNS:
         add(f'{run} {hebrew("correct answers in a row")}', 'streak', english=f'{run} correct answers in a row')
     for text, record, english in toy_store_texts(hebrew):
@@ -396,6 +542,8 @@ def collect():
     for part_key, english in toy_store_part_keys().items():
         if part_key in parts:
             add(part_key, 'toy store part', record=parts[part_key], english=english)
+    for part_key, (record, english) in syllables_part_keys().items():
+        add(part_key, 'syllables part', record=record, english=english)
 
     for entry in texts.values():
         record = entry['record'] or entry['text']

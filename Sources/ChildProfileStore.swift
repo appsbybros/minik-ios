@@ -93,7 +93,7 @@ struct ChildProfileStoredKey: Hashable, Sendable {
     /// (rewardOwnerID).
     static func learnerKeys(for product: ProductVariant) -> [ChildProfileStoredKey] {
         let productID = product.rawValue
-        return [
+        let keys: [ChildProfileStoredKey] = [
             // LocalRewardRepository: points and the current and best streak.
             ChildProfileStoredKey(name: "minik.rewards.v1", kind: .data),
             // LocalProgressRepository: Progress & Statistics.
@@ -121,8 +121,15 @@ struct ChildProfileStoredKey: Hashable, Sendable {
             ChildProfileStoredKey(name: "minik.languageSoccer.introductionPresentationCount.v1", kind: .integer),
             // LetterBridgeUserDefaultsStore (Android letterBridge_<slot> and its recent pictures).
             ChildProfileStoredKey(name: LetterBridgeStoredKeys.progress, kind: .string),
-            ChildProfileStoredKey(name: LetterBridgeStoredKeys.recent, kind: .string)
+            ChildProfileStoredKey(name: LetterBridgeStoredKeys.recent, kind: .string),
+            // PictureGameUserDefaultsStore (Android pictureGames_<slot> and pictureGamesEn_<slot>, a9a3f88):
+            // Rhymes, Opposites and Odd One Out, right answers per game, apart per learning language.
+            ChildProfileStoredKey(name: PictureGameStoredKeys.hebrewProgress, kind: .string),
+            ChildProfileStoredKey(name: PictureGameStoredKeys.englishProgress, kind: .string)
         ]
+        // SyllablesStore: Clap the Syllables' level, stars and recent words, per learning language
+        // (Android syllables_<slot> and syllablesEn_<slot>, a9a3f88).
+        return keys + SyllablesStoredKeys.learnerKeys
     }
 
     static func learnedLanguage(for product: ProductVariant) -> ChildProfileStoredKey {

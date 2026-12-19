@@ -3,11 +3,11 @@ enum LanguageChoiceRewardMapper {
         let routes: Set<String> = [
             "language.firstLetterChoices", "language.firstLetterPictures",
             "language.imageToWord", "language.wordToImage", "language.mixed"
-        ]
+        ].union(PictureGameProgressReporting.activityIDs) // Rhymes, Opposites, Odd One Out (WriteScreen's scoring)
         let skills: Set<SkillID> = [
             LanguageSkillIDs.initialLetterAssociation, LanguageSkillIDs.wordImageAssociation,
             LanguageSkillIDs.wordRecognition
-        ]
+        ].union(PictureGameProgressReporting.skills)
         guard event.kind == .gradedAttempt,
               event.context.product == .minikPlus || event.context.product == .minikPlusEnglish,
               routes.contains(event.context.activityID.rawValue),

@@ -6,6 +6,9 @@ enum MultipleChoicePresentation: Hashable, Sendable {
     case firstLetterLetterToPicture
     case pictureToWord
     case wordToPicture
+    /// Rhymes, Opposites and Odd One Out (Android 4241394): the First Letter Pictures page with a picture
+    /// at the top (none in Odd One Out) and four picture cards, no written word.
+    case pictureGame(PictureGame)
 
     var instructionKey: String.LocalizationValue {
         switch self {
@@ -14,28 +17,59 @@ enum MultipleChoicePresentation: Hashable, Sendable {
         case .firstLetterLetterToPicture: "Match the first sound to a picture"
         case .pictureToWord: "Find the word for the picture"
         case .wordToPicture: "Find the picture for the word"
+        case .pictureGame(let game): game.instructionKey
         }
     }
 
     var instruction: String { String(localized: instructionKey) }
 
+    var isPictureGame: Bool {
+        if case .pictureGame = self { return true }
+        return false
+    }
+
     var usesPictureAnswers: Bool {
-        self == .firstLetterLetterToPicture || self == .wordToPicture
+        self == .firstLetterLetterToPicture || self == .wordToPicture || isPictureGame
     }
 
     var usesPicturePrompt: Bool {
-        self == .firstLetterPictureToLetter || self == .pictureToWord
+        self == .firstLetterPictureToLetter || self == .pictureToWord || isPictureGame
+    }
+
+    /// Odd One Out shows no prompt; every other page shows its challenge's prompt.
+    var showsPrompt: Bool {
+        if case .pictureGame(let game) = self { return game.hasPrompt }
+        return true
     }
 
     var usesExpectedSemanticProgressIdentity: Bool {
         switch self {
         case .firstLetterPictureToLetter, .firstLetterLetterToPicture, .pictureToWord,
-             .wordToPicture:
+             .wordToPicture, .pictureGame:
             return true
         case .standard:
             return false
         }
     }
+}
+
+/// One thing a game built on the Language choice page says (MultipleChoiceSpeechScript).
+enum MultipleChoiceSpokenLine: Hashable {
+    /// The page's instruction, in the app's language.
+    case instruction
+    /// A word in the learned language.
+    case word(LearningSpeechUtterance)
+}
+
+/// What a game built on the Language choice page says in place of the card words: Android WriteScreen's
+/// picture games (PictureGameSession.speakRound and speakRightAnswer). Without a script the page says the
+/// prompt's word and the tapped card's word, as before.
+struct MultipleChoiceSpeechScript {
+    /// The round starts (`replay` false), or the speaker button is tapped (`replay` true).
+    let prompt: (_ challenge: Challenge, _ replay: Bool) -> [MultipleChoiceSpokenLine]
+    /// A card is tapped, right or wrong; `encouragement` is the parents' encouragement setting.
+    let answer: (_ challenge: Challenge, _ choice: Choice, _ correct: Bool, _ encouragement: Bool)
+        -> [LearningSpeechUtterance]
 }
 
 enum MultipleChoiceAttemptIdentity {
@@ -74,6 +108,8 @@ struct MultipleChoiceView: View {
     @State private var languagePoolTracker: LanguageAutoPoolTracker?
     private let onLanguagePoolExhausted: (LanguageAutoPoolBoundary) -> Void
     private let nextLanguageAutoEvaluationLevel: () -> LanguageVocabularyLevel?
+    /// What a picture game says in place of the card words (nil on every other page).
+    private let speechScript: MultipleChoiceSpeechScript?
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.scenePhase) private var scenePhase
 
@@ -87,6 +123,7 @@ struct MultipleChoiceView: View {
         languageAutoEvaluationLevel: LanguageVocabularyLevel? = nil,
         onLanguagePoolExhausted: @escaping (LanguageAutoPoolBoundary) -> Void = { _ in },
         nextLanguageAutoEvaluationLevel: @escaping () -> LanguageVocabularyLevel? = { nil },
+        speechScript: MultipleChoiceSpeechScript? = nil,
         makeNextSession: (() -> MultipleChoiceSession?)? = nil,
         onComplete: @escaping () -> Void = {},
         onAdvance: @escaping () -> Void = {},
@@ -107,6 +144,7 @@ struct MultipleChoiceView: View {
         self.onAttempt = onAttempt
         self.onLanguagePoolExhausted = onLanguagePoolExhausted
         self.nextLanguageAutoEvaluationLevel = nextLanguageAutoEvaluationLevel
+        self.speechScript = speechScript
         self.makeNextSession = makeNextSession
         self.onComplete = onComplete
         self.onAdvance = onAdvance
@@ -127,6 +165,9 @@ struct MultipleChoiceView: View {
     @State private var successDirection: Double = 1
     @Environment(\.languageWordBonusRun) private var bonusRun
     @State private var feedbackBonusRun = 0
+    /// Whether the last right answer had words said for it (Android rightAnswerSpeaks): with the parents'
+    /// encouragement off, the next word then waits for them (LanguageRightAnswerPause).
+    @State private var rightAnswerSaysWords = false
     @Environment(\.interfaceLocaleID) private var interfaceLocaleID
     @Environment(\.languageEncouragementEnabled) private var encouragementEnabled
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -434,6 +475,16 @@ struct MultipleChoiceView: View {
             challengeStartedAt = Date()
 
         case .advanceAfterCorrect(let challengeID):
+            if isLanguageChoice && !encouragementEnabled {
+                // Android 00bbc0a and 5dd4fbc (WriteScreen.afterRightAnswerWords): with the parents'
+                // encouragement messages off, the next word waits until the right answer's words were
+                // said and a 0.7 second breath after them, never less than the usual 0.8 seconds and at
+                // most 6 seconds.
+                await speechPlayer.waitAfterRightAnswer(answeredAt: feedbackStartedAt, saidWords: rightAnswerSaysWords)
+                guard !Task.isCancelled, scenePhase == .active else { return }
+                advance(challengeID: challengeID)
+                return
+            }
             try? await Task.sleep(for: Self.practiceCorrectAdvanceDelay)
             guard !Task.isCancelled else {
                 return
@@ -454,9 +505,19 @@ struct MultipleChoiceView: View {
             return
         }
         session.selectChoice(choiceID)
-        if mathActivityFamily == nil,
-           let cue = selectedChoice.learningSpeechCue {
-            speechPlayer.speak(cue)
+        if mathActivityFamily == nil {
+            if let speechScript {
+                // A picture game: the tapped card's word, or after a right answer the round's words.
+                let words = speechScript.answer(challenge, selectedChoice, session.answerResult == .correct,
+                                                encouragementEnabled)
+                speechPlayer.speak(words)
+                rightAnswerSaysWords = !words.isEmpty
+            } else if let cue = selectedChoice.learningSpeechCue {
+                speechPlayer.speak(cue)
+                rightAnswerSaysWords = true
+            } else {
+                rightAnswerSaysWords = false
+            }
         }
         guard let result = session.answerResult else { return }
         if isLanguageChoice {
@@ -523,11 +584,34 @@ struct MultipleChoiceView: View {
     }
 
     private func speakCurrentPrompt() {
-        guard mathActivityFamily == nil,
-              let cue = session.currentChallenge.prompt.learningSpeechCue else {
+        speakPrompt(replay: false)
+    }
+
+    private func speakPrompt(replay: Bool) {
+        guard mathActivityFamily == nil else { return }
+        if let speechScript {
+            speakLines(speechScript.prompt(session.currentChallenge, replay))
+            return
+        }
+        guard let cue = session.currentChallenge.prompt.learningSpeechCue else {
             return
         }
         speechPlayer.speak(cue)
+    }
+
+    /// A picture game's lines: the instruction in the app's language (with its recorded Hebrew voice,
+    /// as the encouragement), the words in the learned language, one after the other.
+    private func speakLines(_ lines: [MultipleChoiceSpokenLine]) {
+        speechPlayer.stop()
+        for line in lines {
+            switch line {
+            case .instruction:
+                speechPlayer.enqueueInterfaceSpeech(interfaceLocaleID.text(presentation.instructionKey),
+                                                    interfaceLocale: interfaceLocaleID)
+            case .word(let utterance):
+                speechPlayer.enqueue([utterance])
+            }
+        }
     }
 
     /// Android's speaker does nothing while the finished word's success speech plays
@@ -535,7 +619,7 @@ struct MultipleChoiceView: View {
     /// encouragement off nor hurry the next word.
     private func replayLanguagePrompt() {
         guard session.answerResult != .correct else { return }
-        speakCurrentPrompt()
+        speakPrompt(replay: true)
     }
 
     /// Removes Minik's reaction once it has played: Android's try-again artwork after
