@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_aijob_physical_ai_001" level="1">
+    <prompt lang="en">What is edge computing?</prompt>
+    <answer correct="false">Running code only in one huge data center</answer>
+    <answer correct="true">Processing data on or near the device</answer>
+    <answer correct="false">Backing up all files to the cloud nightly</answer>
+    <answer correct="false">Connecting many devices to one big screen</answer>
+    <explanation lang="en">Edge computing runs the work on devices such as phones, cameras or robots, or close to them, instead of in a distant cloud.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_002" level="1">
+    <prompt lang="en">What is physical AI?</prompt>
+    <answer correct="false">A system that only writes text in a chat</answer>
+    <answer correct="false">An AI model trained only on physics textbooks</answer>
+    <answer correct="false">A fitness app that counts steps</answer>
+    <answer correct="true">A system that senses and acts in the world</answer>
+    <explanation lang="en">Physical AI connects models to robots, sensors and machines, so they can perceive the world and take actions in it.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_003" level="1">
+    <prompt lang="en">Which of these is a sensor a robot can use to see?</prompt>
+    <answer correct="false">A motor</answer>
+    <answer correct="true">A camera</answer>
+    <answer correct="false">A battery</answer>
+    <answer correct="false">A speaker</answer>
+    <explanation lang="en">A camera senses light and gives the robot images. Motors move it, batteries power it, and speakers make sound.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_004" level="1">
+    <prompt lang="en">Why do engineers often train robots in simulation first?</prompt>
+    <answer correct="false">Simulation results need no testing on robots</answer>
+    <answer correct="false">Real robots cannot learn from practice</answer>
+    <answer correct="true">It is safer, faster and cheaper to practice</answer>
+    <answer correct="false">Simulation removes the need for sensors</answer>
+    <explanation lang="en">In a virtual world a robot can try millions of times, with no broken parts and no risk to people.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_005" level="1">
+    <prompt lang="en">What does a physical AI and edge integration engineer mainly do?</prompt>
+    <answer correct="false">Designs new AI chips for cloud data centers</answer>
+    <answer correct="false">Builds ad campaigns for AI products</answer>
+    <answer correct="true">Connects AI models to robots and sensors</answer>
+    <answer correct="false">Repairs robot motors by hand on site</answer>
+    <explanation lang="en">They link language and vision models to robots, sensors, production lines and edge devices, so AI can sense and act in the real world.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_006" level="1">
+    <prompt lang="en">Which is a typical use of physical AI in a warehouse?</prompt>
+    <answer correct="true">Mobile robots that bring goods to pickers</answer>
+    <answer correct="false">A chatbot that answers HR questions for staff</answer>
+    <answer correct="false">A tool that writes monthly sales reports</answer>
+    <answer correct="false">An app that edits product photos</answer>
+    <explanation lang="en">Warehouse robots move shelves, totes and pallets and pick items, using sensors and AI to navigate and grasp.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_007" level="1">
+    <prompt lang="en">On a production line, what does AI visual inspection do?</prompt>
+    <answer correct="false">Prints product labels faster</answer>
+    <answer correct="false">Tracks the workers' shift hours and breaks</answer>
+    <answer correct="false">Orders raw materials automatically</answer>
+    <answer correct="true">Finds defects in products using cameras</answer>
+    <explanation lang="en">Cameras photograph each item and a vision model flags scratches, dents or missing parts, often faster and more consistently than by eye.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_008" level="1">
+    <prompt lang="en">In a robot, what is an actuator?</prompt>
+    <answer correct="false">A sensor that measures distance</answer>
+    <answer correct="true">A part that creates motion, like a motor</answer>
+    <answer correct="false">The battery that powers the robot</answer>
+    <answer correct="false">The program that plans the robot's next route</answer>
+    <explanation lang="en">Actuators, such as electric motors or pneumatic and hydraulic cylinders, turn commands into physical movement.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_009" level="1">
+    <prompt lang="en">Which is a smart-city use of edge AI?</prompt>
+    <answer correct="false">A city website listing office hours</answer>
+    <answer correct="false">A weekly email newsletter to all residents</answer>
+    <answer correct="true">Junction cameras that tune traffic lights</answer>
+    <answer correct="false">Paper parking tickets with a barcode</answer>
+    <explanation lang="en">Cameras or sensors at a junction count cars and people locally, and the signal timing adapts to the real traffic.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_010" level="1">
+    <prompt lang="en">What is an autonomous mobile robot (AMR)?</prompt>
+    <answer correct="false">A robot arm bolted to a workbench</answer>
+    <answer correct="true">A robot that finds its own way with sensors</answer>
+    <answer correct="false">A remote-controlled toy car</answer>
+    <answer correct="false">A conveyor belt with a speed sensor</answer>
+    <explanation lang="en">An AMR uses sensors and a map to plan its own path and steer around obstacles, without fixed tracks or a human driver.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_011" level="1">
+    <prompt lang="en">Why do utilities use AI drones to inspect power lines?</prompt>
+    <answer correct="true">To reach far spots safely and flag damage</answer>
+    <answer correct="false">So the drones can repair the lines in flight</answer>
+    <answer correct="false">To carry electricity between the poles</answer>
+    <answer correct="false">To remove the need for any maintenance</answer>
+    <explanation lang="en">Drones fly along lines and towers, and vision models flag rust, cracks or damage, so crews climb only where needed.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_012" level="1">
+    <prompt lang="en">In a robot's sense-think-act cycle, what happens in the act step?</prompt>
+    <answer correct="false">The cameras capture a new image</answer>
+    <answer correct="false">A model decides on the next goal</answer>
+    <answer correct="false">Logs are uploaded to the cloud</answer>
+    <answer correct="true">Motors move and change the world</answer>
+    <explanation lang="en">The robot senses with its sensors, thinks by planning, then acts by sending commands to motors and grippers, and repeats.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_013" level="1">
+    <prompt lang="en">Why are humanoid robots interesting for factories and homes?</prompt>
+    <answer correct="false">They need no batteries or charging</answer>
+    <answer correct="false">They are always cheaper than fixed robot arms</answer>
+    <answer correct="true">They can work in spaces built for people</answer>
+    <answer correct="false">They never need any training data</answer>
+    <explanation lang="en">A human-like body can use stairs, doors, shelves and tools made for people, without rebuilding the workplace.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_014" level="1">
+    <prompt lang="en">What does a LiDAR sensor measure?</prompt>
+    <answer correct="false">Air temperature around the robot</answer>
+    <answer correct="true">Distances, using pulses of laser light</answer>
+    <answer correct="false">The robot's battery voltage</answer>
+    <answer correct="false">Echoes of sound from walls around the robot</answer>
+    <explanation lang="en">LiDAR times how long laser light takes to bounce back, which gives accurate distances to many points around it.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_015" level="1">
+    <prompt lang="en">What does an IMU (inertial measurement unit) measure?</prompt>
+    <answer correct="false">Distance to the nearest wall</answer>
+    <answer correct="false">Colors and shapes in front of it</answer>
+    <answer correct="false">The robot's exact GPS position</answer>
+    <answer correct="true">Acceleration and rotation rates</answer>
+    <explanation lang="en">An IMU combines accelerometers and gyroscopes, sometimes with a magnetometer, to sense how the body speeds up and turns.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_016" level="1">
+    <prompt lang="en">What does a depth camera add over a normal color camera?</prompt>
+    <answer correct="true">A distance value for each pixel</answer>
+    <answer correct="false">Sharper, cleaner colors in low light</answer>
+    <answer correct="false">A wider zoom range</answer>
+    <answer correct="false">Built-in face recognition</answer>
+    <explanation lang="en">A depth camera, using stereo, structured light or time of flight, tells how far each pixel is, so the robot sees in 3D.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_017" level="1">
+    <prompt lang="en">Why do engineers calibrate a robot's sensors?</prompt>
+    <answer correct="false">To make the sensors use less power</answer>
+    <answer correct="false">To update the sensors' firmware</answer>
+    <answer correct="true">So readings are accurate and line up</answer>
+    <answer correct="false">To encrypt all the data the sensors send</answer>
+    <explanation lang="en">Calibration finds each sensor's own parameters and where it sits on the robot, so measurements are correct and match each other.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_018" level="1">
+    <prompt lang="en">What is sensor fusion?</prompt>
+    <answer correct="false">Building several sensors into one chip</answer>
+    <answer correct="true">Combining sensors into one better estimate</answer>
+    <answer correct="false">Wiring all sensors to a single cable</answer>
+    <answer correct="false">Replacing many sensors with a single camera</answer>
+    <explanation lang="en">Each sensor has weak spots. Fusing camera, LiDAR, radar or IMU data gives a more accurate, reliable picture than any one alone.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_019" level="1">
+    <prompt lang="en">In a robot's software, what is perception?</prompt>
+    <answer correct="true">Understanding the scene from sensor data</answer>
+    <answer correct="false">Planning a safe route to the goal</answer>
+    <answer correct="false">Sending commands to the motors on time</answer>
+    <answer correct="false">Storing sensor logs in the cloud</answer>
+    <explanation lang="en">Perception turns raw images, point clouds and signals into objects, positions and free space that planning can use.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_020" level="1">
+    <prompt lang="en">What does an object detection model output for an image?</prompt>
+    <answer correct="false">One caption for the whole image</answer>
+    <answer correct="false">A sharper version of the image</answer>
+    <answer correct="false">The camera's exact position in the room</answer>
+    <answer correct="true">Labels with a box around each object</answer>
+    <explanation lang="en">A detector finds each object, draws a bounding box around it and gives a class label with a confidence score.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_021" level="1">
+    <prompt lang="en">In video perception, what does object tracking do?</prompt>
+    <answer correct="false">Finds objects in a single photo only</answer>
+    <answer correct="false">Measures how bright the scene is</answer>
+    <answer correct="true">Follows each object across frames</answer>
+    <answer correct="false">Compresses the video to save storage space</answer>
+    <explanation lang="en">Tracking links detections from frame to frame and keeps an ID per object, so the robot knows where each one moves.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_022" level="1">
+    <prompt lang="en">What is a vision-language model (VLM)?</prompt>
+    <answer correct="false">A camera that reads text aloud</answer>
+    <answer correct="true">A model that takes images and text</answer>
+    <answer correct="false">A database of labeled photos</answer>
+    <answer correct="false">A model that only does language translation</answer>
+    <explanation lang="en">A VLM can look at images and read text, then answer in text: describe a scene, answer questions or find objects.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_023" level="1">
+    <prompt lang="en">In robotics, what does a vision-language-action (VLA) model output?</prompt>
+    <answer correct="true">Robot actions, such as arm motions</answer>
+    <answer correct="false">Only captions for camera images</answer>
+    <answer correct="false">Translations of spoken commands</answer>
+    <answer correct="false">New training images for other models</answer>
+    <explanation lang="en">A VLA takes camera images and a language instruction and outputs actions the robot carries out, like arm and gripper moves.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_024" level="1">
+    <prompt lang="en">What does a control loop do?</prompt>
+    <answer correct="false">Plays the same animation again and again</answer>
+    <answer correct="false">Restarts the robot when it crashes</answer>
+    <answer correct="false">Repeats a task until a timer ends</answer>
+    <answer correct="true">Measures, compares to the goal, corrects</answer>
+    <explanation lang="en">A feedback loop reads sensors, compares the result to the target and adjusts the command, many times per second.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_025" level="1">
+    <prompt lang="en">What is path planning for a mobile robot?</prompt>
+    <answer correct="false">Drawing the robot's design on paper</answer>
+    <answer correct="false">Planning when to charge the battery each day</answer>
+    <answer correct="true">Finding a route to a goal around obstacles</answer>
+    <answer correct="false">Choosing which sensors to buy</answer>
+    <explanation lang="en">A planner searches a map for a collision-free route from the robot's position to the goal, often the shortest or safest one.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_026" level="1">
+    <prompt lang="en">What is ROS 2 (Robot Operating System 2)?</prompt>
+    <answer correct="false">A full operating system that replaces Linux</answer>
+    <answer correct="true">Open-source libraries and tools for robots</answer>
+    <answer correct="false">A programming language for robot arms</answer>
+    <answer correct="false">A brand of home robot vacuum cleaners</answer>
+    <explanation lang="en">Despite the name, ROS 2 is not an OS: it is a framework of libraries and tools, usually on Linux, that links robot software parts.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_027" level="1">
+    <prompt lang="en">What is a digital twin of a factory line?</prompt>
+    <answer correct="true">A virtual model kept in sync with real data</answer>
+    <answer correct="false">A backup copy of the factory's files</answer>
+    <answer correct="false">A second, identical physical line</answer>
+    <answer correct="false">A photo album of the production line</answer>
+    <explanation lang="en">A digital twin mirrors the real line using live sensor data, so teams can monitor it and test changes virtually first.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_028" level="1">
+    <prompt lang="en">What is NVIDIA Jetson?</prompt>
+    <answer correct="false">A cloud service for training models</answer>
+    <answer correct="false">A video game streaming platform</answer>
+    <answer correct="false">A programming language for GPUs</answer>
+    <answer correct="true">Small computer modules for edge AI</answer>
+    <explanation lang="en">Jetson modules pack a CPU and an NVIDIA GPU on a small, low-power board, so robots and cameras can run AI on board.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_029" level="1">
+    <prompt lang="en">Why shouldn't a robot wait for the cloud before braking for an obstacle?</prompt>
+    <answer correct="false">Cloud servers cannot run AI models</answer>
+    <answer correct="false">Braking uses too much cloud storage</answer>
+    <answer correct="true">Network delays or outages could be fatal</answer>
+    <answer correct="false">Robots are not allowed to use the internet</answer>
+    <explanation lang="en">A round trip to the cloud adds delay and can fail, so time-critical decisions like stopping must run on the robot itself.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_030" level="1">
+    <prompt lang="en">What is a robot's emergency stop (E-stop) button for?</prompt>
+    <answer correct="false">Pausing the robot's camera recording</answer>
+    <answer correct="true">Stopping the machine at once in danger</answer>
+    <answer correct="false">Saving the current program before exit</answer>
+    <answer correct="false">Switching the robot to a faster mode</answer>
+    <explanation lang="en">An E-stop is a big red button that halts hazardous motion right away, through circuits that work even if software fails.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_031" level="2">
+    <prompt lang="en">How does an AMR differ from a classic AGV in a warehouse?</prompt>
+    <answer correct="false">An AMR always carries much heavier loads</answer>
+    <answer correct="false">An AGV uses cameras, an AMR uses none</answer>
+    <answer correct="false">An AGV needs no map, tape or guidance at all</answer>
+    <answer correct="true">An AMR plans routes, an AGV follows paths</answer>
+    <explanation lang="en">Classic AGVs follow fixed guides such as magnetic tape or markers. AMRs use a map and plan their own way around obstacles.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_032" level="2">
+    <prompt lang="en">In a factory, what does AI predictive maintenance do?</prompt>
+    <answer correct="true">Predicts failures from sensor data early</answer>
+    <answer correct="false">Schedules repairs on fixed calendar dates</answer>
+    <answer correct="false">Replaces every part each month to be safe</answer>
+    <answer correct="false">Orders spare parts after a machine breaks</answer>
+    <explanation lang="en">Models watch vibration, temperature or current signals for early signs of wear, so parts are fixed before they fail.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_033" level="2">
+    <prompt lang="en">What is the main idea of goods-to-person robots in a warehouse?</prompt>
+    <answer correct="false">Workers ride robots between the aisles</answer>
+    <answer correct="false">Robots deliver orders to customers' homes</answer>
+    <answer correct="true">Robots bring stock to a fixed picker</answer>
+    <answer correct="false">Drones scan barcodes on the top shelves</answer>
+    <explanation lang="en">Instead of people walking the aisles, robots carry shelves or totes to a station where a worker or robot arm picks the items.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_034" level="2">
+    <prompt lang="en">What is bin picking in manufacturing?</prompt>
+    <answer correct="false">Sorting trash into recycling bins</answer>
+    <answer correct="true">A robot picking jumbled parts from a bin</answer>
+    <answer correct="false">Choosing which bin size to order</answer>
+    <answer correct="false">Emptying bins on a fixed schedule</answer>
+    <explanation lang="en">Using 3D vision, the robot finds and grasps parts lying in random poses in a bin, a classic hard task for perception and grasping.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_035" level="2">
+    <prompt lang="en">What is a key strength of radar compared with cameras on a vehicle?</prompt>
+    <answer correct="false">It reads road signs and traffic lights</answer>
+    <answer correct="false">It sees colors more accurately</answer>
+    <answer correct="true">It sees through fog and measures speed</answer>
+    <answer correct="false">It gives much sharper images of shapes</answer>
+    <explanation lang="en">Radio waves pass through fog, rain and darkness, and the Doppler effect gives each target's speed. Resolution is lower than a camera's.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_036" level="2">
+    <prompt lang="en">What does LiDAR give a robot that a single camera does not?</prompt>
+    <answer correct="false">The colors of objects</answer>
+    <answer correct="false">Text printed on signs and labels</answer>
+    <answer correct="false">A wider field of view always</answer>
+    <answer correct="true">Direct, accurate 3D distances</answer>
+    <explanation lang="en">One camera sees color and texture but must infer depth. LiDAR measures distances directly, so it gives precise 3D geometry.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_037" level="2">
+    <prompt lang="en">How does a stereo camera estimate depth?</prompt>
+    <answer correct="true">From how a point shifts between two views</answer>
+    <answer correct="false">From the time it takes light to bounce back</answer>
+    <answer correct="false">From the sharpness of the image focus</answer>
+    <answer correct="false">From the brightness of each pixel</answer>
+    <explanation lang="en">Two cameras a known distance apart see each point at slightly different positions. That shift, the disparity, gives depth.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_038" level="2">
+    <prompt lang="en">Why does position computed only from an IMU drift over time?</prompt>
+    <answer correct="false">IMUs stop working after an hour</answer>
+    <answer correct="true">Small errors add up when integrated</answer>
+    <answer correct="false">Magnets in nearby motors erase its memory</answer>
+    <answer correct="false">GPS signals interfere with it</answer>
+    <explanation lang="en">Position comes from integrating acceleration twice, so tiny bias and noise grow fast. Other sensors must correct it.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_039" level="2">
+    <prompt lang="en">Which parameters does intrinsic camera calibration estimate?</prompt>
+    <answer correct="false">The camera's position and angle on the robot</answer>
+    <answer correct="false">The exposure time and white balance</answer>
+    <answer correct="true">Focal length, optical center, distortion</answer>
+    <answer correct="false">The network address of the camera</answer>
+    <explanation lang="en">Intrinsics describe the camera itself: focal length, principal point and lens distortion. They are often found with a checkerboard.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_040" level="2">
+    <prompt lang="en">What does extrinsic calibration between a LiDAR and a camera find?</prompt>
+    <answer correct="true">The 3D rotation and offset between them</answer>
+    <answer correct="false">Each sensor's lens distortion</answer>
+    <answer correct="false">The best shared frame rate for both sensors</answer>
+    <answer correct="false">Which sensor is more accurate</answer>
+    <explanation lang="en">Extrinsics are the rigid transform, rotation plus translation, from one sensor's frame to the other's, so their data can be overlaid.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_041" level="2">
+    <prompt lang="en">How does instance segmentation differ from semantic segmentation?</prompt>
+    <answer correct="false">It works only on depth images</answer>
+    <answer correct="false">It draws boxes instead of pixel masks</answer>
+    <answer correct="false">It needs no labeled training data</answer>
+    <answer correct="true">It separates each object of a class</answer>
+    <explanation lang="en">Semantic segmentation labels each pixel with a class, like 'box'. Instance segmentation also tells box 1 from box 2.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_042" level="2">
+    <prompt lang="en">On a factory floor, what can human pose estimation provide?</prompt>
+    <answer correct="true">Body keypoints, to spot unsafe postures</answer>
+    <answer correct="false">Each worker's name and ID number</answer>
+    <answer correct="false">The heart rate and stress level of workers</answer>
+    <answer correct="false">A 3D scan of the whole building</answer>
+    <explanation lang="en">Pose models find joints like shoulders, elbows and knees, so systems can flag risky lifting or keep robots clear of people.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_043" level="2">
+    <prompt lang="en">In object detection, what does IoU (intersection over union) measure?</prompt>
+    <answer correct="false">How fast the model runs per image</answer>
+    <answer correct="false">How many objects are in the image</answer>
+    <answer correct="true">Overlap of predicted and true boxes</answer>
+    <answer correct="false">How confident the model is in a class</answer>
+    <explanation lang="en">IoU is the overlap area of the predicted and true boxes divided by their combined area: 1 is a perfect match, 0 no overlap.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_044" level="2">
+    <prompt lang="en">A detector's confidence threshold is raised from 0.3 to 0.7. What usually happens?</prompt>
+    <answer correct="false">More detections and also more false alarms</answer>
+    <answer correct="true">Fewer false alarms, more missed objects</answer>
+    <answer correct="false">The model runs twice as fast</answer>
+    <answer correct="false">Accuracy improves on every metric</answer>
+    <explanation lang="en">A higher threshold keeps only confident boxes: precision tends to rise and recall to fall. The right value depends on the use.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_045" level="2">
+    <prompt lang="en">What is a point cloud?</prompt>
+    <answer correct="false">A cloud service that stores robot logs</answer>
+    <answer correct="false">A map of Wi-Fi signal strength</answer>
+    <answer correct="false">A blurry photo taken in fog</answer>
+    <answer correct="true">A set of 3D points, e.g. from LiDAR</answer>
+    <explanation lang="en">LiDAR and depth cameras output many points with x, y, z coordinates, sometimes with intensity or color, describing surfaces in 3D.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_046" level="2">
+    <prompt lang="en">How can a VLM help a warehouse robot?</prompt>
+    <answer correct="false">By charging the robot's battery faster</answer>
+    <answer correct="false">By replacing the robot's safety sensors</answer>
+    <answer correct="true">By telling from a photo if a shelf is empty</answer>
+    <answer correct="false">By running the motors' control loop at 1 kHz</answer>
+    <explanation lang="en">A VLM reasons about images in language: it can check shelves, read labels or describe scenes, while fast control runs elsewhere.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_047" level="2">
+    <prompt lang="en">In robot learning, what is imitation learning (behavior cloning)?</prompt>
+    <answer correct="true">Learning a policy from demonstrations</answer>
+    <answer correct="false">Copying another robot's software files</answer>
+    <answer correct="false">Learning only by trial, error and rewards</answer>
+    <answer correct="false">Building a robot that looks like a person</answer>
+    <explanation lang="en">The robot learns to map observations to actions by copying examples, often recorded by people teleoperating the robot.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_048" level="2">
+    <prompt lang="en">Why are VLA models seen as promising for general-purpose robots?</prompt>
+    <answer correct="false">They need no robot data at all</answer>
+    <answer correct="false">They run on any microcontroller</answer>
+    <answer correct="false">They guarantee safe behavior with no sensors</answer>
+    <answer correct="true">They transfer web knowledge to new tasks</answer>
+    <explanation lang="en">Built on models pretrained on web images and text, VLAs can generalize to new objects and commands better than narrow policies.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_049" level="2">
+    <prompt lang="en">How does a robot learn with reinforcement learning (RL)?</prompt>
+    <answer correct="false">By reading the robot's user manual</answer>
+    <answer correct="true">By trial and error, guided by rewards</answer>
+    <answer correct="false">By copying labeled photos from the web</answer>
+    <answer correct="false">By having engineers code every motion</answer>
+    <explanation lang="en">In RL the robot tries actions, gets a reward signal for good results and improves its policy. It is often done in simulation first.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_050" level="2">
+    <prompt lang="en">In a PID controller, what does the integral (I) term do?</prompt>
+    <answer correct="false">Reacts to how fast the error is changing</answer>
+    <answer correct="false">Sets the robot's maximum speed</answer>
+    <answer correct="true">Removes steady error that persists</answer>
+    <answer correct="false">Filters noise out of the sensor</answer>
+    <explanation lang="en">P reacts to the current error, D to its rate of change, and I sums past error so a small lasting offset is pushed to zero.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_051" level="2">
+    <prompt lang="en">A motor runs for exactly 2 seconds with no sensor checks. What kind of control is this?</prompt>
+    <answer correct="true">Open-loop control</answer>
+    <answer correct="false">Closed-loop control</answer>
+    <answer correct="false">Feedback control</answer>
+    <answer correct="false">Model predictive control</answer>
+    <explanation lang="en">Open-loop control sends commands without measuring the result, so slips or loads go unnoticed. Closed-loop control uses feedback.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_052" level="2">
+    <prompt lang="en">In robotics, what does a real-time system mainly guarantee?</prompt>
+    <answer correct="false">The highest possible average speed</answer>
+    <answer correct="false">That it never uses more than one CPU core</answer>
+    <answer correct="false">That it runs without any operating system</answer>
+    <answer correct="true">That each task finishes by its deadline</answer>
+    <explanation lang="en">Real-time is about predictability: a 1 kHz loop must finish every cycle within 1 ms, every time, not just fast on average.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_053" level="2">
+    <prompt lang="en">What does inverse kinematics (IK) compute for a robot arm?</prompt>
+    <answer correct="false">Where the gripper is for given joint angles</answer>
+    <answer correct="true">Joint angles that put the gripper at a pose</answer>
+    <answer correct="false">The motor torque needed to lift a load</answer>
+    <answer correct="false">The shortest path between two rooms</answer>
+    <explanation lang="en">Forward kinematics maps joint angles to the gripper pose. IK goes the other way, and may have several solutions or none.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_054" level="2">
+    <prompt lang="en">Why do many industrial robot arms have six joints (6 DoF)?</prompt>
+    <answer correct="true">To set both tool position and orientation</answer>
+    <answer correct="false">Six motors are the cheapest option</answer>
+    <answer correct="false">Safety standards forbid more than six joints</answer>
+    <answer correct="false">To move twice as fast as 3-joint arms</answer>
+    <explanation lang="en">A rigid body in 3D has six degrees of freedom, three for position and three for orientation, so six joints can control both.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_055" level="2">
+    <prompt lang="en">In ROS 2, what is a node?</prompt>
+    <answer correct="false">A cable that links two robots</answer>
+    <answer correct="false">A saved recording of sensor data</answer>
+    <answer correct="true">A process or unit that does one job</answer>
+    <answer correct="false">A point on the robot's map</answer>
+    <explanation lang="en">A node is a unit of computation, such as a camera driver or a planner. Nodes talk through topics, services and actions.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_056" level="2">
+    <prompt lang="en">A camera node streams images 30 times a second to any listener. Which ROS 2 mechanism fits?</prompt>
+    <answer correct="true">A topic (publish/subscribe)</answer>
+    <answer correct="false">A service (request/response)</answer>
+    <answer correct="false">An action (goal with feedback)</answer>
+    <answer correct="false">A parameter (configuration value)</answer>
+    <explanation lang="en">Topics are named many-to-many streams: publishers send messages and any number of subscribers receive them, with no replies.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_057" level="2">
+    <prompt lang="en">One node asks another to reset a counter and needs a success reply. Which ROS 2 mechanism fits?</prompt>
+    <answer correct="false">A topic with a large queue</answer>
+    <answer correct="false">A launch file argument</answer>
+    <answer correct="false">A rosbag recording</answer>
+    <answer correct="true">A service call</answer>
+    <explanation lang="en">Services are request/response calls for short tasks: the client sends a request and gets one response back.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_058" level="2">
+    <prompt lang="en">A 2-minute navigation task must report progress and be cancelable. Which ROS 2 mechanism fits?</prompt>
+    <answer correct="false">A service</answer>
+    <answer correct="true">An action</answer>
+    <answer correct="false">A topic</answer>
+    <answer correct="false">A parameter</answer>
+    <explanation lang="en">Actions are for long-running goals: the client sends a goal, gets feedback while it runs, can cancel it, and finally gets a result.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_059" level="2">
+    <prompt lang="en">What is a ROS 2 launch file used for?</prompt>
+    <answer correct="true">Starting many nodes with their settings</answer>
+    <answer correct="false">Compiling C++ nodes into binaries</answer>
+    <answer correct="false">Sending the robot's first motor command</answer>
+    <answer correct="false">Installing ROS 2 on a new computer</answer>
+    <explanation lang="en">A launch file, often written in Python, starts a set of nodes at once with their parameters, remappings and namespaces.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_060" level="2">
+    <prompt lang="en">What is the sim-to-real gap?</prompt>
+    <answer correct="false">The time it takes to install a simulator</answer>
+    <answer correct="false">The price gap between sim and real robots</answer>
+    <answer correct="false">The gap between two robots in a fleet</answer>
+    <answer correct="true">When skills from sim fail on the real robot</answer>
+    <explanation lang="en">Simulators simplify friction, contact, sensor noise and delays, so a policy that works in sim can fail on hardware.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_061" level="2">
+    <prompt lang="en">What is a big advantage of synthetic images for training perception models?</prompt>
+    <answer correct="true">Perfect labels come for free and at scale</answer>
+    <answer correct="false">They always look exactly like reality</answer>
+    <answer correct="false">They remove the need for any real test</answer>
+    <answer correct="false">They are smaller files than real photos</answer>
+    <explanation lang="en">The renderer knows every object's class, box, mask and pose, so labels are exact and automatic, though a domain gap remains.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_062" level="2">
+    <prompt lang="en">In a robot simulator, what does the physics engine do?</prompt>
+    <answer correct="false">Draws realistic shadows and reflections</answer>
+    <answer correct="true">Computes forces, contacts and motion</answer>
+    <answer correct="false">Stores the robot's maps and logs</answer>
+    <answer correct="false">Translates commands into ROS 2 messages</answer>
+    <explanation lang="en">The physics engine steps the world forward in time: gravity, joint forces, collisions and friction. Rendering is a separate job.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_063" level="2">
+    <prompt lang="en">A city wants AI traffic cameras but must protect privacy. Which edge design helps most?</prompt>
+    <answer correct="false">Stream all raw video to a public cloud</answer>
+    <answer correct="false">Store every face in a central database</answer>
+    <answer correct="true">Analyze on the camera, send only counts</answer>
+    <answer correct="false">Record in higher resolution for audits</answer>
+    <explanation lang="en">On-device processing keeps raw images on the camera. Only anonymous data such as counts or speeds is sent, supporting data minimization.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_064" level="2">
+    <prompt lang="en">What does quantizing a model from FP32 to INT8 do?</prompt>
+    <answer correct="false">Adds more layers to raise accuracy</answer>
+    <answer correct="false">Encrypts the weights for safety</answer>
+    <answer correct="false">Converts the model to run only on CPUs</answer>
+    <answer correct="true">Stores weights in fewer bits: smaller, faster</answer>
+    <explanation lang="en">INT8 uses 8 bits instead of 32, so the model is about 4x smaller and runs faster on hardware with INT8 units, at some accuracy risk.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_065" level="2">
+    <prompt lang="en">An edge AI box slows down after 20 minutes in a hot cabinet. What is the likely cause?</prompt>
+    <answer correct="true">Thermal throttling of the chip</answer>
+    <answer correct="false">The model is learning new data</answer>
+    <answer correct="false">The battery is fully charged</answer>
+    <answer correct="false">The camera lens is getting dirty</answer>
+    <explanation lang="en">When the chip reaches its temperature limit it lowers clocks to protect itself, so inference slows. Cooling and power modes matter.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_066" level="2">
+    <prompt lang="en">What is an NPU in an edge device?</prompt>
+    <answer correct="false">A network port used for uploading data fast</answer>
+    <answer correct="true">A chip block built for neural network math</answer>
+    <answer correct="false">A backup power unit for the board</answer>
+    <answer correct="false">A storage drive for camera images</answer>
+    <explanation lang="en">A neural processing unit runs the matrix math of neural networks far more efficiently per watt than a general-purpose CPU.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_067" level="2">
+    <prompt lang="en">What is MQTT, widely used in IoT?</prompt>
+    <answer correct="false">A video codec for security cameras</answer>
+    <answer correct="false">A database built for time-series sensor data</answer>
+    <answer correct="true">A lightweight publish/subscribe protocol</answer>
+    <answer correct="false">A wireless standard like Wi-Fi</answer>
+    <explanation lang="en">MQTT clients publish and subscribe to topics through a broker. Its small overhead suits devices on weak or costly networks.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_068" level="2">
+    <prompt lang="en">In factories, what is OPC UA mainly used for?</prompt>
+    <answer correct="true">Secure, modeled data exchange with machines</answer>
+    <answer correct="false">Training vision models on factory images</answer>
+    <answer correct="false">Streaming HD video between cameras</answer>
+    <answer correct="false">Charging electric forklifts in a warehouse</answer>
+    <explanation lang="en">OPC UA (IEC 62541) is a vendor-neutral standard with built-in security and an information model that describes machine data.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_069" level="2">
+    <prompt lang="en">A site has 200 cameras. Why analyze video at the edge and send only events to the cloud?</prompt>
+    <answer correct="false">Cloud AI cannot process video at all</answer>
+    <answer correct="false">Events are more accurate than video</answer>
+    <answer correct="false">Edge chips are cheaper than any cloud</answer>
+    <answer correct="true">Raw video would use huge bandwidth</answer>
+    <explanation lang="en">Hundreds of video streams need far more upload bandwidth than most sites have. Sending detections or clips cuts traffic and cost.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_070" level="2">
+    <prompt lang="en">What makes a collaborative robot (cobot) different from a classic industrial robot?</prompt>
+    <answer correct="false">It always moves faster</answer>
+    <answer correct="true">It is designed to work safely near people</answer>
+    <answer correct="false">It never needs any programming</answer>
+    <answer correct="false">It can only lift light items like paper boxes</answer>
+    <explanation lang="en">Cobots limit force, speed and power and sense contact, so after a risk assessment they can share a workspace with people.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_071" level="2">
+    <prompt lang="en">What does fail-safe design mean for a robot?</prompt>
+    <answer correct="false">It never has any faults</answer>
+    <answer correct="false">It retries the task until it works</answer>
+    <answer correct="true">On a fault, it goes to a safe state</answer>
+    <answer correct="false">It sends an email after every error</answer>
+    <explanation lang="en">Faults will happen. Fail-safe design makes the system default to a safe state, for example stopping and applying brakes.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_072" level="2">
+    <prompt lang="en">How are people traditionally protected from large industrial robots?</prompt>
+    <answer correct="true">Fences and interlocked doors that stop it</answer>
+    <answer correct="false">Warning stickers placed on the robot's arm</answer>
+    <answer correct="false">Asking workers to move quickly</answer>
+    <answer correct="false">Running the robot only at night</answer>
+    <explanation lang="en">Classic cells keep people out with guards, light curtains and interlocked gates. Opening a gate stops the robot.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_073" level="2">
+    <prompt lang="en">What is teleoperation of a robot?</prompt>
+    <answer correct="false">A robot that teaches itself alone</answer>
+    <answer correct="false">Making phone calls through a robot</answer>
+    <answer correct="false">Running robot code on a TV screen</answer>
+    <answer correct="true">A person controlling a robot remotely</answer>
+    <explanation lang="en">In teleoperation a person steers the robot from a distance, with a joystick, a leader arm or VR, often to record training data.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_074" level="2">
+    <prompt lang="en">Why do teams record teleoperated demonstrations to train robot policies?</prompt>
+    <answer correct="false">To test the network speed of the robot</answer>
+    <answer correct="true">To get examples of good actions on the robot</answer>
+    <answer correct="false">To measure how tired the operators get</answer>
+    <answer correct="false">To replace the robot's safety system</answer>
+    <explanation lang="en">Teleoperation shows correct actions through the robot's own cameras and joints, giving matched observation-action pairs to learn from.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_075" level="2">
+    <prompt lang="en">A picking policy trained with one table and one lamp fails elsewhere. What helps most?</prompt>
+    <answer correct="false">Training on the same demos for longer runs</answer>
+    <answer correct="false">Using a bigger GPU during training</answer>
+    <answer correct="true">More demos with varied scenes and light</answer>
+    <answer correct="false">Lowering the robot's maximum speed</answer>
+    <explanation lang="en">Policies generalize to what they have seen. Varying objects, positions, backgrounds and lighting in the data improves robustness.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_076" level="3">
+    <prompt lang="en">In automated driving, what is the operational design domain (ODD)?</prompt>
+    <answer correct="false">The car's software update channel</answer>
+    <answer correct="true">The conditions the system is designed for</answer>
+    <answer correct="false">The area covered by all of the car's cameras</answer>
+    <answer correct="false">The driver's personal settings profile</answer>
+    <explanation lang="en">The ODD sets where and when the system may operate, such as road types, speeds, weather and time of day. Outside it, it should not drive.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_077" level="3">
+    <prompt lang="en">Under SAE J3016, how does Level 2 differ from Level 4 driving automation?</prompt>
+    <answer correct="false">Level 2 needs no cameras at all</answer>
+    <answer correct="false">Level 4 is allowed only on closed test tracks</answer>
+    <answer correct="false">Level 2 cars drive faster on highways</answer>
+    <answer correct="true">At Level 2 the driver must supervise always</answer>
+    <explanation lang="en">Level 2 assists with steering and speed, but the human drives and supervises. Level 4 drives itself with no human fallback in its ODD.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_078" level="3">
+    <prompt lang="en">Defects on a line are rare and varied. Why train an anomaly detector on good parts only?</prompt>
+    <answer correct="true">It learns 'normal' and flags anything else</answer>
+    <answer correct="false">Defect photos are illegal to store</answer>
+    <answer correct="false">Good parts are cheaper to photograph</answer>
+    <answer correct="false">It makes the camera work faster</answer>
+    <explanation lang="en">With few defect examples, a model that learns what normal looks like can flag new, unseen defect types as deviations.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_079" level="3">
+    <prompt lang="en">A camera on a fast arm shows bent, skewed edges in images. What is the likely cause and fix?</prompt>
+    <answer correct="false">Lens dust; clean the lens</answer>
+    <answer correct="false">Low resolution; use a 4K sensor</answer>
+    <answer correct="true">Rolling shutter; use a global shutter</answer>
+    <answer correct="false">Wrong white balance; recalibrate color</answer>
+    <explanation lang="en">A rolling shutter reads rows at slightly different times, so fast motion skews the image. A global shutter exposes all pixels at once.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_080" level="3">
+    <prompt lang="en">Why does stereo depth get much less accurate for far objects?</prompt>
+    <answer correct="false">Far objects reflect less of the laser light</answer>
+    <answer correct="true">Tiny disparity makes pixel errors huge</answer>
+    <answer correct="false">The cameras lose focus beyond 2 meters</answer>
+    <answer correct="false">The two images are sent with more delay</answer>
+    <explanation lang="en">Depth is inversely proportional to disparity, so far away a one-pixel error means a large depth error, growing with distance squared.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_081" level="3">
+    <prompt lang="en">An active-IR depth camera works indoors but gives holes outdoors at noon. Why?</prompt>
+    <answer correct="false">Its USB cable overheats in the sun</answer>
+    <answer correct="false">Outdoor objects are too far to see</answer>
+    <answer correct="false">Sunlight changes the lens focal length</answer>
+    <answer correct="true">Sunlight's IR swamps its own IR signal</answer>
+    <explanation lang="en">Structured-light and ToF cameras use their own infrared light, and strong sunlight adds IR noise that hides it. Passive stereo copes better.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_082" level="3">
+    <prompt lang="en">What does a Kalman filter do in sensor fusion?</prompt>
+    <answer correct="true">Blends a motion model with noisy readings</answer>
+    <answer correct="false">Removes all noise from every sensor</answer>
+    <answer correct="false">Compresses sensor data for storage</answer>
+    <answer correct="false">Picks the single best sensor each step</answer>
+    <explanation lang="en">It predicts the state with a model, then corrects it with measurements, weighted by uncertainty. Optimal when linear and Gaussian.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_083" level="3">
+    <prompt lang="en">LiDAR and camera detections line up when parked but drift apart while driving. Likely cause?</prompt>
+    <answer correct="false">The LiDAR's laser is too weak</answer>
+    <answer correct="false">The camera's resolution is too low</answer>
+    <answer correct="true">The sensors' clocks are not synchronized</answer>
+    <answer correct="false">The digital map of the area is out of date</answer>
+    <explanation lang="en">When moving, a few milliseconds of timestamp offset becomes a position error. Hardware triggers or PTP clock sync fix it.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_084" level="3">
+    <prompt lang="en">A robot on a wet floor reports it drove 10 m but moved only 8 m. What is happening?</prompt>
+    <answer correct="false">The IMU is measuring too much speed</answer>
+    <answer correct="true">Wheel slip fools the wheel encoders</answer>
+    <answer correct="false">The map was drawn at the wrong scale</answer>
+    <answer correct="false">The motors are drawing too little power</answer>
+    <explanation lang="en">Wheel odometry counts wheel turns. When wheels slip, turns no longer equal distance. Fusing IMU, LiDAR or vision data corrects it.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_085" level="3">
+    <prompt lang="en">A detector draws five overlapping boxes on one pallet. Which step usually fixes this?</prompt>
+    <answer correct="false">Data augmentation</answer>
+    <answer correct="false">Increasing the input image size</answer>
+    <answer correct="false">Lowering the IoU threshold for training</answer>
+    <answer correct="true">Non-maximum suppression (NMS)</answer>
+    <explanation lang="en">NMS keeps the highest-scoring box and removes others that overlap it beyond an IoU threshold, leaving one box per object.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_086" level="3">
+    <prompt lang="en">In tracking-by-detection, such as SORT, how are tracks updated each frame?</prompt>
+    <answer correct="true">Match new detections to predicted tracks</answer>
+    <answer correct="false">Run detection once and reuse its boxes</answer>
+    <answer correct="false">Track only the largest object in view</answer>
+    <answer correct="false">Retrain the detector on every frame</answer>
+    <explanation lang="en">Each track is predicted forward, often with a Kalman filter, then matched to new detections, e.g. by IoU with the Hungarian algorithm.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_087" level="3">
+    <prompt lang="en">Two forklifts cross paths and the tracker swaps their IDs. What is this error called?</prompt>
+    <answer correct="false">A false positive</answer>
+    <answer correct="false">A missed detection</answer>
+    <answer correct="true">An ID switch</answer>
+    <answer correct="false">Overfitting</answer>
+    <explanation lang="en">An ID switch is when a track jumps to another object. Appearance features, as in DeepSORT, and motion models reduce it.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_088" level="3">
+    <prompt lang="en">What can an open-vocabulary detector such as Grounding DINO do that a classic one can't?</prompt>
+    <answer correct="false">Run without any GPU or NPU</answer>
+    <answer correct="true">Find objects named in a text prompt</answer>
+    <answer correct="false">Detect objects through solid walls</answer>
+    <answer correct="false">Train itself without any data at all</answer>
+    <explanation lang="en">It links image regions to text, so it can find classes it was not trained on as fixed labels, such as 'red toolbox'.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_089" level="3">
+    <prompt lang="en">What does the original Segment Anything Model (SAM) take as a prompt to make a mask?</prompt>
+    <answer correct="false">A depth image from a stereo camera</answer>
+    <answer correct="false">A full 3D model of the object</answer>
+    <answer correct="false">A LiDAR point cloud of the scene</answer>
+    <answer correct="true">Points or boxes marked on the image</answer>
+    <explanation lang="en">SAM is promptable: given clicked points, a box or a rough mask, it returns object masks, even for objects it never saw labeled.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_090" level="3">
+    <prompt lang="en">Why does a robot grasping a part need its 6D pose, not just a 2D box?</prompt>
+    <answer correct="true">To know its 3D position and orientation</answer>
+    <answer correct="false">To read the part's serial number</answer>
+    <answer correct="false">To estimate the part's color</answer>
+    <answer correct="false">To count how many parts are left in the bin</answer>
+    <explanation lang="en">A 6D pose gives x, y, z and three rotation angles, so the gripper can approach the part from the right angle.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_091" level="3">
+    <prompt lang="en">How did Google DeepMind's RT-2 (2023) make a vision-language model output robot actions?</prompt>
+    <answer correct="false">By adding a separate physics engine</answer>
+    <answer correct="false">By writing Python code for each task</answer>
+    <answer correct="true">By encoding actions as text tokens</answer>
+    <answer correct="false">By training only in simulation</answer>
+    <explanation lang="en">RT-2 split each action dimension into bins and wrote them as tokens, so the same model that outputs words could output actions.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_092" level="3">
+    <prompt lang="en">Why do policies like ACT predict a chunk of future actions instead of one action?</prompt>
+    <answer correct="false">To use much less GPU memory in training</answer>
+    <answer correct="true">Smoother motion and less error buildup</answer>
+    <answer correct="false">To skip the need for camera input</answer>
+    <answer correct="false">To let the robot run without power</answer>
+    <explanation lang="en">Predicting several steps at once reduces how often small errors compound and gives smoother, more consistent motion.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_093" level="3">
+    <prompt lang="en">A behavior-cloned policy drifts slightly off the demo path, then fails badly. Why?</prompt>
+    <answer correct="false">The robot's battery runs low over time</answer>
+    <answer correct="false">The camera frame rate is too high</answer>
+    <answer correct="false">The demos were recorded too slowly</answer>
+    <answer correct="true">It reaches states never seen in the demos</answer>
+    <explanation lang="en">Small errors lead to unfamiliar states where the policy acts worse, so errors compound. Recovery data or DAgger-style corrections help.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_094" level="3">
+    <prompt lang="en">Why do many robot stacks pair a large VLM planner with a small, fast controller?</prompt>
+    <answer correct="true">The big model is too slow for fast control</answer>
+    <answer correct="false">Small controllers understand language better</answer>
+    <answer correct="false">VLMs cannot read camera images</answer>
+    <answer correct="false">Regulators forbid large models on robots</answer>
+    <explanation lang="en">A big model may run a few times per second, while motors need commands at hundreds of hertz, so a fast low-level policy fills the gap.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_095" level="3">
+    <prompt lang="en">What did the Open X-Embodiment dataset (2023) pool together?</prompt>
+    <answer correct="false">Web images of robots with captions</answer>
+    <answer correct="false">Simulated data from a single robot arm</answer>
+    <answer correct="true">Robot data from over 20 robot types</answer>
+    <answer correct="false">Self-driving car logs from one city</answer>
+    <explanation lang="en">It combined over a million real robot trajectories from 22 robot embodiments across many labs, to train cross-robot models like RT-X.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_096" level="3">
+    <prompt lang="en">A PID loop hits the motor's torque limit, then overshoots badly once it clears. Why?</prompt>
+    <answer correct="false">The derivative gain is set to zero</answer>
+    <answer correct="true">Integral windup built up while saturated</answer>
+    <answer correct="false">The sensor is sampling too fast</answer>
+    <answer correct="false">The proportional gain is set far too low</answer>
+    <explanation lang="en">While the actuator is saturated, the integral keeps growing. Anti-windup, such as clamping the integral, prevents the overshoot.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_097" level="3">
+    <prompt lang="en">A 1 kHz control loop usually takes 0.4 ms but sometimes 3 ms. Why is this a problem?</prompt>
+    <answer correct="false">Average CPU use becomes too high</answer>
+    <answer correct="false">The motors draw too much current</answer>
+    <answer correct="false">The logs grow too large to store</answer>
+    <answer correct="true">Missed deadlines and jitter hurt stability</answer>
+    <explanation lang="en">Control math assumes a steady period. Late or uneven cycles act like added delay and noise, which can cause vibration or instability.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_098" level="3">
+    <prompt lang="en">Why is a garbage-collected Python loop a poor fit for a 1 kHz joint torque controller?</prompt>
+    <answer correct="false">Python cannot do floating-point math</answer>
+    <answer correct="false">Python cannot talk to motor drivers</answer>
+    <answer correct="true">Pauses and timing are unpredictable</answer>
+    <answer correct="false">Python code cannot run on Linux</answer>
+    <explanation lang="en">Hard-timed loops are usually written in C or C++ with preallocated memory, so no allocation or collector pause breaks a 1 ms deadline.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_099" level="3">
+    <prompt lang="en">The Wi-Fi link to a mobile robot drops while it is driving. What should a watchdog do?</prompt>
+    <answer correct="true">Stop the robot if commands stop arriving</answer>
+    <answer correct="false">Keep the last speed until the link returns</answer>
+    <answer correct="false">Restart the Wi-Fi router remotely</answer>
+    <answer correct="false">Switch the robot into a faster mode</answer>
+    <explanation lang="en">A watchdog expects fresh commands or heartbeats. If they stop for a set time, it brings the robot to a safe stop.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_100" level="3">
+    <prompt lang="en">How does A* search differ from Dijkstra's algorithm in path planning?</prompt>
+    <answer correct="false">It ignores the obstacles on the map</answer>
+    <answer correct="true">It uses a goal heuristic to search less</answer>
+    <answer correct="false">It always finds a longer path</answer>
+    <answer correct="false">It works only on 3D point clouds</answer>
+    <explanation lang="en">A* adds an estimate of the remaining cost, like straight-line distance. With an admissible heuristic it still finds the shortest path.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_101" level="3">
+    <prompt lang="en">Why do arm motion planners often search in configuration space (C-space)?</prompt>
+    <answer correct="false">It is the only space cameras can see</answer>
+    <answer correct="false">It removes the need for collision checks</answer>
+    <answer correct="false">It makes every path a straight line</answer>
+    <answer correct="true">Each point is a full set of joint values</answer>
+    <explanation lang="en">In C-space one point is a whole arm pose and obstacles become forbidden regions, so planning means finding a free path between two points.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_102" level="3">
+    <prompt lang="en">A ROS 2 camera topic streams 30 fps over Wi-Fi. Which QoS reliability usually fits?</prompt>
+    <answer correct="false">Reliable, so that every frame is resent</answer>
+    <answer correct="false">Transient local, so frames are stored</answer>
+    <answer correct="true">Best effort: a late frame is useless</answer>
+    <answer correct="false">Keep all history, so nothing is ever lost</answer>
+    <explanation lang="en">ROS 2's sensor-data QoS profile uses best effort and a small queue: fresh data matters more than retrying old frames.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_103" level="3">
+    <prompt lang="en">A subscriber asks for RELIABLE QoS, but the publisher offers BEST_EFFORT. What happens?</prompt>
+    <answer correct="true">They don't connect and no data arrives</answer>
+    <answer correct="false">Data arrives, but slower than usual</answer>
+    <answer correct="false">The publisher switches to reliable</answer>
+    <answer correct="false">Every message arrives twice</answer>
+    <explanation lang="en">QoS is request versus offer: a best-effort offer cannot meet a reliable request, so the pair is incompatible and gets no data.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_104" level="3">
+    <prompt lang="en">In ROS 2, what does tf2 keep track of?</prompt>
+    <answer correct="true">Transforms between frames over time</answer>
+    <answer correct="false">The CPU temperature of each node</answer>
+    <answer correct="false">The list of installed ROS 2 packages</answer>
+    <answer correct="false">Network traffic between machines</answer>
+    <explanation lang="en">tf2 stores how frames like map, base_link and camera relate over time, so a point seen by the camera can be found in map coordinates.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_105" level="3">
+    <prompt lang="en">A robot misbehaves once a day in the field. Which ROS 2 tool helps reproduce it offline?</prompt>
+    <answer correct="false">rqt_graph, to draw the node graph</answer>
+    <answer correct="false">colcon, to rebuild the workspace</answer>
+    <answer correct="false">ros2 doctor, to check the setup</answer>
+    <answer correct="true">rosbag2, to record and replay topics</answer>
+    <explanation lang="en">ros2 bag records chosen topics with timestamps, by default in MCAP files, so engineers can replay the exact data and debug later.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_106" level="3">
+    <prompt lang="en">What does DDS do underneath ROS 2 by default?</prompt>
+    <answer correct="false">Compiles messages into Python code</answer>
+    <answer correct="true">Discovers nodes and moves messages</answer>
+    <answer correct="false">Stores the robot's maps on disk</answer>
+    <answer correct="false">Draws the robot model in 3D</answer>
+    <explanation lang="en">ROS 2 talks through a middleware layer (RMW). Its default is DDS, which handles discovery, transport and QoS between nodes.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_107" level="3">
+    <prompt lang="en">What does domain randomization do when training a robot policy in simulation?</prompt>
+    <answer correct="true">Varies textures, light and physics widely</answer>
+    <answer correct="false">Picks one random real site to test in</answer>
+    <answer correct="false">Shuffles the order of training batches</answer>
+    <answer correct="false">Randomizes the robot's network address</answer>
+    <explanation lang="en">By training across many random variations, the real world looks like just another variation, which helps sim-to-real transfer.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_108" level="3">
+    <prompt lang="en">Before training in sim, a team measures the real arm's friction, masses and motor delays. Why?</prompt>
+    <answer correct="false">To decide the robot's sale price</answer>
+    <answer correct="false">To meet a cloud provider's rules</answer>
+    <answer correct="true">To make the simulator match the robot</answer>
+    <answer correct="false">To pick colors for the 3D model</answer>
+    <explanation lang="en">System identification fits simulator parameters to real measurements, shrinking the sim-to-real gap before any randomization.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_109" level="3">
+    <prompt lang="en">NVIDIA Isaac Sim is built on which platform and scene format?</prompt>
+    <answer correct="false">Unity, with FBX scene files</answer>
+    <answer correct="false">Unreal Engine, with glTF scenes</answer>
+    <answer correct="false">Gazebo, with SDF world files</answer>
+    <answer correct="true">Omniverse, with OpenUSD scenes</answer>
+    <explanation lang="en">Isaac Sim runs on NVIDIA Omniverse and describes worlds in OpenUSD, with RTX rendering and GPU physics for robot simulation.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_110" level="3">
+    <prompt lang="en">What is MuJoCo best known for in robotics research?</prompt>
+    <answer correct="false">Photorealistic rendering for cameras</answer>
+    <answer correct="true">Fast, accurate physics with contacts</answer>
+    <answer correct="false">Managing robot fleets in the cloud</answer>
+    <answer correct="false">Labeling images for object detection</answer>
+    <explanation lang="en">MuJoCo (Multi-Joint dynamics with Contact) is a physics engine popular for control and RL. Google DeepMind made it free and open source.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_111" level="3">
+    <prompt lang="en">Why do frameworks like Isaac Lab run thousands of simulated robots in parallel on a GPU?</prompt>
+    <answer correct="false">To render one robot in higher detail</answer>
+    <answer correct="false">To test network load on the cluster</answer>
+    <answer correct="true">To gather RL experience much faster</answer>
+    <answer correct="false">To avoid writing any reward function</answer>
+    <explanation lang="en">RL needs huge amounts of trial and error. Running many environments at once on a GPU turns years of experience into hours.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_112" level="3">
+    <prompt lang="en">What does NVIDIA TensorRT do for a trained model?</prompt>
+    <answer correct="true">Optimizes it for fast GPU inference</answer>
+    <answer correct="false">Trains it from scratch on more data</answer>
+    <answer correct="false">Converts it to run on any phone CPU</answer>
+    <answer correct="false">Labels new data for retraining it</answer>
+    <explanation lang="en">TensorRT fuses layers, picks fast kernels and lowers precision such as FP16 or INT8 to speed up inference on NVIDIA GPUs and Jetson.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_113" level="3">
+    <prompt lang="en">Post-training INT8 quantization asks for a few hundred sample images. What are they for?</prompt>
+    <answer correct="false">Retraining all the weights from scratch</answer>
+    <answer correct="false">Testing the camera driver</answer>
+    <answer correct="false">Encrypting the model file</answer>
+    <answer correct="true">Calibrating value ranges for scales</answer>
+    <explanation lang="en">Calibration runs typical data through the model to measure activation ranges, which set the INT8 scale factors and limit accuracy loss.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_114" level="3">
+    <prompt lang="en">A vendor quotes 100 TOPS for an edge chip. Why might a model still run slower than expected?</prompt>
+    <answer correct="false">TOPS counts only FP64 operations</answer>
+    <answer correct="true">Peak TOPS ignores memory and op support</answer>
+    <answer correct="false">TOPS applies only to cloud servers</answer>
+    <answer correct="false">TOPS is measured with the chip idle</answer>
+    <explanation lang="en">Peak TOPS is often INT8, sometimes with sparsity. Real speed also depends on memory bandwidth, supported layers and utilization.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_115" level="3">
+    <prompt lang="en">A Jetson in a sealed robot box throttles on hot days. What is the best fix?</prompt>
+    <answer correct="false">Overclock it to finish work sooner</answer>
+    <answer correct="false">Run the model in FP32 for stability</answer>
+    <answer correct="true">Pick a lower power mode and improve cooling</answer>
+    <answer correct="false">Disable the chip's thermal sensors</answer>
+    <explanation lang="en">Set a power mode that fits the thermal budget and improve the heat path, such as heatsinks or airflow, then test at the hottest ambient.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_116" level="3">
+    <prompt lang="en">Devices send MQTT readings with QoS 1. What must the receiving service handle?</prompt>
+    <answer correct="false">Messages that arrive in a broken format</answer>
+    <answer correct="false">Messages that may never be delivered</answer>
+    <answer correct="false">Messages larger than 1 KB</answer>
+    <answer correct="true">Duplicates: QoS 1 is at least once</answer>
+    <explanation lang="en">QoS 0 is at most once, 1 at least once, 2 exactly once. With QoS 1, resends can duplicate messages, so handle them idempotently.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_117" level="3">
+    <prompt lang="en">How can an MQTT system notice that a robot lost power without saying goodbye?</prompt>
+    <answer correct="true">A Last Will message the broker publishes</answer>
+    <answer correct="false">A retained message sent once a year</answer>
+    <answer correct="false">A longer topic name for each robot</answer>
+    <answer correct="false">A shorter password on the broker</answer>
+    <explanation lang="en">A client registers a Last Will when it connects. If it drops without a clean disconnect, the broker publishes it, e.g. 'robot7 offline'.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_118" level="3">
+    <prompt lang="en">What does OPC UA offer that plain Modbus does not?</prompt>
+    <answer correct="false">Faster physical cables</answer>
+    <answer correct="false">Support for only one vendor</answer>
+    <answer correct="true">Typed data models and built-in security</answer>
+    <answer correct="false">Lower cost per sensor</answer>
+    <explanation lang="en">Modbus moves raw numbered registers with no security. OPC UA exposes named, typed objects with metadata, plus encryption and authentication.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_119" level="3">
+    <prompt lang="en">A robot fleet uses both edge and cloud. Which split usually makes most sense?</prompt>
+    <answer correct="false">Motor control in cloud, logs on robot</answer>
+    <answer correct="true">Control on robot, fleet learning in cloud</answer>
+    <answer correct="false">Everything in the cloud to save on chips</answer>
+    <answer correct="false">Everything on robot, no data ever uploaded</answer>
+    <explanation lang="en">Time-critical perception, control and safety run on board. The cloud handles fleet analytics, map updates and model retraining.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_120" level="3">
+    <prompt lang="en">Which is one of the collaborative operation modes described for cobots in ISO/TS 15066?</prompt>
+    <answer correct="true">Speed and separation monitoring</answer>
+    <answer correct="false">Unlimited speed near people</answer>
+    <answer correct="false">Remote operation over the internet</answer>
+    <answer correct="false">Fully fenced robot cells</answer>
+    <explanation lang="en">The four modes are safety-rated monitored stop, hand guiding, speed and separation monitoring, and power and force limiting.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_121" level="3">
+    <prompt lang="en">In power and force limiting (PFL), what is allowed between a cobot and a person?</prompt>
+    <answer correct="false">No contact at all, ever</answer>
+    <answer correct="false">Contact at any force if slow</answer>
+    <answer correct="false">Contact only when fenced</answer>
+    <answer correct="true">Contact, kept below set force limits</answer>
+    <explanation lang="en">PFL accepts that contact may happen but limits force and pressure, with limits that depend on the body region touched.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_122" level="3">
+    <prompt lang="en">With speed and separation monitoring, what does a robot do as a person approaches?</prompt>
+    <answer correct="false">Speeds up to finish its task first</answer>
+    <answer correct="true">Slows down, then stops if too close</answer>
+    <answer correct="false">Sounds an alarm but keeps moving</answer>
+    <answer correct="false">Moves toward the person to greet them</answer>
+    <explanation lang="en">Sensors track the distance to people. The robot slows as they near and stops before the protective separation distance is breached.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_123" level="3">
+    <prompt lang="en">Why shouldn't a neural network's person detector be the robot's only safety function?</prompt>
+    <answer correct="false">Neural networks run too fast for safety</answer>
+    <answer correct="false">Safety rules forbid any cameras</answer>
+    <answer correct="true">It is hard to verify and can fail silently</answer>
+    <answer correct="false">It uses too much power on the robot</answer>
+    <explanation lang="en">Safety functions need predictable, verified behavior. A certified safety controller and sensors should enforce limits apart from the AI.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_124" level="3">
+    <prompt lang="en">In leader-follower teleoperation like ALOHA, how is the robot arm controlled?</prompt>
+    <answer correct="true">It copies the joint angles of a leader arm</answer>
+    <answer correct="false">It follows voice commands from the user</answer>
+    <answer correct="false">It mirrors a video of a person's hands</answer>
+    <answer correct="false">It replays a fixed motion script</answer>
+    <explanation lang="en">The operator moves a small leader arm by hand and the follower robot matches its joint positions, giving natural, precise demos.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_125" level="3">
+    <prompt lang="en">When recording demos for policy learning, what must be logged together?</prompt>
+    <answer correct="false">Only the final success or failure</answer>
+    <answer correct="false">Only the camera video, compressed</answer>
+    <answer correct="false">The operator's name and shift</answer>
+    <answer correct="true">Synced images, robot state and actions</answer>
+    <explanation lang="en">Each time step needs the observations and the action taken, aligned in time. Misaligned streams teach the policy the wrong mapping.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_126" level="4">
+    <prompt lang="en">Why do robotaxi fleets favor remote assistance (advice) over remote joystick driving?</prompt>
+    <answer correct="false">Remote joystick driving needs fewer staff</answer>
+    <answer correct="true">Network delay and dropouts make it unsafe</answer>
+    <answer correct="false">Cars cannot stream video at all</answer>
+    <answer correct="false">Remote assistance needs no network</answer>
+    <explanation lang="en">Cellular links have variable latency and can drop. Remote staff can confirm paths or give hints, while the vehicle keeps real-time control.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_127" level="4">
+    <prompt lang="en">AMRs pass every lab test but stall during real shifts. Which metric best exposes this?</prompt>
+    <answer correct="false">Top speed on a straight corridor</answer>
+    <answer correct="false">Battery capacity in watt-hours</answer>
+    <answer correct="false">Number of sensors on each robot</answer>
+    <answer correct="true">Human interventions per operating hour</answer>
+    <explanation lang="en">Counting assists per hour or per km in real operation shows how often robots get stuck, which lab success rates hide.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_128" level="4">
+    <prompt lang="en">How does an extended Kalman filter (EKF) handle a nonlinear motion or sensor model?</prompt>
+    <answer correct="true">It linearizes the model around the estimate</answer>
+    <answer correct="false">It ignores the nonlinear terms entirely</answer>
+    <answer correct="false">It needs a perfectly linear robot</answer>
+    <answer correct="false">It runs thousands of random particles</answer>
+    <explanation lang="en">The EKF uses Jacobians to linearize at the current estimate each step. Strong nonlinearity can make it diverge; a UKF or particles may help.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_129" level="4">
+    <prompt lang="en">What does hand-eye calibration find for a camera mounted on a robot's wrist?</prompt>
+    <answer correct="false">The camera's lens distortion</answer>
+    <answer correct="false">The best exposure setting for the gripper</answer>
+    <answer correct="true">The camera's pose relative to the hand</answer>
+    <answer correct="false">The robot's joint zero offsets</answer>
+    <explanation lang="en">It solves the AX = XB problem from several robot poses viewing a target, giving the fixed transform between gripper and camera.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_130" level="4">
+    <prompt lang="en">A LiDAR-camera extrinsic has a 1° rotation error. About how far off is a point 20 m away?</prompt>
+    <answer correct="false">About 3.5 mm</answer>
+    <answer correct="false">About 3.5 cm</answer>
+    <answer correct="true">About 35 cm</answer>
+    <answer correct="false">About 3.5 m</answer>
+    <explanation lang="en">The shift is about distance × tan(angle): 20 m × 0.0175 ≈ 0.35 m. Small angular errors become large offsets far away.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_131" level="4">
+    <prompt lang="en">What is a key trade-off of early (raw or feature-level) fusion versus late fusion?</prompt>
+    <answer correct="true">Richer cues, but needs tight calibration</answer>
+    <answer correct="false">Less compute, but it ignores one sensor</answer>
+    <answer correct="false">No training data needed, but slower</answer>
+    <answer correct="false">Works without timestamps, but less accurate</answer>
+    <explanation lang="en">Early fusion combines raw data or features, so the model can use cross-sensor detail, but it depends on precise calibration and timing.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_132" level="4">
+    <prompt lang="en">Why might a drone use an event camera for very fast motion?</prompt>
+    <answer correct="false">It records full color frames at 8K</answer>
+    <answer correct="false">It needs no power at all to operate</answer>
+    <answer correct="false">It sees through walls and smoke</answer>
+    <answer correct="true">It reports pixel changes with tiny latency</answer>
+    <explanation lang="en">Event cameras output per-pixel brightness changes asynchronously, with microsecond timing and high dynamic range, so there is little blur.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_133" level="4">
+    <prompt lang="en">A robot starts at an unknown spot in a known map. Why use a particle filter like AMCL?</prompt>
+    <answer correct="false">It needs no map of the building</answer>
+    <answer correct="true">It can hold many pose guesses at once</answer>
+    <answer correct="false">It never needs any sensor data</answer>
+    <answer correct="false">It is a type of neural network</answer>
+    <explanation lang="en">Particles represent many possible poses. As scans arrive, unlikely ones die out until the robot's true pose emerges.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_134" level="4">
+    <prompt lang="en">Model A beats B on mAP@0.5 but loses on mAP@0.5:0.95. What does that suggest?</prompt>
+    <answer correct="false">A detects fewer object classes</answer>
+    <answer correct="false">B runs faster at inference time</answer>
+    <answer correct="true">A's boxes are less precisely placed</answer>
+    <answer correct="false">B was trained on many more labeled images</answer>
+    <explanation lang="en">mAP@0.5:0.95 averages over stricter IoU thresholds, so it rewards tight boxes. A finds objects but localizes them less precisely.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_135" level="4">
+    <prompt lang="en">What is ByteTrack's main idea for handling partly occluded objects?</prompt>
+    <answer correct="true">Also match low-score detections to tracks</answer>
+    <answer correct="false">Drop every box below 0.9 confidence</answer>
+    <answer correct="false">Use only appearance, no motion model</answer>
+    <answer correct="false">Run the detector only on every other frame</answer>
+    <explanation lang="en">Occluded objects often get low scores. ByteTrack first matches high-score boxes, then uses low-score ones to keep tracks alive.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_136" level="4">
+    <prompt lang="en">For a pedestrian detector that triggers braking, which error is usually more costly?</prompt>
+    <answer correct="false">A false alarm that slows the car</answer>
+    <answer correct="true">A missed pedestrian</answer>
+    <answer correct="false">A box slightly too large</answer>
+    <answer correct="false">Mixing up a cyclist and a pedestrian</answer>
+    <explanation lang="en">A miss can injure someone, so recall is prioritized. False alarms are handled with tracking and confirmation from several sensors.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_137" level="4">
+    <prompt lang="en">Why do many driving stacks fuse multi-camera features into a bird's-eye-view (BEV) grid?</prompt>
+    <answer correct="false">It makes images look sharper</answer>
+    <answer correct="false">It removes the need for calibration</answer>
+    <answer correct="false">It cuts the number of cameras needed</answer>
+    <answer correct="true">It gives one top-down space for planning</answer>
+    <explanation lang="en">A shared top-down grid merges views from all cameras and sensors into the space where planning and prediction already work.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_138" level="4">
+    <prompt lang="en">A defect detector's accuracy drops after a plant installs new LED lighting. What is this?</prompt>
+    <answer correct="false">Overfitting to the test set</answer>
+    <answer correct="false">A hardware fault in the GPU's memory chips</answer>
+    <answer correct="true">Data drift from a changed input domain</answer>
+    <answer correct="false">Label leakage during training</answer>
+    <explanation lang="en">The input distribution changed, so the model sees images unlike its training data. Monitor inputs, collect new samples and retrain.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_139" level="4">
+    <prompt lang="en">OpenVLA (2024) is best described as which of these?</prompt>
+    <answer correct="false">A closed 55B model from Google</answer>
+    <answer correct="true">An open 7B VLA trained on ~970k episodes</answer>
+    <answer correct="false">A simulator for humanoid robots</answer>
+    <answer correct="false">A safety standard for robot arms</answer>
+    <explanation lang="en">OpenVLA is an open-source 7B model built on Llama 2 with DINOv2 and SigLIP vision, trained on 970k Open X-Embodiment episodes.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_140" level="4">
+    <prompt lang="en">How does Physical Intelligence's π0 (2024) produce continuous robot actions?</prompt>
+    <answer correct="false">By writing actions as text tokens</answer>
+    <answer correct="false">By looking up the nearest demo</answer>
+    <answer correct="false">By solving inverse kinematics only</answer>
+    <answer correct="true">With a flow-matching action expert</answer>
+    <explanation lang="en">π0 adds an action expert to a pretrained VLM and generates action chunks with flow matching, controlling robots at up to 50 Hz.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_141" level="4">
+    <prompt lang="en">Demos pass an obstacle on the left or right. Why does Diffusion Policy beat plain regression?</prompt>
+    <answer correct="true">It models several modes, not their average</answer>
+    <answer correct="false">It trains faster on fewer GPUs</answer>
+    <answer correct="false">It needs no demonstrations at all</answer>
+    <answer correct="false">It uses LiDAR data instead of camera images</answer>
+    <explanation lang="en">Regression with MSE averages left and right into a path straight through the obstacle. Diffusion samples one coherent mode.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_142" level="4">
+    <prompt lang="en">Why fine-tune a VLA on robot data mixed with web vision-language data?</prompt>
+    <answer correct="false">To make the robot's motors stronger</answer>
+    <answer correct="false">To shrink the model for edge chips</answer>
+    <answer correct="true">To keep the general knowledge it learned</answer>
+    <answer correct="false">To avoid having to collect much robot data</answer>
+    <explanation lang="en">Training only on narrow robot data can erase broad web knowledge. Mixing in web data keeps the semantic skills that help it generalize.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_143" level="4">
+    <prompt lang="en">A policy trained on one arm fails on a new arm with other joints and camera spots. Why?</prompt>
+    <answer correct="false">The new arm uses a different OS</answer>
+    <answer correct="true">Actions and views differ: an embodiment gap</answer>
+    <answer correct="false">The new arm is painted a new color</answer>
+    <answer correct="false">The model forgot its language skills</answer>
+    <explanation lang="en">Different kinematics, action spaces and camera viewpoints change the observation-action mapping, so fine-tuning on the new robot is needed.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_144" level="4">
+    <prompt lang="en">In SayCan-style systems, how is an LLM's plan grounded in what the robot can do?</prompt>
+    <answer correct="false">The LLM directly outputs motor torques</answer>
+    <answer correct="false">The plan is checked by a human at each step</answer>
+    <answer correct="false">The LLM is trained only on robot logs</answer>
+    <answer correct="true">Skill scores weigh each step's feasibility</answer>
+    <explanation lang="en">The LLM rates which skill is useful, and learned value functions rate which skill can succeed now. Their product picks the next step.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_145" level="4">
+    <prompt lang="en">Why fine-tune a large VLA with LoRA instead of updating all its weights?</prompt>
+    <answer correct="true">Far fewer trainable weights, less memory</answer>
+    <answer correct="false">It makes inference far more accurate</answer>
+    <answer correct="false">It removes the need for any robot data</answer>
+    <answer correct="false">It converts the whole model to INT4 for free</answer>
+    <explanation lang="en">LoRA trains small low-rank adapter matrices while the base model stays frozen, cutting GPU memory and storage per task.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_146" level="4">
+    <prompt lang="en">How does model predictive control (MPC) choose each command?</prompt>
+    <answer correct="false">It copies the last command it sent</answer>
+    <answer correct="false">It uses a fixed lookup table of gains</answer>
+    <answer correct="true">It optimizes over a horizon, applies step one</answer>
+    <answer correct="false">It waits for a human to approve it</answer>
+    <explanation lang="en">MPC solves an optimization over a short future horizon using the model and constraints, applies only the first action, then repeats.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_147" level="4">
+    <prompt lang="en">Near a singularity, a small Cartesian move makes some arm joints spin very fast. Why?</prompt>
+    <answer correct="true">The Jacobian loses rank there</answer>
+    <answer correct="false">The motors overheat at that point</answer>
+    <answer correct="false">The camera loses sight of the tool</answer>
+    <answer correct="false">The gripper is too heavy for it</answer>
+    <explanation lang="en">At a singularity the arm loses a direction of motion, so inverting the Jacobian demands huge joint speeds. Planners avoid or damp it.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_148" level="4">
+    <prompt lang="en">Why are sampling-based planners like RRT popular for 7-joint arms?</prompt>
+    <answer correct="false">They always find the shortest possible path</answer>
+    <answer correct="false">They need no collision checking</answer>
+    <answer correct="false">They work only in 2D maps</answer>
+    <answer correct="true">They scale to high-dimensional spaces</answer>
+    <explanation lang="en">Grid search explodes in 7 dimensions. RRT grows a tree of random samples and finds a path if one exists, given enough samples.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_149" level="4">
+    <prompt lang="en">In a cascaded motor controller, how do the loop rates usually compare?</prompt>
+    <answer correct="false">All loops run at the same rate</answer>
+    <answer correct="true">Current loop fastest, position slowest</answer>
+    <answer correct="false">Position loop fastest, current loop slowest</answer>
+    <answer correct="false">Only the outer loop runs in real time</answer>
+    <explanation lang="en">The inner current or torque loop runs fastest, then velocity, then position, so each outer loop sees an inner loop that has settled.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_150" level="4">
+    <prompt lang="en">Adding 50 ms of sensing delay to a well-tuned feedback loop most likely does what?</prompt>
+    <answer correct="false">Makes the loop respond faster</answer>
+    <answer correct="false">Has no effect as long as gains stay fixed</answer>
+    <answer correct="true">Cuts stability margin, may oscillate</answer>
+    <answer correct="false">Removes steady-state error</answer>
+    <explanation lang="en">Delay adds phase lag, so the controller reacts to old data and can overcorrect. Lower gains or delay compensation restore margin.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_151" level="4">
+    <prompt lang="en">Why use ROS 2 lifecycle (managed) nodes for hardware drivers?</prompt>
+    <answer correct="true">Controlled bring-up: configure, activate</answer>
+    <answer correct="false">To let nodes run inside a web browser tab</answer>
+    <answer correct="false">To let nodes skip QoS settings</answer>
+    <answer correct="false">To compile nodes faster</answer>
+    <explanation lang="en">Lifecycle nodes move through states like unconfigured, inactive and active, so a system can configure, start and stop drivers in order.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_152" level="4">
+    <prompt lang="en">In ros2_control, what does the controller manager do?</prompt>
+    <answer correct="false">Plans paths around obstacles</answer>
+    <answer correct="false">Records topics into bag files</answer>
+    <answer correct="false">Hosts the robot's web dashboard for users</answer>
+    <answer correct="true">Runs controllers in a loop with hardware</answer>
+    <explanation lang="en">It loads controllers and runs a read-update-write loop against hardware interfaces, keeping fast control apart from regular topics.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_153" level="4">
+    <prompt lang="en">Big camera images between ROS 2 nodes on one machine use too much CPU. What often helps?</prompt>
+    <answer correct="false">Switching every image topic to RELIABLE QoS</answer>
+    <answer correct="true">Composing nodes in one process (zero-copy)</answer>
+    <answer correct="false">Raising the publish rate</answer>
+    <answer correct="false">Converting images to JSON text</answer>
+    <explanation lang="en">Composable nodes in one process can use intra-process communication, passing pointers instead of serializing and copying each image.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_154" level="4">
+    <prompt lang="en">Two robot teams on the same Wi-Fi keep seeing each other's ROS 2 topics. Simple fix?</prompt>
+    <answer correct="false">Rename every node by hand</answer>
+    <answer correct="false">Turn off DDS discovery</answer>
+    <answer correct="true">Set a different ROS_DOMAIN_ID</answer>
+    <answer correct="false">Use only services and never topics</answer>
+    <explanation lang="en">DDS discovery is separated by domain ID, so robots with different ROS_DOMAIN_ID values on one network don't see each other.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_155" level="4">
+    <prompt lang="en">Why add sensor noise and control latency to a simulator when training a policy?</prompt>
+    <answer correct="false">To make the simulation run faster</answer>
+    <answer correct="true">So it can't rely on perfect, instant data</answer>
+    <answer correct="false">To reduce the size of the dataset</answer>
+    <answer correct="false">To make the robot look more realistic</answer>
+    <explanation lang="en">Policies trained on clean, instant signals learn to depend on them and break on real hardware, where data is noisy and delayed.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_156" level="4">
+    <prompt lang="en">An RL policy scores high in sim by sliding its feet through the floor. What is going on?</prompt>
+    <answer correct="false">The reward is too small to learn from</answer>
+    <answer correct="false">The GPU is too slow for the physics</answer>
+    <answer correct="false">The robot model has too many joints</answer>
+    <answer correct="true">It exploits a flaw in the simulator</answer>
+    <explanation lang="en">Policies maximize reward by any means, including physics glitches. Fix contacts, add penalties and watch the behavior, not just scores.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_157" level="4">
+    <prompt lang="en">A detector trained only on synthetic images misses real parts. What usually helps most?</prompt>
+    <answer correct="true">Fine-tune with a small real labeled set</answer>
+    <answer correct="false">Render the same synthetic scenes again</answer>
+    <answer correct="false">Lower the detector's input resolution</answer>
+    <answer correct="false">Remove all lighting from the renders</answer>
+    <explanation lang="en">Synthetic data gives scale, but a domain gap remains. Mixing in or fine-tuning on even a few hundred real images often closes much of it.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_158" level="4">
+    <prompt lang="en">What does automatic domain randomization (ADR) change compared with fixed randomization?</prompt>
+    <answer correct="false">It removes randomization after training</answer>
+    <answer correct="false">It randomizes only the robot's colors</answer>
+    <answer correct="true">It widens ranges as the policy improves</answer>
+    <answer correct="false">It replaces simulation with real data</answer>
+    <explanation lang="en">ADR starts with narrow ranges and expands them when the policy succeeds, building a curriculum of ever harder environments.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_159" level="4">
+    <prompt lang="en">After INT8 quantization one layer causes a big accuracy drop. What is a common fix?</prompt>
+    <answer correct="false">Quantize the whole model to INT4</answer>
+    <answer correct="true">Keep that layer in FP16 (mixed precision)</answer>
+    <answer correct="false">Delete the layer from the network</answer>
+    <answer correct="false">Increase the batch size at inference</answer>
+    <explanation lang="en">Sensitive layers, often the first, the last or attention parts, can stay in higher precision while the rest runs in INT8.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_160" level="4">
+    <prompt lang="en">What must a model be before it can run on a Google Coral Edge TPU?</prompt>
+    <answer correct="false">An FP32 PyTorch checkpoint</answer>
+    <answer correct="false">An FP16 ONNX graph with dynamic shapes</answer>
+    <answer correct="false">A model of under 1 MB in total</answer>
+    <answer correct="true">A fully INT8 TFLite model, compiled for it</answer>
+    <explanation lang="en">The Edge TPU runs only fully 8-bit quantized TensorFlow Lite models compiled with the Edge TPU Compiler. Unsupported ops fall back to CPU.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_161" level="4">
+    <prompt lang="en">A robot runs perception on single camera frames as they arrive. Why not batch 32 frames?</prompt>
+    <answer correct="true">Waiting to fill a batch adds latency</answer>
+    <answer correct="false">Batching lowers the model's accuracy</answer>
+    <answer correct="false">Edge chips can't process batches</answer>
+    <answer correct="false">Batching uses less memory than one frame</answer>
+    <explanation lang="en">Batching raises throughput, but the robot needs each result fast. Waiting for 32 frames at 30 fps adds about a second of delay.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_162" level="4">
+    <prompt lang="en">Why does structured pruning usually speed up edge inference more than unstructured pruning?</prompt>
+    <answer correct="false">It keeps every weight but rounds them</answer>
+    <answer correct="false">It only prunes the first layer</answer>
+    <answer correct="true">Removing whole channels shrinks dense math</answer>
+    <answer correct="false">It needs no fine-tuning afterwards</answer>
+    <explanation lang="en">Scattered zeros from unstructured pruning rarely speed up standard kernels. Dropping whole channels or heads makes the layers smaller.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_163" level="4">
+    <prompt lang="en">When would an OPC UA system use PubSub instead of client/server sessions?</prompt>
+    <answer correct="false">To browse one machine's address space</answer>
+    <answer correct="true">To stream data one-to-many, e.g. via MQTT</answer>
+    <answer correct="false">To call a method on a single PLC</answer>
+    <answer correct="false">To write one setpoint and confirm it</answer>
+    <explanation lang="en">PubSub (Part 14) sends data to many subscribers via a broker like MQTT or brokerless UDP, while client/server suits browsing and calls.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_164" level="4">
+    <prompt lang="en">What does Sparkplug B add on top of plain MQTT for industrial systems?</prompt>
+    <answer correct="false">Video streaming between devices</answer>
+    <answer correct="false">A faster TCP stack built for MQTT brokers</answer>
+    <answer correct="false">Replacement of the MQTT broker</answer>
+    <answer correct="true">Topic scheme, payload and state rules</answer>
+    <explanation lang="en">Sparkplug defines a topic namespace, Protobuf payloads and birth/death messages, so systems know device state and what data means.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_165" level="4">
+    <prompt lang="en">A remote site's uplink drops for hours. How should the edge gateway handle sensor data?</prompt>
+    <answer correct="false">Drop all data until the link returns</answer>
+    <answer correct="false">Stop all of the machines until it reconnects</answer>
+    <answer correct="true">Buffer locally, then send with timestamps</answer>
+    <answer correct="false">Send data twice as fast when it returns</answer>
+    <explanation lang="en">Store-and-forward keeps time-stamped data on local storage during outages and uploads it in order once the connection is back.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_166" level="4">
+    <prompt lang="en">In ISO 13849-1, what does a Performance Level (PL) from a to e describe?</prompt>
+    <answer correct="true">How reliably a safety function performs</answer>
+    <answer correct="false">How fast the robot can move</answer>
+    <answer correct="false">How accurate the robot's position sensors are</answer>
+    <answer correct="false">How much power the machine consumes</answer>
+    <explanation lang="en">PL rates the ability of safety-related control parts to perform a safety function, from PL a (lowest) to PL e (highest).</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_167" level="4">
+    <prompt lang="en">Under IEC 60204-1, how does a stop category 1 differ from category 0?</prompt>
+    <answer correct="false">Category 1 never removes power</answer>
+    <answer correct="false">Category 1 only applies to software faults</answer>
+    <answer correct="true">Cat 1 brakes under power, then cuts power</answer>
+    <answer correct="false">Category 1 restarts the machine at once</answer>
+    <explanation lang="en">Category 0 cuts power to actuators at once (uncontrolled stop). Category 1 is a controlled stop with power, then power is removed.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_168" level="4">
+    <prompt lang="en">Why is an E-stop wired through a certified safety circuit, not just sent as a software message?</prompt>
+    <answer correct="false">Software messages cost too much to send</answer>
+    <answer correct="true">It must work even when software fails</answer>
+    <answer correct="false">Wires are cheaper than Wi-Fi modules</answer>
+    <answer correct="false">Regulations ban software on robots</answer>
+    <explanation lang="en">An E-stop must stop the machine despite crashes, hangs or lost links, so it uses redundant, monitored hardware channels.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_169" level="4">
+    <prompt lang="en">Why include demos where the operator recovers from small mistakes?</prompt>
+    <answer correct="false">To make the dataset look larger</answer>
+    <answer correct="false">To teach the operator to work faster</answer>
+    <answer correct="false">To test the robot's emergency stop</answer>
+    <answer correct="true">So the policy learns how to correct drift</answer>
+    <explanation lang="en">Perfect demos never show off-track states. Recovery demos show how to get back, which counters compounding errors.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_170" level="4">
+    <prompt lang="en">Deployed robots log every time a human takes over. Why is this data so valuable?</prompt>
+    <answer correct="true">It shows exactly where the policy fails</answer>
+    <answer correct="false">It proves that the robots never need help</answer>
+    <answer correct="false">It measures the network's bandwidth</answer>
+    <answer correct="false">It is required to unlock the motors</answer>
+    <explanation lang="en">Takeover moments mark failure cases. Adding them, with the human's corrective actions, to training targets the policy's weak spots.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_171" level="5">
+    <prompt lang="en">When is a classical scripted pipeline a better choice than a VLA on a production line?</prompt>
+    <answer correct="false">When tasks change every hour</answer>
+    <answer correct="false">When there is no camera on the line</answer>
+    <answer correct="true">Fixed parts and poses, tight cycle times</answer>
+    <answer correct="false">When the customer asks for any AI at all</answer>
+    <explanation lang="en">With fixed parts, fixtures and positions, scripted motion plus classic vision is faster, cheaper and easier to certify than a large model.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_172" level="5">
+    <prompt lang="en">A stereo rig has 1 cm depth error at 1 m. Roughly what error at 2 m, all else equal?</prompt>
+    <answer correct="false">About 2 cm</answer>
+    <answer correct="true">About 4 cm</answer>
+    <answer correct="false">About 1 cm</answer>
+    <answer correct="false">About 8 cm</answer>
+    <explanation lang="en">Stereo depth error grows with the square of distance, ΔZ ≈ Z²·Δd/(f·B), so doubling the distance gives about four times the error.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_173" level="5">
+    <prompt lang="en">In a Kalman filter, measurement noise R is set far below the sensor's true noise. Result?</prompt>
+    <answer correct="true">It trusts readings too much and gets jumpy</answer>
+    <answer correct="false">The filter ignores the sensor data completely</answer>
+    <answer correct="false">Estimates become smooth but lag badly</answer>
+    <answer correct="false">The state covariance grows without limit</answer>
+    <explanation lang="en">A small R tells the filter the sensor is very precise, so the gain is high and noise passes straight into the estimate.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_174" level="5">
+    <prompt lang="en">Why do visual-inertial odometry systems estimate the camera-IMU time offset?</prompt>
+    <answer correct="false">To save battery on the IMU</answer>
+    <answer correct="false">To set the camera's exposure</answer>
+    <answer correct="false">To match the frame rate to the display rate</answer>
+    <answer correct="true">A few ms of offset skews fast rotations</answer>
+    <explanation lang="en">During fast motion, even a few milliseconds of misalignment pairs images with the wrong IMU readings, causing drift or failure.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_175" level="5">
+    <prompt lang="en">A spinning LiDAR on a fast robot makes straight walls look bent. What is the standard fix?</prompt>
+    <answer correct="false">Lower the LiDAR's spin rate</answer>
+    <answer correct="false">Use only the first half of each scan</answer>
+    <answer correct="true">Deskew points using motion over the sweep</answer>
+    <answer correct="false">Average many scans into one</answer>
+    <explanation lang="en">One sweep takes tens of milliseconds while the robot moves. Each point is corrected using its timestamp and IMU or odometry motion.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_176" level="5">
+    <prompt lang="en">A detector runs at 10 Hz but the planner needs object states at 30 Hz. What is the usual approach?</prompt>
+    <answer correct="true">Fill gaps with a tracker's motion model</answer>
+    <answer correct="false">Repeat each detection three times</answer>
+    <answer correct="false">Run the detector on a third of the image</answer>
+    <answer correct="false">Lower the planner's rate to 10 Hz</answer>
+    <explanation lang="en">A tracker such as a Kalman filter predicts each object's state between detections and corrects it when a new detection arrives.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_177" level="5">
+    <prompt lang="en">Why can't monocular visual SLAM recover true metric scale on its own?</prompt>
+    <answer correct="false">One camera cannot detect any features</answer>
+    <answer correct="false">Monocular SLAM works only indoors</answer>
+    <answer correct="false">Lens distortion can never be fully calibrated</answer>
+    <answer correct="true">A single view can't tell size from distance</answer>
+    <explanation lang="en">A small near object and a big far one look the same to one camera, so scale needs an IMU, stereo, wheel odometry or a known size.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_178" level="5">
+    <prompt lang="en">Detections scored 0.9 turn out correct only 60% of the time. What is the problem and fix?</prompt>
+    <answer correct="false">Too few classes; add more labels</answer>
+    <answer correct="true">Poor calibration; fit temperature scaling</answer>
+    <answer correct="false">Slow inference; quantize the model to INT8</answer>
+    <answer correct="false">Bad NMS; raise its IoU threshold</answer>
+    <explanation lang="en">Scores should match real accuracy. Temperature scaling on a held-out set recalibrates them, so safety logic can trust thresholds.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_179" level="5">
+    <prompt lang="en">How is NVIDIA's GR00T N1 humanoid model (2025) split between reasoning and motor control?</prompt>
+    <answer correct="false">One LLM writes Python for each motion</answer>
+    <answer correct="false">A cloud model directly drives every joint</answer>
+    <answer correct="true">A ~10 Hz VLM guides a fast action model</answer>
+    <answer correct="false">Separate models for each finger joint</answer>
+    <explanation lang="en">GR00T N1 pairs a System 2 vision-language model (about 10 Hz) with a System 1 diffusion transformer that outputs actions at 120 Hz.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_180" level="5">
+    <prompt lang="en">In ACT, what does temporal ensembling do with overlapping action chunks?</prompt>
+    <answer correct="false">Discards every chunk except the newest one</answer>
+    <answer correct="true">Averages predictions for the same step</answer>
+    <answer correct="false">Runs each chunk on a different robot</answer>
+    <answer correct="false">Trains a new model on every chunk</answer>
+    <explanation lang="en">The policy is queried every step, and the overlapping chunks' predictions for the current step are averaged with weights, smoothing motion.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_181" level="5">
+    <prompt lang="en">A VLA outputs 1-second action chunks that run without re-planning. What is the main risk?</prompt>
+    <answer correct="false">The GPU memory fills up</answer>
+    <answer correct="false">The language prompt is forgotten by the model</answer>
+    <answer correct="false">The camera stops recording</answer>
+    <answer correct="true">It can't react to changes mid-chunk</answer>
+    <explanation lang="en">During an open-loop chunk the robot ignores new observations, so a slip or a moved object goes unnoticed. Shorter execution horizons help.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_182" level="5">
+    <prompt lang="en">For peg insertion, why use impedance control instead of stiff position control?</prompt>
+    <answer correct="true">It makes contact forces compliant and safe</answer>
+    <answer correct="false">It gives higher position accuracy in free air</answer>
+    <answer correct="false">It removes the need for joint sensors</answer>
+    <answer correct="false">It lets the robot ignore contact entirely</answer>
+    <explanation lang="en">Impedance control makes the arm act like a spring-damper, so small position errors cause gentle forces instead of jamming or damage.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_183" level="5">
+    <prompt lang="en">A high-priority control thread waits on a mutex held by a low-priority logger. What fixes this?</prompt>
+    <answer correct="false">Giving the logger a bigger buffer</answer>
+    <answer correct="false">Raising the control loop's rate</answer>
+    <answer correct="true">Priority inheritance on the mutex</answer>
+    <answer correct="false">Moving the logger to Python</answer>
+    <explanation lang="en">This is priority inversion: a medium-priority task can preempt the logger indefinitely. Priority inheritance boosts the holder temporarily.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_184" level="5">
+    <prompt lang="en">A PID loop jolts every time the setpoint steps. What is a common fix for this derivative kick?</prompt>
+    <answer correct="false">Raise the derivative gain</answer>
+    <answer correct="true">Take the derivative of the measurement only</answer>
+    <answer correct="false">Remove the proportional term</answer>
+    <answer correct="false">Sample the sensor more slowly</answer>
+    <explanation lang="en">A setpoint step makes the error's derivative spike. Differentiating only the measured value, often filtered, avoids the jolt.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_185" level="5">
+    <prompt lang="en">A 1 kHz loop on Linux shows rare 2 ms latency spikes. Which set of steps is the usual fix?</prompt>
+    <answer correct="false">Bigger swap file and more threads</answer>
+    <answer correct="false">Run as root and disable all logging</answer>
+    <answer correct="false">Lower the loop to 100 Hz everywhere</answer>
+    <answer correct="true">PREEMPT_RT, CPU isolation, locked memory</answer>
+    <explanation lang="en">A PREEMPT_RT kernel, real-time priority, an isolated CPU core and mlockall to avoid page faults cut worst-case latency.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_186" level="5">
+    <prompt lang="en">Point clouds sent RELIABLE over lossy Wi-Fi arrive later and later. What is the likely cause?</prompt>
+    <answer correct="true">Resends queue up behind lost fragments</answer>
+    <answer correct="false">The LiDAR is overheating</answer>
+    <answer correct="false">DDS compresses data too much</answer>
+    <answer correct="false">The subscriber node is set to best effort QoS</answer>
+    <explanation lang="en">Large messages split into many fragments. With RELIABLE, losses trigger resends that block newer data. Best effort with keep last 1 helps.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_187" level="5">
+    <prompt lang="en">A map is published once at startup. Nodes started later never get it. What fixes this?</prompt>
+    <answer correct="false">Publish the map with a larger queue depth</answer>
+    <answer correct="false">Use BEST_EFFORT on both sides</answer>
+    <answer correct="true">TRANSIENT_LOCAL durability on both sides</answer>
+    <answer correct="false">Restart the map server every minute</answer>
+    <explanation lang="en">With transient local durability the publisher keeps the last samples for late joiners, like ROS 1 latching. Subscribers must request it too.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_188" level="5">
+    <prompt lang="en">Which time should a camera driver put in each image's header.stamp in ROS 2?</prompt>
+    <answer correct="false">The time the node started</answer>
+    <answer correct="false">The time the message was published</answer>
+    <answer correct="false">The time the subscriber received it</answer>
+    <answer correct="true">The time the image was captured</answer>
+    <explanation lang="en">tf lookups and message_filters sync rely on capture time. Publish time adds processing delay, which shifts data when the robot moves.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_189" level="5">
+    <prompt lang="en">Objects in a sim jitter and pass through each other at high speed. What is a likely fix?</prompt>
+    <answer correct="false">Increase the rendering resolution</answer>
+    <answer correct="true">Use a smaller physics time step or substeps</answer>
+    <answer correct="false">Add more lights to the scene</answer>
+    <answer correct="false">Lower the friction on every surface</answer>
+    <explanation lang="en">Large time steps let fast objects jump past thin colliders and make stiff contacts unstable. Smaller steps or substeps fix it, at a cost.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_190" level="5">
+    <prompt lang="en">A legged robot's sim-trained gait fails because real motors lag and saturate. Best fix?</prompt>
+    <answer correct="true">Model actuator dynamics and delays in sim</answer>
+    <answer correct="false">Train longer with the same simulator</answer>
+    <answer correct="false">Use much bigger motors on the real robot only</answer>
+    <answer correct="false">Turn off the motors' torque limits</answer>
+    <explanation lang="en">Fitting an actuator model, even one learned from real data, and randomizing latency lets the policy learn with realistic motors.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_191" level="5">
+    <prompt lang="en">A policy succeeds 95% in sim but 40% on the real robot. What is a good first diagnostic step?</prompt>
+    <answer correct="false">Collect ten times more sim data right away</answer>
+    <answer correct="false">Swap the real robot for a different one</answer>
+    <answer correct="true">Replay real logs in sim to find mismatches</answer>
+    <answer correct="false">Raise the simulator's frame rate</answer>
+    <explanation lang="en">Comparing real and simulated responses to the same commands and observations shows which gap, such as latency, friction or vision, matters.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_192" level="5">
+    <prompt lang="en">An 8B model at 4 bits (~4 GB) runs with 100 GB/s memory bandwidth. Rough max single-stream speed?</prompt>
+    <answer correct="false">About 2.5 tokens/s</answer>
+    <answer correct="false">About 250 tokens/s</answer>
+    <answer correct="false">About 2,500 tokens/s</answer>
+    <answer correct="true">About 25 tokens/s</answer>
+    <explanation lang="en">Generating each token reads all weights once, so speed is at most bandwidth ÷ model size: 100 ÷ 4 ≈ 25 tokens per second.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_193" level="5">
+    <prompt lang="en">Why is per-channel weight quantization usually more accurate than per-tensor?</prompt>
+    <answer correct="false">It stores weights in 16 bits instead</answer>
+    <answer correct="true">Each channel gets a scale fitting its range</answer>
+    <answer correct="false">It skips quantizing the convolution layers</answer>
+    <answer correct="false">It needs no calibration data at all</answer>
+    <explanation lang="en">Channels can have very different weight ranges. One shared scale wastes precision on small channels; per-channel scales avoid that.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_194" level="5">
+    <prompt lang="en">Why do OPC UA clients use subscriptions with monitored items instead of polling values?</prompt>
+    <answer correct="true">The server samples and sends only changes</answer>
+    <answer correct="false">Polling is not allowed by the standard</answer>
+    <answer correct="false">Subscriptions turn off all encryption</answer>
+    <answer correct="false">Monitored items run inside the PLC's code</answer>
+    <explanation lang="en">The server samples items at a set rate and reports changes, e.g. beyond a deadband, in batches, cutting traffic and client load.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_195" level="5">
+    <prompt lang="en">Why do multi-sensor rigs use PTP (IEEE 1588) rather than NTP for clock sync?</prompt>
+    <answer correct="false">PTP works without any network</answer>
+    <answer correct="false">NTP cannot run on Linux</answer>
+    <answer correct="false">PTP encrypts all sensor data</answer>
+    <answer correct="true">Hardware timestamps give sub-µs accuracy</answer>
+    <explanation lang="en">PTP with hardware timestamping typically syncs clocks within a microsecond on a LAN, while NTP usually reaches only milliseconds.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_196" level="5">
+    <prompt lang="en">A camera detector misses pedestrians at dusk with no hardware fault. Which standard targets this?</prompt>
+    <answer correct="false">ISO 26262 (functional safety)</answer>
+    <answer correct="false">IEC 62443 (cybersecurity)</answer>
+    <answer correct="true">ISO 21448 (SOTIF)</answer>
+    <answer correct="false">ISO 9001 (quality management)</answer>
+    <explanation lang="en">ISO 21448, safety of the intended functionality, covers hazards from performance limits or misuse without faults, which ISO 26262 does not.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_197" level="5">
+    <prompt lang="en">In speed and separation monitoring, the protective separation distance mainly depends on what?</prompt>
+    <answer correct="false">The robot's color and size</answer>
+    <answer correct="true">Speeds, reaction and stopping times</answer>
+    <answer correct="false">The total number of workers in the plant</answer>
+    <answer correct="false">The robot's payload documentation</answer>
+    <explanation lang="en">It sums the distance person and robot can cover during sensing, reaction and braking, plus allowances for intrusion and sensor error.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_198" level="5">
+    <prompt lang="en">In ISO 26262 for road vehicles, which automotive safety integrity level is the most demanding?</prompt>
+    <answer correct="true">ASIL D</answer>
+    <answer correct="false">ASIL A</answer>
+    <answer correct="false">ASIL QM</answer>
+    <answer correct="false">ASIL 4</answer>
+    <explanation lang="en">ISO 26262 ranks ASIL A to D, with D the strictest, for example for steering or braking. QM means normal quality processes suffice.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_199" level="5">
+    <prompt lang="en">Compared with a leader-arm rig, what is a key weakness of VR hand-tracking teleoperation?</prompt>
+    <answer correct="false">It cannot record any video</answer>
+    <answer correct="true">No force feedback and retargeting errors</answer>
+    <answer correct="false">It only works for wheeled robots</answer>
+    <answer correct="false">It needs the robot to be exactly human-sized</answer>
+    <explanation lang="en">Human hands differ from grippers, so motion must be retargeted, and without force feedback operators can push too hard or miss contact.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_200" level="5">
+    <prompt lang="en">Why split robot demo data into train and validation by whole episode or scene, not by frame?</prompt>
+    <answer correct="false">Frames are too large to store apart</answer>
+    <answer correct="false">It makes training run faster</answer>
+    <answer correct="false">Validation needs more frames than training</answer>
+    <answer correct="true">Nearby frames nearly match: it leaks</answer>
+    <explanation lang="en">Frames from one episode are highly correlated, so a random frame split puts near-duplicates in both sets and overstates accuracy.</explanation>
+  </question>
+</question-bank>

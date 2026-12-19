@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="GENERAL_KNOWLEDGE" language="en">
+  <question id="bagrut_literature_001" level="1">
+    <prompt lang="en">What is a comparison that uses 'like' or 'as' called?</prompt>
+    <answer correct="true">A simile</answer>
+    <answer correct="false">A metaphor</answer>
+    <answer correct="false">Personification</answer>
+    <answer correct="false">A rhyme</answer>
+    <explanation lang="en">A simile makes the comparison explicit with 'like' or 'as': 'her eyes are like stars'. A metaphor leaves it implied.</explanation>
+  </question>
+  <question id="bagrut_literature_002" level="1">
+    <prompt lang="en">What is it called when an object, animal or idea is given human traits?</prompt>
+    <answer correct="true">Personification</answer>
+    <answer correct="false">Alliteration</answer>
+    <answer correct="false">An extended simile</answer>
+    <answer correct="false">Irony</answer>
+    <explanation lang="en">In personification a thing acts or feels like a person, as in 'the wind whispers' or 'the tree weeps'.</explanation>
+  </question>
+  <question id="bagrut_literature_003" level="1">
+    <prompt lang="en">What is the repeated sound at the ends of lines in a poem called?</prompt>
+    <answer correct="false">Meter</answer>
+    <answer correct="true">Rhyme</answer>
+    <answer correct="false">A stanza</answer>
+    <answer correct="false">A refrain</answer>
+    <explanation lang="en">Rhyme is matching sound at the ends of lines, like 'night' and 'light'. Meter, by contrast, is the pattern of stresses in a line.</explanation>
+  </question>
+  <question id="bagrut_literature_004" level="1">
+    <prompt lang="en">What is a group of lines that forms one unit in a poem called?</prompt>
+    <answer correct="false">A single line</answer>
+    <answer correct="false">A meter</answer>
+    <answer correct="false">A rhyme</answer>
+    <answer correct="true">A stanza</answer>
+    <explanation lang="en">A stanza is a group of lines, like a paragraph in prose. A quatrain, for example, is a four-line stanza.</explanation>
+  </question>
+  <question id="bagrut_literature_005" level="1">
+    <prompt lang="en">Who is the 'speaker' of a poem?</prompt>
+    <answer correct="false">Always the poet in person</answer>
+    <answer correct="false">The reader of the poem</answer>
+    <answer correct="false">The person to whom it is addressed</answer>
+    <answer correct="true">The voice that talks in the poem</answer>
+    <explanation lang="en">The speaker is the voice that talks in the poem. It is not necessarily the poet, so readers keep the two apart.</explanation>
+  </question>
+  <question id="bagrut_literature_006" level="2">
+    <prompt lang="en">'Life is a journey' is an example of:</prompt>
+    <answer correct="false">A simile</answer>
+    <answer correct="true">A metaphor</answer>
+    <answer correct="false">Onomatopoeia</answer>
+    <answer correct="false">Alliteration</answer>
+    <explanation lang="en">A metaphor presents one thing as another without 'like' or 'as': life 'is' a journey, not 'like' one.</explanation>
+  </question>
+  <question id="bagrut_literature_007" level="2">
+    <prompt lang="en">What are words that imitate sounds, like 'buzz' or 'boom', called?</prompt>
+    <answer correct="false">Alliteration</answer>
+    <answer correct="false">Hyperbole</answer>
+    <answer correct="true">Onomatopoeia</answer>
+    <answer correct="false">Anaphora</answer>
+    <explanation lang="en">Onomatopoeia is a word whose sound imitates what it describes, like 'buzz', 'rustle' or 'tick-tock'.</explanation>
+  </question>
+  <question id="bagrut_literature_008" level="2">
+    <prompt lang="en">'I've told you a million times' is an example of:</prompt>
+    <answer correct="false">Irony</answer>
+    <answer correct="true">Hyperbole</answer>
+    <answer correct="false">Understatement</answer>
+    <answer correct="false">Metonymy</answer>
+    <explanation lang="en">Hyperbole exaggerates beyond reality to stress a feeling or idea; it is not meant to be taken literally.</explanation>
+  </question>
+  <question id="bagrut_literature_009" level="2">
+    <prompt lang="en">What is the repeated opening consonant in nearby words, as in 'Peter Piper picked', called?</prompt>
+    <answer correct="false">Rhyme</answer>
+    <answer correct="false">Anaphora</answer>
+    <answer correct="true">Alliteration</answer>
+    <answer correct="false">Iambic meter</answer>
+    <explanation lang="en">Alliteration repeats the same consonant sound in nearby words to create a sound effect, as in 'Peter Piper picked a peck'.</explanation>
+  </question>
+  <question id="bagrut_literature_010" level="2">
+    <prompt lang="en">What is the 'theme' of a literary work?</prompt>
+    <answer correct="false">Its time and place</answer>
+    <answer correct="false">The order of events</answer>
+    <answer correct="false">The main character</answer>
+    <answer correct="true">Its central idea</answer>
+    <explanation lang="en">The theme is the work's central idea, such as love, loss or freedom. Time and place are the setting; the order of events is the plot.</explanation>
+  </question>
+  <question id="bagrut_literature_011" level="3">
+    <prompt lang="en">What is a pairing of two contradictory words, like 'deafening silence', called?</prompt>
+    <answer correct="false">Metonymy</answer>
+    <answer correct="false">Anaphora</answer>
+    <answer correct="true">An oxymoron</answer>
+    <answer correct="false">An allusion</answer>
+    <explanation lang="en">An oxymoron joins two contradictory words to create a new meaning, like 'deafening silence' or 'bittersweet'.</explanation>
+  </question>
+  <question id="bagrut_literature_012" level="3">
+    <prompt lang="en">Saying 'What lovely weather!' during a storm is an example of:</prompt>
+    <answer correct="false">Deliberate hyperbole</answer>
+    <answer correct="false">An extended simile</answer>
+    <answer correct="false">Deliberate understatement</answer>
+    <answer correct="true">Verbal irony</answer>
+    <explanation lang="en">In verbal irony the speaker says one thing and means the opposite; the context, here the storm, reveals the real meaning.</explanation>
+  </question>
+  <question id="bagrut_literature_013" level="3">
+    <prompt lang="en">What is repeating the same words at the start of successive lines called?</prompt>
+    <answer correct="false">Enjambment</answer>
+    <answer correct="true">Anaphora</answer>
+    <answer correct="false">A refrain</answer>
+    <answer correct="false">Assonance</answer>
+    <explanation lang="en">Anaphora repeats a word or phrase at the start of successive lines or sentences, as in Martin Luther King's repeated 'I have a dream'.</explanation>
+  </question>
+  <question id="bagrut_literature_014" level="3">
+    <prompt lang="en">When a dove in a poem stands for peace, the dove is:</prompt>
+    <answer correct="true">A symbol</answer>
+    <answer correct="false">A hyperbole</answer>
+    <answer correct="false">An oxymoron</answer>
+    <answer correct="false">An onomatopoeia</answer>
+    <explanation lang="en">A symbol is a concrete thing that stands for an abstract idea beyond itself, like a dove for peace or a flag for a nation.</explanation>
+  </question>
+  <question id="bagrut_literature_015" level="3">
+    <prompt lang="en">What is poetry with no fixed meter and no fixed rhyme called?</prompt>
+    <answer correct="true">Free verse</answer>
+    <answer correct="false">A sonnet</answer>
+    <answer correct="false">A ballad</answer>
+    <answer correct="false">Rhymed quatrains</answer>
+    <explanation lang="en">Free verse follows no fixed meter or rhyme; its rhythm comes from phrasing and line breaks. Walt Whitman was an early master.</explanation>
+  </question>
+  <question id="bagrut_literature_016" level="4">
+    <prompt lang="en">What is a poem's reference to a Bible story or another work called?</prompt>
+    <answer correct="false">Satire</answer>
+    <answer correct="false">Paraphrase</answer>
+    <answer correct="true">An allusion</answer>
+    <answer correct="false">Metonymy</answer>
+    <explanation lang="en">An allusion evokes another text through a word or phrase, adding a layer of meaning, for example a hint of the Binding of Isaac.</explanation>
+  </question>
+  <question id="bagrut_literature_017" level="4">
+    <prompt lang="en">Using 'the crown' to mean the king or the monarchy is an example of:</prompt>
+    <answer correct="false">A simile</answer>
+    <answer correct="true">Metonymy</answer>
+    <answer correct="false">An oxymoron</answer>
+    <answer correct="false">Alliteration</answer>
+    <explanation lang="en">Metonymy swaps a thing's name for something closely linked to it, like 'the crown' for the monarchy or 'the White House' for the president.</explanation>
+  </question>
+  <question id="bagrut_literature_018" level="4">
+    <prompt lang="en">Using 'hands' to mean workers, as in 'hired hands', is an example of:</prompt>
+    <answer correct="false">Hyperbole</answer>
+    <answer correct="true">Synecdoche</answer>
+    <answer correct="false">Personification</answer>
+    <answer correct="false">Allusion</answer>
+    <explanation lang="en">In synecdoche a part stands for the whole (or the whole for a part), like 'hands' for workers or 'wheels' for a car.</explanation>
+  </question>
+  <question id="bagrut_literature_019" level="4">
+    <prompt lang="en">What is it called when a sentence runs on from one line of a poem into the next?</prompt>
+    <answer correct="false">A caesura</answer>
+    <answer correct="false">A rhyming couplet</answer>
+    <answer correct="true">Enjambment</answer>
+    <answer correct="false">A refrain</answer>
+    <explanation lang="en">In enjambment a sentence runs on past the end of a line into the next, which can create surprise, delay or emphasis.</explanation>
+  </question>
+  <question id="bagrut_literature_020" level="4">
+    <prompt lang="en">What is a direct address to someone absent, an object or an idea, such as a bird, called?</prompt>
+    <answer correct="false">An allusion</answer>
+    <answer correct="false">Anaphora</answer>
+    <answer correct="false">An inner monologue</answer>
+    <answer correct="true">An apostrophe</answer>
+    <explanation lang="en">In apostrophe the speaker directly addresses someone absent or something that cannot answer, as in 'Twinkle, twinkle, little star'.</explanation>
+  </question>
+  <question id="bagrut_literature_021" level="5">
+    <prompt lang="en">What is a poem whose subject is poetry itself and the act of writing called?</prompt>
+    <answer correct="true">An ars poetica</answer>
+    <answer correct="false">An elegy for the dead</answer>
+    <answer correct="false">An idyll</answer>
+    <answer correct="false">A pastoral</answer>
+    <explanation lang="en">An ars poetica reflects on poetry itself: the poet's role, the power of words, the act of creation. The term comes from Horace.</explanation>
+  </question>
+  <question id="bagrut_literature_022" level="5">
+    <prompt lang="en">What is the repetition of the same vowel sounds in nearby words called?</prompt>
+    <answer correct="false">Alliteration</answer>
+    <answer correct="true">Assonance</answer>
+    <answer correct="false">Consonance</answer>
+    <answer correct="false">Onomatopoeia</answer>
+    <explanation lang="en">Assonance repeats vowel sounds in nearby words, as in 'the rain in Spain'. Alliteration and consonance repeat consonant sounds.</explanation>
+  </question>
+  <question id="bagrut_literature_023" level="5">
+    <prompt lang="en">What is a pause in the middle of a line of verse, often at a punctuation mark, called?</prompt>
+    <answer correct="false">Enjambment</answer>
+    <answer correct="false">A couplet</answer>
+    <answer correct="true">A caesura</answer>
+    <answer correct="false">A refrain</answer>
+    <explanation lang="en">A caesura is a pause within a line, often marked by a comma or period; it splits the line in two and shapes its rhythm.</explanation>
+  </question>
+  <question id="bagrut_literature_024" level="5">
+    <prompt lang="en">How many feet (stressed beats) are in a line of iambic pentameter?</prompt>
+    <answer correct="false">Three</answer>
+    <answer correct="false">Four</answer>
+    <answer correct="false">Six</answer>
+    <answer correct="true">Five</answer>
+    <explanation lang="en">Iambic pentameter has five iambs, each an unstressed then a stressed syllable: ten syllables in all. Shakespeare used it widely.</explanation>
+  </question>
+  <question id="bagrut_literature_025" level="5">
+    <prompt lang="en">Which poet and critic coined the term 'objective correlative'?</prompt>
+    <answer correct="true">T. S. Eliot</answer>
+    <answer correct="false">Ezra Pound</answer>
+    <answer correct="false">Aristotle</answer>
+    <answer correct="false">Samuel Johnson</answer>
+    <explanation lang="en">T. S. Eliot coined it in an essay on Hamlet (1919): emotion is conveyed through objects, situations and events that evoke it.</explanation>
+  </question>
+  <question id="bagrut_literature_026" level="1">
+    <prompt lang="en">What is the main character of a story called?</prompt>
+    <answer correct="false">The antagonist</answer>
+    <answer correct="false">The narrator</answer>
+    <answer correct="false">The author</answer>
+    <answer correct="true">The protagonist</answer>
+    <explanation lang="en">The protagonist is the central character the plot revolves around; the antagonist is the character or force that opposes them.</explanation>
+  </question>
+  <question id="bagrut_literature_027" level="1">
+    <prompt lang="en">What is a 14-line poem with a set meter and rhyme scheme called?</prompt>
+    <answer correct="true">A sonnet</answer>
+    <answer correct="false">A haiku</answer>
+    <answer correct="false">A ballad</answer>
+    <answer correct="false">A limerick</answer>
+    <explanation lang="en">A sonnet has 14 lines. The Italian (Petrarchan) form has an octave and a sestet; the Shakespearean has three quatrains and a couplet.</explanation>
+  </question>
+  <question id="bagrut_literature_028" level="1">
+    <prompt lang="en">What is a narrator who tells the story as 'I' and takes part in it called?</prompt>
+    <answer correct="false">An omniscient narrator</answer>
+    <answer correct="false">A third-person narrator</answer>
+    <answer correct="true">A first-person narrator</answer>
+    <answer correct="false">An implied author</answer>
+    <explanation lang="en">A first-person narrator is a character who says 'I'. They know only what they experience or hear, so their view is limited.</explanation>
+  </question>
+  <question id="bagrut_literature_029" level="1">
+    <prompt lang="en">What is a short story with talking animals that ends with a moral called?</prompt>
+    <answer correct="true">A fable</answer>
+    <answer correct="false">An epic</answer>
+    <answer correct="false">A sonnet</answer>
+    <answer correct="false">A tragedy</answer>
+    <explanation lang="en">A fable is a short story, often with talking animals, that teaches a lesson, like the fables of Aesop and La Fontaine.</explanation>
+  </question>
+  <question id="bagrut_literature_030" level="1">
+    <prompt lang="en">What are the time and place in which a story happens called?</prompt>
+    <answer correct="false">The plot</answer>
+    <answer correct="true">The setting</answer>
+    <answer correct="false">The theme</answer>
+    <answer correct="false">The conflict</answer>
+    <explanation lang="en">The setting is the place, time and social world of a story, and it shapes both the characters and the meaning.</explanation>
+  </question>
+  <question id="bagrut_literature_031" level="2">
+    <prompt lang="en">What is a scene that goes back in time to earlier events called?</prompt>
+    <answer correct="false">Foreshadowing</answer>
+    <answer correct="false">The climax</answer>
+    <answer correct="true">A flashback</answer>
+    <answer correct="false">An epilogue</answer>
+    <explanation lang="en">A flashback (analepsis) breaks the flow of time and takes the reader back to earlier events.</explanation>
+  </question>
+  <question id="bagrut_literature_032" level="2">
+    <prompt lang="en">What are early hints in a story about what will happen later called?</prompt>
+    <answer correct="false">Flashback</answer>
+    <answer correct="true">Foreshadowing</answer>
+    <answer correct="false">Denouement</answer>
+    <answer correct="false">Exposition</answer>
+    <explanation lang="en">Foreshadowing prepares the reader for a later event, such as a gun hanging on the wall in the first act.</explanation>
+  </question>
+  <question id="bagrut_literature_033" level="2">
+    <prompt lang="en">What is the point of highest tension in a plot called?</prompt>
+    <answer correct="false">The exposition</answer>
+    <answer correct="true">The climax</answer>
+    <answer correct="false">The resolution</answer>
+    <answer correct="false">The prologue</answer>
+    <explanation lang="en">The climax is the point of greatest tension, where the conflict comes to a head; the resolution follows.</explanation>
+  </question>
+  <question id="bagrut_literature_034" level="2">
+    <prompt lang="en">What is the opening part that introduces the characters, place and situation called?</prompt>
+    <answer correct="false">The climax</answer>
+    <answer correct="true">The exposition</answer>
+    <answer correct="false">The denouement</answer>
+    <answer correct="false">The epilogue</answer>
+    <explanation lang="en">The exposition, at the start of a work, introduces the characters, the place and the situation before the plot thickens.</explanation>
+  </question>
+  <question id="bagrut_literature_035" level="2">
+    <prompt lang="en">What does an 'omniscient narrator' know?</prompt>
+    <answer correct="false">Only the hero's thoughts</answer>
+    <answer correct="true">The thoughts of every character</answer>
+    <answer correct="false">Only what can be seen and heard outside</answer>
+    <answer correct="false">Only what they saw themselves</answer>
+    <explanation lang="en">An omniscient narrator stands outside the story, knows past and future, and can enter the mind of every character.</explanation>
+  </question>
+  <question id="bagrut_literature_036" level="3">
+    <prompt lang="en">What technique presents a character's flow of thoughts as it is, as in Joyce and Woolf?</prompt>
+    <answer correct="false">Dramatic irony</answer>
+    <answer correct="false">The epistolary form</answer>
+    <answer correct="true">Stream of consciousness</answer>
+    <answer correct="false">Magical realism</answer>
+    <explanation lang="en">Stream of consciousness imitates the flow of a character's thoughts, memories and associations, sometimes without punctuation or logic.</explanation>
+  </question>
+  <question id="bagrut_literature_037" level="3">
+    <prompt lang="en">What is a 'round' character?</prompt>
+    <answer correct="false">A minor character in the background</answer>
+    <answer correct="false">A character with one fixed trait</answer>
+    <answer correct="false">A character who narrates the story</answer>
+    <answer correct="true">A complex character who can change</answer>
+    <explanation lang="en">A round character is complex and can develop; a flat character is built around a single trait. The distinction is E. M. Forster's.</explanation>
+  </question>
+  <question id="bagrut_literature_038" level="3">
+    <prompt lang="en">What is a work that criticizes society or rulers through mockery called?</prompt>
+    <answer correct="false">A tragedy</answer>
+    <answer correct="false">An elegy</answer>
+    <answer correct="true">A satire</answer>
+    <answer correct="false">An idyll</answer>
+    <explanation lang="en">Satire exposes the flaws of society, rulers or people through humor, irony and exaggeration, as in Swift's Gulliver's Travels.</explanation>
+  </question>
+  <question id="bagrut_literature_039" level="3">
+    <prompt lang="en">What is a work whose characters and events all stand for ideas on a second level called?</prompt>
+    <answer correct="false">A sonnet</answer>
+    <answer correct="false">A limerick</answer>
+    <answer correct="false">A ballad</answer>
+    <answer correct="true">An allegory</answer>
+    <explanation lang="en">In an allegory the whole story has a second, symbolic level; Orwell's Animal Farm, for example, is an allegory of the Russian Revolution.</explanation>
+  </question>
+  <question id="bagrut_literature_040" level="3">
+    <prompt lang="en">What is a story-telling poem in short stanzas, often with a refrain, called?</prompt>
+    <answer correct="true">A ballad</answer>
+    <answer correct="false">A sonnet</answer>
+    <answer correct="false">A haiku</answer>
+    <answer correct="false">An ode</answer>
+    <explanation lang="en">The ballad is a narrative poem rooted in folk song, often with dialogue and a refrain, like Goethe's 'The Erl-King'.</explanation>
+  </question>
+  <question id="bagrut_literature_041" level="4">
+    <prompt lang="en">What is a novel that follows the hero's growing up and inner development called?</prompt>
+    <answer correct="false">A picaresque novel</answer>
+    <answer correct="true">A Bildungsroman</answer>
+    <answer correct="false">An epistolary novel</answer>
+    <answer correct="false">A roman à clef</answer>
+    <explanation lang="en">A Bildungsroman follows the hero's growth and formation, like Dickens's David Copperfield or Goethe's Wilhelm Meister.</explanation>
+  </question>
+  <question id="bagrut_literature_042" level="4">
+    <prompt lang="en">What is a novel written entirely as letters between characters called?</prompt>
+    <answer correct="true">An epistolary novel</answer>
+    <answer correct="false">A picaresque novel</answer>
+    <answer correct="false">A frame narrative</answer>
+    <answer correct="false">A novella</answer>
+    <explanation lang="en">In an epistolary novel the plot unfolds through letters, as in Goethe's The Sorrows of Young Werther.</explanation>
+  </question>
+  <question id="bagrut_literature_043" level="4">
+    <prompt lang="en">What is a narrator whose account the reader cannot trust called?</prompt>
+    <answer correct="true">An unreliable narrator</answer>
+    <answer correct="false">An omniscient narrator</answer>
+    <answer correct="false">An implied reader</answer>
+    <answer correct="false">A chorus</answer>
+    <explanation lang="en">An unreliable narrator misleads through naivety, madness or self-interest, so the reader must read beyond their words.</explanation>
+  </question>
+  <question id="bagrut_literature_044" level="4">
+    <prompt lang="en">What is opening a work right in the middle of the action called?</prompt>
+    <answer correct="false">Deus ex machina</answer>
+    <answer correct="false">Ab ovo</answer>
+    <answer correct="true">In medias res</answer>
+    <answer correct="false">Carpe diem</answer>
+    <explanation lang="en">In medias res, Latin for 'into the middle of things', means opening mid-plot, as the Odyssey does. The term is Horace's.</explanation>
+  </question>
+  <question id="bagrut_literature_045" level="4">
+    <prompt lang="en">What is a structure where one story wraps other stories, as in 'One Thousand and One Nights'?</prompt>
+    <answer correct="true">A frame story</answer>
+    <answer correct="false">A flashback</answer>
+    <answer correct="false">A prologue</answer>
+    <answer correct="false">A novella</answer>
+    <explanation lang="en">In a frame story an outer tale holds inner tales: Scheherazade tells one each night, and in the Decameron ten young people do.</explanation>
+  </question>
+  <question id="bagrut_literature_046" level="5">
+    <prompt lang="en">What is an episodic novel about a low-born rogue's adventures, like 'Lazarillo de Tormes'?</prompt>
+    <answer correct="false">A Gothic novel</answer>
+    <answer correct="false">An epistolary novel</answer>
+    <answer correct="false">A historical novel</answer>
+    <answer correct="true">A picaresque novel</answer>
+    <explanation lang="en">The picaresque novel arose in 16th-century Spain, telling in loose episodes the adventures of the picaro, a low-born rogue.</explanation>
+  </question>
+  <question id="bagrut_literature_047" level="5">
+    <prompt lang="en">What is third-person narration that takes on a character's own words and thoughts called?</prompt>
+    <answer correct="false">Direct speech</answer>
+    <answer correct="false">A dramatic monologue</answer>
+    <answer correct="false">An aside</answer>
+    <answer correct="true">Free indirect discourse</answer>
+    <explanation lang="en">In free indirect discourse a third-person narrator takes on a character's words and thoughts. Jane Austen used it widely.</explanation>
+  </question>
+  <question id="bagrut_literature_048" level="5">
+    <prompt lang="en">What is a novella?</prompt>
+    <answer correct="false">A short poem in a fixed form</answer>
+    <answer correct="false">A long epic poem</answer>
+    <answer correct="false">A play in a single act</answer>
+    <answer correct="true">Prose between a story and a novel</answer>
+    <explanation lang="en">A novella is longer than a short story and shorter than a novel, usually with one plot; Kafka's The Metamorphosis is a known example.</explanation>
+  </question>
+  <question id="bagrut_literature_049" level="5">
+    <prompt lang="en">What is the traditional syllable pattern of the three lines of a Japanese haiku?</prompt>
+    <answer correct="false">7-5-7</answer>
+    <answer correct="false">3-5-3</answer>
+    <answer correct="true">5-7-5</answer>
+    <answer correct="false">5-5-7</answer>
+    <explanation lang="en">A Japanese haiku has three lines of 5, 7 and 5 syllables (morae) and usually a season word. Basho was a master of the form.</explanation>
+  </question>
+  <question id="bagrut_literature_050" level="5">
+    <prompt lang="en">Which style blends marvelous events into a realistic world, as in Gabriel García Márquez?</prompt>
+    <answer correct="false">Naturalism</answer>
+    <answer correct="false">Symbolism</answer>
+    <answer correct="true">Magical realism</answer>
+    <answer correct="false">Romanticism</answer>
+    <explanation lang="en">In magical realism the marvelous is told as a natural part of reality; García Márquez's One Hundred Years of Solitude is a famous example.</explanation>
+  </question>
+  <question id="bagrut_literature_051" level="1">
+    <prompt lang="en">Who wrote the tragedy Antigone?</prompt>
+    <answer correct="false">Euripides</answer>
+    <answer correct="false">Aeschylus</answer>
+    <answer correct="false">Homer</answer>
+    <answer correct="true">Sophocles</answer>
+    <explanation lang="en">Sophocles, one of the great tragedians of 5th-century BCE Athens, wrote Antigone and Oedipus the King.</explanation>
+  </question>
+  <question id="bagrut_literature_052" level="1">
+    <prompt lang="en">What is a play in which the hero falls into disaster called?</prompt>
+    <answer correct="true">A tragedy</answer>
+    <answer correct="false">A comedy</answer>
+    <answer correct="false">A farce</answer>
+    <answer correct="false">A musical</answer>
+    <explanation lang="en">In a tragedy the hero ends in disaster, often through an error or a flaw; a comedy, by contrast, ends happily.</explanation>
+  </question>
+  <question id="bagrut_literature_053" level="1">
+    <prompt lang="en">What does Antigone insist on doing, against Creon's decree?</prompt>
+    <answer correct="false">Marrying Haemon</answer>
+    <answer correct="true">Burying her brother</answer>
+    <answer correct="false">Leaving Thebes</answer>
+    <answer correct="false">Ruling the city</answer>
+    <explanation lang="en">Creon forbade burying Polynices, who had attacked the city. Antigone buried her brother anyway, holding divine law above the king's decree.</explanation>
+  </question>
+  <question id="bagrut_literature_054" level="1">
+    <prompt lang="en">What is a long speech by one character in a play called?</prompt>
+    <answer correct="false">A dialogue</answer>
+    <answer correct="false">A chorus</answer>
+    <answer correct="true">A monologue</answer>
+    <answer correct="false">A prologue</answer>
+    <explanation lang="en">A monologue is a long speech by a single character; a dialogue is a conversation between two or more characters.</explanation>
+  </question>
+  <question id="bagrut_literature_055" level="1">
+    <prompt lang="en">What are the main divisions of a play called?</prompt>
+    <answer correct="false">Chapters</answer>
+    <answer correct="false">Stanzas</answer>
+    <answer correct="false">Verses</answer>
+    <answer correct="true">Acts</answer>
+    <explanation lang="en">A play is divided into acts, and each act into scenes. Shakespeare's plays, for example, are arranged in five acts.</explanation>
+  </question>
+  <question id="bagrut_literature_056" level="2">
+    <prompt lang="en">Who is Creon in Antigone?</prompt>
+    <answer correct="true">King of Thebes, her uncle</answer>
+    <answer correct="false">Antigone's brother</answer>
+    <answer correct="false">Antigone's fiancé</answer>
+    <answer correct="false">A blind prophet</answer>
+    <explanation lang="en">Creon, Jocasta's brother, is king of Thebes and Antigone's uncle. His son Haemon is her fiancé; Tiresias is the blind prophet.</explanation>
+  </question>
+  <question id="bagrut_literature_057" level="2">
+    <prompt lang="en">Who were Oedipus's real parents?</prompt>
+    <answer correct="false">Polybus and Merope</answer>
+    <answer correct="true">Laius and Jocasta</answer>
+    <answer correct="false">Creon and Eurydice</answer>
+    <answer correct="false">Agamemnon and Clytemnestra</answer>
+    <explanation lang="en">Oedipus grew up in Corinth with Polybus and Merope, but his real parents were Laius and Jocasta, the rulers of Thebes.</explanation>
+  </question>
+  <question id="bagrut_literature_058" level="2">
+    <prompt lang="en">What is the role of the chorus in Greek tragedy?</prompt>
+    <answer correct="false">To play the main villain</answer>
+    <answer correct="false">To build the scenery</answer>
+    <answer correct="false">To play instruments only</answer>
+    <answer correct="true">To comment on the action</answer>
+    <explanation lang="en">The chorus, a group that sings and dances, reacts to and interprets the action and often voices the community's view.</explanation>
+  </question>
+  <question id="bagrut_literature_059" level="2">
+    <prompt lang="en">Whose riddle did Oedipus solve, saving Thebes?</prompt>
+    <answer correct="true">The Sphinx's</answer>
+    <answer correct="false">The oracle at Delphi's</answer>
+    <answer correct="false">Tiresias's</answer>
+    <answer correct="false">The Cyclops's</answer>
+    <explanation lang="en">The Sphinx asked what walks on four legs in the morning, two at noon and three in the evening. Oedipus answered 'man' and became king.</explanation>
+  </question>
+  <question id="bagrut_literature_060" level="2">
+    <prompt lang="en">What does Oedipus do to himself when he learns the truth?</prompt>
+    <answer correct="false">He flees to Corinth</answer>
+    <answer correct="true">He blinds himself</answer>
+    <answer correct="false">He kills Creon</answer>
+    <answer correct="false">He becomes a prophet</answer>
+    <explanation lang="en">Learning he had killed his father and married his mother, and finding Jocasta hanged, Oedipus blinds himself with pins from her robe.</explanation>
+  </question>
+  <question id="bagrut_literature_061" level="3">
+    <prompt lang="en">What did Aristotle call the purging of pity and fear in a tragedy's audience?</prompt>
+    <answer correct="false">Hubris</answer>
+    <answer correct="true">Catharsis</answer>
+    <answer correct="false">Hamartia</answer>
+    <answer correct="false">Anagnorisis</answer>
+    <explanation lang="en">In Aristotle's Poetics, tragedy arouses pity and fear and brings catharsis, a purging of those emotions.</explanation>
+  </question>
+  <question id="bagrut_literature_062" level="3">
+    <prompt lang="en">According to Aristotle, a tragic hero is usually:</prompt>
+    <answer correct="true">A great person who falls by an error</answer>
+    <answer correct="false">A villain punished for crimes</answer>
+    <answer correct="false">An ordinary person who wins</answer>
+    <answer correct="false">A god who saves the city</answer>
+    <explanation lang="en">The tragic hero is neither wholly good nor evil and falls from high standing through an error (hamartia), arousing pity and fear.</explanation>
+  </question>
+  <question id="bagrut_literature_063" level="3">
+    <prompt lang="en">What is the excessive pride that leads a hero to defy the gods and fate called?</prompt>
+    <answer correct="true">Hubris</answer>
+    <answer correct="false">Catharsis</answer>
+    <answer correct="false">Peripeteia</answer>
+    <answer correct="false">Stichomythia</answer>
+    <explanation lang="en">Hubris is excessive pride and arrogance; in tragedy it usually leads to punishment and downfall, as with Creon.</explanation>
+  </question>
+  <question id="bagrut_literature_064" level="3">
+    <prompt lang="en">What is it called when the audience knows something a character on stage does not?</prompt>
+    <answer correct="false">Verbal irony</answer>
+    <answer correct="false">Situational irony</answer>
+    <answer correct="true">Dramatic irony</answer>
+    <answer correct="false">Socratic irony</answer>
+    <explanation lang="en">In dramatic irony the audience knows more than the character: in Oedipus the King, they know the truth as Oedipus curses Laius's killer.</explanation>
+  </question>
+  <question id="bagrut_literature_065" level="3">
+    <prompt lang="en">Who is Ismene in Antigone?</prompt>
+    <answer correct="false">Antigone's mother</answer>
+    <answer correct="true">Antigone's sister</answer>
+    <answer correct="false">Creon's wife</answer>
+    <answer correct="false">A palace servant</answer>
+    <explanation lang="en">Ismene, Antigone's sister, refuses out of fear to help bury Polynices. Creon's wife is Eurydice.</explanation>
+  </question>
+  <question id="bagrut_literature_066" level="4">
+    <prompt lang="en">What is the Greek term for the error or flaw that brings the tragic hero's fall?</prompt>
+    <answer correct="false">Hubris</answer>
+    <answer correct="false">Catharsis</answer>
+    <answer correct="true">Hamartia</answer>
+    <answer correct="false">Mimesis</answer>
+    <explanation lang="en">Hamartia means 'missing the mark': an error of judgment or a flaw that brings the fall. Mimesis is art's imitation of reality.</explanation>
+  </question>
+  <question id="bagrut_literature_067" level="4">
+    <prompt lang="en">What is the moment when the hero passes from ignorance to knowledge called?</prompt>
+    <answer correct="false">Peripeteia</answer>
+    <answer correct="false">Catharsis</answer>
+    <answer correct="true">Anagnorisis</answer>
+    <answer correct="false">Hubris</answer>
+    <explanation lang="en">Anagnorisis is the moment of recognition; in Oedipus the King it comes together with the peripeteia, the reversal of fortune.</explanation>
+  </question>
+  <question id="bagrut_literature_068" level="4">
+    <prompt lang="en">Who wrote the Poetics, the treatise that defines tragedy?</prompt>
+    <answer correct="false">Plato</answer>
+    <answer correct="false">Socrates</answer>
+    <answer correct="false">Horace</answer>
+    <answer correct="true">Aristotle</answer>
+    <explanation lang="en">In the Poetics (4th century BCE) Aristotle defined tragedy, analyzed plot and character and used terms like catharsis.</explanation>
+  </question>
+  <question id="bagrut_literature_069" level="4">
+    <prompt lang="en">What is a sudden plot solution by an outside force, like a god lowered by a crane, called?</prompt>
+    <answer correct="false">In medias res</answer>
+    <answer correct="false">Hamartia</answer>
+    <answer correct="false">Stichomythia</answer>
+    <answer correct="true">Deus ex machina</answer>
+    <explanation lang="en">'The god from the machine': in Greek theater a god lowered by crane resolved the plot; today it means an artificial solution.</explanation>
+  </question>
+  <question id="bagrut_literature_070" level="4">
+    <prompt lang="en">How does Antigone's life end?</prompt>
+    <answer correct="true">She hangs herself in the cave</answer>
+    <answer correct="false">Creon has her beheaded</answer>
+    <answer correct="false">The people stone her</answer>
+    <answer correct="false">She drowns in the river</answer>
+    <explanation lang="en">Creon sealed Antigone in a cave; he relented too late. She had hanged herself, and Haemon and his mother Eurydice then killed themselves.</explanation>
+  </question>
+  <question id="bagrut_literature_071" level="5">
+    <prompt lang="en">Which of these is one of the 'three unities' of classical drama?</prompt>
+    <answer correct="false">Unity of character</answer>
+    <answer correct="false">Unity of style</answer>
+    <answer correct="true">Unity of place</answer>
+    <answer correct="false">Unity of tone</answer>
+    <explanation lang="en">The three unities are action, time and place: one plot, within one day, in one place. They were set mainly by Renaissance critics.</explanation>
+  </question>
+  <question id="bagrut_literature_072" level="5">
+    <prompt lang="en">What is fast dialogue in which characters trade single lines in turn called?</prompt>
+    <answer correct="false">A monologue</answer>
+    <answer correct="false">Parabasis</answer>
+    <answer correct="true">Stichomythia</answer>
+    <answer correct="false">A prologue</answer>
+    <explanation lang="en">Stichomythia is a rapid exchange of single lines that sharpens conflict, as in the clash between Creon and Haemon in Antigone.</explanation>
+  </question>
+  <question id="bagrut_literature_073" level="5">
+    <prompt lang="en">What does the blind prophet Tiresias tell Oedipus?</prompt>
+    <answer correct="false">That Creon plots against him</answer>
+    <answer correct="false">That the Sphinx will return</answer>
+    <answer correct="false">That Jocasta is lying to him</answer>
+    <answer correct="true">That he is the killer he seeks</answer>
+    <explanation lang="en">Tiresias tells Oedipus that he himself is Laius's killer. Blind to the truth, Oedipus suspects Creon sent him.</explanation>
+  </question>
+  <question id="bagrut_literature_074" level="5">
+    <prompt lang="en">Which playwright does Aristotle credit with adding a third actor to tragedy?</prompt>
+    <answer correct="false">Aeschylus</answer>
+    <answer correct="true">Sophocles</answer>
+    <answer correct="false">Euripides</answer>
+    <answer correct="false">Thespis</answer>
+    <explanation lang="en">According to Aristotle, Aeschylus added a second actor and Sophocles a third, allowing more complex scenes.</explanation>
+  </question>
+  <question id="bagrut_literature_075" level="5">
+    <prompt lang="en">In Aristotle's terms, what is peripeteia?</prompt>
+    <answer correct="false">The purging of emotions</answer>
+    <answer correct="false">The hero's tragic flaw</answer>
+    <answer correct="false">The chorus's entry song</answer>
+    <answer correct="true">A sudden reversal of fortune</answer>
+    <explanation lang="en">Peripeteia is a reversal: an act brings the opposite of what was meant, as when the messenger sent to cheer Oedipus reveals who he is.</explanation>
+  </question>
+  <question id="bagrut_literature_076" level="1">
+    <prompt lang="en">Who wrote Romeo and Juliet?</prompt>
+    <answer correct="true">William Shakespeare</answer>
+    <answer correct="false">Christopher Marlowe</answer>
+    <answer correct="false">Charles Dickens</answer>
+    <answer correct="false">Oscar Wilde</answer>
+    <explanation lang="en">Shakespeare wrote Romeo and Juliet in the 1590s, around the same time as A Midsummer Night's Dream.</explanation>
+  </question>
+  <question id="bagrut_literature_077" level="1">
+    <prompt lang="en">Who says 'To be, or not to be: that is the question'?</prompt>
+    <answer correct="false">Macbeth</answer>
+    <answer correct="true">Hamlet</answer>
+    <answer correct="false">Othello</answer>
+    <answer correct="false">King Lear</answer>
+    <explanation lang="en">The 'To be, or not to be' soliloquy is spoken by Hamlet, Prince of Denmark, as he weighs life against death (Act 3).</explanation>
+  </question>
+  <question id="bagrut_literature_078" level="1">
+    <prompt lang="en">In which city is Romeo and Juliet set?</prompt>
+    <answer correct="false">Venice</answer>
+    <answer correct="true">Verona</answer>
+    <answer correct="false">Florence</answer>
+    <answer correct="false">Rome</answer>
+    <explanation lang="en">Romeo and Juliet is set in Verona, Italy, amid the feud between the Montague and Capulet families.</explanation>
+  </question>
+  <question id="bagrut_literature_079" level="1">
+    <prompt lang="en">In which Shakespeare play do three witches tell a Scottish general he will be king?</prompt>
+    <answer correct="false">Hamlet</answer>
+    <answer correct="false">Othello</answer>
+    <answer correct="true">Macbeth</answer>
+    <answer correct="false">The Tempest</answer>
+    <explanation lang="en">The witches foretell that Macbeth will be king; urged on by Lady Macbeth, he murders King Duncan.</explanation>
+  </question>
+  <question id="bagrut_literature_080" level="1">
+    <prompt lang="en">Which London theater is linked to Shakespeare's acting company?</prompt>
+    <answer correct="false">The Old Vic</answer>
+    <answer correct="false">The Royal Albert Hall</answer>
+    <answer correct="true">The Globe</answer>
+    <answer correct="false">The Colosseum</answer>
+    <explanation lang="en">The Globe Theatre was built in 1599 by Shakespeare's company; a reconstruction opened in 1997 near the original site.</explanation>
+  </question>
+  <question id="bagrut_literature_081" level="2">
+    <prompt lang="en">Who plots against Othello and makes him jealous of Desdemona?</prompt>
+    <answer correct="false">Cassio</answer>
+    <answer correct="false">Roderigo</answer>
+    <answer correct="true">Iago</answer>
+    <answer correct="false">Brabantio</answer>
+    <explanation lang="en">Iago, Othello's ensign, convinces him that Desdemona is unfaithful with Cassio. Othello smothers his wife and then kills himself.</explanation>
+  </question>
+  <question id="bagrut_literature_082" level="2">
+    <prompt lang="en">In which play does the moneylender Shylock appear?</prompt>
+    <answer correct="true">The Merchant of Venice</answer>
+    <answer correct="false">Twelfth Night</answer>
+    <answer correct="false">As You Like It</answer>
+    <answer correct="false">Measure for Measure</answer>
+    <explanation lang="en">In The Merchant of Venice, Shylock lends Antonio money against a pound of flesh; Portia defeats him at the trial.</explanation>
+  </question>
+  <question id="bagrut_literature_083" level="2">
+    <prompt lang="en">Who wrote Waiting for Godot?</prompt>
+    <answer correct="false">Bertolt Brecht</answer>
+    <answer correct="false">Eugène Ionesco</answer>
+    <answer correct="false">Harold Pinter</answer>
+    <answer correct="true">Samuel Beckett</answer>
+    <explanation lang="en">In Beckett's Waiting for Godot (1953), Vladimir and Estragon wait for a Godot who never comes; a key work of the Theatre of the Absurd.</explanation>
+  </question>
+  <question id="bagrut_literature_084" level="2">
+    <prompt lang="en">In King Lear, which daughter refuses to flatter her father?</prompt>
+    <answer correct="false">Goneril</answer>
+    <answer correct="false">Regan</answer>
+    <answer correct="true">Cordelia</answer>
+    <answer correct="false">Ophelia</answer>
+    <explanation lang="en">Goneril and Regan flatter Lear and receive his kingdom; Cordelia, who truly loves him, refuses to exaggerate and is banished.</explanation>
+  </question>
+  <question id="bagrut_literature_085" level="2">
+    <prompt lang="en">Who wrote A Doll's House, which ends with Nora leaving her husband and children?</prompt>
+    <answer correct="true">Henrik Ibsen</answer>
+    <answer correct="false">Anton Chekhov</answer>
+    <answer correct="false">August Strindberg</answer>
+    <answer correct="false">George Bernard Shaw</answer>
+    <explanation lang="en">Norway's Henrik Ibsen wrote A Doll's House (1879); Nora's slamming of the door at the end became a symbol of women's liberation.</explanation>
+  </question>
+  <question id="bagrut_literature_086" level="3">
+    <prompt lang="en">What is a soliloquy in a play?</prompt>
+    <answer correct="false">A song sung by the chorus</answer>
+    <answer correct="false">A dialogue of two lovers</answer>
+    <answer correct="true">A character alone voicing thoughts</answer>
+    <answer correct="false">The actors' bow at the end</answer>
+    <explanation lang="en">In a soliloquy a character alone on stage speaks their thoughts aloud, like Hamlet's 'To be, or not to be'.</explanation>
+  </question>
+  <question id="bagrut_literature_087" level="3">
+    <prompt lang="en">What is a brief remark to the audience that other characters on stage do not hear called?</prompt>
+    <answer correct="false">A soliloquy</answer>
+    <answer correct="true">An aside</answer>
+    <answer correct="false">A prologue</answer>
+    <answer correct="false">A chorus</answer>
+    <explanation lang="en">An aside is spoken to the audience or to oneself, and by convention the other characters on stage do not hear it.</explanation>
+  </question>
+  <question id="bagrut_literature_088" level="3">
+    <prompt lang="en">Who is Prospero?</prompt>
+    <answer correct="false">Hamlet's father</answer>
+    <answer correct="true">The magician in The Tempest</answer>
+    <answer correct="false">The king in King Lear</answer>
+    <answer correct="false">Juliet's cousin</answer>
+    <explanation lang="en">Prospero, the deposed Duke of Milan, lives on an island with his daughter Miranda and by magic raises the storm that opens the play.</explanation>
+  </question>
+  <question id="bagrut_literature_089" level="3">
+    <prompt lang="en">Who says 'Out, damned spot!' in Macbeth?</prompt>
+    <answer correct="false">The First Witch</answer>
+    <answer correct="false">Macduff</answer>
+    <answer correct="false">Banquo</answer>
+    <answer correct="true">Lady Macbeth</answer>
+    <explanation lang="en">Lady Macbeth, who pushed her husband to murder, sleepwalks and tries to wash an imaginary bloodstain from her hands.</explanation>
+  </question>
+  <question id="bagrut_literature_090" level="3">
+    <prompt lang="en">Who wrote Death of a Salesman, about Willy Loman?</prompt>
+    <answer correct="false">Tennessee Williams</answer>
+    <answer correct="false">Eugene O'Neill</answer>
+    <answer correct="false">Edward Albee</answer>
+    <answer correct="true">Arthur Miller</answer>
+    <explanation lang="en">Arthur Miller wrote Death of a Salesman (1949) about Willy Loman, a traveling salesman whose American dream falls apart.</explanation>
+  </question>
+  <question id="bagrut_literature_091" level="4">
+    <prompt lang="en">What does the ghost of Hamlet's father reveal?</prompt>
+    <answer correct="false">That Hamlet must wed Ophelia</answer>
+    <answer correct="false">That Polonius is a spy</answer>
+    <answer correct="false">That Gertrude is about to die</answer>
+    <answer correct="true">That Claudius murdered him</answer>
+    <explanation lang="en">The ghost reveals that his brother Claudius killed him with poison poured in his ear and married Gertrude, and demands revenge.</explanation>
+  </question>
+  <question id="bagrut_literature_092" level="4">
+    <prompt lang="en">Who wrote the play The Cherry Orchard?</prompt>
+    <answer correct="true">Anton Chekhov</answer>
+    <answer correct="false">Leo Tolstoy</answer>
+    <answer correct="false">Maxim Gorky</answer>
+    <answer correct="false">Nikolai Gogol</answer>
+    <explanation lang="en">The Cherry Orchard (1904), Chekhov's last play, shows an aristocratic family losing its estate and its world.</explanation>
+  </question>
+  <question id="bagrut_literature_093" level="4">
+    <prompt lang="en">Why does Hamlet stage a 'play within the play'?</prompt>
+    <answer correct="false">To entertain wedding guests</answer>
+    <answer correct="true">To test whether Claudius is guilty</answer>
+    <answer correct="false">To honor Polonius</answer>
+    <answer correct="false">To mock Ophelia</answer>
+    <explanation lang="en">Hamlet stages a play re-enacting the murder 'to catch the conscience of the king'; Claudius's reaction betrays his guilt.</explanation>
+  </question>
+  <question id="bagrut_literature_094" level="4">
+    <prompt lang="en">What is Brecht's 'alienation effect' meant to do?</prompt>
+    <answer correct="false">Move the audience to tears</answer>
+    <answer correct="false">Hide the stage machinery</answer>
+    <answer correct="false">Let actors melt into their roles</answer>
+    <answer correct="true">Keep the audience alert and critical</answer>
+    <explanation lang="en">Brecht wanted audiences to think about social reality, not be swept away, so he broke the illusion with songs, signs and direct address.</explanation>
+  </question>
+  <question id="bagrut_literature_095" level="4">
+    <prompt lang="en">In which Shakespeare play does the sprite Puck appear in a wood near Athens?</prompt>
+    <answer correct="true">A Midsummer Night's Dream</answer>
+    <answer correct="false">The Tempest</answer>
+    <answer correct="false">Twelfth Night</answer>
+    <answer correct="false">The Winter's Tale</answer>
+    <explanation lang="en">In A Midsummer Night's Dream, Puck, servant of Oberon king of the fairies, confuses lovers in a wood near Athens with a love potion.</explanation>
+  </question>
+  <question id="bagrut_literature_096" level="5">
+    <prompt lang="en">Who kills Mercutio in Romeo and Juliet?</prompt>
+    <answer correct="false">Romeo</answer>
+    <answer correct="false">Paris</answer>
+    <answer correct="true">Tybalt</answer>
+    <answer correct="false">Benvolio</answer>
+    <explanation lang="en">Tybalt, Juliet's cousin, fatally wounds Mercutio as Romeo tries to part them; Romeo then kills Tybalt and is banished.</explanation>
+  </question>
+  <question id="bagrut_literature_097" level="5">
+    <prompt lang="en">In which Shakespeare play is 'Et tu, Brute?' spoken?</prompt>
+    <answer correct="true">Julius Caesar</answer>
+    <answer correct="false">Antony and Cleopatra</answer>
+    <answer correct="false">Coriolanus</answer>
+    <answer correct="false">Titus Andronicus</answer>
+    <explanation lang="en">In Julius Caesar, Caesar says 'Et tu, Brute?' on seeing his friend Brutus among his assassins.</explanation>
+  </question>
+  <question id="bagrut_literature_098" level="5">
+    <prompt lang="en">How many sonnets are in Shakespeare's Sonnets, published in 1609?</prompt>
+    <answer correct="false">100</answer>
+    <answer correct="false">114</answer>
+    <answer correct="false">144</answer>
+    <answer correct="true">154</answer>
+    <explanation lang="en">Shakespeare's Sonnets (1609) contains 154 sonnets; many address the 'Fair Youth' and others the 'Dark Lady'.</explanation>
+  </question>
+  <question id="bagrut_literature_099" level="5">
+    <prompt lang="en">In Macbeth, who was not 'of woman born' as the prophecy meant, and kills Macbeth?</prompt>
+    <answer correct="true">Macduff</answer>
+    <answer correct="false">Banquo</answer>
+    <answer correct="false">Malcolm</answer>
+    <answer correct="false">Fleance</answer>
+    <explanation lang="en">Macbeth was told none 'of woman born' could harm him, but Macduff was 'from his mother's womb untimely ripped' and kills him.</explanation>
+  </question>
+  <question id="bagrut_literature_100" level="5">
+    <prompt lang="en">Who wrote the comedy Tartuffe, about a hypocrite posing as pious?</prompt>
+    <answer correct="false">Jean Racine</answer>
+    <answer correct="true">Molière</answer>
+    <answer correct="false">Pierre Corneille</answer>
+    <answer correct="false">Voltaire</answer>
+    <explanation lang="en">Molière wrote Tartuffe (1664), a comedy about a hypocrite posing as pious who takes over a family's home; it was banned at first.</explanation>
+  </question>
+  <question id="bagrut_literature_101" level="1">
+    <prompt lang="en">Who is called the 'national poet' of Hebrew literature?</prompt>
+    <answer correct="false">Rachel</answer>
+    <answer correct="false">Natan Alterman</answer>
+    <answer correct="false">Yehuda Amichai</answer>
+    <answer correct="true">Hayim Nahman Bialik</answer>
+    <explanation lang="en">Hayim Nahman Bialik (1873-1934) is called the national poet; poems such as 'The Talmud Student' and 'Alone' shaped modern Hebrew poetry.</explanation>
+  </question>
+  <question id="bagrut_literature_102" level="1">
+    <prompt lang="en">Which poet, known by her first name, wrote about the Kinneret and is buried by it?</prompt>
+    <answer correct="true">Rachel</answer>
+    <answer correct="false">Zelda</answer>
+    <answer correct="false">Leah Goldberg</answer>
+    <answer correct="false">Dahlia Ravikovitch</answer>
+    <explanation lang="en">Rachel Bluwstein, 'Rachel the Poetess', worked at the Kinneret farm, wrote poems about it and was buried at the Kinneret cemetery (1931).</explanation>
+  </question>
+  <question id="bagrut_literature_103" level="1">
+    <prompt lang="en">Who wrote the poem 'To the Bird' ('Welcome back, lovely bird')?</prompt>
+    <answer correct="false">Shaul Tchernichovsky</answer>
+    <answer correct="false">Rachel</answer>
+    <answer correct="false">Natan Alterman</answer>
+    <answer correct="true">Hayim Nahman Bialik</answer>
+    <explanation lang="en">'To the Bird' (1892) was Bialik's first published poem; a speaker in exile asks a bird back from warm lands about the Land of Israel.</explanation>
+  </question>
+  <question id="bagrut_literature_104" level="1">
+    <prompt lang="en">Who wrote the children's book 'Apartment for Rent' (Dira Lehaskir)?</prompt>
+    <answer correct="false">Hayim Nahman Bialik</answer>
+    <answer correct="false">Natan Alterman</answer>
+    <answer correct="true">Leah Goldberg</answer>
+    <answer correct="false">Rachel</answer>
+    <explanation lang="en">In Leah Goldberg's 'Apartment for Rent', animals view a vacant flat in a five-story house; the dove takes it because of the good neighbors.</explanation>
+  </question>
+  <question id="bagrut_literature_105" level="1">
+    <prompt lang="en">Who wrote the poem 'The Silver Platter'?</prompt>
+    <answer correct="false">Haim Gouri</answer>
+    <answer correct="false">Yehuda Amichai</answer>
+    <answer correct="false">Uri Zvi Greenberg</answer>
+    <answer correct="true">Natan Alterman</answer>
+    <explanation lang="en">Alterman wrote 'The Silver Platter' in 1947, inspired by Chaim Weizmann's words that no state is handed to a people on a silver platter.</explanation>
+  </question>
+  <question id="bagrut_literature_106" level="2">
+    <prompt lang="en">Which event led Bialik to write 'In the City of Slaughter'?</prompt>
+    <answer correct="false">The 1929 Hebron riots</answer>
+    <answer correct="false">The 1648 Chmielnicki massacres</answer>
+    <answer correct="false">Kristallnacht</answer>
+    <answer correct="true">The Kishinev pogrom</answer>
+    <explanation lang="en">After the 1903 Kishinev pogrom Bialik visited the town; 'In the City of Slaughter' depicts the horror and condemns the victims' passivity.</explanation>
+  </question>
+  <question id="bagrut_literature_107" level="2">
+    <prompt lang="en">Complete Bialik's line: 'Take me under your wing, and...'</prompt>
+    <answer correct="false">sing me a lullaby</answer>
+    <answer correct="true">be a mother and a sister to me</answer>
+    <answer correct="false">hide me from the storm</answer>
+    <answer correct="false">carry me far away</answer>
+    <explanation lang="en">'Take me under your wing, and be a mother and a sister to me; let your bosom shelter my head.' The poem is set to music and still sung.</explanation>
+  </question>
+  <question id="bagrut_literature_108" level="2">
+    <prompt lang="en">Which words open Tchernichovsky's poem 'I Believe' (Ani Ma'amin)?</prompt>
+    <answer correct="false">Comfort, comfort my people</answer>
+    <answer correct="false">Here our bodies lie</answer>
+    <answer correct="true">Laugh, laugh at the dreams</answer>
+    <answer correct="false">Welcome back, lovely bird</answer>
+    <explanation lang="en">'Laugh, laugh at the dreams, I the dreamer tell you.' 'I Believe' affirms faith in humanity, freedom and brotherhood among nations.</explanation>
+  </question>
+  <question id="bagrut_literature_109" level="2">
+    <prompt lang="en">Besides poetry, what profession did Shaul Tchernichovsky practice?</prompt>
+    <answer correct="false">Law</answer>
+    <answer correct="true">Medicine</answer>
+    <answer correct="false">The rabbinate</answer>
+    <answer correct="false">Farming</answer>
+    <explanation lang="en">Tchernichovsky studied medicine in Heidelberg and Lausanne and worked as a doctor, including in the Russian army in WWI and in Tel Aviv.</explanation>
+  </question>
+  <question id="bagrut_literature_110" level="2">
+    <prompt lang="en">In Rachel's poem 'Barren', what does the speaker long for?</prompt>
+    <answer correct="false">A home of her own</answer>
+    <answer correct="true">A son</answer>
+    <answer correct="false">A lost lover</answer>
+    <answer correct="false">Her homeland</answer>
+    <explanation lang="en">'If only I had a son! A little boy, with black curls and clever.' 'Barren' voices longing for a child never born.</explanation>
+  </question>
+  <question id="bagrut_literature_111" level="3">
+    <prompt lang="en">In which Tchernichovsky poem does the speaker kneel before a Greek god of life and nature?</prompt>
+    <answer correct="true">Facing the Statue of Apollo</answer>
+    <answer correct="false">I Believe</answer>
+    <answer correct="false">Man Is Nothing But</answer>
+    <answer correct="false">The Talmud Student</answer>
+    <explanation lang="en">In 'Facing the Statue of Apollo' (1899) the speaker kneels before Apollo, a symbol of life, beauty and nature, set against Diaspora life.</explanation>
+  </question>
+  <question id="bagrut_literature_112" level="3">
+    <prompt lang="en">Who wrote 'Man is nothing but the image of his native landscape'?</prompt>
+    <answer correct="true">Shaul Tchernichovsky</answer>
+    <answer correct="false">Hayim Nahman Bialik</answer>
+    <answer correct="false">Avraham Shlonsky</answer>
+    <answer correct="false">Natan Alterman</answer>
+    <explanation lang="en">The line comes from a 1925 Tchernichovsky poem in which the speaker longs for the landscapes of his Ukrainian childhood.</explanation>
+  </question>
+  <question id="bagrut_literature_113" level="3">
+    <prompt lang="en">Complete Leah Goldberg's 'The Pines': 'Here I will not hear the voice of the...'</prompt>
+    <answer correct="true">cuckoo</answer>
+    <answer correct="false">nightingale</answer>
+    <answer correct="false">dove</answer>
+    <answer correct="false">stork</answer>
+    <explanation lang="en">'Here I will not hear the cuckoo's call': the poem voices the pain of living between two homelands, Europe and the new land.</explanation>
+  </question>
+  <question id="bagrut_literature_114" level="3">
+    <prompt lang="en">What was Natan Alterman's first book of poems (1938)?</prompt>
+    <answer correct="false">The Joy of the Poor</answer>
+    <answer correct="false">City of the Dove</answer>
+    <answer correct="true">Stars Outside</answer>
+    <answer correct="false">The Seventh Column</answer>
+    <explanation lang="en">Stars Outside (1938) was Alterman's first book of poems, followed by The Joy of the Poor (1941) and City of the Dove (1957).</explanation>
+  </question>
+  <question id="bagrut_literature_115" level="3">
+    <prompt lang="en">Which Rachel poem begins 'I have not sung to you, my land, nor glorified your name'?</prompt>
+    <answer correct="false">Kinneret</answer>
+    <answer correct="false">Barren</answer>
+    <answer correct="true">To My Land</answer>
+    <answer correct="false">Perhaps</answer>
+    <explanation lang="en">In 'To My Land' Rachel describes a humble love: no heroic deeds, only 'a path my feet have trodden across the field'.</explanation>
+  </question>
+  <question id="bagrut_literature_116" level="4">
+    <prompt lang="en">Where was Hayim Nahman Bialik born?</prompt>
+    <answer correct="false">In the port city of Odessa</answer>
+    <answer correct="false">In the city of Warsaw</answer>
+    <answer correct="false">In Vilna, Lithuania</answer>
+    <answer correct="true">In Radi, Volhynia</answer>
+    <explanation lang="en">Bialik was born in 1873 in Radi, Volhynia (Ukraine), grew up in Zhitomir, lived for years in Odessa and settled in Tel Aviv in 1924.</explanation>
+  </question>
+  <question id="bagrut_literature_117" level="4">
+    <prompt lang="en">In which newspaper did Alterman publish 'The Seventh Column'?</prompt>
+    <answer correct="false">Haaretz</answer>
+    <answer correct="false">Maariv</answer>
+    <answer correct="true">Davar</answer>
+    <answer correct="false">Yedioth Ahronoth</answer>
+    <explanation lang="en">The Seventh Column was Alterman's column of topical verse in the newspaper Davar from the 1940s, responding to current events.</explanation>
+  </question>
+  <question id="bagrut_literature_118" level="4">
+    <prompt lang="en">What was Rachel's first book of poems (1927)?</prompt>
+    <answer correct="false">From Afar (Mineged)</answer>
+    <answer correct="true">Aftergrowth (Safiah)</answer>
+    <answer correct="false">Nebo</answer>
+    <answer correct="false">Collected Poems of Rachel</answer>
+    <explanation lang="en">Aftergrowth (Safiah, 1927) was Rachel's first book; From Afar followed in 1930, and Nebo came out after her death in 1931.</explanation>
+  </question>
+  <question id="bagrut_literature_119" level="4">
+    <prompt lang="en">Which collection did Bialik edit with Yehoshua Hana Ravnitzky?</prompt>
+    <answer correct="false">The Mishnah Berurah</answer>
+    <answer correct="false">The Kitzur Shulchan Aruch</answer>
+    <answer correct="true">The Book of Legends</answer>
+    <answer correct="false">The Zohar</answer>
+    <explanation lang="en">Bialik and Ravnitzky gathered rabbinic legends from the Talmud and Midrash, arranged by theme, in The Book of Legends (1908-1911).</explanation>
+  </question>
+  <question id="bagrut_literature_120" level="4">
+    <prompt lang="en">Complete Leah Goldberg's line: 'In my beloved land the ... blossoms'</prompt>
+    <answer correct="false">olive tree</answer>
+    <answer correct="true">almond tree</answer>
+    <answer correct="false">fig tree</answer>
+    <answer correct="false">pomegranate</answer>
+    <explanation lang="en">'In my beloved land the almond tree blossoms', from Leah Goldberg's 'From the Songs of My Beloved Land', is one of her sung poems.</explanation>
+  </question>
+  <question id="bagrut_literature_121" level="5">
+    <prompt lang="en">Which Greek epics did Tchernichovsky translate into Hebrew?</prompt>
+    <answer correct="true">The Iliad and the Odyssey</answer>
+    <answer correct="false">The Aeneid and Metamorphoses</answer>
+    <answer correct="false">Beowulf and the Edda</answer>
+    <answer correct="false">The Divine Comedy</answer>
+    <explanation lang="en">Tchernichovsky, a lover of Greek culture, translated Homer's Iliad and Odyssey into Hebrew, as well as the Epic of Gilgamesh.</explanation>
+  </question>
+  <question id="bagrut_literature_122" level="5">
+    <prompt lang="en">Who wrote the poem 'Toil' ('Dress me, good mother, in a splendid coat of many colors')?</prompt>
+    <answer correct="false">Natan Alterman</answer>
+    <answer correct="false">Hayim Nahman Bialik</answer>
+    <answer correct="false">Uri Zvi Greenberg</answer>
+    <answer correct="true">Avraham Shlonsky</answer>
+    <explanation lang="en">Shlonsky wrote 'Toil' in the 1920s while working as a pioneer road builder; it sanctifies manual labor in the language of prayer.</explanation>
+  </question>
+  <question id="bagrut_literature_123" level="5">
+    <prompt lang="en">In Alterman's 'The Silver Platter', who are the 'silver platter'?</prompt>
+    <answer correct="false">The state's founding leaders</answer>
+    <answer correct="true">A girl and a boy, fighters</answer>
+    <answer correct="false">Holocaust survivors</answer>
+    <answer correct="false">British Mandate officials</answer>
+    <explanation lang="en">At the end the girl and the boy, weary and dusty, say: 'We are the silver platter on which the Jewish state was given to you.'</explanation>
+  </question>
+  <question id="bagrut_literature_124" level="5">
+    <prompt lang="en">Who wrote 'There are the Golan hills, reach out your hand and touch them'?</prompt>
+    <answer correct="true">Rachel</answer>
+    <answer correct="false">Esther Raab</answer>
+    <answer correct="false">Leah Goldberg</answer>
+    <answer correct="false">Zelda</answer>
+    <explanation lang="en">The line opens Rachel's poem 'Kinneret', describing the stillness by the lake and the Golan hills across the water.</explanation>
+  </question>
+  <question id="bagrut_literature_125" level="5">
+    <prompt lang="en">Complete Bialik's 'After My Death': 'There was a man, and see...'</prompt>
+    <answer correct="false">he sings no more</answer>
+    <answer correct="true">he is no more</answer>
+    <answer correct="false">he went his way</answer>
+    <answer correct="false">he is forgotten</answer>
+    <explanation lang="en">'After my death mourn me thus: There was a man, and see: he is no more.' The speaker eulogizes himself, his life's song cut off midway.</explanation>
+  </question>
+  <question id="bagrut_literature_126" level="1">
+    <prompt lang="en">Who wrote the poem 'Each Man Has a Name'?</prompt>
+    <answer correct="false">Rachel</answer>
+    <answer correct="true">Zelda</answer>
+    <answer correct="false">Leah Goldberg</answer>
+    <answer correct="false">Yona Wallach</answer>
+    <explanation lang="en">'Each man has a name, given him by God and given him by his father and mother.' Zelda's poem is read on Holocaust Remembrance Day.</explanation>
+  </question>
+  <question id="bagrut_literature_127" level="1">
+    <prompt lang="en">Who wrote the poem 'God Has Pity on Kindergarten Children'?</prompt>
+    <answer correct="false">Natan Alterman</answer>
+    <answer correct="false">Haim Gouri</answer>
+    <answer correct="false">Natan Zach</answer>
+    <answer correct="true">Yehuda Amichai</answer>
+    <explanation lang="en">'God has pity on kindergarten children, less on schoolchildren, and on grownups no pity at all' is one of Amichai's best-known poems.</explanation>
+  </question>
+  <question id="bagrut_literature_128" level="1">
+    <prompt lang="en">Who wrote 'The Song of Friendship' (Shir HaRe'ut)?</prompt>
+    <answer correct="false">Natan Alterman</answer>
+    <answer correct="false">Naomi Shemer</answer>
+    <answer correct="true">Haim Gouri</answer>
+    <answer correct="false">Yehuda Amichai</answer>
+    <explanation lang="en">Haim Gouri wrote 'The Song of Friendship' in 1948 in memory of comrades who fell in the War of Independence; Sasha Argov set it to music.</explanation>
+  </question>
+  <question id="bagrut_literature_129" level="1">
+    <prompt lang="en">Who wrote 'My heart is in the East, and I am at the edge of the West'?</prompt>
+    <answer correct="false">Solomon ibn Gabirol</answer>
+    <answer correct="false">Samuel HaNagid</answer>
+    <answer correct="false">Abraham ibn Ezra</answer>
+    <answer correct="true">Yehuda Halevi</answer>
+    <explanation lang="en">Yehuda Halevi, a poet of Spain's Golden Age, voiced his longing for Zion in this poem; late in life he set out for the Land of Israel.</explanation>
+  </question>
+  <question id="bagrut_literature_130" level="1">
+    <prompt lang="en">Which theater is Israel's national theater?</prompt>
+    <answer correct="true">Habima</answer>
+    <answer correct="false">The Cameri</answer>
+    <answer correct="false">Gesher</answer>
+    <answer correct="false">Beit Lessin</answer>
+    <explanation lang="en">Habima was founded in Moscow in 1917, moved to the Land of Israel and was declared Israel's national theater in 1958.</explanation>
+  </question>
+  <question id="bagrut_literature_131" level="2">
+    <prompt lang="en">In Amichai's poem 'Tourists', which period is the arch the guide points to from?</prompt>
+    <answer correct="false">The Crusader period</answer>
+    <answer correct="false">The Ottoman period</answer>
+    <answer correct="false">The First Temple period</answer>
+    <answer correct="true">The Roman period</answer>
+    <explanation lang="en">The guide: 'See that man with the baskets? Right of his head there's an arch from the Roman period.' Redemption comes when the man counts.</explanation>
+  </question>
+  <question id="bagrut_literature_132" level="2">
+    <prompt lang="en">Who wrote the children's classic 'Utz Li Gutz Li'?</prompt>
+    <answer correct="false">Leah Goldberg</answer>
+    <answer correct="false">Natan Alterman</answer>
+    <answer correct="false">Miriam Yalan-Shteklis</answer>
+    <answer correct="true">Avraham Shlonsky</answer>
+    <explanation lang="en">Avraham Shlonsky wrote Utz Li Gutz Li, a rhymed children's play based on the Grimm brothers' tale Rumpelstiltskin.</explanation>
+  </question>
+  <question id="bagrut_literature_133" level="2">
+    <prompt lang="en">Who wrote the poem 'Written in Pencil in the Sealed Railway Car'?</prompt>
+    <answer correct="true">Dan Pagis</answer>
+    <answer correct="false">Abba Kovner</answer>
+    <answer correct="false">Uri Zvi Greenberg</answer>
+    <answer correct="false">Natan Zach</answer>
+    <explanation lang="en">In Holocaust survivor Dan Pagis's poem, Eve writes in the car: 'here in this transport I Eve with Abel my son', with a message for Cain.</explanation>
+  </question>
+  <question id="bagrut_literature_134" level="2">
+    <prompt lang="en">Who is the new immigrant in a transit camp, hero of Ephraim Kishon's satire?</prompt>
+    <answer correct="false">Kazablan</answer>
+    <answer correct="false">Uri</answer>
+    <answer correct="false">Elik</answer>
+    <answer correct="true">Sallah Shabati</answer>
+    <explanation lang="en">Sallah Shabati, hero of Kishon's satire (filmed in 1964), is a new immigrant battling bureaucracy in a transit camp.</explanation>
+  </question>
+  <question id="bagrut_literature_135" level="2">
+    <prompt lang="en">Who wrote the poem 'Mechanical Doll'?</prompt>
+    <answer correct="false">Leah Goldberg</answer>
+    <answer correct="true">Dahlia Ravikovitch</answer>
+    <answer correct="false">Yona Wallach</answer>
+    <answer correct="false">Zelda</answer>
+    <explanation lang="en">In Dahlia Ravikovitch's 'Mechanical Doll' the speaker is a doll who falls and breaks, and once mended goes back to being a 'proper doll'.</explanation>
+  </question>
+  <question id="bagrut_literature_136" level="3">
+    <prompt lang="en">Where was Yehuda Amichai born?</prompt>
+    <answer correct="true">Würzburg, Germany</answer>
+    <answer correct="false">Vienna, Austria</answer>
+    <answer correct="false">Kraków, Poland</answer>
+    <answer correct="false">Jerusalem</answer>
+    <explanation lang="en">Amichai was born in 1924 in Würzburg, Germany, came to the Land of Israel in 1936 and lived mostly in Jerusalem, central to his poems.</explanation>
+  </question>
+  <question id="bagrut_literature_137" level="3">
+    <prompt lang="en">Who wrote the hymn 'The Kingly Crown' (Keter Malkhut)?</prompt>
+    <answer correct="true">Solomon ibn Gabirol</answer>
+    <answer correct="false">Yehuda Halevi</answer>
+    <answer correct="false">Samuel HaNagid</answer>
+    <answer correct="false">Moses ibn Ezra</answer>
+    <explanation lang="en">'The Kingly Crown' by Solomon ibn Gabirol, a poet of Spain's Golden Age, is a philosophical hymn often recited on Yom Kippur.</explanation>
+  </question>
+  <question id="bagrut_literature_138" level="3">
+    <prompt lang="en">Who is considered the first Hebrew woman poet born in the land, author of 'Thistles'?</prompt>
+    <answer correct="true">Esther Raab</answer>
+    <answer correct="false">Rachel</answer>
+    <answer correct="false">Yocheved Bat-Miriam</answer>
+    <answer correct="false">Anda Amir</answer>
+    <explanation lang="en">Esther Raab was born in Petah Tikva in 1894; her book Thistles (1930) is full of the landscapes she grew up in.</explanation>
+  </question>
+  <question id="bagrut_literature_139" level="3">
+    <prompt lang="en">Who wrote the poetry book 'Moroccan Offering' (1976)?</prompt>
+    <answer correct="false">Ronny Someck</answer>
+    <answer correct="false">Sami Shalom Chetrit</answer>
+    <answer correct="true">Erez Biton</answer>
+    <answer correct="false">Haviva Pedaya</answer>
+    <explanation lang="en">Erez Biton, born in Algeria to a Moroccan family, is seen as a pioneer of Mizrahi poetry in Israel; he won the Israel Prize in 2015.</explanation>
+  </question>
+  <question id="bagrut_literature_140" level="3">
+    <prompt lang="en">Complete Amichai: 'From the place where we are right...'</prompt>
+    <answer correct="false">no voice will be heard again</answer>
+    <answer correct="true">flowers will never grow in spring</answer>
+    <answer correct="false">we will not see the horizon</answer>
+    <answer correct="false">we will never get out</answer>
+    <explanation lang="en">'From the place where we are right flowers will never grow in the spring. The place where we are right is hard and trampled like a yard.'</explanation>
+  </question>
+  <question id="bagrut_literature_141" level="4">
+    <prompt lang="en">Which 1970 Hanoch Levin satire caused a public storm and was taken off the stage?</prompt>
+    <answer correct="false">Krum</answer>
+    <answer correct="false">The Suitcase Packers</answer>
+    <answer correct="true">Queen of the Bathtub</answer>
+    <answer correct="false">Requiem</answer>
+    <explanation lang="en">Queen of the Bathtub (1970) mocked the euphoria after the Six-Day War and caused such a storm that the Cameri stopped staging it.</explanation>
+  </question>
+  <question id="bagrut_literature_142" level="4">
+    <prompt lang="en">Whose poetry did Natan Zach attack in his 1959 essay, a turning point between generations?</prompt>
+    <answer correct="false">Bialik's</answer>
+    <answer correct="false">Amichai's</answer>
+    <answer correct="false">Rachel's</answer>
+    <answer correct="true">Alterman's</answer>
+    <explanation lang="en">In 'Thoughts on Alterman's Poetry' (1959) Zach attacked meter, rhyme and pathos and called for a more personal, spoken poetry.</explanation>
+  </question>
+  <question id="bagrut_literature_143" level="4">
+    <prompt lang="en">Which medieval Hebrew poet was vizier and army commander in the kingdom of Granada?</prompt>
+    <answer correct="false">Yehuda Halevi</answer>
+    <answer correct="false">Solomon ibn Gabirol</answer>
+    <answer correct="true">Samuel HaNagid</answer>
+    <answer correct="false">Abraham ibn Ezra</answer>
+    <explanation lang="en">Samuel HaNagid (993-1056) was vizier and general of Granada and wrote war poems about battles he commanded.</explanation>
+  </question>
+  <question id="bagrut_literature_144" level="4">
+    <prompt lang="en">In memory of whom did Haim Gouri write 'Here Lie Our Bodies'?</prompt>
+    <answer correct="false">The Altalena dead</answer>
+    <answer correct="true">The Convoy of 35</answer>
+    <answer correct="false">The Exodus refugees</answer>
+    <answer correct="false">The fallen of Latrun</answer>
+    <explanation lang="en">'Here lie our bodies, a long, long row' commemorates the 35 fighters who fell on their way to Gush Etzion in January 1948.</explanation>
+  </question>
+  <question id="bagrut_literature_145" level="4">
+    <prompt lang="en">Which Yehoshua Sobol play is set in the theater of the Vilna Ghetto?</prompt>
+    <answer correct="false">Soul of a Jew</answer>
+    <answer correct="false">The Night of the Twentieth</answer>
+    <answer correct="true">Ghetto</answer>
+    <answer correct="false">Village</answer>
+    <explanation lang="en">Yehoshua Sobol's Ghetto (1984) portrays the theater that worked in the Vilna Ghetto under Nazi rule; it has been staged around the world.</explanation>
+  </question>
+  <question id="bagrut_literature_146" level="5">
+    <prompt lang="en">Which novel did Yehuda Amichai write?</prompt>
+    <answer correct="false">My Michael</answer>
+    <answer correct="true">Not of This Time, Not of This Place</answer>
+    <answer correct="false">The Lover</answer>
+    <answer correct="false">He Walked Through the Fields</answer>
+    <explanation lang="en">Amichai's novel is Not of This Time, Not of This Place (1963). My Michael is by Amos Oz, and The Lover by A. B. Yehoshua.</explanation>
+  </question>
+  <question id="bagrut_literature_147" level="5">
+    <prompt lang="en">What was Dahlia Ravikovitch's first book of poems (1959)?</prompt>
+    <answer correct="false">Deep Calleth unto Deep</answer>
+    <answer correct="true">The Love of an Orange</answer>
+    <answer correct="false">Hard Winter</answer>
+    <answer correct="false">The Third Book</answer>
+    <explanation lang="en">The Love of an Orange (1959) was Ravikovitch's first book, followed by Hard Winter (1964) and The Third Book (1969).</explanation>
+  </question>
+  <question id="bagrut_literature_148" level="5">
+    <prompt lang="en">Which Nissim Aloni play deals with Jeroboam's revolt against Rehoboam?</prompt>
+    <answer correct="true">Most Cruel the King</answer>
+    <answer correct="false">The American Princess</answer>
+    <answer correct="false">The King's Clothes</answer>
+    <answer correct="false">Aunt Liza</answer>
+    <explanation lang="en">Most Cruel the King (1953), Nissim Aloni's first play, reworks the split of the kingdom from the Book of Kings to explore power.</explanation>
+  </question>
+  <question id="bagrut_literature_149" level="5">
+    <prompt lang="en">Which 1951 book by Uri Zvi Greenberg is a lament for the Holocaust?</prompt>
+    <answer correct="false">Anacreon at the Pole of Sorrow</answer>
+    <answer correct="false">Rising Manhood</answer>
+    <answer correct="true">Streets of the River</answer>
+    <answer correct="false">The Book of Indictment and Faith</answer>
+    <explanation lang="en">Streets of the River (1951) is Uri Zvi Greenberg's great book of laments for the Holocaust, in which his parents and sisters were murdered.</explanation>
+  </question>
+  <question id="bagrut_literature_150" level="5">
+    <prompt lang="en">Which S. Ansky play became Habima's most famous production?</prompt>
+    <answer correct="false">The Golem</answer>
+    <answer correct="false">Tevye the Dairyman</answer>
+    <answer correct="true">The Dybbuk</answer>
+    <answer correct="false">The Treasure</answer>
+    <explanation lang="en">S. Ansky's The Dybbuk, directed by Yevgeny Vakhtangov (1922), was staged by Habima hundreds of times and became its emblem.</explanation>
+  </question>
+  <question id="bagrut_literature_151" level="1">
+    <prompt lang="en">Which Hebrew writer won the Nobel Prize in Literature in 1966?</prompt>
+    <answer correct="false">Amos Oz</answer>
+    <answer correct="true">S. Y. Agnon</answer>
+    <answer correct="false">David Grossman</answer>
+    <answer correct="false">A. B. Yehoshua</answer>
+    <explanation lang="en">S. Y. Agnon won the 1966 Nobel Prize in Literature, sharing it with the German-Jewish poet Nelly Sachs.</explanation>
+  </question>
+  <question id="bagrut_literature_152" level="1">
+    <prompt lang="en">Who wrote A Tale of Love and Darkness?</prompt>
+    <answer correct="false">David Grossman</answer>
+    <answer correct="true">Amos Oz</answer>
+    <answer correct="false">Meir Shalev</answer>
+    <answer correct="false">A. B. Yehoshua</answer>
+    <explanation lang="en">A Tale of Love and Darkness (2002) is Amos Oz's memoir of his Jerusalem childhood and of his mother, who took her life when he was 12.</explanation>
+  </question>
+  <question id="bagrut_literature_153" level="1">
+    <prompt lang="en">Which genre is Etgar Keret best known for?</prompt>
+    <answer correct="true">Very short stories</answer>
+    <answer correct="false">Epic poems</answer>
+    <answer correct="false">Historical novels</answer>
+    <answer correct="false">Plays for the stage</answer>
+    <explanation lang="en">Etgar Keret is known for very short, funny and sad stories, starting with Pipelines (1992); his books are widely translated.</explanation>
+  </question>
+  <question id="bagrut_literature_154" level="1">
+    <prompt lang="en">Who wrote The Zigzag Kid and Someone to Run With?</prompt>
+    <answer correct="false">Amos Oz</answer>
+    <answer correct="false">Etgar Keret</answer>
+    <answer correct="true">David Grossman</answer>
+    <answer correct="false">Meir Shalev</answer>
+    <explanation lang="en">David Grossman wrote both. In Someone to Run With, Assaf runs through Jerusalem after a dog to find her owner, Tamar.</explanation>
+  </question>
+  <question id="bagrut_literature_155" level="1">
+    <prompt lang="en">In which Moshe Shamir novel is the hero Uri, a kibbutz son?</prompt>
+    <answer correct="true">He Walked Through the Fields</answer>
+    <answer correct="false">Days of Ziklag</answer>
+    <answer correct="false">A Tale of Love and Darkness</answer>
+    <answer correct="false">Not of This Time, Not of This Place</answer>
+    <explanation lang="en">He Walked Through the Fields (1947) tells of Uri, a kibbutz son and Palmach fighter who is killed at the end; it became a play and a film.</explanation>
+  </question>
+  <question id="bagrut_literature_156" level="2">
+    <prompt lang="en">Who narrates Amos Oz's My Michael?</prompt>
+    <answer correct="false">Michael Gonen</answer>
+    <answer correct="false">Yair, their son</answer>
+    <answer correct="false">A neighbor</answer>
+    <answer correct="true">Hannah, Michael's wife</answer>
+    <explanation lang="en">Hannah Gonen tells in the first person of her marriage to Michael, a young geologist, in 1950s Jerusalem, and of her fantasy world.</explanation>
+  </question>
+  <question id="bagrut_literature_157" level="2">
+    <prompt lang="en">Where did Agnon take his pen name from?</prompt>
+    <answer correct="true">His story 'Agunot'</answer>
+    <answer correct="false">His hometown's name</answer>
+    <answer correct="false">His father's name</answer>
+    <answer correct="false">A verse in the Bible</answer>
+    <explanation lang="en">Shmuel Yosef Czaczkes took the name 'Agnon' from 'Agunot' (1908), his first story published in the Land of Israel.</explanation>
+  </question>
+  <question id="bagrut_literature_158" level="2">
+    <prompt lang="en">Which David Grossman book won the Man Booker International Prize in 2017?</prompt>
+    <answer correct="false">See Under: Love</answer>
+    <answer correct="false">To the End of the Land</answer>
+    <answer correct="false">The Yellow Wind</answer>
+    <answer correct="true">A Horse Walks into a Bar</answer>
+    <explanation lang="en">A Horse Walks into a Bar follows one stand-up evening in Netanya in which comedian Dovaleh G. lays bare the wounds of his life.</explanation>
+  </question>
+  <question id="bagrut_literature_159" level="2">
+    <prompt lang="en">In Agnon's Only Yesterday, who is Balak?</prompt>
+    <answer correct="false">A pioneer from Galicia</answer>
+    <answer correct="false">A painter in Jerusalem</answer>
+    <answer correct="false">A shopkeeper in Jaffa</answer>
+    <answer correct="true">A stray dog</answer>
+    <explanation lang="en">Yitzhak Kumer, a pioneer from Galicia, paints 'mad dog' on the dog Balak's back as a joke; Balak is hunted and finally bites Yitzhak.</explanation>
+  </question>
+  <question id="bagrut_literature_160" level="2">
+    <prompt lang="en">Who wrote Mr. Mani?</prompt>
+    <answer correct="false">Amos Oz</answer>
+    <answer correct="true">A. B. Yehoshua</answer>
+    <answer correct="false">Sami Michael</answer>
+    <answer correct="false">Aharon Appelfeld</answer>
+    <explanation lang="en">A. B. Yehoshua's Mr. Mani (1990) traces six generations of the Mani family through five conversations moving backward in time.</explanation>
+  </question>
+  <question id="bagrut_literature_161" level="3">
+    <prompt lang="en">Which Agnon novel tells of Hirshl's love for Blume?</prompt>
+    <answer correct="false">Only Yesterday</answer>
+    <answer correct="true">A Simple Story</answer>
+    <answer correct="false">The Bridal Canopy</answer>
+    <answer correct="false">Shira</answer>
+    <explanation lang="en">In A Simple Story (1935) Hirshl, of a well-off family in Szybusz, loves Blume, a poor relative, but marries another under family pressure.</explanation>
+  </question>
+  <question id="bagrut_literature_162" level="3">
+    <prompt lang="en">Who wrote The Story of Khirbet Khizeh (1949)?</prompt>
+    <answer correct="true">S. Yizhar</answer>
+    <answer correct="false">Moshe Shamir</answer>
+    <answer correct="false">Haim Gouri</answer>
+    <answer correct="false">Yigal Mossinsohn</answer>
+    <explanation lang="en">S. Yizhar's Khirbet Khizeh tells of the expulsion of an Arab village in 1948, seen through a soldier's eyes; it sparked public debate.</explanation>
+  </question>
+  <question id="bagrut_literature_163" level="3">
+    <prompt lang="en">Which book is considered the first Hebrew novel (1853)?</prompt>
+    <answer correct="true">The Love of Zion</answer>
+    <answer correct="false">The Book of Beggars</answer>
+    <answer correct="false">Tevye the Dairyman</answer>
+    <answer correct="false">Breakdown and Bereavement</answer>
+    <explanation lang="en">Avraham Mapu's The Love of Zion (1853), a love story set in Isaiah's time, is considered the first Hebrew novel.</explanation>
+  </question>
+  <question id="bagrut_literature_164" level="3">
+    <prompt lang="en">In A. B. Yehoshua's Facing the Forests, what job does the student take?</prompt>
+    <answer correct="false">Night guard at a museum</answer>
+    <answer correct="false">Tour guide in Jerusalem</answer>
+    <answer correct="false">Teacher on a kibbutz</answer>
+    <answer correct="true">Fire watcher in a forest</answer>
+    <explanation lang="en">A student becomes a fire watcher in a JNF forest where a mute Arab and his daughter live; the forest, planted over a ruined village, burns.</explanation>
+  </question>
+  <question id="bagrut_literature_165" level="3">
+    <prompt lang="en">Which Hebrew writer was killed in the 1921 Jaffa riots?</prompt>
+    <answer correct="false">Mendele Mocher Sforim</answer>
+    <answer correct="false">Micha Josef Berdyczewski</answer>
+    <answer correct="true">Yosef Haim Brenner</answer>
+    <answer correct="false">Uri Nissan Gnessin</answer>
+    <explanation lang="en">Yosef Haim Brenner, author of Breakdown and Bereavement and a central Second Aliyah writer, was killed in the 1921 Jaffa riots.</explanation>
+  </question>
+  <question id="bagrut_literature_166" level="4">
+    <prompt lang="en">In Agnon's A Guest for the Night, what is the narrator given on returning to his town?</prompt>
+    <answer correct="false">A letter from his mother</answer>
+    <answer correct="false">An old Torah scroll</answer>
+    <answer correct="false">A gold watch</answer>
+    <answer correct="true">The old study house key</answer>
+    <explanation lang="en">The narrator returns to Szybusz after WWI and is given the key to the old study house, a symbol of a crumbling Jewish world.</explanation>
+  </question>
+  <question id="bagrut_literature_167" level="4">
+    <prompt lang="en">Who is the boy at the center of the first part of Grossman's See Under: Love?</prompt>
+    <answer correct="false">Assaf</answer>
+    <answer correct="false">Nono</answer>
+    <answer correct="true">Momik</answer>
+    <answer correct="false">Uri</answer>
+    <explanation lang="en">Momik, son of Holocaust survivors in 1950s Jerusalem, tries to grasp the 'Nazi beast' haunting his parents. Assaf and Nono star elsewhere.</explanation>
+  </question>
+  <question id="bagrut_literature_168" level="4">
+    <prompt lang="en">In which Agnon novel does Reb Yudel Hasid wander to marry off his daughters?</prompt>
+    <answer correct="false">A Simple Story</answer>
+    <answer correct="true">The Bridal Canopy</answer>
+    <answer correct="false">A Guest for the Night</answer>
+    <answer correct="false">Only Yesterday</answer>
+    <explanation lang="en">In The Bridal Canopy (1931), poor Reb Yudel Hasid wanders through Galician towns to raise dowries for his three daughters.</explanation>
+  </question>
+  <question id="bagrut_literature_169" level="4">
+    <prompt lang="en">Which A. B. Yehoshua novel is set in the year 999 and follows the merchant Ben Attar?</prompt>
+    <answer correct="false">Mr. Mani</answer>
+    <answer correct="false">The Liberated Bride</answer>
+    <answer correct="true">A Journey to the End of the Millennium</answer>
+    <answer correct="false">Five Seasons</answer>
+    <explanation lang="en">This 1997 novel follows Ben Attar's voyage from Tangier to Europe with his two wives as the first millennium ends.</explanation>
+  </question>
+  <question id="bagrut_literature_170" level="4">
+    <prompt lang="en">Who wrote Victoria, set in the Jewish quarter of Baghdad?</prompt>
+    <answer correct="false">Eli Amir</answer>
+    <answer correct="false">Shimon Ballas</answer>
+    <answer correct="false">Almog Behar</answer>
+    <answer correct="true">Sami Michael</answer>
+    <explanation lang="en">Sami Michael's Victoria (1993) tells the life of a Jewish woman in early-20th-century Baghdad and her move to Israel.</explanation>
+  </question>
+  <question id="bagrut_literature_171" level="5">
+    <prompt lang="en">In which town was Agnon born, the town that appears in his stories as Szybusz?</prompt>
+    <answer correct="false">Brody</answer>
+    <answer correct="true">Buczacz</answer>
+    <answer correct="false">Lviv</answer>
+    <answer correct="false">Kraków</answer>
+    <explanation lang="en">Agnon was born in Buczacz, Galicia; the town appears in his work as Szybusz and is the subject of A City in Its Fullness.</explanation>
+  </question>
+  <question id="bagrut_literature_172" level="5">
+    <prompt lang="en">In which Amos Oz novel does the student Shmuel Ash study the figure of Judas Iscariot?</prompt>
+    <answer correct="false">Black Box</answer>
+    <answer correct="false">Fima</answer>
+    <answer correct="true">Judas</answer>
+    <answer correct="false">Unto Death</answer>
+    <explanation lang="en">Judas (2014) is set in 1959 Jerusalem and explores betrayal and loyalty; it was shortlisted for the Man Booker International Prize.</explanation>
+  </question>
+  <question id="bagrut_literature_173" level="5">
+    <prompt lang="en">In which Haim Hazaz story does Yudke speak of Zionism as a revolt against Jewish history?</prompt>
+    <answer correct="false">The Bridal Canopy</answer>
+    <answer correct="false">Breakdown and Bereavement</answer>
+    <answer correct="false">Facing the Forests</answer>
+    <answer correct="true">The Sermon</answer>
+    <explanation lang="en">In The Sermon (1942) Yudke, a silent kibbutz member, addresses the committee and argues that 'Zionism and Judaism are not the same thing'.</explanation>
+  </question>
+  <question id="bagrut_literature_174" level="5">
+    <prompt lang="en">Who wrote Infiltration, about recruits at a training base in the 1950s?</prompt>
+    <answer correct="false">Yoram Kaniuk</answer>
+    <answer correct="false">Amos Kenan</answer>
+    <answer correct="true">Yehoshua Kenaz</answer>
+    <answer correct="false">Yitzhak Ben-Ner</answer>
+    <explanation lang="en">Yehoshua Kenaz's Infiltration (1986) portrays a platoon of low-fitness recruits at a 1950s training base; it was made into a film.</explanation>
+  </question>
+  <question id="bagrut_literature_175" level="5">
+    <prompt lang="en">Which film was adapted from Etgar Keret's novella Kneller's Happy Campers?</prompt>
+    <answer correct="true">Wristcutters</answer>
+    <answer correct="false">Jellyfish</answer>
+    <answer correct="false">Waltz with Bashir</answer>
+    <answer correct="false">The Band's Visit</answer>
+    <explanation lang="en">Kneller's Happy Campers, about an afterlife for those who took their own lives, was adapted as the US film Wristcutters (2006).</explanation>
+  </question>
+  <question id="bagrut_literature_176" level="1">
+    <prompt lang="en">Who wrote Don Quixote?</prompt>
+    <answer correct="false">Lope de Vega</answer>
+    <answer correct="true">Miguel de Cervantes</answer>
+    <answer correct="false">Gabriel García Márquez</answer>
+    <answer correct="false">Dante Alighieri</answer>
+    <explanation lang="en">Miguel de Cervantes published Don Quixote in two parts (1605, 1615); the would-be knight and his squire Sancho Panza roam Spain.</explanation>
+  </question>
+  <question id="bagrut_literature_177" level="1">
+    <prompt lang="en">Who wrote Nineteen Eighty-Four, where 'Big Brother' watches everyone?</prompt>
+    <answer correct="true">George Orwell</answer>
+    <answer correct="false">Aldous Huxley</answer>
+    <answer correct="false">Ray Bradbury</answer>
+    <answer correct="false">H. G. Wells</answer>
+    <explanation lang="en">Orwell published Nineteen Eighty-Four in 1949; it shows a totalitarian state that controls even thought, where Winston Smith rebels.</explanation>
+  </question>
+  <question id="bagrut_literature_178" level="1">
+    <prompt lang="en">What does Gregor Samsa turn into in Kafka's The Metamorphosis?</prompt>
+    <answer correct="true">A giant insect</answer>
+    <answer correct="false">A wolf</answer>
+    <answer correct="false">A stone statue</answer>
+    <answer correct="false">An old man</answer>
+    <explanation lang="en">Gregor Samsa, a traveling salesman, wakes one morning changed into a monstrous insect, and his family gradually turns away from him.</explanation>
+  </question>
+  <question id="bagrut_literature_179" level="1">
+    <prompt lang="en">Who is Odysseus's faithful wife, who waited 20 years for him?</prompt>
+    <answer correct="false">Helen</answer>
+    <answer correct="true">Penelope</answer>
+    <answer correct="false">Circe</answer>
+    <answer correct="false">Calypso</answer>
+    <explanation lang="en">Penelope put off her suitors: she would choose a husband once she finished weaving a shroud, and each night she undid the day's weaving.</explanation>
+  </question>
+  <question id="bagrut_literature_180" level="1">
+    <prompt lang="en">Who wrote Pride and Prejudice?</prompt>
+    <answer correct="false">Charlotte Brontë</answer>
+    <answer correct="true">Jane Austen</answer>
+    <answer correct="false">George Eliot</answer>
+    <answer correct="false">Virginia Woolf</answer>
+    <explanation lang="en">Jane Austen published Pride and Prejudice in 1813; Elizabeth Bennet and Mr. Darcy must overcome their pride and prejudice.</explanation>
+  </question>
+  <question id="bagrut_literature_181" level="2">
+    <prompt lang="en">What does Don Quixote take the windmills to be?</prompt>
+    <answer correct="true">Giants</answer>
+    <answer correct="false">Dragons</answer>
+    <answer correct="false">Castles</answer>
+    <answer correct="false">Enemy knights</answer>
+    <explanation lang="en">Don Quixote charges the windmills believing they are giants, despite Sancho Panza's warnings, and is thrown to the ground.</explanation>
+  </question>
+  <question id="bagrut_literature_182" level="2">
+    <prompt lang="en">Who is the captain hunting the white whale in Moby-Dick?</prompt>
+    <answer correct="false">Ishmael</answer>
+    <answer correct="true">Ahab</answer>
+    <answer correct="false">Queequeg</answer>
+    <answer correct="false">Starbuck</answer>
+    <explanation lang="en">Captain Ahab, who lost his leg to Moby Dick, hunts him obsessively until the Pequod sinks; only Ishmael, the narrator, survives.</explanation>
+  </question>
+  <question id="bagrut_literature_183" level="2">
+    <prompt lang="en">Who guides Dante through Hell in the Divine Comedy?</prompt>
+    <answer correct="false">Beatrice</answer>
+    <answer correct="false">Homer</answer>
+    <answer correct="false">Saint Peter</answer>
+    <answer correct="true">Virgil</answer>
+    <explanation lang="en">The Roman poet Virgil leads Dante through Hell and Purgatory; in Paradise his guide is Beatrice, his beloved.</explanation>
+  </question>
+  <question id="bagrut_literature_184" level="2">
+    <prompt lang="en">Which Dickens novel opens 'It was the best of times, it was the worst of times'?</prompt>
+    <answer correct="false">Oliver Twist</answer>
+    <answer correct="false">Great Expectations</answer>
+    <answer correct="true">A Tale of Two Cities</answer>
+    <answer correct="false">Bleak House</answer>
+    <explanation lang="en">Charles Dickens's A Tale of Two Cities (1859) is set in London and Paris at the time of the French Revolution.</explanation>
+  </question>
+  <question id="bagrut_literature_185" level="2">
+    <prompt lang="en">Who is the old fisherman in Hemingway's The Old Man and the Sea?</prompt>
+    <answer correct="true">Santiago</answer>
+    <answer correct="false">Manolin</answer>
+    <answer correct="false">Ahab</answer>
+    <answer correct="false">Nick Adams</answer>
+    <explanation lang="en">Santiago, an old Cuban fisherman, battles a giant marlin for days, but sharks eat it on the way back. Manolin is the boy who loves him.</explanation>
+  </question>
+  <question id="bagrut_literature_186" level="3">
+    <prompt lang="en">Which sentence opens Tolstoy's Anna Karenina?</prompt>
+    <answer correct="false">Call me Ishmael</answer>
+    <answer correct="true">Happy families are all alike</answer>
+    <answer correct="false">It was a dark and stormy night</answer>
+    <answer correct="false">Mother died today</answer>
+    <explanation lang="en">'Happy families are all alike; every unhappy family is unhappy in its own way.' 'Mother died today' opens Camus's The Stranger.</explanation>
+  </question>
+  <question id="bagrut_literature_187" level="3">
+    <prompt lang="en">What crime does Meursault commit in Camus's The Stranger?</prompt>
+    <answer correct="true">He kills a man on a beach</answer>
+    <answer correct="false">He robs a bank</answer>
+    <answer correct="false">He betrays his country</answer>
+    <answer correct="false">He poisons his mother</answer>
+    <explanation lang="en">Meursault shoots an Arab on a beach in Algeria for no clear reason; at his trial he is also judged for not crying at his mother's funeral.</explanation>
+  </question>
+  <question id="bagrut_literature_188" level="3">
+    <prompt lang="en">What crime does Raskolnikov commit in Crime and Punishment?</prompt>
+    <answer correct="false">He burns a church</answer>
+    <answer correct="false">He forges a will</answer>
+    <answer correct="true">He kills an old pawnbroker</answer>
+    <answer correct="false">He robs a train</answer>
+    <explanation lang="en">Raskolnikov, a poor student in St. Petersburg, kills an old pawnbroker with an axe and is tormented until, helped by Sonya, he confesses.</explanation>
+  </question>
+  <question id="bagrut_literature_189" level="3">
+    <prompt lang="en">Complete Animal Farm: 'All animals are equal, but...'</prompt>
+    <answer correct="false">the pigs are wiser</answer>
+    <answer correct="false">no animal is free</answer>
+    <answer correct="false">the strong must rule</answer>
+    <answer correct="true">some are more equal than others</answer>
+    <explanation lang="en">'All animals are equal, but some animals are more equal than others' captures the corruption of the pigs, who come to resemble humans.</explanation>
+  </question>
+  <question id="bagrut_literature_190" level="3">
+    <prompt lang="en">In which novel is Nick Carraway the narrator?</prompt>
+    <answer correct="false">The Catcher in the Rye</answer>
+    <answer correct="false">Of Mice and Men</answer>
+    <answer correct="false">The Sun Also Rises</answer>
+    <answer correct="true">The Great Gatsby</answer>
+    <explanation lang="en">In Fitzgerald's The Great Gatsby (1925), Nick Carraway tells of his neighbor Jay Gatsby, his love for Daisy and the green light on her dock.</explanation>
+  </question>
+  <question id="bagrut_literature_191" level="4">
+    <prompt lang="en">Over what span and in which city does James Joyce's Ulysses take place?</prompt>
+    <answer correct="true">One day in Dublin</answer>
+    <answer correct="false">Ten years at sea</answer>
+    <answer correct="false">One week in London</answer>
+    <answer correct="false">One night in Paris</answer>
+    <explanation lang="en">Ulysses takes place in Dublin on June 16, 1904, following Leopold Bloom; the date is celebrated each year as Bloomsday.</explanation>
+  </question>
+  <question id="bagrut_literature_192" level="4">
+    <prompt lang="en">What is the name of Don Quixote's horse?</prompt>
+    <answer correct="false">Bucephalus</answer>
+    <answer correct="false">Babieca</answer>
+    <answer correct="true">Rocinante</answer>
+    <answer correct="false">Pegasus</answer>
+    <explanation lang="en">Rocinante is Don Quixote's bony old horse; his imagined lady is Dulcinea del Toboso.</explanation>
+  </question>
+  <question id="bagrut_literature_193" level="4">
+    <prompt lang="en">Which García Márquez novel follows the Buendía family in the town of Macondo?</prompt>
+    <answer correct="true">One Hundred Years of Solitude</answer>
+    <answer correct="false">Love in the Time of Cholera</answer>
+    <answer correct="false">The Autumn of the Patriarch</answer>
+    <answer correct="false">Chronicle of a Death Foretold</answer>
+    <explanation lang="en">One Hundred Years of Solitude (1967) spans seven generations of the Buendía family in Macondo, a fictional Colombian town.</explanation>
+  </question>
+  <question id="bagrut_literature_194" level="4">
+    <prompt lang="en">Who creates the creature in Mary Shelley's novel?</prompt>
+    <answer correct="false">Dr. Jekyll</answer>
+    <answer correct="false">Count Dracula</answer>
+    <answer correct="true">Victor Frankenstein</answer>
+    <answer correct="false">Dr. Moreau</answer>
+    <explanation lang="en">Frankenstein is the scientist, Victor, not the creature, which has no name. The 1818 novel is subtitled 'The Modern Prometheus'.</explanation>
+  </question>
+  <question id="bagrut_literature_195" level="4">
+    <prompt lang="en">In Proust's In Search of Lost Time, what sets off a sudden childhood memory?</prompt>
+    <answer correct="false">A church bell ringing</answer>
+    <answer correct="false">An old photograph</answer>
+    <answer correct="true">A madeleine dipped in tea</answer>
+    <answer correct="false">A love letter</answer>
+    <explanation lang="en">The taste of a madeleine dipped in tea floods the narrator with childhood memories of Combray, the famous case of 'involuntary memory'.</explanation>
+  </question>
+  <question id="bagrut_literature_196" level="5">
+    <prompt lang="en">What name did Odysseus give himself when facing the Cyclops Polyphemus?</prompt>
+    <answer correct="false">Achilles</answer>
+    <answer correct="true">Nobody</answer>
+    <answer correct="false">Everyman</answer>
+    <answer correct="false">Zeus</answer>
+    <explanation lang="en">Odysseus said his name was 'Nobody'. When he blinded the Cyclops, Polyphemus shouted 'Nobody is hurting me!', so no one came to help.</explanation>
+  </question>
+  <question id="bagrut_literature_197" level="5">
+    <prompt lang="en">How many circles make up Hell in Dante's Inferno?</prompt>
+    <answer correct="false">Three</answer>
+    <answer correct="false">Seven</answer>
+    <answer correct="true">Nine</answer>
+    <answer correct="false">Twelve</answer>
+    <explanation lang="en">Dante's Inferno has nine circles narrowing downward like a funnel; the deeper the circle, the graver the sin. Lucifer is at the bottom.</explanation>
+  </question>
+  <question id="bagrut_literature_198" level="5">
+    <prompt lang="en">What awaits a prisoner in Room 101 in Orwell's Nineteen Eighty-Four?</prompt>
+    <answer correct="false">The Party's archive</answer>
+    <answer correct="false">Winston's office</answer>
+    <answer correct="false">A hideout for lovers</answer>
+    <answer correct="true">The thing he fears most</answer>
+    <explanation lang="en">In Room 101 a prisoner faces what he fears most. Winston, terrified of rats, breaks there and betrays Julia.</explanation>
+  </question>
+  <question id="bagrut_literature_199" level="5">
+    <prompt lang="en">Whom did Kafka ask to burn his writings after his death, a wish that was not carried out?</prompt>
+    <answer correct="false">Felice Bauer</answer>
+    <answer correct="false">Milena Jesenská</answer>
+    <answer correct="false">Franz Werfel</answer>
+    <answer correct="true">Max Brod</answer>
+    <explanation lang="en">Kafka asked his friend Max Brod to burn his writings, but Brod published them instead, including The Trial and The Castle.</explanation>
+  </question>
+  <question id="bagrut_literature_200" level="5">
+    <prompt lang="en">Who wrote the novel Things Fall Apart, whose hero is Okonkwo?</prompt>
+    <answer correct="false">Wole Soyinka</answer>
+    <answer correct="false">Ngũgĩ wa Thiong'o</answer>
+    <answer correct="false">Nadine Gordimer</answer>
+    <answer correct="true">Chinua Achebe</answer>
+    <explanation lang="en">Nigeria's Chinua Achebe published Things Fall Apart in 1958; it shows Igbo society coming apart as colonialism arrives.</explanation>
+  </question>
+</question-bank>

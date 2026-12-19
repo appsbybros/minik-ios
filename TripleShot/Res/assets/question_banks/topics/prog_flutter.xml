@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_flutter_001" level="1">
+    <prompt lang="he">איזו פונקציה ברמה העליונה היא נקודת הכניסה של כל תוכנית Dart?</prompt>
+    <answer correct="false">start()</answer>
+    <answer correct="false">run()</answer>
+    <answer correct="true">main()</answer>
+    <answer correct="false">init()</answer>
+    <explanation lang="he">כל תוכנית Dart מתחילה ב-main. גם אפליקציית Flutter מתחילה שם, ובדרך כלל main קוראת ל-runApp.</explanation>
+  </question>
+  <question id="prog_flutter_002" level="1">
+    <prompt lang="he">איזו מילת מפתח מצהירה על משתנה שמקבל ערך פעם אחת בזמן ריצה ולא מוצב בו ערך חדש?</prompt>
+    <answer correct="true">final</answer>
+    <answer correct="false">var</answer>
+    <answer correct="false">dynamic</answer>
+    <answer correct="false">let</answer>
+    <explanation lang="he">במשתנה final מותרת הצבה אחת, למשל final now = DateTime.now(). ב-var אפשר להציב שוב, ו-let אינה מילה של Dart.</explanation>
+  </question>
+  <question id="prog_flutter_003" level="1">
+    <prompt lang="he">מה מדפיס print('3' + '4') ב-Dart?</prompt>
+    <answer correct="true">34</answer>
+    <answer correct="false">7</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">3 4</answer>
+    <explanation lang="he">האופרטור + על שתי מחרוזות מחבר אותן, ולכן התוצאה היא המחרוזת '34' ולא המספר 7.</explanation>
+  </question>
+  <question id="prog_flutter_004" level="1">
+    <prompt lang="he">איזה סימן אחרי שם טיפוס, כמו ב-String?, מאפשר לערך להיות null?</prompt>
+    <answer correct="false">!</answer>
+    <answer correct="false">*</answer>
+    <answer correct="false">&amp;</answer>
+    <answer correct="true">?</answer>
+    <explanation lang="he">עם null safety משתנה String לא יכול להכיל null, אבל String? יכול. הסימן ! עושה את ההפך: מבטיח שהערך אינו null.</explanation>
+  </question>
+  <question id="prog_flutter_005" level="1">
+    <prompt lang="he">var name = 'Ann'; מה יוצג אחרי print('Hi $name')?</prompt>
+    <answer correct="false">Hi $name</answer>
+    <answer correct="false">Hi name</answer>
+    <answer correct="true">Hi Ann</answer>
+    <answer correct="false">Hi 'Ann'</answer>
+    <explanation lang="he">$name בתוך מחרוזת מכניס את ערך המשתנה. לביטוי ארוך יותר משתמשים בסוגריים מסולסלים, למשל ${a + b}.</explanation>
+  </question>
+  <question id="prog_flutter_006" level="1">
+    <prompt lang="he">איזו כתיבה יוצרת List ב-Dart?</prompt>
+    <answer correct="true">[1, 2, 3]</answer>
+    <answer correct="false">{1, 2, 3}</answer>
+    <answer correct="false">(1, 2, 3)</answer>
+    <answer correct="false">&lt;1, 2, 3&gt;</answer>
+    <explanation lang="he">סוגריים מרובעים יוצרים List. הכתיבה {1, 2, 3} יוצרת Set, והכתיבה (1, 2, 3) יוצרת record.</explanation>
+  </question>
+  <question id="prog_flutter_007" level="1">
+    <prompt lang="he">איזה טיפוס ב-Dart מחזיק את הערכים true ו-false?</prompt>
+    <answer correct="true">bool</answer>
+    <answer correct="false">boolean</answer>
+    <answer correct="false">Bit</answer>
+    <answer correct="false">Truth</answer>
+    <explanation lang="he">ב-Dart הטיפוס של true ו-false הוא bool. boolean הוא השם ב-Java, וב-Dart אין טיפוס כזה.</explanation>
+  </question>
+  <question id="prog_flutter_008" level="1">
+    <prompt lang="he">int twice(int x) =&gt; x * 2; מה המשמעות של =&gt; כאן?</prompt>
+    <answer correct="false">קודם משווים את x ל-2</answer>
+    <answer correct="false">הפונקציה מסומנת כאסינכרונית</answer>
+    <answer correct="true">מוחזר ערך הביטוי</answer>
+    <answer correct="false">x מועבר לפי הפניה</answer>
+    <explanation lang="he">הצורה =&gt; expr היא קיצור של { return expr; } ומתאימה לפונקציה שכל הגוף שלה הוא ביטוי אחד.</explanation>
+  </question>
+  <question id="prog_flutter_009" level="1">
+    <prompt lang="he">var count = 5; איזה טיפוס Dart מסיקה עבור count?</prompt>
+    <answer correct="false">num</answer>
+    <answer correct="false">dynamic</answer>
+    <answer correct="false">Object</answer>
+    <answer correct="true">int</answer>
+    <explanation lang="he">עם var הקומפיילר מסיק את הטיפוס מהערך. 5 הוא int, ולכן count הוא int ואי אפשר להציב בו String אחר כך.</explanation>
+  </question>
+  <question id="prog_flutter_010" level="1">
+    <prompt lang="he">באיזו שפת תכנות כותבים אפליקציות Flutter?</prompt>
+    <answer correct="false">Kotlin</answer>
+    <answer correct="true">Dart</answer>
+    <answer correct="false">Swift</answer>
+    <answer correct="false">JavaScript</answer>
+    <explanation lang="he">אפליקציות Flutter נכתבות ב-Dart. אותו קוד Dart בונה את האפליקציה ל-Android, ל-iOS, לדפדפן ולמחשב.</explanation>
+  </question>
+  <question id="prog_flutter_011" level="1">
+    <prompt lang="he">מה זה Flutter?</prompt>
+    <answer correct="false">מסד נתונים לאפליקציות מובייל</answer>
+    <answer correct="false">שירות אחסון בענן</answer>
+    <answer correct="false">שפה שרצה על ה-JVM</answer>
+    <answer correct="true">ערכת UI מבית Google</answer>
+    <explanation lang="he">Flutter היא ערכת כלים בקוד פתוח של Google לבניית ממשקים. קוד Dart אחד בונה אפליקציות למובייל, לדפדפן ולמחשב.</explanation>
+  </question>
+  <question id="prog_flutter_012" level="1">
+    <prompt lang="he">ב-Flutter, ממה בנויים הכפתורים, הטקסטים והפריסות על המסך?</prompt>
+    <answer correct="false">Activities</answer>
+    <answer correct="true">Widgets</answer>
+    <answer correct="false">תצוגות XML</answer>
+    <answer correct="false">Storyboards</answer>
+    <explanation lang="he">ב-Flutter כל מה שעל המסך הוא widget, גם רכיבי פריסה כמו Row ו-Padding. אין קובצי XML לפריסה ואין storyboards.</explanation>
+  </question>
+  <question id="prog_flutter_013" level="1">
+    <prompt lang="he">איזה widget מציג קטע טקסט קצר על המסך?</prompt>
+    <answer correct="true">Text</answer>
+    <answer correct="false">Label</answer>
+    <answer correct="false">TextView</answer>
+    <answer correct="false">Paragraph</answer>
+    <explanation lang="he">Text('Hello') מציג מחרוזת בסגנון אחד. Label אינו widget של Flutter, ו-TextView שייך ל-Android.</explanation>
+  </question>
+  <question id="prog_flutter_014" level="1">
+    <prompt lang="he">איזה widget מסדר את הילדים שלו זה לצד זה, לרוחב?</prompt>
+    <answer correct="true">Row</answer>
+    <answer correct="false">Column</answer>
+    <answer correct="false">Stack</answer>
+    <answer correct="false">Center</answer>
+    <explanation lang="he">Row מסדר את הילדים לאורך הציר האופקי. Column עושה אותו דבר לגובה, ו-Stack מניח אותם בשכבות.</explanation>
+  </question>
+  <question id="prog_flutter_015" level="1">
+    <prompt lang="he">איזה widget מצייר את הילדים שלו זה מעל זה, כמו שכבות?</prompt>
+    <answer correct="true">Stack</answer>
+    <answer correct="false">Column</answer>
+    <answer correct="false">Wrap</answer>
+    <answer correct="false">Table</answer>
+    <explanation lang="he">Stack מצייר את הילדים לפי הסדר, כך שילד מאוחר מכסה ילד קודם. Positioned קובע מיקום לכל ילד בתוכו.</explanation>
+  </question>
+  <question id="prog_flutter_016" level="1">
+    <prompt lang="he">באיזה קובץ מופיעות התלויות וה-assets של פרויקט Flutter?</prompt>
+    <answer correct="true">pubspec.yaml</answer>
+    <answer correct="false">Gemfile</answer>
+    <answer correct="false">pom.xml</answer>
+    <answer correct="false">Podfile</answer>
+    <explanation lang="he">pubspec.yaml מכיל את שם האפליקציה, הגרסה, התלויות וה-assets. Gemfile שייך ל-Ruby ו-pom.xml ל-Maven.</explanation>
+  </question>
+  <question id="prog_flutter_017" level="1">
+    <prompt lang="he">איזה אתר הוא הבית הרשמי של חבילות Dart ו-Flutter?</prompt>
+    <answer correct="true">pub.dev</answer>
+    <answer correct="false">npmjs.com</answer>
+    <answer correct="false">maven.org</answer>
+    <answer correct="false">nuget.org</answer>
+    <explanation lang="he">ב-pub.dev נמצאות חבילות ל-Dart ול-Flutter עם תיעוד וציונים. הפקודה flutter pub add מוסיפה חבילה לפרויקט.</explanation>
+  </question>
+  <question id="prog_flutter_018" level="1">
+    <prompt lang="he">איזו פונקציה מפעילה אפליקציית Flutter והופכת widget לשורש העץ?</prompt>
+    <answer correct="false">startApp()</answer>
+    <answer correct="true">runApp()</answer>
+    <answer correct="false">setContent()</answer>
+    <answer correct="false">launch()</answer>
+    <explanation lang="he">main קוראת בדרך כלל ל-runApp(const MyApp()). runApp מחברת את ה-widget למסך כשורש של העץ.</explanation>
+  </question>
+  <question id="prog_flutter_019" level="1">
+    <prompt lang="he">איזו פקודה יוצרת פרויקט Flutter חדש?</prompt>
+    <answer correct="true">flutter create</answer>
+    <answer correct="false">flutter new</answer>
+    <answer correct="false">flutter init</answer>
+    <answer correct="false">flutter start</answer>
+    <explanation lang="he">flutter create my_app יוצרת תיקייה עם אפליקציית דוגמה, קובץ pubspec.yaml ותיקיות לכל פלטפורמה.</explanation>
+  </question>
+  <question id="prog_flutter_020" level="1">
+    <prompt lang="he">איזו פקודה בודקת את התקנת Flutter ומדווחת על כלים חסרים?</prompt>
+    <answer correct="false">flutter check</answer>
+    <answer correct="false">flutter test</answer>
+    <answer correct="false">flutter scan</answer>
+    <answer correct="true">flutter doctor</answer>
+    <explanation lang="he">flutter doctor בודקת את ה-SDK, את כלי Android, את Xcode, את התוספים בעורך ואת המכשירים, ומציינת מה חסר.</explanation>
+  </question>
+  <question id="prog_flutter_021" level="1">
+    <prompt lang="he">איזה widget נותן למסך Material את המבנה הבסיסי: סרגל עליון, גוף ועוד?</prompt>
+    <answer correct="false">Container</answer>
+    <answer correct="true">Scaffold</answer>
+    <answer correct="false">Frame</answer>
+    <answer correct="false">Screen</answer>
+    <explanation lang="he">ל-Scaffold יש מקומות מוכנים כמו appBar, body, floatingActionButton ו-drawer לעמוד Material רגיל.</explanation>
+  </question>
+  <question id="prog_flutter_022" level="1">
+    <prompt lang="he">באיזה פרמטר של ElevatedButton נמצא הקוד שרץ כשלוחצים עליו?</prompt>
+    <answer correct="true">onPressed</answer>
+    <answer correct="false">onClick</answer>
+    <answer correct="false">onTouch</answer>
+    <answer correct="false">action</answer>
+    <explanation lang="he">onPressed מקבל פונקציה. כש-onPressed הוא null, הכפתור מוצג כמושבת.</explanation>
+  </question>
+  <question id="prog_flutter_023" level="1">
+    <prompt lang="he">StatelessWidget מתאר את הממשק שלו במתודה אחת. איזו?</prompt>
+    <answer correct="false">render()</answer>
+    <answer correct="false">draw()</answer>
+    <answer correct="true">build()</answer>
+    <answer correct="false">paint()</answer>
+    <explanation lang="he">build(BuildContext context) מחזירה את ה-widgets של החלק הזה בממשק. Flutter קוראת לה בכל פעם שצריך.</explanation>
+  </question>
+  <question id="prog_flutter_024" level="1">
+    <prompt lang="he">מה עושה hot reload בזמן שהאפליקציה רצה?</prompt>
+    <answer correct="false">מתקין מחדש את האפליקציה ומאפס את המצב</answer>
+    <answer correct="true">טוען את שינויי הקוד ושומר על המצב</answer>
+    <answer correct="false">מפעיל מחדש את הטלפון או האמולטור</answer>
+    <answer correct="false">מוחק את הקבצים השמורים של האפליקציה</answer>
+    <explanation lang="he">Hot reload מכניס את הקוד ששונה לאפליקציה הרצה ובונה מחדש את ה-widgets, כך שהמסך הנוכחי והמצב נשמרים.</explanation>
+  </question>
+  <question id="prog_flutter_025" level="1">
+    <prompt lang="he">איזה widget מוסיף רווח ריק סביב הילד שלו?</prompt>
+    <answer correct="false">Margin</answer>
+    <answer correct="false">Spacer</answer>
+    <answer correct="true">Padding</answer>
+    <answer correct="false">Border</answer>
+    <explanation lang="he">Padding(padding: EdgeInsets.all(8), child: ...) מוסיף רווח סביב הילד. Spacer ממלא מקום פנוי ב-Row או ב-Column.</explanation>
+  </question>
+  <question id="prog_flutter_026" level="1">
+    <prompt lang="he">איך כותבים הערה של שורה אחת ב-Dart?</prompt>
+    <answer correct="false"># note</answer>
+    <answer correct="false">-- note</answer>
+    <answer correct="true">// note</answer>
+    <answer correct="false">' note</answer>
+    <explanation lang="he">// פותח הערה עד סוף השורה. /* */ מתאים להערה של כמה שורות, ו-/// משמש להערות תיעוד.</explanation>
+  </question>
+  <question id="prog_flutter_027" level="1">
+    <prompt lang="he">איזה טיפוס ב-Dart שומר מספר שלם כמו 42?</prompt>
+    <answer correct="false">Integer</answer>
+    <answer correct="false">Long</answer>
+    <answer correct="false">Whole</answer>
+    <answer correct="true">int</answer>
+    <explanation lang="he">int שומר מספרים שלמים ו-double שומר מספרים עם שבר. שניהם תת-טיפוסים של num.</explanation>
+  </question>
+  <question id="prog_flutter_028" level="1">
+    <prompt lang="he">איזו מילת מפתח גורמת למחלקה לרשת ממחלקה אחרת?</prompt>
+    <answer correct="false">inherits</answer>
+    <answer correct="true">extends</answer>
+    <answer correct="false">with</answer>
+    <answer correct="false">super</answer>
+    <explanation lang="he">class Dog extends Animal יורשת את האיברים של Animal. with מוסיף mixins, ו-super פונה למחלקת האב.</explanation>
+  </question>
+  <question id="prog_flutter_029" level="1">
+    <prompt lang="he">איזה טיפוס מחזירה פונקציית async שמפיקה int בהמשך?</prompt>
+    <answer correct="false">Stream&lt;int&gt;</answer>
+    <answer correct="false">int</answer>
+    <answer correct="true">Future&lt;int&gt;</answer>
+    <answer correct="false">Later&lt;int&gt;</answer>
+    <explanation lang="he">פונקציית async מחזירה Future, למשל Future&lt;int&gt; load() async { ... }. בעזרת await מחכים לערך.</explanation>
+  </question>
+  <question id="prog_flutter_030" level="1">
+    <prompt lang="he">איזה widget יוצר רשימה שאפשר לגלול בה?</prompt>
+    <answer correct="false">Column</answer>
+    <answer correct="false">Wrap</answer>
+    <answer correct="true">ListView</answer>
+    <answer correct="false">Table</answer>
+    <explanation lang="he">ListView נגלל. Column רגיל לא נגלל, ואם יש בו יותר מדי ילדים הוא חורג מהמסך.</explanation>
+  </question>
+  <question id="prog_flutter_031" level="1">
+    <prompt lang="he">איזה widget מזהה הקשות, גרירות ולחיצות ארוכות על הילד שלו?</prompt>
+    <answer correct="false">TapView</answer>
+    <answer correct="true">GestureDetector</answer>
+    <answer correct="false">TouchArea</answer>
+    <answer correct="false">Clickable</answer>
+    <explanation lang="he">ל-GestureDetector יש פונקציות כמו onTap, onLongPress ו-onPanUpdate למחוות על הילד שלו.</explanation>
+  </question>
+  <question id="prog_flutter_032" level="1">
+    <prompt lang="he">איזה widget מאפשר להקליד טקסט?</prompt>
+    <answer correct="false">Text</answer>
+    <answer correct="true">TextField</answer>
+    <answer correct="false">Input</answer>
+    <answer correct="false">EditText</answer>
+    <explanation lang="he">TextField מציג תיבת טקסט שאפשר לערוך. Text רק מציג טקסט, ו-EditText הוא רכיב של Android.</explanation>
+  </question>
+  <question id="prog_flutter_033" level="1">
+    <prompt lang="he">איזו קריאה פותחת מסך חדש מעל המסך הנוכחי?</prompt>
+    <answer correct="false">Navigator.pop</answer>
+    <answer correct="false">Navigator.go</answer>
+    <answer correct="false">Navigator.add</answer>
+    <answer correct="true">Navigator.push</answer>
+    <explanation lang="he">Navigator.push(context, MaterialPageRoute(builder: ...)) מוסיף route למעלה. Navigator.pop מסיר אותו.</explanation>
+  </question>
+  <question id="prog_flutter_034" level="1">
+    <prompt lang="he">איזו קריאה סוגרת את המסך הנוכחי וחוזרת למסך הקודם?</prompt>
+    <answer correct="false">Navigator.back</answer>
+    <answer correct="false">Navigator.close</answer>
+    <answer correct="true">Navigator.pop</answer>
+    <answer correct="false">Navigator.exit</answer>
+    <explanation lang="he">Navigator.pop(context) מסיר את ה-route העליון. כפתור החזרה של המערכת עושה אותו דבר.</explanation>
+  </question>
+  <question id="prog_flutter_035" level="1">
+    <prompt lang="he">איזה widget ממקם את הילד שלו באמצע המקום שהוא מקבל?</prompt>
+    <answer correct="false">Middle</answer>
+    <answer correct="false">Expanded</answer>
+    <answer correct="true">Center</answer>
+    <answer correct="false">Spacer</answer>
+    <explanation lang="he">Center מניח את הילד באמצע השטח שהוא מקבל. זהו בעצם Align עם יישור למרכז.</explanation>
+  </question>
+  <question id="prog_flutter_036" level="1">
+    <prompt lang="he">איזה widget הוא בדרך כלל השורש של אפליקציה שמשתמשת ב-Material Design?</prompt>
+    <answer correct="true">MaterialApp</answer>
+    <answer correct="false">MaterialRoot</answer>
+    <answer correct="false">AppWidget</answer>
+    <answer correct="false">Window</answer>
+    <explanation lang="he">MaterialApp מגדיר את ערכת הנושא, הניווט והתרגום עבור widgets של Material. CupertinoApp היא הגרסה בסגנון iOS.</explanation>
+  </question>
+  <question id="prog_flutter_037" level="1">
+    <prompt lang="he">איזה widget מציג תמונה שנארזה בתוך האפליקציה?</prompt>
+    <answer correct="false">Image.file</answer>
+    <answer correct="false">Picture.local</answer>
+    <answer correct="false">Asset.image</answer>
+    <answer correct="true">Image.asset</answer>
+    <explanation lang="he">Image.asset('images/logo.png') טוען תמונה שמופיעה תחת assets ב-pubspec.yaml. Image.network טוען תמונה מכתובת URL.</explanation>
+  </question>
+  <question id="prog_flutter_038" level="1">
+    <prompt lang="he">לאילו פלטפורמות אפשר לבנות אפליקציית Flutter מאותו קוד?</prompt>
+    <answer correct="false">רק טלפוני Android</answer>
+    <answer correct="false">רק iOS ו-Android</answer>
+    <answer correct="false">רק דפדפני אינטרנט</answer>
+    <answer correct="true">מובייל, דפדפן ומחשב</answer>
+    <explanation lang="he">Flutter בונה ל-Android, ל-iOS, לדפדפן, ל-Windows, ל-macOS ול-Linux מקוד אחד, אם כי חלק מהתוספים תלויים בפלטפורמה.</explanation>
+  </question>
+  <question id="prog_flutter_039" level="1">
+    <prompt lang="he">איזו פקודה מורידה את החבילות שמופיעות ב-pubspec.yaml?</prompt>
+    <answer correct="false">flutter install</answer>
+    <answer correct="false">flutter download</answer>
+    <answer correct="true">flutter pub get</answer>
+    <answer correct="false">flutter fetch</answer>
+    <explanation lang="he">flutter pub get פותרת ומורידה את התלויות וכותבת את pubspec.lock. עורכי קוד מריצים אותה לרוב אחרי שינוי ב-pubspec.yaml.</explanation>
+  </question>
+  <question id="prog_flutter_040" level="1">
+    <prompt lang="he">איזה widget מציג עיגול מסתובב בזמן שמשהו נטען?</prompt>
+    <answer correct="false">RotatingLoadIndicator</answer>
+    <answer correct="false">SpinnerProgressIndicator</answer>
+    <answer correct="false">CircularLoadingAnimation</answer>
+    <answer correct="true">CircularProgressIndicator</answer>
+    <explanation lang="he">CircularProgressIndicator מסתובב בזמן המתנה. אם מעבירים לו value בין 0 ל-1, הוא מציג התקדמות.</explanation>
+  </question>
+  <question id="prog_flutter_041" level="2">
+    <prompt lang="he">final now = DateTime.now(); למה אי אפשר לכתוב כאן const במקום final?</prompt>
+    <answer correct="true">const דורש ערך שידוע בזמן קומפילציה</answer>
+    <answer correct="false">const מותר רק בתוך מחלקות</answer>
+    <answer correct="false">const מיועד רק למספרים ולטקסט</answer>
+    <answer correct="false">DateTime לא יכול להיות final</answer>
+    <explanation lang="he">const דורש ערך שידוע כבר בזמן קומפילציה. DateTime.now() ידוע רק בזמן ריצה, ולכן מתאים כאן רק final.</explanation>
+  </question>
+  <question id="prog_flutter_042" level="2">
+    <prompt lang="he">String? a; מה מדפיס print(a ?? 'none')?</prompt>
+    <answer correct="false">null</answer>
+    <answer correct="false">שגיאה</answer>
+    <answer correct="false">a</answer>
+    <answer correct="true">none</answer>
+    <explanation lang="he">?? מחזיר את הצד השמאלי אם הוא לא null, ואחרת את הצד הימני. a הוא null, ולכן מודפס none.</explanation>
+  </question>
+  <question id="prog_flutter_043" level="2">
+    <prompt lang="he">String? s; מה מדפיס print(s?.length)?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="true">null</answer>
+    <answer correct="false">חריגה בזמן ריצה</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">?. קורא לאיבר רק אם המקבל אינו null. אחרת כל הביטוי שווה ל-null, בלי חריגה.</explanation>
+  </question>
+  <question id="prog_flutter_044" level="2">
+    <prompt lang="he">void greet({required String name}). איזו קריאה תקינה?</prompt>
+    <answer correct="false">greet('Ann')</answer>
+    <answer correct="false">greet()</answer>
+    <answer correct="false">greet(name = 'Ann')</answer>
+    <answer correct="true">greet(name: 'Ann')</answer>
+    <explanation lang="he">פרמטרים בעלי שם מועברים בצורה name: value. המילה required מחייבת להעביר אותו, ולכן greet() לא מתקמפל.</explanation>
+  </question>
+  <question id="prog_flutter_045" level="2">
+    <prompt lang="he">מה עושה קריאה ל-setState בתוך אובייקט State?</prompt>
+    <answer correct="false">שומרת את המצב בדיסק</answer>
+    <answer correct="false">מפעילה מחדש את כל האפליקציה</answer>
+    <answer correct="false">מאפסת את כל השדות שלו</answer>
+    <answer correct="true">מסמנת אותו לבנייה מחדש</answer>
+    <explanation lang="he">setState מריצה את הפונקציה ומסמנת את ה-State כמלוכלך, כך ש-build ירוץ שוב בפריים הבא עם הערכים החדשים.</explanation>
+  </question>
+  <question id="prog_flutter_046" level="2">
+    <prompt lang="he">איפה StatefulWidget שומר את הנתונים שמשתנים?</prompt>
+    <answer correct="false">ב-widget עצמו</answer>
+    <answer correct="true">באובייקט ה-State שלו</answer>
+    <answer correct="false">ב-BuildContext שלו</answer>
+    <answer correct="false">ב-widget האב</answer>
+    <explanation lang="he">ה-widget עצמו אינו ניתן לשינוי. createState יוצרת אובייקט State ששומר את הנתונים ונשאר בין בנייה לבנייה.</explanation>
+  </question>
+  <question id="prog_flutter_047" level="2">
+    <prompt lang="he">בתוך Row, מה קורה כשעוטפים ילד ב-Expanded?</prompt>
+    <answer correct="true">הילד ממלא את הרוחב שנותר</answer>
+    <answer correct="false">אפשר לגלול את הילד</answer>
+    <answer correct="false">גודל הילד מוכפל</answer>
+    <answer correct="false">הילד מוסתר כשאין מקום</answer>
+    <explanation lang="he">Expanded גורם לילד לתפוס את המקום הפנוי שנשאר ב-Row אחרי שאר הילדים. כמה Expanded מתחלקים בו לפי flex.</explanation>
+  </question>
+  <question id="prog_flutter_048" level="2">
+    <prompt lang="he">ב-Column, באיזה ציר שולט mainAxisAlignment?</prompt>
+    <answer correct="false">בציר האופקי</answer>
+    <answer correct="false">בשני הצירים</answer>
+    <answer correct="true">בציר האנכי</answer>
+    <answer correct="false">בכיוון הטקסט</answer>
+    <explanation lang="he">הציר הראשי של Column הוא אנכי, ולכן mainAxisAlignment מסדר את הילדים למעלה ולמטה. crossAxisAlignment פועל לרוחב.</explanation>
+  </question>
+  <question id="prog_flutter_049" level="2">
+    <prompt lang="he">למה עדיף ListView.builder לרשימה של 10,000 פריטים?</prompt>
+    <answer correct="false">הוא ממיין את הפריטים</answer>
+    <answer correct="true">הוא בונה פריטים רק כשצריך אותם</answer>
+    <answer correct="false">הוא שומר כל פריט בזיכרון</answer>
+    <answer correct="false">הוא מייתר את הצורך במפתחות</answer>
+    <explanation lang="he">ListView.builder קורא ל-itemBuilder רק לפריטים שקרובים למסך, כך שרשימה ארוכה לא בונה 10,000 widgets בבת אחת.</explanation>
+  </question>
+  <question id="prog_flutter_050" level="2">
+    <prompt lang="he">במה hot restart שונה מ-hot reload?</prompt>
+    <answer correct="false">הוא שומר את המצב, בניגוד ל-reload</answer>
+    <answer correct="true">הוא מאפס את מצב האפליקציה</answer>
+    <answer correct="false">הוא עובד רק ב-iOS</answer>
+    <answer correct="false">הוא בונה מחדש את הקוד הנייטיבי</answer>
+    <explanation lang="he">Hot restart מריץ שוב את main() ובונה את האפליקציה מההתחלה, ולכן המצב נמחק. הוא עדיין מהיר יותר מבנייה מלאה.</explanation>
+  </question>
+  <question id="prog_flutter_051" level="2">
+    <prompt lang="he">מה מדפיס print([1, if (false) 2, 3])?</prompt>
+    <answer correct="true">[1, 3]</answer>
+    <answer correct="false">[1, 2, 3]</answer>
+    <answer correct="false">[1, null, 3]</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">collection if מוסיף איבר לרשימה רק כשהתנאי מתקיים. כאן התנאי false, ולכן 2 לא נכנס.</explanation>
+  </question>
+  <question id="prog_flutter_052" level="2">
+    <prompt lang="he">מה מדפיס print([for (var i in [1, 2]) i * 10])?</prompt>
+    <answer correct="false">[1, 2]</answer>
+    <answer correct="false">[10]</answer>
+    <answer correct="true">[10, 20]</answer>
+    <answer correct="false">[[10], [20]]</answer>
+    <explanation lang="he">collection for מוסיף איבר אחד בכל סיבוב של הלולאה בתוך הליטרל של הרשימה, ולכן מתקבל [10, 20].</explanation>
+  </question>
+  <question id="prog_flutter_053" level="2">
+    <prompt lang="he">var a = [1, 2]; מה הערך של [0, ...a, 3]?</prompt>
+    <answer correct="false">[0, [1, 2], 3]</answer>
+    <answer correct="false">[0, 3]</answer>
+    <answer correct="false">[0, 1, 2]</answer>
+    <answer correct="true">[0, 1, 2, 3]</answer>
+    <explanation lang="he">אופרטור ה-spread ... מכניס את כל האיברים של a במקומו. ...? עושה אותו דבר ומדלג על רשימה שהיא null.</explanation>
+  </question>
+  <question id="prog_flutter_054" level="2">
+    <prompt lang="he">int add(int a, [int b = 10]) =&gt; a + b; מה מחזירה הקריאה add(1)?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">11</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">סוגריים מרובעים הופכים את b לפרמטר מיקומי אופציונלי. כשלא מעבירים אותו, ערך ברירת המחדל 10 נכנס לשימוש.</explanation>
+  </question>
+  <question id="prog_flutter_055" level="2">
+    <prompt lang="he">var m = {'a': 1}; מה מדפיס print(m['b'])?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">חריגה בזמן ריצה</answer>
+    <answer correct="false">מחרוזת ריקה</answer>
+    <answer correct="true">null</answer>
+    <explanation lang="he">קריאה של מפתח שלא קיים ב-Map מחזירה null. לכן הטיפוס של m['b'] הוא int? ולא int.</explanation>
+  </question>
+  <question id="prog_flutter_056" level="2">
+    <prompt lang="he">enum Color { red, green, blue } מה הערך של Color.green.index?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">2</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">'green'</answer>
+    <explanation lang="he">ערכי enum ממוספרים מ-0 לפי סדר ההצהרה, ולכן green הוא 1. Color.green.name מחזיר 'green'.</explanation>
+  </question>
+  <question id="prog_flutter_057" level="2">
+    <prompt lang="he">מה המשמעות של קו תחתון בתחילת שם, כמו _secret, ב-Dart?</prompt>
+    <answer correct="false">השדה הוא קבוע</answer>
+    <answer correct="false">הוא פרטי רק למחלקה שלו</answer>
+    <answer correct="true">הוא פרטי לספרייה שלו</answer>
+    <answer correct="false">השדה יכול להיות null</answer>
+    <explanation lang="he">ב-Dart אין מילה private. קו תחתון בתחילת השם מסתיר אותו מחוץ לספרייה, בדרך כלל הקובץ, ולא רק מחוץ למחלקה.</explanation>
+  </question>
+  <question id="prog_flutter_058" level="2">
+    <prompt lang="he">String? name; print(name!.length); מה קורה כשהקוד רץ?</prompt>
+    <answer correct="true">נזרקת שגיאת null check</answer>
+    <answer correct="false">מודפס 0 בלי שגיאה</answer>
+    <answer correct="false">מודפס null בלי שגיאה</answer>
+    <answer correct="false">הקוד נכשל בקומפילציה</answer>
+    <explanation lang="he">! אומר לקומפיילר שהערך אינו null. אם הוא בכל זאת null, נזרקת השגיאה Null check operator used on a null value.</explanation>
+  </question>
+  <question id="prog_flutter_059" level="2">
+    <prompt lang="he">class Point { final int x; Point.origin() : x = 0; } איזו קריאה משתמשת בבנאי הזה?</prompt>
+    <answer correct="false">Point()</answer>
+    <answer correct="false">Point(origin)</answer>
+    <answer correct="true">Point.origin()</answer>
+    <answer correct="false">Point::origin</answer>
+    <explanation lang="he">Point.origin הוא בנאי בעל שם. למחלקה יכולים להיות כמה כאלה, וכל אחד נקרא בצורה ClassName.name(...), כמו DateTime.utc(...).</explanation>
+  </question>
+  <question id="prog_flutter_060" level="2">
+    <prompt lang="he">איזה widget קל יותר מ-Container כשצריך רק רוחב וגובה קבועים?</prompt>
+    <answer correct="false">Padding</answer>
+    <answer correct="false">Align</answer>
+    <answer correct="false">Spacer</answer>
+    <answer correct="true">SizedBox</answer>
+    <explanation lang="he">SizedBox רק קובע גודל ויש לו בנאי const. Container משלב כמה widgets, כמו ריפוד וקישוט.</explanation>
+  </question>
+  <question id="prog_flutter_061" level="2">
+    <prompt lang="he">איזו מתודה של ScaffoldMessenger מציגה הודעה קצרה בתחתית המסך?</prompt>
+    <answer correct="true">showSnackBar</answer>
+    <answer correct="false">showToast</answer>
+    <answer correct="false">showFooter</answer>
+    <answer correct="false">showNotice</answer>
+    <explanation lang="he">ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Saved'))) מציג הודעה קצרה שנעלמת לבד.</explanation>
+  </question>
+  <question id="prog_flutter_062" level="2">
+    <prompt lang="he">איזו פונקציה פותחת חלון דו-שיח של Material?</prompt>
+    <answer correct="true">showDialog</answer>
+    <answer correct="false">openPopup</answer>
+    <answer correct="false">Dialog.open</answer>
+    <answer correct="false">alert</answer>
+    <explanation lang="he">showDialog(context: context, builder: (_) =&gt; AlertDialog(...)) מציגה דו-שיח ומחזירה Future עם התוצאה שלו.</explanation>
+  </question>
+  <question id="prog_flutter_063" level="2">
+    <prompt lang="he">איך אובייקט State קורא שדה של ה-StatefulWidget שלו?</prompt>
+    <answer correct="false">this.parent.field</answer>
+    <answer correct="true">widget.field</answer>
+    <answer correct="false">context.field</answer>
+    <answer correct="false">state.field</answer>
+    <explanation lang="he">ל-State יש מאפיין widget שמצביע על ה-widget הנוכחי, ולכן widget.title קורא את הכותרת שהועברה אליו.</explanation>
+  </question>
+  <question id="prog_flutter_064" level="2">
+    <prompt lang="he">איזה widget מרחיק תוכן מהחריץ במסך ומסרגלי המערכת?</prompt>
+    <answer correct="false">SafeZone</answer>
+    <answer correct="true">SafeArea</answer>
+    <answer correct="false">ScreenInset</answer>
+    <answer correct="false">NotchPadding</answer>
+    <explanation lang="he">SafeArea מוסיף ריפוד לשורת המצב, לחריץ ולאזור המחוות, לפי השוליים שמגיעים מ-MediaQuery.</explanation>
+  </question>
+  <question id="prog_flutter_065" level="2">
+    <prompt lang="he">איזו קריאה נותנת את רוחב המסך בתוך build של widget?</prompt>
+    <answer correct="false">Screen.of(context).width</answer>
+    <answer correct="false">PlatformScreen.sizeOf(context).width</answer>
+    <answer correct="false">Window.of(context).size.width</answer>
+    <answer correct="true">MediaQuery.sizeOf(context).width</answer>
+    <explanation lang="he">MediaQuery.sizeOf(context) מחזיר את הגודל הלוגי של החלון או המסך, וה-widget נבנה מחדש כשהגודל משתנה.</explanation>
+  </question>
+  <question id="prog_flutter_066" level="2">
+    <prompt lang="he">איפה צריך להצהיר על תמונות כדי ש-Image.asset יוכל לטעון אותן?</prompt>
+    <answer correct="false">בקובץ AndroidManifest.xml</answer>
+    <answer correct="false">בקובץ main.dart</answer>
+    <answer correct="false">בקובץ Info.plist</answer>
+    <answer correct="true">בקובץ pubspec.yaml</answer>
+    <explanation lang="he">assets מופיעים בסעיף flutter: assets: בקובץ pubspec.yaml. כשמציינים תיקייה, הקבצים שבתוכה נכללים.</explanation>
+  </question>
+  <question id="prog_flutter_067" level="2">
+    <prompt lang="he">Text(s, maxLines: 1, overflow: X). איזה X מסיים טקסט ארוך בשלוש נקודות?</prompt>
+    <answer correct="false">TextOverflow.clip</answer>
+    <answer correct="false">TextOverflow.fade</answer>
+    <answer correct="true">TextOverflow.ellipsis</answer>
+    <answer correct="false">TextOverflow.visible</answer>
+    <explanation lang="he">TextOverflow.ellipsis מחליף את החלק שנחתך בשלוש נקודות. clip רק חותך, ו-fade מעמעם את הסוף.</explanation>
+  </question>
+  <question id="prog_flutter_068" level="2">
+    <prompt lang="he">איזה widget מעביר ילדים לשורה חדשה כשב-Row היה נגמר המקום?</prompt>
+    <answer correct="false">Column</answer>
+    <answer correct="true">Wrap</answer>
+    <answer correct="false">Expanded</answer>
+    <answer correct="false">Spacer</answer>
+    <explanation lang="he">Wrap מסדר ילדים בשורה ומתחיל שורה חדשה כשאין עוד מקום, כמו מילים בפסקה.</explanation>
+  </question>
+  <question id="prog_flutter_069" level="2">
+    <prompt lang="he">ל-TextFormField יש validator: (v) =&gt; .... מה הוא צריך להחזיר כשהערך תקין?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="true">null</answer>
+    <answer correct="false">מחרוזת ריקה</answer>
+    <answer correct="false">את הערך עצמו</answer>
+    <explanation lang="he">ה-validator מחזיר הודעת שגיאה להצגה, או null כשאין שגיאה. Form.validate() מריץ את כל ה-validators.</explanation>
+  </question>
+  <question id="prog_flutter_070" level="2">
+    <prompt lang="he">איפה צריך לשחרר TextEditingController שנוצר בתוך State?</prompt>
+    <answer correct="true">ב-dispose()</answer>
+    <answer correct="false">ב-build()</answer>
+    <answer correct="false">ב-initState()</answer>
+    <answer correct="false">ב-setState()</answer>
+    <explanation lang="he">controller מחזיק מאזינים ומשאבים. יוצרים אותו ב-initState או כשדה, וקוראים ל-controller.dispose() בתוך dispose().</explanation>
+  </question>
+  <question id="prog_flutter_071" level="2">
+    <prompt lang="he">Navigator.push מחזירה Future. מתי הוא מסתיים?</prompt>
+    <answer correct="false">מיד כשה-push מתחיל</answer>
+    <answer correct="false">כשהמסך החדש נבנה</answer>
+    <answer correct="true">כשה-route הזה נסגר ב-pop</answer>
+    <answer correct="false">אחרי שהפריים הראשון מצויר</answer>
+    <explanation lang="he">await Navigator.push(...) מחכה עד שה-route החדש נסגר, ומחזיר את הערך שהועבר ל-Navigator.pop.</explanation>
+  </question>
+  <question id="prog_flutter_072" level="2">
+    <prompt lang="he">איזה בנאי יוצר ערכת צבעים שלמה של Material 3 מצבע אחד?</prompt>
+    <answer correct="false">ColorScheme.light</answer>
+    <answer correct="false">ColorScheme.of</answer>
+    <answer correct="true">ColorScheme.fromSeed</answer>
+    <answer correct="false">ColorScheme.single</answer>
+    <explanation lang="he">ColorScheme.fromSeed(seedColor: Colors.teal) גוזר מצבע הזרע צבעי primary, surface ועוד שמתאימים זה לזה.</explanation>
+  </question>
+  <question id="prog_flutter_073" level="2">
+    <prompt lang="he">איזה widget מציג את אפקט הגל של Material כשלוחצים עליו?</prompt>
+    <answer correct="false">GestureDetector</answer>
+    <answer correct="false">Listener</answer>
+    <answer correct="true">InkWell</answer>
+    <answer correct="false">MouseRegion</answer>
+    <explanation lang="he">InkWell מצייר את הגל על ה-Material הקרוב שמעליו בעץ. GestureDetector מזהה הקשות, אבל לא מציג שום משוב.</explanation>
+  </question>
+  <question id="prog_flutter_074" level="2">
+    <prompt lang="he">ב-FutureBuilder, איזה מאפיין של snapshot אומר שהגיע ערך?</prompt>
+    <answer correct="true">hasData</answer>
+    <answer correct="false">isLoaded</answer>
+    <answer correct="false">isReady</answer>
+    <answer correct="false">hasValue</answer>
+    <explanation lang="he">snapshot.hasData הוא true כשיש ערך שאינו null. בזמן ההמתנה connectionState הוא ConnectionState.waiting.</explanation>
+  </question>
+  <question id="prog_flutter_075" level="2">
+    <prompt lang="he">איזו פקודה בונה Android App Bundle עבור Google Play?</prompt>
+    <answer correct="false">flutter build apk</answer>
+    <answer correct="false">flutter build ipa</answer>
+    <answer correct="false">flutter release aab</answer>
+    <answer correct="true">flutter build appbundle</answer>
+    <explanation lang="he">flutter build appbundle יוצרת קובץ aab עבור Play. flutter build apk יוצרת APK, ו-ipa מיועד ל-iOS.</explanation>
+  </question>
+  <question id="prog_flutter_076" level="2">
+    <prompt lang="he">איזה widget הופך את הילד שלו לשקוף חלקית?</prompt>
+    <answer correct="false">Visibility</answer>
+    <answer correct="true">Opacity</answer>
+    <answer correct="false">Offstage</answer>
+    <answer correct="false">ClipRect</answer>
+    <explanation lang="he">Opacity(opacity: 0.5, child: ...) מצייר את הילד בחצי שקיפות. Visibility ו-Offstage מסתירים אותו לגמרי.</explanation>
+  </question>
+  <question id="prog_flutter_077" level="2">
+    <prompt lang="he">באיזה מצב בנייה הפקודה flutter run רצה כברירת מחדל?</prompt>
+    <answer correct="false">Release</answer>
+    <answer correct="false">Profile</answer>
+    <answer correct="true">Debug</answer>
+    <answer correct="false">Test</answer>
+    <explanation lang="he">flutter run בונה במצב debug, עם hot reload ו-asserts. כדי לקבל את המצבים האחרים מוסיפים --profile או --release.</explanation>
+  </question>
+  <question id="prog_flutter_078" level="2">
+    <prompt lang="he">MaterialApp(theme: ..., darkTheme: ..., themeMode: X). איזה X עוקב אחרי הגדרת המכשיר?</prompt>
+    <answer correct="false">ThemeMode.auto</answer>
+    <answer correct="false">ThemeMode.os</answer>
+    <answer correct="false">ThemeMode.dark</answer>
+    <answer correct="true">ThemeMode.system</answer>
+    <explanation lang="he">ThemeMode.system משתמש ב-darkTheme כשהמכשיר במצב כהה, ובאחרים ב-theme. זה גם ערך ברירת המחדל.</explanation>
+  </question>
+  <question id="prog_flutter_079" level="2">
+    <prompt lang="he">בבדיקת יחידה של Dart, איזו חבילה מספקת את test(), group() ו-expect()?</prompt>
+    <answer correct="true">package:test</answer>
+    <answer correct="false">package:mockito</answer>
+    <answer correct="false">package:unit</answer>
+    <answer correct="false">package:assert</answer>
+    <explanation lang="he">package:test מגדירה את test, group ו-expect, ו-flutter_test מייצאת אותן מחדש. בדיקת יחידה בודקת לוגיקה בלי לבנות widgets.</explanation>
+  </question>
+  <question id="prog_flutter_080" level="2">
+    <prompt lang="he">איזה widget מאפשר לגלול ילד ארוך אחד, למשל Column?</prompt>
+    <answer correct="false">ScrollableColumnView</answer>
+    <answer correct="false">ScrollingContainer</answer>
+    <answer correct="false">OverflowScrollWidget</answer>
+    <answer correct="true">SingleChildScrollView</answer>
+    <explanation lang="he">SingleChildScrollView מאפשר לגלול ילד אחד שעשוי להיות גבוה מהמסך. לרשימות ארוכות ListView חסכוני יותר.</explanation>
+  </question>
+  <question id="prog_flutter_081" level="3">
+    <prompt lang="he">מה מיוחד בבנאי factory?</prompt>
+    <answer correct="false">הוא תמיד יוצר אובייקט חדש</answer>
+    <answer correct="true">הוא יכול להחזיר אובייקט שמור</answer>
+    <answer correct="false">הוא רץ רק בזמן קומפילציה</answer>
+    <answer correct="false">חובה להצהיר עליו כ-const</answer>
+    <explanation lang="he">בנאי factory יכול להחזיר מופע שמור או תת-טיפוס, למשל singleton. אין לו גישה ל-this.</explanation>
+  </question>
+  <question id="prog_flutter_082" level="3">
+    <prompt lang="he">class P { final int x; const P(this.x); } מה הערך של identical(const P(1), const P(1))?</prompt>
+    <answer correct="false">false</answer>
+    <answer correct="true">true</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">תלוי בפלטפורמה</answer>
+    <explanation lang="he">ביטויי const זהים עוברים קנוניזציה: Dart יוצרת מופע משותף אחד, ולכן שניהם מצביעים על אותו אובייקט.</explanation>
+  </question>
+  <question id="prog_flutter_083" level="3">
+    <prompt lang="he">ב-Point(this.x, this.y) : sum = x + y { ... }, מה החלק שאחרי הנקודתיים?</prompt>
+    <answer correct="false">קריאה ל-super</answer>
+    <answer correct="false">בנאי מפנה</answer>
+    <answer correct="false">רשימת ערכי ברירת מחדל</answer>
+    <answer correct="true">רשימת אתחול</answer>
+    <explanation lang="he">רשימת אתחול קובעת שדות לפני שגוף הבנאי רץ. זה המקום לחשב שדות final מתוך הפרמטרים.</explanation>
+  </question>
+  <question id="prog_flutter_084" level="3">
+    <prompt lang="he">איזו מילת מפתח מחילה mixin על מחלקה?</prompt>
+    <answer correct="false">extends</answer>
+    <answer correct="false">implements</answer>
+    <answer correct="true">with</answer>
+    <answer correct="false">mixin</answer>
+    <explanation lang="he">class C extends A with M מעתיקה את האיברים של M לתוך C. את ה-mixin עצמו מצהירים עם המילה mixin.</explanation>
+  </question>
+  <question id="prog_flutter_085" level="3">
+    <prompt lang="he">extension on String { bool get isBlank =&gt; trim().isEmpty; } מה הקוד הזה עושה?</prompt>
+    <answer correct="false">יוצר תת-מחלקה של String</answer>
+    <answer correct="false">משנה את String בכל האפליקציות</answer>
+    <answer correct="true">מוסיף isBlank לכל String</answer>
+    <answer correct="false">עוטף מחרוזות בטיפוס חדש</answer>
+    <explanation lang="he">extension methods מוסיפות איברים לטיפוס קיים בלי לרשת ממנו. ' '.isBlank מחזיר true בכל מקום שבו ה-extension מיובא.</explanation>
+  </question>
+  <question id="prog_flutter_086" level="3">
+    <prompt lang="he">var r = (1, 'a'); איך קוראים את 'a'?</prompt>
+    <answer correct="false">r[1]</answer>
+    <answer correct="false">r.second</answer>
+    <answer correct="true">r.$2</answer>
+    <answer correct="false">r.get(1)</answer>
+    <explanation lang="he">שדות מיקומיים של record נקראים $1, $2 וכן הלאה, החל מ-1. שדות בעלי שם נקראים לפי השם שלהם.</explanation>
+  </question>
+  <question id="prog_flutter_087" level="3">
+    <prompt lang="he">var (a, b) = (1, 2); (a, b) = (b, a); מה הערך של a עכשיו?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">תבנית record מציבה בשני המשתנים מתוך ה-record החדש (2, 1), כך שהערכים מתחלפים בלי משתנה עזר.</explanation>
+  </question>
+  <question id="prog_flutter_088" level="3">
+    <prompt lang="he">ב-Dart 3, מה קורה בסוף case שאינו ריק בפקודת switch?</prompt>
+    <answer correct="false">ממשיכים ל-case הבא</answer>
+    <answer correct="false">בלי break זו שגיאה</answer>
+    <answer correct="false">נזרקת חריגה בזמן ריצה</answer>
+    <answer correct="true">יוצאים מה-switch</answer>
+    <explanation lang="he">מאז Dart 3 case שאינו ריק מסיים את ה-switch לבד, ולכן break אינו חובה. case ריק עדיין חולק את הגוף של הבא.</explanation>
+  </question>
+  <question id="prog_flutter_089" level="3">
+    <prompt lang="he">אילו שלושה עצים Flutter מחזיקה בזמן שהאפליקציה רצה?</prompt>
+    <answer correct="false">DOM, CSSOM ו-layout</answer>
+    <answer correct="false">View, layer ו-shader</answer>
+    <answer correct="false">Model, view, controller</answer>
+    <answer correct="true">Widget, element ו-render</answer>
+    <explanation lang="he">widgets הם תיאורים זולים, elements שומרים את המקום בעץ ואת ה-State, ו-render objects מבצעים פריסה וציור.</explanation>
+  </question>
+  <question id="prog_flutter_090" level="3">
+    <prompt lang="he">מה זה בעצם BuildContext?</prompt>
+    <answer correct="false">עותק של ערכת הנושא</answer>
+    <answer correct="false">אובייקט האפליקציה הגלובלי</answer>
+    <answer correct="true">ה-Element של ה-widget</answer>
+    <answer correct="false">המסך הנוכחי</answer>
+    <explanation lang="he">BuildContext הוא ה-Element של ה-widget, כלומר המקום שלו בעץ. חיפושים כמו Theme.of(context) עולים בעץ משם.</explanation>
+  </question>
+  <question id="prog_flutter_091" level="3">
+    <prompt lang="he">למה כדאי להוסיף const לפני widgets כמו const Text('Hi') כשאפשר?</prompt>
+    <answer correct="false">אפשר לשנות את ה-widget אחר כך</answer>
+    <answer correct="true">Flutter יכולה לדלג על בנייתו מחדש</answer>
+    <answer correct="false">ה-widget נשמר במטמון בדיסק</answer>
+    <answer correct="false">hot reload צריך את זה כדי לעבוד</answer>
+    <explanation lang="he">widget שהוא const נוצר פעם אחת בזמן קומפילציה. כשהאב נבנה מחדש, Flutter רואה את אותו מופע ומדלגת על תת-העץ.</explanation>
+  </question>
+  <question id="prog_flutter_092" level="3">
+    <prompt lang="he">מתי נקראת initState?</prompt>
+    <answer correct="false">לפני כל build</answer>
+    <answer correct="true">פעם אחת, כשה-State נוצר</answer>
+    <answer correct="false">בכל פעם ש-setState רץ</answer>
+    <answer correct="false">כשהאפליקציה עוברת לרקע</answer>
+    <explanation lang="he">initState רצה פעם אחת אחרי שה-State נוצר ונכנס לעץ. זה המקום ליצור controllers ולהתחיל להאזין.</explanation>
+  </question>
+  <question id="prog_flutter_093" level="3">
+    <prompt lang="he">איזו מתודה של State רצה כשהאב נבנה מחדש עם widget חדש מאותו טיפוס?</prompt>
+    <answer correct="true">didUpdateWidget</answer>
+    <answer correct="false">initState</answer>
+    <answer correct="false">createState</answer>
+    <answer correct="false">reassemble</answer>
+    <explanation lang="he">didUpdateWidget(oldWidget) מאפשרת להשוות בין ההגדרות הישנות לחדשות, למשל להפעיל אנימציה מחדש כשערך משתנה.</explanation>
+  </question>
+  <question id="prog_flutter_094" level="3">
+    <prompt lang="he">מה פירוש השגיאה RenderFlex overflowed עם הפסים הצהובים והשחורים?</prompt>
+    <answer correct="false">תמונה לא נטענה או לא פוענחה</answer>
+    <answer correct="false">לאפליקציה נגמר הזיכרון במכשיר</answer>
+    <answer correct="false">נעשה שימוש ב-widget מחוץ ל-Scaffold</answer>
+    <answer correct="true">הילדים צריכים יותר מקום ממה שיש</answer>
+    <explanation lang="he">Row או Column קיבלו ילדים גדולים מהאילוצים שלהם. פותרים עם Expanded או Flexible, גלישה לשורה חדשה או גלילה.</explanation>
+  </question>
+  <question id="prog_flutter_095" level="3">
+    <prompt lang="he">מה ההבדל בין Expanded ל-Flexible בתוך Row?</prompt>
+    <answer correct="false">Flexible עובד רק בתוך Column</answer>
+    <answer correct="false">Expanded מאפשר לילד להיגלל</answer>
+    <answer correct="true">Expanded מכריח את הילד למלא</answer>
+    <answer correct="false">אלה בדיוק אותו widget</answer>
+    <explanation lang="he">Expanded הוא Flexible עם fit: FlexFit.tight, ולכן הילד חייב למלא את החלק שלו. ברירת המחדל של Flexible מרשה לו להיות קטן יותר.</explanation>
+  </question>
+  <question id="prog_flutter_096" level="3">
+    <prompt lang="he">ב-Row יש Expanded(flex: 2, ...) ו-Expanded(flex: 1, ...). איך מתחלק הרוחב?</prompt>
+    <answer correct="true">שני שלישים ושליש</answer>
+    <answer correct="false">חצי וחצי</answer>
+    <answer correct="false">2 ו-1 פיקסלים</answer>
+    <answer correct="false">שליש ושני שלישים</answer>
+    <explanation lang="he">המקום הפנוי מתחלק לפי היחס בין ערכי flex: הילד הראשון מקבל 2 מתוך 3 חלקים, והשני חלק אחד.</explanation>
+  </question>
+  <question id="prog_flutter_097" level="3">
+    <prompt lang="he">בתוך Stack, איך ממקמים ילד 10 פיקסלים מהפינה הימנית העליונה?</prompt>
+    <answer correct="false">Padding(top: 10, right: 10)</answer>
+    <answer correct="false">Align(top: 10, right: 10)</answer>
+    <answer correct="false">Corner(top: 10, right: 10)</answer>
+    <answer correct="true">Positioned(top: 10, right: 10)</answer>
+    <explanation lang="he">Positioned חייב להיות ילד ישיר של Stack. top ו-right קובעים את המרחק מהקצוות האלה של ה-Stack.</explanation>
+  </question>
+  <question id="prog_flutter_098" level="3">
+    <prompt lang="he">מה LayoutBuilder נותן לפונקציית ה-builder שלו ש-MediaQuery לא נותן?</prompt>
+    <answer correct="true">האילוצים שהאב נותן</answer>
+    <answer correct="false">יחס הפיקסלים של המכשיר</answer>
+    <answer correct="false">צבעי ערכת הנושא הנוכחית</answer>
+    <answer correct="false">קנה המידה של הטקסט במערכת</answer>
+    <explanation lang="he">LayoutBuilder מעביר את ה-BoxConstraints מהאב, כך ש-widget יכול להתאים את עצמו למקום שלו ולא רק לגודל המסך.</explanation>
+  </question>
+  <question id="prog_flutter_099" level="3">
+    <prompt lang="he">איזה widget מנפיש את עצמו לבד כשמאפיין שלו, כמו width, משתנה?</prompt>
+    <answer correct="false">AnimationController</answer>
+    <answer correct="false">Tween</answer>
+    <answer correct="true">AnimatedContainer</answer>
+    <answer correct="false">Hero</answer>
+    <explanation lang="he">AnimatedContainer הוא אנימציה מרומזת: נותנים לו width או צבע חדשים ו-duration, והוא מנפיש את השינוי.</explanation>
+  </question>
+  <question id="prog_flutter_100" level="3">
+    <prompt lang="he">ב-Provider, איזו קריאה מתאימה בתוך onPressed לקריאת ערך בלי להאזין לשינויים?</prompt>
+    <answer correct="false">context.watch&lt;T&gt;()</answer>
+    <answer correct="true">context.read&lt;T&gt;()</answer>
+    <answer correct="false">context.listen&lt;T&gt;()</answer>
+    <answer correct="false">Provider.watch&lt;T&gt;()</answer>
+    <explanation lang="he">context.read מביא את הערך פעם אחת ולא גורם לבנייה מחדש. context.watch מתאים ל-build, שבו שינוי צריך לבנות מחדש.</explanation>
+  </question>
+  <question id="prog_flutter_101" level="3">
+    <prompt lang="he">במחלקה כתוב late final int v = compute(); מתי compute() רצה?</prompt>
+    <answer correct="false">כשהאובייקט נוצר</answer>
+    <answer correct="false">בזמן קומפילציה</answer>
+    <answer correct="false">בכל פעם שקוראים את v</answer>
+    <answer correct="true">בפעם הראשונה שקוראים את v</answer>
+    <explanation lang="he">שדה late עם ערך התחלתי הוא עצל: הביטוי רץ בגישה הראשונה, והתוצאה נשמרת לקריאות הבאות.</explanation>
+  </question>
+  <question id="prog_flutter_102" level="3">
+    <prompt lang="he">מה מחזירה פונקציה שמסומנת async*?</prompt>
+    <answer correct="true">Stream</answer>
+    <answer correct="false">Future</answer>
+    <answer correct="false">Iterable</answer>
+    <answer correct="false">List</answer>
+    <explanation lang="he">async* יוצרת Stream, וכל yield שולח ערך אחד למאזינים. sync* עם yield יוצרת במקום זה Iterable עצל.</explanation>
+  </question>
+  <question id="prog_flutter_103" level="3">
+    <prompt lang="he">Future.wait([a, b]): a מחזיר 1 ומסתיים אחרון, b מחזיר 2. מה התוצאה?</prompt>
+    <answer correct="false">[2, 1]</answer>
+    <answer correct="true">[1, 2]</answer>
+    <answer correct="false">[2]</answer>
+    <answer correct="false">[1]</answer>
+    <explanation lang="he">Future.wait שומר על סדר ה-futures שקיבל ולא על סדר הסיום שלהם, ולכן התוצאה היא [1, 2].</explanation>
+  </question>
+  <question id="prog_flutter_104" level="3">
+    <prompt lang="he">מה מחלקה sealed מוסיפה ל-switch על תת-הטיפוסים שלה?</prompt>
+    <answer correct="false">התאמה מהירה יותר בזמן ריצה</answer>
+    <answer correct="false">case ברירת מחדל שנוסף אוטומטית</answer>
+    <answer correct="true">בדיקה שכל המקרים מטופלים</answer>
+    <answer correct="false">טיפול אוטומטי בערכי null</answer>
+    <explanation lang="he">כל תת-הטיפוסים של מחלקה sealed ידועים בספרייה שלה, ולכן הקומפיילר מתריע על switch שמחמיץ אחד מהם.</explanation>
+  </question>
+  <question id="prog_flutter_105" level="3">
+    <prompt lang="he">enum Planet { earth(9.8), mars(3.7); const Planet(this.g); final double g; } מהו Planet.mars.g?</prompt>
+    <answer correct="false">9.8</answer>
+    <answer correct="true">3.7</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">ל-enum משופר יכולים להיות שדות, בנאי const ומתודות. כל ערך מעביר ארגומנטים משלו, ולכן mars.g הוא 3.7.</explanation>
+  </question>
+  <question id="prog_flutter_106" level="3">
+    <prompt lang="he">מה ההבדל בין Future ל-Stream?</prompt>
+    <answer correct="false">Stream יכול להכיל רק מספרים</answer>
+    <answer correct="false">Future רץ ב-thread אחר</answer>
+    <answer correct="false">Future מוסר הרבה ערכים</answer>
+    <answer correct="true">Stream יכול למסור הרבה ערכים</answer>
+    <explanation lang="he">Future מסתיים פעם אחת עם ערך או שגיאה. Stream מוסר רצף של אירועים לאורך זמן, ואותו קוראים עם listen או await for.</explanation>
+  </question>
+  <question id="prog_flutter_107" level="3">
+    <prompt lang="he">למה ListView שנמצא ישירות בתוך Column נכשל בשגיאה על גובה לא מוגבל?</prompt>
+    <answer correct="true">Column לא נותן לו מגבלת גובה</answer>
+    <answer correct="false">ListView צריך Scaffold כאב</answer>
+    <answer correct="false">Column לא יכול להכיל widgets נגללים</answer>
+    <answer correct="false">ListView צריך itemCount קבוע</answer>
+    <explanation lang="he">Column נותן לילדים גובה לא מוגבל, ורשימה נגללת לא יכולה לקבוע כך את הגודל שלה. עוטפים ב-Expanded או נותנים גובה.</explanation>
+  </question>
+  <question id="prog_flutter_108" level="3">
+    <prompt lang="he">איזו קריאה בבדיקת widget בונה widget כדי שאפשר יהיה לבדוק אותו?</prompt>
+    <answer correct="true">tester.pumpWidget</answer>
+    <answer correct="false">tester.renderWidget</answer>
+    <answer correct="false">tester.mountWidget</answer>
+    <answer correct="false">tester.createWidget</answer>
+    <explanation lang="he">testWidgets נותן WidgetTester. await tester.pumpWidget(MyApp()) בונה את ה-widget, ואז finders כמו find.text בודקים אותו.</explanation>
+  </question>
+  <question id="prog_flutter_109" level="3">
+    <prompt lang="he">בבדיקת widget, מה בודק expect(find.text('Hi'), findsOneWidget)?</prompt>
+    <answer correct="false">ש-Hi הודפס לקונסול</answer>
+    <answer correct="false">ש-Hi מופיע בכותרת האפליקציה</answer>
+    <answer correct="true">שבדיוק widget אחד מציג Hi</answer>
+    <answer correct="false">ש-Hi מופיע לפחות פעם אחת</answer>
+    <explanation lang="he">find.text מוצא widgets שמציגים את הטקסט, ו-findsOneWidget עובר רק כשיש התאמה אחת בדיוק. findsNothing בודק את ההפך.</explanation>
+  </question>
+  <question id="prog_flutter_110" level="3">
+    <prompt lang="he">אחרי tester.tap(find.byIcon(Icons.add)), מה צריך לקרוא כדי שהממשק יציג את השינוי?</prompt>
+    <answer correct="false">tester.refresh()</answer>
+    <answer correct="false">tester.update()</answer>
+    <answer correct="false">tester.redraw()</answer>
+    <answer correct="true">tester.pump()</answer>
+    <explanation lang="he">בבדיקות לא מצוירים פריימים מעצמם. await tester.pump() מריץ פריים, ואז אפשר לבדוק את ה-widgets שנבנו מחדש.</explanation>
+  </question>
+  <question id="prog_flutter_111" level="3">
+    <prompt lang="he">איזו מתודה של State רצה מיד אחרי initState ושוב כש-InheritedWidget שהיא תלויה בו משתנה?</prompt>
+    <answer correct="false">didUpdateWidget</answer>
+    <answer correct="true">didChangeDependencies</answer>
+    <answer correct="false">reassemble</answer>
+    <answer correct="false">deactivate</answer>
+    <explanation lang="he">didChangeDependencies היא המקום הבטוח לחיפושים כמו Theme.of(context), שאסור להריץ בתוך initState עצמה.</explanation>
+  </question>
+  <question id="prog_flutter_112" level="3">
+    <prompt lang="he">מה צריך להעביר לפרמטר vsync של AnimationController?</prompt>
+    <answer correct="false">BuildContext</answer>
+    <answer correct="false">Scheduler</answer>
+    <answer correct="false">Clock</answer>
+    <answer correct="true">TickerProvider</answer>
+    <explanation lang="he">vsync מקבל TickerProvider, בדרך כלל ה-State עם SingleTickerProviderStateMixin. ה-Ticker מתקתק פעם אחת בכל פריים.</explanation>
+  </question>
+  <question id="prog_flutter_113" level="3">
+    <prompt lang="he">איזה widget גורם לתמונה לעוף ממסך רשימה למסך פרטים?</prompt>
+    <answer correct="false">AnimatedSwitcher</answer>
+    <answer correct="false">PageView</answer>
+    <answer correct="true">Hero</answer>
+    <answer correct="false">FadeTransition</answer>
+    <explanation lang="he">עוטפים את התמונה ב-Hero עם אותו tag בשני ה-routes. בזמן הניווט Flutter מנפישה אותה ממקום למקום.</explanation>
+  </question>
+  <question id="prog_flutter_114" level="3">
+    <prompt lang="he">ב-go_router, מה ההבדל בין context.go('/a') ל-context.push('/a')?</prompt>
+    <answer correct="false">go תמיד מניח דף חדש למעלה</answer>
+    <answer correct="false">אלה שני שמות לאותה קריאה</answer>
+    <answer correct="true">push משאיר את הדף הנוכחי מתחת</answer>
+    <answer correct="false">push עובד רק באפליקציות אינטרנט</answer>
+    <explanation lang="he">context.go בונה את המחסנית של הכתובת לפי עץ ה-routes. context.push מניח דף חדש למעלה, כך שחזרה מגיעה לכאן.</explanation>
+  </question>
+  <question id="prog_flutter_115" level="3">
+    <prompt lang="he">מה מחזירה הקריאה jsonDecode('{"a": 1}')?</prompt>
+    <answer correct="false">מופע של JsonObject</answer>
+    <answer correct="true">Map&lt;String, dynamic&gt;</answer>
+    <answer correct="false">Map&lt;String, String&gt;</answer>
+    <answer correct="false">רשימה של זוגות מפתח וערך</answer>
+    <explanation lang="he">jsonDecode מ-dart:convert הופכת אובייקט JSON ל-Map&lt;String, dynamic&gt;. מודלים מעתיקים אותה בדרך כלל ב-factory בשם fromJson.</explanation>
+  </question>
+  <question id="prog_flutter_116" level="3">
+    <prompt lang="he">איזה widget נבנה מחדש בכל פעם ש-Stream שולח ערך חדש?</prompt>
+    <answer correct="true">StreamBuilder</answer>
+    <answer correct="false">FutureBuilder</answer>
+    <answer correct="false">ValueListenableBuilder</answer>
+    <answer correct="false">LayoutBuilder</answer>
+    <explanation lang="he">StreamBuilder מאזין ל-stream וקורא ל-builder עם ה-AsyncSnapshot העדכני, כך שהממשק עוקב אחרי ה-stream.</explanation>
+  </question>
+  <question id="prog_flutter_117" level="3">
+    <prompt lang="he">למה לא כדאי ליצור את ה-future של FutureBuilder בתוך build?</prompt>
+    <answer correct="false">אי אפשר ליצור Future בתוך build</answer>
+    <answer correct="false">build לא יכולה להחזיר Future</answer>
+    <answer correct="false">התוצאה אף פעם לא מוצגת</answer>
+    <answer correct="true">כל בנייה מחדש מתחילה אותו שוב</answer>
+    <explanation lang="he">build יכולה לרוץ פעמים רבות. יוצרים את ה-Future פעם אחת, למשל ב-initState, ומעבירים את אותו Future ל-FutureBuilder.</explanation>
+  </question>
+  <question id="prog_flutter_118" level="3">
+    <prompt lang="he">איזו חבילה מספקת את הקריאה http.get(Uri.parse(url))?</prompt>
+    <answer correct="false">dio</answer>
+    <answer correct="false">retrofit</answer>
+    <answer correct="true">http</answer>
+    <answer correct="false">fetch</answer>
+    <explanation lang="he">החבילה http מציעה קריאות פשוטות כמו http.get. לתגובה יש statusCode ו-body, וה-body הוא לרוב JSON.</explanation>
+  </question>
+  <question id="prog_flutter_119" level="3">
+    <prompt lang="he">איזו מחלקה שולחת קריאה מ-Dart לקוד Kotlin או Swift ומחכה לתשובה?</prompt>
+    <answer correct="false">EventChannel</answer>
+    <answer correct="false">SendPort</answer>
+    <answer correct="true">MethodChannel</answer>
+    <answer correct="false">NativePort</answer>
+    <explanation lang="he">MethodChannel.invokeMethod שולחת קריאה בעלת שם לפלטפורמה המארחת ומחזירה Future עם התשובה מהקוד הנייטיבי.</explanation>
+  </question>
+  <question id="prog_flutter_120" level="3">
+    <prompt lang="he">מה InheritedWidget מאפשר לצאצאים שלו לעשות?</prompt>
+    <answer correct="false">לרשת את ה-build של האב</answer>
+    <answer correct="false">להריץ קוד ב-thread נפרד</answer>
+    <answer correct="true">לקרוא נתונים משותפים מאב קדמון</answer>
+    <answer correct="false">לדלג על שלב הפריסה</answer>
+    <explanation lang="he">InheritedWidget משתף נתונים במורד העץ. widgets שקוראים אותו עם dependOnInheritedWidgetOfExactType נבנים מחדש כשהוא משתנה.</explanation>
+  </question>
+  <question id="prog_flutter_121" level="4">
+    <prompt lang="he">מה המשמעות של המילה sound ב-sound null safety של Dart?</prompt>
+    <answer correct="false">בדיקות null הן רק אזהרות</answer>
+    <answer correct="false">הקומפיילר מוסיף ! בכל מקום</answer>
+    <answer correct="false">טיפוסים nullable אסורים</answer>
+    <answer correct="true">ערך מטיפוס לא nullable אינו null</answer>
+    <explanation lang="he">sound פירושו שההבטחה נשמרת גם בזמן ריצה: ערך מטיפוס String לא יכול להיות null, והקומפיילר יכול לסמוך על כך.</explanation>
+  </question>
+  <question id="prog_flutter_122" level="4">
+    <prompt lang="he">class H { String? name; } למה if (name != null) print(name.length) בתוך H לא מתקמפל?</prompt>
+    <answer correct="false">חסרה ל-name המילה late</answer>
+    <answer correct="true">שדות ציבוריים לא עוברים קידום טיפוס</answer>
+    <answer correct="false">אי אפשר להשוות ל-null עם !=</answer>
+    <answer correct="false">length לא מוגדר ב-String</answer>
+    <explanation lang="he">שדה ציבורי יכול להידרס על ידי getter שמחזיר ערך אחר בכל קריאה, ולכן הבדיקה לא מקדמת אותו ל-String.</explanation>
+  </question>
+  <question id="prog_flutter_123" level="4">
+    <prompt lang="he">מה נכון לגבי isolates ב-Dart?</prompt>
+    <answer correct="false">הם חולקים את כל המשתנים הגלובליים</answer>
+    <answer correct="false">הם threads של מערכת ההפעלה עם נעילות</answer>
+    <answer correct="false">הם קיימים רק ב-Flutter לדפדפן</answer>
+    <answer correct="true">לכל אחד מהם זיכרון משלו</answer>
+    <explanation lang="he">לכל isolate יש heap ולולאת אירועים משלו, ולכן אין צורך בנעילות. isolates מתקשרים בשליחת הודעות דרך ports.</explanation>
+  </question>
+  <question id="prog_flutter_124" level="4">
+    <prompt lang="he">איזו קריאה מריצה פונקציה ב-isolate חדש ומחזירה את התוצאה שלה כ-Future?</prompt>
+    <answer correct="false">Future.microtask(fn)</answer>
+    <answer correct="false">Timer.run(fn)</answer>
+    <answer correct="true">Isolate.run(fn)</answer>
+    <answer correct="false">scheduleMicrotask(fn)</answer>
+    <explanation lang="he">Isolate.run(fn) יוצר isolate, מריץ בו את fn ומחזיר את התוצאה. הפונקציה compute() של Flutter עושה את אותה עבודה.</explanation>
+  </question>
+  <question id="prog_flutter_125" level="4">
+    <prompt lang="he">מה מדפיס print(-7 % 3) ב-Dart?</prompt>
+    <answer correct="false">מינוס 1</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">מינוס 2</answer>
+    <explanation lang="he">ב-Dart האופרטור % מחזיר תוצאה לא שלילית כשהמחלק חיובי, ולכן מתקבל 2. המתודה remainder מחזירה מינוס 1.</explanation>
+  </question>
+  <question id="prog_flutter_126" level="4">
+    <prompt lang="he">f() async { print('A'); await null; print('B'); } ואז f(); print('C'); מה מודפס?</prompt>
+    <answer correct="false">A B C</answer>
+    <answer correct="true">A C B</answer>
+    <answer correct="false">C A B</answer>
+    <answer correct="false">C B A</answer>
+    <explanation lang="he">פונקציית async רצה באופן סינכרוני עד ה-await הראשון. שם היא נעצרת, main מדפיסה C, ו-B רץ מאוחר יותר.</explanation>
+  </question>
+  <question id="prog_flutter_127" level="4">
+    <prompt lang="he">var it = [1, 2, 3].map((x) { print(x); return x; }); print('done'); מה מודפס?</prompt>
+    <answer correct="false">1 2 3 ואז done</answer>
+    <answer correct="false">done ואז 1 2 3</answer>
+    <answer correct="true">רק done</answer>
+    <answer correct="false">1 ואז done</answer>
+    <explanation lang="he">map עצלה: היא מחזירה Iterable שקורא לפונקציה רק כשעוברים עליו. אף אחד לא עובר עליו, ולכן מודפס רק done.</explanation>
+  </question>
+  <question id="prog_flutter_128" level="4">
+    <prompt lang="he">ל-stream של StreamController רגיל (לא broadcast) קוראים listen() בפעם השנייה. מה קורה?</prompt>
+    <answer correct="true">נזרק StateError</answer>
+    <answer correct="false">שני המאזינים מקבלים אירועים</answer>
+    <answer correct="false">המאזין הראשון מפסיק</answer>
+    <answer correct="false">הקריאה השנייה נבלעת בשקט</answer>
+    <explanation lang="he">stream של מנוי יחיד מרשה מאזין אחד. לכמה מאזינים משתמשים ב-StreamController.broadcast() או ב-asBroadcastStream.</explanation>
+  </question>
+  <question id="prog_flutter_129" level="4">
+    <prompt lang="he">מתי הגוף של פונקציית async* מתחיל לרוץ?</prompt>
+    <answer correct="false">מיד, כשקוראים לה</answer>
+    <answer correct="false">אחרי שהפריים הנוכחי מצויר</answer>
+    <answer correct="false">כשלולאת האירועים מתפנה</answer>
+    <answer correct="true">כשמישהו מאזין ל-stream</answer>
+    <explanation lang="he">הגוף של async* עצל: הקריאה לפונקציה רק יוצרת את ה-Stream, והקוד רץ כשמאזין נרשם אליו.</explanation>
+  </question>
+  <question id="prog_flutter_130" level="4">
+    <prompt lang="he">מה עושה if (json case {'name': String n})?</prompt>
+    <answer correct="false">מעתיק את json למפה חדשה</answer>
+    <answer correct="false">זורק חריגה אם name חסר</answer>
+    <answer correct="true">מציב ב-n אם name הוא String</answer>
+    <answer correct="false">ממיר את name ל-String או נכשל</answer>
+    <explanation lang="he">if-case בודק תבנית: אם json הוא מפה שבמפתח 'name' שלה יש String, הערך מוצב ב-n והבלוק רץ.</explanation>
+  </question>
+  <question id="prog_flutter_131" level="4">
+    <prompt lang="he">switch (x) { case int n when n &gt; 3: ... } איך נקרא החלק של when?</prompt>
+    <answer correct="true">תנאי guard</answer>
+    <answer correct="false">המרת טיפוס</answer>
+    <answer correct="false">case ברירת מחדל</answer>
+    <answer correct="false">מסנן where</answer>
+    <explanation lang="he">when מוסיף guard: ה-case מתאים רק אם התבנית מתאימה וגם התנאי true. אחרת נבדק ה-case הבא.</explanation>
+  </question>
+  <question id="prog_flutter_132" level="4">
+    <prompt lang="he">בספרייה A יש interface class Engine {}. מה קוד בספרייה B רשאי לעשות איתה?</prompt>
+    <answer correct="false">לרשת ממנה, אבל לא לממש אותה</answer>
+    <answer correct="true">לממש אותה, אבל לא לרשת ממנה</answer>
+    <answer correct="false">לא לרשת ממנה וגם לא לממש אותה</answer>
+    <answer correct="false">רק להשתמש בה כ-mixin עם with</answer>
+    <explanation lang="he">interface מרשה לממש את המחלקה במקום אחר אבל לא לרשת ממנה. final הייתה אוסרת את שניהם מחוץ לספרייה.</explanation>
+  </question>
+  <question id="prog_flutter_133" level="4">
+    <prompt lang="he">Object o = &lt;int&gt;[]; מה מדפיס print(o is List&lt;String&gt;)?</prompt>
+    <answer correct="true">false</answer>
+    <answer correct="false">true</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">שגיאה בזמן ריצה</answer>
+    <explanation lang="he">ב-Dart הגנריות נשמרות בזמן ריצה: List&lt;int&gt; יודעת מה ארגומנט הטיפוס שלה, ולכן הבדיקה מול List&lt;String&gt; היא false.</explanation>
+  </question>
+  <question id="prog_flutter_134" level="4">
+    <prompt lang="he">List&lt;num&gt; nums = &lt;int&gt;[1]; nums.add(2.5); מה קורה?</prompt>
+    <answer correct="false">2.5 נוסף לרשימה</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">2.5 מעוגל ל-2</answer>
+    <answer correct="true">TypeError בזמן ריצה</answer>
+    <explanation lang="he">טיפוסים גנריים ב-Dart הם covariant, ולכן ההצבה מתקמפלת. אבל הרשימה האמיתית מכילה רק int, ו-add נכשל בזמן ריצה.</explanation>
+  </question>
+  <question id="prog_flutter_135" level="4">
+    <prompt lang="he">מתי Flutter שומרת Element ואת ה-State שלו במקום ליצור חדשים?</prompt>
+    <answer correct="false">כשה-widget החדש הוא const</answer>
+    <answer correct="false">כש-build מסתיימת מהר מאוד</answer>
+    <answer correct="true">כש-runtimeType וה-key זהים</answer>
+    <answer correct="false">כשה-widget האב הוא stateless</answer>
+    <explanation lang="he">Widget.canUpdate משווה runtimeType ו-key. אם שניהם זהים, ה-element מתעדכן עם ה-widget החדש ושומר את ה-State.</explanation>
+  </question>
+  <question id="prog_flutter_136" level="4">
+    <prompt lang="he">פריטים stateful ברשימה משנים סדר, והם בלי keys. מה עלול להשתבש?</prompt>
+    <answer correct="true">ה-State נשאר במקומות הישנים</answer>
+    <answer correct="false">אי אפשר יותר לגלול ברשימה</answer>
+    <answer correct="false">כל פריט נבנה פעמיים</answer>
+    <answer correct="false">האפליקציה לא מתקמפלת</answer>
+    <explanation lang="he">בלי keys ה-elements מותאמים לפי מיקום, ולכן כל State נשאר במקום שלו. ValueKey(item.id) מעביר את ה-State עם הפריט.</explanation>
+  </question>
+  <question id="prog_flutter_137" level="4">
+    <prompt lang="he">למה UniqueKey() שנוצר בתוך build הוא בדרך כלל באג?</prompt>
+    <answer correct="false">הוא איטי בהרבה מ-ValueKey</answer>
+    <answer correct="false">הוא עובד רק בתוך ListView</answer>
+    <answer correct="false">אסור ליצור מפתחות בתוך build</answer>
+    <answer correct="true">ה-State מתאפס בכל בנייה</answer>
+    <explanation lang="he">UniqueKey חדש לעולם אינו שווה לקודם, ולכן Flutter זורקת את ה-element ואת ה-State שלו בכל בנייה מחדש.</explanation>
+  </question>
+  <question id="prog_flutter_138" level="4">
+    <prompt lang="he">איזה מהבאים הוא שימוש תקין ב-GlobalKey?</prompt>
+    <answer correct="false">מיון פריטים ב-ListView</answer>
+    <answer correct="true">קריאה ל-validate() של FormState</answer>
+    <answer correct="false">שמירת תמונות במטמון בין מסכים</answer>
+    <answer correct="false">שיתוף מפתח אחד בין שני widgets</answer>
+    <explanation lang="he">GlobalKey&lt;FormState&gt; נותן גישה ל-State של ה-Form, למשל key.currentState!.validate(). כל GlobalKey חייב להיות ייחודי.</explanation>
+  </question>
+  <question id="prog_flutter_139" level="4">
+    <prompt lang="he">מעבירים Container(width: 100, height: 100) ישירות ל-runApp. מה הגודל שלו?</prompt>
+    <answer correct="false">100 על 100</answer>
+    <answer correct="false">קטן כמו הילד שלו</answer>
+    <answer correct="false">גודל אפס</answer>
+    <answer correct="true">הוא ממלא את המסך</answer>
+    <explanation lang="he">השורש מקבל אילוצים הדוקים בגודל המסך, ולכן ה-Container חייב למלא אותו. עטיפה ב-Center נותנת 100 על 100.</explanation>
+  </question>
+  <question id="prog_flutter_140" level="4">
+    <prompt lang="he">איזה סוג אילוצים Center מעביר לילד שלו?</prompt>
+    <answer correct="false">הדוקים, בדיוק בגודל שלו</answer>
+    <answer correct="true">רפויים: מאפס ועד הגודל שלו</answer>
+    <answer correct="false">בלתי מוגבלים</answer>
+    <answer correct="false">רוחב וגובה של אפס בדיוק</answer>
+    <explanation lang="he">Center מרפה את האילוצים, כך שהילד בוחר כל גודל עד הגודל של Center, ו-Center ממקם אותו באמצע.</explanation>
+  </question>
+  <question id="prog_flutter_141" level="4">
+    <prompt lang="he">בשלב הפריסה של Flutter, מי קובע את המיקום של widget?</prompt>
+    <answer correct="false">ה-widget עצמו</answer>
+    <answer correct="false">המסך</answer>
+    <answer correct="true">האב שלו</answer>
+    <answer correct="false">ה-raster thread</answer>
+    <explanation lang="he">אילוצים יורדים, גדלים עולים, והאב קובע את המיקום. הילד בוחר את הגודל שלו, אבל לא יודע איפה הוא נמצא.</explanation>
+  </question>
+  <question id="prog_flutter_142" level="4">
+    <prompt lang="he">למה itemExtent או prototypeItem של ListView עוזרים ברשימות ארוכות?</prompt>
+    <answer correct="false">הם שומרים תמונות של פריטים</answer>
+    <answer correct="false">הם מאפשרים אנימציה לפריטים</answer>
+    <answer correct="true">הגדלים ידועים בלי פריסה</answer>
+    <answer correct="false">הם מאפשרים לסדר את הרשימה מחדש</answer>
+    <explanation lang="he">כשהגובה קבוע, הרשימה מחשבת מיקומי גלילה וקופצת רחוק בלי לבצע פריסה לכל ילד כדי למדוד אותו.</explanation>
+  </question>
+  <question id="prog_flutter_143" level="4">
+    <prompt lang="he">למה shrinkWrap: true ב-ListView ארוך יקר?</prompt>
+    <answer correct="false">הוא מכבה את הגלילה</answer>
+    <answer correct="true">הוא פורס את כל הילדים</answer>
+    <answer correct="false">הוא מעתיק את רשימת הפריטים</answer>
+    <answer correct="false">הוא מכריח בנייה בכל פריים</answer>
+    <explanation lang="he">shrinkWrap מתאים את גודל הרשימה לתוכן, ולכן היא חייבת לבנות ולפרוס כל ילד ולא רק את הגלויים.</explanation>
+  </question>
+  <question id="prog_flutter_144" level="4">
+    <prompt lang="he">מה עושה RepaintBoundary?</prompt>
+    <answer correct="false">חותך את הילד</answer>
+    <answer correct="false">מונע מהילד להיבנות מחדש</answer>
+    <answer correct="false">חוסם הקשות בחוץ</answer>
+    <answer correct="true">נותן לילד שכבת ציור משלו</answer>
+    <explanation lang="he">RepaintBoundary מצייר את תת-העץ בשכבה נפרדת, כך שילד שמשתנה, כמו אנימציה, לא גורם לצייר מחדש את כל השאר.</explanation>
+  </question>
+  <question id="prog_flutter_145" level="4">
+    <prompt lang="he">איזה mixin צריך State שיש בו שני AnimationControllers?</prompt>
+    <answer correct="false">SingleTickerProviderStateMixin</answer>
+    <answer correct="true">TickerProviderStateMixin</answer>
+    <answer correct="false">AnimationMixin</answer>
+    <answer correct="false">AutomaticKeepAliveClientMixin</answer>
+    <explanation lang="he">SingleTickerProviderStateMixin מרשה Ticker אחד בלבד. TickerProviderStateMixin יכול ליצור Ticker לכל controller.</explanation>
+  </question>
+  <question id="prog_flutter_146" level="4">
+    <prompt lang="he">למה חובה לשחרר AnimationController עם dispose?</prompt>
+    <answer correct="true">ה-Ticker שלו ממשיך לרוץ</answer>
+    <answer correct="false">הוא מחזיק את ה-BuildContext</answer>
+    <answer correct="false">hot reload צריך את זה</answer>
+    <answer correct="false">אנימציות מדליפות זיכרון GPU</answer>
+    <explanation lang="he">ה-controller מחזיק Ticker. בלי controller.dispose() בתוך dispose() נשאר Ticker פעיל, ומצב debug מדווח על כך.</explanation>
+  </question>
+  <question id="prog_flutter_147" level="4">
+    <prompt lang="he">ב-Riverpod, מה חייב לעטוף את האפליקציה כדי שאפשר יהיה לקרוא providers?</prompt>
+    <answer correct="false">MultiProvider</answer>
+    <answer correct="false">BlocProvider</answer>
+    <answer correct="false">InheritedModel</answer>
+    <answer correct="true">ProviderScope</answer>
+    <explanation lang="he">runApp(ProviderScope(child: MyApp())) יוצר את ה-container ששומר את המצב של ה-providers. widgets משתמשים אז ב-ref.watch.</explanation>
+  </question>
+  <question id="prog_flutter_148" level="4">
+    <prompt lang="he">ב-flutter_bloc, במה Cubit שונה מ-Bloc?</prompt>
+    <answer correct="false">Cubit לא יכול לפלוט מצבים חדשים</answer>
+    <answer correct="true">Cubit משתמש במתודות ולא באירועים</answer>
+    <answer correct="false">Bloc לא מחזיק מצב בכלל</answer>
+    <answer correct="false">Bloc רץ ב-isolate משלו</answer>
+    <explanation lang="he">Cubit חושף מתודות שקוראות ל-emit(newState). Bloc מקבל אובייקטים של אירועים וממפה אותם למצבים ב-handlers.</explanation>
+  </question>
+  <question id="prog_flutter_149" level="4">
+    <prompt lang="he">אחרי await http.get(...), למה בודקים if (!context.mounted) return; לפני שימוש ב-context?</prompt>
+    <answer correct="true">ה-widget אולי כבר לא בעץ</answer>
+    <answer correct="false">await מאפס את ה-BuildContext</answer>
+    <answer correct="false">הבקשה אולי עדיין רצה</answer>
+    <answer correct="false">context הוא null אחרי כל await</answer>
+    <explanation lang="he">בזמן ההמתנה המשתמשים יכולים לעזוב את המסך. שימוש ב-context של widget שכבר הוסר, למשל ל-Navigator, אינו בטוח.</explanation>
+  </question>
+  <question id="prog_flutter_150" level="4">
+    <prompt lang="he">אפליקציית Android מביאה נתונים ב-debug אבל נכשלת ב-release. מה סיבה נפוצה?</prompt>
+    <answer correct="false">בניית release חוסמת HTTPS</answer>
+    <answer correct="false">ב-debug משתמשים בכתובת אחרת</answer>
+    <answer correct="true">חסרה הרשאת INTERNET</answer>
+    <answer correct="false">קוד AOT לא יכול לפתוח sockets</answer>
+    <explanation lang="he">קובצי ה-manifest של debug ו-profile מוסיפים INTERNET בשביל הכלים. ב-release צריך להצהיר עליה ב-AndroidManifest.xml הראשי.</explanation>
+  </question>
+  <question id="prog_flutter_151" level="4">
+    <prompt lang="he">למה שינויים בתוך initState לא מופיעים אחרי hot reload?</prompt>
+    <answer correct="false">initState נשמרת במטמון בדיסק</answer>
+    <answer correct="true">ה-State כבר קיים</answer>
+    <answer correct="false">initState רצה רק ב-release</answer>
+    <answer correct="false">hot reload מדלג על כל מתודות build</answer>
+    <explanation lang="he">Hot reload בונה מחדש widgets אבל שומר את אובייקטי ה-State הקיימים, ולכן initState לא רצה שוב. hot restart כן מריץ אותה.</explanation>
+  </question>
+  <question id="prog_flutter_152" level="4">
+    <prompt lang="he">איזו בעיה מנוע הרינדור Impeller נבנה בעיקר כדי לפתור?</prompt>
+    <answer correct="false">קבצים גדולים</answer>
+    <answer correct="false">hot reload איטי</answer>
+    <answer correct="false">חוסר תמיכה במחשב</answer>
+    <answer correct="true">גמגום מהידור shaders</answer>
+    <explanation lang="he">Skia הידר לעיתים קרובות shaders בשימוש הראשון, וזה גרם לגמגום. Impeller מכין את ה-shaders שלו כבר בזמן הבנייה.</explanation>
+  </question>
+  <question id="prog_flutter_153" level="4">
+    <prompt lang="he">באיזה מצב בנייה כדאי למדוד את הביצועים של אפליקציה?</prompt>
+    <answer correct="true">Profile</answer>
+    <answer correct="false">Debug</answer>
+    <answer correct="false">Test</answer>
+    <answer correct="false">Hot reload</answer>
+    <explanation lang="he">מצב profile מהודר כמו release אבל שומר מעקב בשביל DevTools. מצב debug איטי בהרבה ונותן תמונה מטעה.</explanation>
+  </question>
+  <question id="prog_flutter_154" level="4">
+    <prompt lang="he">איך קוד Dart מהודר בבניית release של Flutter ל-Android או ל-iOS?</prompt>
+    <answer correct="false">JIT בתוך ה-Dart VM</answer>
+    <answer correct="true">AOT לקוד נייטיבי</answer>
+    <answer correct="false">ל-JavaScript</answer>
+    <answer correct="false">פירוש של קוד המקור</answer>
+    <explanation lang="he">בניית release מהודרת מראש לקוד ARM או x64 לטעינה מהירה. בניית debug משתמשת ב-JIT כדי לאפשר hot reload.</explanation>
+  </question>
+  <question id="prog_flutter_155" level="4">
+    <prompt lang="he">main() משתמשת ב-plugin לפני runApp וקורסת. מה צריך לרוץ קודם?</prompt>
+    <answer correct="false">WidgetsBinding.instance.scheduleFrame()</answer>
+    <answer correct="false">PlatformDispatcher.instance.initializeAll()</answer>
+    <answer correct="true">WidgetsFlutterBinding.ensureInitialized()</answer>
+    <answer correct="false">ServicesBinding.instance.initPlugins()</answer>
+    <explanation lang="he">plugins מתקשרים דרך platform channels, שצריכים את ה-binding. ensureInitialized() מכינה אותו לפני ש-runApp עושה זאת.</explanation>
+  </question>
+  <question id="prog_flutter_156" level="4">
+    <prompt lang="he">איזה סוג בדיקה מריץ את כל האפליקציה על מכשיר אמיתי או אמולטור?</prompt>
+    <answer correct="true">בדיקת אינטגרציה</answer>
+    <answer correct="false">בדיקת יחידה עם mocks</answer>
+    <answer correct="false">בדיקת widget עם pump</answer>
+    <answer correct="false">בדיקת golden של תמונה</answer>
+    <explanation lang="he">בדיקות אינטגרציה משתמשות בחבילה integration_test ומפעילות את האפליקציה האמיתית. בדיקות יחידה ו-widget רצות על המחשב.</explanation>
+  </question>
+  <question id="prog_flutter_157" level="4">
+    <prompt lang="he">Scaffold.of(context) נכשל אף ש-build מחזירה Scaffold. למה?</prompt>
+    <answer correct="false">Scaffold צריך GlobalKey</answer>
+    <answer correct="true">ה-context נמצא מעל ה-Scaffold</answer>
+    <answer correct="false">Scaffold.of עובד רק בבדיקות</answer>
+    <answer correct="false">ל-Scaffold אין appBar</answer>
+    <explanation lang="he">of() מחפש כלפי מעלה מה-context שקיבל, וה-context של build שייך ל-widget שיוצר את ה-Scaffold. Builder פותר את זה.</explanation>
+  </question>
+  <question id="prog_flutter_158" level="4">
+    <prompt lang="he">למה Positioned בתוך Column זורק Incorrect use of ParentDataWidget?</prompt>
+    <answer correct="true">הוא עובד רק כילד ישיר של Stack</answer>
+    <answer correct="false">ילדים של Column צריכים keys</answer>
+    <answer correct="false">ל-Positioned חסר width</answer>
+    <answer correct="false">Column לא יכול להכיל טקסט</answer>
+    <explanation lang="he">Positioned קובע parent data שרק Stack קורא. באותו אופן Expanded ו-Flexible עובדים רק ישירות בתוך Row, Column או Flex.</explanation>
+  </question>
+  <question id="prog_flutter_159" level="4">
+    <prompt lang="he">בבדיקה מוצג CircularProgressIndicator. למה pumpAndSettle() נכשל בפסק זמן?</prompt>
+    <answer correct="true">האנימציה אף פעם לא נגמרת</answer>
+    <answer correct="false">בבדיקות אי אפשר להציג מחוונים</answer>
+    <answer correct="false">צריך לקרוא קודם ל-pump</answer>
+    <answer correct="false">חסר לו ארגומנט Duration</answer>
+    <explanation lang="he">pumpAndSettle מריץ פריימים עד שלא מתוזמן אף פריים. אנימציה אינסופית תמיד מתזמנת עוד אחד, ולכן משתמשים ב-pump(duration).</explanation>
+  </question>
+  <question id="prog_flutter_160" level="4">
+    <prompt lang="he">בתצוגת הביצועים של DevTools, על מה מצביעים פריימים איטיים ב-raster thread?</prompt>
+    <answer correct="false">יותר מדי עבודה בתוך מתודות build</answer>
+    <answer correct="false">בקשות רשת איטיות</answer>
+    <answer correct="false">יותר מדי קריאות ל-setState</answer>
+    <answer correct="true">ציור יקר, למשל saveLayer</answer>
+    <explanation lang="he">ה-UI thread מריץ Dart: build, פריסה ו-setState. ה-raster thread מצייר את עץ השכבות, ולכן אפקטים יקרים מאטים אותו.</explanation>
+  </question>
+  <question id="prog_flutter_161" level="5">
+    <prompt lang="he">print('a'); Future(() =&gt; print('b')); scheduleMicrotask(() =&gt; print('c')); print('d'); באיזה סדר?</prompt>
+    <answer correct="false">a b c d</answer>
+    <answer correct="true">a d c b</answer>
+    <answer correct="false">a d b c</answer>
+    <answer correct="false">a c d b</answer>
+    <explanation lang="he">קודם רץ הקוד הסינכרוני (a, d). אחר כך מתרוקן תור ה-microtasks (c), ורק אז רצה המשימה הבאה בתור האירועים, ה-Future (b).</explanation>
+  </question>
+  <question id="prog_flutter_162" level="5">
+    <prompt lang="he">var fns = []; for (var i = 0; i &lt; 3; i++) fns.add(() =&gt; i); מה מחזירות הקריאות לפונקציות?</prompt>
+    <answer correct="false">[3, 3, 3]</answer>
+    <answer correct="false">[2, 2, 2]</answer>
+    <answer correct="false">[0, 0, 0]</answer>
+    <answer correct="true">[0, 1, 2]</answer>
+    <explanation lang="he">לולאת for של Dart יוצרת i חדש בכל סיבוב, ולכן כל closure לוכד את הערך שלו ולא את 3 שבסוף.</explanation>
+  </question>
+  <question id="prog_flutter_163" level="5">
+    <prompt lang="he">var g = List.filled(2, &lt;int&gt;[]); g[0].add(1); מה הערך של g?</prompt>
+    <answer correct="false">[[1], []]</answer>
+    <answer correct="false">[[], []]</answer>
+    <answer correct="true">[[1], [1]]</answer>
+    <answer correct="false">שגיאה בזמן ריצה</answer>
+    <explanation lang="he">List.filled מכניס את אותו אובייקט לכל המקומות, ולכן שני האיברים הם רשימה אחת. List.generate(2, (_) =&gt; []) פותר את זה.</explanation>
+  </question>
+  <question id="prog_flutter_164" level="5">
+    <prompt lang="he">var nums = [1, 2, 3]; var d = nums.map((n) =&gt; n * 2); nums.add(4); מה מדפיס print(d)?</prompt>
+    <answer correct="true">(2, 4, 6, 8)</answer>
+    <answer correct="false">(2, 4, 6)</answer>
+    <answer correct="false">[2, 4, 6]</answer>
+    <answer correct="false">[2, 4, 6, 8]</answer>
+    <explanation lang="he">map מחזירה תצוגה עצלה שקוראת את הרשימה בכל מעבר, ולכן גם האיבר שנוסף נכלל. Iterable מודפס בסוגריים עגולים.</explanation>
+  </question>
+  <question id="prog_flutter_165" level="5">
+    <prompt lang="he">extension E on String { String get shout =&gt; toUpperCase(); } dynamic d = 'hi'; מה נותן d.shout?</prompt>
+    <answer correct="false">'HI', כרגיל</answer>
+    <answer correct="true">NoSuchMethodError</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">null, בשקט</answer>
+    <explanation lang="he">extensions נבחרות באופן סטטי לפי הטיפוס המוצהר. ל-dynamic אין extension כזו, ולכן החיפוש נכשל בזמן ריצה.</explanation>
+  </question>
+  <question id="prog_flutter_166" level="5">
+    <prompt lang="he">class C extends A with M1, M2 {}. כל hi() מחזירה את השם שלה ועוד super.hi(). מה מחזיר C().hi()?</prompt>
+    <answer correct="true">M2M1A</answer>
+    <answer correct="false">M1M2A</answer>
+    <answer correct="false">AM1M2</answer>
+    <answer correct="false">M2A</answer>
+    <explanation lang="he">mixins מוחלים משמאל לימין, כל אחד מעל הקודם, ולכן M2 הוא הקרוב ביותר ל-C. ה-super שלו הוא M1, וה-super של M1 הוא A.</explanation>
+  </question>
+  <question id="prog_flutter_167" level="5">
+    <prompt lang="he">extension type Meters(double v) {} מה מדפיס print(Meters(2.0).runtimeType)?</prompt>
+    <answer correct="false">Meters</answer>
+    <answer correct="false">ExtensionType</answer>
+    <answer correct="true">double</answer>
+    <answer correct="false">Object</answer>
+    <explanation lang="he">extension type היא עטיפה של זמן קומפילציה בלי עלות בזמן ריצה. בזמן ריצה הערך הוא פשוט הייצוג שלו, double.</explanation>
+  </question>
+  <question id="prog_flutter_168" level="5">
+    <prompt lang="he">קוראים ל-setState(() async { ... }). מה קורה במצב debug?</prompt>
+    <answer correct="true">נכשל עם שגיאת assertion</answer>
+    <answer correct="false">הממשק מחכה ל-Future</answer>
+    <answer correct="false">הכול רץ כרגיל</answer>
+    <answer correct="false">ה-build מדולג</answer>
+    <explanation lang="he">הפונקציה של setState חייבת להיות סינכרונית, ופונקציה שמחזירה Future נכשלת ב-assert. מחכים קודם ואז קוראים ל-setState.</explanation>
+  </question>
+  <question id="prog_flutter_169" level="5">
+    <prompt lang="he">State קורא ל-setState אחרי await, אבל המשתמשים כבר עזבו את המסך. מה קורה במצב debug?</prompt>
+    <answer correct="false">המסך הקודם נפתח שוב</answer>
+    <answer correct="false">הערך מחכה לבנייה הבאה</answer>
+    <answer correct="false">נוצר אובייקט State חדש</answer>
+    <answer correct="true">שגיאה: נקרא אחרי dispose</answer>
+    <explanation lang="he">אחרי dispose ה-State כבר לא בעץ, ולכן מצב debug מדווח setState() called after dispose(). בודקים קודם if (!mounted) return;.</explanation>
+  </question>
+  <question id="prog_flutter_170" level="5">
+    <prompt lang="he">למה MediaQuery.sizeOf(context) עדיף על MediaQuery.of(context).size?</prompt>
+    <answer correct="false">הוא עובד גם בלי MaterialApp</answer>
+    <answer correct="false">הוא מחזיר פיקסלים פיזיים</answer>
+    <answer correct="true">הוא בונה מחדש רק כשהגודל משתנה</answer>
+    <answer correct="false">הוא מחושב בזמן קומפילציה</answer>
+    <explanation lang="he">MediaQuery.of תלוי בכל MediaQueryData, ולכן כל שינוי, למשל ב-insets, גורם לבנייה. sizeOf תלוי רק בגודל.</explanation>
+  </question>
+  <question id="prog_flutter_171" level="5">
+    <prompt lang="he">ב-Provider, מה עושה context.select((Cart c) =&gt; c.count)?</prompt>
+    <answer correct="false">בוחר Cart אחד מתוך כמה</answer>
+    <answer correct="false">קורא את הערך בלי להאזין</answer>
+    <answer correct="false">ממיין את פריטי העגלה לפי count</answer>
+    <answer correct="true">בונה מחדש רק כש-count משתנה</answer>
+    <explanation lang="he">select מאזין לערך נגזר אחד. ה-widget נבנה מחדש כשהערך הזה משתנה, ולא בכל קריאה ל-notifyListeners.</explanation>
+  </question>
+  <question id="prog_flutter_172" level="5">
+    <prompt lang="he">איזה סוג ערוץ מזרים אירועים, כמו קריאות של חיישן, מקוד נייטיבי ל-Dart?</prompt>
+    <answer correct="false">MethodChannel</answer>
+    <answer correct="false">BasicMessageChannel</answer>
+    <answer correct="true">EventChannel</answer>
+    <answer correct="false">IsolateChannel</answer>
+    <explanation lang="he">EventChannel חושף מקור אירועים נייטיבי כ-Stream ב-Dart דרך receiveBroadcastStream(). MethodChannel הוא קריאה אחת ותשובה אחת.</explanation>
+  </question>
+  <question id="prog_flutter_173" level="5">
+    <prompt lang="he">מה החבילה Pigeon עושה עבור platform channels?</prompt>
+    <answer correct="true">מייצרת קוד ערוצים בטוח בטיפוסים</answer>
+    <answer correct="false">שולחת הודעות דרך האינטרנט</answer>
+    <answer correct="false">מחליפה את Dart ב-Kotlin</answer>
+    <answer correct="false">מריצה קוד נייטיבי בתוך Dart</answer>
+    <explanation lang="he">Pigeon קוראת הגדרת API ב-Dart ומייצרת קוד תואם ב-Dart, ב-Kotlin, ב-Swift ועוד, כך שלא מתאימים מחרוזות ביד.</explanation>
+  </question>
+  <question id="prog_flutter_174" level="5">
+    <prompt lang="he">widget עם State עובר להורה אחר בעץ. מה שומר את ה-State שלו?</prompt>
+    <answer correct="false">ValueKey על ה-widget</answer>
+    <answer correct="false">בנאי const</answer>
+    <answer correct="false">mixin של AutomaticKeepAlive</answer>
+    <answer correct="true">GlobalKey על ה-widget</answer>
+    <explanation lang="he">מפתחות מקומיים מותאמים רק בין אחים. GlobalKey מאפשר ל-Flutter למצוא את ה-element בכל מקום בעץ ולהעביר אותו עם ה-State.</explanation>
+  </question>
+  <question id="prog_flutter_175" level="5">
+    <prompt lang="he">איזו מתודה של WidgetsBinding.instance מריצה פונקציה פעם אחת, מיד אחרי הפריים הנוכחי?</prompt>
+    <answer correct="false">scheduleFrame</answer>
+    <answer correct="true">addPostFrameCallback</answer>
+    <answer correct="false">addPersistentFrameCallback</answer>
+    <answer correct="false">scheduleWarmUpFrame</answer>
+    <explanation lang="he">addPostFrameCallback רצה פעם אחת אחרי פריסה וציור, למשל כדי למדוד widget. persistent callbacks רצות בכל פריים.</explanation>
+  </question>
+  <question id="prog_flutter_176" level="5">
+    <prompt lang="he">class K { late final int v; } ואז k.v = 1; k.v = 2; מה קורה?</prompt>
+    <answer correct="false">v מקבל את הערך 2</answer>
+    <answer correct="true">LateInitializationError</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">ההצבה נבלעת</answer>
+    <explanation lang="he">בשדה late final הקומפיילר לא יכול לעקוב אחרי ההצבות, ולכן הבדיקה נעשית בזמן ריצה: הצבה שנייה זורקת שגיאה.</explanation>
+  </question>
+  <question id="prog_flutter_177" level="5">
+    <prompt lang="he">ברמה העליונה var c = init(); ו-init מדפיסה 'init'. main מדפיסה 'main' ואז קוראת את c. מה הסדר?</prompt>
+    <answer correct="false">init, main</answer>
+    <answer correct="false">רק main</answer>
+    <answer correct="true">main, init</answer>
+    <answer correct="false">init, main, init</answer>
+    <explanation lang="he">משתנים ברמה העליונה ומשתנים static מאותחלים בעצלות, בגישה הראשונה, ולכן init רצה רק כש-main קוראת את c.</explanation>
+  </question>
+  <question id="prog_flutter_178" level="5">
+    <prompt lang="he">מה הערך של (x: 1, y: 2) == (y: 2, x: 1)?</prompt>
+    <answer correct="true">true</answer>
+    <answer correct="false">false</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">שגיאה בזמן ריצה</answer>
+    <explanation lang="he">records מושווים לפי המבנה וערכי השדות. לשדות בעלי שם אין סדר, ולכן לשני ה-records יש אותו מבנה ואותם ערכים.</explanation>
+  </question>
+  <question id="prog_flutter_179" level="5">
+    <prompt lang="he">sealed class Shape {} נמצאת ב-shape.dart. קובץ אחר מצהיר class Tri extends Shape {}. מה התוצאה?</prompt>
+    <answer correct="false">זה עובד אם Tri היא final</answer>
+    <answer correct="false">Tri נוספת לכל ה-switches</answer>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <answer correct="false">שגיאה בזמן ריצה בשימוש</answer>
+    <explanation lang="he">מותר לרשת ממחלקה sealed רק בספרייה שלה. זה מה שמאפשר לקומפיילר להכיר את כל תת-הטיפוסים לבדיקת שלמות.</explanation>
+  </question>
+  <question id="prog_flutter_180" level="5">
+    <prompt lang="he">int x = 3; var s = switch (x) { 1 =&gt; 'one', 2 =&gt; 'two' }; מה קורה?</prompt>
+    <answer correct="false">s מקבל null</answer>
+    <answer correct="false">StateError בזמן ריצה</answer>
+    <answer correct="false">s מקבל 'two'</answer>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <explanation lang="he">ביטוי switch חייב להיות שלם. ל-int יש אינסוף ערכים, ולכן בלי _ או case אחר שתופס הכול הקוד לא מתקמפל.</explanation>
+  </question>
+  <question id="prog_flutter_181" level="5">
+    <prompt lang="he">שולחים אובייקט שניתן לשינוי ל-isolate אחר עם SendPort.send. מה מקבל הצד השני?</prompt>
+    <answer correct="false">הפניה משותפת לאותו אובייקט</answer>
+    <answer correct="false">אובייקט שנעשה קבוע בשני הצדדים</answer>
+    <answer correct="false">רק טיפוסים פרימיטיביים נשלחים</answer>
+    <answer correct="true">עותק של האובייקט</answer>
+    <explanation lang="he">ל-isolates אין זיכרון משותף שניתן לשינוי, ולכן הצד המקבל מקבל עותק. שינוי ב-isolate אחד לא משפיע על השני.</explanation>
+  </question>
+  <question id="prog_flutter_182" level="5">
+    <prompt lang="he">var e = {}; מה הטיפוס של e?</prompt>
+    <answer correct="true">Map&lt;dynamic, dynamic&gt;</answer>
+    <answer correct="false">Set&lt;dynamic&gt; ריק</answer>
+    <answer correct="false">record בלי שדות</answer>
+    <answer correct="false">Object בלי שדות</answer>
+    <explanation lang="he">מסיבות היסטוריות {} הוא ליטרל של Map. ל-Set ריק כותבים &lt;int&gt;{} או נותנים למשתנה טיפוס Set.</explanation>
+  </question>
+  <question id="prog_flutter_183" level="5">
+    <prompt lang="he">למה IntrinsicHeight נחשב יקר?</prompt>
+    <answer correct="false">הוא מצייר מחדש בכל פריים</answer>
+    <answer correct="true">הוא מוסיף שלב פריסה נוסף</answer>
+    <answer correct="false">הוא מבטל שימוש חוזר ב-const</answer>
+    <answer correct="false">הוא מריץ פריסה ב-isolate חדש</answer>
+    <explanation lang="he">IntrinsicHeight שואל את הילדים מה הגודל הטבעי שלהם לפני הפריסה האמיתית. זה שלב נוסף שיכול להגיע ל-O(N²) בקינון.</explanation>
+  </question>
+  <question id="prog_flutter_184" level="5">
+    <prompt lang="he">Column עם ילד Expanded נמצא בתוך SingleChildScrollView. מה קורה?</prompt>
+    <answer correct="false">הילד ב-Expanded ממלא את המסך</answer>
+    <answer correct="true">שגיאה על גובה לא מוגבל</answer>
+    <answer correct="false">ה-Column מפסיק להיגלל</answer>
+    <answer correct="false">Expanded נבלע בשקט</answer>
+    <explanation lang="he">תצוגת הגלילה נותנת גובה לא מוגבל, ולכן אין מקום פנוי לחלק. ילד flex זורק שגיאה שהאילוצים לגובה אינם מוגבלים.</explanation>
+  </question>
+  <question id="prog_flutter_185" level="5">
+    <prompt lang="he">מה ההבדל בין dependOnInheritedWidgetOfExactType ל-getInheritedWidgetOfExactType?</prompt>
+    <answer correct="false">גם get נרשם לכל שינוי</answer>
+    <answer correct="true">רק dependOn נרשם לשינויים</answer>
+    <answer correct="false">מותר לקרוא ל-get רק ב-initState</answer>
+    <answer correct="false">dependOn הוא השם הישן שהוצא משימוש</answer>
+    <explanation lang="he">dependOn מוצאת את ה-widget ורושמת את ה-element, כך שהוא נבנה מחדש בעדכונים. get רק מוצאת אותו, בלי תלות.</explanation>
+  </question>
+  <question id="prog_flutter_186" level="5">
+    <prompt lang="he">מה ההחלטה ש-InheritedWidget.updateShouldNotify(oldWidget) מקבלת?</prompt>
+    <answer correct="false">האם ה-widget יכול להיות const</answer>
+    <answer correct="false">האם לשחרר את תת-העץ</answer>
+    <answer correct="false">האם hot reload ישמור אותו</answer>
+    <answer correct="true">האם התלויים ייבנו מחדש</answer>
+    <explanation lang="he">כשה-InheritedWidget נבנה מחדש, Flutter קוראת ל-updateShouldNotify. רק אם היא מחזירה true, ה-widgets התלויים נבנים מחדש.</explanation>
+  </question>
+  <question id="prog_flutter_187" level="5">
+    <prompt lang="he">ב-Riverpod, מה קורה כש-provider מסומן autoDispose?</prompt>
+    <answer correct="true">המצב שלו משתחרר כשאין בו שימוש</answer>
+    <answer correct="false">כל האפליקציה משתחררת ביציאה</answer>
+    <answer correct="false">הוא מתאפס בכל בנייה מחדש</answer>
+    <answer correct="false">ה-widgets שלו משתחררים</answer>
+    <explanation lang="he">provider עם autoDispose הורס את המצב שלו ברגע שאף אחד לא מאזין לו, למשל אחרי יציאה ממסך, ובונה אותו שוב כשצריך.</explanation>
+  </question>
+  <question id="prog_flutter_188" level="5">
+    <prompt lang="he">ב-BlocBuilder, מה עושה buildWhen: (prev, next) =&gt; prev.count != next.count?</prompt>
+    <answer correct="false">מסנן אירועים לפני ה-Bloc</answer>
+    <answer correct="false">מחכה ש-count ייקבע</answer>
+    <answer correct="true">מדלג על בנייה כש-count זהה</answer>
+    <answer correct="false">פולט מצב חדש לכל count</answer>
+    <explanation lang="he">buildWhen מקבל את המצב הקודם ואת החדש. כשהוא מחזיר false, ה-builder לא נקרא עבור המצב הזה.</explanation>
+  </question>
+  <question id="prog_flutter_189" level="5">
+    <prompt lang="he">למה AnimationController צריך vsync ולא Timer רגיל?</prompt>
+    <answer correct="true">הוא מתקתק בכל פריים ונעצר מחוץ למסך</answer>
+    <answer correct="false">טיימרים לא יכולים לרוץ ב-Flutter</answer>
+    <answer correct="false">vsync מריץ את האנימציה ב-isolate</answer>
+    <answer correct="false">טיימרים לא תומכים בעקומות אנימציה</answer>
+    <explanation lang="he">Ticker מתקתק פעם אחת בכל פריים בתיאום עם המסך, ו-TickerMode משתיק אותו כשה-widget לא גלוי, וכך נחסכת סוללה.</explanation>
+  </question>
+  <question id="prog_flutter_190" level="5">
+    <prompt lang="he">במסך של 120 Hz, בערך כמה זמן יש ל-Flutter לבנות ולצייר פריים אחד?</prompt>
+    <answer correct="false">16 ms</answer>
+    <answer correct="true">8 ms</answer>
+    <answer correct="false">33 ms</answer>
+    <answer correct="false">1 ms</answer>
+    <explanation lang="he">1000 ms חלקי 120 פריימים הם כ-8.3 ms לפריים. ב-60 Hz התקציב הוא כ-16 ms. חריגה ממנו נראית כגמגום.</explanation>
+  </question>
+  <question id="prog_flutter_191" level="5">
+    <prompt lang="he">באיזה thread נקראים כברירת מחדל ה-handlers של MethodChannel בצד הנייטיבי?</prompt>
+    <answer correct="false">thread רקע חדש לכל קריאה</answer>
+    <answer correct="false">ה-raster thread</answer>
+    <answer correct="false">ה-UI thread של Dart</answer>
+    <answer correct="true">ה-main thread של הפלטפורמה</answer>
+    <explanation lang="he">handlers של ערוצים רצים כברירת מחדל ב-main thread של הפלטפורמה, ולכן עבודה נייטיבית איטית צריך להעביר ל-thread רקע.</explanation>
+  </question>
+  <question id="prog_flutter_192" level="5">
+    <prompt lang="he">איזה דגל חייב להופיע יחד עם --obfuscate בפקודה flutter build?</prompt>
+    <answer correct="true">--split-debug-info</answer>
+    <answer correct="false">--strip-debug-symbols</answer>
+    <answer correct="false">--symbol-map-out</answer>
+    <answer correct="false">--tree-shake-all</answer>
+    <explanation lang="he">ערפול צריך תיקייה לקובצי הסמלים: --split-debug-info=dir. שומרים אותם כדי לפענח אחר כך stack traces מעורפלים.</explanation>
+  </question>
+  <question id="prog_flutter_193" level="5">
+    <prompt lang="he">ב-go_router, למה משתמשים בדרך כלל ב-redirect?</prompt>
+    <answer correct="false">להנפשת מעברים בין דפים</answer>
+    <answer correct="false">לשמירת דפים שכבר ביקרו בהם</answer>
+    <answer correct="true">לשליחת משתמשים לא מחוברים ל-login</answer>
+    <answer correct="false">לפתיחת קישורים חיצוניים בדפדפן</answer>
+    <explanation lang="he">redirect רץ לפני שמוצג route ויכול להחזיר כתובת אחרת, למשל '/login' לאורחים, או null כדי להמשיך כרגיל.</explanation>
+  </question>
+  <question id="prog_flutter_194" level="5">
+    <prompt lang="he">אחרי התחברות, איזו קריאה פותחת את Home ומוחקת מהמחסנית את כל ה-routes הקודמים?</prompt>
+    <answer correct="false">Navigator.pushReplacementNamed</answer>
+    <answer correct="true">Navigator.pushAndRemoveUntil</answer>
+    <answer correct="false">Navigator.popUntil</answer>
+    <answer correct="false">Navigator.restorablePush</answer>
+    <explanation lang="he">pushAndRemoveUntil(route, (r) =&gt; false) דוחף את Home ומסיר את כל ה-routes שמתחתיו, כך שכפתור חזרה לא מחזיר להתחברות.</explanation>
+  </question>
+  <question id="prog_flutter_195" level="5">
+    <prompt lang="he">איזה key עוזר ל-ListView בתוך לשונית לשחזר את מיקום הגלילה שלו?</prompt>
+    <answer correct="false">UniqueKey</answer>
+    <answer correct="false">GlobalObjectKey</answer>
+    <answer correct="false">ObjectKey</answer>
+    <answer correct="true">PageStorageKey</answer>
+    <explanation lang="he">PageStorageKey שומר מצב כמו מיקום גלילה ב-PageStorage הקרוב, כך שרשימה שנבנתה מחדש חוזרת למקום שבו הייתה.</explanation>
+  </question>
+  <question id="prog_flutter_196" level="5">
+    <prompt lang="he">איזה אובייקט מחשב את הגודל ומצייר בפועל עבור widget כמו Padding?</prompt>
+    <answer correct="true">אובייקט ה-RenderPadding שלו</answer>
+    <answer correct="false">ה-widget של Padding עצמו</answer>
+    <answer correct="false">ה-StatelessElement שלו</answer>
+    <answer correct="false">ה-BuildContext של האב</answer>
+    <explanation lang="he">Padding הוא RenderObjectWidget: הוא יוצר RenderPadding, שמבצע פריסה וציור. widgets ו-elements לא מציירים בעצמם.</explanation>
+  </question>
+  <question id="prog_flutter_197" level="5">
+    <prompt lang="he">מה קורה כשקוראים ל-setState ישירות בתוך build?</prompt>
+    <answer correct="false">build פשוט רצה פעמיים ברצף</answer>
+    <answer correct="false">שום דבר, הקריאה נבלעת</answer>
+    <answer correct="false">ה-State משתחרר ונבנה מחדש</answer>
+    <answer correct="true">נזרקת שגיאה: called during build</answer>
+    <explanation lang="he">אסור לסמן widget כמלוכלך בזמן שהעץ נבנה, ולכן Flutter זורקת setState() or markNeedsBuild() called during build.</explanation>
+  </question>
+  <question id="prog_flutter_198" level="5">
+    <prompt lang="he">איזה שינוי hot reload לא מחיל, כך שצריך hot restart?</prompt>
+    <answer correct="true">ערך התחלתי חדש למשתנה גלובלי</answer>
+    <answer correct="false">צבע אחר בתוך מתודת build</answer>
+    <answer correct="false">widget חדש שנוסף ל-build</answer>
+    <answer correct="false">מחרוזת ששונתה ב-widget של Text</answer>
+    <explanation lang="he">Hot reload לא מריץ שוב ערכים התחלתיים של משתנים גלובליים ו-static שכבר אותחלו. hot restart מריץ אותם מחדש.</explanation>
+  </question>
+  <question id="prog_flutter_199" level="5">
+    <prompt lang="he">איזה קבוע מאפשר לבדוק בזמן קומפילציה אם הקוד רץ במצב release?</prompt>
+    <answer correct="true">kReleaseMode</answer>
+    <answer correct="false">isRelease</answer>
+    <answer correct="false">Platform.release</answer>
+    <answer correct="false">BuildMode.current</answer>
+    <explanation lang="he">kReleaseMode מ-foundation.dart הוא const, ולכן קוד בתוך if (!kReleaseMode) מוסר לגמרי מבניית release.</explanation>
+  </question>
+  <question id="prog_flutter_200" level="5">
+    <prompt lang="he">ב-pubspec.yaml כתוב http: ^0.13.4. אילו גרסאות מותרות?</prompt>
+    <answer correct="false">בדיוק 0.13.4</answer>
+    <answer correct="true">&gt;=0.13.4 &lt;0.14.0</answer>
+    <answer correct="false">&gt;=0.13.4 &lt;1.0.0</answer>
+    <answer correct="false">0.13.4 או כל גרסה חדשה יותר</answer>
+    <explanation lang="he">בגרסאות מתחת ל-1.0.0 הסימן ^ מתייחס למספר האמצעי כשובר תאימות, ולכן ^0.13.4 פירושו &gt;=0.13.4 &lt;0.14.0.</explanation>
+  </question>
+</question-bank>

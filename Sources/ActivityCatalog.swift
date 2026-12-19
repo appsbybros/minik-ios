@@ -23,7 +23,37 @@ enum ActivityCatalog {
             return []
         }
 
-        return LanguageActivityKind.sections
+        return LanguageActivityKind.sections.compactMap { section -> ActivitySection<LanguageActivityKind>? in
+            let activities = section.activities.filter {
+                isLanguageActivity($0, availableIn: configuration)
+            }
+            guard !activities.isEmpty else { return nil }
+            return ActivitySection(
+                id: section.id,
+                title: section.title,
+                subtitle: section.subtitle,
+                activities: activities
+            )
+        }
+    }
+
+    /// Whether the product has this activity: the new Plus games follow their own flags
+    /// (ProductConfiguration.showsLetterBridge and showsToyStore, Android's PLUS_GAME_FLAGS); every other
+    /// activity is as before. With a flag off the hub opens nothing of that game either.
+    static func isLanguageActivity(
+        _ activity: LanguageActivityKind,
+        availableIn configuration: ProductConfiguration
+    ) -> Bool {
+        switch activity {
+        case .letterBridge:
+            return configuration.showsLetterBridge
+        case .toyStore:
+            return configuration.showsToyStore
+        case .learn, .multipleChoice, .build, .pairs, .memory, .firstLetterChoices, .firstLetterPictures,
+             .wordBuild, .letterPairs, .imageToWord, .wordToImage, .wordMemory, .wordCards, .mixed, .soccer,
+             .tower, .ticTacToe:
+            return true
+        }
     }
 
     static func mathSections(
@@ -93,6 +123,11 @@ enum LanguageActivityKind: String, CaseIterable, Hashable, Identifiable, Sendabl
     // This is a language-product menu item, not a language-learning activity.
     // Its destination deliberately bypasses LanguageActivitySessionFactory.
     case ticTacToe
+    // The new Plus games (Android 81f1b67: the first row of the games). Each one is behind its own
+    // product flag (ActivityCatalog.isLanguageActivity) and opens on its own hub route. The raw value
+    // "letterBridge" makes the activity id language.letterBridge (LetterBridgeProgressReporting).
+    case letterBridge
+    case toyStore
 
     var id: String { rawValue }
     var title: String { String(localized: titleKey) }
@@ -116,6 +151,11 @@ enum LanguageActivityKind: String, CaseIterable, Hashable, Identifiable, Sendabl
         case .soccer: return "Soccer"
         case .tower: return "Alphabet Blocks"
         case .ticTacToe: return "Tic-Tac-Toe"
+        // The games' own names (Android letter_bridge_title and toy_store_title): one line for Progress &
+        // Statistics, and the menu cards' VoiceOver labels as Android's contentDescription. The cards'
+        // two-line captions are LanguageMenuAndroidText's.
+        case .letterBridge: return "Minik's Letter Bridge"
+        case .toyStore: return "toyStore.title"
         }
     }
 
@@ -138,6 +178,8 @@ enum LanguageActivityKind: String, CaseIterable, Hashable, Identifiable, Sendabl
         case .soccer: return String(localized: "Kick letters to build the word")
         case .tower: return String(localized: "Drag letters to build a word tower")
         case .ticTacToe: return String(localized: "Just for Fun")
+        case .letterBridge: return String(localized: "Drag the last letter to the right place on the bridge")
+        case .toyStore: return String(localized: "toyStore.help")
         }
     }
 
@@ -160,6 +202,8 @@ enum LanguageActivityKind: String, CaseIterable, Hashable, Identifiable, Sendabl
         case .soccer: return "soccerball"
         case .tower: return "building.columns"
         case .ticTacToe: return "squareshape.split.3x3"
+        case .letterBridge: return "textformat"
+        case .toyStore: return "cart"
         }
     }
 
@@ -167,11 +211,11 @@ enum LanguageActivityKind: String, CaseIterable, Hashable, Identifiable, Sendabl
         switch self {
         case .learn, .wordCards, .firstLetterPictures, .imageToWord, .wordToImage, .mixed:
             return .sky
-        case .multipleChoice, .firstLetterChoices:
+        case .multipleChoice, .firstLetterChoices, .toyStore:
             return .sunshine
         case .build, .wordBuild:
             return .coral
-        case .pairs, .letterPairs, .tower, .ticTacToe:
+        case .pairs, .letterPairs, .tower, .ticTacToe, .letterBridge:
             return .berry
         case .memory, .wordMemory, .soccer:
             return .meadow
@@ -201,7 +245,7 @@ enum LanguageActivityKind: String, CaseIterable, Hashable, Identifiable, Sendabl
             id: "games",
             title: String(localized: "Games"),
             subtitle: String(localized: "Pick a game and have fun."),
-            activities: [.soccer, .tower, .wordMemory, .ticTacToe]
+            activities: [.letterBridge, .toyStore, .soccer, .tower, .wordMemory, .ticTacToe]
         )
     ]
 

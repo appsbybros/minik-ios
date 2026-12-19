@@ -227,5 +227,16 @@ final class TeamMatchTests: XCTestCase {
         var solo = config
         solo.opponentCharacterIds = []
         XCTAssertEqual(TripleShotTeamMatchFragment.newInstance(config: solo).arguments!.getString("team_primary_opponent"), "bob")
+
+        // f5bc7f9: the chosen sub-subject topic keys (sorted) and the defender level travel with the match; a config
+        // without a level carries the default NORMAL.
+        XCTAssertEqual(args.getStringArrayList("team_topics"), [])
+        XCTAssertEqual(args.getString("team_defense_level"), "NORMAL")
+        var picked = config
+        picked.selectedTopicKeys = ["python", "java", "c_sharp"]
+        picked.defenseLevel = .EASY
+        let pickedArgs = TripleShotTeamMatchFragment.newInstance(config: picked).arguments!
+        XCTAssertEqual(pickedArgs.getStringArrayList("team_topics"), ["c_sharp", "java", "python"])
+        XCTAssertEqual(pickedArgs.getString("team_defense_level"), "EASY")
     }
 }

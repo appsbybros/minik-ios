@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_threejs_001" level="1">
+    <prompt lang="en">What is three.js?</prompt>
+    <answer correct="false">A CSS framework for 3D buttons</answer>
+    <answer correct="true">A JavaScript library for 3D on the web</answer>
+    <answer correct="false">A desktop program for 3D modeling</answer>
+    <answer correct="false">A browser plugin for running 3D games</answer>
+    <explanation lang="en">three.js is an open-source JavaScript library that draws 3D graphics in web pages using WebGL or WebGPU.</explanation>
+  </question>
+  <question id="prog_threejs_002" level="1">
+    <prompt lang="en">Which three objects does every three.js app need to show something?</prompt>
+    <answer correct="false">Window, Canvas and Shader</answer>
+    <answer correct="false">Model, View, Controller</answer>
+    <answer correct="false">Light, Mesh and Texture</answer>
+    <answer correct="true">Scene, Camera and Renderer</answer>
+    <explanation lang="en">The scene holds the objects, the camera sets the point of view, and the renderer draws the scene from that camera.</explanation>
+  </question>
+  <question id="prog_threejs_003" level="1">
+    <prompt lang="en">What does renderer.render(scene, camera) do?</prompt>
+    <answer correct="true">Draws one frame of the scene</answer>
+    <answer correct="false">Starts an endless animation loop</answer>
+    <answer correct="false">Loads the scene from a file</answer>
+    <answer correct="false">Adds the camera to the scene</answer>
+    <explanation lang="en">Each call draws a single image of the scene as the camera sees it. To animate, call it again every frame.</explanation>
+  </question>
+  <question id="prog_threejs_004" level="1">
+    <prompt lang="en">Where does WebGLRenderer draw the scene on the page?</prompt>
+    <answer correct="true">On a &lt;canvas&gt; element</answer>
+    <answer correct="false">Inside an &lt;svg&gt; element</answer>
+    <answer correct="false">On a &lt;video&gt; element</answer>
+    <answer correct="false">In many &lt;div&gt; elements</answer>
+    <explanation lang="en">The renderer draws into a canvas, available as renderer.domElement, which you add to the page.</explanation>
+  </question>
+  <question id="prog_threejs_005" level="1">
+    <prompt lang="en">Which camera makes far objects look smaller, like the human eye does?</prompt>
+    <answer correct="false">OrthographicCamera</answer>
+    <answer correct="false">FlatCamera</answer>
+    <answer correct="false">IsometricCamera</answer>
+    <answer correct="true">PerspectiveCamera</answer>
+    <explanation lang="en">PerspectiveCamera uses perspective projection, so objects shrink with distance. OrthographicCamera keeps sizes the same.</explanation>
+  </question>
+  <question id="prog_threejs_006" level="1">
+    <prompt lang="en">A Mesh is built from which two parts?</prompt>
+    <answer correct="false">A scene and a render camera</answer>
+    <answer correct="false">A light and its shadow map</answer>
+    <answer correct="true">A geometry and a material</answer>
+    <answer correct="false">A texture and a canvas</answer>
+    <explanation lang="en">The geometry defines the shape (vertices and triangles) and the material defines how its surface looks.</explanation>
+  </question>
+  <question id="prog_threejs_007" level="1">
+    <prompt lang="en">Which geometry creates a cube?</prompt>
+    <answer correct="false">CubeMesh</answer>
+    <answer correct="false">SquareGeometry</answer>
+    <answer correct="true">BoxGeometry</answer>
+    <answer correct="false">BlockGeometry</answer>
+    <explanation lang="en">new THREE.BoxGeometry(1, 1, 1) creates a box with a width, height and depth of 1, which is a cube.</explanation>
+  </question>
+  <question id="prog_threejs_008" level="1">
+    <prompt lang="en">Which axis points up by default in three.js?</prompt>
+    <answer correct="false">X</answer>
+    <answer correct="true">Y</answer>
+    <answer correct="false">Z</answer>
+    <answer correct="false">W</answer>
+    <explanation lang="en">In three.js the positive Y axis is up. Object3D.DEFAULT_UP is (0, 1, 0) as well.</explanation>
+  </question>
+  <question id="prog_threejs_009" level="1">
+    <prompt lang="en">In which unit are the values of mesh.rotation?</prompt>
+    <answer correct="true">Radians</answer>
+    <answer correct="false">Degrees</answer>
+    <answer correct="false">Full turns</answer>
+    <answer correct="false">Gradians</answer>
+    <explanation lang="en">Rotation angles are in radians: Math.PI is half a turn and 2 * Math.PI is a full turn.</explanation>
+  </question>
+  <question id="prog_threejs_010" level="1">
+    <prompt lang="en">Which line turns a mesh 90 degrees around the Y axis?</prompt>
+    <answer correct="true">mesh.rotation.y = Math.PI / 2</answer>
+    <answer correct="false">mesh.rotation.y = 90</answer>
+    <answer correct="false">mesh.rotate(0, 90, 0)</answer>
+    <answer correct="false">mesh.position.y = Math.PI</answer>
+    <explanation lang="en">90 degrees is a quarter turn, which is Math.PI / 2 radians. A value of 90 would mean over 14 full turns.</explanation>
+  </question>
+  <question id="prog_threejs_011" level="1">
+    <prompt lang="en">How do you put a mesh into a scene?</prompt>
+    <answer correct="false">scene.push(mesh)</answer>
+    <answer correct="false">mesh.render(scene)</answer>
+    <answer correct="false">scene.insert(mesh)</answer>
+    <answer correct="true">scene.add(mesh)</answer>
+    <explanation lang="en">add() makes the mesh a child of the scene, so the renderer draws it.</explanation>
+  </question>
+  <question id="prog_threejs_012" level="1">
+    <prompt lang="en">Which material shows a flat color and ignores all lights?</prompt>
+    <answer correct="false">MeshStandardMaterial</answer>
+    <answer correct="true">MeshBasicMaterial</answer>
+    <answer correct="false">MeshPhongMaterial</answer>
+    <answer correct="false">MeshLambertMaterial</answer>
+    <explanation lang="en">MeshBasicMaterial is unlit: it draws its color or texture as is, so it is visible even with no lights.</explanation>
+  </question>
+  <question id="prog_threejs_013" level="1">
+    <prompt lang="en">A MeshStandardMaterial cube is in a scene with no lights or env map. How does it look?</prompt>
+    <answer correct="false">White</answer>
+    <answer correct="false">Its normal color</answer>
+    <answer correct="true">Black</answer>
+    <answer correct="false">See-through</answer>
+    <explanation lang="en">MeshStandardMaterial is lit by lights. With no light reaching it, it reflects nothing and renders black.</explanation>
+  </question>
+  <question id="prog_threejs_014" level="1">
+    <prompt lang="en">Which property moves an object around the scene?</prompt>
+    <answer correct="true">position</answer>
+    <answer correct="false">place</answer>
+    <answer correct="false">offset</answer>
+    <answer correct="false">coords</answer>
+    <explanation lang="en">position is a Vector3, so mesh.position.set(1, 2, 3) or mesh.position.x = 1 moves the object.</explanation>
+  </question>
+  <question id="prog_threejs_015" level="1">
+    <prompt lang="en">What does mesh.scale.set(2, 2, 2) do?</prompt>
+    <answer correct="false">Moves it 2 units on each axis</answer>
+    <answer correct="false">Turns it twice on each axis</answer>
+    <answer correct="true">Doubles its size on each axis</answer>
+    <answer correct="false">Makes two copies of it</answer>
+    <explanation lang="en">scale multiplies the size along X, Y and Z. A scale of 1 is the original size.</explanation>
+  </question>
+  <question id="prog_threejs_016" level="1">
+    <prompt lang="en">What is the recommended way to run a three.js render loop?</prompt>
+    <answer correct="false">setInterval(animate, 1000 / 60)</answer>
+    <answer correct="false">while (true) renderer.render()</answer>
+    <answer correct="false">scene.setRenderLoop(animate)</answer>
+    <answer correct="true">renderer.setAnimationLoop(animate)</answer>
+    <explanation lang="en">setAnimationLoop calls the function before each screen refresh, like requestAnimationFrame. A while loop would freeze the page.</explanation>
+  </question>
+  <question id="prog_threejs_017" level="1">
+    <prompt lang="en">What does wireframe: true in a material show?</prompt>
+    <answer correct="true">Only the triangle edges as lines</answer>
+    <answer correct="false">The object with a very shiny metal look</answer>
+    <answer correct="false">A box around the object</answer>
+    <answer correct="false">The object's shadow only</answer>
+    <explanation lang="en">In wireframe mode the material draws only the edges of the triangles, which helps to see the geometry.</explanation>
+  </question>
+  <question id="prog_threejs_018" level="1">
+    <prompt lang="en">Which light lights all objects equally, with no direction?</prompt>
+    <answer correct="false">DirectionalLight</answer>
+    <answer correct="false">SpotLight</answer>
+    <answer correct="true">AmbientLight</answer>
+    <answer correct="false">PointLight</answer>
+    <explanation lang="en">AmbientLight adds the same light to every surface. It has no direction, so it makes no highlights or shadows.</explanation>
+  </question>
+  <question id="prog_threejs_019" level="1">
+    <prompt lang="en">Which light acts like the sun, with parallel rays?</prompt>
+    <answer correct="true">DirectionalLight</answer>
+    <answer correct="false">PointLight</answer>
+    <answer correct="false">HemisphereLight</answer>
+    <answer correct="false">AmbientLight</answer>
+    <explanation lang="en">DirectionalLight shines in one direction everywhere, as if from very far away, so all its rays are parallel.</explanation>
+  </question>
+  <question id="prog_threejs_020" level="1">
+    <prompt lang="en">Which light is like a bare bulb, shining in all directions from one point?</prompt>
+    <answer correct="false">SpotLight</answer>
+    <answer correct="false">DirectionalLight</answer>
+    <answer correct="false">AmbientLight</answer>
+    <answer correct="true">PointLight</answer>
+    <explanation lang="en">PointLight sends light from its position in every direction, and the light gets weaker with distance.</explanation>
+  </question>
+  <question id="prog_threejs_021" level="1">
+    <prompt lang="en">Which light shines in a cone, like a flashlight?</prompt>
+    <answer correct="true">SpotLight</answer>
+    <answer correct="false">PointLight</answer>
+    <answer correct="false">ConeLight</answer>
+    <answer correct="false">FlashLight</answer>
+    <explanation lang="en">SpotLight shines from one point toward its target, inside a cone whose width is set by angle.</explanation>
+  </question>
+  <question id="prog_threejs_022" level="1">
+    <prompt lang="en">The camera and a cube are both at (0, 0, 0) and nothing shows. What is the usual fix?</prompt>
+    <answer correct="false">Add a second WebGLRenderer</answer>
+    <answer correct="true">Set camera.position.z = 5</answer>
+    <answer correct="false">Scale the cube down to 0.1</answer>
+    <answer correct="false">Rotate the camera by Math.PI around Y</answer>
+    <explanation lang="en">Inside the cube the camera sees only back faces, which are not drawn. Moving the camera back shows the cube.</explanation>
+  </question>
+  <question id="prog_threejs_023" level="1">
+    <prompt lang="en">Which loader loads an image file as a texture?</prompt>
+    <answer correct="false">PhotoLoader</answer>
+    <answer correct="false">FileLoader</answer>
+    <answer correct="false">GLTFLoader</answer>
+    <answer correct="true">TextureLoader</answer>
+    <explanation lang="en">new THREE.TextureLoader().load('wood.jpg') returns a Texture that a material can use.</explanation>
+  </question>
+  <question id="prog_threejs_024" level="1">
+    <prompt lang="en">Which material property puts an image on the surface?</prompt>
+    <answer correct="false">image</answer>
+    <answer correct="true">map</answer>
+    <answer correct="false">texture</answer>
+    <answer correct="false">skin</answer>
+    <explanation lang="en">The map property holds the color texture, as in new THREE.MeshStandardMaterial({ map: texture }).</explanation>
+  </question>
+  <question id="prog_threejs_025" level="1">
+    <prompt lang="en">Which file format does three.js recommend for 3D models?</prompt>
+    <answer correct="true">glTF (.gltf or .glb)</answer>
+    <answer correct="false">OBJ (.obj with .mtl)</answer>
+    <answer correct="false">STL (.stl)</answer>
+    <answer correct="false">Blender (.blend)</answer>
+    <explanation lang="en">glTF is an open standard built for real-time 3D, and GLTFLoader supports meshes, materials and animations.</explanation>
+  </question>
+  <question id="prog_threejs_026" level="1">
+    <prompt lang="en">What do OrbitControls let users do?</prompt>
+    <answer correct="false">Walk through the scene with WASD keys</answer>
+    <answer correct="true">Rotate, zoom and pan around a target</answer>
+    <answer correct="false">Edit the vertices of a mesh by dragging</answer>
+    <answer correct="false">Record the camera path as a video file</answer>
+    <explanation lang="en">OrbitControls moves the camera around a target point with mouse or touch: drag to orbit, wheel to zoom.</explanation>
+  </question>
+  <question id="prog_threejs_027" level="1">
+    <prompt lang="en">Which object groups several meshes so they move together?</prompt>
+    <answer correct="true">THREE.Group</answer>
+    <answer correct="false">THREE.Array</answer>
+    <answer correct="false">THREE.Bundle</answer>
+    <answer correct="false">THREE.Layer</answer>
+    <explanation lang="en">A Group is an empty Object3D. Its children follow its position, rotation and scale.</explanation>
+  </question>
+  <question id="prog_threejs_028" level="1">
+    <prompt lang="en">In a material, what color is 0xff0000?</prompt>
+    <answer correct="false">Green</answer>
+    <answer correct="false">Blue</answer>
+    <answer correct="false">White</answer>
+    <answer correct="true">Red</answer>
+    <explanation lang="en">Hex colors are written 0xRRGGBB. ff is full red, and green and blue are 00.</explanation>
+  </question>
+  <question id="prog_threejs_029" level="1">
+    <prompt lang="en">How do you give a scene a solid background color?</prompt>
+    <answer correct="false">scene.fillColor = new THREE.Color('red')</answer>
+    <answer correct="false">camera.bgColor = new THREE.Color('red')</answer>
+    <answer correct="false">renderer.bg = new THREE.Color('red')</answer>
+    <answer correct="true">scene.background = new THREE.Color('red')</answer>
+    <explanation lang="en">scene.background accepts a Color, a texture or a cube texture and fills the empty parts of the frame.</explanation>
+  </question>
+  <question id="prog_threejs_030" level="1">
+    <prompt lang="en">Which browser API does WebGLRenderer use to draw with the GPU?</prompt>
+    <answer correct="false">Canvas 2D</answer>
+    <answer correct="true">WebGL</answer>
+    <answer correct="false">WebAssembly</answer>
+    <answer correct="false">Web Audio</answer>
+    <explanation lang="en">WebGL lets JavaScript run GPU shaders in a canvas. three.js hides its low-level calls behind scenes and meshes.</explanation>
+  </question>
+  <question id="prog_threejs_031" level="1">
+    <prompt lang="en">What shape does PlaneGeometry create?</prompt>
+    <answer correct="false">A thin cube shape</answer>
+    <answer correct="false">A flat round disc</answer>
+    <answer correct="false">A pyramid</answer>
+    <answer correct="true">A flat rectangle</answer>
+    <explanation lang="en">PlaneGeometry(width, height) is a flat rectangle made of triangles. A flat round shape is CircleGeometry.</explanation>
+  </question>
+  <question id="prog_threejs_032" level="1">
+    <prompt lang="en">What does adding fog to a scene do?</prompt>
+    <answer correct="true">Fades far objects into a color</answer>
+    <answer correct="false">Blurs the whole picture</answer>
+    <answer correct="false">Adds moving clouds to the sky</answer>
+    <answer correct="false">Makes all objects see-through</answer>
+    <explanation lang="en">scene.fog = new THREE.Fog(color, near, far) blends objects toward the fog color as their distance grows.</explanation>
+  </question>
+  <question id="prog_threejs_033" level="1">
+    <prompt lang="en">How do you install three.js in a project with npm?</prompt>
+    <answer correct="false">npm install webgl-three</answer>
+    <answer correct="false">npm three install</answer>
+    <answer correct="true">npm install three</answer>
+    <answer correct="false">npm install @three/core</answer>
+    <explanation lang="en">The official package is named three. After installing, import * as THREE from 'three' loads it.</explanation>
+  </question>
+  <question id="prog_threejs_034" level="1">
+    <prompt lang="en">Which line imports all of three.js as one object?</prompt>
+    <answer correct="true">import * as THREE from 'three';</answer>
+    <answer correct="false">import THREE from 'three/all.js';</answer>
+    <answer correct="false">import { THREE } from 'three/core';</answer>
+    <answer correct="false">include THREE from 'three';</answer>
+    <explanation lang="en">three has no default export, so import * as THREE collects all its named exports into one THREE object.</explanation>
+  </question>
+  <question id="prog_threejs_035" level="1">
+    <prompt lang="en">What does the fov of a PerspectiveCamera set?</prompt>
+    <answer correct="true">How wide the view angle is</answer>
+    <answer correct="false">How far the camera can see</answer>
+    <answer correct="false">How bright the picture is</answer>
+    <answer correct="false">How many frames per second</answer>
+    <explanation lang="en">fov is the field of view in degrees. A larger value shows more of the scene, like a wide-angle lens.</explanation>
+  </question>
+  <question id="prog_threejs_036" level="1">
+    <prompt lang="en">Which helper draws the X, Y and Z axes as colored lines?</prompt>
+    <answer correct="false">GridHelper</answer>
+    <answer correct="false">ArrowHelper</answer>
+    <answer correct="true">AxesHelper</answer>
+    <answer correct="false">BoxHelper</answer>
+    <explanation lang="en">AxesHelper draws X in red, Y in green and Z in blue, which helps to see where things point.</explanation>
+  </question>
+  <question id="prog_threejs_037" level="1">
+    <prompt lang="en">What does mesh.visible = false do?</prompt>
+    <answer correct="false">Removes it from the scene</answer>
+    <answer correct="false">Frees the memory it uses on the GPU</answer>
+    <answer correct="false">Makes it half see-through</answer>
+    <answer correct="true">Hides it, still in the scene</answer>
+    <explanation lang="en">An invisible object is skipped when drawing, along with its children, but stays in the scene graph.</explanation>
+  </question>
+  <question id="prog_threejs_038" level="1">
+    <prompt lang="en">What basic shape does the GPU use to build 3D surfaces?</prompt>
+    <answer correct="false">Circles</answer>
+    <answer correct="false">Rectangles</answer>
+    <answer correct="false">Cubes</answer>
+    <answer correct="true">Triangles</answer>
+    <explanation lang="en">Meshes are made of triangles, because any three points lie on one flat plane and GPUs draw them very fast.</explanation>
+  </question>
+  <question id="prog_threejs_039" level="1">
+    <prompt lang="en">What is a texture in three.js?</prompt>
+    <answer correct="true">An image applied to a surface</answer>
+    <answer correct="false">A list of all lights in the scene</answer>
+    <answer correct="false">A type of camera lens</answer>
+    <answer correct="false">The shape of a mesh</answer>
+    <explanation lang="en">A Texture is usually an image that the material spreads over the surface using the geometry's UV coordinates.</explanation>
+  </question>
+  <question id="prog_threejs_040" level="1">
+    <prompt lang="en">Which geometry makes a ball?</prompt>
+    <answer correct="false">BallGeometry</answer>
+    <answer correct="true">SphereGeometry</answer>
+    <answer correct="false">GlobeGeometry</answer>
+    <answer correct="false">RoundGeometry</answer>
+    <explanation lang="en">SphereGeometry(radius, widthSegments, heightSegments) builds a sphere. CircleGeometry is a flat disc.</explanation>
+  </question>
+  <question id="prog_threejs_041" level="2">
+    <prompt lang="en">PerspectiveCamera(75, w / h, 0.1, 1000): what is 0.1?</prompt>
+    <answer correct="true">The near clipping plane</answer>
+    <answer correct="false">The aspect ratio of the view</answer>
+    <answer correct="false">The camera's zoom level</answer>
+    <answer correct="false">The far clipping plane</answer>
+    <explanation lang="en">The arguments are fov, aspect, near and far. Anything closer than near or farther than far is not drawn.</explanation>
+  </question>
+  <question id="prog_threejs_042" level="2">
+    <prompt lang="en">Which value is usually passed as the camera's aspect?</prompt>
+    <answer correct="false">height / width</answer>
+    <answer correct="false">The fov in radians</answer>
+    <answer correct="false">Always 1</answer>
+    <answer correct="true">width / height</answer>
+    <explanation lang="en">aspect is the canvas width divided by its height. A wrong value stretches or squashes the picture.</explanation>
+  </question>
+  <question id="prog_threejs_043" level="2">
+    <prompt lang="en">After changing camera.aspect or fov, what must you call?</prompt>
+    <answer correct="false">camera.updateMatrixWorld()</answer>
+    <answer correct="false">renderer.compile(scene)</answer>
+    <answer correct="true">camera.updateProjectionMatrix()</answer>
+    <answer correct="false">scene.updateMatrixWorld(true)</answer>
+    <explanation lang="en">The projection matrix is cached. updateProjectionMatrix() rebuilds it from fov, aspect, near, far and zoom.</explanation>
+  </question>
+  <question id="prog_threejs_044" level="2">
+    <prompt lang="en">On a window resize, what must be updated besides the camera?</prompt>
+    <answer correct="false">controls.resize(w, h)</answer>
+    <answer correct="false">camera.setSize(w, h)</answer>
+    <answer correct="false">scene.setSize(w, h)</answer>
+    <answer correct="true">renderer.setSize(w, h)</answer>
+    <explanation lang="en">renderer.setSize() resizes the canvas and its drawing buffer, so the picture keeps filling the window sharply.</explanation>
+  </question>
+  <question id="prog_threejs_045" level="2">
+    <prompt lang="en">Why call renderer.setPixelRatio(window.devicePixelRatio)?</prompt>
+    <answer correct="false">To render faster on phones</answer>
+    <answer correct="false">To keep the canvas a fixed size</answer>
+    <answer correct="false">To make the colors right on new HDR screens</answer>
+    <answer correct="true">To stay sharp on high-DPI screens</answer>
+    <explanation lang="en">On high-DPI screens one CSS pixel holds several device pixels. Matching the ratio renders more pixels and looks sharp.</explanation>
+  </question>
+  <question id="prog_threejs_046" level="2">
+    <prompt lang="en">In which camera do objects keep the same size at any distance?</prompt>
+    <answer correct="false">PerspectiveCamera</answer>
+    <answer correct="false">ArrayCamera</answer>
+    <answer correct="true">OrthographicCamera</answer>
+    <answer correct="false">CubeCamera</answer>
+    <explanation lang="en">OrthographicCamera uses a box-shaped view with parallel projection, common in 2D, CAD and isometric games.</explanation>
+  </question>
+  <question id="prog_threejs_047" level="2">
+    <prompt lang="en">Where do you import OrbitControls from?</prompt>
+    <answer correct="false">'three/src/controls/OrbitControls.js'</answer>
+    <answer correct="false">'three/core/OrbitControls.js'</answer>
+    <answer correct="false">'three/extra/controls/OrbitControls.js'</answer>
+    <answer correct="true">'three/addons/controls/OrbitControls.js'</answer>
+    <explanation lang="en">OrbitControls is an addon, not part of the core. The three/addons/ path maps to the package's examples/jsm folder.</explanation>
+  </question>
+  <question id="prog_threejs_048" level="2">
+    <prompt lang="en">controls.enableDamping = true is set. What is now needed in the render loop?</prompt>
+    <answer correct="false">controls.dispose()</answer>
+    <answer correct="false">controls.reset()</answer>
+    <answer correct="false">controls.saveState()</answer>
+    <answer correct="true">controls.update()</answer>
+    <explanation lang="en">Damping keeps the motion going after the user lets go, so OrbitControls must update() every frame to apply it.</explanation>
+  </question>
+  <question id="prog_threejs_049" level="2">
+    <prompt lang="en">Which lighting model does MeshStandardMaterial use?</prompt>
+    <answer correct="false">Unlit flat color with no lights</answer>
+    <answer correct="false">Blinn-Phong with shininess</answer>
+    <answer correct="true">PBR with metalness and roughness</answer>
+    <answer correct="false">Toon shading with color steps</answer>
+    <explanation lang="en">MeshStandardMaterial is physically based (PBR): metalness and roughness describe the surface like real materials.</explanation>
+  </question>
+  <question id="prog_threejs_050" level="2">
+    <prompt lang="en">In MeshStandardMaterial, which roughness gives a sharp, mirror-like shine?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">0.5</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">100</answer>
+    <explanation lang="en">roughness runs from 0 (smooth, sharp reflections) to 1 (fully matte). The default is 1.</explanation>
+  </question>
+  <question id="prog_threejs_051" level="2">
+    <prompt lang="en">What does metalness: 1 make a MeshStandardMaterial look like?</prompt>
+    <answer correct="false">Glass</answer>
+    <answer correct="false">Plastic</answer>
+    <answer correct="false">Rubber</answer>
+    <answer correct="true">Metal</answer>
+    <explanation lang="en">metalness 1 behaves like metal: no diffuse color, and its color tints the reflections. 0 is a non-metal.</explanation>
+  </question>
+  <question id="prog_threejs_052" level="2">
+    <prompt lang="en">Which MeshPhongMaterial property sets how tight its highlight is?</prompt>
+    <answer correct="false">roughness</answer>
+    <answer correct="false">metalness</answer>
+    <answer correct="true">shininess</answer>
+    <answer correct="false">gloss</answer>
+    <explanation lang="en">Phong uses shininess (default 30) and a specular color. Higher shininess gives a smaller, sharper highlight.</explanation>
+  </question>
+  <question id="prog_threejs_053" level="2">
+    <prompt lang="en">How does MeshNormalMaterial color a surface?</prompt>
+    <answer correct="false">By the light falling on it</answer>
+    <answer correct="true">By the direction its normals point</answer>
+    <answer correct="false">By its distance from the camera</answer>
+    <answer correct="false">By a random color per face</answer>
+    <explanation lang="en">It maps the normal's X, Y, Z to red, green, blue. It ignores lights, which makes it handy for debugging.</explanation>
+  </question>
+  <question id="prog_threejs_054" level="2">
+    <prompt lang="en">A plane vanishes when the camera looks at its back. What fixes it?</prompt>
+    <answer correct="true">side: THREE.DoubleSide</answer>
+    <answer correct="false">transparent: true</answer>
+    <answer correct="false">depthTest: false</answer>
+    <answer correct="false">visible: true, opacity: 1</answer>
+    <explanation lang="en">Materials draw only front faces by default (FrontSide). DoubleSide draws both sides of every triangle.</explanation>
+  </question>
+  <question id="prog_threejs_055" level="2">
+    <prompt lang="en">A material has opacity: 0.5 but still looks solid. What is missing?</prompt>
+    <answer correct="false">alpha: 0.5</answer>
+    <answer correct="false">blending: THREE.NoBlending</answer>
+    <answer correct="true">transparent: true</answer>
+    <answer correct="false">visible: true</answer>
+    <explanation lang="en">opacity is used only when transparent is true. Then three.js blends the object and draws it after opaque ones.</explanation>
+  </question>
+  <question id="prog_threejs_056" level="2">
+    <prompt lang="en">What does a HemisphereLight provide?</prompt>
+    <answer correct="false">A cone of light from one point</answer>
+    <answer correct="false">Parallel rays with sharp shadows</answer>
+    <answer correct="true">Sky color above, ground color below</answer>
+    <answer correct="false">Light from a glowing rectangle</answer>
+    <explanation lang="en">HemisphereLight blends a sky color and a ground color by the surface's direction. It is cheap and casts no shadows.</explanation>
+  </question>
+  <question id="prog_threejs_057" level="2">
+    <prompt lang="en">Which three.js renderer can draw with the WebGPU API?</prompt>
+    <answer correct="false">WebGLRenderer</answer>
+    <answer correct="true">WebGPURenderer</answer>
+    <answer correct="false">CSS3DRenderer</answer>
+    <answer correct="false">SVGRenderer</answer>
+    <explanation lang="en">WebGPURenderer, imported from three/webgpu, targets WebGPU. WebGLRenderer is the long-standing WebGL 2 renderer.</explanation>
+  </question>
+  <question id="prog_threejs_058" level="2">
+    <prompt lang="en">Shadows are set on the renderer, light and box, but the floor shows none. What is missing?</prompt>
+    <answer correct="false">floor.castShadow = true</answer>
+    <answer correct="false">light.shadow = true</answer>
+    <answer correct="true">floor.receiveShadow = true</answer>
+    <answer correct="false">renderer.shadows = true</answer>
+    <explanation lang="en">Each mesh opts in: castShadow to throw shadows, and receiveShadow to show shadows that fall on it.</explanation>
+  </question>
+  <question id="prog_threejs_059" level="2">
+    <prompt lang="en">Which line turns on shadows in WebGLRenderer?</prompt>
+    <answer correct="false">renderer.enableShadowMaps(true)</answer>
+    <answer correct="false">renderer.castShadow = true</answer>
+    <answer correct="true">renderer.shadowMap.enabled = true</answer>
+    <answer correct="false">renderer.shadowMap.autoUpdate = true</answer>
+    <explanation lang="en">Shadow maps are off by default. After this, lights and meshes still need castShadow and receiveShadow.</explanation>
+  </question>
+  <question id="prog_threejs_060" level="2">
+    <prompt lang="en">Which way does a new PlaneGeometry face?</prompt>
+    <answer correct="false">Up, lying flat along +Y</answer>
+    <answer correct="true">Toward +Z, standing upright</answer>
+    <answer correct="false">Down, lying flat along -Y</answer>
+    <answer correct="false">Toward +X, standing sideways</answer>
+    <explanation lang="en">PlaneGeometry lies in the XY plane facing +Z. For a floor, rotate it with rotation.x = -Math.PI / 2.</explanation>
+  </question>
+  <question id="prog_threejs_061" level="2">
+    <prompt lang="en">In SphereGeometry(1, 32, 16), what do 32 and 16 set?</prompt>
+    <answer correct="false">The radius at the equator and poles</answer>
+    <answer correct="false">The colors of the north and south poles</answer>
+    <answer correct="false">The texture width and height in pixels</answer>
+    <answer correct="true">The number of segments (smoothness)</answer>
+    <explanation lang="en">They are widthSegments and heightSegments. More segments mean more triangles and a rounder sphere.</explanation>
+  </question>
+  <question id="prog_threejs_062" level="2">
+    <prompt lang="en">Why rotate with mesh.rotation.y += speed * delta instead of += 0.01 per frame?</prompt>
+    <answer correct="false">It keeps the GPU memory lower</answer>
+    <answer correct="false">It avoids gimbal lock</answer>
+    <answer correct="true">Same speed at any frame rate</answer>
+    <answer correct="false">It renders more sharply</answer>
+    <explanation lang="en">A fixed step per frame runs twice as fast at 120 Hz as at 60 Hz. Scaling by delta in seconds keeps it steady.</explanation>
+  </question>
+  <question id="prog_threejs_063" level="2">
+    <prompt lang="en">After GLTFLoader loads a model, what do you usually add to the scene?</prompt>
+    <answer correct="false">gltf.mesh</answer>
+    <answer correct="false">gltf.root</answer>
+    <answer correct="true">gltf.scene</answer>
+    <answer correct="false">gltf.node</answer>
+    <explanation lang="en">The result holds scene (a Group with the model) plus scenes, animations, cameras and asset info.</explanation>
+  </question>
+  <question id="prog_threejs_064" level="2">
+    <prompt lang="en">What is the difference between .gltf and .glb?</prompt>
+    <answer correct="false">.glb is an older version of the format</answer>
+    <answer correct="false">.glb holds only the animation data</answer>
+    <answer correct="false">.glb is a compressed image format</answer>
+    <answer correct="true">.glb is the single-file binary form</answer>
+    <explanation lang="en">A .gltf file is JSON that may point to separate .bin and image files. A .glb packs JSON, buffers and textures in one file.</explanation>
+  </question>
+  <question id="prog_threejs_065" level="2">
+    <prompt lang="en">A color texture (JPEG) looks washed out. Which colorSpace should it have?</prompt>
+    <answer correct="false">THREE.NoColorSpace</answer>
+    <answer correct="false">THREE.LinearSRGBColorSpace</answer>
+    <answer correct="true">THREE.SRGBColorSpace</answer>
+    <answer correct="false">THREE.HDRColorSpace</answer>
+    <explanation lang="en">Color images like JPEGs are stored in sRGB. Setting texture.colorSpace = THREE.SRGBColorSpace decodes them correctly.</explanation>
+  </question>
+  <question id="prog_threejs_066" level="2">
+    <prompt lang="en">texture.repeat.set(4, 4) only stretches the edge pixels. What else is needed?</prompt>
+    <answer correct="false">texture.flipY = false</answer>
+    <answer correct="true">wrapS and wrapT = RepeatWrapping</answer>
+    <answer correct="false">texture.colorSpace = SRGBColorSpace</answer>
+    <answer correct="false">magFilter = NearestFilter</answer>
+    <explanation lang="en">The default wrapping is ClampToEdgeWrapping. RepeatWrapping on wrapS and wrapT makes the image tile.</explanation>
+  </question>
+  <question id="prog_threejs_067" level="2">
+    <prompt lang="en">What is a Raycaster mostly used for?</prompt>
+    <answer correct="false">Tracing light rays for shadows</answer>
+    <answer correct="false">Loading models in a worker thread</answer>
+    <answer correct="false">Making light beams visible in fog</answer>
+    <answer correct="true">Picking objects under the mouse</answer>
+    <explanation lang="en">A Raycaster shoots a ray from the camera through the pointer and returns the objects it hits.</explanation>
+  </question>
+  <question id="prog_threejs_068" level="2">
+    <prompt lang="en">raycaster.setFromCamera(pointer, camera): what range must pointer's x and y use?</prompt>
+    <answer correct="false">0 to 1 on both axes</answer>
+    <answer correct="true">-1 to 1 on both axes</answer>
+    <answer correct="false">Pixels from the top-left</answer>
+    <answer correct="false">0 to 100 percent</answer>
+    <explanation lang="en">These are normalized device coordinates: the canvas spans -1 to 1, with y pointing up, unlike screen pixels.</explanation>
+  </question>
+  <question id="prog_threejs_069" level="2">
+    <prompt lang="en">raycaster.intersectObjects(...) returns an array. What is element [0]?</prompt>
+    <answer correct="false">The first object added</answer>
+    <answer correct="false">The largest object</answer>
+    <answer correct="true">The nearest hit</answer>
+    <answer correct="false">The farthest hit</answer>
+    <explanation lang="en">Hits are sorted by distance, nearest first. Each one has distance, point, face and object.</explanation>
+  </question>
+  <question id="prog_threejs_070" level="2">
+    <prompt lang="en">Which AnimationMixer method must be called every frame?</prompt>
+    <answer correct="false">mixer.play(clipName)</answer>
+    <answer correct="true">mixer.update(delta)</answer>
+    <answer correct="false">mixer.render(scene)</answer>
+    <answer correct="false">mixer.tick(frameCount)</answer>
+    <explanation lang="en">update(delta) moves all its actions forward by delta seconds. Without it the animations stay frozen.</explanation>
+  </question>
+  <question id="prog_threejs_071" level="2">
+    <prompt lang="en">In what unit is the delta from Clock.getDelta() or Timer.getDelta()?</prompt>
+    <answer correct="false">Milliseconds</answer>
+    <answer correct="false">Frames</answer>
+    <answer correct="false">Microseconds</answer>
+    <answer correct="true">Seconds</answer>
+    <explanation lang="en">Both return the time since the last update in seconds, the unit that AnimationMixer.update() expects.</explanation>
+  </question>
+  <question id="prog_threejs_072" level="2">
+    <prompt lang="en">A child at (1, 0, 0) is added to a parent at (2, 0, 0). Where is the child in world space?</prompt>
+    <answer correct="true">(3, 0, 0)</answer>
+    <answer correct="false">(1, 0, 0)</answer>
+    <answer correct="false">(2, 0, 0)</answer>
+    <answer correct="false">(-1, 0, 0)</answer>
+    <explanation lang="en">A child's position is relative to its parent, so the offsets add up: 2 + 1 = 3 on X.</explanation>
+  </question>
+  <question id="prog_threejs_073" level="2">
+    <prompt lang="en">What does mesh.lookAt(0, 0, 0) do?</prompt>
+    <answer correct="false">Moves the mesh to the world origin</answer>
+    <answer correct="true">Rotates the mesh to face the origin</answer>
+    <answer correct="false">Moves the camera to the mesh</answer>
+    <answer correct="false">Scales the mesh down toward the origin</answer>
+    <explanation lang="en">lookAt only changes rotation, so the object faces the given point in world space. Its position stays.</explanation>
+  </question>
+  <question id="prog_threejs_074" level="2">
+    <prompt lang="en">What is a draw call?</prompt>
+    <answer correct="true">A CPU request for the GPU to draw</answer>
+    <answer correct="false">One frame shown on the screen</answer>
+    <answer correct="false">One vertex sent to the shader</answer>
+    <answer correct="false">One texture being uploaded to the GPU</answer>
+    <explanation lang="en">Each draw call has CPU overhead, so 1,000 separate meshes cost more than one InstancedMesh with 1,000 copies.</explanation>
+  </question>
+  <question id="prog_threejs_075" level="2">
+    <prompt lang="en">Which feature does three.js not include, so another library is needed?</prompt>
+    <answer correct="false">Loading glTF models</answer>
+    <answer correct="false">Shadows</answer>
+    <answer correct="true">A physics engine</answer>
+    <answer correct="false">Skeletal animation</answer>
+    <explanation lang="en">three.js handles graphics only. For collisions and gravity, apps add engines such as Rapier or cannon-es.</explanation>
+  </question>
+  <question id="prog_threejs_076" level="2">
+    <prompt lang="en">What does the setAnimationLoop callback receive as its first argument?</prompt>
+    <answer correct="false">The frame number so far</answer>
+    <answer correct="false">The delta time in seconds</answer>
+    <answer correct="false">The renderer that called it</answer>
+    <answer correct="true">A timestamp in milliseconds</answer>
+    <explanation lang="en">Like requestAnimationFrame, it passes a timestamp in milliseconds. In WebXR an XRFrame comes second.</explanation>
+  </question>
+  <question id="prog_threejs_077" level="2">
+    <prompt lang="en">Which material property makes a surface glow even with no light?</prompt>
+    <answer correct="false">opacity</answer>
+    <answer correct="true">emissive</answer>
+    <answer correct="false">specular</answer>
+    <answer correct="false">reflectivity</answer>
+    <explanation lang="en">emissive adds its own color on top of the lighting. It does not light other objects.</explanation>
+  </question>
+  <question id="prog_threejs_078" level="2">
+    <prompt lang="en">What is the usual convention for one unit of length in three.js?</prompt>
+    <answer correct="false">One pixel</answer>
+    <answer correct="false">One centimeter</answer>
+    <answer correct="true">One meter</answer>
+    <answer correct="false">One inch</answer>
+    <explanation lang="en">Units are arbitrary, but physical lights and glTF assume meters, so 1 unit = 1 meter is the norm.</explanation>
+  </question>
+  <question id="prog_threejs_079" level="2">
+    <prompt lang="en">Which way does a new PerspectiveCamera look?</prompt>
+    <answer correct="false">The +X axis</answer>
+    <answer correct="false">The +Z axis</answer>
+    <answer correct="true">The -Z axis</answer>
+    <answer correct="false">The -Y axis</answer>
+    <explanation lang="en">Cameras look down their local -Z axis, so a camera at z = 5 sees objects at the origin.</explanation>
+  </question>
+  <question id="prog_threejs_080" level="2">
+    <prompt lang="en">Is the three.js coordinate system left-handed or right-handed?</prompt>
+    <answer correct="false">Left-handed</answer>
+    <answer correct="true">Right-handed</answer>
+    <answer correct="false">It depends on the camera</answer>
+    <answer correct="false">It depends on the renderer</answer>
+    <explanation lang="en">It is right-handed: with +X right and +Y up, +Z points out of the screen toward the viewer, as in OpenGL.</explanation>
+  </question>
+  <question id="prog_threejs_081" level="3">
+    <prompt lang="en">How does BufferGeometry store its vertex data?</prompt>
+    <answer correct="false">As a plain array of Vector3 objects</answer>
+    <answer correct="true">As typed arrays in BufferAttributes</answer>
+    <answer correct="false">As an array of Face3 objects</answer>
+    <answer correct="false">In the pixels of a hidden texture</answer>
+    <explanation lang="en">Each attribute wraps a typed array such as Float32Array, which is uploaded straight to the GPU.</explanation>
+  </question>
+  <question id="prog_threejs_082" level="3">
+    <prompt lang="en">What itemSize does the 'uv' attribute of the built-in geometries have?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">4</answer>
+    <answer correct="true">2</answer>
+    <explanation lang="en">Each vertex has two texture coordinates, u and v, so itemSize is 2. position and normal use 3.</explanation>
+  </question>
+  <question id="prog_threejs_083" level="3">
+    <prompt lang="en">What does an index buffer (geometry.setIndex) give you?</prompt>
+    <answer correct="true">Triangles can share vertices</answer>
+    <answer correct="false">Faster texture loading</answer>
+    <answer correct="false">Objects sorted by depth</answer>
+    <answer correct="false">Names for each vertex</answer>
+    <explanation lang="en">The index lists which vertices form each triangle, so a vertex used by several triangles is stored once.</explanation>
+  </question>
+  <question id="prog_threejs_084" level="3">
+    <prompt lang="en">What are vertex normals mainly used for?</prompt>
+    <answer correct="false">Texture placement</answer>
+    <answer correct="false">Collision detection</answer>
+    <answer correct="true">Lighting calculations</answer>
+    <answer correct="false">Sorting transparent objects</answer>
+    <explanation lang="en">A normal shows which way the surface faces. Lit materials use it to work out how much light hits each point.</explanation>
+  </question>
+  <question id="prog_threejs_085" level="3">
+    <prompt lang="en">After changing values in geometry.attributes.position.array, what is needed?</prompt>
+    <answer correct="false">geometry.dispose()</answer>
+    <answer correct="false">mesh.updateMatrix()</answer>
+    <answer correct="false">mesh.needsUpdate = true</answer>
+    <answer correct="true">position.needsUpdate = true</answer>
+    <explanation lang="en">needsUpdate = true on the attribute tells three.js to upload the changed buffer to the GPU on the next render.</explanation>
+  </question>
+  <question id="prog_threejs_086" level="3">
+    <prompt lang="en">What does object.getWorldPosition() need as its argument?</prompt>
+    <answer correct="false">Nothing, it returns a new Vector3</answer>
+    <answer correct="true">A Vector3 to write the result into</answer>
+    <answer correct="false">The scene the object is in</answer>
+    <answer correct="false">The camera to measure from</answer>
+    <explanation lang="en">Like many three.js methods it writes into a target, e.g. getWorldPosition(new THREE.Vector3()), to avoid garbage.</explanation>
+  </question>
+  <question id="prog_threejs_087" level="3">
+    <prompt lang="en">Why use quaternions instead of Euler angles for rotation?</prompt>
+    <answer correct="true">No gimbal lock and smooth blending</answer>
+    <answer correct="false">They use less memory than three angles</answer>
+    <answer correct="false">The GPU accepts only quaternions</answer>
+    <answer correct="false">They store the angles in degrees</answer>
+    <explanation lang="en">Euler angles can lose an axis (gimbal lock). Quaternions avoid it and blend smoothly between two rotations.</explanation>
+  </question>
+  <question id="prog_threejs_088" level="3">
+    <prompt lang="en">You change mesh.rotation.y. What happens to mesh.quaternion?</prompt>
+    <answer correct="true">It updates to the same rotation</answer>
+    <answer correct="false">It stays the same, they are separate</answer>
+    <answer correct="false">It resets to no rotation</answer>
+    <answer correct="false">It is used only by cameras</answer>
+    <explanation lang="en">rotation and quaternion are linked: changing one of them updates the other automatically.</explanation>
+  </question>
+  <question id="prog_threejs_089" level="3">
+    <prompt lang="en">What does mesh.clone() do with the geometry and material?</prompt>
+    <answer correct="false">Deep-copies both</answer>
+    <answer correct="true">Shares them with the original</answer>
+    <answer correct="false">Copies only the material</answer>
+    <answer correct="false">Leaves the clone without them</answer>
+    <explanation lang="en">clone() copies the object and its transform, but the new mesh points to the same geometry and material.</explanation>
+  </question>
+  <question id="prog_threejs_090" level="3">
+    <prompt lang="en">50 meshes share one material. The code sets its color to red. What changes?</prompt>
+    <answer correct="false">Only the first mesh</answer>
+    <answer correct="false">Only meshes added later</answer>
+    <answer correct="true">All 50 meshes</answer>
+    <answer correct="false">Nothing until reload</answer>
+    <explanation lang="en">A material is shared by reference, so changing it changes every mesh that uses it.</explanation>
+  </question>
+  <question id="prog_threejs_091" level="3">
+    <prompt lang="en">A mesh is removed with scene.remove(). What happens to its GPU memory?</prompt>
+    <answer correct="true">Kept until dispose() is called</answer>
+    <answer correct="false">Freed right away with the mesh</answer>
+    <answer correct="false">Freed on the next frame</answer>
+    <answer correct="false">Moved over to the CPU</answer>
+    <explanation lang="en">Geometries, materials and textures stay on the GPU until their dispose() is called, even after removal.</explanation>
+  </question>
+  <question id="prog_threejs_092" level="3">
+    <prompt lang="en">What is InstancedMesh for?</prompt>
+    <answer correct="false">Loading a mesh inside a web worker</answer>
+    <answer correct="false">Switching levels of detail by distance</answer>
+    <answer correct="true">Many copies of a mesh in one draw call</answer>
+    <answer correct="false">Sharing one mesh between two scenes</answer>
+    <explanation lang="en">InstancedMesh draws the same geometry and material many times, with a matrix per instance, in one draw call.</explanation>
+  </question>
+  <question id="prog_threejs_093" level="3">
+    <prompt lang="en">After instancedMesh.setMatrixAt(i, matrix) in a loop, what else is needed?</prompt>
+    <answer correct="true">instanceMatrix.needsUpdate = true</answer>
+    <answer correct="false">instancedMesh.updateMatrixWorld(true)</answer>
+    <answer correct="false">geometry.computeBoundingBox()</answer>
+    <answer correct="false">material.needsUpdate = true</answer>
+    <explanation lang="en">setMatrixAt writes into the instanceMatrix buffer, and needsUpdate = true uploads it to the GPU.</explanation>
+  </question>
+  <question id="prog_threejs_094" level="3">
+    <prompt lang="en">What does THREE.LOD do?</prompt>
+    <answer correct="false">Loads models only when needed</answer>
+    <answer correct="true">Swaps in simpler models at a distance</answer>
+    <answer correct="false">Lowers the texture quality</answer>
+    <answer correct="false">Locks objects so they cannot move</answer>
+    <explanation lang="en">LOD (level of detail) holds versions added with addLevel(object, distance) and shows the one fitting the camera distance.</explanation>
+  </question>
+  <question id="prog_threejs_095" level="3">
+    <prompt lang="en">What is frustum culling?</prompt>
+    <answer correct="false">Cutting meshes along the near plane</answer>
+    <answer correct="true">Skipping objects outside the view</answer>
+    <answer correct="false">Deleting unseen triangles from files</answer>
+    <answer correct="false">Hiding objects behind other objects</answer>
+    <explanation lang="en">Before drawing, three.js tests each object's bounding sphere against the camera frustum and skips those outside.</explanation>
+  </question>
+  <question id="prog_threejs_096" level="3">
+    <prompt lang="en">Which renderer field shows how many draw calls the last frame used?</prompt>
+    <answer correct="false">renderer.info.memory.geometries</answer>
+    <answer correct="false">renderer.capabilities.maxCalls</answer>
+    <answer correct="true">renderer.info.render.calls</answer>
+    <answer correct="false">renderer.stats.drawCount</answer>
+    <explanation lang="en">renderer.info.render has calls, triangles, points and lines for the last frame. info.memory counts resources.</explanation>
+  </question>
+  <question id="prog_threejs_097" level="3">
+    <prompt lang="en">What is Draco used for with glTF?</prompt>
+    <answer correct="false">Encrypting the model file</answer>
+    <answer correct="false">Baking lighting into textures</answer>
+    <answer correct="false">Converting FBX to glTF</answer>
+    <answer correct="true">Compressing mesh geometry</answer>
+    <explanation lang="en">Draco shrinks vertex data a lot. GLTFLoader reads it through a DRACOLoader set with setDRACOLoader().</explanation>
+  </question>
+  <question id="prog_threejs_098" level="3">
+    <prompt lang="en">An importmap for three.js from a CDN usually maps which two specifiers?</prompt>
+    <answer correct="false">'THREE' and 'three/jsm'</answer>
+    <answer correct="false">'three.js' and 'three/examples/'</answer>
+    <answer correct="false">'three' and 'three/src/'</answer>
+    <answer correct="true">'three' and 'three/addons/'</answer>
+    <explanation lang="en">'three' points to build/three.module.js and 'three/addons/' to examples/jsm/, so imports work as with npm.</explanation>
+  </question>
+  <question id="prog_threejs_099" level="3">
+    <prompt lang="en">mixer is an AnimationMixer and clip = gltf.animations[0]. Which line plays it?</prompt>
+    <answer correct="false">mixer.update(clip, 0.016)</answer>
+    <answer correct="false">mixer.setClip(clip).start()</answer>
+    <answer correct="true">mixer.clipAction(clip).play()</answer>
+    <answer correct="false">new AnimationAction(clip).play()</answer>
+    <explanation lang="en">clipAction() returns an AnimationAction for the clip, and play() starts it. mixer.update(delta) then advances it.</explanation>
+  </question>
+  <question id="prog_threejs_100" level="3">
+    <prompt lang="en">walk and run are playing AnimationActions. Which call blends walk into run over 0.5 s?</prompt>
+    <answer correct="true">walk.crossFadeTo(run, 0.5)</answer>
+    <answer correct="false">walk.stop(); run.reset()</answer>
+    <answer correct="false">mixer.blend(walk, run)</answer>
+    <answer correct="false">run.replace(walk, 0.5)</answer>
+    <explanation lang="en">crossFadeTo fades the first action out and the second one in over the given seconds, with no visible jump.</explanation>
+  </question>
+  <question id="prog_threejs_101" level="3">
+    <prompt lang="en">Stripes of false shadow cover lit surfaces (shadow acne). What usually fixes it?</prompt>
+    <answer correct="true">Adjusting shadow.bias or normalBias</answer>
+    <answer correct="false">Turning off receiveShadow on all meshes</answer>
+    <answer correct="false">Lowering the light's shadow.mapSize</answer>
+    <answer correct="false">Using MeshBasicMaterial</answer>
+    <explanation lang="en">Acne comes from a surface shadowing itself due to depth precision. A small bias shifts the depth test past it.</explanation>
+  </question>
+  <question id="prog_threejs_102" level="3">
+    <prompt lang="en">Which camera type does a DirectionalLight use for its shadow?</prompt>
+    <answer correct="false">PerspectiveCamera</answer>
+    <answer correct="true">OrthographicCamera</answer>
+    <answer correct="false">CubeCamera</answer>
+    <answer correct="false">ArrayCamera</answer>
+    <explanation lang="en">Its rays are parallel, so its shadow camera is orthographic. Set its left, right, top and bottom to fit the scene.</explanation>
+  </question>
+  <question id="prog_threejs_103" level="3">
+    <prompt lang="en">How do you make a DirectionalLight's shadows sharper?</prompt>
+    <answer correct="false">Raise shadow.bias to a large value</answer>
+    <answer correct="false">Move the light much farther away</answer>
+    <answer correct="false">Turn on castShadow for the floor mesh too</answer>
+    <answer correct="true">Bigger mapSize, tighter shadow camera</answer>
+    <explanation lang="en">The shadow map's pixels spread over the shadow camera's area. More pixels or a smaller area gives finer shadows.</explanation>
+  </question>
+  <question id="prog_threejs_104" level="3">
+    <prompt lang="en">Changing directionalLight.target.position has no effect. Why?</prompt>
+    <answer correct="false">The target position is read-only</answer>
+    <answer correct="false">Only a SpotLight uses its target</answer>
+    <answer correct="true">The target is not added to the scene</answer>
+    <answer correct="false">The light must call lookAt() instead</answer>
+    <explanation lang="en">The target's world matrix updates only if it is in the scene, so add it with scene.add(light.target).</explanation>
+  </question>
+  <question id="prog_threejs_105" level="3">
+    <prompt lang="en">What are mipmaps?</prompt>
+    <answer correct="false">Textures that store terrain height data</answer>
+    <answer correct="true">Smaller, prefiltered texture copies</answer>
+    <answer correct="false">Maps of where the shadows fall</answer>
+    <answer correct="false">Lists of texture file names</answer>
+    <explanation lang="en">Each mipmap level is half the size of the one before. Distant surfaces sample a small level, which avoids shimmer.</explanation>
+  </question>
+  <question id="prog_threejs_106" level="3">
+    <prompt lang="en">A pixel-art texture looks blurry when enlarged. Which setting keeps it crisp?</prompt>
+    <answer correct="false">texture.anisotropy = 16</answer>
+    <answer correct="false">colorSpace = SRGBColorSpace</answer>
+    <answer correct="false">texture.generateMipmaps = true</answer>
+    <answer correct="true">magFilter = THREE.NearestFilter</answer>
+    <explanation lang="en">magFilter controls enlarging. NearestFilter takes the closest texel instead of blending, so pixels stay sharp.</explanation>
+  </question>
+  <question id="prog_threejs_107" level="3">
+    <prompt lang="en">Which colorSpace should a normal map texture keep?</prompt>
+    <answer correct="false">THREE.SRGBColorSpace</answer>
+    <answer correct="false">The same one as the color map uses</answer>
+    <answer correct="false">Whatever the canvas uses</answer>
+    <answer correct="true">THREE.NoColorSpace (raw data)</answer>
+    <explanation lang="en">Normal, roughness and metalness maps hold data, not colors. Decoding them as sRGB would distort the values.</explanation>
+  </question>
+  <question id="prog_threejs_108" level="3">
+    <prompt lang="en">What does a vertex shader do?</prompt>
+    <answer correct="true">Places each vertex on screen</answer>
+    <answer correct="false">Picks the color of each pixel</answer>
+    <answer correct="false">Loads the model's triangles</answer>
+    <answer correct="false">Sorts objects by distance</answer>
+    <explanation lang="en">The vertex shader runs once per vertex and writes gl_Position. The fragment shader then colors each pixel.</explanation>
+  </question>
+  <question id="prog_threejs_109" level="3">
+    <prompt lang="en">What is a uniform in a shader?</prompt>
+    <answer correct="true">One value shared by the whole draw</answer>
+    <answer correct="false">A value stored for each vertex</answer>
+    <answer correct="false">A value passed from vertex to fragment</answer>
+    <answer correct="false">A constant built into the GPU</answer>
+    <explanation lang="en">Uniforms are set from JavaScript and stay the same for all vertices and pixels, for example time or a color.</explanation>
+  </question>
+  <question id="prog_threejs_110" level="3">
+    <prompt lang="en">How do you update a ShaderMaterial uniform named uTime every frame?</prompt>
+    <answer correct="false">material.uTime = t</answer>
+    <answer correct="true">material.uniforms.uTime.value = t</answer>
+    <answer correct="false">material.setUniform('uTime', t)</answer>
+    <answer correct="false">shader.uTime = t; material.needsUpdate</answer>
+    <explanation lang="en">Uniforms are objects with a value field. Changing value is enough, with no needsUpdate and no recompile.</explanation>
+  </question>
+  <question id="prog_threejs_111" level="3">
+    <prompt lang="en">What does a varying do in GLSL shaders?</prompt>
+    <answer correct="false">Holds one value set from JavaScript code</answer>
+    <answer correct="false">Lets the shader rewrite itself</answer>
+    <answer correct="false">Stores a random number per pixel</answer>
+    <answer correct="true">Sends interpolated data to fragments</answer>
+    <explanation lang="en">The vertex shader writes a varying per vertex, and the GPU interpolates it across the triangle for each fragment.</explanation>
+  </question>
+  <question id="prog_threejs_112" level="3">
+    <prompt lang="en">With EffectComposer, which pass usually comes first?</prompt>
+    <answer correct="true">RenderPass</answer>
+    <answer correct="false">OutputPass</answer>
+    <answer correct="false">UnrealBloomPass</answer>
+    <answer correct="false">ShaderPass</answer>
+    <explanation lang="en">RenderPass draws the scene into the composer's buffer. Effects follow, and OutputPass usually ends the chain.</explanation>
+  </question>
+  <question id="prog_threejs_113" level="3">
+    <prompt lang="en">With an EffectComposer set up, what goes in the render loop?</prompt>
+    <answer correct="true">composer.render()</answer>
+    <answer correct="false">renderer.render(scene, camera)</answer>
+    <answer correct="false">renderer.renderComposer()</answer>
+    <answer correct="false">composer.update(scene)</answer>
+    <explanation lang="en">composer.render() runs every pass, including the scene render in RenderPass, so renderer.render() is not called.</explanation>
+  </question>
+  <question id="prog_threejs_114" level="3">
+    <prompt lang="en">What is tone mapping for?</prompt>
+    <answer correct="false">Making textures tile across a surface</answer>
+    <answer correct="false">Turning all the colors into grayscale</answer>
+    <answer correct="false">Sorting objects by color</answer>
+    <answer correct="true">Fitting HDR values to the display</answer>
+    <explanation lang="en">Lighting can go above 1.0. Tone mapping, e.g. renderer.toneMapping = THREE.ACESFilmicToneMapping, compresses it.</explanation>
+  </question>
+  <question id="prog_threejs_115" level="3">
+    <prompt lang="en">What does scene.environment do?</prompt>
+    <answer correct="false">Sets the color of the scene's fog</answer>
+    <answer correct="true">Gives PBR materials an env map</answer>
+    <answer correct="false">Draws a sky picture behind the scene</answer>
+    <answer correct="false">Adds a default AmbientLight</answer>
+    <explanation lang="en">scene.environment is used for lighting and reflections by every MeshStandardMaterial and MeshPhysicalMaterial.</explanation>
+  </question>
+  <question id="prog_threejs_116" level="3">
+    <prompt lang="en">model = gltf.scene casts no shadows. How do you turn them on for all its meshes?</prompt>
+    <answer correct="false">model.castShadow = model.receiveShadow = true</answer>
+    <answer correct="false">model.children.castShadow = true</answer>
+    <answer correct="false">model.setShadows({ cast: true, deep: true })</answer>
+    <answer correct="true">model.traverse(o =&gt; o.castShadow = true)</answer>
+    <explanation lang="en">castShadow is set per mesh and does not pass down to children. traverse() visits the root and every descendant.</explanation>
+  </question>
+  <question id="prog_threejs_117" level="3">
+    <prompt lang="en">What does a Points object draw?</prompt>
+    <answer correct="true">A dot or sprite at each vertex</answer>
+    <answer correct="false">A small sphere mesh at each vertex</answer>
+    <answer correct="false">Lines between the vertices</answer>
+    <answer correct="false">Labels with vertex numbers</answer>
+    <explanation lang="en">Points draws each vertex as a square point sized by PointsMaterial.size, often with a texture for particles.</explanation>
+  </question>
+  <question id="prog_threejs_118" level="3">
+    <prompt lang="en">What does MeshPhysicalMaterial add over MeshStandardMaterial?</prompt>
+    <answer correct="false">Shadows from point lights</answer>
+    <answer correct="false">Unlit rendering for better speed</answer>
+    <answer correct="false">Cel shading with color bands</answer>
+    <answer correct="true">Clearcoat, transmission and sheen</answer>
+    <explanation lang="en">MeshPhysicalMaterial extends Standard with clearcoat, transmission (glass), sheen, iridescence and more.</explanation>
+  </question>
+  <question id="prog_threejs_119" level="3">
+    <prompt lang="en">What is React Three Fiber?</prompt>
+    <answer correct="false">A physics engine for React</answer>
+    <answer correct="false">A fork of three.js for React</answer>
+    <answer correct="true">A React renderer for three.js</answer>
+    <answer correct="false">A model-to-JSX converter</answer>
+    <explanation lang="en">R3F lets you build three.js scenes as React components. It uses three.js itself, not a copy of it.</explanation>
+  </question>
+  <question id="prog_threejs_120" level="3">
+    <prompt lang="en">In React Three Fiber, which hook runs code on every frame?</prompt>
+    <answer correct="true">useFrame</answer>
+    <answer correct="false">useEffect</answer>
+    <answer correct="false">useAnimation</answer>
+    <answer correct="false">useTick</answer>
+    <explanation lang="en">useFrame((state, delta) =&gt; {...}) runs before each render inside &lt;Canvas&gt;, e.g. to rotate a mesh through a ref.</explanation>
+  </question>
+  <question id="prog_threejs_121" level="4">
+    <prompt lang="en">How many vertices does new THREE.BoxGeometry() have?</prompt>
+    <answer correct="false">8</answer>
+    <answer correct="false">12</answer>
+    <answer correct="false">36</answer>
+    <answer correct="true">24</answer>
+    <explanation lang="en">Corners repeat for each face, because every face needs its own normal and UVs: 6 faces × 4 = 24.</explanation>
+  </question>
+  <question id="prog_threejs_122" level="4">
+    <prompt lang="en">Why is BoxGeometry often used with an array of six materials?</prompt>
+    <answer correct="false">It needs six to render at all</answer>
+    <answer correct="false">Each material lights one side</answer>
+    <answer correct="false">It builds six separate meshes inside</answer>
+    <answer correct="true">It has six groups, one per face</answer>
+    <explanation lang="en">BoxGeometry defines six groups, so new Mesh(box, [m1, ..., m6]) gives each face its own material.</explanation>
+  </question>
+  <question id="prog_threejs_123" level="4">
+    <prompt lang="en">In an ES module, what does mesh.position = new THREE.Vector3(1, 2, 3) do?</prompt>
+    <answer correct="false">Moves the mesh to (1, 2, 3)</answer>
+    <answer correct="true">Throws a TypeError</answer>
+    <answer correct="false">Moves it on the next frame</answer>
+    <answer correct="false">Silently does nothing</answer>
+    <explanation lang="en">position is a read-only property and modules run in strict mode, so the assignment throws. Use position.set().</explanation>
+  </question>
+  <question id="prog_threejs_124" level="4">
+    <prompt lang="en">What is the difference between parent.add(obj) and parent.attach(obj)?</prompt>
+    <answer correct="false">attach() also clones obj</answer>
+    <answer correct="false">attach() works only on Groups</answer>
+    <answer correct="true">attach() keeps obj's world transform</answer>
+    <answer correct="false">attach() lets obj ignore the parent</answer>
+    <explanation lang="en">add() keeps obj's local values, so it may jump. attach() adjusts them so obj stays in the same world spot.</explanation>
+  </question>
+  <question id="prog_threejs_125" level="4">
+    <prompt lang="en">obj is a child of A. What happens after B.add(obj)?</prompt>
+    <answer correct="false">obj is now a child of both A and B</answer>
+    <answer correct="false">An error is thrown</answer>
+    <answer correct="true">obj leaves A and joins B</answer>
+    <answer correct="false">B gets a copy of obj</answer>
+    <explanation lang="en">An Object3D has only one parent. add() first removes it from its old parent, then adds it to the new one.</explanation>
+  </question>
+  <question id="prog_threejs_126" level="4">
+    <prompt lang="en">An object has matrixAutoUpdate = false. What must you do after moving it?</prompt>
+    <answer correct="false">Nothing, it updates itself</answer>
+    <answer correct="true">Call object.updateMatrix()</answer>
+    <answer correct="false">Call renderer.compile()</answer>
+    <answer correct="false">Set visible to false, then true</answer>
+    <explanation lang="en">With auto update off, the local matrix is not rebuilt from position, rotation and scale until updateMatrix().</explanation>
+  </question>
+  <question id="prog_threejs_127" level="4">
+    <prompt lang="en">What is the difference between object.matrix and object.matrixWorld?</prompt>
+    <answer correct="true">Local vs. world (scene) transform</answer>
+    <answer correct="false">Position only vs. the full transform</answer>
+    <answer correct="false">Matrix for CPU vs. for GPU</answer>
+    <answer correct="false">Camera space vs. screen space</answer>
+    <explanation lang="en">matrix is relative to the parent. matrixWorld combines all parents' matrices into a world-space transform.</explanation>
+  </question>
+  <question id="prog_threejs_128" level="4">
+    <prompt lang="en">A parent rotated by Math.PI / 2 around Y has a child at (1, 0, 0). Where is it in world space?</prompt>
+    <answer correct="false">(1, 0, 0)</answer>
+    <answer correct="false">(0, 0, 1)</answer>
+    <answer correct="true">(0, 0, -1)</answer>
+    <answer correct="false">(0, 1, 0)</answer>
+    <explanation lang="en">A positive turn around Y is counterclockwise seen from above, so +X turns into -Z in a right-handed system.</explanation>
+  </question>
+  <question id="prog_threejs_129" level="4">
+    <prompt lang="en">What is gimbal lock?</prompt>
+    <answer correct="false">A known bug in OrbitControls dragging</answer>
+    <answer correct="true">Losing a rotation axis when two align</answer>
+    <answer correct="false">Locking an object's rotation in place</answer>
+    <answer correct="false">A hard limit on how far a camera zooms</answer>
+    <explanation lang="en">With Euler angles, a middle rotation of 90 degrees can line up two axes, so one degree of freedom is lost.</explanation>
+  </question>
+  <question id="prog_threejs_130" level="4">
+    <prompt lang="en">What does changing rotation.order (for example to 'YXZ') change?</prompt>
+    <answer correct="false">The axis that points up in the scene</answer>
+    <answer correct="true">The order the axis rotations apply</answer>
+    <answer correct="false">The unit of the angles</answer>
+    <answer correct="false">Which axis is mirrored</answer>
+    <explanation lang="en">Euler angles depend on order. 'YXZ' turns around Y first, which suits FPS cameras: yaw, then pitch.</explanation>
+  </question>
+  <question id="prog_threejs_131" level="4">
+    <prompt lang="en">When raycasting an InstancedMesh, how do you know which instance was hit?</prompt>
+    <answer correct="false">hit.object is a new mesh per instance</answer>
+    <answer correct="false">hit.faceIndex / 12</answer>
+    <answer correct="false">hit.uv.x</answer>
+    <answer correct="true">hit.instanceId</answer>
+    <explanation lang="en">Each intersection with an InstancedMesh includes instanceId, the index of the instance that was hit.</explanation>
+  </question>
+  <question id="prog_threejs_132" level="4">
+    <prompt lang="en">Why are PointLight shadows more expensive than SpotLight shadows?</prompt>
+    <answer correct="true">They render six views, a cube map</answer>
+    <answer correct="false">They need real-time ray tracing</answer>
+    <answer correct="false">They need a second WebGLRenderer</answer>
+    <answer correct="false">They turn off frustum culling for all</answer>
+    <explanation lang="en">A point light shines everywhere, so its shadow map is a cube: the scene is drawn in six directions.</explanation>
+  </question>
+  <question id="prog_threejs_133" level="4">
+    <prompt lang="en">What is peter panning in shadow maps?</prompt>
+    <answer correct="false">Shadows that flicker as the camera moves</answer>
+    <answer correct="false">Shadows drawn in the wrong color</answer>
+    <answer correct="true">Shadows detached by too much bias</answer>
+    <answer correct="false">Shadows that follow the camera</answer>
+    <explanation lang="en">A large bias removes acne but shifts the shadow, so the object seems to float. Balance bias and normalBias.</explanation>
+  </question>
+  <question id="prog_threejs_134" level="4">
+    <prompt lang="en">Why do textures loaded by GLTFLoader have flipY = false?</prompt>
+    <answer correct="false">glTF textures are always square</answer>
+    <answer correct="false">GLTFLoader flips the mesh instead</answer>
+    <answer correct="true">glTF UVs start at the top-left</answer>
+    <answer correct="false">The GPU flips them automatically</answer>
+    <explanation lang="en">glTF puts UV (0, 0) at the image's top-left. A texture swapped into such a model by hand needs flipY = false too.</explanation>
+  </question>
+  <question id="prog_threejs_135" level="4">
+    <prompt lang="en">By default, what are the three.js working color space and renderer output color space?</prompt>
+    <answer correct="false">sRGB and sRGB</answer>
+    <answer correct="false">Linear and linear</answer>
+    <answer correct="false">Display P3 working, then sRGB output</answer>
+    <answer correct="true">Linear sRGB, then sRGB output</answer>
+    <explanation lang="en">Lighting math runs in linear sRGB, ColorManagement's workingColorSpace, and renderer.outputColorSpace is SRGBColorSpace.</explanation>
+  </question>
+  <question id="prog_threejs_136" level="4">
+    <prompt lang="en">In WebGL 1, what did a texture need for mipmaps and RepeatWrapping?</prompt>
+    <answer correct="false">A square shape</answer>
+    <answer correct="true">Power-of-two sizes</answer>
+    <answer correct="false">A JPEG file</answer>
+    <answer correct="false">An alpha channel built into the file</answer>
+    <explanation lang="en">WebGL 1 needed sizes like 256 or 1024 for those features. WebGL 2, which three.js now requires, does not.</explanation>
+  </question>
+  <question id="prog_threejs_137" level="4">
+    <prompt lang="en">Why use KTX2 (Basis Universal) textures instead of PNG?</prompt>
+    <answer correct="true">They stay compressed in GPU memory</answer>
+    <answer correct="false">They show more colors than PNG</answer>
+    <answer correct="false">They load with no special loader</answer>
+    <answer correct="false">They are lossless</answer>
+    <explanation lang="en">A PNG is decoded to raw pixels on the GPU. KTX2 transcodes to GPU formats that stay compressed and save VRAM.</explanation>
+  </question>
+  <question id="prog_threejs_138" level="4">
+    <prompt lang="en">What does ShaderMaterial give you that RawShaderMaterial does not?</prompt>
+    <answer correct="false">Support for WebGPURenderer</answer>
+    <answer correct="false">Shadows and lights out of the box</answer>
+    <answer correct="false">Faster compiled shader code</answer>
+    <answer correct="true">Predeclared built-in uniforms</answer>
+    <explanation lang="en">ShaderMaterial prepends declarations such as projectionMatrix, modelViewMatrix and position. Raw adds nothing.</explanation>
+  </question>
+  <question id="prog_threejs_139" level="4">
+    <prompt lang="en">In a ShaderMaterial vertex shader, which product goes before vec4(position, 1.0)?</prompt>
+    <answer correct="false">modelViewMatrix * projectionMatrix</answer>
+    <answer correct="true">projectionMatrix * modelViewMatrix</answer>
+    <answer correct="false">viewMatrix * projectionMatrix</answer>
+    <answer correct="false">normalMatrix * modelMatrix</answer>
+    <explanation lang="en">modelViewMatrix moves the vertex into camera space, then projectionMatrix into clip space for gl_Position.</explanation>
+  </question>
+  <question id="prog_threejs_140" level="4">
+    <prompt lang="en">What is material.onBeforeCompile used for?</prompt>
+    <answer correct="false">Preloading textures</answer>
+    <answer correct="false">Catching errors from the GLSL compiler</answer>
+    <answer correct="false">Checking WebGL support</answer>
+    <answer correct="true">Editing a built-in material's shader</answer>
+    <explanation lang="en">It receives the shader before compiling, so code can patch e.g. MeshStandardMaterial's GLSL. It works in WebGL only.</explanation>
+  </question>
+  <question id="prog_threejs_141" level="4">
+    <prompt lang="en">Which change after the first render needs material.needsUpdate = true?</prompt>
+    <answer correct="true">Adding a map where there was none</answer>
+    <answer correct="false">Changing material.color</answer>
+    <answer correct="false">Changing material.opacity</answer>
+    <answer correct="false">Setting a new position on the mesh</answer>
+    <explanation lang="en">Adding a texture changes the shader program, so the material must recompile. Color and opacity are uniforms.</explanation>
+  </question>
+  <question id="prog_threejs_142" level="4">
+    <prompt lang="en">What does renderer.compile(scene, camera) help avoid?</prompt>
+    <answer correct="false">Memory leaks from textures not in use</answer>
+    <answer correct="true">A stutter when shaders first compile</answer>
+    <answer correct="false">Errors from missing lights</answer>
+    <answer correct="false">Drawing objects behind the camera</answer>
+    <explanation lang="en">compile() builds the shader programs up front, so the first frame that shows a new material does not hitch.</explanation>
+  </question>
+  <question id="prog_threejs_143" level="4">
+    <prompt lang="en">What is TSL in three.js?</prompt>
+    <answer correct="false">A library for streaming textures</answer>
+    <answer correct="true">A JS node language for shaders</answer>
+    <answer correct="false">A JSON file format for whole scenes</answer>
+    <answer correct="false">TypeScript types for three.js</answer>
+    <explanation lang="en">Three.js Shading Language builds shaders from JavaScript node functions and compiles them to WGSL or GLSL.</explanation>
+  </question>
+  <question id="prog_threejs_144" level="4">
+    <prompt lang="en">Where do you import WebGPURenderer and the TSL functions from?</prompt>
+    <answer correct="false">'three' and 'three/addons'</answer>
+    <answer correct="false">'three/gpu' and 'three/nodes'</answer>
+    <answer correct="true">'three/webgpu' and 'three/tsl'</answer>
+    <answer correct="false">'three/addons/webgpu' and 'three/glsl'</answer>
+    <explanation lang="en">The npm package exports three/webgpu (renderer, node materials and core) and three/tsl (shading functions).</explanation>
+  </question>
+  <question id="prog_threejs_145" level="4">
+    <prompt lang="en">What happens when WebGPURenderer runs in a browser without WebGPU?</prompt>
+    <answer correct="false">It throws an error</answer>
+    <answer correct="false">It shows a blank canvas</answer>
+    <answer correct="true">It falls back to a WebGL 2 backend</answer>
+    <answer correct="false">It renders slowly in software on the CPU</answer>
+    <explanation lang="en">WebGPURenderer uses WebGPU when present, otherwise a WebGL 2 backend. forceWebGL: true picks it on purpose.</explanation>
+  </question>
+  <question id="prog_threejs_146" level="4">
+    <prompt lang="en">Which of these materials does WebGPURenderer not support?</prompt>
+    <answer correct="false">MeshStandardMaterial</answer>
+    <answer correct="false">MeshBasicMaterial</answer>
+    <answer correct="false">MeshPhysicalMaterial</answer>
+    <answer correct="true">ShaderMaterial</answer>
+    <explanation lang="en">Built-in materials are converted to node materials automatically, but GLSL ShaderMaterial is not. Custom shaders use TSL.</explanation>
+  </question>
+  <question id="prog_threejs_147" level="4">
+    <prompt lang="en">With WebGPURenderer, what should be awaited before calling render() directly?</prompt>
+    <answer correct="false">renderer.compile()</answer>
+    <answer correct="false">navigator.gpu.requestAdapter()</answer>
+    <answer correct="true">renderer.init()</answer>
+    <answer correct="false">renderer.setAnimationLoop()</answer>
+    <explanation lang="en">The WebGPU device starts asynchronously. setAnimationLoop waits for init() itself; direct render() calls need it.</explanation>
+  </question>
+  <question id="prog_threejs_148" level="4">
+    <prompt lang="en">Why should WebXR apps use renderer.setAnimationLoop, not requestAnimationFrame?</prompt>
+    <answer correct="false">It runs faster on mobile browsers</answer>
+    <answer correct="false">It also pauses in background tabs</answer>
+    <answer correct="true">The headset drives its own loop</answer>
+    <answer correct="false">It renders at exactly 60 fps always</answer>
+    <explanation lang="en">In an XR session, window.requestAnimationFrame does not drive the headset. setAnimationLoop switches to the XR loop.</explanation>
+  </question>
+  <question id="prog_threejs_149" level="4">
+    <prompt lang="en">What can BatchedMesh do that InstancedMesh cannot?</prompt>
+    <answer correct="true">Batch different geometries together</answer>
+    <answer correct="false">Give each object its own material</answer>
+    <answer correct="false">Cast and get shadows per instance</answer>
+    <answer correct="false">Skip frustum culling for instances</answer>
+    <explanation lang="en">InstancedMesh repeats one geometry. BatchedMesh holds several geometries with one material in a single draw call.</explanation>
+  </question>
+  <question id="prog_threejs_150" level="4">
+    <prompt lang="en">What is a downside of merging many static meshes into one geometry?</prompt>
+    <answer correct="false">They can't share one material</answer>
+    <answer correct="true">Parts can't be moved or culled alone</answer>
+    <answer correct="false">The merged mesh needs more draw calls</answer>
+    <answer correct="false">They can't cast or get shadows</answer>
+    <explanation lang="en">BufferGeometryUtils.mergeGeometries() saves draw calls, but the result is one object for moving and culling.</explanation>
+  </question>
+  <question id="prog_threejs_151" level="4">
+    <prompt lang="en">Why avoid calling new THREE.Vector3() inside the render loop?</prompt>
+    <answer correct="true">It creates garbage and GC pauses</answer>
+    <answer correct="false">Vector3 can't be made after init</answer>
+    <answer correct="false">It leaks memory on the GPU each frame</answer>
+    <answer correct="false">It resets the camera</answer>
+    <explanation lang="en">Thousands of short-lived objects per second make the garbage collector pause. Reuse a few temporary vectors.</explanation>
+  </question>
+  <question id="prog_threejs_152" level="4">
+    <prompt lang="en">Does material.dispose() also free the material's textures?</prompt>
+    <answer correct="false">Yes, it frees every texture it uses</answer>
+    <answer correct="false">Only the map texture</answer>
+    <answer correct="true">No, call texture.dispose() too</answer>
+    <answer correct="false">Only once the mesh leaves the scene</answer>
+    <explanation lang="en">Textures can be shared by many materials, so material.dispose() leaves them. Call texture.dispose() separately.</explanation>
+  </question>
+  <question id="prog_threejs_153" level="4">
+    <prompt lang="en">How can you check a three.js app for GPU memory leaks over time?</prompt>
+    <answer correct="true">Watch renderer.info.memory counts</answer>
+    <answer correct="false">Call scene.clear() every few frames</answer>
+    <answer correct="false">Read performance.memory only</answer>
+    <answer correct="false">Turn on preserveDrawingBuffer</answer>
+    <explanation lang="en">info.memory counts live geometries and textures. If they keep rising as objects come and go, something is not disposed.</explanation>
+  </question>
+  <question id="prog_threejs_154" level="4">
+    <prompt lang="en">LineBasicMaterial({ linewidth: 5 }) with WebGLRenderer draws lines how wide?</prompt>
+    <answer correct="false">5 pixels</answer>
+    <answer correct="false">5 world units</answer>
+    <answer correct="false">5% of the canvas</answer>
+    <answer correct="true">1 pixel</answer>
+    <explanation lang="en">WebGL and WebGPU always draw line primitives 1 pixel wide. Thick lines need Line2 from the addons.</explanation>
+  </question>
+  <question id="prog_threejs_155" level="4">
+    <prompt lang="en">What is CSS2DRenderer used for?</prompt>
+    <answer correct="false">Drawing the whole scene with CSS only</answer>
+    <answer correct="false">2D games that run without WebGL</answer>
+    <answer correct="true">HTML labels that follow 3D objects</answer>
+    <answer correct="false">Styling the canvas border</answer>
+    <explanation lang="en">CSS2DRenderer places HTML elements over the canvas at the screen spot of each CSS2DObject, so text stays crisp.</explanation>
+  </question>
+  <question id="prog_threejs_156" level="4">
+    <prompt lang="en">Why must antialias be set in the WebGLRenderer constructor and not later?</prompt>
+    <answer correct="true">It is fixed when the context is made</answer>
+    <answer correct="false">It must match the pixel ratio</answer>
+    <answer correct="false">Changing it later clears the whole scene</answer>
+    <answer correct="false">It is only read by EffectComposer</answer>
+    <explanation lang="en">antialias is a WebGL context attribute, chosen when the context is created and impossible to change afterwards.</explanation>
+  </question>
+  <question id="prog_threejs_157" level="4">
+    <prompt lang="en">How do you give each instance of an InstancedMesh its own color?</prompt>
+    <answer correct="false">An array with one material per instance</answer>
+    <answer correct="false">mesh.material.color[i] = color</answer>
+    <answer correct="false">mesh.instanceColors.push(color)</answer>
+    <answer correct="true">mesh.setColorAt(i, color)</answer>
+    <explanation lang="en">setColorAt() fills the instanceColor buffer, which is multiplied with the material color. Then set its needsUpdate.</explanation>
+  </question>
+  <question id="prog_threejs_158" level="4">
+    <prompt lang="en">Why do many apps call setPixelRatio(Math.min(devicePixelRatio, 2))?</prompt>
+    <answer correct="true">To cap the pixel cost on 3x screens</answer>
+    <answer correct="false">WebGL does not support ratios above 2</answer>
+    <answer correct="false">To keep page text readable</answer>
+    <answer correct="false">To match the CSS size</answer>
+    <explanation lang="en">A ratio of 3 renders 2.25 times the pixels of 2 with little visible gain, which costs GPU time and battery.</explanation>
+  </question>
+  <question id="prog_threejs_159" level="4">
+    <prompt lang="en">Why can adding many lights slow down standard three.js materials?</prompt>
+    <answer correct="false">Each light needs a draw call of its own</answer>
+    <answer correct="false">Lights turn off frustum culling</answer>
+    <answer correct="true">Each light adds work to every lit pixel</answer>
+    <answer correct="false">Lights force WebGL 1 mode</answer>
+    <explanation lang="en">Lit shaders loop over all lights for each pixel, so cost grows with the light count. Baked lighting or env maps help.</explanation>
+  </question>
+  <question id="prog_threejs_160" level="4">
+    <prompt lang="en">Which shading language does WebGPU use natively?</prompt>
+    <answer correct="false">GLSL</answer>
+    <answer correct="true">WGSL</answer>
+    <answer correct="false">HLSL</answer>
+    <answer correct="false">TSL</answer>
+    <explanation lang="en">WebGPU runs WGSL. TSL compiles to WGSL for WebGPU and to GLSL for the WebGL 2 backend.</explanation>
+  </question>
+  <question id="prog_threejs_161" level="5">
+    <prompt lang="en">With THREE.Timer, the Clock replacement since r183, what is called each frame before getDelta()?</prompt>
+    <answer correct="false">timer.start()</answer>
+    <answer correct="false">timer.connect()</answer>
+    <answer correct="true">timer.update(timestamp)</answer>
+    <answer correct="false">timer.tick(frame)</answer>
+    <explanation lang="en">Timer computes the delta only in update(), so getDelta() returns the same value until the next update. connect() runs once.</explanation>
+  </question>
+  <question id="prog_threejs_162" level="5">
+    <prompt lang="en">How many vertices does SphereGeometry(1, 32, 16) have?</prompt>
+    <answer correct="false">512</answer>
+    <answer correct="false">544</answer>
+    <answer correct="true">561</answer>
+    <answer correct="false">528</answer>
+    <explanation lang="en">It builds a grid of (32 + 1) × (16 + 1) = 561 vertices. The extra column and row repeat the seam for the UVs.</explanation>
+  </question>
+  <question id="prog_threejs_163" level="5">
+    <prompt lang="en">Does a Raycaster skip objects whose visible is false?</prompt>
+    <answer correct="false">Yes, always</answer>
+    <answer correct="true">No, it still tests them</answer>
+    <answer correct="false">Only for Points</answer>
+    <answer correct="false">Only when recursive is true</answer>
+    <explanation lang="en">Raycasting checks layers, not visibility. Filter the hits or put hidden objects on a layer the raycaster skips.</explanation>
+  </question>
+  <question id="prog_threejs_164" level="5">
+    <prompt lang="en">obj.layers.set(1) is called, and the camera has default layers. What happens?</prompt>
+    <answer correct="false">The camera draws obj</answer>
+    <answer correct="false">obj is drawn twice</answer>
+    <answer correct="true">The camera does not draw obj</answer>
+    <answer correct="false">obj shows but has no shadow</answer>
+    <explanation lang="en">An object is drawn only if it shares a layer with the camera. Cameras start on layer 0; camera.layers.enable(1) adds 1.</explanation>
+  </question>
+  <question id="prog_threejs_165" level="5">
+    <prompt lang="en">What is the NDC depth (z) range in WebGPU compared with WebGL?</prompt>
+    <answer correct="false">Both -1 to 1</answer>
+    <answer correct="true">WebGPU 0 to 1, WebGL -1 to 1</answer>
+    <answer correct="false">WebGPU -1 to 1, WebGL 0 to 1</answer>
+    <answer correct="false">Both 0 to 1</answer>
+    <explanation lang="en">WebGPU clip depth is 0 to 1 and WebGL's is -1 to 1. three.js builds projection matrices per coordinateSystem.</explanation>
+  </question>
+  <question id="prog_threejs_166" level="5">
+    <prompt lang="en">Why can a tiny camera near value, like 0.0001, cause z-fighting on far objects?</prompt>
+    <answer correct="false">Far objects get culled by the near plane</answer>
+    <answer correct="false">The GPU rounds near to zero and fails</answer>
+    <answer correct="false">Fog turns off below that near value</answer>
+    <answer correct="true">Depth precision bunches near the camera</answer>
+    <explanation lang="en">Perspective depth is nonlinear: most precision sits near the near plane. Raise near or use logarithmicDepthBuffer.</explanation>
+  </question>
+  <question id="prog_threejs_167" level="5">
+    <prompt lang="en">Which vertex order marks a triangle's front face in three.js?</prompt>
+    <answer correct="false">Clockwise as seen by the viewer</answer>
+    <answer correct="true">Counterclockwise as seen by the viewer</answer>
+    <answer correct="false">Following the direction of the normals</answer>
+    <answer correct="false">Sorted by vertex index, low to high</answer>
+    <explanation lang="en">Front faces wind counterclockwise on screen. Normals affect lighting only, so a flipped winding gets culled.</explanation>
+  </question>
+  <question id="prog_threejs_168" level="5">
+    <prompt lang="en">Why does a fully metallic MeshStandardMaterial look dark with only an AmbientLight?</prompt>
+    <answer correct="true">Metals only reflect; there is no env map</answer>
+    <answer correct="false">AmbientLight never works with PBR materials</answer>
+    <answer correct="false">metalness needs roughness 0 to show</answer>
+    <answer correct="false">Metals need a SpotLight to be lit</answer>
+    <explanation lang="en">Metals have no diffuse color, and ambient light only feeds the diffuse part. Add scene.environment for reflections.</explanation>
+  </question>
+  <question id="prog_threejs_169" level="5">
+    <prompt lang="en">What does PMREMGenerator do to environment maps?</prompt>
+    <answer correct="false">Converts PNG files into HDR images</answer>
+    <answer correct="false">Splits them into six separate cube faces</answer>
+    <answer correct="false">Compresses them into the KTX2 format</answer>
+    <answer correct="true">Prefilters them for each roughness level</answer>
+    <explanation lang="en">PMREM stores blurred versions of the environment, so rough surfaces get soft reflections and smooth ones sharp.</explanation>
+  </question>
+  <question id="prog_threejs_170" level="5">
+    <prompt lang="en">In current three.js (r155 and later), what is the unit of PointLight.intensity?</prompt>
+    <answer correct="true">Candela</answer>
+    <answer correct="false">Lumens</answer>
+    <answer correct="false">Watts</answer>
+    <answer correct="false">Volts</answer>
+    <explanation lang="en">Since physically based lighting became the default, intensity is in candela. The power property gives lumens.</explanation>
+  </question>
+  <question id="prog_threejs_171" level="5">
+    <prompt lang="en">What does PointLight.decay = 2 (the default) model?</prompt>
+    <answer correct="false">Light that halves every two units away</answer>
+    <answer correct="true">Inverse-square falloff with distance</answer>
+    <answer correct="false">Shadows that are twice as soft</answer>
+    <answer correct="false">Light that fades out over 2 seconds</answer>
+    <explanation lang="en">decay 2 is physically correct inverse-square falloff. When distance is 0, the light has no hard cutoff.</explanation>
+  </question>
+  <question id="prog_threejs_172" level="5">
+    <prompt lang="en">Which is true about RectAreaLight?</prompt>
+    <answer correct="false">It casts soft, realistic shadows</answer>
+    <answer correct="true">Only PBR materials react to it</answer>
+    <answer correct="false">It lights every material type</answer>
+    <answer correct="false">It works with no extra setup</answer>
+    <explanation lang="en">RectAreaLight has no shadows, affects only MeshStandardMaterial and MeshPhysicalMaterial, and needs its LTC data set up.</explanation>
+  </question>
+  <question id="prog_threejs_173" level="5">
+    <prompt lang="en">With AnimationMixer(root), how do a clip's tracks find what to animate?</prompt>
+    <answer correct="false">By the order of the root's children</answer>
+    <answer correct="false">By their position in world space</answer>
+    <answer correct="false">By mesh geometry ids</answer>
+    <answer correct="true">By object names under the root</answer>
+    <explanation lang="en">A track name like 'Arm.quaternion' names a node and a property. The mixer finds that node by name under its root.</explanation>
+  </question>
+  <question id="prog_threejs_174" level="5">
+    <prompt lang="en">action.setLoop(THREE.LoopOnce) plays once. What keeps the last pose afterwards?</prompt>
+    <answer correct="false">action.zeroSlopeAtEnd = true</answer>
+    <answer correct="true">action.clampWhenFinished = true</answer>
+    <answer correct="false">action.repetitions = Infinity</answer>
+    <answer correct="false">mixer.stopAllAction() after</answer>
+    <explanation lang="en">Without clampWhenFinished, a finished action is disabled and the model jumps back to its rest pose.</explanation>
+  </question>
+  <question id="prog_threejs_175" level="5">
+    <prompt lang="en">Why use SkeletonUtils.clone() for a skinned glTF character?</prompt>
+    <answer correct="false">Plain clone() is too slow for meshes</answer>
+    <answer correct="false">It also copies the animation clips</answer>
+    <answer correct="true">Plain clone() doesn't rebind the bones</answer>
+    <answer correct="false">It compresses the clone's data</answer>
+    <explanation lang="en">A plain clone keeps pointing at the original skeleton, so the copy moves with it. SkeletonUtils.clone() rebinds it.</explanation>
+  </question>
+  <question id="prog_threejs_176" level="5">
+    <prompt lang="en">To place an HTML label over a 3D point, what does vector.project(camera) return?</prompt>
+    <answer correct="false">Pixel coordinates</answer>
+    <answer correct="false">World coordinates</answer>
+    <answer correct="false">Camera-space coordinates</answer>
+    <answer correct="true">NDC from -1 to 1</answer>
+    <explanation lang="en">project() applies the camera's view and projection matrices, giving NDC. Map them to pixels with the canvas size.</explanation>
+  </question>
+  <question id="prog_threejs_177" level="5">
+    <prompt lang="en">The canvas is not full-window. With rect = canvas.getBoundingClientRect(), what is NDC x?</prompt>
+    <answer correct="true">(e.clientX - rect.left) / rect.width * 2 - 1</answer>
+    <answer correct="false">e.clientX / window.innerWidth * 2 - 1</answer>
+    <answer correct="false">e.clientX / rect.width * 2 - 1</answer>
+    <answer correct="false">(e.clientX - rect.left) / rect.width * 2</answer>
+    <explanation lang="en">Subtract the canvas offset and divide by its width to get 0 to 1, then multiply by 2 and subtract 1 to get -1 to 1.</explanation>
+  </question>
+  <question id="prog_threejs_178" level="5">
+    <prompt lang="en">In renderer.setSize(w, h, false), what does the false argument turn off?</prompt>
+    <answer correct="true">Setting the canvas CSS size</answer>
+    <answer correct="false">Resizing the draw buffer</answer>
+    <answer correct="false">Clearing the canvas first</answer>
+    <answer correct="false">Applying the pixel ratio</answer>
+    <explanation lang="en">updateStyle = false leaves canvas.style alone, so CSS controls the display size while the drawing buffer still resizes.</explanation>
+  </question>
+  <question id="prog_threejs_179" level="5">
+    <prompt lang="en">Why can canvas.toDataURL() return a blank image with WebGLRenderer?</prompt>
+    <answer correct="false">toDataURL works only with WebGPU</answer>
+    <answer correct="false">The canvas is too large to be exported</answer>
+    <answer correct="false">The textures are not loaded yet</answer>
+    <answer correct="true">The buffer is cleared after display</answer>
+    <explanation lang="en">WebGL may clear the buffer once a frame is shown. Call toDataURL right after render() or use preserveDrawingBuffer.</explanation>
+  </question>
+  <question id="prog_threejs_180" level="5">
+    <prompt lang="en">Two transparent meshes intersect and look wrong from some angles. Why?</prompt>
+    <answer correct="false">Transparency needs WebGPU to work</answer>
+    <answer correct="true">Sorting is per object, not per pixel</answer>
+    <answer correct="false">Their opacity values are not equal</answer>
+    <answer correct="false">Fog is applied to them twice</answer>
+    <explanation lang="en">Transparent objects are sorted back to front by position. Intersecting ones can't be ordered; renderOrder or depthWrite help.</explanation>
+  </question>
+  <question id="prog_threejs_181" level="5">
+    <prompt lang="en">For additive-blended particles, why is depthWrite: false common?</prompt>
+    <answer correct="false">So they render before opaque ones</answer>
+    <answer correct="true">So particles don't hide each other</answer>
+    <answer correct="false">So they ignore the fog</answer>
+    <answer correct="false">So they can cast shadows</answer>
+    <explanation lang="en">If a particle writes depth, particles drawn after it and behind it fail the depth test and get cut off.</explanation>
+  </question>
+  <question id="prog_threejs_182" level="5">
+    <prompt lang="en">What is the difference between a normalMap and a displacementMap?</prompt>
+    <answer correct="false">normalMap moves vertices, displacementMap not</answer>
+    <answer correct="false">Both move vertices by different amounts</answer>
+    <answer correct="false">Both only change lighting, never shape</answer>
+    <answer correct="true">displacementMap moves vertices, normalMap not</answer>
+    <explanation lang="en">A normalMap fakes detail in the lighting only. A displacementMap moves vertices, so it needs a finely divided mesh.</explanation>
+  </question>
+  <question id="prog_threejs_183" level="5">
+    <prompt lang="en">How does shadow mapping decide whether a point is in shadow?</prompt>
+    <answer correct="false">It traces a ray from each pixel to the light</answer>
+    <answer correct="true">It compares depth seen from the light</answer>
+    <answer correct="false">It checks the angle between normal and light</answer>
+    <answer correct="false">It counts the lights facing the surface</answer>
+    <explanation lang="en">The scene is first drawn from the light into a depth map. A point farther from the light than the stored depth is shadowed.</explanation>
+  </question>
+  <question id="prog_threejs_184" level="5">
+    <prompt lang="en">In TSL, how do you give a node material a custom color?</prompt>
+    <answer correct="true">material.colorNode = color(0xff0000)</answer>
+    <answer correct="false">material.fragmentShader = 'gl_FragColor'</answer>
+    <answer correct="false">material.uniforms.color = 'red'</answer>
+    <answer correct="false">material.onBeforeCompile = color</answer>
+    <explanation lang="en">Node materials have slots like colorNode and positionNode that take TSL nodes, such as color() or uniform().</explanation>
+  </question>
+  <question id="prog_threejs_185" level="5">
+    <prompt lang="en">In TSL, what does Fn() do?</prompt>
+    <answer correct="true">Wraps JS code as a shader function</answer>
+    <answer correct="false">Runs JS on the CPU each frame</answer>
+    <answer correct="false">Loads a GLSL file as a node</answer>
+    <answer correct="false">Creates a uniform from a number</answer>
+    <explanation lang="en">Fn(() =&gt; {...}) turns a JavaScript function built from TSL nodes into a shader function that can be called like a node.</explanation>
+  </question>
+  <question id="prog_threejs_186" level="5">
+    <prompt lang="en">In R3F, why mutate refs inside useFrame instead of calling setState?</prompt>
+    <answer correct="false">setState is not allowed in R3F</answer>
+    <answer correct="true">setState re-renders React every frame</answer>
+    <answer correct="false">Refs make JSX shorter to write and read</answer>
+    <answer correct="false">useFrame can't read state</answer>
+    <explanation lang="en">useFrame runs 60 or more times a second. Changing ref.current.rotation skips React's render cycle entirely.</explanation>
+  </question>
+  <question id="prog_threejs_187" level="5">
+    <prompt lang="en">In R3F, what happens when the args of &lt;boxGeometry args={[w, 1, 1]} /&gt; change?</prompt>
+    <answer correct="false">The old geometry's scale changes</answer>
+    <answer correct="false">Nothing until the page reloads</answer>
+    <answer correct="false">Only the bounding box updates</answer>
+    <answer correct="true">A new geometry is constructed</answer>
+    <explanation lang="en">args are constructor arguments, so when they change R3F builds a new object to replace the old one.</explanation>
+  </question>
+  <question id="prog_threejs_188" level="5">
+    <prompt lang="en">What does &lt;Canvas frameloop="demand"&gt; do in R3F?</prompt>
+    <answer correct="false">Renders at a fixed 30 fps</answer>
+    <answer correct="true">Renders only when invalidated</answer>
+    <answer correct="false">Renders only while the mouse moves</answer>
+    <answer correct="false">Renders on a web worker</answer>
+    <explanation lang="en">In demand mode, R3F draws a frame only when props change or invalidate() is called, which saves battery.</explanation>
+  </question>
+  <question id="prog_threejs_189" level="5">
+    <prompt lang="en">In R3F, how do you add an existing three.js object such as gltf.scene to JSX?</prompt>
+    <answer correct="false">&lt;mesh object={gltf.scene} /&gt;</answer>
+    <answer correct="true">&lt;primitive object={gltf.scene} /&gt;</answer>
+    <answer correct="false">&lt;group children={gltf.scene.children} /&gt;</answer>
+    <answer correct="false">&lt;scene add={gltf.scene} /&gt;</answer>
+    <explanation lang="en">&lt;primitive object={...} /&gt; inserts an existing Object3D into the R3F tree as is, without creating a new one.</explanation>
+  </question>
+  <question id="prog_threejs_190" level="5">
+    <prompt lang="en">With onClick on a mesh in R3F, how are pointer events detected?</prompt>
+    <answer correct="false">DOM events on each mesh</answer>
+    <answer correct="false">Color picking from a hidden buffer</answer>
+    <answer correct="true">Raycasting from the pointer</answer>
+    <answer correct="false">WebGL hit testing</answer>
+    <explanation lang="en">R3F raycasts from the pointer into the scene and calls handlers on the hit objects, nearest first. e.stopPropagation() stops it.</explanation>
+  </question>
+  <question id="prog_threejs_191" level="5">
+    <prompt lang="en">Why must KTX2Loader call detectSupport(renderer) before loading?</prompt>
+    <answer correct="false">To check that the file is valid KTX2</answer>
+    <answer correct="false">To switch the renderer to WebGPU mode</answer>
+    <answer correct="true">To pick a texture format the GPU has</answer>
+    <answer correct="false">To load the Draco decoder files first</answer>
+    <explanation lang="en">Basis textures are transcoded at load time into a format the GPU supports, such as ASTC, ETC2 or BC7.</explanation>
+  </question>
+  <question id="prog_threejs_192" level="5">
+    <prompt lang="en">Raycasting rarely hits a Points cloud. Which setting widens the hit area?</prompt>
+    <answer correct="true">raycaster.params.Points.threshold</answer>
+    <answer correct="false">raycaster.params.Line.threshold</answer>
+    <answer correct="false">points.material.sizeAttenuation</answer>
+    <answer correct="false">points.geometry.boundingSphere</answer>
+    <explanation lang="en">Points have no area, so the ray hits a point when it passes within threshold world units of it. The default is 1.</explanation>
+  </question>
+  <question id="prog_threejs_193" level="5">
+    <prompt lang="en">Why does a ShaderMaterial ignore scene.fog by default?</prompt>
+    <answer correct="false">Fog works only with WebGPU</answer>
+    <answer correct="false">ShaderMaterial can't read uniforms</answer>
+    <answer correct="true">Its fog property defaults to false</answer>
+    <answer correct="false">Fog needs transparent: true</answer>
+    <explanation lang="en">ShaderMaterial.fog is false. With fog: true, the shader must also include the fog chunks and UniformsLib.fog.</explanation>
+  </question>
+  <question id="prog_threejs_194" level="5">
+    <prompt lang="en">With ColorManagement on (the default), what is new THREE.Color(0x808080).r?</prompt>
+    <answer correct="true">About 0.216</answer>
+    <answer correct="false">About 0.502</answer>
+    <answer correct="false">128</answer>
+    <answer correct="false">About 0.735</answer>
+    <explanation lang="en">Hex values are sRGB and are converted to the linear working space. sRGB 0.502 is about 0.216 in linear.</explanation>
+  </question>
+  <question id="prog_threejs_195" level="5">
+    <prompt lang="en">mesh.lookAt(target) turns which local axis of a regular mesh toward the target?</prompt>
+    <answer correct="false">The -Z axis</answer>
+    <answer correct="false">The +Y axis</answer>
+    <answer correct="false">The +X axis</answer>
+    <answer correct="true">The +Z axis</answer>
+    <explanation lang="en">Regular objects aim +Z at the target. Cameras and lights aim -Z, since that is the way they look.</explanation>
+  </question>
+  <question id="prog_threejs_196" level="5">
+    <prompt lang="en">A sphere uses the default FrontSide. Does a ray cast from inside it hit it?</prompt>
+    <answer correct="false">Yes, from every side</answer>
+    <answer correct="true">No, back faces are skipped</answer>
+    <answer correct="false">Yes, only the far side</answer>
+    <answer correct="false">Only if it is in a Group</answer>
+    <explanation lang="en">Mesh raycasting follows material.side. With FrontSide, triangles facing away from the ray are ignored.</explanation>
+  </question>
+  <question id="prog_threejs_197" level="5">
+    <prompt lang="en">A vertex shader moves vertices far out, and the mesh vanishes near screen edges. Why?</prompt>
+    <answer correct="true">Frustum culling uses the old bounds</answer>
+    <answer correct="false">The shader code has a syntax error</answer>
+    <answer correct="false">The camera's near plane is too far out</answer>
+    <answer correct="false">The depth buffer is full</answer>
+    <explanation lang="en">Culling uses the geometry's bounding sphere on the CPU. Set frustumCulled = false or enlarge the bounds.</explanation>
+  </question>
+  <question id="prog_threejs_198" level="5">
+    <prompt lang="en">WebGLRenderer has antialias on, but EffectComposer output has jagged edges. Why?</prompt>
+    <answer correct="true">Canvas MSAA skips render targets</answer>
+    <answer correct="false">antialias works only with WebGPU</answer>
+    <answer correct="false">OutputPass always removes it</answer>
+    <answer correct="false">The renderer's pixel ratio is too high</answer>
+    <explanation lang="en">The passes draw into offscreen render targets, which the canvas antialias flag does not cover. Add FXAA or SMAA.</explanation>
+  </question>
+  <question id="prog_threejs_199" level="5">
+    <prompt lang="en">Where should an FXAAPass go relative to OutputPass?</prompt>
+    <answer correct="false">Before RenderPass</answer>
+    <answer correct="false">Anywhere, order does not matter</answer>
+    <answer correct="true">After OutputPass</answer>
+    <answer correct="false">Before OutputPass</answer>
+    <explanation lang="en">FXAA expects sRGB input. OutputPass does the tone mapping and sRGB conversion, so FXAA must come after it.</explanation>
+  </question>
+  <question id="prog_threejs_200" level="5">
+    <prompt lang="en">In what order does an object's local matrix apply its transforms to a vertex?</prompt>
+    <answer correct="false">Position, rotation, then scale</answer>
+    <answer correct="true">Scale, rotation, then position</answer>
+    <answer correct="false">Rotation, scale, then position</answer>
+    <answer correct="false">Rotation, position, then scale</answer>
+    <explanation lang="en">matrix.compose(position, quaternion, scale) builds T × R × S, so a vertex is scaled, then rotated, then moved.</explanation>
+  </question>
+</question-bank>

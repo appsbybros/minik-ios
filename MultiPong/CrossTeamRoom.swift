@@ -37,6 +37,8 @@ enum CrossJSON {
     private let changed: () -> Void
     private let failed: (String) -> Void
     private let preferences: MPPreferences
+    /// Android 0b03418 `level`: this phone's app-wide control difficulty, read when the room screen opens (v36 follow-up).
+    private let level: CrossControl
     private let identity: CrossTeamIdentity
     private(set) var code = ""
     private(set) var uid = ""
@@ -52,6 +54,8 @@ enum CrossJSON {
     private(set) var presence: [String: Int64] = [:]
     private(set) var phase = ""
     private(set) var game: CrossEngine?
+    /// Android 21237ac: the room's stored result once the host has finished the match (`CrossTeamRoomEnd`).
+    private(set) var result: CrossTeamRoomEnd.Score?
     private var receptionOptions: [String: Bool] = [:]
     private var receptionWatching: Set<String> = []
     private var consumed: [String] = []
@@ -84,6 +88,7 @@ enum CrossJSON {
     #if MINIK_PING_PONG && canImport(FirebaseDatabase) && canImport(FirebaseAuth)
     private init(app: FirebaseApp, preferences: MPPreferences, hebrew: Bool, changed: @escaping () -> Void, failed: @escaping (String) -> Void) {
         self.changed = changed; self.failed = failed; self.preferences = preferences
+        level = CrossControl.fromChoice(preferences.control.rawValue)
         identity = CrossTeamIdentity.own(preferences.identity, hebrew: hebrew)
         sequence = preferences.teamSequence
         auth = Auth.auth(app: app)
@@ -92,6 +97,7 @@ enum CrossJSON {
     #else
     private init(preferences: MPPreferences, hebrew: Bool, changed: @escaping () -> Void, failed: @escaping (String) -> Void) {
         self.changed = changed; self.failed = failed; self.preferences = preferences
+        level = CrossControl.fromChoice(preferences.control.rawValue)
         identity = CrossTeamIdentity.own(preferences.identity, hebrew: hebrew)
         sequence = preferences.teamSequence
     }
@@ -328,7 +334,15 @@ enum CrossJSON {
         }
         watch(target.child("phase")) { [weak self] s in
             guard let self else { return }
-            self.phase = s.value as? String ?? "closed"; self.publishIdentity(); self.changed()
+            self.phase = s.value as? String ?? "closed"; self.publishIdentity()
+            // Android 21237ac: a finished match restores the host's final checkpoint even if this phone still waits for a strike it
+            // sent: the host publishes nothing after the end, so that checkpoint is the last one (CrossTeamRoomEnd).
+            if self.phase == "finished" && self.game?.referee.winner == nil { self.restoreIfNeeded() }
+            self.changed()
+        }
+        watch(target.child("result")) { [weak self] s in
+            guard let self else { return }
+            self.result = CrossTeamRoomEnd.read(s.value); self.changed()
         }
         watch(target.child("snapshot")) { [weak self] s in
             guard let self else { return }
@@ -347,7 +361,10 @@ enum CrossJSON {
             return CrossSeat(index: seat, kind: kind, id: playerAt(seat) ?? "house\(seat)", name: nameAt(seat, hebrew: false),
                              bot: humans.contains(seat) ? nil : character.profile, characterId: id)
         }
-        let engine = CrossEngine(seats: players, control: .beginner, target: 7, seed: CrossWire.number(meta, "createdAt"), networked: true,
+        // Android 0b03418: each phone plays its own app-wide control difficulty (v36 follow-up). The level only shapes local input
+        // and, on the host, the house players; the shared physics, the strikes on the wire and the room format are the same at
+        // every level.
+        let engine = CrossEngine(seats: players, control: level, target: 7, seed: CrossWire.number(meta, "createdAt"), networked: true,
                                  teams: CrossTeams.across(count), tapTargets: true)
         engine.authoritative = host
         return engine
@@ -362,7 +379,7 @@ enum CrossJSON {
         do {
             guard let saved = CrossJSON.decode(body), CrossWire.text(saved, "protocol") == CrossTeamRoom.protocolName else { throw CrossStateError.invalid("protocol") }
             let seen = MPCodec.map(saved["seen"]).mapValues { ($0 as? NSNumber)?.int64Value ?? 0 }
-            if !host && loaded && pendingSequence > (seen[uid] ?? 0) && uptime() - pendingAt < 1500 { return }
+            if !host && loaded && phase != "finished" && pendingSequence > (seen[uid] ?? 0) && uptime() - pendingAt < 1500 { return }
             let engine: CrossEngine
             if let existing = game { engine = existing } else { engine = makeEngine(); game = engine }
             try engine.restoreState(try CrossState.read(MPCodec.map(saved["engine"])), preserveInput: loaded && !host)
@@ -507,7 +524,17 @@ enum CrossJSON {
         let dt = lastTick == 0 ? 0 : min(0.05, Double(time - lastTick) / 1000)
         lastTick = time
         if time - lastPresence > 2500 { publishIdentity(); publishPresence(); changed() }
-        guard let engine = game, loaded, phase == "playing" else { return }
+        guard let engine = game, loaded, CrossTeamRoomEnd.runs(phase) else { return }
+        if phase == "finished" {
+            // Android 21237ac: after the end the last ball finishes its flight (it froze in mid-air before); no strike or checkpoint
+            // is sent.
+            engine.paused = false
+            var remaining = dt
+            while remaining > 0 { let step = min(remaining, 1.0 / 120); engine.advance(step); remaining -= step }
+            _ = engine.drainEvents()
+            changed()
+            return
+        }
         engine.paused = waiting
         if host {
             engine.reception.enabled = !humanSeats.isEmpty && seats.keys.allSatisfy { receptionOptions[$0] != nil }
@@ -568,6 +595,12 @@ enum CrossJSON {
         for (query, handle) in commands.values { query.removeObserver(withHandle: handle) }
         watches = []; commands = [:]
         #endif
+    }
+    /// Android 21237ac `leaveFinished`: leaves a finished room: nothing to cancel (the rules keep a finished room as it is), only
+    /// this phone's link.
+    func leaveFinished() {
+        preferences.teamRoom = nil
+        close()
     }
     func close() {
         if closed { return }
