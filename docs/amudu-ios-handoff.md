@@ -103,6 +103,13 @@ and QA captures skip the Ready screen unless the scene name contains ".ready".
 - iOS has no ads, so `ArenaView.readyWaiting` (Android: no ad break while the Ready screen is up) is kept but unused.
 - Latin labels are detected from the app language (SwiftUI's text layout does not expose the string); Android checks
   each label's letters.
+- Labels in Hebrew, Arabic and Hindi centre on the bodies of sample button words in their language
+  (`AppModel.letteringSamples`, measured once with Core Text by Android's 35% rule, `FamilyKit.Lettering.bodySample`);
+  Android applies the rule to each label's own letters. On iOS the mask of a label's own lines left those labels
+  unmoved, 2 to 3 points low (Run Check 50442924141). Other FamilyKit apps set no sample and keep the mask.
+- The speech voice is looked up off the main thread after launch (like Android's asynchronous `onInit`); until it is
+  found no phrase is offered and nothing is spoken. Looked up during launch, it kept a fresh device on a white screen
+  for minutes.
 - The adult gate's title also shares the X row (one dialog panel on iOS); Android's adult gate keeps its own close row.
 - Not ported: the device tests (`ReadyDeviceTest`, `ReadyOnlineDeviceTest`, `PlaytestDecemberDeviceTest`) and the debug
   intents (`qaReadySeconds` and the other QA extras); the QA scenes above replace them for screenshots.

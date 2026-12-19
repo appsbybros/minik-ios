@@ -289,6 +289,9 @@ struct ShareText: Identifiable {
         // Android 3ef1ec6 (owner, 2026-12-18): labels centre on their letters' bodies; Latin labels between the capital
         // height and the baseline.
         FamilyKit.Lettering.latinLabels = { ["en", "es", "nl"].contains(AppText.language) }
+        // Other scripts centre on the bodies of their own button words (2026-12-19: Hebrew and Arabic labels sat 2 to
+        // 3 points low).
+        FamilyKit.Lettering.bodySample = { AppModel.letteringSamples[AppText.language] }
         let storedAvatar = d.string(forKey: Keys.avatar) ?? "miniko"
         avatar = AmuduCharacters.exists(storedAvatar) ? storedAvatar : "miniko"
         playerName = d.string(forKey: Keys.name) ?? ""
@@ -316,10 +319,11 @@ struct ShareText: Identifiable {
         receptionZoomOwn = (d.object(forKey: Keys.receptionZoomOwn) as? Bool) ?? true
         receptionZoomOthers = (d.object(forKey: Keys.receptionZoomOthers) as? Bool) ?? true
         gameSounds = (d.object(forKey: Keys.gameSounds) as? Bool) ?? true
-        // Not while the app only hosts the unit tests: on a freshly booted simulator the voice lookup can wait minutes for
-        // the speech service, and XCTest stops waiting to attach (2026-12-19 Compile Checks: 270 s on main, then "The
-        // test runner hung before establishing connection" twice). No test needs a voice.
-        speechReady = AppModel.hostsUnitTests ? false : GameAudio.voiceAvailable()
+        // Android `onInit`: speech is ready once a voice for the app language is found, off the main thread. Looked up
+        // here, on a freshly installed device the first frame waited minutes for the speech service (2026-12-19: a
+        // white first launch; XCTest waited 270 s to attach on main, then "The test runner hung before establishing
+        // connection" twice).
+        speechReady = false
         loadRulePreferences(rules)
         // Android `FamilyMessages.get(this).setLanguage(AppText.language)`.
         FamilyMessages.shared.languageOverride = AppText.language
@@ -327,16 +331,27 @@ struct ShareText: Identifiable {
         spud.relayChanges(to: objectWillChange)
         // Not while the app only hosts the unit tests: on a simulator without an App Store account the launch-time
         // StoreKit calls keep XCTest from attaching ("The test runner hung before establishing connection").
-        if !AppModel.hostsUnitTests {
+        if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil {
             let store = spud
             Task { await store.start() }
         }
+        let language = AppText.speechLanguage
+        Task { [weak self] in
+            let ready = await GameAudio.lookUpVoice(language)
+            guard let self else { return }
+            self.speechReady = ready
+            // Android `onInit`: a game already on screen offers its phrases from now on.
+            self.gameView?.speechAvailable = ready
+        }
     }
 
-    /// The app was launched only to host the unit tests (XCTest's configuration is in its environment).
-    private static var hostsUnitTests: Bool {
-        return ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
-    }
+    /// Button words in each language not written in Latin letters ("How to play", "Finish game", "Settings", and in
+    /// Hebrew "Return to game"), whose letter bodies centre the labels (`FamilyKit.Lettering.bodySample`).
+    static let letteringSamples: [String: String] = [
+        "he": "איך משחקים סיום המשחק חזרה למשחק הגדרות",
+        "ar": "طريقة اللعب إنهاء اللعبة الإعدادات",
+        "hi": "कैसे खेलें खेल समाप्त करें सेटिंग्स",
+    ]
 
     private static func validHouse(_ ids: [String]) -> [String] {
         var out: [String] = []
