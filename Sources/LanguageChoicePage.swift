@@ -36,7 +36,8 @@ struct LanguageChoicePage: View {
         let typeSize = dynamicTypeSize
         let choicePresentation = presentation
         let choiceCount = challenge.choices.count
-        let promptCount = challenge.prompt.representations.count
+        let promptRepresentations = presentation.showsPrompt ? challenge.prompt.representations : []
+        let promptCount = promptRepresentations.count
         LanguageActivityScreen(panelStyle: .rounded, minimumContentHeight: { width, wide in
             LanguageChoiceMetrics(width: width, height: 0, wide: wide, typeSize: typeSize,
                                   presentation: choicePresentation, choiceCount: choiceCount,
@@ -57,7 +58,8 @@ struct LanguageChoicePage: View {
                         .padding(.top, sizes.instructionGap)
                     // At accessibility sizes every row keeps its natural height, so only the
                     // spacer stretches when the board fills the panel.
-                    ForEach(Array(challenge.prompt.representations.enumerated()), id: \.offset) { _, representation in
+                    // Odd One Out has no prompt (MultipleChoicePresentation.showsPrompt).
+                    ForEach(Array(promptRepresentations.enumerated()), id: \.offset) { _, representation in
                         promptView(representation, sizes: sizes)
                             .fixedSize(horizontal: false, vertical: sizes.accessible)
                             .accessibilityLabel(challenge.prompt.learningSpeechCue?.text ?? representation.accessibilityDescription)
@@ -376,7 +378,11 @@ private struct LanguageChoiceMetrics {
         let pictures = presentation.usesPictureAnswers
         let picturePrompt = presentation.usesPicturePrompt
         let count = max(1, choiceCount)
-        let prompts = CGFloat(max(1, promptCount))
+        // Odd One Out shows no prompt; every other page shows one at least.
+        let prompts = CGFloat(presentation.showsPrompt ? max(1, promptCount) : 0)
+        // Android 9d5a280: on tablets a picture game's top picture is as big as an answer card (the
+        // tablet layout sized the slot for a small word picture); phones keep the 132 dp slot.
+        let promptMatchesAnswers = wide && presentation.isPictureGame
         let sideInset = LanguagePanelInsets.horizontal(wide: wide)
         // The smallest-board estimate passes no height and gets the iPad mini's sizes.
         let panelGrowth = min(width / 642, height / 1001)
@@ -480,17 +486,31 @@ private struct LanguageChoiceMetrics {
         let lowerHeight = rowGaps + nextGapSmallest + pillHeight + nextBelow + statisticsHeight
         let fixedHeight = upperHeight + lowerHeight
 
+        // A picture game's top picture on tablets keeps the answer cards' size, also when squeezed.
+        let promptPreferredSide = promptMatchesAnswers ? preferredAnswer : preferredPrompt
+        let promptSmallestSide = promptMatchesAnswers ? smallestAnswer : smallestPrompt
         let available = height - fixedHeight
-        let preferredPrompts = preferredPrompt * prompts
+        let preferredPrompts = promptPreferredSide * prompts
         let spare = max(0, available - preferredPrompts - preferredAnswer * rowCount)
         let nextExtra = accessible ? 0 : min(nextGapPreferred - nextGapSmallest, spare)
         let room = available - nextExtra
-        let firstAnswer = min(preferredAnswer,
-                              max(comfortableAnswer, (room - preferredPrompts) / rowCount))
-        let promptSide = min(preferredPrompt,
+        let promptSide: CGFloat
+        let answerSide: CGFloat
+        if prompts == 0 {
+            promptSide = 0
+            answerSide = min(preferredAnswer, max(smallestAnswer, room / rowCount))
+        } else if promptMatchesAnswers {
+            let side = min(preferredAnswer, max(smallestAnswer, room / (prompts + rowCount)))
+            promptSide = side
+            answerSide = side
+        } else {
+            let firstAnswer = min(preferredAnswer,
+                                  max(comfortableAnswer, (room - preferredPrompts) / rowCount))
+            promptSide = min(preferredPrompt,
                              max(smallestPrompt, (room - firstAnswer * rowCount) / prompts))
-        let answerSide = min(firstAnswer,
+            answerSide = min(firstAnswer,
                              max(smallestAnswer, (room - promptSide * prompts) / rowCount))
+        }
         let nextGap = nextGapSmallest + nextExtra
 
         // A fixed row keeps one line of its text; longer words shrink to fit (minimumScaleFactor).
@@ -516,7 +536,9 @@ private struct LanguageChoiceMetrics {
         // 32nd of the text size, half on each side.
         self.promptBoldSpread = promptFontSize / 64
         self.promptInset = max(0, 20 * boardScale - sideInset)
-        self.promptImageInset = promptSide * 10 / 132
+        // Android pads the 132 dp picture slot by 10 dp; a picture game's tablet prompt keeps the answer
+        // card's picture size (8 points inside the label, 3.5 more for the tile's rim).
+        self.promptImageInset = promptMatchesAnswers ? 11.5 : promptSide * 10 / 132
         self.answersGap = answersGap
         self.columns = columns
         self.gap = gap
@@ -533,7 +555,7 @@ private struct LanguageChoiceMetrics {
         self.nextSlotHeight = nextGap + pillHeight + nextBelow
         self.statsBottom = statsBottom
         self.minimumHeight = accessible
-            ? 0 : fixedHeight + smallestPrompt * prompts + smallestAnswer * rowCount
+            ? 0 : fixedHeight + promptSmallestSide * prompts + smallestAnswer * rowCount
     }
 }
 

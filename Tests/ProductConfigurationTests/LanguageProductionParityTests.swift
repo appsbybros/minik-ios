@@ -2,18 +2,32 @@ import XCTest
 @testable import MinikPlus
 
 final class LanguageProductionParityTests: XCTestCase {
+    /// Android dfa827a (PlusMenu, 1.25.0): the categories, Games as it was, and Letter Bridge, Letter
+    /// Tower, Letter Soccer and the Toy Store also in their categories. Flash Cards and Mixed Practice
+    /// are switched off in every app; Learning to Read waits for the Magic Lab.
     private let expectedSections: [(id: String, activities: [LanguageActivityKind])] = [
-        ("letters", [.learn, .letterPairs, .firstLetterChoices, .firstLetterPictures]),
-        ("words", [.mixed, .wordBuild, .imageToWord, .wordToImage, .wordCards]),
-        ("games", [.soccer, .tower, .wordMemory, .ticTacToe])
+        ("letters", [.learn, .firstLetterPictures, .firstLetterChoices, .letterPairs, .letterBridge, .rhymes, .syllables]),
+        ("words", [.imageToWord, .wordToImage, .wordBuild, .tower, .soccer]),
+        ("math", [.toyStore]),
+        ("thinking", [.oddOneOut, .opposites]),
+        ("games", [.letterBridge, .toyStore, .soccer, .tower, .wordMemory, .ticTacToe])
     ]
 
-    func testProductionCatalogExposesExactlyTheThirteenAndroidActivities() {
-        let expectedKinds = expectedSections.flatMap(\.activities)
+    /// The drawn-art games: their menu cards are drawn in code, as Android draws them.
+    private let drawnCardGames: Set<LanguageActivityKind> = [.letterBridge, .toyStore, .syllables]
+    /// The picture games' cards are MinikPretty art of their own (LanguageMenuView.menuArtworkName).
+    private let prettyArtOnly: Set<LanguageActivityKind> = [.rhymes, .opposites, .oddOneOut]
 
-        XCTAssertEqual(expectedKinds.count, 13)
+    /// Every practice once, in menu order.
+    private var expectedKinds: [LanguageActivityKind] {
+        var seen = Set<LanguageActivityKind>()
+        return expectedSections.flatMap(\.activities).filter { seen.insert($0).inserted }
+    }
+
+    func testProductionCatalogExposesExactlyTheSeventeenAndroidActivities() {
+        XCTAssertEqual(expectedKinds.count, 17)
         XCTAssertEqual(LanguageActivityKind.productionKinds, expectedKinds)
-        XCTAssertEqual(Set(expectedKinds).count, 13)
+        XCTAssertEqual(Set(expectedKinds).count, 17)
 
         for product in [ProductVariant.minikPlus, .minikPlusEnglish] {
             let sections = ActivityCatalog.languageSections(
@@ -50,7 +64,9 @@ final class LanguageProductionParityTests: XCTestCase {
 
         XCTAssertFalse(words.activities.contains(.wordMemory))
         XCTAssertTrue(games.activities.contains(.wordMemory))
-        XCTAssertEqual(sections.flatMap(\.activities).count, 13)
+        // 21 cards: 17 practices, four of them also in Games.
+        XCTAssertEqual(sections.flatMap(\.activities).count, 21)
+        XCTAssertEqual(Set(sections.flatMap(\.activities)).count, 17)
     }
 
     func testEveryLearnedLanguageProductionActivityHasItsIntendedSession() {
@@ -123,8 +139,12 @@ final class LanguageProductionParityTests: XCTestCase {
         hebrew[.wordBuild] = "minik_activity_build_hebrew"
         hebrew[.wordCards] = "minik_activity_cards_hebrew"
 
+        // Thirteen cards show artwork (Mixed Practice and Flash Cards too, switched off); Letter Bridge,
+        // the Toy Store and Clap the Syllables have none (drawnCardGames), the picture games their own.
         XCTAssertEqual(english.count, 13)
         XCTAssertEqual(hebrew.count, 13)
+        XCTAssertTrue(drawnCardGames.isDisjoint(with: Set(english.keys)))
+        XCTAssertTrue(prettyArtOnly.isDisjoint(with: Set(english.keys)))
         for activity in LanguageActivityKind.productionKinds {
             XCTAssertEqual(
                 MinikVisualAsset.activityArtwork(for: activity, language: .english),
@@ -146,7 +166,7 @@ final class LanguageProductionParityTests: XCTestCase {
         XCTAssertNotEqual(english[.imageToWord], english[.wordToImage])
     }
 
-    func testEnglishOnlyLocksTheSameThirteenRoutesToEnglishPolicy() {
+    func testEnglishOnlyLocksTheSameSeventeenRoutesToEnglishPolicy() {
         let full = ProductConfiguration.configuration(for: .minikPlus)
         let englishOnly = ProductConfiguration.configuration(for: .minikPlusEnglish)
 
@@ -154,17 +174,24 @@ final class LanguageProductionParityTests: XCTestCase {
             ActivityCatalog.languageSections(for: englishOnly).map(\.activities),
             ActivityCatalog.languageSections(for: full).map(\.activities)
         )
+        var seen = Set<LanguageActivityKind>()
         XCTAssertEqual(
-            ActivityCatalog.languageSections(for: englishOnly).flatMap(\.activities),
+            ActivityCatalog.languageSections(for: englishOnly).flatMap(\.activities).filter { seen.insert($0).inserted },
             LanguageActivityKind.productionKinds
         )
-        XCTAssertEqual(LanguageActivityKind.productionKinds.count, 13)
+        XCTAssertEqual(LanguageActivityKind.productionKinds.count, 17)
         XCTAssertTrue(ActivityCatalog.mathSections(for: englishOnly, levelID: .m1).isEmpty)
         XCTAssertTrue(ActivityCatalog.productGameSections(for: englishOnly).isEmpty)
     }
 
     func testEnglishOnlyProductionArtworkNeverSelectsHebrewVariants() throws {
         for activity in LanguageActivityKind.productionKinds {
+            if drawnCardGames.contains(activity) || prettyArtOnly.contains(activity) {
+                // Drawn in code; Letter Bridge's card shows English letters in English Only
+                // (LetterBridgeCardArt.menuLetters).
+                XCTAssertNil(MinikVisualAsset.activityArtwork(for: activity, language: .english))
+                continue
+            }
             let artwork = try XCTUnwrap(
                 MinikVisualAsset.activityArtwork(for: activity, language: .english)
             )

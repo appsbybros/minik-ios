@@ -115,6 +115,17 @@ extension MinikPretty {
         static let iconAlefBet = "minik_pretty_menu_icon_alef_bet"
         static let iconBook = "minik_pretty_menu_icon_book"
         static let iconGames = "minik_pretty_menu_icon_games"
+        /// The Plus menu's new categories (Android dfa827a): menu_icon_magic (Learning to Read, English
+        /// learners), menu_icon_magic_he (Hebrew learners), menu_icon_123 (Math), menu_icon_thinking.
+        static let iconMagic = "minik_pretty_menu_icon_magic"
+        static let iconMagicHebrew = "minik_pretty_menu_icon_magic_he"
+        static let iconNumbers = "minik_pretty_menu_icon_123"
+        static let iconThinking = "minik_pretty_menu_icon_thinking"
+        /// The picture games' cards (Android 4241394): menu_rhymes_en / _he, menu_opposites, menu_odd_one_out.
+        static let rhymesEnglish = "minik_pretty_menu_rhymes_en"
+        static let rhymesHebrew = "minik_pretty_menu_rhymes_he"
+        static let opposites = "minik_pretty_menu_opposites"
+        static let oddOneOut = "minik_pretty_menu_odd_one_out"
     }
 }
 
@@ -301,6 +312,40 @@ extension MinikPretty {
         static let bannerBlue = PillLook(
             top: MinikPretty.color(0x1A78D6),
             bottom: MinikPretty.color(0x2A9BE6),
+            lip: MinikPretty.shadowInk.opacity(0.18),
+            rim: Color.clear,
+            ink: Color.white,
+            inkShadow: MinikPretty.textShadow,
+            horizontal: true
+        )
+
+        /// bg_section_pill_reading (#13B5B1 to #5FD8C9), darkened as the three above are, so the
+        /// white title keeps its contrast (3.4:1 to 3.0:1, as the Words pill).
+        static let bannerTeal = PillLook(
+            top: MinikPretty.color(0x0E9C99),
+            bottom: MinikPretty.color(0x26A595),
+            lip: MinikPretty.shadowInk.opacity(0.18),
+            rim: Color.clear,
+            ink: Color.white,
+            inkShadow: MinikPretty.textShadow,
+            horizontal: true
+        )
+
+        /// bg_section_pill_math (#2FBF71 to #7FDB8A), darkened likewise (3.3:1 to 3.0:1).
+        static let bannerGreen = PillLook(
+            top: MinikPretty.color(0x1FA25D),
+            bottom: MinikPretty.color(0x37A94F),
+            lip: MinikPretty.shadowInk.opacity(0.18),
+            rim: Color.clear,
+            ink: Color.white,
+            inkShadow: MinikPretty.textShadow,
+            horizontal: true
+        )
+
+        /// bg_section_pill_thinking (#D946A8 to #F07CC8), darkened likewise (5.0:1 to 3.4:1).
+        static let bannerMagenta = PillLook(
+            top: MinikPretty.color(0xC4338F),
+            bottom: MinikPretty.color(0xDE5CB0),
             lip: MinikPretty.shadowInk.opacity(0.18),
             rim: Color.clear,
             ink: Color.white,

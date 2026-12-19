@@ -387,13 +387,13 @@ private struct LanguagePrettyStatTile: View {
     }
 }
 
-/// Android's Plus activity menu (fragment_select_screen_plus.xml and
-/// ButtonsMenuFragment) in the rainbow-sky design: the logo with the round Home and
-/// Trophy buttons on the sky, and below them a glass panel whose board scrolls
-/// through Letters, Words and Games: a colored section pill each, then pastel cards
-/// in pairs, each with a Minik cat and a white name strip, Flash Cards alone and
-/// centred under the Words. The Trophy opens the Top 20 as a dialog over the menu,
-/// as Android does.
+/// Android's Plus activity menu (ButtonsMenuFragment.buildPlusMenu, PlusMenu and PlusMenuLook,
+/// item_plus_menu_section.xml and item_plus_menu_card.xml) in the rainbow-sky design: the logo with
+/// the round Home and Trophy buttons on the sky, and below them a glass panel whose board scrolls
+/// through the categories (Letters, Words, Learning to Read, Math, Thinking & Logic, Games): a
+/// colored section pill each, then pastel cards two to a row, each with its art and a white name
+/// strip; a lone last card takes the row's first place. The Trophy opens the Top 20 as a dialog
+/// over the menu, as Android does.
 struct LanguageMenuView: View {
     let configuration: ProductConfiguration
     let learnedLanguage: LanguageIdentifier
@@ -635,7 +635,7 @@ struct LanguageMenuView: View {
             .id(section.titleScrollID)
             .background { scrollTargetProbe(section.titleScrollID) }
             ForEach(section.rows) { row in
-                rowView(row, metrics: metrics, contentWidth: contentWidth)
+                rowView(row, sectionID: section.id, metrics: metrics, contentWidth: contentWidth)
                     .padding(.top, row.isFirst ? 0 : metrics.cardRowGap)
                     .id(row.id)
                     .background { scrollTargetProbe(row.id) }
@@ -653,6 +653,7 @@ struct LanguageMenuView: View {
     @ViewBuilder
     private func rowView(
         _ row: LanguageMenuRow,
+        sectionID: String,
         metrics: LanguagePrettyMetrics,
         contentWidth: CGFloat
     ) -> some View {
@@ -660,23 +661,23 @@ struct LanguageMenuView: View {
             // Two weighted cards 12 dp (18 dp) apart, as tall as the taller of them.
             HStack(alignment: .top, spacing: metrics.cardGap) {
                 ForEach(row.activities) { activity in
-                    tile(activity, metrics: metrics)
+                    tile(activity, sectionID: sectionID, metrics: metrics)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             }
             .fixedSize(horizontal: false, vertical: true)
         } else if let activity = row.activities.first {
-            // Flash Cards alone, a column wide and centred; accessibility text on a
-            // phone gives every card the whole width.
-            tile(activity, metrics: metrics)
+            // A lone last card keeps the others' width and takes the row's first place
+            // (buildPlusMenu); accessibility text on a phone gives every card the whole width.
+            tile(activity, sectionID: sectionID, metrics: metrics)
                 .frame(width: row.fullWidth ? contentWidth : columnWidth(metrics, contentWidth: contentWidth))
-                .frame(maxWidth: .infinity)
+                .frame(maxWidth: .infinity, alignment: Alignment.leading)
         }
     }
 
-    /// One menu card: the pastel card with the cat art and the white name strip,
-    /// the whole card tappable as Android's transparent MaterialButton over it.
-    private func tile(_ activity: LanguageActivityKind, metrics: LanguagePrettyMetrics) -> some View {
+    /// One menu card: the pastel card with its art and the white name strip, the whole
+    /// card tappable as Android's transparent MaterialButton over it (item_plus_menu_card).
+    private func tile(_ activity: LanguageActivityKind, sectionID: String, metrics: LanguagePrettyMetrics) -> some View {
         let title = menuCaption(for: activity)
         return Button {
             scrollTracker.leavesForNewMenu = !Self.opensOverMenu(activity)
@@ -704,30 +705,66 @@ struct LanguageMenuView: View {
             .padding(.bottom, metrics.cardPaddingBottom)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background {
-                MinikPretty.CardBackground(tint: cardTint(for: activity), cornerRadius: metrics.cardRadius)
+                MinikPretty.CardBackground(
+                    tint: cardTint(for: activity, inGames: sectionID == PlusMenu.Section.games.rawValue),
+                    cornerRadius: metrics.cardRadius
+                )
             }
             .contentShape(RoundedRectangle(cornerRadius: metrics.cardRadius, style: .continuous))
         }
         .buttonStyle(MinikPretty.PressScaleStyle())
-        .accessibilityLabel(Text(title.replacingOccurrences(of: "\n", with: " ")))
+        .accessibilityLabel(Text(accessibilityName(for: activity, caption: title)))
+    }
+
+    /// The card's VoiceOver name: its caption on one line; the new games say their whole
+    /// name, as Android's contentDescription (PlusMenuLook.description: letter_bridge_title,
+    /// toy_store_title, syllables_title).
+    private func accessibilityName(for activity: LanguageActivityKind, caption: String) -> String {
+        switch activity {
+        case .letterBridge, .toyStore, .syllables:
+            return interfaceLocaleID.text(activity.titleKey)
+        default:
+            return caption.replacingOccurrences(of: "\n", with: " ")
+        }
     }
 
     @ViewBuilder
     private func tileArtwork(_ activity: LanguageActivityKind, metrics: LanguagePrettyMetrics) -> some View {
-        if let name = menuArtworkName(for: activity) {
-            MinikArtworkImage(name: name)
+        switch activity {
+        case .letterBridge:
+            // Android draws these two cards' art in code (LetterBridgeCardArt, ToyStoreCardArt),
+            // fitted into the same art box as the pictures (fitCenter).
+            LetterBridgeCardArt(
+                learnedLanguage: learnedLanguage,
+                englishOnly: configuration.variant == .minikPlusEnglish
+            )
                 .frame(maxWidth: .infinity)
                 .frame(height: metrics.cardArtHeight)
-        } else {
-            Color.clear
+        case .toyStore:
+            ToyStoreCardArt()
+                .frame(maxWidth: .infinity)
                 .frame(height: metrics.cardArtHeight)
+        case .syllables:
+            // Android SyllablesCardArt(hebrew = !learnsEnglish), drawn in code.
+            SyllablesCardArt(hebrew: !learnsEnglish)
+                .frame(maxWidth: .infinity)
+                .frame(height: metrics.cardArtHeight)
+        default:
+            if let name = menuArtworkName(for: activity) {
+                MinikArtworkImage(name: name)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: metrics.cardArtHeight)
+            } else {
+                Color.clear
+                    .frame(height: metrics.cardArtHeight)
+            }
         }
     }
 
     /// ButtonsMenuFragment (pretty design): the pastel Minik cats; the Letters art
     /// follows the learned language.
     private func menuArtworkName(for activity: LanguageActivityKind) -> String? {
-        let english = learnedLanguage == .english
+        let english = learnsEnglish
         switch activity {
         case .learn:
             return english ? MinikPretty.Art.catAbcBook : MinikPretty.Art.catHebrewBook
@@ -755,23 +792,41 @@ struct LanguageMenuView: View {
             return MinikPretty.Art.memory
         case .ticTacToe:
             return MinikPretty.Art.ticTacToe
+        case .rhymes:
+            return english ? MinikPretty.Art.rhymesEnglish : MinikPretty.Art.rhymesHebrew
+        case .opposites:
+            return MinikPretty.Art.opposites
+        case .oddOneOut:
+            return MinikPretty.Art.oddOneOut
         case .multipleChoice, .build, .pairs, .memory:
             return MinikVisualAsset.activityArtwork(for: activity, language: learnedLanguage)
+        case .letterBridge, .toyStore, .syllables:
+            // Drawn in code (tileArtwork).
+            return nil
         }
     }
 
-    /// fragment_select_screen_plus.xml's card colors (bg_menu_card_*).
-    private func cardTint(for activity: LanguageActivityKind) -> MinikPretty.CardTint {
+    /// Android's learnsEnglish: the English Only app, or a child who learns English.
+    private var learnsEnglish: Bool {
+        configuration.variant == .minikPlusEnglish || learnedLanguage == .english
+    }
+
+    /// PlusMenuLook.background (bg_menu_card_*): neighbours in a row differ, and a game copied
+    /// into its category may take another colour than its Games card (Letter Tower: yellow in
+    /// Words, mint in Games).
+    private func cardTint(for activity: LanguageActivityKind, inGames: Bool) -> MinikPretty.CardTint {
         switch activity {
-        case .learn, .wordToImage:
+        case .learn, .wordToImage, .letterBridge:
             return .pink
-        case .letterPairs, .wordBuild, .tower:
+        case .tower:
+            return inGames ? .mint : .yellow
+        case .letterPairs, .wordBuild, .oddOneOut:
             return .mint
-        case .firstLetterChoices, .mixed:
+        case .firstLetterChoices, .mixed, .toyStore, .rhymes:
             return .yellow
-        case .firstLetterPictures, .wordCards, .ticTacToe:
+        case .firstLetterPictures, .wordCards, .ticTacToe, .syllables:
             return .blue
-        case .imageToWord, .wordMemory:
+        case .imageToWord, .wordMemory, .opposites:
             return .lavender
         case .soccer:
             return .peach
@@ -780,30 +835,49 @@ struct LanguageMenuView: View {
         }
     }
 
-    /// bg_section_pill_letters, _words and _games.
+    /// PlusMenuLook.section: bg_section_pill_letters, _words, _reading, _math, _thinking and _games.
     private func sectionLook(_ id: String) -> MinikPretty.PillLook {
-        switch id {
-        case "letters": return MinikPretty.PillLook.bannerPurple
-        case "words": return MinikPretty.PillLook.bannerBlue
-        default: return MinikPretty.PillLook.bannerWarm
+        switch PlusMenu.Section(rawValue: id) {
+        case .letters: return MinikPretty.PillLook.bannerPurple
+        case .words: return MinikPretty.PillLook.bannerBlue
+        case .reading: return MinikPretty.PillLook.bannerTeal
+        case .math: return MinikPretty.PillLook.bannerGreen
+        case .thinking: return MinikPretty.PillLook.bannerMagenta
+        case .games, nil: return MinikPretty.PillLook.bannerWarm
         }
     }
 
-    /// lettersSectionIcon follows the learned language (ABC or alef-bet).
+    /// PlusMenuLook.section's icons: the letters' (ABC or alef-bet) and the reading's (the magic
+    /// wand with English or Hebrew letters) follow the learned language.
     private func sectionIconName(_ id: String) -> String {
-        switch id {
-        case "letters":
-            return learnedLanguage == .english ? MinikPretty.Art.iconAbc : MinikPretty.Art.iconAlefBet
-        case "words":
+        switch PlusMenu.Section(rawValue: id) {
+        case .letters:
+            return learnsEnglish ? MinikPretty.Art.iconAbc : MinikPretty.Art.iconAlefBet
+        case .words:
             return MinikPretty.Art.iconBook
-        default:
+        case .reading:
+            return learnsEnglish ? MinikPretty.Art.iconMagic : MinikPretty.Art.iconMagicHebrew
+        case .math:
+            return MinikPretty.Art.iconNumbers
+        case .thinking:
+            return MinikPretty.Art.iconThinking
+        case .games, nil:
             return MinikPretty.Art.iconGames
         }
     }
 
+    /// PlusMenuLook.label: the older cards' captions are LanguageMenuAndroidText's; the newer
+    /// ones are catalog texts (plusMenu.card.*).
     private func menuCaption(for activity: LanguageActivityKind) -> String {
-        LanguageMenuAndroidText.caption(activity, locale: interfaceLocaleID)
-            ?? interfaceLocaleID.text(activity.titleKey)
+        if let caption = LanguageMenuAndroidText.caption(activity, locale: interfaceLocaleID) {
+            return caption
+        }
+        switch activity {
+        case .syllables:
+            return interfaceLocaleID.text("plusMenu.card.syllables")
+        default:
+            return interfaceLocaleID.text(activity.titleKey)
+        }
     }
 
     private func columnWidth(_ metrics: LanguagePrettyMetrics, contentWidth: CGFloat) -> CGFloat {
@@ -887,13 +961,19 @@ struct LanguageMenuView: View {
     }
 
     /// The parity capture scene "menu.games" opens the menu scrolled to its end,
-    /// as Android's second menu reference shows it.
+    /// as Android's second menu reference shows it; the QA scenes "minikqa.menu.<category>"
+    /// open it with that category's pill at the top (LanguageMenuQAScene).
     private func applyStoreScreenshotScroll(continues: Bool, using proxy: ScrollViewProxy) {
         guard continues,
               !scrollTracker.didApplyStoreScreenshotScroll,
-              StoreScreenshotScene.name == "menu.games" else { return }
-        scrollTracker.didApplyStoreScreenshotScroll = true
-        proxy.scrollTo(LanguageMenuScrollID.end, anchor: .bottom)
+              let scene = StoreScreenshotScene.name else { return }
+        if scene == "menu.games" {
+            scrollTracker.didApplyStoreScreenshotScroll = true
+            proxy.scrollTo(LanguageMenuScrollID.end, anchor: .bottom)
+        } else if let target = LanguageMenuQAScene.titleScrollID(for: scene) {
+            scrollTracker.didApplyStoreScreenshotScroll = true
+            proxy.scrollTo(target, anchor: .top)
+        }
     }
 
     private func registerPresentation(using proxy: ScrollViewProxy) {
@@ -976,54 +1056,45 @@ struct LanguageMenuView: View {
     }
 
     /// ButtonsMenuFragment shows these as DialogFragments over the menu; the
-    /// others replace it with LearnScreen or WriteScreen.
+    /// others replace it with LearnScreen or WriteScreen (the picture games too).
     private static func opensOverMenu(_ activity: LanguageActivityKind) -> Bool {
         switch activity {
-        case .letterPairs, .wordCards, .soccer, .tower, .wordMemory, .ticTacToe:
+        case .letterPairs, .wordCards, .soccer, .tower, .wordMemory, .ticTacToe, .letterBridge, .toyStore,
+             .syllables:
             return true
         case .learn, .firstLetterChoices, .firstLetterPictures, .imageToWord, .wordToImage,
-             .wordBuild, .mixed, .multipleChoice, .build, .pairs, .memory:
+             .wordBuild, .mixed, .multipleChoice, .build, .pairs, .memory, .rhymes, .opposites, .oddOneOut:
             return false
         }
     }
 
     private func menuSections(singleColumn: Bool) -> [LanguageMenuSection] {
         var sections: [LanguageMenuSection] = []
-        for section in ActivityCatalog.languageSections(for: configuration) {
+        for section in ActivityCatalog.languageSections(for: configuration, learnsEnglish: learnsEnglish) {
             sections.append(menuSection(section, isFirst: sections.isEmpty, singleColumn: singleColumn))
         }
         return sections
     }
 
-    /// Android's rows: start-to-end pairs in the Plus layout's order, Flash Cards
-    /// alone after the Words pairs.
+    /// buildPlusMenu: the category's cards in PlusMenu's order, two to a row (one on a
+    /// phone with accessibility text).
     private func menuSection(
         _ section: ActivitySection<LanguageActivityKind>,
         isFirst: Bool,
         singleColumn: Bool
     ) -> LanguageMenuSection {
-        let ordered = section.activities.sorted { Self.androidMenuOrder($0) < Self.androidMenuOrder($1) }
-        let paired = ordered.filter { $0 != .wordCards }
         let perRow = singleColumn ? 1 : 2
         var rows: [LanguageMenuRow] = []
         var start = 0
-        while start < paired.count {
-            let end = min(start + perRow, paired.count)
+        while start < section.activities.count {
+            let end = min(start + perRow, section.activities.count)
             rows.append(LanguageMenuRow(
                 id: section.id + "-" + String(rows.count),
-                activities: Array(paired[start..<end]),
+                activities: Array(section.activities[start..<end]),
                 isFirst: rows.isEmpty,
                 fullWidth: singleColumn
             ))
             start = end
-        }
-        if ordered.contains(.wordCards) {
-            rows.append(LanguageMenuRow(
-                id: section.id + "-" + String(rows.count),
-                activities: [.wordCards],
-                isFirst: rows.isEmpty,
-                fullWidth: singleColumn
-            ))
         }
         return LanguageMenuSection(
             id: section.id,
@@ -1034,31 +1105,7 @@ struct LanguageMenuView: View {
     }
 
     private func sectionTitleKey(_ id: String) -> String.LocalizationValue {
-        switch id {
-        case "letters": return "Letters"
-        case "words": return "Words"
-        default: return "Games"
-        }
-    }
-
-    /// fragment_select_screen_plus.xml from start to end, row by row.
-    private static func androidMenuOrder(_ activity: LanguageActivityKind) -> Int {
-        switch activity {
-        case .learn: return 0
-        case .letterPairs: return 1
-        case .firstLetterChoices: return 2
-        case .firstLetterPictures: return 3
-        case .imageToWord: return 4
-        case .wordToImage: return 5
-        case .wordBuild: return 6
-        case .mixed: return 7
-        case .wordCards: return 8
-        case .soccer: return 9
-        case .tower: return 10
-        case .wordMemory: return 11
-        case .ticTacToe: return 12
-        case .multipleChoice, .build, .pairs, .memory: return 13
-        }
+        PlusMenu.Section(rawValue: id)?.titleKey ?? "Games"
     }
 }
 
@@ -1172,6 +1219,28 @@ private enum LanguageMenuScrollID {
     static let end = "language-menu-end"
 }
 
+/// QA captures of the practice menu with one category's pill at the top: launch with
+/// `-MinikScreenshotScene minikqa.menu.<letters|words|reading|math|thinking|games>`
+/// (`minikqa.menu` alone opens it at the top). The hub opens the menu (applyStoreScreenshotScene).
+enum LanguageMenuQAScene {
+    static let prefix = "minikqa.menu"
+    static let games = "minikqa.menu.games"
+    /// LanguageMenuSection.titleScrollID of the Games section.
+    static let gamesTitleScrollID = "title-games"
+
+    /// Whether the scene opens the practice menu.
+    static func opensMenu(_ scene: String) -> Bool {
+        scene == prefix || scene.hasPrefix(prefix + ".")
+    }
+
+    /// The pill to scroll to the top for "minikqa.menu.<category>", if any.
+    static func titleScrollID(for scene: String) -> String? {
+        guard scene.hasPrefix(prefix + "."),
+              let section = PlusMenu.Section(rawValue: String(scene.dropFirst(prefix.count + 1))) else { return nil }
+        return "title-" + section.rawValue
+    }
+}
+
 private enum LanguageMenuSession {
     /// DeviceStatusManager.alreadySpokeSelectScreen: once while the app runs.
     static var hasSpokenPrompt = false
@@ -1266,7 +1335,8 @@ struct LanguageMenuScrollHintRepository {
 }
 
 /// Android's Plus menu text (values*/strings.xml) in every interface language,
-/// with Android's line breaks. The String Catalog's activity titles keep serving
+/// with Android's line breaks. Since dfa827a the first card is "Meet the Letters"
+/// (plus_menu_letters_review, "היכרות עם האותיות"; it was "Practice", "חזרה"). The String Catalog's activity titles keep serving
 /// the other screens; these strings have no catalog entries.
 enum LanguageMenuAndroidText {
     static func caption(_ activity: LanguageActivityKind, locale: InterfaceLocaleID) -> String? {
@@ -1338,7 +1408,7 @@ enum LanguageMenuAndroidText {
     }
 
     private static let englishCaptions: [LanguageActivityKind: String] = [
-        .learn: "Practice",
+        .learn: "Meet the Letters",
         .letterPairs: "Pairs",
         .firstLetterChoices: "First Letter\nChoices",
         .firstLetterPictures: "First Letter\nPictures",
@@ -1350,11 +1420,13 @@ enum LanguageMenuAndroidText {
         .soccer: "Letter\nSoccer",
         .tower: "Letter\nTower",
         .wordMemory: "Word\nMemory",
-        .ticTacToe: "Tic\nTac Toe"
+        .ticTacToe: "Tic\nTac Toe",
+        .letterBridge: "Letter\nBridge",
+        .toyStore: "Toy\nStore"
     ]
 
     private static let amharicCaptions: [LanguageActivityKind: String] = [
-        .learn: "ልምምድ",
+        .learn: "ፊደላትን ማወቅ",
         .letterPairs: "ጥንዶች",
         .firstLetterChoices: "የመጀመሪያ ፊደል\nምርጫዎች",
         .firstLetterPictures: "የመጀመሪያ ፊደል\nምስሎች",
@@ -1366,11 +1438,13 @@ enum LanguageMenuAndroidText {
         .soccer: "ፊደል\nእግር ኳስ",
         .tower: "የፊደል\nማማ",
         .wordMemory: "የቃል\nማስታወሻ",
-        .ticTacToe: "ቲክ\nታክ ቶ"
+        .ticTacToe: "ቲክ\nታክ ቶ",
+        .letterBridge: "የፊደል\nድልድይ",
+        .toyStore: "መጫወቻ\nመደብር"
     ]
 
     private static let arabicCaptions: [LanguageActivityKind: String] = [
-        .learn: "تدرّب",
+        .learn: "التعرّف على الحروف",
         .letterPairs: "الأزواج",
         .firstLetterChoices: "الحرف الأول\nخيارات",
         .firstLetterPictures: "الحرف الأول\nصور",
@@ -1382,11 +1456,13 @@ enum LanguageMenuAndroidText {
         .soccer: "كرة قدم\nالحروف",
         .tower: "برج\nالحروف",
         .wordMemory: "ذاكرة\nالكلمات",
-        .ticTacToe: "إكس\nدائرة"
+        .ticTacToe: "إكس\nدائرة",
+        .letterBridge: "جسر\nالحروف",
+        .toyStore: "متجر\nالألعاب"
     ]
 
     private static let germanCaptions: [LanguageActivityKind: String] = [
-        .learn: "Üben",
+        .learn: "Buchstaben kennenlernen",
         .letterPairs: "Paare",
         .firstLetterChoices: "Anfangsbuchstabe\nAuswahl",
         .firstLetterPictures: "Anfangsbuchstabe\nBilder",
@@ -1398,11 +1474,13 @@ enum LanguageMenuAndroidText {
         .soccer: "Buchstaben\nFußball",
         .tower: "Buchstaben\nTurm",
         .wordMemory: "Wort-\nMemory",
-        .ticTacToe: "Drei\ngewinnt"
+        .ticTacToe: "Drei\ngewinnt",
+        .letterBridge: "Buchstaben\nBrücke",
+        .toyStore: "Spielzeug-\nladen"
     ]
 
     private static let spanishCaptions: [LanguageActivityKind: String] = [
-        .learn: "Practicar",
+        .learn: "Conoce las letras",
         .letterPairs: "Parejas",
         .firstLetterChoices: "Primera letra\nOpciones",
         .firstLetterPictures: "Primera letra\nImágenes",
@@ -1414,11 +1492,13 @@ enum LanguageMenuAndroidText {
         .soccer: "Fútbol\nde letras",
         .tower: "Torre\nde letras",
         .wordMemory: "Memoria\nde palabras",
-        .ticTacToe: "Tres\nen raya"
+        .ticTacToe: "Tres\nen raya",
+        .letterBridge: "Puente\nde letras",
+        .toyStore: "Juguetería"
     ]
 
     private static let frenchCaptions: [LanguageActivityKind: String] = [
-        .learn: "S'entraîner",
+        .learn: "Découvre les lettres",
         .letterPairs: "Paires",
         .firstLetterChoices: "Première lettre\nChoix",
         .firstLetterPictures: "Première lettre\nImages",
@@ -1430,11 +1510,13 @@ enum LanguageMenuAndroidText {
         .soccer: "Football\ndes lettres",
         .tower: "Tour\nde lettres",
         .wordMemory: "Mémoire\nde mots",
-        .ticTacToe: "Morpion"
+        .ticTacToe: "Morpion",
+        .letterBridge: "Pont\ndes lettres",
+        .toyStore: "Magasin\nde jouets"
     ]
 
     private static let hebrewCaptions: [LanguageActivityKind: String] = [
-        .learn: "חזרה",
+        .learn: "היכרות עם האותיות",
         .letterPairs: "זוגות",
         .firstLetterChoices: "אות ראשונה\nאפשרויות",
         .firstLetterPictures: "אות ראשונה\nתמונות",
@@ -1446,11 +1528,13 @@ enum LanguageMenuAndroidText {
         .soccer: "כדורגל\nאותיות",
         .tower: "מגדל\nאותיות",
         .wordMemory: "זיכרון\nמילים",
-        .ticTacToe: "איקס\nעיגול"
+        .ticTacToe: "איקס\nעיגול",
+        .letterBridge: "גשר\nהאותיות",
+        .toyStore: "חנות\nהצעצועים"
     ]
 
     private static let dutchCaptions: [LanguageActivityKind: String] = [
-        .learn: "Oefenen",
+        .learn: "Letters leren kennen",
         .letterPairs: "Paren",
         .firstLetterChoices: "Eerste letter\nKeuzes",
         .firstLetterPictures: "Eerste letter\nAfbeeldingen",
@@ -1462,11 +1546,13 @@ enum LanguageMenuAndroidText {
         .soccer: "Letter\nvoetbal",
         .tower: "Letter\ntoren",
         .wordMemory: "Woorden\nMemory",
-        .ticTacToe: "Boter\nkaas"
+        .ticTacToe: "Boter\nkaas",
+        .letterBridge: "Letter\nbrug",
+        .toyStore: "Speelgoed-\nwinkel"
     ]
 
     private static let portugueseBrazilCaptions: [LanguageActivityKind: String] = [
-        .learn: "Praticar",
+        .learn: "Conhecendo as letras",
         .letterPairs: "Pares",
         .firstLetterChoices: "Primeira letra\nOpções",
         .firstLetterPictures: "Primeira letra\nImagens",
@@ -1478,11 +1564,13 @@ enum LanguageMenuAndroidText {
         .soccer: "Futebol\nde letras",
         .tower: "Torre\nde letras",
         .wordMemory: "Memória\nde palavras",
-        .ticTacToe: "Jogo\nda velha"
+        .ticTacToe: "Jogo\nda velha",
+        .letterBridge: "Ponte\nde letras",
+        .toyStore: "Loja de\nbrinquedos"
     ]
 
     private static let portuguesePortugalCaptions: [LanguageActivityKind: String] = [
-        .learn: "Praticar",
+        .learn: "Conhecer as letras",
         .letterPairs: "Pares",
         .firstLetterChoices: "Primeira letra\nOpções",
         .firstLetterPictures: "Primeira letra\nImagens",
@@ -1494,11 +1582,13 @@ enum LanguageMenuAndroidText {
         .soccer: "Futebol\nde letras",
         .tower: "Torre\nde letras",
         .wordMemory: "Memória\nde palavras",
-        .ticTacToe: "Jogo\ndo galo"
+        .ticTacToe: "Jogo\ndo galo",
+        .letterBridge: "Ponte\nde letras",
+        .toyStore: "Loja de\nbrinquedos"
     ]
 
     private static let russianCaptions: [LanguageActivityKind: String] = [
-        .learn: "Тренировка",
+        .learn: "Знакомство с буквами",
         .letterPairs: "Пары",
         .firstLetterChoices: "Первая буква\nВарианты",
         .firstLetterPictures: "Первая буква\nКартинки",
@@ -1510,7 +1600,9 @@ enum LanguageMenuAndroidText {
         .soccer: "Футбол\nс буквами",
         .tower: "Башня\nбукв",
         .wordMemory: "Слова\nна память",
-        .ticTacToe: "Крестики\nнолики"
+        .ticTacToe: "Крестики\nнолики",
+        .letterBridge: "Мост\nбукв",
+        .toyStore: "Магазин\nигрушек"
     ]
 }
 

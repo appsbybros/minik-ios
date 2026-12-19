@@ -78,6 +78,23 @@ enum LearningSpeechLetterName {
     }
 }
 
+/// The wait after a right answer on the word and letter pages with the parents' encouragement messages
+/// off (Android WriteScreen: RIGHT_ANSWER_MIN_PAUSE_MS, RIGHT_ANSWER_MAX_WAIT_MS, RIGHT_ANSWER_GAP_MS;
+/// GameSpeech's AfterSpeech). The next word comes once the answer's words were said, a breath after them
+/// (on the Pixel 3 the next rhyme started 0.15 s after the tapped word and sounded glued to it), never
+/// sooner than the old 0.8 seconds after the answer and never later than 6 seconds after it. With nothing
+/// said it is the old 0.8 seconds.
+enum LanguageRightAnswerPause {
+    static let shortest: TimeInterval = 0.8
+    static let longest: TimeInterval = 6
+    static let breath: TimeInterval = 0.7
+
+    /// The wait still left when the words ended `elapsed` seconds after the answer.
+    static func secondsLeft(wordsEndedAfter elapsed: TimeInterval) -> TimeInterval {
+        min(max(shortest - elapsed, breath), max(0, longest - elapsed))
+    }
+}
+
 @MainActor
 final class LearningSpeechPlayer: NSObject, ObservableObject {
     private let speaker = MinikSpeaker()
@@ -96,12 +113,20 @@ final class LearningSpeechPlayer: NSObject, ObservableObject {
     /// letter by its name only (LearningSpeechLetterName), never "Capital D".
     func speak(_ utterances: [LearningSpeechUtterance]) {
         stop()
+        enqueue(utterances)
+    }
+
+    /// Says `utterances` after what is already being said (speak stops it first).
+    func enqueue(_ utterances: [LearningSpeechUtterance]) {
         for item in utterances where !item.text.isEmpty {
             let utterance = AVSpeechUtterance(string: LearningSpeechLetterName.spokenText(item.text))
             utterance.voice = MinikSpeechVoice.voice(for: LearningSpeechVoiceLocale.identifier(for: item.language))
             enqueue(utterance, languageTag: LearningSpeechVoiceLocale.identifier(for: item.language))
         }
     }
+
+    /// True while something queued has not been said yet.
+    var isSpeaking: Bool { !queue.pending.isEmpty }
 
     /// One queue preserves learned-word / host-encouragement ordering. Only the
     /// spoken copy gets the locale's pronunciation fixes (HebrewSpeechPronunciation).
@@ -132,6 +157,29 @@ final class LearningSpeechPlayer: NSObject, ObservableObject {
         await withCheckedContinuation { continuation in
             completionWaiters.append(continuation)
         }
+    }
+
+    /// With the parents' encouragement messages off, a right answer's wait before the next word (Android
+    /// WriteScreen.afterRightAnswerWords with GameSpeech's AfterSpeech, commits 00bbc0a and 5dd4fbc): until
+    /// the words said for the answer (`saidWords`) were said, then a breath, as LanguageRightAnswerPause
+    /// counts it from `answeredAt`. Returns early when the task is cancelled.
+    func waitAfterRightAnswer(answeredAt: Date, saidWords: Bool) async {
+        let longest = answeredAt.addingTimeInterval(LanguageRightAnswerPause.longest)
+        if saidWords {
+            while isSpeaking && Date() < longest {
+                do {
+                    try await Task.sleep(nanoseconds: 50_000_000)
+                } catch {
+                    return
+                }
+            }
+        }
+        let elapsed = Date().timeIntervalSince(answeredAt)
+        let seconds = saidWords
+            ? LanguageRightAnswerPause.secondsLeft(wordsEndedAfter: elapsed)
+            : max(0, LanguageRightAnswerPause.shortest - elapsed)
+        guard seconds > 0, !Task.isCancelled else { return }
+        try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
     }
 
     func stop() {
