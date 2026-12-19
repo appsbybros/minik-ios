@@ -86,9 +86,13 @@ struct SyllablesQAScene: Equatable {
         return SyllablesProgress(level: level ?? defaultLevel, stars: 2, finished: state == .finished)
     }
 
-    /// The interface language the scene asks for, if the app has it.
+    /// The interface language the scene asks for, if the app has it. A run in another app language
+    /// (Arabic, German, ...) keeps that language, so its texts are checked with the learned words.
     func interfaceLocale(for configuration: ProductConfiguration) -> InterfaceLocaleID? {
         guard let language else { return nil }
+        let device = InterfaceLocalePolicy.deviceDefault(for: configuration.variant,
+                                                         preferredLanguages: Locale.preferredLanguages)
+        guard device == .english || device == .hebrew else { return nil }
         let locale: InterfaceLocaleID = language == .hebrew ? .hebrew : .english
         return InterfaceLocalePolicy.allowedLocales(for: configuration.variant).contains(locale) ? locale : nil
     }
