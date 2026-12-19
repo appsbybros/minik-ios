@@ -840,8 +840,9 @@ enum ToyStorePainter {
         return (star, highlight)
     }
 
-    /// StarPillView: good rounds at this level, out of 3. `popIndex`'s star is drawn at `popScale`.
-    static func drawStarPill(_ context: GraphicsContext, size: CGSize, stars: Int, popIndex: Int?, popScale: CGFloat) {
+    /// StarPillView: good rounds at this level, out of 3. `popIndex`'s star is drawn at `popScale`. `rtl`: the first
+    /// star is the right one (Hebrew, Arabic), as Big · Small · Equal's and the bridges' pills.
+    static func drawStarPill(_ context: GraphicsContext, size: CGSize, stars: Int, popIndex: Int?, popScale: CGFloat, rtl: Bool = false) {
         let w = size.width
         let h = size.height
         guard w > 0, h > 0 else { return }
@@ -856,7 +857,8 @@ enum ToyStorePainter {
             let scale = i == popIndex ? popScale : 1
             let side = starSize * scale
             guard side > 0 else { continue }
-            let cx = gap + starSize / 2 + CGFloat(i) * (starSize + gap)
+            let place = rtl ? count - 1 - i : i
+            let cx = gap + starSize / 2 + CGFloat(place) * (starSize + gap)
             let box = CGRect(x: cx - side / 2, y: h / 2 - side / 2, width: side, height: side)
             let shape = softStar(in: box)
             let strokeWidth = 1.2 * side / 24

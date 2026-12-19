@@ -206,6 +206,10 @@ final class CatchGame: ObservableObject {
     @Published private(set) var focus: LearningFocus? = nil
     /// The focused round's tasks done, of CatchRules.focusTasks.
     @Published private(set) var focusDone = 0
+    /// QA screens only: the animations stop once the scene is set. A still picture is all a screenshot needs, and
+    /// the flying Minik at 60 frames a second kept the CI simulators (drawing without a GPU) too busy to answer:
+    /// catch scenes took minutes each on the iPad and runs hit their time limit (50458994743, 50469892242).
+    @Published private(set) var stillForQA = false
 
     var onAnswer: (CatchGameAnswer) -> Void
     /// The parents' "encouragement messages" (the hub's languageEncouragementEnabled): off, a right answer says only
@@ -879,6 +883,11 @@ final class CatchGame: ObservableObject {
         guard focus != nil else { return }
         focusDone = CatchRules.focusTasks
         focusEnd()
+    }
+
+    /// Stops the animations for the screenshot (see `stillForQA`).
+    func qaHoldStill() {
+        stillForQA = true
     }
 
     /// The end of level `finished` (the last one: "you finished all the levels").

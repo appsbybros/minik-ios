@@ -119,6 +119,8 @@ struct ToyStoreStarPill: View {
     let stars: Int
     let popIndex: Int?
     let popStart: Date?
+    /// Hebrew and Arabic: the stars fill from the right (the store is laid out left to right, so this is explicit).
+    var rtl = false
 
     static let popDuration: Double = 0.52
 
@@ -130,7 +132,7 @@ struct ToyStoreStarPill: View {
                     let t = min(1, max(0, timeline.date.timeIntervalSince(popStart) / Self.popDuration))
                     scale = CGFloat(0.2 + 0.8 * ToyStoreMotion.overshoot(t))
                 }
-                ToyStorePainter.drawStarPill(context, size: size, stars: stars, popIndex: popStart == nil ? nil : popIndex, popScale: scale)
+                ToyStorePainter.drawStarPill(context, size: size, stars: stars, popIndex: popStart == nil ? nil : popIndex, popScale: scale, rtl: rtl)
             }
         }
     }

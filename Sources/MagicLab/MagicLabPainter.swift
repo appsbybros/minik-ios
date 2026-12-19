@@ -461,7 +461,8 @@ enum LabPainter {
 
     /// The unit's star pill under Minik (Android BseStarPillView with the unit's size: six, or eight in the
     /// challenge): a lavender pill with one soft star per task right, the newest popping in.
-    static func drawStarPill(_ context: GraphicsContext, size: CGSize, count: Int, stars: Int, popIndex: Int?, popScale: CGFloat) {
+    /// `rtl`: the first star is the right one (Hebrew, Arabic), as Big · Small · Equal's and the bridges' pills.
+    static func drawStarPill(_ context: GraphicsContext, size: CGSize, count: Int, stars: Int, popIndex: Int?, popScale: CGFloat, rtl: Bool = false) {
         let w = size.width
         let h = size.height
         guard w > 0, h > 0, count > 0 else { return }
@@ -474,7 +475,8 @@ enum LabPainter {
         for i in 0 ..< count {
             let side = starSize * (i == popIndex ? popScale : 1)
             guard side > 0 else { continue }
-            let cx = 0.35 * h + starSize / 2 + CGFloat(i) * (starSize + gap)
+            let place = rtl ? count - 1 - i : i
+            let cx = 0.35 * h + starSize / 2 + CGFloat(place) * (starSize + gap)
             let shape = ToyStorePainter.softStar(in: CGRect(x: cx - side / 2, y: h / 2 - side / 2, width: side, height: side))
             let strokeWidth = 1.2 * side / 24
             if i < stars {
@@ -490,12 +492,14 @@ enum LabPainter {
     }
 
     /// Up to `count` stars (grey when not earned).
-    static func drawStars(_ context: GraphicsContext, size: CGSize, stars: Int, count: Int = 3) {
+    /// The unit's result stars. `rtl`: the earned stars start on the right (Hebrew, Arabic).
+    static func drawStars(_ context: GraphicsContext, size: CGSize, stars: Int, count: Int = 3, rtl: Bool = false) {
         let h = size.height
         let r = min(h * 0.45, size.width / (CGFloat(count) * 2.2))
         let gap = (size.width - CGFloat(count) * 2 * r) / CGFloat(count + 1)
         for i in 0 ..< count {
-            let cx = gap + r + CGFloat(i) * (2 * r + gap)
+            let place = rtl ? count - 1 - i : i
+            let cx = gap + r + CGFloat(place) * (2 * r + gap)
             let on = i < stars
             star(context, cx, h / 2, r, on ? .hex(0xFFCB3D) : .hex(0xE2DCF0), on ? .hex(0xF0A818) : .hex(0xCFC6E6))
         }

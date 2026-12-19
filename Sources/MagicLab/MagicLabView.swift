@@ -268,7 +268,7 @@ private struct MagicLabPlayArea: View {
             }
             if let box = p.unitStars, let unit = game.unitPanel {
                 Canvas { context, size in
-                    LabPainter.drawStars(context, size: size, stars: unit.stars)
+                    LabPainter.drawStars(context, size: size, stars: unit.stars, rtl: game.isRTL)
                 }
                 .labPlace(box)
                 .accessibilityHidden(true)
@@ -628,7 +628,7 @@ private struct LabStarPillView: View {
                     let t = timeline.date.timeIntervalSince(pop.start) / 0.52
                     scale = CGFloat(0.2 + 0.8 * LabCurve.overshoot(3).value(t))
                 }
-                LabPainter.drawStarPill(context, size: size, count: count, stars: stars, popIndex: pop?.index, popScale: scale)
+                LabPainter.drawStarPill(context, size: size, count: count, stars: stars, popIndex: pop?.index, popScale: scale, rtl: game.isRTL)
             }
         }
     }

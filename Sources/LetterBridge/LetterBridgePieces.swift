@@ -41,8 +41,9 @@ enum LetterBridgePieces {
         context.draw(picture, in: CGRect(x: (w - dw) / 2, y: face.minY + (face.height - dh) / 2, width: dw, height: dh))
     }
 
-    /// The star pill under the bricks: the good bridges at this level, out of 3 (StarPillView).
-    static func drawStarPill(_ context: GraphicsContext, size: CGSize, stars: Int, popIndex: Int, pop: CGFloat) {
+    /// The star pill under the bricks: the good bridges at this level, out of 3 (StarPillView). In Hebrew and Arabic
+    /// the stars fill from the right (Android draws them from the left in every language).
+    static func drawStarPill(_ context: GraphicsContext, size: CGSize, stars: Int, popIndex: Int, pop: CGFloat, rtl: Bool = false) {
         let w = size.width
         let h = size.height
         guard w > 0, h > 0 else { return }
@@ -56,7 +57,8 @@ enum LetterBridgePieces {
         for i in 0 ..< LetterBridgeRules.starsToLevelUp {
             let scale = i == popIndex ? pop : 1
             let s = starSize * scale
-            let cx = gap + starSize / 2 + CGFloat(i) * (starSize + gap)
+            let place = rtl ? LetterBridgeRules.starsToLevelUp - 1 - i : i
+            let cx = gap + starSize / 2 + CGFloat(place) * (starSize + gap)
             let cy = h / 2
             LetterBridgeSoftStar.draw(context, in: CGRect(x: cx - s / 2, y: cy - s / 2, width: s, height: s), filled: i < stars)
         }

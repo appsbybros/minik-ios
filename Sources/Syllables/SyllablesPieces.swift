@@ -153,7 +153,8 @@ enum SyllablesPieces {
 
     /// The star pill under the answers: the right answers at this level, out of 6 (Android BseStarPillView(6), the
     /// pill of Big Small Equal): lilac with a purple rim, the soft stars spread from end to end.
-    static func drawStarPill(_ context: GraphicsContext, size: CGSize, stars: Int, count: Int, popIndex: Int, pop: CGFloat) {
+    /// `rtl`: the first star is the right one (Hebrew, Arabic), as Big · Small · Equal's and the bridges' pills.
+    static func drawStarPill(_ context: GraphicsContext, size: CGSize, stars: Int, count: Int, popIndex: Int, pop: CGFloat, rtl: Bool = false) {
         let w = size.width
         let h = size.height
         guard w > 0, h > 0, count > 0 else { return }
@@ -171,7 +172,8 @@ enum SyllablesPieces {
         for i in 0 ..< count {
             let scale = i == popIndex ? pop : 1
             let s = starSize * max(scale, 0)
-            let cx = count > 1 ? edge + starSize / 2 + CGFloat(i) * (starSize + gap) : w / 2
+            let place = rtl ? count - 1 - i : i
+            let cx = count > 1 ? edge + starSize / 2 + CGFloat(place) * (starSize + gap) : w / 2
             let cy = h / 2
             LetterBridgeSoftStar.draw(context, in: CGRect(x: cx - s / 2, y: cy - s / 2, width: s, height: s), filled: i < stars)
         }

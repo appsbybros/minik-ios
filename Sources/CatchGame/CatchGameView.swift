@@ -67,7 +67,7 @@ struct CatchGameScreen: View {
                     CatchPlayArea(
                         game: game,
                         bottomInset: outer.safeAreaInsets.bottom,
-                        active: scenePhase == .active,
+                        active: scenePhase == .active && !game.stillForQA,
                         onClose: { close() }
                     )
                     .frame(width: inner.size.width, height: inner.size.height)

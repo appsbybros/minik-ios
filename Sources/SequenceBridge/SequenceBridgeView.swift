@@ -308,7 +308,10 @@ struct SequenceBridgeScreen: View {
         let pop = game.pillPop
         let popScale = pop?.scale.value(at: date) ?? 1
         return Canvas { context, size in
-            LetterBridgePieces.drawStarPill(context, size: size, stars: stars, popIndex: pop?.index ?? -1, pop: popScale)
+            LetterBridgePieces.drawStarPill(
+                context, size: size, stars: stars, popIndex: pop?.index ?? -1, pop: popScale,
+                rtl: interfaceLocaleID.layoutDirection == .rightToLeft
+            )
         }
         .frame(width: layout.pill.width, height: layout.pill.height)
         .accessibilityElement()

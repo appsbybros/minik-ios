@@ -796,7 +796,8 @@ enum BigSmallEqualPainter {
     }
 
     /// BseStarPillView: one star per right answer of the level, out of 8; `popIndex`'s star at `popScale`.
-    static func drawStarPill(_ context: GraphicsContext, size: CGSize, stars: Int, popIndex: Int?, popScale: CGFloat) {
+    /// In Hebrew and Arabic the stars fill from the right (Android draws them from the left in every language).
+    static func drawStarPill(_ context: GraphicsContext, size: CGSize, stars: Int, popIndex: Int?, popScale: CGFloat, rtl: Bool = false) {
         let w = size.width
         let h = size.height
         guard w > 0, h > 0 else { return }
@@ -811,7 +812,8 @@ enum BigSmallEqualPainter {
             let scale = i == popIndex ? popScale : 1
             let side = starSize * scale
             guard side > 0 else { continue }
-            let cx = 0.35 * h + starSize / 2 + CGFloat(i) * (starSize + gap)
+            let place = rtl ? count - 1 - i : i
+            let cx = 0.35 * h + starSize / 2 + CGFloat(place) * (starSize + gap)
             let box = CGRect(x: cx - side / 2, y: h / 2 - side / 2, width: side, height: side)
             let shape = ToyStorePainter.softStar(in: box)
             let strokeWidth = 1.2 * side / 24

@@ -333,7 +333,8 @@ struct SyllablesScreen: View {
         return Canvas { context, size in
             SyllablesPieces.drawStarPill(
                 context, size: size, stars: stars, count: SyllablesRules.rightPerLevel,
-                popIndex: pop?.index ?? -1, pop: popScale
+                popIndex: pop?.index ?? -1, pop: popScale,
+                rtl: interfaceLocaleID.layoutDirection == .rightToLeft
             )
         }
         .frame(width: layout.pill.width, height: layout.pill.height)

@@ -217,7 +217,7 @@ private struct ToyStorePlayArea: View {
         }
 
         Group {
-            ToyStoreStarPill(stars: game.pillStars, popIndex: game.starPop?.index, popStart: game.starPop?.start)
+            ToyStoreStarPill(stars: game.pillStars, popIndex: game.starPop?.index, popStart: game.starPop?.start, rtl: game.isRTL)
                 .toyStorePlace(l.pill)
                 .accessibilityElement()
                 .accessibilityLabel(Text(verbatim: copy.stars(game.progress.stars)))

@@ -9,6 +9,13 @@ import UIKit
 /// text of two lines was not moved at all. TextInk draws the label as UIKit will show it, with only its letters'
 /// body inked, and says how far to move it so that ink sits in the middle of its box.
 ///
+/// All the ink counts, also where it is drawn outside the label: a label is often exactly as tall as UILabel says
+/// its text is, and the dots and tails of Arabic letters (in the system's Arabic font, Fredoka has none) reach above
+/// and below that line, where UILabel still shows them. Measured inside the label's bounds only, that ink was cut
+/// off, the Arabic title of Big · Small · Equal seemed to fill its label and was left 4.5 px low on its sign
+/// (screenshot runs 50476851372 and 50484185695: ink 441..525 on a face 424..533) while Hebrew and English were
+/// centred.
+///
 /// The body: in Hebrew the letters without the ascender (ל) and the descenders (ק ך ן ף ץ); in Latin, Cyrillic and
 /// Greek the letters and digits without descenders, dots or accents (from the capitals' or ascenders' top down to
 /// the base line, as the Toy Store's and Android's centreBody); in other scripts (Arabic) every visible character.
@@ -23,16 +30,14 @@ import UIKit
 /// Measure once per text and size (it draws a small bitmap), not in every frame.
 enum TextInk {
     /// How far down (negative: up) to move a label `width` x `height` showing `text` (centred in it, as UILabel
-    /// draws) so the body of its letters is in the middle. Zero when there is nothing to measure.
+    /// draws) so the body of its letters is in the middle, in whole pixels of the screen. Zero when there is
+    /// nothing to measure.
     static func bodyOffset(_ text: NSAttributedString, width: CGFloat, height: CGFloat) -> CGFloat {
         guard width >= 1, height >= 1, text.length > 0 else { return 0 }
-        let label = UILabel(frame: CGRect(x: 0, y: 0, width: width, height: height))
-        label.numberOfLines = 0
-        label.backgroundColor = .clear
-        label.attributedText = bodyOnly(text)
-        guard let ink = inkRows(of: label, scale: 2) else { return 0 }
+        let scale = screenScale()
+        guard let ink = inkRows(of: bodyOnly(text), width: width, height: height, scale: scale) else { return 0 }
         let middle = (ink.top + ink.bottom) / 2
-        return ((height / 2 - middle) * 2).rounded() / 2
+        return ((height / 2 - middle) * scale).rounded() / scale
     }
 
     /// One line of `string` in `font`, centred in its own line box: how far down (negative: up) to move it so the
@@ -99,11 +104,32 @@ enum TextInk {
         return (0x0041...0x024F).contains(value) || (0x0370...0x03FF).contains(value) || (0x0400...0x04FF).contains(value)
     }
 
-    /// The first and last rows (in points from the label's top) where the label draws ink.
+    /// Pixels a point on the app's screen (3 before there is a screen, or off the main thread).
+    static func screenScale() -> CGFloat {
+        guard Thread.isMainThread else { return 3 }
+        let scale = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.screen.scale }.max() ?? 0
+        return scale >= 1 ? scale : 3
+    }
+
+    /// The first and last rows (in points from the label's top: above it is negative, below it more than `height`)
+    /// where a label `width` x `height` draws `text` (all of it, not only the body), at `scale` pixels a point.
+    static func inkRows(of text: NSAttributedString, width: CGFloat, height: CGFloat, scale: CGFloat) -> (top: CGFloat, bottom: CGFloat)? {
+        guard width >= 1, height >= 1 else { return nil }
+        let label = UILabel(frame: CGRect(x: 0, y: 0, width: width, height: height))
+        label.numberOfLines = 0
+        label.backgroundColor = .clear
+        label.attributedText = text
+        return inkRows(of: label, scale: scale)
+    }
+
+    /// The first and last rows (in points from the label's top) where the label draws ink, within a margin around
+    /// its bounds (glyphs drawn outside them are on the screen too).
     private static func inkRows(of label: UILabel, scale: CGFloat) -> (top: CGFloat, bottom: CGFloat)? {
         let size = label.bounds.size
-        let pixelWidth = Int((size.width * scale).rounded(.up))
-        let pixelHeight = Int((size.height * scale).rounded(.up))
+        let marginX: CGFloat = 24
+        let marginY = ceil(max(24, size.height / 2))
+        let pixelWidth = Int(((size.width + 2 * marginX) * scale).rounded(.up))
+        let pixelHeight = Int(((size.height + 2 * marginY) * scale).rounded(.up))
         guard pixelWidth > 0, pixelHeight > 0, pixelWidth * pixelHeight <= 8_000_000 else { return nil }
         let rowBytes = pixelWidth * 4
         var pixels = [UInt8](repeating: 0, count: rowBytes * pixelHeight)
@@ -120,6 +146,7 @@ enum TextInk {
             // UIKit's coordinates: y grows downward from the buffer's first row.
             context.translateBy(x: 0, y: CGFloat(pixelHeight))
             context.scaleBy(x: scale, y: -scale)
+            context.translateBy(x: marginX, y: marginY)
             UIGraphicsPushContext(context)
             label.drawText(in: label.bounds)
             UIGraphicsPopContext()
@@ -141,6 +168,6 @@ enum TextInk {
             }
         }
         guard let first, let last else { return nil }
-        return (CGFloat(first) / scale, CGFloat(last + 1) / scale)
+        return (CGFloat(first) / scale - marginY, CGFloat(last + 1) / scale - marginY)
     }
 }
