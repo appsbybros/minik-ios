@@ -163,7 +163,9 @@ enum CatchGeometry {
         let speaker = CatchBox.of((w - speakerSize) / 2, barTop + (barH - speakerSize) / 2, speakerSize, speakerSize)
         // The title sign.
         let signW = min(contentW - 20 * s, 330 * s)
-        let signPadX = 30 * s
+        // Android has 30 dp, but the sign's stars reach 6 + 1.9 x 13 = 30.7 dp in, so a long title touched them
+        // ("Druck- und Schreibschrift", screenshot run 50443966791). 35 keeps the letters clear of the stars.
+        let signPadX = 35 * s
         let signPadY = 8 * s
         let titleW = signW - 2 * signPadX
         let titleH = textHeight(.title, titleW, s)
