@@ -181,7 +181,11 @@ struct LanguageIntroView: View {
             )
             .frame(maxWidth: metrics.introColumnMaxWidth)
             .padding(.horizontal, metrics.introContentMargin)
-            .padding(.bottom, metrics.introSectionGap)
+            // With Learning Progress, the Parent Area and everything under it sit as close to the child's rows as
+            // the main buttons sit to each other, so more of Learning Progress shows without scrolling (Android,
+            // Minik-plus-fixes.pdf item 1, 2026-12-19: pretty_intro_button_gap). iOS never had Android's larger
+            // buttons-row margin, so today both gaps are 12 / 20 pt.
+            .padding(.bottom, onLearningProgress != nil ? metrics.buttonGap : metrics.introSectionGap)
             VStack(spacing: metrics.buttonGap) {
                 Button(action: onParentArea) {
                     Text(interfaceLocaleID.text("Parent Area"))

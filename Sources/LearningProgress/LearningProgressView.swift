@@ -40,6 +40,8 @@ struct LearningProgressView: View {
     var qaItem: String?
     var qaSwitch = false
     var qaCharts = false
+    /// QA captures only: the area's details open scrolled to "Areas to practice".
+    var qaPatterns = false
 
     @Environment(\.interfaceLocaleID) private var locale
     @State private var qaApplied = false
@@ -67,7 +69,8 @@ struct LearningProgressView: View {
                         metrics: metrics,
                         onPractise: { practise($0, in: data) },
                         onBack: { openArea = nil },
-                        initialItem: area == qaArea ? qaItem : nil
+                        initialItem: area == qaArea ? qaItem : nil,
+                        scrollsToPatterns: area == qaArea && qaPatterns
                     )
                     .frame(width: min(proxy.size.width * 0.96, metrics.maxWidth))
                     .frame(height: max(1, min(proxy.size.height * 0.95, proxy.size.height - 16)))

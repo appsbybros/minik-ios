@@ -5,7 +5,8 @@ import SwiftUI
 /// made-up record in a temporary folder; nothing real is read or changed. States:
 /// - (none): Noa's screen with three suggestions, the small cards and the area cards;
 /// - `empty`: a child without answers ("Minik is still getting to know ..."); `allgood`: nothing to strengthen;
-/// - `area.<letters|words|reading|math|english|feelings>`: an area's details (Letters: כ chosen on the board);
+/// - `area.<letters|words|reading|math|english|feelings>[.patterns]`: an area's details (Letters: כ chosen on the
+///   board); `.patterns` opens them scrolled to "Areas to practice";
 /// - `switch`: Adam's screen and the question before practising as him, in English; `charts`: the charts tab.
 /// `.en` starts on Adam. The intro's switch and button need no scene: any `minikqa.home` launch shows the intro.
 enum LearningProgressQAScene {
@@ -14,6 +15,7 @@ enum LearningProgressQAScene {
     struct State: Hashable {
         var kind = "main"
         var area: LearningArea?
+        var scrollsToPatterns = false
         var startsOnEnglishChild = false
     }
 
@@ -31,6 +33,7 @@ enum LearningProgressQAScene {
         if state.kind == "area" {
             guard parts.count > 1, let area = LearningArea.byKey(parts[1]) else { return nil }
             state.area = area
+            state.scrollsToPatterns = parts.count > 2 && parts[2] == "patterns"
         }
         return state
     }
@@ -53,7 +56,8 @@ struct LearningProgressQAScreen: View {
             qaArea: state.area,
             qaItem: state.area == .letters ? "כ" : nil,
             qaSwitch: state.kind == "switch",
-            qaCharts: state.kind == "charts"
+            qaCharts: state.kind == "charts",
+            qaPatterns: state.scrollsToPatterns
         )
     }
 }

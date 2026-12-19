@@ -14,6 +14,8 @@ struct LearningAreaView: View {
     let onBack: () -> Void
     /// QA captures only: the letter of the board chosen at first.
     var initialItem: String?
+    /// QA captures only: open scrolled to "Areas to practice" (the mix-ups the games saw).
+    var scrollsToPatterns = false
 
     @Environment(\.interfaceLocaleID) private var locale
     /// The tapped item and its activity (nil: a letter of the board); one card at a time on the screen.
@@ -26,23 +28,30 @@ struct LearningAreaView: View {
 
     private var texts: LearningTexts { LearningTexts(locale: locale, englishOnly: englishOnly) }
     private var m: LearningProgressMetrics { metrics }
+    private static let patternsID = "learning-progress.patterns"
 
     var body: some View {
         let details = LearningDetails.details(data.profile, area: area, englishOnly: englishOnly)
         return VStack(spacing: 0) {
             header
-            ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    if area == .feelings {
-                        feelings(details)
-                    } else {
-                        areaContent(details)
+            ScrollViewReader { reader in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 0) {
+                        if area == .feelings {
+                            feelings(details)
+                        } else {
+                            areaContent(details)
+                        }
                     }
+                    .padding(.bottom, 8)
                 }
-                .padding(.bottom, 8)
+                .scrollIndicators(.hidden)
+                .padding(.top, 6)
+                .onAppear {
+                    guard scrollsToPatterns else { return }
+                    DispatchQueue.main.async { reader.scrollTo(Self.patternsID, anchor: .top) }
+                }
             }
-            .scrollIndicators(.hidden)
-            .padding(.top, 6)
         }
         .padding(.horizontal, m.pad)
         .padding(.top, 10)
@@ -142,6 +151,7 @@ struct LearningAreaView: View {
         if !details.skills.isEmpty {
             let patterns = details.patterns.filter { texts.hasPatterns($0.item.skill) }
             sectionTitle(texts.text("detail_patterns"))
+                .id(Self.patternsID)
             if patterns.isEmpty {
                 rowText(texts.text("detail_no_patterns")).padding(.top, 6)
             }

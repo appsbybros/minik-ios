@@ -142,7 +142,8 @@ no imperative, no homograph).
 
 ## QA scenes
 
-- `minikqa.learningprogress[.empty|.allgood|.area.<letters|words|reading|math|english|feelings>|.switch|.charts][.en]`:
+- `minikqa.learningprogress[.empty|.allgood|.area.<letters|words|reading|math|english|feelings>[.patterns]|.switch|.charts][.en]`
+  (`.patterns`: the details scrolled to "Areas to practice"):
   made-up children Noa (Hebrew) and Adam (English) and a made-up record in a temporary folder; nothing real is
   read or changed. `.en` starts on Adam.
 - `minikqa.home`: the intro with the switch and the Learning Progress button.
