@@ -26,7 +26,7 @@ struct LearningTexts {
     /// A whole number in the screen language's digits (Android's %d).
     func number(_ value: Int) -> String {
         let formatter = NumberFormatter()
-        formatter.locale = locale.locale
+        formatter.locale = numberLocale
         formatter.numberStyle = .none
         return formatter.string(from: NSNumber(value: value)) ?? String(value)
     }
@@ -34,10 +34,16 @@ struct LearningTexts {
     /// A percentage in the screen language's own format: 90% (Hebrew, English), 90 % (German), ٩٠٪ (Arabic).
     func percent(_ value: Int) -> String {
         let formatter = NumberFormatter()
-        formatter.locale = locale.locale
+        formatter.locale = numberLocale
         formatter.numberStyle = .percent
         formatter.maximumFractionDigits = 0
         return formatter.string(from: NSNumber(value: Double(value) / 100)) ?? "\(value)%"
+    }
+
+    /// The screen language, with Arabic's own digits asked for by name: Android's %d writes ٣٠ in Arabic, while
+    /// iOS's plain "ar" now writes 30.
+    private var numberLocale: Locale {
+        locale == .arabic ? Locale(identifier: "ar@numbers=arab") : locale.locale
     }
 
     private var hebrewScreen: Bool { locale == .hebrew }
