@@ -754,7 +754,23 @@ struct BuildView: View {
             && !session.selectedTokenIDs.contains(token.id)
             && challenge.availableTokens.contains(where: { $0.id == token.id })
         if isLanguageBuild && !shouldRecordLanguageAttempt { return }
+        let hadIncorrectLetter = session.hasIncorrectAttempt
         session.selectToken(token.id)
+        // Learning Progress (Android WriteScreen.learningWord): one answer per word, wrong at its first wrong
+        // letter, right when it was built without one.
+        if isLanguageBuild, let content = challenge.languageWordContent {
+            let wrong = session.lastSelectionResult == .incorrect && !hadIncorrectLetter
+            let built = session.answerResult == .correct && !session.hasIncorrectAttempt
+            if wrong || built {
+                let hebrew = LearningRecorder.learnsHebrew
+                LearningRecorder.record(LearningAnswers.wordGameAnswer(
+                    game: .buildWord,
+                    item: LearningGameReports.wordText(of: content.contentItemID, hebrew: hebrew) ?? content.targetText.text,
+                    chosen: nil, right: built, firstTry: true, hebrew: hebrew,
+                    englishOnly: LearningRecorder.englishOnly, level: LearningRecorder.wordLevel
+                ))
+            }
+        }
         if isLanguageBuild {
             if session.lastSelectionResult == .incorrect {
                 languageFeedback = .incorrect

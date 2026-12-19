@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_swift_001" level="1">
+    <prompt lang="he">באיזו מילת מפתח מצהירים על קבוע ב-Swift?</prompt>
+    <answer correct="true">let</answer>
+    <answer correct="false">var</answer>
+    <answer correct="false">const</answer>
+    <answer correct="false">final</answer>
+    <explanation lang="he">let מצהירה על קבוע שאי אפשר לשנות אחרי שקיבל ערך. var מצהירה על משתנה.</explanation>
+  </question>
+  <question id="prog_swift_002" level="1">
+    <prompt lang="he">אחרי let x = 5 מופיעה השורה x = 6. מה קורה?</prompt>
+    <answer correct="false">x מקבל את הערך 6</answer>
+    <answer correct="false">x נשאר 5 בלי שום הודעה</answer>
+    <answer correct="false">קריסה בזמן ריצה</answer>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <explanation lang="he">אי אפשר להציב שוב ערך בקבוע let, ולכן הקומפיילר דוחה את x = 6. לערכים שמשתנים משתמשים ב-var.</explanation>
+  </question>
+  <question id="prog_swift_003" level="1">
+    <prompt lang="he">איזו שורה מדפיסה Hi לקונסולה ב-Swift?</prompt>
+    <answer correct="false">console.log("Hi")</answer>
+    <answer correct="false">echo("Hi")</answer>
+    <answer correct="false">System.out.println("Hi")</answer>
+    <answer correct="true">print("Hi")</answer>
+    <explanation lang="he">print כותבת את הארגומנטים לפלט הסטנדרטי, ובברירת מחדל מוסיפה אחריהם מעבר שורה.</explanation>
+  </question>
+  <question id="prog_swift_004" level="1">
+    <prompt lang="he">איזה טיפוס Swift מסיקה עבור let n = 42?</prompt>
+    <answer correct="false">Double</answer>
+    <answer correct="false">Int32</answer>
+    <answer correct="false">Number</answer>
+    <answer correct="true">Int</answer>
+    <explanation lang="he">ליטרל של מספר שלם בלי הצהרת טיפוס מקבל את הטיפוס Int.</explanation>
+  </question>
+  <question id="prog_swift_005" level="1">
+    <prompt lang="he">איזה טיפוס Swift מסיקה עבור let price = 9.99?</prompt>
+    <answer correct="false">Float</answer>
+    <answer correct="false">Decimal</answer>
+    <answer correct="true">Double</answer>
+    <answer correct="false">CGFloat</answer>
+    <explanation lang="he">ליטרל עם נקודה עשרונית מקבל בברירת מחדל את הטיפוס Double, שיש לו 64 ביט ודיוק גבוה יותר מ-Float.</explanation>
+  </question>
+  <question id="prog_swift_006" level="1">
+    <prompt lang="he">איזו שורה מצהירה על קבוע String עם הצהרת טיפוס מפורשת?</prompt>
+    <answer correct="false">let name = String "Ann"</answer>
+    <answer correct="false">String name = "Ann"</answer>
+    <answer correct="true">let name: String = "Ann"</answer>
+    <answer correct="false">let name as String = "Ann"</answer>
+    <explanation lang="he">הצהרת הטיפוס נכתבת אחרי השם ואחרי נקודתיים, כמו ב-let name: String.</explanation>
+  </question>
+  <question id="prog_swift_007" level="1">
+    <prompt lang="he">let age = 30. איזה ליטרל מחרוזת משלב בתוכו את הערך של age?</prompt>
+    <answer correct="false">"Age: {age}"</answer>
+    <answer correct="false">"Age: $age"</answer>
+    <answer correct="true">"Age: \(age)"</answer>
+    <answer correct="false">"Age: #{age}"</answer>
+    <explanation lang="he">שילוב ערך במחרוזת (interpolation) נכתב עם לוכסן הפוך וסוגריים, ולכן \(age) הופך ל-30.</explanation>
+  </question>
+  <question id="prog_swift_008" level="1">
+    <prompt lang="he">איך כותבים ב-Swift הערה של שורה אחת?</prompt>
+    <answer correct="true">// comment</answer>
+    <answer correct="false"># comment</answer>
+    <answer correct="false">-- comment</answer>
+    <answer correct="false">' comment</answer>
+    <explanation lang="he">כל מה שאחרי // ועד סוף השורה הוא הערה. /* ו-*/ מסמנים הערה של כמה שורות.</explanation>
+  </question>
+  <question id="prog_swift_009" level="1">
+    <prompt lang="he">אילו ערכים יש בטווח 1...3?</prompt>
+    <answer correct="false">1 ו-2</answer>
+    <answer correct="true">1, 2 ו-3</answer>
+    <answer correct="false">2 ו-3</answer>
+    <answer correct="false">0, 1, 2 ו-3</answer>
+    <explanation lang="he">אופרטור הטווח הסגור ... כולל את שני הקצוות שלו.</explanation>
+  </question>
+  <question id="prog_swift_010" level="1">
+    <prompt lang="he">אילו ערכים יש בטווח 0..&lt;3?</prompt>
+    <answer correct="false">0, 1, 2 ו-3</answer>
+    <answer correct="true">0, 1 ו-2</answer>
+    <answer correct="false">1, 2 ו-3</answer>
+    <answer correct="false">1 ו-2</answer>
+    <explanation lang="he">אופרטור הטווח החצי-פתוח ..&lt; כולל את הקצה התחתון אבל לא את הקצה העליון.</explanation>
+  </question>
+  <question id="prog_swift_011" level="1">
+    <prompt lang="he">מה מדפיסה הפקודה print(7 / 2)?</prompt>
+    <answer correct="true">3</answer>
+    <answer correct="false">3.5</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">3.0</answer>
+    <explanation lang="he">שני המספרים הם Int, ולכן זה חילוק שלמים והחלק השברי נחתך.</explanation>
+  </question>
+  <question id="prog_swift_012" level="1">
+    <prompt lang="he">באיזו מילת מפתח מתחילה הצהרה על פונקציה ב-Swift?</prompt>
+    <answer correct="true">func</answer>
+    <answer correct="false">function</answer>
+    <answer correct="false">def</answer>
+    <answer correct="false">fn</answer>
+    <explanation lang="he">מצהירים על פונקציה עם func, למשל func greet() { print("Hi") }.</explanation>
+  </question>
+  <question id="prog_swift_013" level="1">
+    <prompt lang="he">איך כותבים את טיפוס ההחזרה של פונקציה?</prompt>
+    <answer correct="false">func f(): Int</answer>
+    <answer correct="true">func f() -&gt; Int</answer>
+    <answer correct="false">func f() returns Int</answer>
+    <answer correct="false">Int func f()</answer>
+    <explanation lang="he">טיפוס ההחזרה נכתב אחרי החץ -&gt;. פונקציה בלי חץ מחזירה Void.</explanation>
+  </question>
+  <question id="prog_swift_014" level="1">
+    <prompt lang="he">איזה ליטרל יוצר מערך של שלושה ערכי Int?</prompt>
+    <answer correct="true">[1, 2, 3]</answer>
+    <answer correct="false">(1, 2, 3)</answer>
+    <answer correct="false">{1, 2, 3}</answer>
+    <answer correct="false">&lt;1, 2, 3&gt;</answer>
+    <explanation lang="he">ליטרל של מערך נכתב בסוגריים מרובעים, ו-Swift מסיקה את הטיפוס [Int]. סוגריים עגולים יוצרים tuple.</explanation>
+  </question>
+  <question id="prog_swift_015" level="1">
+    <prompt lang="he">let nums = [4, 8, 15]. מה הערך של nums[0]?</prompt>
+    <answer correct="true">4</answer>
+    <answer correct="false">8</answer>
+    <answer correct="false">15</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="he">האינדקסים של מערך מתחילים ב-0, ולכן nums[0] הוא האיבר הראשון ו-nums[2] הוא האחרון.</explanation>
+  </question>
+  <question id="prog_swift_016" level="1">
+    <prompt lang="he">איזה מאפיין נותן את מספר האיברים במערך?</prompt>
+    <answer correct="false">length</answer>
+    <answer correct="false">size</answer>
+    <answer correct="true">count</answer>
+    <answer correct="false">total</answer>
+    <explanation lang="he">באוספים של Swift, כמו Array, Set ו-Dictionary, מספר האיברים נמצא במאפיין count.</explanation>
+  </question>
+  <question id="prog_swift_017" level="1">
+    <prompt lang="he">var list = [1, 2]. איזו קריאה מוסיפה את 3 בסוף?</prompt>
+    <answer correct="false">list.push(3)</answer>
+    <answer correct="false">list.add(3)</answer>
+    <answer correct="false">list.insert(3)</answer>
+    <answer correct="true">list.append(3)</answer>
+    <explanation lang="he">append(_:) מוסיפה איבר בסוף. המערך חייב להיות var, כי אי אפשר לשנות מערך שהוצהר עם let.</explanation>
+  </question>
+  <question id="prog_swift_018" level="1">
+    <prompt lang="he">איזה ליטרל יוצר מילון עם מפתחות String וערכי Int?</prompt>
+    <answer correct="true">["a": 1, "b": 2]</answer>
+    <answer correct="false">{"a": 1, "b": 2}</answer>
+    <answer correct="false">["a" =&gt; 1, "b" =&gt; 2]</answer>
+    <answer correct="false">("a": 1, "b": 2)</answer>
+    <explanation lang="he">גם ליטרל של מילון נכתב בסוגריים מרובעים, עם זוגות key: value. הטיפוס שלו הוא [String: Int].</explanation>
+  </question>
+  <question id="prog_swift_019" level="1">
+    <prompt lang="he">ב-var nickname: String?, מה המשמעות של סימן השאלה אחרי String?</prompt>
+    <answer correct="true">אפשר לשמור בו String או nil</answer>
+    <answer correct="false">אי אפשר לשנות את המחרוזת לעולם</answer>
+    <answer correct="false">זו תמיד מחרוזת ריקה</answer>
+    <answer correct="false">יש בו רשימה של מחרוזות</answer>
+    <explanation lang="he">String? הוא optional: יש בו ערך מסוג String או nil, שפירושו שאין ערך.</explanation>
+  </question>
+  <question id="prog_swift_020" level="1">
+    <prompt lang="he">איזה ערך אומר שאין ערך בתוך optional?</prompt>
+    <answer correct="false">null</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="true">nil</answer>
+    <answer correct="false">None</answer>
+    <explanation lang="he">ב-Swift, optional ריק שווה nil. טיפוס שאינו optional, כמו Int רגיל, לעולם לא יכול להיות nil.</explanation>
+  </question>
+  <question id="prog_swift_021" level="1">
+    <prompt lang="he">איזו פקודת if תקינה ב-Swift?</prompt>
+    <answer correct="true">if x &gt; 0 { print("yes") }</answer>
+    <answer correct="false">if x &gt; 0 print("yes")</answer>
+    <answer correct="false">if (x &gt; 0) print("yes");</answer>
+    <answer correct="false">if x &gt; 0 then print("yes")</answer>
+    <explanation lang="he">ב-Swift הסוגריים העגולים סביב התנאי אינם חובה, אבל הסוגריים המסולסלים סביב הגוף הם חובה.</explanation>
+  </question>
+  <question id="prog_swift_022" level="1">
+    <prompt lang="he">איזה טיפוס ב-Swift מכיל רק true או false?</prompt>
+    <answer correct="true">Bool</answer>
+    <answer correct="false">bool</answer>
+    <answer correct="false">Boolean</answer>
+    <answer correct="false">Bit</answer>
+    <explanation lang="he">הטיפוס הלוגי ב-Swift הוא Bool, והערכים היחידים שלו הם true ו-false. שמות טיפוסים כמו Bool ו-Int מתחילים באות גדולה.</explanation>
+  </question>
+  <question id="prog_swift_023" level="1">
+    <prompt lang="he">איזו חברה יצרה את שפת התכנות Swift?</prompt>
+    <answer correct="false">Google</answer>
+    <answer correct="false">Microsoft</answer>
+    <answer correct="true">Apple</answer>
+    <answer correct="false">Meta</answer>
+    <explanation lang="he">Apple הציגה את Swift ב-2014. זו שפת קוד פתוח, והיא פועלת גם ב-Linux וב-Windows.</explanation>
+  </question>
+  <question id="prog_swift_024" level="1">
+    <prompt lang="he">איזו אפליקציה של Apple היא הכלי העיקרי לכתיבה ולבנייה של אפליקציות iOS?</prompt>
+    <answer correct="false">Android Studio</answer>
+    <answer correct="true">Xcode</answer>
+    <answer correct="false">Visual Studio</answer>
+    <answer correct="false">Eclipse</answer>
+    <explanation lang="he">Xcode כוללת עורך קוד, קומפיילר, Simulator ודיבאגר לפלטפורמות של Apple.</explanation>
+  </question>
+  <question id="prog_swift_025" level="1">
+    <prompt lang="he">איזו לולאה מדפיסה את המספרים 1 עד 5?</prompt>
+    <answer correct="false">for i in 1..&lt;5 { print(i) }</answer>
+    <answer correct="false">for (i = 1; i &lt;= 5; i++) { print(i) }</answer>
+    <answer correct="true">for i in 1...5 { print(i) }</answer>
+    <answer correct="false">for i in range(1, 5) { print(i) }</answer>
+    <explanation lang="he">for-in עוברת על הטווח הסגור 1...5. אין ב-Swift לולאת for בסגנון C, והטווח 1..&lt;5 נעצר ב-4.</explanation>
+  </question>
+  <question id="prog_swift_026" level="1">
+    <prompt lang="he">איך מחברים את המחרוזות "Hello, " ו-"Swift" למחרוזת אחת?</prompt>
+    <answer correct="true">"Hello, " + "Swift"</answer>
+    <answer correct="false">"Hello, " . "Swift"</answer>
+    <answer correct="false">"Hello, " &amp; "Swift"</answer>
+    <answer correct="false">concat("Hello, ", "Swift")</answer>
+    <explanation lang="he">האופרטור + מחבר שני ערכי String למחרוזת חדשה, ו-+= מוסיף טקסט למחרוזת שהוצהרה עם var.</explanation>
+  </question>
+  <question id="prog_swift_027" level="1">
+    <prompt lang="he">באיזו מילת מפתח מגדירים מבנה, כלומר טיפוס ערך עם מאפיינים ומתודות?</prompt>
+    <answer correct="false">class</answer>
+    <answer correct="true">struct</answer>
+    <answer correct="false">record</answer>
+    <answer correct="false">object</answer>
+    <explanation lang="he">struct מגדיר טיפוס ערך. השמה של struct למשתנה אחר יוצרת עותק עצמאי.</explanation>
+  </question>
+  <question id="prog_swift_028" level="1">
+    <prompt lang="he">איזו הצהרה היא enum תקין ב-Swift?</prompt>
+    <answer correct="false">enum Dir = { north, south }</answer>
+    <answer correct="false">enum Dir [north, south]</answer>
+    <answer correct="false">enum Dir: north, south</answer>
+    <answer correct="true">enum Dir { case north, south }</answer>
+    <explanation lang="he">המקרים של enum נכתבים אחרי המילה case בתוך סוגריים מסולסלים, ומשתמשים בהם כ-Dir.north או רק .north.</explanation>
+  </question>
+  <question id="prog_swift_029" level="1">
+    <prompt lang="he">מהי הסיומת של קבצי קוד המקור של Swift?</prompt>
+    <answer correct="false">.sw</answer>
+    <answer correct="false">.swf</answer>
+    <answer correct="true">.swift</answer>
+    <answer correct="false">.sft</answer>
+    <explanation lang="he">קוד Swift נשמר בקבצי .swift, ו-Xcode או כלי שורת הפקודה של swift מקמפלים אותם.</explanation>
+  </question>
+  <question id="prog_swift_030" level="1">
+    <prompt lang="he">איזה אופרטור הוא "וגם" לוגי ב-Swift?</prompt>
+    <answer correct="false">and</answer>
+    <answer correct="false">&amp;</answer>
+    <answer correct="true">&amp;&amp;</answer>
+    <answer correct="false">||</answer>
+    <explanation lang="he">&amp;&amp; נותן true רק כששני הצדדים true. || הוא "או" לוגי, ו-&amp; הוא AND ברמת הביטים על מספרים שלמים.</explanation>
+  </question>
+  <question id="prog_swift_031" level="1">
+    <prompt lang="he">מה מדפיסה הפקודה print(10 % 3)?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">3.33</answer>
+    <explanation lang="he">% נותן את השארית: 3 נכנס ב-10 שלוש פעמים, ונשארת שארית של 1.</explanation>
+  </question>
+  <question id="prog_swift_032" level="1">
+    <prompt lang="he">האם כל פקודה ב-Swift חייבת להסתיים בנקודה-פסיק?</prompt>
+    <answer correct="false">כן, תמיד</answer>
+    <answer correct="false">רק בתוך פונקציות</answer>
+    <answer correct="true">לא, רק בין פקודות באותה שורה</answer>
+    <answer correct="false">רק בתוך מחלקות</answer>
+    <explanation lang="he">מעבר שורה מסיים פקודה. נקודה-פסיק נחוצה רק בין שתי פקודות שנמצאות באותה שורה.</explanation>
+  </question>
+  <question id="prog_swift_033" level="1">
+    <prompt lang="he">איזה סימון פותח וסוגר ליטרל של מחרוזת מרובת שורות?</prompt>
+    <answer correct="false">'''</answer>
+    <answer correct="false">`</answer>
+    <answer correct="false">```</answer>
+    <answer correct="true">"""</answer>
+    <explanation lang="he">שלוש מירכאות כפולות פותחות וסוגרות מחרוזת מרובת שורות. הטקסט מתחיל בשורה שאחרי המירכאות הפותחות.</explanation>
+  </question>
+  <question id="prog_swift_034" level="1">
+    <prompt lang="he">let a = 5, b = 8. מה הערך של a &gt; b ? a : b?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">13</answer>
+    <answer correct="true">8</answer>
+    <answer correct="false">true</answer>
+    <explanation lang="he">האופרטור המשולש מחזיר את הערך שאחרי ? כשהתנאי נכון, ואחרת את הערך שאחרי הנקודתיים.</explanation>
+  </question>
+  <question id="prog_swift_035" level="1">
+    <prompt lang="he">var score = 10, ואחר כך score += 5. מה הערך של score עכשיו?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="true">15</answer>
+    <answer correct="false">105</answer>
+    <answer correct="false">10</answer>
+    <explanation lang="he">+= מוסיף את הצד הימני למשתנה ושומר בו את התוצאה.</explanation>
+  </question>
+  <question id="prog_swift_036" level="1">
+    <prompt lang="he">let point = (3, 7). איך קוראים את הערך השני?</prompt>
+    <answer correct="false">point[1]</answer>
+    <answer correct="true">point.1</answer>
+    <answer correct="false">point.second</answer>
+    <answer correct="false">point(1)</answer>
+    <explanation lang="he">קוראים איבר של tuple לפי המיקום שלו אחרי נקודה: point.0 הוא 3 ו-point.1 הוא 7.</explanation>
+  </question>
+  <question id="prog_swift_037" level="1">
+    <prompt lang="he">איזה מאפיין בודק אם אין איברים במחרוזת או במערך?</prompt>
+    <answer correct="false">isNil</answer>
+    <answer correct="false">empty</answer>
+    <answer correct="true">isEmpty</answer>
+    <answer correct="false">isBlank</answer>
+    <explanation lang="he">isEmpty מחזיר true כש-count שווה 0, וזו הבדיקה המקובלת למחרוזות ולאוספים.</explanation>
+  </question>
+  <question id="prog_swift_038" level="1">
+    <prompt lang="he">מה זה SwiftUI?</prompt>
+    <answer correct="true">framework דקלרטיבי של Apple לבניית ממשקים</answer>
+    <answer correct="false">מסד נתונים לאפליקציות iOS</answer>
+    <answer correct="false">מנהל החבילות של Swift</answer>
+    <answer correct="false">שרת web שנכתב ב-Swift</answer>
+    <explanation lang="he">ב-SwiftUI הקוד מתאר מה המסך מציג במצב הנוכחי, וה-framework מעדכן את המסך בעצמו.</explanation>
+  </question>
+  <question id="prog_swift_039" level="1">
+    <prompt lang="he">איזה view ב-SwiftUI מציג טקסט לקריאה בלבד?</prompt>
+    <answer correct="false">Print("Hi")</answer>
+    <answer correct="false">UILabel(text: "Hi")</answer>
+    <answer correct="true">Text("Hi")</answer>
+    <answer correct="false">Caption("Hi")</answer>
+    <explanation lang="he">Text מציג מחרוזת, ואפשר לעצב אותו עם modifiers כמו .font(.title) ו-.bold().</explanation>
+  </question>
+  <question id="prog_swift_040" level="1">
+    <prompt lang="he">איזה container ב-SwiftUI מסדר את ה-views שבו אנכית?</prompt>
+    <answer correct="false">HStack</answer>
+    <answer correct="false">ZStack</answer>
+    <answer correct="false">Column</answer>
+    <answer correct="true">VStack</answer>
+    <explanation lang="he">VStack מסדר views אחד מעל השני, HStack מסדר אותם זה לצד זה, ו-ZStack מניח אותם בשכבות.</explanation>
+  </question>
+  <question id="prog_swift_041" level="2">
+    <prompt lang="he">var n = 1, ואחר כך n++. מה קורה?</prompt>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <answer correct="false">n הופך ל-2</answer>
+    <answer correct="false">n נשאר 1</answer>
+    <answer correct="false">קריסה בזמן ריצה</answer>
+    <explanation lang="he">האופרטור ++ (וגם --) הוסר ב-Swift 3. כותבים במקומו n += 1.</explanation>
+  </question>
+  <question id="prog_swift_042" level="2">
+    <prompt lang="he">let a = 2 ו-let b = 1.5. מה קורה בשורה let c = a + b?</prompt>
+    <answer correct="false">c שווה 3.5</answer>
+    <answer correct="true">שגיאת קומפילציה: Int ועוד Double</answer>
+    <answer correct="false">c שווה 3</answer>
+    <answer correct="false">c שווה 3.5 מסוג Float</answer>
+    <explanation lang="he">Swift אף פעם לא ממירה טיפוסים מספריים באופן מרומז. כותבים Double(a) + b כדי לקבל 3.5.</explanation>
+  </question>
+  <question id="prog_swift_043" level="2">
+    <prompt lang="he">מה הערך של let r = 3.0 / 2?</prompt>
+    <answer correct="true">1.5</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">לליטרל 2 עדיין אין טיפוס קבוע, ולכן Swift הופכת אותו ל-Double כמו 3.0, והתוצאה היא 1.5.</explanation>
+  </question>
+  <question id="prog_swift_044" level="2">
+    <prompt lang="he">מה הטיפוס של Int("42")?</prompt>
+    <answer correct="false">Int</answer>
+    <answer correct="false">String</answer>
+    <answer correct="false">Double</answer>
+    <answer correct="true">Int?</answer>
+    <explanation lang="he">המרה ממחרוזת יכולה להיכשל, כמו ב-Int("abc"), ולכן ה-initializer הזה מחזיר Int אופציונלי.</explanation>
+  </question>
+  <question id="prog_swift_045" level="2">
+    <prompt lang="he">let name: String? = nil. מה הערך של name ?? "Guest"?</prompt>
+    <answer correct="false">nil</answer>
+    <answer correct="false">מחרוזת ריקה</answer>
+    <answer correct="false">קריסה בזמן ריצה</answer>
+    <answer correct="true">"Guest"</answer>
+    <explanation lang="he">האופרטור ?? מחזיר את הערך שבתוך ה-optional אם יש כזה, ואחרת את ערך ברירת המחדל שמימינו.</explanation>
+  </question>
+  <question id="prog_swift_046" level="2">
+    <prompt lang="he">let n: Int? = nil. מה קורה כשמחושב הביטוי n!?</prompt>
+    <answer correct="false">מתקבל 0</answer>
+    <answer correct="false">מתקבל nil</answer>
+    <answer correct="true">קריסה בזמן ריצה</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">! פותח את ה-optional בכוח. אם הערך הוא nil, התוכנית נעצרת עם שגיאה קריטית.</explanation>
+  </question>
+  <question id="prog_swift_047" level="2">
+    <prompt lang="he">מאז Swift 5.7, איזו שורה פותחת את ה-optional name לקבוע עם אותו שם?</prompt>
+    <answer correct="false">if name? { }</answer>
+    <answer correct="true">if let name { }</answer>
+    <answer correct="false">if name != nil let { }</answer>
+    <answer correct="false">if unwrap name { }</answer>
+    <explanation lang="he">if let name הוא קיצור של if let name = name. בתוך הסוגריים name הוא String רגיל.</explanation>
+  </question>
+  <question id="prog_swift_048" level="2">
+    <prompt lang="he">מה חייב לעשות בלוק ה-else של פקודת guard?</prompt>
+    <answer correct="false">להדפיס שגיאה</answer>
+    <answer correct="true">לצאת מה-scope, למשל עם return או throw</answer>
+    <answer correct="false">להציב ערך ברירת מחדל</answer>
+    <answer correct="false">כלום, הוא יכול להיות ריק</answer>
+    <explanation lang="he">guard נועד ליציאה מוקדמת. ענף ה-else שלו חייב לצאת מה-scope הנוכחי, למשל עם return, break, continue או throw.</explanation>
+  </question>
+  <question id="prog_swift_049" level="2">
+    <prompt lang="he">user הוא מטיפוס User?, ול-User יש name: String. מה הטיפוס של user?.name?</prompt>
+    <answer correct="false">String</answer>
+    <answer correct="false">String!</answer>
+    <answer correct="true">String?</answer>
+    <answer correct="false">User?</answer>
+    <explanation lang="he">שרשור optional הופך את כל התוצאה ל-optional: היא nil כש-user הוא nil, ואחרת היא השם.</explanation>
+  </question>
+  <question id="prog_swift_050" level="2">
+    <prompt lang="he">ל-switch על Int יש רק case 1 ו-case 2. מה עוד נחוץ כדי שיעבור קומפילציה?</prompt>
+    <answer correct="true">מקרה default</answer>
+    <answer correct="false">break בכל case</answer>
+    <answer correct="false">סוגריים סביב הערך</answer>
+    <answer correct="false">שום דבר נוסף</answer>
+    <explanation lang="he">switch חייב לכסות את כל הערכים. ל-Int יש יותר מדי ערכים, ולכן חייבים מקרה default.</explanation>
+  </question>
+  <question id="prog_swift_051" level="2">
+    <prompt lang="he">ב-switch של Swift, מה קורה אחרי שגוף ה-case המתאים מסתיים?</prompt>
+    <answer correct="true">ה-switch מסתיים</answer>
+    <answer correct="false">גם ה-case הבא רץ</answer>
+    <answer correct="false">מקרה ה-default רץ</answer>
+    <answer correct="false">ה-switch מתחיל מחדש</answer>
+    <explanation lang="he">ב-Swift אין מעבר אוטומטי ל-case הבא, ולכן לא צריך break. כדי להמשיך בכוונה כותבים fallthrough.</explanation>
+  </question>
+  <question id="prog_swift_052" level="2">
+    <prompt lang="he">איזה case מתאים לכל ציון מ-90 עד 100 בתוך switch score?</prompt>
+    <answer correct="false">case 90..100:</answer>
+    <answer correct="false">case 90 to 100:</answer>
+    <answer correct="true">case 90...100:</answer>
+    <answer correct="false">case [90, 100]:</answer>
+    <explanation lang="he">case יכול להתאים לטווח: case 90...100 מתאים לכל ערך מ-90 עד 100 כולל.</explanation>
+  </question>
+  <question id="prog_swift_053" level="2">
+    <prompt lang="he">איך case אחד מתאים גם ל-"a" וגם ל-"e" ב-switch על String?</prompt>
+    <answer correct="false">case "a" || "e":</answer>
+    <answer correct="false">case "a" or "e":</answer>
+    <answer correct="false">case "a" | "e":</answer>
+    <answer correct="true">case "a", "e":</answer>
+    <explanation lang="he">case יכול לפרט כמה דפוסים מופרדים בפסיקים, והוא מתאים אם אחד מהם מתאים.</explanation>
+  </question>
+  <question id="prog_swift_054" level="2">
+    <prompt lang="he">איזו לולאה נותנת גם את האינדקס וגם את הערך של כל איבר ב-arr?</prompt>
+    <answer correct="false">for i, v in arr { }</answer>
+    <answer correct="false">for (i, v) in arr.withIndex() { }</answer>
+    <answer correct="true">for (i, v) in arr.enumerated() { }</answer>
+    <answer correct="false">for v in arr with i { }</answer>
+    <explanation lang="he">enumerated() מחזירה זוגות (offset, element), ודפוס ה-tuple (i, v) מפרק אותם.</explanation>
+  </question>
+  <question id="prog_swift_055" level="2">
+    <prompt lang="he">let ages = ["Tom": 30]. מה הטיפוס של ages["Tom"]?</prompt>
+    <answer correct="false">Int</answer>
+    <answer correct="false">String</answer>
+    <answer correct="false">[Int]</answer>
+    <answer correct="true">Int?</answer>
+    <explanation lang="he">ייתכן שהמפתח לא קיים, ולכן גישה למילון לפי מפתח מחזירה optional. כאן הערך הוא Optional(30).</explanation>
+  </question>
+  <question id="prog_swift_056" level="2">
+    <prompt lang="he">var stock = ["pens": 4]. איזו שורה מוחקת את המפתח pens?</prompt>
+    <answer correct="true">stock["pens"] = nil</answer>
+    <answer correct="false">stock["pens"] = 0</answer>
+    <answer correct="false">stock.delete("pens")</answer>
+    <answer correct="false">stock -= "pens"</answer>
+    <explanation lang="he">הצבה של nil דרך ה-subscript מוחקת את המפתח. removeValue(forKey:) עושה אותו דבר ומחזירה את הערך הקודם.</explanation>
+  </question>
+  <question id="prog_swift_057" level="2">
+    <prompt lang="he">מה הערך של Set([1, 2, 2, 3, 3]).count?</prompt>
+    <answer correct="true">3</answer>
+    <answer correct="false">5</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">4</answer>
+    <explanation lang="he">Set שומר כל ערך פעם אחת בלבד, ולכן הכפילויות נעלמות ונשארים 1, 2 ו-3.</explanation>
+  </question>
+  <question id="prog_swift_058" level="2">
+    <prompt lang="he">מוצהרת הפונקציה func greet(person name: String). איך קוראים לה?</prompt>
+    <answer correct="false">greet(name: "Ann")</answer>
+    <answer correct="true">greet(person: "Ann")</answer>
+    <answer correct="false">greet("Ann")</answer>
+    <answer correct="false">greet(person name: "Ann")</answer>
+    <explanation lang="he">person היא תווית הארגומנט שבה משתמשים בקריאה, ו-name הוא שם הפרמטר שבו משתמשים בתוך הפונקציה.</explanation>
+  </question>
+  <question id="prog_swift_059" level="2">
+    <prompt lang="he">איזו הצהרה מאפשרת לקרוא add(2, 3) בלי תוויות?</prompt>
+    <answer correct="false">func add(a: Int, b: Int)</answer>
+    <answer correct="false">func add(#a: Int, #b: Int)</answer>
+    <answer correct="true">func add(_ a: Int, _ b: Int)</answer>
+    <answer correct="false">func add(a _: Int, b _: Int)</answer>
+    <explanation lang="he">קו תחתון במקום תווית הארגומנט מבטל את התווית, ולכן מעבירים את הערכים לפי הסדר בלבד.</explanation>
+  </question>
+  <question id="prog_swift_060" level="2">
+    <prompt lang="he">מוצהרת func ring(times: Int = 1). מה עושה הקריאה ring()?</prompt>
+    <answer correct="false">שגיאת קומפילציה: חסר times</answer>
+    <answer correct="true">קוראת ל-ring עם times = 1</answer>
+    <answer correct="false">קוראת ל-ring עם times = 0</answer>
+    <answer correct="false">קוראת ל-ring עם times = nil</answer>
+    <explanation lang="he">אפשר להשמיט בקריאה פרמטר שיש לו ערך ברירת מחדל, ואז משתמשים בערך הזה.</explanation>
+  </question>
+  <question id="prog_swift_061" level="2">
+    <prompt lang="he">ל-struct Point { var x: Int; var y: Int } אין init. איך יוצרים Point?</prompt>
+    <answer correct="false">Point(1, 2)</answer>
+    <answer correct="true">Point(x: 1, y: 2)</answer>
+    <answer correct="false">new Point(x: 1, y: 2)</answer>
+    <answer correct="false">Point.init[1, 2]</answer>
+    <explanation lang="he">struct מקבל אוטומטית memberwise initializer, עם ארגומנט עם תווית לכל מאפיין שמור.</explanation>
+  </question>
+  <question id="prog_swift_062" level="2">
+    <prompt lang="he">Point הוא struct. var a = Point(x: 1, y: 1); var b = a; b.x = 9. מה הערך של a.x?</prompt>
+    <answer correct="false">9</answer>
+    <answer correct="false">0</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">nil</answer>
+    <explanation lang="he">struct הוא טיפוס ערך. ההשמה b = a מעתיקה את הערך, ולכן שינוי של b לא משנה את a.</explanation>
+  </question>
+  <question id="prog_swift_063" level="2">
+    <prompt lang="he">Dog היא class עם var name. let a = Dog(name: "Rex"); let b = a; b.name = "Max". מה a.name?</prompt>
+    <answer correct="false">"Rex"</answer>
+    <answer correct="false">nil</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">"Max"</answer>
+    <explanation lang="he">class הוא טיפוס הפניה. a ו-b מפנים לאותו אובייקט, ולכן השינוי נראה דרך שניהם.</explanation>
+  </question>
+  <question id="prog_swift_064" level="2">
+    <prompt lang="he">מה התוצאה של [1, 2, 3].map { $0 * 2 }?</prompt>
+    <answer correct="false">[1, 2, 3, 2]</answer>
+    <answer correct="false">12</answer>
+    <answer correct="true">[2, 4, 6]</answer>
+    <answer correct="false">[1, 4, 9]</answer>
+    <explanation lang="he">map מריצה את ה-closure על כל איבר ומחזירה מערך חדש של התוצאות. $0 הוא האיבר.</explanation>
+  </question>
+  <question id="prog_swift_065" level="2">
+    <prompt lang="he">מה התוצאה של [1, 2, 3, 4].filter { $0 % 2 == 0 }?</prompt>
+    <answer correct="false">[1, 3]</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">[false, true, false, true]</answer>
+    <answer correct="true">[2, 4]</answer>
+    <explanation lang="he">filter משאירה רק את האיברים שעבורם ה-closure מחזיר true, כאן המספרים הזוגיים.</explanation>
+  </question>
+  <question id="prog_swift_066" level="2">
+    <prompt lang="he">מה התוצאה של [1, 2, 3].reduce(0, +)?</prompt>
+    <answer correct="true">6</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">[1, 3, 6]</answer>
+    <answer correct="false">123</answer>
+    <explanation lang="he">reduce מתחילה מ-0 ומצרפת כל איבר לסכום המצטבר עם +: 0 + 1 + 2 + 3.</explanation>
+  </question>
+  <question id="prog_swift_067" level="2">
+    <prompt lang="he">var nums = [3, 1, 2]. מה ההבדל בין nums.sort() לבין nums.sorted()?</prompt>
+    <answer correct="false">sort() מחזירה עותק; sorted() משנה את nums</answer>
+    <answer correct="false">אין הבדל</answer>
+    <answer correct="true">sort() משנה את nums; sorted() מחזירה עותק</answer>
+    <answer correct="false">sorted() ממיינת מהגדול לקטן</answer>
+    <explanation lang="he">sort() ממיינת את המערך במקום, ולכן צריך var. sorted() לא נוגעת במערך ומחזירה מערך חדש.</explanation>
+  </question>
+  <question id="prog_swift_068" level="2">
+    <prompt lang="he">איזה טיפוס Swift מסיקה עבור let letter = "A"?</prompt>
+    <answer correct="false">Character</answer>
+    <answer correct="true">String</answer>
+    <answer correct="false">Char</answer>
+    <answer correct="false">Unicode.Scalar</answer>
+    <explanation lang="he">ליטרל במירכאות כפולות הוא String אם לא מציינים אחרת. let letter: Character = "A" יוצר Character.</explanation>
+  </question>
+  <question id="prog_swift_069" level="2">
+    <prompt lang="he">let items = [1, 2], ואחר כך items.append(3). מה קורה?</prompt>
+    <answer correct="false">items הופך ל-[1, 2, 3]</answer>
+    <answer correct="false">קריסה בזמן ריצה</answer>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <answer correct="false">מוחזר מערך חדש</answer>
+    <explanation lang="he">מערך שהוצהר עם let אינו ניתן לשינוי: אי אפשר לשנות את האיברים שלו או את האורך שלו.</explanation>
+  </question>
+  <question id="prog_swift_070" level="2">
+    <prompt lang="he">לשם מה משתמשים ב-@State ב-view של SwiftUI?</prompt>
+    <answer correct="false">לשמירת נתונים בדיסק</answer>
+    <answer correct="true">לנתון מקומי שכל שינוי בו מרענן את ה-view</answer>
+    <answer correct="false">לקריאת נתונים משרת</answer>
+    <answer correct="false">להפיכת ה-view ל-class</answer>
+    <explanation lang="he">SwiftUI שומרת את ה-@State מחוץ ל-struct של ה-view. כשהערך משתנה, ה-body מחושב מחדש.</explanation>
+  </question>
+  <question id="prog_swift_071" level="2">
+    <prompt lang="he">איזו שורה יוצרת כפתור ב-SwiftUI שמוסיף 1 ל-count בלחיצה?</prompt>
+    <answer correct="false">Button("Add", onTap: count += 1)</answer>
+    <answer correct="true">Button("Add") { count += 1 }</answer>
+    <answer correct="false">Button("Add").click { count += 1 }</answer>
+    <answer correct="false">Button { "Add" } action: count += 1</answer>
+    <explanation lang="he">Button מקבל כותרת ו-closure של פעולה, ובדרך כלל כותבים את ה-closure כ-trailing closure.</explanation>
+  </question>
+  <question id="prog_swift_072" level="2">
+    <prompt lang="he">struct Box { var w = 2, h = 3; var area: Int { w * h } }. איזה סוג מאפיין הוא area?</prompt>
+    <answer correct="false">מאפיין שמור</answer>
+    <answer correct="false">מאפיין lazy</answer>
+    <answer correct="false">מאפיין static</answer>
+    <answer correct="true">מאפיין מחושב</answer>
+    <explanation lang="he">ל-area אין אחסון משלו, וה-getter שלו מחשב w * h בכל קריאה. מאפיינים מחושבים חייבים להיות var.</explanation>
+  </question>
+  <question id="prog_swift_073" level="2">
+    <prompt lang="he">func load() throws -&gt; String. איזו קריאה תקינה בתוך בלוק do?</prompt>
+    <answer correct="false">let s = load()</answer>
+    <answer correct="false">let s = load()!</answer>
+    <answer correct="false">let s = catch load()</answer>
+    <answer correct="true">let s = try load()</answer>
+    <explanation lang="he">כל קריאה לפונקציה שזורקת שגיאות מסומנת ב-try, והשגיאות עוברות ל-catch המתאים.</explanation>
+  </question>
+  <question id="prog_swift_074" level="2">
+    <prompt lang="he">מה חייב לספק struct שמממש את הפרוטוקול View של SwiftUI?</prompt>
+    <answer correct="true">מאפיין body</answer>
+    <answer correct="false">מתודה render()</answer>
+    <answer correct="false">מתודה draw(in:)</answer>
+    <answer correct="false">מתודה viewDidLoad()</answer>
+    <explanation lang="he">View דורש var body: some View, שמתאר את התוכן של ה-view לפי הנתונים הנוכחיים שלו.</explanation>
+  </question>
+  <question id="prog_swift_075" level="2">
+    <prompt lang="he">בתוך בלוק catch בלי דפוס, איזה קבוע מחזיק את השגיאה שנזרקה?</prompt>
+    <answer correct="true">error</answer>
+    <answer correct="false">e</answer>
+    <answer correct="false">exception</answer>
+    <answer correct="false">$0</answer>
+    <explanation lang="he">catch בלי דפוס תופס כל שגיאה וקושר אותה לקבוע מקומי בשם error.</explanation>
+  </question>
+  <question id="prog_swift_076" level="2">
+    <prompt lang="he">באיזה קיצור מקלדת ב-Xcode בונים ומריצים את האפליקציה?</prompt>
+    <answer correct="true">Command-R</answer>
+    <answer correct="false">Command-B</answer>
+    <answer correct="false">Command-U</answer>
+    <answer correct="false">Command-S</answer>
+    <explanation lang="he">Command-R בונה ומריץ, Command-B רק בונה, ו-Command-U מריץ את הבדיקות.</explanation>
+  </question>
+  <question id="prog_swift_077" level="2">
+    <prompt lang="he">איזו יכולת יש ל-class ואין ל-struct?</prompt>
+    <answer correct="false">מתודות</answer>
+    <answer correct="true">ירושה</answer>
+    <answer correct="false">מאפיינים מחושבים</answer>
+    <answer correct="false">אימוץ פרוטוקולים</answer>
+    <explanation lang="he">class יכולה לרשת ממחלקת-על. ל-struct יש מתודות, מאפיינים מחושבים ופרוטוקולים, אבל אין לו ירושה.</explanation>
+  </question>
+  <question id="prog_swift_078" level="2">
+    <prompt lang="he">let a = [1, 2, 3]. מה קורה כשהביטוי a[5] רץ?</prompt>
+    <answer correct="false">מוחזר nil</answer>
+    <answer correct="false">מוחזר 0</answer>
+    <answer correct="true">קריסה בזמן ריצה</answer>
+    <answer correct="false">מוחזר האיבר האחרון</answer>
+    <explanation lang="he">גישה למערך לפי אינדקס נבדקת בזמן ריצה. אינדקס מחוץ לטווח עוצר את התוכנית עם שגיאה קריטית.</explanation>
+  </question>
+  <question id="prog_swift_079" level="2">
+    <prompt lang="he">let a: [Int] = []. מה הערך של a.first?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="true">nil</answer>
+    <answer correct="false">קריסה בזמן ריצה</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">first מחזיר optional, ולכן עבור מערך ריק הוא מחזיר nil בבטחה במקום לקרוס.</explanation>
+  </question>
+  <question id="prog_swift_080" level="2">
+    <prompt lang="he">מה קורה בשורה let items = [] כשאין שום רמז אחר לטיפוס?</prompt>
+    <answer correct="true">שגיאת קומפילציה: הטיפוס לא ידוע</answer>
+    <answer correct="false">items הופך ל-[Any]</answer>
+    <answer correct="false">items הופך ל-[Int]</answer>
+    <answer correct="false">items הופך ל-nil</answer>
+    <explanation lang="he">Swift לא יכולה להסיק טיפוס איברים מליטרל ריק. כותבים במקום זה let items: [String] = [].</explanation>
+  </question>
+  <question id="prog_swift_081" level="3">
+    <prompt lang="he">מתודה של struct משנה את אחד המאפיינים של ה-struct עצמו. במה היא חייבת להיות מסומנת?</prompt>
+    <answer correct="false">static</answer>
+    <answer correct="true">mutating</answer>
+    <answer correct="false">inout</answer>
+    <answer correct="false">override</answer>
+    <explanation lang="he">מתודות של struct לא יכולות לשנות את self כברירת מחדל. mutating מאפשרת זאת, ואי אפשר לקרוא לה על מופע let.</explanation>
+  </question>
+  <question id="prog_swift_082" level="3">
+    <prompt lang="he">S הוא struct ו-C היא class, ולשניהם var n. let s = S(), let c = C(). מה עובר קומפילציה?</prompt>
+    <answer correct="false">רק s.n = 1</answer>
+    <answer correct="true">רק c.n = 1</answer>
+    <answer correct="false">גם s.n = 1 וגם c.n = 1</answer>
+    <answer correct="false">אף אחד מהם</answer>
+    <explanation lang="he">let על struct מקפיא את כל הערך. let על class מקפיא רק את ההפניה, ולא את המאפיינים של האובייקט.</explanation>
+  </question>
+  <question id="prog_swift_083" level="3">
+    <prompt lang="he">עבור שני מופעים של class בשם a ו-b, מה בודק a === b?</prompt>
+    <answer correct="false">שהמאפיינים שלהם שווים</answer>
+    <answer correct="true">שזה אותו מופע בדיוק</answer>
+    <answer correct="false">שיש להם אותו טיפוס</answer>
+    <answer correct="false">שערכי ה-hash שלהם שווים</answer>
+    <explanation lang="he">=== משווה זהות: true רק כששתי ההפניות מצביעות על אותו אובייקט. == בודק שוויון ערכים.</explanation>
+  </question>
+  <question id="prog_swift_084" level="3">
+    <prompt lang="he">enum Response { case ok(Int), fail }. איזה case ב-switch קורא את ה-Int שבתוך ok?</prompt>
+    <answer correct="false">case ok(Int):</answer>
+    <answer correct="false">case .ok:</answer>
+    <answer correct="true">case .ok(let code):</answer>
+    <answer correct="false">case .ok = code:</answer>
+    <explanation lang="he">דפוס case עם let קושר את הערך המצורף לקבוע חדש, שאפשר להשתמש בו בגוף ה-case.</explanation>
+  </question>
+  <question id="prog_swift_085" level="3">
+    <prompt lang="he">enum Level: Int { case low = 1, mid, high }. מה הערך של Level.high.rawValue?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="he">ערכי raw מסוג Int ממשיכים לעלות מהמקרה הקודם, ולכן mid הוא 2 ו-high הוא 3.</explanation>
+  </question>
+  <question id="prog_swift_086" level="3">
+    <prompt lang="he">enum Dir: String { case up, down }. מה הטיפוס של Dir(rawValue: "up")?</prompt>
+    <answer correct="false">Dir</answer>
+    <answer correct="true">Dir?</answer>
+    <answer correct="false">String</answer>
+    <answer correct="false">String?</answer>
+    <explanation lang="he">ייתכן שאף מקרה לא מתאים לערך ה-raw, ולכן ה-initializer הזה failable ומחזיר optional.</explanation>
+  </question>
+  <question id="prog_swift_087" level="3">
+    <prompt lang="he">איזה פרוטוקול נותן ל-enum אוסף סטטי בשם allCases?</prompt>
+    <answer correct="true">CaseIterable</answer>
+    <answer correct="false">Sequence</answer>
+    <answer correct="false">Enumerable</answer>
+    <answer correct="false">Collection</answer>
+    <explanation lang="he">עבור enum בלי ערכים מצורפים, Swift מייצרת את allCases אוטומטית כשהוא מאמץ את CaseIterable.</explanation>
+  </question>
+  <question id="prog_swift_088" level="3">
+    <prompt lang="he">מה מיוחד במאפיין lazy var?</prompt>
+    <answer correct="false">אי אפשר לשנות אותו לעולם</answer>
+    <answer correct="false">הוא מחושב מחדש בכל קריאה</answer>
+    <answer correct="true">הערך ההתחלתי שלו מחושב בשימוש הראשון</answer>
+    <answer correct="false">הוא נשמר בדיסק</answer>
+    <explanation lang="he">מאפיין lazy מריץ את ביטוי האתחול שלו רק בגישה הראשונה. הוא חייב להיות var ולא let.</explanation>
+  </question>
+  <question id="prog_swift_089" level="3">
+    <prompt lang="he">בתוך observer מסוג didSet, איזה שם מחזיק כברירת מחדל את הערך הקודם של המאפיין?</prompt>
+    <answer correct="false">newValue</answer>
+    <answer correct="false">previous</answer>
+    <answer correct="false">old</answer>
+    <answer correct="true">oldValue</answer>
+    <explanation lang="he">didSet רץ אחרי השינוי ומקבל את oldValue. willSet רץ לפני השינוי ומקבל את newValue.</explanation>
+  </question>
+  <question id="prog_swift_090" level="3">
+    <prompt lang="he">struct Config { static let version = 2 }. איך קוראים את version?</prompt>
+    <answer correct="true">Config.version</answer>
+    <answer correct="false">Config().version</answer>
+    <answer correct="false">self.version</answer>
+    <answer correct="false">Config.shared.version</answer>
+    <explanation lang="he">מאפיין static שייך לטיפוס עצמו ולא למופע, ולכן ניגשים אליו דרך שם הטיפוס.</explanation>
+  </question>
+  <question id="prog_swift_091" level="3">
+    <prompt lang="he">בתוך init?(name: String), איך ה-initializer מודיע שהוא נכשל?</prompt>
+    <answer correct="false">throw nil</answer>
+    <answer correct="false">return false</answer>
+    <answer correct="true">return nil</answer>
+    <answer correct="false">self = nil</answer>
+    <explanation lang="he">initializer מסוג failable מחזיר nil כדי לסמן כישלון, והקורא מקבל מופע optional.</explanation>
+  </question>
+  <question id="prog_swift_092" level="3">
+    <prompt lang="he">לאיזה initializer חייב convenience initializer של class לקרוא בסופו של דבר?</prompt>
+    <answer correct="false">ישירות ל-super.init()</answer>
+    <answer correct="true">ל-self.init(...) של אותה class</answer>
+    <answer correct="false">ל-deinit של ה-class</answer>
+    <answer correct="false">לאף אחד, הוא מציב מאפיינים בעצמו</answer>
+    <explanation lang="he">convenience initializer מעביר את העבודה הצידה עם self.init. רק designated initializers קוראים ל-super.init.</explanation>
+  </question>
+  <question id="prog_swift_093" level="3">
+    <prompt lang="he">תת-מחלקה מגדירה מחדש מתודה של מחלקת-העל שלה. איזו מילת מפתח היא חייבת לכתוב?</prompt>
+    <answer correct="false">super</answer>
+    <answer correct="false">virtual</answer>
+    <answer correct="false">redefine</answer>
+    <answer correct="true">override</answer>
+    <explanation lang="he">Swift דורשת override בכל חבר שדורס, ולכן דריסה בטעות היא שגיאת קומפילציה.</explanation>
+  </question>
+  <question id="prog_swift_094" level="3">
+    <prompt lang="he">ממה מונעת ההגדרה final class Logger { }?</prompt>
+    <answer correct="false">מיצירת מופעים של Logger</answer>
+    <answer correct="true">מירושה מ-Logger</answer>
+    <answer correct="false">משינוי המאפיינים של Logger</answer>
+    <answer correct="false">משימוש ב-Logger בקבצים אחרים</answer>
+    <explanation lang="he">אי אפשר לרשת מ-class שמוגדרת final, ואי אפשר לדרוס חבר final. זה גם מאפשר קריאות ישירות ומהירות יותר.</explanation>
+  </question>
+  <question id="prog_swift_095" level="3">
+    <prompt lang="he">איך פרוטוקול יכול לתת לכל מי שמאמץ אותו מימוש ברירת מחדל למתודה?</prompt>
+    <answer correct="false">לכתוב את הגוף בתוך הפרוטוקול</answer>
+    <answer correct="true">לממש אותה ב-extension של הפרוטוקול</answer>
+    <answer correct="false">לסמן את המתודה ב-default</answer>
+    <answer correct="false">להשתמש במחלקת בסיס</answer>
+    <explanation lang="he">פרוטוקול רק מצהיר על דרישות. extension של הפרוטוקול יכול לממש אותן עבור כל מי שמאמץ אותו.</explanation>
+  </question>
+  <question id="prog_swift_096" level="3">
+    <prompt lang="he">מה קורה כש-extension מוסיף מאפיין שמור כמו var count = 0?</prompt>
+    <answer correct="false">זה עובד כמו כל מאפיין</answer>
+    <answer correct="false">הוא נוסף כמאפיין static</answer>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <answer correct="false">זה עובד רק במחלקות</answer>
+    <explanation lang="he">extension יכול להוסיף מתודות, מאפיינים מחושבים ו-initializers, אבל לא מאפיינים שמורים.</explanation>
+  </question>
+  <question id="prog_swift_097" level="3">
+    <prompt lang="he">מוצהרת func double(_ n: inout Int). איך קוראים לה עם var x = 5?</prompt>
+    <answer correct="false">double(x)</answer>
+    <answer correct="false">double(*x)</answer>
+    <answer correct="false">double(inout x)</answer>
+    <answer correct="true">double(&amp;x)</answer>
+    <explanation lang="he">ארגומנט inout מועבר עם &amp; כדי להראות שהפונקציה עשויה לשנות את המשתנה.</explanation>
+  </question>
+  <question id="prog_swift_098" level="3">
+    <prompt lang="he">func sum(_ nums: Int...) -&gt; Int. מה הטיפוס של nums בתוך הפונקציה?</prompt>
+    <answer correct="true">[Int]</answer>
+    <answer correct="false">Int</answer>
+    <answer correct="false">Int...</answer>
+    <answer correct="false">(Int, Int)</answer>
+    <explanation lang="he">פרמטר variadic מקבל אפס ערכים או יותר, ובתוך הפונקציה הוא נראה כמערך.</explanation>
+  </question>
+  <question id="prog_swift_099" level="3">
+    <prompt lang="he">איזו קריאה ל-sorted(by:) משתמשת בתחביר trailing closure?</prompt>
+    <answer correct="true">names.sorted { $0 &lt; $1 }</answer>
+    <answer correct="false">names.sorted(by: { $0 &lt; $1 })</answer>
+    <answer correct="false">names.sorted(by: &lt;)</answer>
+    <answer correct="false">names.sorted() { by: $0 &lt; $1 }</answer>
+    <explanation lang="he">כש-closure הוא הארגומנט האחרון, אפשר לכתוב אותו אחרי הסוגריים, ואפשר להשמיט סוגריים ריקים.</explanation>
+  </question>
+  <question id="prog_swift_100" level="3">
+    <prompt lang="he">פונקציה שומרת את פרמטר ה-closure שלה במאפיין כדי לקרוא לו אחר כך. מה הפרמטר צריך?</prompt>
+    <answer correct="false">inout</answer>
+    <answer correct="false">lazy</answer>
+    <answer correct="true">@escaping</answer>
+    <answer correct="false">@autoclosure</answer>
+    <explanation lang="he">פרמטרים מסוג closure הם non-escaping כברירת מחדל. closure שחי אחרי סיום הקריאה חייב להיות מסומן @escaping.</explanation>
+  </question>
+  <question id="prog_swift_101" level="3">
+    <prompt lang="he">בתוך closure עם רשימת הלכידה [weak self], מה הטיפוס של self במחלקה Foo?</prompt>
+    <answer correct="false">Foo</answer>
+    <answer correct="true">Foo?</answer>
+    <answer correct="false">Foo!</answer>
+    <answer correct="false">weak Foo</answer>
+    <explanation lang="he">הפניה weak לא משאירה את האובייקט בחיים והופכת ל-nil כשהוא משתחרר, ולכן self הוא optional.</explanation>
+  </question>
+  <question id="prog_swift_102" level="3">
+    <prompt lang="he">load() זורקת שגיאה. מה עושים try? load() ו-try! load()?</prompt>
+    <answer correct="false">שניהם מחזירים nil</answer>
+    <answer correct="true">try? מחזיר nil; try! קורס</answer>
+    <answer correct="false">try? קורס; try! מחזיר nil</answer>
+    <answer correct="false">שניהם זורקים את השגיאה הלאה</answer>
+    <explanation lang="he">try? הופך שגיאה ל-nil ומחזיר optional. try! מניח שלא תיזרק שגיאה, וקורס אם היא נזרקת.</explanation>
+  </question>
+  <question id="prog_swift_103" level="3">
+    <prompt lang="he">בפונקציה יש defer { print(1) } ואחריו defer { print(2) }. מה מודפס ביציאה?</prompt>
+    <answer correct="false">1 ואחר כך 2</answer>
+    <answer correct="false">רק 2</answer>
+    <answer correct="false">רק 1</answer>
+    <answer correct="true">2 ואחר כך 1</answer>
+    <explanation lang="he">בלוקי defer רצים כשיוצאים מה-scope, בסדר הפוך לסדר שבו הם מופיעים בקוד.</explanation>
+  </question>
+  <question id="prog_swift_104" level="3">
+    <prompt lang="he">User מממש את Codable. איזו קריאה, יחד עם try, מפענחת User מנתוני JSON?</prompt>
+    <answer correct="false">User.decode(fromJSON: data)</answer>
+    <answer correct="false">JSONDecoder.parse(data, as: User)</answer>
+    <answer correct="false">JSONSerialization.decode(User, data)</answer>
+    <answer correct="true">JSONDecoder().decode(User.self, from: data)</answer>
+    <explanation lang="he">Codable פירושו Encodable &amp; Decodable. decode(_:from:) מקבלת את הטיפוס ואת הנתונים, וזורקת שגיאה אם הם לא מתאימים.</explanation>
+  </question>
+  <question id="prog_swift_105" level="3">
+    <prompt lang="he">איזה טיפוס מקונן מאפשר ל-struct מסוג Codable למפות את המאפיין userName למפתח user_name?</prompt>
+    <answer correct="false">struct בשם Keys</answer>
+    <answer correct="false">מילון בשם JSONNames</answer>
+    <answer correct="true">enum בשם CodingKeys</answer>
+    <answer correct="false">פרוטוקול בשם Mapping</answer>
+    <explanation lang="he">השורה case userName = "user_name" בתוך enum CodingKeys: String, CodingKey קובעת באיזה מפתח JSON להשתמש.</explanation>
+  </question>
+  <question id="prog_swift_106" level="3">
+    <prompt lang="he">view בן צריך לשנות Bool שנמצא ב-@State של ה-view ההורה. מה ה-view הבן מצהיר?</prompt>
+    <answer correct="true">@Binding var isOn: Bool</answer>
+    <answer correct="false">@State var isOn: Bool</answer>
+    <answer correct="false">var isOn: Bool</answer>
+    <answer correct="false">@Environment var isOn: Bool</answer>
+    <explanation lang="he">@Binding מפנה ל-state שנשמר במקום אחר. ההורה מעביר אותו עם סימן דולר: Child(isOn: $isOn).</explanation>
+  </question>
+  <question id="prog_swift_107" level="3">
+    <prompt lang="he">names הוא [String]. איזה ForEach עובר קומפילציה, בהינתן ש-String אינו Identifiable?</prompt>
+    <answer correct="true">ForEach(names, id: \.self) { Text($0) }</answer>
+    <answer correct="false">ForEach(names) { Text($0) }</answer>
+    <answer correct="false">ForEach(names, key: 0) { Text($0) }</answer>
+    <answer correct="false">ForEach(names.ids) { Text($0) }</answer>
+    <explanation lang="he">ForEach צריך זהות יציבה לכל איבר. id: \.self משתמש במחרוזת עצמה כמזהה שלה.</explanation>
+  </question>
+  <question id="prog_swift_108" level="3">
+    <prompt lang="he">Text("Hi").padding().background(.yellow). מה הצבע הצהוב מכסה?</prompt>
+    <answer correct="false">רק את הטקסט עצמו</answer>
+    <answer correct="true">את הטקסט ואת הריפוד שסביבו</answer>
+    <answer correct="false">את כל המסך</answer>
+    <answer correct="false">כלום, הריפוד מסתיר אותו</answer>
+    <explanation lang="he">כל modifier עוטף את ה-view שלפניו. background בא אחרי padding, ולכן הוא ממלא את האזור עם הריפוד.</explanation>
+  </question>
+  <question id="prog_swift_109" level="3">
+    <prompt lang="he">פעולה סינכרונית רגילה של כפתור צריכה לקרוא לפונקציה האסינכרונית load(). איך?</prompt>
+    <answer correct="false">load()</answer>
+    <answer correct="false">await load()</answer>
+    <answer correct="false">async { load() }</answer>
+    <answer correct="true">Task { await load() }</answer>
+    <explanation lang="he">await מותר רק בהקשר אסינכרוני. Task { } פותח הקשר כזה מתוך קוד סינכרוני.</explanation>
+  </question>
+  <question id="prog_swift_110" level="3">
+    <prompt lang="he">איזו מתודה של UIViewController רצה פעם אחת, אחרי שה-view שלה נטען לזיכרון?</prompt>
+    <answer correct="false">viewWillAppear(_:)</answer>
+    <answer correct="false">viewDidAppear(_:)</answer>
+    <answer correct="false">loadView()</answer>
+    <answer correct="true">viewDidLoad()</answer>
+    <explanation lang="he">viewDidLoad היא המקום להגדרות חד-פעמיות. viewWillAppear ו-viewDidAppear רצות בכל פעם שה-view מוצג.</explanation>
+  </question>
+  <question id="prog_swift_111" level="3">
+    <prompt lang="he">במה fileprivate שונה מ-private?</prompt>
+    <answer correct="false">אין ביניהם הבדל</answer>
+    <answer correct="false">fileprivate נראה בכל המודול</answer>
+    <answer correct="false">private נראה בכל הקובץ</answer>
+    <answer correct="true">fileprivate נראה בכל קובץ המקור</answer>
+    <explanation lang="he">private מגביל לשימוש בתוך ההצהרה העוטפת וב-extensions שלה באותו קובץ. fileprivate פותח את הגישה לכל הקובץ.</explanation>
+  </question>
+  <question id="prog_swift_112" level="3">
+    <prompt lang="he">מה open מאפשר ו-public לא מאפשר, עבור class שמשתמשים בה ממודול אחר?</prompt>
+    <answer correct="true">לרשת ממנה</answer>
+    <answer correct="false">ליצור ממנה מופעים</answer>
+    <answer correct="false">לקרוא למתודות שלה</answer>
+    <answer correct="false">לקרוא את המאפיינים שלה</answer>
+    <explanation lang="he">קוד במודולים אחרים יכול להשתמש ב-class מסוג public, אבל לרשת ממנה ולדרוס חברים רק אם היא open.</explanation>
+  </question>
+  <question id="prog_swift_113" level="3">
+    <prompt lang="he">var a = [1, 2]; var b = a; b.append(3). מה הערך של a.count?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="he">מערכים הם טיפוסי ערך. b מקבל עותק משלו, ולכן ההוספה ל-b משאירה ב-a שני איברים.</explanation>
+  </question>
+  <question id="prog_swift_114" level="3">
+    <prompt lang="he">let s = "Swift". למה s[0] לא עובר קומפילציה?</prompt>
+    <answer correct="false">מחרוזות אינן ניתנות לשינוי</answer>
+    <answer correct="false">האינדקסים מתחילים ב-1</answer>
+    <answer correct="true">האינדקס של מחרוזת הוא String.Index ולא Int</answer>
+    <answer correct="false">s חייב להיות var</answer>
+    <explanation lang="he">תווים יכולים לתפוס מספר שונה של בתים, ולכן Swift משתמשת ב-String.Index, למשל s[s.startIndex].</explanation>
+  </question>
+  <question id="prog_swift_115" level="3">
+    <prompt lang="he">מה הערך של "🇮🇱".count, כשהדגל בנוי משני Unicode scalars?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">8</answer>
+    <answer correct="true">1</answer>
+    <explanation lang="he">count סופר Characters, ו-Character הוא extended grapheme cluster: שני סימני האזור יוצרים יחד תו אחד.</explanation>
+  </question>
+  <question id="prog_swift_116" level="3">
+    <prompt lang="he">מה מדפיסה הלולאה for n in 1...10 where n % 3 == 0 { print(n) }?</prompt>
+    <answer correct="true">3, 6 ו-9</answer>
+    <answer correct="false">1 עד 10</answer>
+    <answer correct="false">רק 3</answer>
+    <answer correct="false">0, 3, 6 ו-9</answer>
+    <explanation lang="he">פסוקית where מסננת את הלולאה: הגוף רץ רק עבור ערכים שמקיימים את התנאי.</explanation>
+  </question>
+  <question id="prog_swift_117" level="3">
+    <prompt lang="he">ב-switch 1, המקרה case 1 מדפיס a ואז fallthrough, המקרה case 2 מדפיס b, ו-default מדפיס c. מה הפלט?</prompt>
+    <answer correct="false">רק a</answer>
+    <answer correct="false">a ואז c</answer>
+    <answer correct="false">a, b ואז c</answer>
+    <answer correct="true">a ואז b</answer>
+    <explanation lang="he">fallthrough קופץ לגוף של ה-case הבא בלי לבדוק את הדפוס שלו, והריצה נעצרת בסוף הגוף הזה.</explanation>
+  </question>
+  <question id="prog_swift_118" level="3">
+    <prompt lang="he">מאז Swift 5.9, ב-let s = switch n { ... } כשבכל case יש ערך String אחד, מה מקבל s?</prompt>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">את הערך של ה-case המתאים</answer>
+    <answer correct="false">את מספר המקרים</answer>
+    <answer correct="false">String אופציונלי</answer>
+    <explanation lang="he">אפשר להשתמש ב-if וב-switch כביטויים. כל ענף נותן ערך אחד, ולכל הענפים צריך להיות אותו טיפוס.</explanation>
+  </question>
+  <question id="prog_swift_119" level="3">
+    <prompt lang="he">מה התוצאה של ["1", "x", "3"].compactMap { Int($0) }?</prompt>
+    <answer correct="false">[1, nil, 3]</answer>
+    <answer correct="false">[1, 0, 3]</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">[1, 3]</answer>
+    <explanation lang="he">compactMap מפעילה את ה-closure ומשמיטה את התוצאות שהן nil, ולכן המחרוזת שאינה מספר נעלמת.</explanation>
+  </question>
+  <question id="prog_swift_120" level="3">
+    <prompt lang="he">animal הוא Animal. מה הטיפוס של animal as? Dog, כש-Dog היא תת-מחלקה?</prompt>
+    <answer correct="false">Dog</answer>
+    <answer correct="true">Dog?</answer>
+    <answer correct="false">Animal</answer>
+    <answer correct="false">Bool</answer>
+    <explanation lang="he">as? הוא המרה מותנית כלפי מטה: הוא מחזיר את ה-Dog כשההמרה מצליחה, ו-nil כשהיא נכשלת.</explanation>
+  </question>
+  <question id="prog_swift_121" level="4">
+    <prompt lang="he">במה הפניה unowned שונה מהפניה weak?</prompt>
+    <answer correct="false">היא משאירה את האובייקט בחיים</answer>
+    <answer correct="false">היא חייבת תמיד להיות optional</answer>
+    <answer correct="false">היא עובדת רק עם struct</answer>
+    <answer correct="true">היא לא הופכת ל-nil, וגישה אחרי שחרור קורסת</answer>
+    <explanation lang="he">אף אחת מהן לא משאירה את האובייקט בחיים. weak הופכת ל-nil כשהוא משתחרר, ו-unowned מניחה שהוא יחיה לפחות כמוה.</explanation>
+  </question>
+  <question id="prog_swift_122" level="4">
+    <prompt lang="he">Person ו-Pet מחזיקים הפניות strong זה לזה, וכל ההפניות החיצוניות אליהם נעלמות. מה קורה?</prompt>
+    <answer correct="false">ARC משחרר את שניהם כרגיל</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">ה-deinit שלהם לא ירוץ: retain cycle</answer>
+    <answer correct="false">התוכנית קורסת</answer>
+    <explanation lang="he">ARC סופר הפניות strong, וכל אובייקט עדיין מחזיק את השני, ולכן אף אחד מהם לא משתחרר. צד אחד צריך להיות weak.</explanation>
+  </question>
+  <question id="prog_swift_123" level="4">
+    <prompt lang="he">למה enum Expr { case num(Int); case add(Expr, Expr) } צריך את מילת המפתח indirect?</prompt>
+    <answer correct="false">כדי לאפשר ערכי raw</answer>
+    <answer correct="false">כדי להפוך אותו ל-class</answer>
+    <answer correct="true">כי מקרה שלו מכיל Expr בתוכו</answer>
+    <answer correct="false">כדי להפוך אותו ל-Codable</answer>
+    <explanation lang="he">enum רקורסיבי צריך indirect כדי ש-Swift תשמור את הערך המצורף מאחורי הפניה. אחרת הגודל שלו היה אינסופי.</explanation>
+  </question>
+  <question id="prog_swift_124" level="4">
+    <prompt lang="he">במה טיפוס החזרה some Shape שונה מ-any Shape?</prompt>
+    <answer correct="false">הם זהים</answer>
+    <answer correct="false">some מאפשר להחזיר טיפוסים שונים</answer>
+    <answer correct="false">any מהיר יותר מ-some</answer>
+    <answer correct="true">some הוא טיפוס קונקרטי אחד שהקומפיילר מכיר</answer>
+    <explanation lang="he">some מסתיר טיפוס מסוים אחד שהקומפיילר עדיין מכיר. any היא קופסה (existential) שיכולה להכיל כל Shape.</explanation>
+  </question>
+  <question id="prog_swift_125" level="4">
+    <prompt lang="he">protocol Container { associatedtype Item }. מה זה Item?</prompt>
+    <answer correct="false">מאפיין שמור</answer>
+    <answer correct="false">class מקונן</answer>
+    <answer correct="false">מתודה גנרית</answer>
+    <answer correct="true">טיפוס ממלא מקום שכל טיפוס מממש קובע</answer>
+    <explanation lang="he">associated type הוא שם ממלא מקום שכל טיפוס מממש קובע, ולעיתים קרובות הוא מוסק מהמתודות שלו.</explanation>
+  </question>
+  <question id="prog_swift_126" level="4">
+    <prompt lang="he">weak var delegate: MyDelegate? לא עובר קומפילציה. מה הפרוטוקול MyDelegate צריך?</prompt>
+    <answer correct="true">לרשת מ-AnyObject</answer>
+    <answer correct="false">סימון @escaping</answer>
+    <answer correct="false">סימון final</answer>
+    <answer correct="false">מימוש ברירת מחדל</answer>
+    <explanation lang="he">weak עובד רק עם מופעים של class. ההצהרה protocol MyDelegate: AnyObject מגבילה את הפרוטוקול למחלקות.</explanation>
+  </question>
+  <question id="prog_swift_127" level="4">
+    <prompt lang="he">איזו שורה מוסיפה מתודה רק למערכים שהאיברים שלהם מספרים?</prompt>
+    <answer correct="false">extension Array: Numeric { }</answer>
+    <answer correct="true">extension Array where Element: Numeric { }</answer>
+    <answer correct="false">extension Numeric where Self: Array { }</answer>
+    <answer correct="false">extension Array if Element is Numeric { }</answer>
+    <explanation lang="he">פסוקית where על extension מגבילה אותו לטיפוסים שעומדים באילוץ, כאן איברים שמממשים את Numeric.</explanation>
+  </question>
+  <question id="prog_swift_128" level="4">
+    <prompt lang="he">ב-Swift 6, איך פונקציה מצהירה שהיא זורקת רק ParseError?</prompt>
+    <answer correct="false">func parse() throws ParseError</answer>
+    <answer correct="false">func parse() -&gt; throws&lt;ParseError&gt;</answer>
+    <answer correct="false">func parse() throws: ParseError</answer>
+    <answer correct="true">func parse() throws(ParseError)</answer>
+    <explanation lang="he">ב-typed throws כותבים את טיפוס השגיאה בסוגריים. מי שתופס אותה מקבל ParseError ולא any Error.</explanation>
+  </question>
+  <question id="prog_swift_129" level="4">
+    <prompt lang="he">fetch() מחזירה Result&lt;Data, NetError&gt;. איזו שורה מקבלת את ה-Data או זורקת את ה-NetError?</prompt>
+    <answer correct="true">let data = try fetch().get()</answer>
+    <answer correct="false">let data = fetch().value!</answer>
+    <answer correct="false">let data = fetch() as! Data</answer>
+    <answer correct="false">let data = try fetch().unwrap()</answer>
+    <explanation lang="he">Result מחזיק .success או .failure. get() מחזירה את ערך ההצלחה או זורקת את השגיאה השמורה.</explanation>
+  </question>
+  <question id="prog_swift_130" level="4">
+    <prompt lang="he">ל-actor Counter יש func increment(). קוד מחוץ ל-actor קורא לה. מה נדרש?</prompt>
+    <answer correct="false">שום דבר מיוחד</answer>
+    <answer correct="true">await counter.increment()</answer>
+    <answer correct="false">counter.lock().increment()</answer>
+    <answer correct="false">DispatchQueue.main.sync</answer>
+    <explanation lang="he">קריאה ל-actor מבחוץ עשויה לחכות לתורה, ולכן היא אסינכרונית ודורשת await.</explanation>
+  </question>
+  <question id="prog_swift_131" level="4">
+    <prompt lang="he">מה מבטיח סימון של class ב-@MainActor?</prompt>
+    <answer correct="false">המתודות שלה רצות ב-thread ברקע</answer>
+    <answer correct="false">קיים ממנה רק מופע אחד</answer>
+    <answer correct="true">ניגשים ל-state שלה רק ב-main actor</answer>
+    <answer correct="false">היא לעולם לא משתחררת</answer>
+    <explanation lang="he">ה-main actor רץ על ה-main thread, שם צריכה להתבצע עבודת הממשק. קריאות מהקשרים אחרים דורשות await.</explanation>
+  </question>
+  <question id="prog_swift_132" level="4">
+    <prompt lang="he">מה המשמעות של טיפוס שמממש את Sendable?</prompt>
+    <answer correct="false">אפשר לשלוח אותו ברשת</answer>
+    <answer correct="false">אפשר לכתוב אותו ל-JSON</answer>
+    <answer correct="false">הוא רץ רק ב-main thread</answer>
+    <answer correct="true">אפשר להעביר את ערכיו בבטחה בין tasks ו-actors</answer>
+    <explanation lang="he">הקומפיילר בודק ערכי Sendable שעוברים בין tasks ו-actors, וכך מונע data races.</explanation>
+  </question>
+  <question id="prog_swift_133" level="4">
+    <prompt lang="he">מה משתנה כשמודול עובר למצב השפה של Swift 6?</prompt>
+    <answer correct="false">ה-optionals מוסרים</answer>
+    <answer correct="true">סיכוני data race הופכים לשגיאות קומפילציה</answer>
+    <answer correct="false">מחלקות הופכות לטיפוסי ערך</answer>
+    <answer correct="false">async/await מבוטל</answer>
+    <explanation lang="he">מצב Swift 6 מפעיל בדיקת concurrency מלאה, ולכן קוד שעלול ליצור data race כבר לא נבנה.</explanation>
+  </question>
+  <question id="prog_swift_134" level="4">
+    <prompt lang="he">ב-Swift concurrency, איזה API מריץ מספר משימות-בן שנקבע רק בזמן ריצה ואוסף את התוצאות?</prompt>
+    <answer correct="false">async let</answer>
+    <answer correct="true">withTaskGroup(of:)</answer>
+    <answer correct="false">DispatchGroup.enter()</answer>
+    <answer correct="false">Task.detached</answer>
+    <explanation lang="he">כל group.addTask מוסיף משימת-בן, וה-group מחכה לכולן לפני ש-withTaskGroup מסתיימת.</explanation>
+  </question>
+  <question id="prog_swift_135" level="4">
+    <prompt lang="he">async let a = loadA(); async let b = loadB(); let r = await (a, b). איך הטעינות רצות?</prompt>
+    <answer correct="false">אחת אחרי השנייה</answer>
+    <answer correct="false">רק כש-r מודפס</answer>
+    <answer correct="true">במקביל, כמשימות-בן</answer>
+    <answer correct="false">רק ב-main thread</answer>
+    <explanation lang="he">async let מתחיל כל משימת-בן מיד, וה-await מחכה לשתי התוצאות.</explanation>
+  </question>
+  <question id="prog_swift_136" level="4">
+    <prompt lang="he">על Task שרץ נקראת task.cancel(). מה קורה לעבודה שלו?</prompt>
+    <answer correct="false">היא נעצרת מיד</answer>
+    <answer correct="true">היא מסומנת, והקוד צריך לבדוק זאת</answer>
+    <answer correct="false">היא מתחילה מההתחלה</answer>
+    <answer correct="false">נזרקת שגיאה אצל הקורא</answer>
+    <explanation lang="he">ביטול הוא שיתופי: המשימה ממשיכה לרוץ עד שהיא בודקת את Task.isCancelled או קוראת ל-Task.checkCancellation().</explanation>
+  </question>
+  <question id="prog_swift_137" level="4">
+    <prompt lang="he">במה Task.detached { } שונה מ-Task { }?</prompt>
+    <answer correct="false">הוא רץ באופן סינכרוני</answer>
+    <answer correct="true">הוא לא יורש את ה-actor וה-priority של הקורא</answer>
+    <answer correct="false">הוא לא יכול להחזיר ערך</answer>
+    <answer correct="false">הוא תמיד רץ ב-main actor</answer>
+    <explanation lang="he">Task { } שומר על ה-actor, ה-priority וה-task-local values של הסביבה. Task.detached מתחיל בלעדיהם.</explanation>
+  </question>
+  <question id="prog_swift_138" level="4">
+    <prompt lang="he">ל-property wrapper יש projectedValue. איך מגיעים אליו עבור @Clamped var level?</prompt>
+    <answer correct="false">level.projected</answer>
+    <answer correct="false">_level.value</answer>
+    <answer correct="true">$level</answer>
+    <answer correct="false">#level</answer>
+    <explanation lang="he">הקידומת $ נותנת את ה-projected value. _level הוא ה-wrapper עצמו, ו-level הוא ה-wrappedValue שלו.</explanation>
+  </question>
+  <question id="prog_swift_139" level="4">
+    <prompt lang="he">למה body ב-SwiftUI יכול להחזיר Text בענף ה-if ו-Image בענף ה-else?</prompt>
+    <answer correct="false">some View מאפשר כל טיפוס</answer>
+    <answer correct="false">SwiftUI ממירה את שניהם ל-AnyView</answer>
+    <answer correct="true">body משתמש ב-result builder בשם @ViewBuilder</answer>
+    <answer correct="false">Text ו-Image הם אותו טיפוס</answer>
+    <explanation lang="he">הדרישה body בפרוטוקול View מסומנת @ViewBuilder, שהופך את ה-if-else לטיפוס view משולב אחד.</explanation>
+  </question>
+  <question id="prog_swift_140" level="4">
+    <prompt lang="he">ב-iOS 17 ואילך, מה עושה המאקרו @Observable על class של מודל?</prompt>
+    <answer correct="false">שומר אותה בדיסק</answer>
+    <answer correct="true">מאפשר ל-SwiftUI לעקוב אחרי המאפיינים שלה</answer>
+    <answer correct="false">הופך אותה ל-struct</answer>
+    <answer correct="false">מריץ אותה ב-thread ברקע</answer>
+    <explanation lang="he">views שקוראים את המאפיינים שלה מתעדכנים כשהם משתנים, בלי ObservableObject ובלי @Published.</explanation>
+  </question>
+  <question id="prog_swift_141" level="4">
+    <prompt lang="he">view מקבל את book, מופע של Book שמסומן @Observable, וצריך את $book.title. איך מצהירים על book?</prompt>
+    <answer correct="true">@Bindable var book: Book</answer>
+    <answer correct="false">@Published var book: Book</answer>
+    <answer correct="false">@ObservedObject var book: Book</answer>
+    <answer correct="false">@StateObject var book: Book</answer>
+    <explanation lang="he">@Bindable יוצר bindings למאפיינים של אובייקט @Observable, כמו $book.title עבור TextField.</explanation>
+  </question>
+  <question id="prog_swift_142" level="4">
+    <prompt lang="he">sheet רוצה לסגור את עצמו. איזו הצהרה נותנת לו פעולה שאפשר לקרוא לה?</prompt>
+    <answer correct="false">@State var dismiss = false</answer>
+    <answer correct="false">@Binding var close: Void</answer>
+    <answer correct="false">@Published var dismiss: Bool</answer>
+    <answer correct="true">@Environment(\.dismiss) var dismiss</answer>
+    <explanation lang="he">dismiss נקרא מה-environment, וקוראים לו כ-dismiss() כדי לסגור את ה-sheet או לחזור מ-view בניווט.</explanation>
+  </question>
+  <question id="prog_swift_143" level="4">
+    <prompt lang="he">בתוך NavigationStack משתמשים ב-NavigationLink("Open", value: item). מה מציג את היעד?</prompt>
+    <answer correct="true">.navigationDestination(for: Item.self) { }</answer>
+    <answer correct="false">.sheet(item: $item) { }</answer>
+    <answer correct="false">.onTapGesture { }</answer>
+    <answer correct="false">.destination(item) { }</answer>
+    <explanation lang="he">קישורים מבוססי ערך דוחפים נתונים, ו-navigationDestination(for:) ממפה ערך מהטיפוס הזה ל-view שיוצג.</explanation>
+  </question>
+  <question id="prog_swift_144" level="4">
+    <prompt lang="he">מה קורה לעבודה אסינכרונית שהתחילה ב-modifier בשם .task { } כשה-view נעלם?</prompt>
+    <answer correct="true">היא מבוטלת</answer>
+    <answer correct="false">היא ממשיכה לרוץ לנצח</answer>
+    <answer correct="false">היא מתחילה מחדש</answer>
+    <answer correct="false">האפליקציה קורסת</answer>
+    <explanation lang="he">SwiftUI מתחילה את המשימה כשה-view מופיע ומבטלת אותה אחרי שה-view נעלם.</explanation>
+  </question>
+  <question id="prog_swift_145" level="4">
+    <prompt lang="he">var a = bigArray; var b = a. מתי האיברים מועתקים בפועל?</prompt>
+    <answer correct="false">מיד ב-var b = a</answer>
+    <answer correct="false">אף פעם, הם חולקים אחסון לתמיד</answer>
+    <answer correct="true">כש-a או b משתנה לראשונה</answer>
+    <answer correct="false">כשהפונקציה חוזרת</answer>
+    <explanation lang="he">האוספים הסטנדרטיים משתמשים ב-copy-on-write: העותקים חולקים buffer אחד עד שאחד מהם משתנה.</explanation>
+  </question>
+  <question id="prog_swift_146" level="4">
+    <prompt lang="he">מה חייבת להצהיר השורה הראשונה בקובץ ה-manifest בשם Package.swift?</prompt>
+    <answer correct="false">את שם החבילה</answer>
+    <answer correct="true">את swift-tools-version</answer>
+    <answer correct="false">את רשימת ה-targets</answer>
+    <answer correct="false">את גרסת ה-iOS המינימלית</answer>
+    <explanation lang="he">הערה כמו // swift-tools-version: 6.0 אומרת ל-SwiftPM באיזו גרסה של ה-API והכלים להשתמש.</explanation>
+  </question>
+  <question id="prog_swift_147" level="4">
+    <prompt lang="he">ב-Package.swift, אילו גרסאות מקבל .package(url: ..., from: "1.2.0")?</prompt>
+    <answer correct="false">רק 1.2.0 בדיוק</answer>
+    <answer correct="false">כל גרסה שהיא</answer>
+    <answer correct="false">מ-1.2.0 ועד 1.3.0, לא כולל</answer>
+    <answer correct="true">מ-1.2.0 ועד 2.0.0, לא כולל</answer>
+    <explanation lang="he">from: פירושו עד הגרסה הראשית הבאה, כי לפי semantic versioning קפיצה בגרסה הראשית שוברת תאימות.</explanation>
+  </question>
+  <question id="prog_swift_148" level="4">
+    <prompt lang="he">במחלקה שיורשת מ-XCTestCase, מתי רצה setUp()?</prompt>
+    <answer correct="false">פעם אחת לפני כל המחלקה</answer>
+    <answer correct="false">פעם אחת אחרי כל הבדיקות</answer>
+    <answer correct="false">רק כשבדיקה נכשלת</answer>
+    <answer correct="true">לפני כל מתודת בדיקה</answer>
+    <explanation lang="he">XCTest קוראת ל-setUp() לפני כל מתודת בדיקה ול-tearDown() אחריה, ולכן כל בדיקה מתחילה נקייה.</explanation>
+  </question>
+  <question id="prog_swift_149" level="4">
+    <prompt lang="he">ב-Swift Testing, איזו שורה בתוך @Test func sum() בודקת ש-add(2, 3) שווה 5?</prompt>
+    <answer correct="false">expect(add(2, 3)).toBe(5)</answer>
+    <answer correct="false">#check(add(2, 3) == 5)</answer>
+    <answer correct="true">#expect(add(2, 3) == 5)</answer>
+    <answer correct="false">@Expect add(2, 3) == 5</answer>
+    <explanation lang="he">#expect מקבל ביטוי בוליאני רגיל, וכשהוא נכשל הוא מציג את הערכים של שני הצדדים.</explanation>
+  </question>
+  <question id="prog_swift_150" level="4">
+    <prompt lang="he">מה עושה @Test(arguments: [1, 2, 3]) func check(n: Int)?</prompt>
+    <answer correct="false">מריץ את check פעם אחת עם מערך</answer>
+    <answer correct="false">מריץ את check רק עם n = 1</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">מריץ את check פעם אחת לכל ערך</answer>
+    <explanation lang="he">זו בדיקה עם פרמטרים: כל ארגומנט הופך ל-test case נפרד שעובר או נכשל בפני עצמו.</explanation>
+  </question>
+  <question id="prog_swift_151" level="4">
+    <prompt lang="he">let s = "Hello, world". מה הטיפוס של s.prefix(5)?</prompt>
+    <answer correct="false">String</answer>
+    <answer correct="true">Substring</answer>
+    <answer correct="false">[Character]</answer>
+    <answer correct="false">String?</answer>
+    <explanation lang="he">חיתוך של String נותן Substring, שחולק את האחסון של המקור. כדי לשמור אותו לטווח ארוך עוטפים אותו ב-String().</explanation>
+  </question>
+  <question id="prog_swift_152" level="4">
+    <prompt lang="he">var x = 1; let c = { print(x) }; x = 2; c(). מה מודפס?</prompt>
+    <answer correct="true">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">nil</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">closure לוכד את המשתנה עצמו ולא עותק של הערך שלו, ולכן הוא רואה את הערך העדכני של x.</explanation>
+  </question>
+  <question id="prog_swift_153" level="4">
+    <prompt lang="he">תת-מחלקה מוסיפה מאפיינים שמורים בלי ברירת מחדל. מה חייב לבוא ב-init שלה לפני super.init(...)?</prompt>
+    <answer correct="false">קריאה למתודות של self</answer>
+    <answer correct="false">קריאה למתודות של super</answer>
+    <answer correct="true">הצבת המאפיינים השמורים של תת-המחלקה</answer>
+    <answer correct="false">כלום, super.init חייב לבוא ראשון</answer>
+    <explanation lang="he">זה השלב הראשון באתחול הדו-שלבי: מחלקה מציבה את המאפיינים שלה, ורק אז מעבירה את האתחול למחלקת-העל.</explanation>
+  </question>
+  <question id="prog_swift_154" level="4">
+    <prompt lang="he">מה המשמעות של סימון init(name:) כ-required במחלקה?</prompt>
+    <answer correct="false">חייבים לקרוא לו ראשון</answer>
+    <answer correct="false">אי אפשר לדרוס אותו</answer>
+    <answer correct="true">כל תת-מחלקה חייבת לספק אותו</answer>
+    <answer correct="false">הוא לא יכול להיכשל</answer>
+    <explanation lang="he">initializer מסוג required חייב להיות ממומש בכל תת-מחלקה, כמו init(coder:) בתת-מחלקות של UIView.</explanation>
+  </question>
+  <question id="prog_swift_155" level="4">
+    <prompt lang="he">struct מוסיף init(text:) משלו בתוך גוף ה-struct. מה קורה ל-memberwise init שלו?</prompt>
+    <answer correct="true">הוא כבר לא זמין</answer>
+    <answer correct="false">הוא נשאר זמין</answer>
+    <answer correct="false">הוא הופך ל-private</answer>
+    <answer correct="false">הוא הופך ל-failable</answer>
+    <explanation lang="he">init מותאם בגוף הטיפוס מחליף את ה-memberwise init. אם מצהירים על ה-init המותאם ב-extension, שניהם נשארים.</explanation>
+  </question>
+  <question id="prog_swift_156" level="4">
+    <prompt lang="he">enum Code: Int { case ok = 200, error(String) }. מה קורה?</prompt>
+    <answer correct="false">error מקבל את ערך ה-raw 201</answer>
+    <answer correct="false">זה עובד, ו-rawValue הופך ל-optional</answer>
+    <answer correct="false">ערך ה-raw של error הוא ה-String שלו</answer>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <explanation lang="he">enum עם טיפוס raw לא יכול לכלול מקרים עם ערכים מצורפים, כי לכל מקרה צריך ערך raw קבוע אחד.</explanation>
+  </question>
+  <question id="prog_swift_157" level="4">
+    <prompt lang="he">בזמן ריצה, חיבור של Int עובר את Int.max. מה קורה כברירת מחדל?</prompt>
+    <answer correct="false">הערך מתגלגל ל-Int.min</answer>
+    <answer correct="true">התוכנית נעצרת עם שגיאת overflow</answer>
+    <answer correct="false">התוצאה הופכת ל-Double</answer>
+    <answer correct="false">הערך נשאר Int.max</answer>
+    <explanation lang="he">החשבון ב-Swift בודק גלישה ועוצר את התוכנית כשהיא קורית. האופרטור &amp;+ מאפשר גלישה מעגלית בכוונה.</explanation>
+  </question>
+  <question id="prog_swift_158" level="4">
+    <prompt lang="he">let w = if hot { "Wear a hat" } else { nil }. למה זה לא עובר קומפילציה?</prompt>
+    <answer correct="true">ל-nil לבדו אין טיפוס; w צריך String?</answer>
+    <answer correct="false">if לא יכול להיות ביטוי</answer>
+    <answer correct="false">אסור else במקום הזה</answer>
+    <answer correct="false">אסור מחרוזות בענפים של if</answer>
+    <explanation lang="he">כל ענף נבדק בנפרד, ו-nil מתאים לכל optional. כתיבת let w: String? פותרת את הבעיה.</explanation>
+  </question>
+  <question id="prog_swift_159" level="4">
+    <prompt lang="he">var counts: [String: Int] = [:]. איזו שורה מוסיפה 1 לספירה של מילה, החל מ-0?</prompt>
+    <answer correct="false">counts[word]++</answer>
+    <answer correct="false">counts[word] += 1</answer>
+    <answer correct="false">counts[word]! += 1</answer>
+    <answer correct="true">counts[word, default: 0] += 1</answer>
+    <explanation lang="he">ה-subscript עם default: קורא 0 עבור מפתח חסר וכותב בחזרה את הערך החדש, כך שלא צריך לפתוח optional.</explanation>
+  </question>
+  <question id="prog_swift_160" level="4">
+    <prompt lang="he">func biggest&lt;T&gt;(_ a: T, _ b: T) -&gt; T { a &gt; b ? a : b } נכשלת. איזה שינוי מתקן אותה?</prompt>
+    <answer correct="false">להפוך את T ל-class</answer>
+    <answer correct="false">לסמן את הפונקציה mutating</answer>
+    <answer correct="true">לכתוב &lt;T: Comparable&gt;</answer>
+    <answer correct="false">לכתוב &lt;T: Equatable&gt;</answer>
+    <explanation lang="he">T בלי אילוץ לא תומך באף אופרטור. אילוץ ל-Comparable הופך את האופרטור &gt; לזמין.</explanation>
+  </question>
+  <question id="prog_swift_161" level="5">
+    <prompt lang="he">hi() מוגדרת ב-extension של P ולא ב-P עצמו. גם ל-S: P יש hi(). מה ירוץ עבור (S() as any P).hi()?</prompt>
+    <answer correct="false">ה-hi() של S</answer>
+    <answer correct="false">שתיהן, קודם של S</answer>
+    <answer correct="true">ה-hi() מה-extension של P</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">מתודה שאינה דרישה של הפרוטוקול נקראת ב-static dispatch, ולכן הטיפוס הסטטי any P בוחר בגרסה של ה-extension.</explanation>
+  </question>
+  <question id="prog_swift_162" level="5">
+    <prompt lang="he">func f() -&gt; Int { var x = 1; defer { x = 2 }; return x }. מה f() מחזירה?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="he">ערך ההחזרה מחושב קודם ו-defer רץ אחריו, ולכן שינוי x בתוך defer לא משפיע על התוצאה.</explanation>
+  </question>
+  <question id="prog_swift_163" level="5">
+    <prompt lang="he">let s = [10, 20, 30][1...]. מה קורה כשמחושב s[0]?</prompt>
+    <answer correct="false">מוחזר 20</answer>
+    <answer correct="true">קריסה בזמן ריצה</answer>
+    <answer correct="false">מוחזר 10</answer>
+    <answer correct="false">מוחזר nil</answer>
+    <explanation lang="he">ArraySlice שומר את האינדקסים של המערך המקורי, ולכן s מתחיל באינדקס 1. משתמשים ב-s.first או ב-s[s.startIndex].</explanation>
+  </question>
+  <question id="prog_swift_164" level="5">
+    <prompt lang="he">מאז Swift 5, מוצהרת func f() throws -&gt; Int?. מה הטיפוס של try? f()?</prompt>
+    <answer correct="false">Int</answer>
+    <answer correct="false">Int??</answer>
+    <answer correct="false">Result&lt;Int, Error&gt;</answer>
+    <answer correct="true">Int?</answer>
+    <explanation lang="he">try? משטח optionals: הוא לא עוטף optional בתוך optional נוסף, ולכן התוצאה היא Int? ולא Int??.</explanation>
+  </question>
+  <question id="prog_swift_165" level="5">
+    <prompt lang="he">let a: Int! = 5; let b = a. איזה טיפוס Swift מסיקה עבור b?</prompt>
+    <answer correct="false">Int</answer>
+    <answer correct="false">Int!</answer>
+    <answer correct="false">Any</answer>
+    <answer correct="true">Int?</answer>
+    <explanation lang="he">implicitly unwrapped optional הוא optional רגיל שמותר לפתוח בכוח בשימוש. הסקת טיפוס רגילה משאירה אותו Int?.</explanation>
+  </question>
+  <question id="prog_swift_166" level="5">
+    <prompt lang="he">var x = 1; let c = { [x] in print(x) }; x = 2; c(). מה מודפס?</prompt>
+    <answer correct="true">1</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">nil</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">רשימת לכידה מעתיקה את הערך ברגע יצירת ה-closure, ולכן שינויים מאוחרים ב-x לא נראים בה.</explanation>
+  </question>
+  <question id="prog_swift_167" level="5">
+    <prompt lang="he">מתודה של actor קוראת את balance, ממתינה לקריאת רשת, ואז משתמשת ב-balance. מה הסיכון?</prompt>
+    <answer correct="true">balance עלול להשתנות בזמן ה-await</answer>
+    <answer correct="false">deadlock</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">אין, actor נחסם בזמן await</answer>
+    <explanation lang="he">actors הם reentrant: כשקריאה אחת מושהית, קריאות אחרות יכולות לרוץ על ה-actor. בודקים שוב את המצב אחרי כל await.</explanation>
+  </question>
+  <question id="prog_swift_168" level="5">
+    <prompt lang="he">במצב Swift 6, קובץ מקור שאינו main.swift מצהיר על משתנה גלובלי var counter = 0. מה קורה?</prompt>
+    <answer correct="false">כלום, משתנים גלובליים תקינים</answer>
+    <answer correct="true">שגיאה: state משותף וניתן לשינוי שאינו בטוח</answer>
+    <answer correct="false">משתנים גלובליים חייבים להיות optional</answer>
+    <answer correct="false">צריך את מילת המפתח lazy</answer>
+    <explanation lang="he">כל קוד יכול להגיע למשתנה גלובלי שניתן לשינוי. הפיכתו ל-let או בידודו ל-@MainActor מתקנים את השגיאה.</explanation>
+  </question>
+  <question id="prog_swift_169" level="5">
+    <prompt lang="he">struct S: Codable { var count = 0 } מפענח את ה-JSON {}. מה קורה?</prompt>
+    <answer correct="false">count שווה 0</answer>
+    <answer correct="false">count שווה nil</answer>
+    <answer correct="false">האפליקציה קורסת</answer>
+    <answer correct="true">שגיאת פענוח keyNotFound</answer>
+    <explanation lang="he">ה-init(from:) שנוצר אוטומטית מתעלם מערכי ברירת מחדל ודורש את המפתח. אפשר להגדיר count כ-Int? או לכתוב init מותאם.</explanation>
+  </question>
+  <question id="prog_swift_170" level="5">
+    <prompt lang="he">בספרייה יש public struct P { public var x: Int }. למה אפליקציה לא יכולה לקרוא ל-P(x: 1)?</prompt>
+    <answer correct="true">ה-memberwise init הוא internal</answer>
+    <answer correct="false">struct לא יכול להיות public</answer>
+    <answer correct="false">x חייב להיות let</answer>
+    <answer correct="false">P חייב להיות open</answer>
+    <explanation lang="he">ה-memberwise init שנוצר אוטומטית הוא internal גם ב-struct ציבורי, ולכן הספרייה צריכה לכתוב init ציבורי.</explanation>
+  </question>
+  <question id="prog_swift_171" level="5">
+    <prompt lang="he">שני threads קוראים ערך בו-זמנית בפעם הראשונה. איזה מהם מובטח שיאותחל רק פעם אחת?</prompt>
+    <answer correct="false">מאפיין מופע lazy var</answer>
+    <answer correct="false">שניהם</answer>
+    <answer correct="false">אף אחד מהם</answer>
+    <answer correct="true">מאפיין טיפוס static let</answer>
+    <explanation lang="he">מאפייני טיפוס שמורים מאותחלים בעצלות פעם אחת בדיוק, גם בין threads. ל-lazy var אין הבטחה כזאת.</explanation>
+  </question>
+  <question id="prog_swift_172" level="5">
+    <prompt lang="he">איך העלות של throw ב-Swift בהשוואה לחריגות (exceptions) בשפות רבות אחרות?</prompt>
+    <answer correct="true">כמו return, בלי unwinding של המחסנית</answer>
+    <answer correct="false">איטית בהרבה בגלל unwinding של המחסנית</answer>
+    <answer correct="false">היא דורשת garbage collector</answer>
+    <answer correct="false">היא מעתיקה את כל מחסנית הקריאות</answer>
+    <explanation lang="he">הספר הרשמי של Swift מציין ש-throw דומה בביצועים ל-return, כי טיפול בשגיאות לא כולל unwinding של מחסנית הקריאות.</explanation>
+  </question>
+  <question id="prog_swift_173" level="5">
+    <prompt lang="he">פונקציה מצהירה async let x = load() וחוזרת בלי await על x. מה קורה למשימה?</prompt>
+    <answer correct="false">היא ממשיכה לרוץ באופן detached</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">היא דולפת לתמיד</answer>
+    <answer correct="true">היא מבוטלת וממתינים לה במובלע</answer>
+    <explanation lang="he">async let הוא מובנה: ביציאה מה-scope, משימת-בן שלא חיכו לה מבוטלת, וה-scope מחכה שתסתיים.</explanation>
+  </question>
+  <question id="prog_swift_174" level="5">
+    <prompt lang="he">בתוך withCheckedContinuation, כמה פעמים חייבים לחדש (resume) את ה-continuation?</prompt>
+    <answer correct="false">לפחות פעם אחת</answer>
+    <answer correct="false">כל מספר פעמים</answer>
+    <answer correct="false">אפס או פעם אחת</answer>
+    <answer correct="true">בדיוק פעם אחת</answer>
+    <explanation lang="he">חידוש כפול הוא שימוש שגוי שהגרסה ה-checked מזהה בזמן ריצה. בלי חידוש, המשימה הממתינה נשארת מושהית לתמיד.</explanation>
+  </question>
+  <question id="prog_swift_175" level="5">
+    <prompt lang="he">ב-typed throws של Swift 6, מה המשמעות של func f() throws(Never)?</prompt>
+    <answer correct="false">היא תמיד זורקת</answer>
+    <answer correct="false">היא זורקת כל Error</answer>
+    <answer correct="true">היא אף פעם לא זורקת, כמו func רגילה</answer>
+    <answer correct="false">היא קורסת במקום לזרוק</answer>
+    <explanation lang="he">throws(Never) לא יכולה לזרוק, כי ל-Never אין ערכים. throws רגיל זהה ל-throws(any Error).</explanation>
+  </question>
+  <question id="prog_swift_176" level="5">
+    <prompt lang="he">func make(round: Bool) -&gt; some Shape מחזירה Circle() אם round, ואחרת Square(). מה קורה?</prompt>
+    <answer correct="false">זה עובד, some מאפשר את שניהם</answer>
+    <answer correct="false">מוחזר any Shape</answer>
+    <answer correct="false">נבחר הטיפוס הראשון</answer>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <explanation lang="he">טיפוס אטום (some) מייצג טיפוס קונקרטי אחד, ולכן כל פקודות ה-return חייבות להחזיר אותו טיפוס. עם any Shape זה יעבוד.</explanation>
+  </question>
+  <question id="prog_swift_177" level="5">
+    <prompt lang="he">class מציבה ערך במאפיין שלה שיש לו didSet, בתוך ה-init שלה עצמה. האם didSet רץ?</prompt>
+    <answer correct="true">לא, לא בזמן ה-init של עצמה</answer>
+    <answer correct="false">כן, בכל פעם</answer>
+    <answer correct="false">רק אם הערך משתנה</answer>
+    <answer correct="false">רק במאפיינים optional</answer>
+    <explanation lang="he">ערכים שמוצבים ב-init של המחלקה עצמה נשמרים ישירות. init של תת-מחלקה שמציב אותו אחרי super.init כן מפעיל אותו.</explanation>
+  </question>
+  <question id="prog_swift_178" level="5">
+    <prompt lang="he">מאפיין עם willSet ו-didSet מועבר כארגומנט inout. מה קורה?</prompt>
+    <answer correct="true">שני ה-observers רצים כשהפונקציה מסתיימת</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">ה-observers מדולגים</answer>
+    <answer correct="false">ה-observers רצים על כל שינוי בפנים</answer>
+    <explanation lang="he">inout עובד ב-copy-in copy-out: הערך נכתב בחזרה כשהפונקציה חוזרת, וזה תמיד מפעיל את ה-observers.</explanation>
+  </question>
+  <question id="prog_swift_179" level="5">
+    <prompt lang="he">func balance(_ a: inout Int, _ b: inout Int) נקראת כ-balance(&amp;score, &amp;score). מה התוצאה?</prompt>
+    <answer correct="false">שניהם מקבלים את הממוצע</answer>
+    <answer correct="false">זה עובד, b הוא עותק</answer>
+    <answer correct="true">שגיאה: גישה מתנגשת ל-score</answer>
+    <answer correct="false">score מתאפס</answer>
+    <explanation lang="he">שתי גישות inout לאותו משתנה חופפות, ו-Swift אוכפת גישה בלעדית לזיכרון שמשתנה.</explanation>
+  </question>
+  <question id="prog_swift_180" level="5">
+    <prompt lang="he">struct מותאם עוטף buffer שהוא class ורוצה copy-on-write. מה הוא בודק לפני שינוי?</prompt>
+    <answer correct="false">buffer === nil</answer>
+    <answer correct="false">MemoryLayout.size(ofValue: buffer)</answer>
+    <answer correct="false">type(of: buffer) == Buffer.self</answer>
+    <answer correct="true">isKnownUniquelyReferenced(&amp;buffer)</answer>
+    <explanation lang="he">אם ל-buffer יש רק הפניה strong אחת, משנים אותו במקום. אחרת ה-struct מעתיק אותו קודם.</explanation>
+  </question>
+  <question id="prog_swift_181" level="5">
+    <prompt lang="he">למה כותבים @unknown default ב-switch על enum מה-SDK של Apple?</prompt>
+    <answer correct="true">כדי לטפל במקרים שיתווספו ב-SDK עתידי</answer>
+    <answer correct="false">הוא חובה בכל enum</answer>
+    <answer correct="false">הוא מאיץ את ה-switch</answer>
+    <answer correct="false">הוא תופס שגיאות זמן ריצה</answer>
+    <explanation lang="he">ל-enum שאינו frozen עשויים להתווסף מקרים. @unknown default מטפל בהם, והקומפיילר עדיין מזהיר על מקרה מוכר שהושמט.</explanation>
+  </question>
+  <question id="prog_swift_182" level="5">
+    <prompt lang="he">מאז Swift 5.7, איך פרמטר יכול לקבל כל אוסף שהאיברים שלו Int?</prompt>
+    <answer correct="false">_ c: Collection(Int)</answer>
+    <answer correct="false">_ c: Collection where Int</answer>
+    <answer correct="true">_ c: some Collection&lt;Int&gt;</answer>
+    <answer correct="false">_ c: [Collection: Int]</answer>
+    <explanation lang="he">Collection מצהיר על Element כ-primary associated type, ולכן אפשר לאלץ אותו בסוגריים משולשים.</explanation>
+  </question>
+  <question id="prog_swift_183" level="5">
+    <prompt lang="he">כברירת מחדל, איך Swift Testing מריצה את הבדיקות ב-suite, ואיזה trait משנה זאת?</prompt>
+    <answer correct="false">אחת אחרי השנייה; .parallel</answer>
+    <answer correct="true">במקביל; .serialized</answer>
+    <answer correct="false">בתהליכים אקראיים; .single</answer>
+    <answer correct="false">לפי סדר אלפביתי; .ordered</answer>
+    <explanation lang="he">Swift Testing מריצה בדיקות במקביל, עם task groups בתהליך אחד. ההגדרה @Suite(.serialized) מריצה אותן אחת אחרי השנייה.</explanation>
+  </question>
+  <question id="prog_swift_184" level="5">
+    <prompt lang="he">ל-struct של suite ב-Swift Testing יש שתי מתודות @Test של מופע. כמה מופעים של ה-suite נוצרים?</prompt>
+    <answer correct="false">אחד, משותף לשתיהן</answer>
+    <answer correct="false">אף אחד, המתודות סטטיות</answer>
+    <answer correct="true">שניים, אחד לכל בדיקה</answer>
+    <answer correct="false">אחד לכל הפעלה של האפליקציה</answer>
+    <explanation lang="he">כל מתודת בדיקה מקבלת מופע חדש, ולכן init() משמש כ-setup ושום state לא עובר בין בדיקות.</explanation>
+  </question>
+  <question id="prog_swift_185" level="5">
+    <prompt lang="he">ב-Swift Testing, מה עושה let user = try #require(findUser()) אם findUser() מחזירה nil?</prompt>
+    <answer correct="false">מציב nil ב-user</answer>
+    <answer correct="false">מקריס את תהליך הבדיקות</answer>
+    <answer correct="false">רושם אזהרה וממשיך</answer>
+    <answer correct="true">רושם כישלון ועוצר את הבדיקה</answer>
+    <explanation lang="he">#require פותח את ה-optional. עבור nil הוא רושם כישלון וזורק שגיאה שעוצרת את הבדיקה, בניגוד ל-#expect.</explanation>
+  </question>
+  <question id="prog_swift_186" level="5">
+    <prompt lang="he">ל-view בן יש @State var count שמאותחל ב-init מערך שההורה מעביר. ההורה מעביר ערך חדש. מה קורה?</prompt>
+    <answer correct="true">count שומר על המצב הקודם שלו</answer>
+    <answer correct="false">count מתאפס לערך החדש</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">ה-view הבן קורס</answer>
+    <explanation lang="he">SwiftUI שומרת את ה-@State לפי הזהות של ה-view ומשתמשת בערך ההתחלתי פעם אחת בלבד. משתמשים ב-@Binding או ב-.id().</explanation>
+  </question>
+  <question id="prog_swift_187" level="5">
+    <prompt lang="he">עם @Observable, ה-body של view קורא רק את model.name. אחר כך model.age משתנה. מה קורה?</prompt>
+    <answer correct="false">ה-view מצויר מחדש</answer>
+    <answer correct="false">האפליקציה קורסת</answer>
+    <answer correct="true">ה-view לא מצויר מחדש בגלל השינוי</answer>
+    <answer correct="false">כל ה-views באפליקציה מצוירים מחדש</answer>
+    <explanation lang="he">Observation עוקב אחרי המאפיינים שכל body קורא, ולכן רק שינוי בהם מעדכן את ה-view, בניגוד ל-ObservableObject.</explanation>
+  </question>
+  <question id="prog_swift_188" level="5">
+    <prompt lang="he">ב-release build עם אופטימיזציות, איזו בדיקה מוסרת: assert או precondition?</prompt>
+    <answer correct="false">precondition</answer>
+    <answer correct="true">assert</answer>
+    <answer correct="false">שתיהן</answer>
+    <answer correct="false">אף אחת מהן</answer>
+    <explanation lang="he">assert נבדק רק ב-debug build. precondition נשאר גם ב-release build, ומוסר רק במצב האופטימיזציה unchecked.</explanation>
+  </question>
+  <question id="prog_swift_189" level="5">
+    <prompt lang="he">מה התוצאה של "caf\u{E9}" == "cafe\u{301}", כש-U+301 הוא combining acute accent?</prompt>
+    <answer correct="false">false</answer>
+    <answer correct="true">true</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">קריסה בזמן ריצה</answer>
+    <explanation lang="he">Swift משווה מחרוזות לפי שקילות קנונית: é כ-scalar אחד, ו-e עם סימן הטעמה מצטרף, הם אותו תו.</explanation>
+  </question>
+  <question id="prog_swift_190" level="5">
+    <prompt lang="he">let xs: [Int?] = [1, nil, 3]. מה מדפיסה הלולאה for case let x? in xs { print(x) }?</prompt>
+    <answer correct="true">1 ו-3</answer>
+    <answer correct="false">1, nil ו-3</answer>
+    <answer correct="false">Optional(1) ו-Optional(3)</answer>
+    <answer correct="false">כלום, זה לא עובר קומפילציה</answer>
+    <explanation lang="he">הדפוס x? מתאים רק לאיברים שאינם nil, וקושר את הערך הפתוח ל-x.</explanation>
+  </question>
+  <question id="prog_swift_191" level="5">
+    <prompt lang="he">לאיזה אופרטור switch קורא כדי להתאים דפוס ביטוי כמו case 1...5?</prompt>
+    <answer correct="false">==</answer>
+    <answer correct="false">===</answer>
+    <answer correct="true">~=</answer>
+    <answer correct="false">=~</answer>
+    <explanation lang="he">דפוסי ביטוי משתמשים באופרטור ~=. העמסה של ~= מאפשרת להתאים טיפוסים מותאמים בתוויות case.</explanation>
+  </question>
+  <question id="prog_swift_192" level="5">
+    <prompt lang="he">מה מצהיר extension Array: Summable where Element: Summable { }?</prompt>
+    <answer correct="false">כל מערך הוא Summable</answer>
+    <answer correct="true">מערך מממש רק כשהאיברים שלו מממשים</answer>
+    <answer correct="false">האיברים חייבים להיות מערכים</answer>
+    <answer correct="false">שגיאת קומפילציה, מערך לא יכול לממש</answer>
+    <explanation lang="he">זה conditional conformance, אותו מנגנון שהופך את [Int] ל-Equatable כי Int הוא Equatable.</explanation>
+  </question>
+  <question id="prog_swift_193" level="5">
+    <prompt lang="he">בתוך func f(_ n: inout Int), closure מסוג @escaping מנסה ללכוד את n. מה קורה?</prompt>
+    <answer correct="false">הוא לוכד עותק</answer>
+    <answer correct="false">הוא לוכד הפניה</answer>
+    <answer correct="false">זה עובד רק במחלקות</answer>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <explanation lang="he">ערך inout תקף רק בזמן הקריאה, ולכן רק closures שאינם escaping יכולים ללכוד אותו.</explanation>
+  </question>
+  <question id="prog_swift_194" level="5">
+    <prompt lang="he">ARC מציב nil ב-weak var שיש לו didSet, אחרי שהאובייקט שלו שוחרר. האם didSet רץ?</prompt>
+    <answer correct="false">כן, תמיד</answer>
+    <answer correct="false">רק ב-debug build</answer>
+    <answer correct="true">לא, ה-observers לא נקראים</answer>
+    <answer correct="false">רק אם זו הייתה ההפניה האחרונה</answer>
+    <explanation lang="he">הספר הרשמי של Swift קובע שה-observers של מאפיין לא נקראים כש-ARC מציב nil בהפניה weak.</explanation>
+  </question>
+  <question id="prog_swift_195" level="5">
+    <prompt lang="he">למה class שמסומנת @MainActor נחשבת Sendable?</prompt>
+    <answer correct="false">כל המאפיינים שלה let</answer>
+    <answer correct="true">ה-main actor שומר על כל ה-state שלה</answer>
+    <answer correct="false">היא מועתקת כשהיא נשלחת</answer>
+    <answer correct="false">אין לה מאפיינים שמורים</answer>
+    <explanation lang="he">הבידוד ל-global actor מסדר בתור כל גישה ל-state שלה, ולכן שיתוף ההפניה לא יכול ליצור data race.</explanation>
+  </question>
+  <question id="prog_swift_196" level="5">
+    <prompt lang="he">למה הצד הימני של ?? מוצהר כ-@autoclosure?</prompt>
+    <answer correct="false">כדי להריץ אותו ב-thread אחר</answer>
+    <answer correct="false">כדי להפוך אותו ל-trailing closure</answer>
+    <answer correct="false">כדי ללכוד את self כ-weak</answer>
+    <answer correct="true">כדי שיחושב רק כשצריך</answer>
+    <explanation lang="he">ערך ברירת המחדל נעטף אוטומטית ב-closure, והוא רץ רק כשהצד השמאלי הוא nil.</explanation>
+  </question>
+  <question id="prog_swift_197" level="5">
+    <prompt lang="he">קוד אסינכרוני מחוץ ל-actor Bank (עם var balance ו-func deposit(_:)). איזו שורה לא עוברת קומפילציה?</prompt>
+    <answer correct="true">await bank.balance = 0</answer>
+    <answer correct="false">await bank.deposit(5)</answer>
+    <answer correct="false">let b = await bank.balance</answer>
+    <answer correct="false">Task { await bank.deposit(1) }</answer>
+    <explanation lang="he">קריאת ערכים וקריאה למתודות עובדות עם await, אבל אי אפשר לשנות מאפיין שמור של actor מבחוץ, גם לא עם await.</explanation>
+  </question>
+  <question id="prog_swift_198" level="5">
+    <prompt lang="he">מתי struct שכל המאפיינים השמורים שלו Sendable הוא Sendable באופן מרומז?</prompt>
+    <answer correct="false">תמיד, גם אם הוא public</answer>
+    <answer correct="false">אף פעם, חייבים לכתוב Sendable</answer>
+    <answer correct="false">רק אם אין לו מתודות</answer>
+    <answer correct="true">כשהוא לא public ולא @usableFromInline</answer>
+    <explanation lang="he">בתוך מודול Swift מסיקה Sendable עבור struct כזה. טיפוס public חייב להצהיר על כך, כי זו הבטחה ללקוחות שלו.</explanation>
+  </question>
+  <question id="prog_swift_199" level="5">
+    <prompt lang="he">ב-@resultBuilder, אילו מתודות סטטיות הופכות בלוק if-else לערך יחיד?</prompt>
+    <answer correct="true">buildEither(first:) ו-buildEither(second:)</answer>
+    <answer correct="false">buildIf ו-buildElse</answer>
+    <answer correct="false">רק buildBlock</answer>
+    <answer correct="false">buildOptional ו-buildArray</answer>
+    <explanation lang="he">כל ענף נעטף באחת ממתודות buildEither. if בלי else משתמש במקום זה ב-buildOptional.</explanation>
+  </question>
+  <question id="prog_swift_200" level="5">
+    <prompt lang="he">ב-UIKit, איזו מתודה דורסים כדי ליצור בקוד את ה-root view של view controller בעצמו?</prompt>
+    <answer correct="false">viewDidLoad()</answer>
+    <answer correct="false">init(coder:)</answer>
+    <answer correct="false">viewWillAppear(_:)</answer>
+    <answer correct="true">loadView()</answer>
+    <explanation lang="he">loadView יוצרת את ה-view ומציבה אותו ב-self.view, בלי לקרוא ל-super. אחר כך viewDidLoad רצה להגדרות נוספות.</explanation>
+  </question>
+</question-bank>

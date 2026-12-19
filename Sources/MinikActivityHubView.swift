@@ -6,6 +6,10 @@ struct MinikActivityHubView: View {
         case language(LanguageActivityKind, LanguageIdentifier, UUID)
         case math(MathProductionActivityID, MathCurriculumLevelID, UUID)
         case ticTacToe(UUID)
+        /// Android LetterBridgeFragment, a Plus game (ProductConfiguration.showsLetterBridge).
+        case letterBridge(LanguageIdentifier, UUID)
+        /// Android ToyStoreFragment, a Plus game (ProductConfiguration.showsToyStore).
+        case toyStore(UUID)
         case pingPong(UUID)
         case parentArea
         case progress
@@ -15,6 +19,9 @@ struct MinikActivityHubView: View {
         case mathDaily
         /// Android Minik Math Plus LearningProgressScreen (dc12a5c), from the Parent Area.
         case mathLearningProgress
+        /// Minik Plus Learning Progress (Android LearningProgressDialog, 856ec95): from the Parent Area's
+        /// Progress button, or from the intro's button after the grown-up check.
+        case learningProgress(fromParentArea: Bool)
     }
 
     let configuration: ProductConfiguration
@@ -39,6 +46,10 @@ struct MinikActivityHubView: View {
     @State private var parentAreaGatePassed = false
     /// One grown-up check opens the Parent Area for one visit, its own pages included.
     @State private var parentAreaVisit = ParentAreaVisit()
+    /// The grown-up check was asked for by the intro's Learning Progress button, not the Parent Area.
+    @State private var gateOpensLearningProgress = false
+    /// The next Toy Store is a Learning Progress focused round (change rounds only, nothing saved).
+    @State private var toyStoreChangeRounds = false
     @State private var languageMenuIsPresented = false
     @State private var hasShownLanguageOpening = false
     /// The Top 20 opened by itself over the intro (RecordsAutoShowPolicy).
@@ -129,6 +140,8 @@ struct MinikActivityHubView: View {
         // Before anything per child is loaded: an exchange of children that a
         // stopped app left half done is completed first.
         let activeLearner = ChildProfileStore.activeLearnerAfterRecovery(for: configuration.variant)
+        // Learning Progress (Android a9a3f88): Hebrew and English progress apart, once, before any is read.
+        ChildProfileStore.splitLearningLanguageProgressOnce(for: configuration.variant)
         _childProfiles = StateObject(wrappedValue: ChildProfileStore(product: configuration.variant))
         self.mathFactory = MathActivitySessionFactory(configuration: configuration)
         let progressRepository = LocalProgressRepository()
@@ -169,6 +182,11 @@ struct MinikActivityHubView: View {
                 }
                 if let rewardEvent = LanguagePictureMemoryRewardMapper.rewardEvent(for: event) {
                     _ = try rewardService.process(rewardEvent, policy: .androidPictureMemoryReference)
+                }
+                // Letter Bridge: +1 point for a brick in its place, 0 and the streak ended for a
+                // wrong one (Android scoreCorrect and scoreWrong).
+                if let rewardEvent = LetterBridgeRewardMapper.rewardEvent(for: event) {
+                    _ = try rewardService.process(rewardEvent, policy: .androidLetterBridgeReference)
                 }
                 try wordRewardService.processAttempt(event)
             },
@@ -299,10 +317,17 @@ struct MinikActivityHubView: View {
         // inside run without asking again. The Parent Area opens once the check's sheet has
         // gone, as one sheet cannot open while another is closing.
         .sheet(isPresented: $parentAreaGateIsPresented, onDismiss: {
+            let opensLearningProgress = gateOpensLearningProgress
+            gateOpensLearningProgress = false
             if parentAreaGatePassed {
                 parentAreaGatePassed = false
-                parentAreaVisit.grownUpCheckPassed()
-                route = .parentArea
+                if opensLearningProgress {
+                    // The intro's Learning Progress button (Android: behind the parents' check, over the intro).
+                    route = .learningProgress(fromParentArea: false)
+                } else {
+                    parentAreaVisit.grownUpCheckPassed()
+                    route = .parentArea
+                }
             }
         }) {
             ParentalGateView(
@@ -334,7 +359,11 @@ struct MinikActivityHubView: View {
         }
         .onChange(of: practiceIsOnScreen, initial: true) { _, onScreen in
             practiceClock.setRunning(onScreen)
+            // Learning Progress: the day's practice time (Android practice:<slot>:<day>:seconds).
+            LearningRecorder.practiceVisible(onScreen)
         }
+        .onAppear(perform: syncLearningRecorder)
+        .onChange(of: languageLevelSettings.wordLevel) { _, _ in syncLearningRecorder() }
         // Leaving the Parent Area and its pages ends the visit: the next one asks again.
         .onChange(of: routeBelongsToParentAreaVisit) { _, belongs in
             if !belongs { parentAreaVisit.leave() }
@@ -392,9 +421,9 @@ struct MinikActivityHubView: View {
             // App Store screenshot captures only.
             parentAreaVisit.grownUpCheckPassed()
             route = .parentArea
-        } else if scene == "menu" || scene == "menu.games" {
-            // The Language activity menu; "menu.games" scrolls it to its end
-            // (LanguageMenuView.applyStoreScreenshotScroll).
+        } else if scene == "menu" || scene == "menu.games" || scene == LanguageMenuQAScene.games {
+            // The Language activity menu; "menu.games" scrolls it to its end and
+            // "minikqa.menu.games" to the Games section (LanguageMenuView.applyStoreScreenshotScroll).
             languageMenuIsPresented = true
         }
     }
@@ -413,7 +442,12 @@ struct MinikActivityHubView: View {
             onSetLanguageLevels: setLanguageLevels,
             onSetMathMode: setMathLevelMode,
             onSelectMathLevel: selectManualMathLevel,
-            onShowProgress: { route = .progress },
+            // Minik Plus: Learning Progress, whose second tab has the charts (Android 856ec95).
+            onShowProgress: {
+                route = LearningRecorder.isAvailable(in: configuration.variant)
+                    ? .learningProgress(fromParentArea: true)
+                    : .progress
+            },
             onShowRecords: { route = .records(returnToParentArea: true) },
             onShowLearningProgress: configuration.contentDomain == .math
                 ? { route = .mathLearningProgress }
@@ -458,6 +492,16 @@ struct MinikActivityHubView: View {
                 onExit: returnToHub
             )
                 .id(launchID)
+        case .letterBridge(let language, let launchID):
+            LetterBridgeView(
+                language: language,
+                onAttempt: recordLetterBridgeAttempt,
+                onExit: returnToHub
+            )
+                .id(launchID)
+        case .toyStore(let launchID):
+            ToyStoreView(changeRounds: toyStoreChangeRounds, onAnswer: recordToyStoreAnswer, onExit: returnToHub)
+                .id(launchID)
         case .pingPong(let launchID):
             MathPingPongChooser(
                 commerce: commerceController,
@@ -469,6 +513,20 @@ struct MinikActivityHubView: View {
             ProgressStatisticsView(
                 model: progressReadModel,
                 onBack: returnFromParentAreaPage
+            )
+        case .learningProgress(let fromParentArea):
+            LearningProgressView(
+                configuration: configuration,
+                childProfiles: childProfiles,
+                learnedLanguage: selectedLanguage,
+                onPractice: practiceFromLearningProgress,
+                onClose: {
+                    if fromParentArea {
+                        returnFromParentAreaPage()
+                    } else {
+                        route = nil
+                    }
+                }
             )
         case .mathLearningProgress:
             MathLearningProgressView(
@@ -502,6 +560,8 @@ struct MinikActivityHubView: View {
         switch route {
         case .parentArea, .progress, .mathLearningProgress:
             return true
+        case .learningProgress(let fromParentArea):
+            return fromParentArea
         case .records(let returnToParentArea):
             return returnToParentArea
         default:
@@ -519,8 +579,9 @@ struct MinikActivityHubView: View {
     private var practiceIsOnScreen: Bool {
         guard scenePhase == .active else { return false }
         switch route {
-        case .language, .math, .ticTacToe, .pingPong: return true
-        case .parentArea, .progress, .records, .recordsLeaderboard, .mathDaily, .mathLearningProgress, .none:
+        case .language, .math, .ticTacToe, .letterBridge, .toyStore, .pingPong: return true
+        case .parentArea, .progress, .records, .recordsLeaderboard, .mathDaily, .mathLearningProgress, .none,
+             .learningProgress:
             return false
         }
     }
@@ -561,7 +622,16 @@ struct MinikActivityHubView: View {
                     guard activitiesAreUnlocked() else { return }
                     languageMenuIsPresented = true
                 },
-                onParentArea: { parentAreaGateIsPresented = true }
+                onParentArea: { parentAreaGateIsPresented = true },
+                // Learning Progress (Android a9a3f88 and 856ec95): the learning language under the child's
+                // name, one tap, no grown-up check; the button under Practice, behind the check.
+                learnedLanguage: selectedLanguage,
+                onSelectLearnedLanguage: configuration.isLearningLanguageSelectionAvailable
+                    ? selectLearnedLanguage : nil,
+                onLearningProgress: LearningRecorder.isAvailable(in: configuration.variant) ? {
+                    gateOpensLearningProgress = true
+                    parentAreaGateIsPresented = true
+                } : nil
             )
         }
     }
@@ -593,6 +663,7 @@ struct MinikActivityHubView: View {
         publicLeaderboardController = PublicLeaderboardController(service: records.submission)
         lastPendingNoticeKey = nil
         cleanUpDeletedChildrenPublicRecords()
+        syncLearningRecorder()
     }
 
     /// Android IntroScreen.selectUser, which runs for the added child, the chosen
@@ -637,13 +708,32 @@ struct MinikActivityHubView: View {
 
     private func launchLanguageActivity(_ activity: LanguageActivityKind) {
         guard activitiesAreUnlocked() else { return }
+        // A game whose flag is off in this product opens nothing (ActivityCatalog.isLanguageActivity).
+        guard ActivityCatalog.isLanguageActivity(activity, availableIn: configuration) else { return }
+        // Android's gameIsShown guard: a second tap while a new game opens does not open it again.
+        guard !newPlusGameIsOpen else { return }
         languageActivitySessionID = ActivitySessionID()
         try? wordRewardService.beginSession(languageActivitySessionID, product: configuration.variant)
         languageWordBonusRun = wordRewardService.cleanWordRun
-        if activity == .ticTacToe {
+        switch activity {
+        case .ticTacToe:
             route = .ticTacToe(UUID())
-        } else {
+        case .letterBridge:
+            // English Only always plays the English words (Android englishOnly).
+            route = .letterBridge(configuration.fixedLearnedLanguage ?? selectedLanguage, UUID())
+        case .toyStore:
+            // The store follows the interface language, as Android's follows the app's.
+            toyStoreChangeRounds = false
+            route = .toyStore(UUID())
+        default:
             route = .language(activity, selectedLanguage, UUID())
+        }
+    }
+
+    private var newPlusGameIsOpen: Bool {
+        switch route {
+        case .letterBridge, .toyStore: return true
+        default: return false
         }
     }
 
@@ -1502,6 +1592,20 @@ struct MinikActivityHubView: View {
                 onCompletedRound: { recordLanguageAdOpportunity(.languageTicTacToe) },
                 onExit: returnToHub
             )
+        case .letterBridge, .toyStore:
+            // Defensive destination for direct callers. Normal hub routing uses Route.letterBridge
+            // and Route.toyStore, and only when the product's flag is on.
+            if !ActivityCatalog.isLanguageActivity(activity, availableIn: configuration) {
+                unavailableActivityView(title: activity.title)
+            } else if activity == .letterBridge {
+                LetterBridgeView(
+                    language: configuration.fixedLearnedLanguage ?? language,
+                    onAttempt: recordLetterBridgeAttempt,
+                    onExit: returnToHub
+                )
+            } else {
+                ToyStoreView(onAnswer: recordToyStoreAnswer, onExit: returnToHub)
+            }
         }
     }
 
@@ -1676,7 +1780,8 @@ struct MinikActivityHubView: View {
         if configuration.contentDomain == .language {
             languageMenuIsPresented = true
             switch route {
-            case .language, .ticTacToe:
+            // Android checkRecordsBeforeClosing: Letter Bridge and the Toy Store run it on Close too.
+            case .language, .ticTacToe, .letterBridge, .toyStore:
                 submitLanguageRewardRecordCandidate()
             default:
                 break
@@ -1905,6 +2010,55 @@ struct MinikActivityHubView: View {
         guard configuration.allowsLearnedLanguage(language) else { return }
         selectedLanguage = configuration.fixedLearnedLanguage ?? language
         learnedLanguageRepository.save(selectedLanguage, for: configuration)
+        // Android LearningLanguage.use (a9a3f88): the words level and its progress of the language now in use
+        // (Minik Plus keeps them apart per learning language).
+        if configuration.contentDomain == .language {
+            let settings = languageLevelRepository.load(for: configuration.variant)
+            languageLevelSettings = settings
+            languageAutoState = languageAutoRepository.load(
+                scope: LanguageAutoScope(product: configuration.variant),
+                currentLevel: settings.wordLevel
+            )
+        }
+        syncLearningRecorder()
+    }
+
+    /// Learning Progress: who plays, in which learning language and at which word level (LearningRecorder).
+    private func syncLearningRecorder() {
+        LearningRecorder.configure(
+            product: configuration.variant,
+            learner: childProfiles.activeLearner,
+            learnedLanguage: configuration.fixedLearnedLanguage ?? selectedLanguage,
+            wordLevel: LanguageVocabularyLevel.allCases.firstIndex(of: languageLevelSettings.wordLevel).map { $0 + 1 } ?? 1
+        )
+    }
+
+    /// A Learning Progress suggestion's Practice (Android IntroScreen.openFromLearningProgress): first the
+    /// suggestion's child and learning language (the grown-up agreed on the screen), then the practice menu with
+    /// the game open over it.
+    private func practiceFromLearningProgress(_ request: LearningPracticeRequest) {
+        if request.learner != childProfiles.activeLearner {
+            switch request.learner {
+            case .guest:
+                break
+            case .child(let id):
+                childProfiles.selectChild(id)
+            }
+            learnerDidChange()
+        }
+        if let wanted = request.language, configuration.isLearningLanguageSelectionAvailable,
+           wanted != selectedLanguage {
+            selectLearnedLanguage(wanted)
+        }
+        route = nil
+        guard activitiesAreUnlocked() else { return }
+        languageMenuIsPresented = true
+        guard let activity = request.activity else { return }
+        launchLanguageActivity(activity)
+        // The Toy Store's focused round: change rounds (subtraction), its level and stars untouched.
+        if activity == .toyStore, request.focus?.game == .toyStore {
+            toyStoreChangeRounds = true
+        }
     }
 
     private func setMathLevelMode(_ mode: MathLevelMode) {
@@ -2216,6 +2370,33 @@ struct MinikActivityHubView: View {
             occurredAt: occurredAt
         ) {
             _ = try? rewardService.process(reward, policy: .androidSoccerReference)
+        }
+        refreshLanguageRewardsAfterPlay()
+    }
+
+    /// A brick dropped on a slot, right or wrong: progress (language.letterBridge, as Android's
+    /// incDailyOutcome counts it) and, through the dispatcher's reward handler, points and streak.
+    /// No ad opportunity: Android's LetterBridgeFragment has none, and the Plus apps show no ads.
+    private func recordLetterBridgeAttempt(_ attempt: LetterBridgeAttempt) {
+        if let data = LetterBridgeProgressReporting.attemptData(for: attempt) {
+            recordLanguageAttempt(data, activity: .letterBridge)
+        }
+        // Learning Progress (Android LetterBridgeFragment.drop): the picture's last letter and the brick's.
+        if case .letterBridge(let language, _) = route {
+            LearningRecorder.record(LearningGameReports.letterBridgeAnswer(attempt, language: language))
+        }
+    }
+
+    /// Every Done and Pay in the Toy Store: +1 point and +1 streak when right, 0 and the streak
+    /// reset when wrong (Android scoreCorrect and scoreWrong). No ad opportunity, as on Android.
+    private func recordToyStoreAnswer(_ answer: ToyStoreAnswer) {
+        if let reward = ToyStoreRewardMapper.rewardEvent(
+            sourceEventID: UUID(),
+            product: configuration.variant,
+            answer: answer,
+            occurredAt: Date()
+        ) {
+            _ = try? rewardService.process(reward, policy: .androidToyStoreReference)
         }
         refreshLanguageRewardsAfterPlay()
     }

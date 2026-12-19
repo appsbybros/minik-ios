@@ -3,8 +3,9 @@ import Foundation
 import ImageIO
 import Metal
 
-// The texture preparation of view/TripleShotGpuWorldView.kt (TripleShotGame 6c38131): `decode` (lines 87-96) and
-// `prepareActor` (lines 97-139), statement by statement (spec 06 sections 4.3, 7 and 9.3), plus the pixel upload of
+// The texture preparation of view/TripleShotGpuWorldView.kt (TripleShotGame 6b21d6b): `decode` (lines 87-96) and
+// `prepareActor` (lines 97-141; 7a66b3d / 9936142: the three-quarter pictures and the drawn left-side pictures join the
+// atlas), statement by statement (spec 06 sections 4.3, 7 and 9.3), plus the pixel upload of
 // TripleShotPremiumRenderer.upload (GLUtils.texImage2D, lines 124-133). Everything here runs on the preparation
 // worker (a serial queue, like Android's single-thread executor) and touches no view or renderer state.
 //
@@ -169,6 +170,8 @@ enum TripleShotTextureFactory {
         if let idleSide = set.idleSide { frames.append(idleSide) }
         if let playfulHold = set.playfulHold { frames.append(playfulHold) }
         for it in set.locomotion { frames += [it.back, it.side, it.front] }
+        if let it = set.diagonals { frames += it.frames }
+        frames += BasketballLeftArt.frames(frames: frames)
         return frames
     }
 

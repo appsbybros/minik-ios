@@ -1,23 +1,48 @@
 import Foundation
 
-// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 6c38131), part 1 of 2: lines 1-1794 (spec 15-one1).
+// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 01d5c69), part 1 of 2: lines 1-1676 (1-1671 at 26e145b, 1-1664 at
+// 828407f, 1-1663 at 35474fa, 1-1661 at 111205e, 1-1657 at b0a04a9, 1-1635 at 6b21d6b, 1-1633 at fea74ed) (spec
+// 15-one1). Android f443b0e (owner 2026-12-10): during the match Android's navigation is hidden as in the team games
+// (`onViewCreated`: ui/GameSystemBars.hideForPlay; on iOS the home indicator) and `onDestroyView` brings it back for the
+// menus through the activity's window (GameSystemBars.restore, without an isAdded check). Android aada212
+// (review of 2026-12-09, item 2.2): the possession question's answers start at the reading edge (gravity START |
+// CENTER_VERTICAL, layout direction by `isRtlUi()`, 12 dp padding at both sides) like the shooting games' answers; in
+// both layouts the question title is @color/triple_shot_blue (item 1.1). Android 828407f: Back opens the same
+// "Leave the game?" window as Exit game (`confirmLeaveGame`) instead of leaving at once, and so does the iOS-only exit
+// control, which runs Back; after the game Back still goes home. Android 35474fa (0497a72): "Exit game" in the question
+// box asks first (part 2's `confirmLeaveGame`, the stored `leaveDialog` of Kotlin L3183 is declared here), and
+// `onDestroyView` closes that window. Android 111205e (9b10934): the bot's score cell chooses one or two
+// lines by its width (ui/ScoreCell, part 2's `formatBotScoreText`), so a layout-change listener shows the HUD again
+// once that width changes. Android b0a04a9 (7bcead3, 4d89240, c8a39a6): every defensive tap is answered on the
+// status line (`setOneOnOneStealEventListener`: reaching, running to the ball, knocked loose, touched but kept, short,
+// blocked by the body, gave up); a tap without the ball runs for it and reaches when close enough
+// (`courtView.oneOnOneHumanStealTap()`), and a finger that starts moving steers again (`cancelOneOnOneStealChase`). The
+// stored property `defenseHintsShown` (Kotlin L2049 at 35474fa) is declared here with the others.
+// Android 6b21d6b (d01feaf): the court gets each player's size score (`ratings.sizeRating`, from the
+// real height) where it took the old 0..100 height rating, and the real heights (`botHeightM`, `humanHeightM`).
 //
 // This file declares the class (DESIGN 2.9 / 2.10): every stored property of the whole Kotlin class, the nested
-// types of lines 1-1794, the initialiser, every `override` of the whole Kotlin file, and the members of lines 1-1794
-// (lifecycle wiring, the touch router, two-finger and press-and-hold gathers, pump fakes, shot escapes, defensive
-// taps, the shot-quality meter, the shot-chance model, the seeded make/miss translation, the bot's fake/jump reads,
-// the dribble-move detectors). Part 2 (`TripleShotOneOnOneFragment+Part2.swift`, lines 1795-3467) holds the ball-state
-// handler, the sensor listener methods, the human release, the bot AI, the possession questions, the HUD, the end of
+// types of lines 1-1627, the initialiser, every `override` of the whole Kotlin file, and the members of lines 1-1627
+// (lifecycle wiring, the touch router, two-finger and press-and-hold gathers, the live-dribble pump fake, the shot
+// press (jump shot, layup, dunk, fadeaway from the run), the release timing and release meter, the big % card, the
+// shot-chance model, the seeded make/miss translation, the bot's fake/jump reads, the dribble-move detectors).
+// Part 2 (`TripleShotOneOnOneFragment+Part2.swift`, lines 1677-3455 at 01d5c69) holds the ball-state handler, the sensor listener
+// methods, the human release, the bot AI, the possession questions, the HUD, the end of
 // the game, the rating helpers and the companion object (all constants, `newInstance`).
 //
 // The two XML layouts (res/layout and res/layout-land `fragment_triple_shot_one_on_one.xml`) are built in code by
 // `TripleShotOneOnOneLayouts` at the end of this file, with the same ids, attributes and layout params; the variant
-// follows the configuration orientation at inflation, like Android's `layout-land` qualifier.
+// follows the configuration orientation at inflation, like Android's `layout-land` qualifier. Android 2ba5512: in
+// both, the question and answers sit in `oneOnOneQuestionScroll`, and the status line and the prompt have no
+// maxLines / ellipsize. Android 6b21d6b (832ae1e): in both, the card holds a vertical LinearLayout with the scroll
+// (0dp, weight 1: as tall as its content, shorter and scrolling only when the card has no more room) and, below it,
+// Continue and Exit game, never cut off; the portrait card is match_parent wide (not 0dp) and its Exit game sits 26dp
+// below Continue (16dp in landscape).
 //
-// Dead code (spec 15 section 3.9) is not ported: beginTapShotFromCurrentPosition, handleQuickShotTouch,
-// handleHeldBallTap, setQuickShotBasePull, applyQuickShotPull, handleTapCandidate, startQuickShot,
-// quickShotStillValid, convertQuickShotToPumpFake, releaseQuickShot, enterShotAim, performPumpFake and
-// handleJumpPadTouch have no production caller (quickShotActive is never set; the held-tap branch is unreachable).
+// Dead code (spec 15 section 3.9) is not ported: handleQuickShotTouch, setQuickShotBasePull, applyQuickShotPull,
+// handleTapCandidate, convertQuickShotToPumpFake, enterShotAim, performPumpFake and handleJumpPadTouch have no
+// production caller (quickShotActive is never set). Android f5bc7f9 deleted the other former dead members
+// (beginTapShotFromCurrentPosition, handleHeldBallTap, startQuickShot, quickShotStillValid, releaseQuickShot).
 // Their fields and the resets live code performs on them are kept. The DEBUG-only TRIPLE_INPUT log is not ported.
 
 /**
@@ -48,7 +73,7 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
         case ROTATE
     }
 
-    // MARK: - Stored properties (all of the Kotlin class, L81-241 and L1694)
+    // MARK: - Stored properties (all of the Kotlin class, L87-264 and L1530-1531)
 
     let handler = AHandler(ALooper.getMainLooper())
     lazy var firebase = TripleShotFirebaseRepository()
@@ -60,8 +85,10 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
     var possessionText: ATextView!
     var statusText: ATextView!
     var shotMeterCard: ACardView!
-    var shotMeter: AProgressBar!
-    var shotChanceText: ATextView!
+    var releaseMeter: OneOnOneReleaseMeterView!
+    var shotResultCard: ACardView!
+    var shotResultPercent: ATextView!
+    var shotResultWord: ATextView!
     var controlsCard: ACardView!
     var shootButton: AButton!
     var fakeButton: AButton!
@@ -97,6 +124,10 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
     var lastTouchX: Float = 0
     var lastTouchY: Float = 0
     var botPossessionSerial: Int64 = 0
+    /** How many times this match already showed how to defend (minik_swish_one_on_one_defense_hint). Kotlin L2049. */
+    var defenseHintsShown = 0
+    /** The "Exit game?" window of the question box while it is open (Kotlin L3183, `confirmLeaveGame`, part 2). */
+    var leaveDialog: AAlertDialog? = nil
     var botShotSearchAttempts = 0
     var botConsecutiveMisses = 0
     // Carries the attack's chosen left/right finishing channel into the layup/dunk gather.
@@ -114,6 +145,18 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
     var pendingHeldShotChancePercent = 0
     var lockedShotChancePercent = 0
     var heldFinish = TripleShotCourtView.OneOnOneDriveFinish.JUMPER
+
+    // Owner feedback 2026-11-30 (items 6, 7): pressing starts the jump, letting go throws at once and the
+    // make chance is judged by the release timing (ShotRelease). The shot's kind comes from the run.
+    var shotPlan: OneOnOneShotPlan.Plan? = nil
+    var shotPressNanos: Int64 = 0
+    var shotZoneAtTakeoff = ShotZone.MID_RANGE
+    var shotReleaseRunnable: ARunnable? = nil
+    var releaseMeterRunnable: ARunnable? = nil
+    /// Kotlin `private val hideShotResultRunnable = Runnable { hideShotResult() }` (one removable instance).
+    lazy var hideShotResultRunnable: ARunnable = ARunnable { [weak self] in self?.hideShotResult() }
+    // The computer's possession has an invisible attack budget: it may take a long shot only at its end.
+    var botPossessionStartedAtMs: Int64 = 0
 
     // V20.8 quick-flow controls (dead in production: nothing sets quickShotActive; live code still resets them).
     var quickShotActive = false
@@ -209,6 +252,9 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
     var gameOrientation = TripleShotGameOrientation.PORTRAIT
     var courtId = TripleShotCourtCatalog.DEFAULT_ID
     var seed: Int64 = ASystem.currentTimeMillis()
+    /** Chosen in Play-vs-Bot setup; arguments saved before levels existed read as NORMAL. */
+    var defenseLevel = DefenseLevel.DEFAULT
+    var botDefense: DefenseTuning.OneOnOne = DefenseTuning.oneOnOne(level: DefenseLevel.DEFAULT)
 
     // MARK: - Construction
 
@@ -226,7 +272,7 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
         }
     }()
 
-    // MARK: - Lifecycle (L243-464)
+    // MARK: - Lifecycle (L266-492)
 
     override func onCreate(_ savedInstanceState: ABundle?) {
         super.onCreate(savedInstanceState)
@@ -247,17 +293,22 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
                 ?? TripleShotGameOrientation.PORTRAIT
         courtId = args.getString(Self.ARG_COURT_ID) ?? TripleShotCourtCatalog.DEFAULT_ID
         seed = args.getLong(Self.ARG_SEED, ASystem.currentTimeMillis())
+        defenseLevel = DefenseLevel.fromName(name: args.getString(Self.ARG_DEFENSE_LEVEL))
+        botDefense = DefenseTuning.oneOnOne(level: defenseLevel)
 
-        let categoryNames = args.getStringArrayList(Self.ARG_CATEGORIES) ?? []
-        // `mapNotNull { runCatching { QuestionCategory.valueOf(name) }.getOrNull() }.toSet()`
-        selectedCategories =
-            KLinkedSet(categoryNames.compactMap { name in QuestionCategory.named(name) })
+        // No subjects means a match without questions; topic keys narrow the subjects when present.
+        // (Kotlin `Set` -> the insertion-ordered KLinkedSet, built from whatever ordered set parseCategories returns.)
+        selectedCategories = KLinkedSet(QuestionTopicCatalog.parseCategories(names: args.getStringArrayList(Self.ARG_CATEGORIES)))
+        let topics = QuestionTopicCatalog.resolve(
+            keys: QuestionTopicCatalog.knownKeys(keys: args.getStringArrayList(Self.ARG_TOPICS)),
+            categories: selectedCategories
+        )
         possessionQuestions =
-            selectedCategories.isEmpty
+            selectedCategories.isEmpty || topics.isEmpty
                 ? AdaptiveQuestionList.emptyList()
-                : TripleShotQuestionRepository.shuffled(
+                : TripleShotQuestionRepository.shuffledTopics(
                     seed: seed ^ Self.QUESTION_SEED_SALT,
-                    categories: selectedCategories
+                    topics: topics
                 )
 
         humanProfile =
@@ -271,6 +322,8 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
     override func onViewCreated(_ view: AView, _ savedInstanceState: ABundle?) {
         super.onViewCreated(view, savedInstanceState)
         applyGameplayInsets(root: view, window: requireActivity().window)
+        // Android's navigation (a tablet's taskbar too) is hidden during the match, as in the team games (owner 2026-12-10).
+        GameSystemBars.hideForPlay(requireActivity().window)
 
         courtView = view.findViewById(R.id.oneOnOneCourtView)
         backgroundView = view.findViewById(R.id.oneOnOneBackground)
@@ -283,11 +336,22 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
 
         humanScoreText = view.findViewById(R.id.oneOnOneHumanScore)
         botScoreText = view.findViewById(R.id.oneOnOneBotScore)
+        // Name and score choose one or two lines by the cell's width (ScoreCell): show them again once it is known.
+        botScoreText.addOnLayoutChangeListener(AOnLayoutChangeListener { [weak self] cell, left, _, right, _, oldLeft, _, oldRight, _ in
+            if right - left != oldRight - oldLeft {
+                cell.post { [weak self] in
+                    guard let self = self else { return }
+                    if self.isAdded && self.view != nil { self.updateHud() }
+                }
+            }
+        })
         possessionText = view.findViewById(R.id.oneOnOnePossession)
         statusText = view.findViewById(R.id.oneOnOneStatus)
         shotMeterCard = view.findViewById(R.id.oneOnOneShotMeterCard)
-        shotMeter = view.findViewById(R.id.oneOnOneShotMeter)
-        shotChanceText = view.findViewById(R.id.oneOnOneShotChanceText)
+        releaseMeter = view.findViewById(R.id.oneOnOneReleaseMeter)
+        shotResultCard = view.findViewById(R.id.oneOnOneShotResultCard)
+        shotResultPercent = view.findViewById(R.id.oneOnOneShotResultPercent)
+        shotResultWord = view.findViewById(R.id.oneOnOneShotResultWord)
         controlsCard = view.findViewById(R.id.oneOnOneControls)
         shootButton = view.findViewById(R.id.oneOnOneShootButton)
         fakeButton = view.findViewById(R.id.oneOnOneFakeButton)
@@ -300,26 +364,42 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
         questionTitle = view.findViewById(R.id.oneOnOneQuestionTitle)
         questionPrompt = view.findViewById(R.id.oneOnOneQuestionPrompt)
         questionFeedback = view.findViewById(R.id.oneOnOneQuestionFeedback)
+        // Hebrew status and feedback lines read right to left even when they start with a (Latin) player name,
+        // which bidiSafeName isolates: "Buddy 23 קלע — 2 נקודות." read left to right before (2026-12-02).
+        let paragraph = isRtlUi() ? AView.TEXT_DIRECTION_RTL : AView.TEXT_DIRECTION_LTR
+        for line in [statusText!, possessionText!, questionTitle!, questionFeedback!, resultTitle!, resultScore!] {
+            line.textDirection = paragraph
+        }
         questionContinueButton = view.findViewById(R.id.oneOnOneQuestionContinue)
         questionContinueButton.setOnClickListener { [weak self] _ in self?.continueAfterPossessionQuestion() }
         let questionExitButton: AButton = view.findViewById(R.id.oneOnOneQuestionExit)!
-        questionExitButton.setOnClickListener { [weak self] _ in self?.leaveToHome() }
+        questionExitButton.setOnClickListener { [weak self] _ in self?.confirmLeaveGame() }
         let answer1: AButton = view.findViewById(R.id.oneOnOneQuestionAnswer1)!
         let answer2: AButton = view.findViewById(R.id.oneOnOneQuestionAnswer2)!
         let answer3: AButton = view.findViewById(R.id.oneOnOneQuestionAnswer3)!
         let answer4: AButton = view.findViewById(R.id.oneOnOneQuestionAnswer4)!
         questionButtons = [answer1, answer2, answer3, answer4]
         for (index, button) in questionButtons.enumerated() {
+            // Like the shooting games' answers (owner 2026-12-09, item 2.2): every answer starts at the reading edge
+            // (left in English, right in Hebrew) with the same padding, instead of centred.
+            button.gravity = AGravity.START | AGravity.CENTER_VERTICAL
+            button.textAlignment = AView.TEXT_ALIGNMENT_VIEW_START
+            button.layoutDirection = isRtlUi() ? AView.LAYOUT_DIRECTION_RTL : AView.LAYOUT_DIRECTION_LTR
+            let side = (12 * resources.displayMetrics.density).toInt()
+            button.setPaddingRelative(side, button.paddingTop, side, button.paddingBottom)
             button.setOnClickListener { [weak self] _ in self?.submitHumanPossessionAnswer(index: index) }
+            QaTapLog.watch("1v1", index, button)
         }
 
+        // Back asks first, like Exit game (owner 2026-12-06: "Yes let it ask"); Back again closes the window and play goes on.
         requireActivity().onBackPressedDispatcher.addCallback(
             viewLifecycleOwner,
-            AOnBackPressedCallback(true) { [weak self] _ in self?.leaveToHome() }
+            AOnBackPressedCallback(true) { [weak self] _ in self?.confirmLeaveGame() }
         )
         // iOS has no system Back (DESIGN 2.8 / 12.3, spec 15 section 10.2). The iOS-only exit control of the layout
-        // runs the activity's Back dispatch, i.e. the callback above: leaveToHome() at once, without confirmation,
-        // exactly what Android's Back key / edge swipe does on this screen.
+        // runs the activity's Back dispatch, i.e. the callback above: it opens the "Leave the game?" window, exactly what
+        // Android's Back key / edge swipe does on this screen (828407f). While that window shows, Back goes to the window
+        // first (AActivity.onBackPressed), which closes it and play goes on, as on Android.
         let iosExitControl: AView? = view.findViewById(TripleShotOneOnOneLayouts.IOS_EXIT_CONTROL_ID)
         iosExitControl?.setOnClickListener { [weak self] _ in self?.activity?.onBackPressed() }
 
@@ -355,8 +435,8 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
             humanStrengthRating: humanProfile.ratings.strength,
             botSpeedRating: botProfile.ratings.speed,
             humanSpeedRating: humanProfile.ratings.speed,
-            botHeightRating: botProfile.ratings.height,
-            humanHeightRating: humanProfile.ratings.height,
+            botHeightRating: botProfile.ratings.sizeRating,
+            humanHeightRating: humanProfile.ratings.sizeRating,
             botBallHandlingRating: botProfile.ratings.ballHandling,
             humanBallHandlingRating: humanProfile.ratings.ballHandling,
             botDefenseRating: botProfile.ratings.defense,
@@ -368,7 +448,10 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
             botWeightRating: botProfile.ratings.weight,
             humanWeightRating: humanProfile.ratings.weight,
             botJumpRating: botProfile.ratings.jumping,
-            humanJumpRating: humanProfile.ratings.jumping
+            humanJumpRating: humanProfile.ratings.jumping,
+            defenseLevel: defenseLevel,
+            botHeightM: botProfile.ratings.heightM,
+            humanHeightM: humanProfile.ratings.heightM
         )
 
         courtView.setOneOnOneAutomaticBallStateListener { [weak self] state in
@@ -416,6 +499,36 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
                 }
             }
         }
+        // Every defensive tap is answered on the status line (owner 2026-12-04: "I couldn't steal ... I tried to tap the
+        // ball"): reaching, running to the ball, the ball knocked loose, touched but kept, short, or blocked by the body.
+        // (The explicit label: the court view also has the positional form, so a trailing closure would be ambiguous.)
+        courtView.setOneOnOneStealEventListener(listener: { [weak self] event in
+            guard let self = self else { return }
+            self.handler.post { [weak self] in
+                guard let self = self else { return }
+                if !self.isAdded || self.ended || self.humanHasBall { return }
+                let name = self.bidiSafeName(raw: self.botProfile.displayName)
+                switch event {
+                case TripleShotCourtView.OneOnOneStealEvent.REACH:
+                    self.statusText.text = self.getString(R.string.minik_swish_one_on_one_steal_reach)
+                case TripleShotCourtView.OneOnOneStealEvent.RUN:
+                    self.statusText.text = self.getString(R.string.minik_swish_team_steal_chase)
+                case TripleShotCourtView.OneOnOneStealEvent.KNOCKED:
+                    self.statusText.text = self.getString(R.string.minik_swish_one_on_one_steal_loose)
+                case TripleShotCourtView.OneOnOneStealEvent.KEPT:
+                    self.statusText.text = self.getString(R.string.minik_swish_one_on_one_steal_kept, name)
+                case TripleShotCourtView.OneOnOneStealEvent.SHORT:
+                    self.statusText.text = self.getString(R.string.minik_swish_one_on_one_steal_miss)
+                case TripleShotCourtView.OneOnOneStealEvent.AROUND_BODY:
+                    self.statusText.text = self.getString(R.string.minik_swish_one_on_one_steal_around_body, name)
+                case TripleShotCourtView.OneOnOneStealEvent.GAVE_UP:
+                    self.statusText.text = self.getString(R.string.minik_swish_team_steal_gave_up)
+                }
+                if event == TripleShotCourtView.OneOnOneStealEvent.KNOCKED {
+                    _ = self.courtView.performHapticFeedback(AHapticFeedbackConstants.LONG_PRESS)
+                }
+            }
+        })
         let homeButton: AButton = view.findViewById(R.id.oneOnOneHomeButton)!
         homeButton.setOnClickListener { [weak self] _ in self?.leaveToHome() }
         let againButton: AButton = view.findViewById(R.id.oneOnOneAgainButton)!
@@ -442,6 +555,8 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
     }
 
     override func onDestroyView() {
+        leaveDialog?.dismiss()
+        leaveDialog = nil
         stopShotMeterUpdates(hide: true)
         quickShotGeneration += 1
         quickShotActive = false
@@ -457,16 +572,20 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
             courtView.setOnTouchListener(nil)
             courtView.setOneOnOneAutomaticBallStateListener(listener: nil)
             courtView.setOneOnOneBlockEventListener(listener: nil)
+            courtView.setOneOnOneStealEventListener(listener: nil)
             courtView.setOneOnOneEnabled(enabled: false)
         }
+        // Back to the menus: Android's navigation comes back, as after a team game. (Not isAdded: a fragment that is
+        // being removed is no longer "added" while its view is destroyed, but its activity is still there.)
+        if let window = activity?.window { GameSystemBars.restore(window) }
         super.onDestroyView()
     }
 
-    // MARK: - Touch router (L466-747)
+    // MARK: - Touch router (L494-771)
 
     /// The court's OnTouchListener (court view coordinates, px). Always consumes the event.
     func handleCourtTouch(event: AMotionEvent) -> Bool {
-        // L467-468: the BuildConfig.DEBUG "TRIPLE_INPUT" log is debug-only (DESIGN 3).
+        // L496-497: the BuildConfig.DEBUG "TRIPLE_INPUT" log is debug-only (DESIGN 3).
         if ended { return true }
         if possessionQuestionActive || checkTransitionActive { return true }
 
@@ -487,8 +606,7 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
                 actionPointerId != movementPointerId {
                 beginDualTouchShotHold(pointerId: actionPointerId)
             } else if humanHasBall && humanDribblePickedUp && aiming && !shotInProgress {
-                suppressHeldReleaseOnNextUp = true
-                performHeldPumpFake()
+                // Already in the air: a second finger cannot fake any more. The first finger still releases.
             } else {
                 performContextTapAction()
             }
@@ -560,7 +678,11 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
             let totalFromDownY = y - tapDownY
             let totalFromDownDistance =
                 ksqrt(totalFromDownX * totalFromDownX + totalFromDownY * totalFromDownY)
-            if totalFromDownDistance > dp(value: Self.TAP_MOVE_SLOP_DP) { tapMoved = true }
+            if totalFromDownDistance > dp(value: Self.TAP_MOVE_SLOP_DP) && !tapMoved {
+                tapMoved = true
+                // A swipe steers the player again: an automatic run to the ball stops.
+                courtView.cancelOneOnOneStealChase()
+            }
 
             if controlMode == ControlMode.ROTATE {
                 // In ROTATE mode the screen finger is action-only. The actual movement comes
@@ -658,7 +780,6 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
         if humanDribblePickedUp && aiming {
             pressTurnedIntoShotHold = true
             moveTouchActive = false
-            refreshShotMeterNow()
         } else {
             shotHoldPointerId = AMotionEvent.INVALID_POINTER_ID
             dualTouchShotActive = false
@@ -681,9 +802,7 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
                 shotHoldPointerId = AMotionEvent.INVALID_POINTER_ID
                 dualTouchShotActive = false
                 pressTurnedIntoShotHold = false
-                if !heldReleaseCommitted && humanDribblePickedUp && aiming && !shotInProgress {
-                    beginHeldShotRelease(lockedChance: refreshShotMeterNow())
-                }
+                releaseJumpShotNow()
             }
             return true
 
@@ -692,11 +811,8 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
             shotHoldPointerId = AMotionEvent.INVALID_POINTER_ID
             dualTouchShotActive = false
             moveTouchActive = false
-            // ACTION_CANCEL should never leave a gathered possession frozen. Release using the
-            // current quality rather than silently swallowing the possession.
-            if !heldReleaseCommitted && humanDribblePickedUp && aiming && !shotInProgress {
-                beginHeldShotRelease(lockedChance: refreshShotMeterNow())
-            }
+            // ACTION_CANCEL should never leave a gathered possession frozen: let the ball go now.
+            releaseJumpShotNow()
             return true
 
         default:
@@ -742,7 +858,7 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
         lastDribbleFakeTapNanos = 0
     }
 
-    // MARK: - Live-dribble pump fake (L749-810)
+    // MARK: - Live-dribble pump fake (L773-834)
 
     /**
      * Easy-to-remember pump fake: DOUBLE TAP while live-dribbling.
@@ -806,56 +922,19 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
         }, Self.HOLD_FAKE_UP_MS)
     }
 
-    // L812-818 beginTapShotFromCurrentPosition (no caller) and L825-830 handleQuickShotTouch (dead): not ported.
+    // L836-846 handleQuickShotTouch (dead): not ported.
 
-    // MARK: - Picked-up aim touches (L832-900)
+    // MARK: - Picked-up aim touches (L848-874)
 
     /**
-     * After the dribble is picked up there is no hidden arc to learn. A normal drag does nothing;
-     * one clear escape swipe can become a side-step or fadeaway.
+     * After the press the shooter is already going up. Dragging does nothing (the direction of the jump came
+     * from the run before the press); letting go throws the ball at once (owner item 6: aim, stop, throw).
      */
     func handlePickedUpAimTouch(event: AMotionEvent) {
         switch event.actionMasked {
         case AMotionEvent.ACTION_DOWN:
             tapDownX = event.x
             tapDownY = event.y
-            quickShotLastTouchX = event.x
-            quickShotLastTouchY = event.y
-
-        case AMotionEvent.ACTION_MOVE:
-            quickShotLastTouchX = event.x
-            quickShotLastTouchY = event.y
-            if shotEscapeUsed || heldFinish != TripleShotCourtView.OneOnOneDriveFinish.JUMPER { return }
-
-            let totalDx = event.x - tapDownX
-            let totalDy = event.y - tapDownY
-            let sideReady = abs(totalDx) >= dp(value: Self.SHOT_ESCAPE_DRAG_DP)
-            let fadeReady = totalDy >= dp(value: Self.SHOT_FADE_DRAG_DP)
-            if !sideReady && !fadeReady { return }
-
-            let move: TripleShotCourtView.OneOnOneShotEscape
-            if sideReady && abs(totalDx) >= abs(totalDy) * Float(0.72) {
-                if totalDx < 0 {
-                    move = TripleShotCourtView.OneOnOneShotEscape.SIDE_LEFT
-                } else {
-                    move = TripleShotCourtView.OneOnOneShotEscape.SIDE_RIGHT
-                }
-            } else {
-                move = TripleShotCourtView.OneOnOneShotEscape.FADE_AWAY
-            }
-
-            if courtView.oneOnOneHumanShotEscape(move: move) {
-                shotEscapeUsed = true
-                heldAimTouched = true
-                holdPoseGeneration += 1
-                courtView.setOneOnOneHumanHeldMotion(high: nil)
-                statusText.setText(
-                    res: move == TripleShotCourtView.OneOnOneShotEscape.FADE_AWAY
-                        ? R.string.minik_swish_one_on_one_fadeaway
-                        : R.string.minik_swish_one_on_one_side_step
-                )
-                refreshShotMeterNow()
-            }
 
         case AMotionEvent.ACTION_UP:
             pressTurnedIntoShotHold = false
@@ -863,57 +942,47 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
                 suppressHeldReleaseOnNextUp = false
                 return
             }
-            if !heldReleaseCommitted && humanDribblePickedUp && aiming && !shotInProgress {
-                beginHeldShotRelease(lockedChance: refreshShotMeterNow())
-            }
+            releaseJumpShotNow()
 
         case AMotionEvent.ACTION_CANCEL:
             pressTurnedIntoShotHold = false
             suppressHeldReleaseOnNextUp = false
+            releaseJumpShotNow()
 
         default:
             break
         }
     }
 
-    // MARK: - Gather (L902-967)
+    // MARK: - The shot press (L876-959)
 
     /**
-     * First offensive tap gathers the live dribble. The shot itself is percentage-driven in 1v1:
-     * spacing, movement, fakes and the two characters' ratings build the visible chance.
+     * The shot press (owner items 6 and 7). The run at this moment decides the shot: standing = jump shot in
+     * place; running at the basket = layup (two steps) or, close, free and able, a dunk; running away =
+     * fadeaway; any other run = a jump that drifts that way. A jump shot jumps right after a short gather and
+     * is thrown the moment the finger lets go; still holding at the landing throws it anyway ("too late").
      */
     func pickUpHumanDribble() {
         if ended || !humanHasBall || reboundActive || shotInProgress || aiming ||
             humanDribblePickedUp { return }
 
-        let movement01 = currentRecentMovementIntensity()
-        heldFinish = courtView.chooseOneOnOneHumanDriveFinish(
-            movementIntensity01: movement01,
-            movementDx: recentMoveDx,
-            movementDy: recentMoveDy,
-            dunkAbility: effectiveDunkAbility(profile: humanProfile)
-        )
-
-        if heldFinish == TripleShotCourtView.OneOnOneDriveFinish.JUMPER &&
-            movement01 >= Self.MOVING_SHOT_MIN_INTENSITY {
-            _ = courtView.oneOnOneHumanMovingShotJump(
-                directionX: recentMoveDx,
-                directionY: recentMoveDy,
-                intensity01: movement01
-            )
-        }
-        if !courtView.beginOneOnOneHumanDriveFinish(finish: heldFinish) {
-            heldFinish = TripleShotCourtView.OneOnOneDriveFinish.JUMPER
-        }
+        let plan = courtView.planOneOnOneHumanShot(dunkAbility: effectiveDunkAbility(profile: humanProfile))
         if !courtView.prepareOneOnOneHumanShot(showArc: false) { return }
 
+        shotPlan = plan
+        switch plan.kind {
+        case .LAYUP: heldFinish = TripleShotCourtView.OneOnOneDriveFinish.LAYUP
+        case .DUNK: heldFinish = TripleShotCourtView.OneOnOneDriveFinish.DUNK
+        default: heldFinish = TripleShotCourtView.OneOnOneDriveFinish.JUMPER
+        }
+        // Three points or two is decided where the feet leave the floor.
+        shotZoneAtTakeoff = courtView.currentHumanShotZone()
+        shotPressNanos = ASystem.nanoTime()
         humanDribblePickedUp = true
         aiming = true
         phase = Phase.SHOT_GATHER
         heldShotFineAim = 0
         heldShotPull = Self.HOLD_VISUAL_LOW_PULL
-        quickShotLastTouchX = lastTouchX
-        quickShotLastTouchY = lastTouchY
         heldAimTouched = false
         heldReleaseCommitted = false
         shotEscapeUsed = false
@@ -922,224 +991,283 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
         lastHeldTapNanos = 0
         if let r = pendingHeldSingleTap { handler.removeCallbacks(r) }
         pendingHeldSingleTap = nil
+        cancelShotReleaseTimer()
+        hideShotResult()
 
         courtView.setFineAim(normalized: 0)
         courtView.setPullBack(normalized: heldShotPull)
         courtView.setOneOnOneBotContestAllowed(allowed: false)
-        // During a real hold the LOW -> MID -> SET body sequence follows hold progress directly.
-        // Do not pin the body to the dribble/LOW fallback while the percentage meter is moving.
         courtView.setOneOnOneHumanHeldMotion(high: nil)
-        startShotMeter()
-        let gatherText: AStringRes
+        let untilMs = courtView.beginOneOnOneHumanShotMotion(plan: plan)
+        ALog.i(
+            "TRIPLE_PLAY",
+            "humanShot plan=\(plan.kind.name) steps=\(plan.steps) drift=\(javaString(plan.driftX)),\(javaString(plan.driftZ)) " +
+                "zone=\(shotZoneAtTakeoff.name) distM=\(javaString(courtView.oneOnOneDistanceToBasketM(human: true))) " +
+                "lineM=\(javaString(courtView.oneOnOneThreeLineM(human: true)))"
+        )
+
         switch heldFinish {
-        case .JUMPER: gatherText = R.string.minik_swish_one_on_one_gathered
-        case .LAYUP: gatherText = R.string.minik_swish_one_on_one_layup
-        case .DUNK: gatherText = R.string.minik_swish_one_on_one_dunk
+        case .JUMPER:
+            let jumperText: AStringRes
+            switch plan.kind {
+            case .FADEAWAY: jumperText = R.string.minik_swish_one_on_one_fadeaway
+            case .DRIFT_JUMPER: jumperText = R.string.minik_swish_one_on_one_side_step
+            default: jumperText = R.string.minik_swish_one_on_one_gathered
+            }
+            statusText.setText(res: jumperText)
+            startReleaseMeter()
+            scheduleShotRelease(delayMs: untilMs) { [weak self] in self?.releaseJumpShotNow() }
+
+        case .LAYUP:
+            statusText.setText(res: R.string.minik_swish_one_on_one_layup)
+            // Gather on the steps, ball up on the way to the rim, out of the hand at the top.
+            let takeoffMs = Int64(plan.steps) * OneOnOneShotPlan.LAYUP_STEP_MS
+            handler.postDelayed({ [weak self] in
+                guard let self = self else { return }
+                if !self.isAdded || self.ended || !self.humanDribblePickedUp || !self.aiming || self.shotInProgress { return }
+                self.heldShotPull = Self.HOLD_RELEASE_SET_PULL
+                self.courtView.setPullBack(normalized: self.heldShotPull)
+            }, takeoffMs)
+            scheduleShotRelease(delayMs: untilMs) { [weak self] in
+                self?.releaseFinishNow(finish: TripleShotCourtView.OneOnOneDriveFinish.LAYUP)
+            }
+
+        case .DUNK:
+            statusText.setText(res: R.string.minik_swish_one_on_one_dunk)
+            scheduleShotRelease(delayMs: untilMs) { [weak self] in
+                self?.releaseFinishNow(finish: TripleShotCourtView.OneOnOneDriveFinish.DUNK)
+            }
         }
-        statusText.setText(res: gatherText)
         updateControls()
     }
 
-    // L970-998 handleHeldBallTap: unreachable in production (spec 15 section 3.9), not ported.
+    // MARK: - Release timer, jump-shot release, layup / dunk release (L961-1060)
 
-    // MARK: - Held pump fake and release (L1000-1070)
-
-    func performHeldPumpFake() {
-        if !humanDribblePickedUp || !aiming || shotInProgress { return }
-        let botBites = shouldBotBiteOnCurrentGather()
-        recordHumanShotDecision(fake: true)
-        holdPoseGeneration += 1
-        heldAimTouched = true
-        pendingHeldShotChancePercent = 0
-
-        courtView.setOneOnOneBotContestAllowed(allowed: botBites)
-        if botBites { _ = courtView.oneOnOneBotBiteOnPumpFake() }
-        courtView.setOneOnOneHumanHeldMotion(high: nil)
-        courtView.setPullBack(normalized: Self.HOLD_FAKE_SET_PULL)
-        statusText.setText(res: R.string.minik_swish_one_on_one_fake_rising)
-
-        handler.postDelayed({ [weak self] in
+    func scheduleShotRelease(delayMs: Int64, action: @escaping () -> Void) {
+        cancelShotReleaseTimer()
+        let runnable = ARunnable { [weak self] in
             guard let self = self else { return }
+            self.shotReleaseRunnable = nil
             if !self.isAdded || self.ended || !self.humanDribblePickedUp || !self.aiming || self.shotInProgress { return }
-            self.courtView.oneOnOnePumpFakeCycle()
-            self.heldShotPull = Self.HOLD_VISUAL_LOW_PULL
-            self.shotMeterStartedAtNanos = ASystem.nanoTime()
-            self.courtView.setPullBack(normalized: self.heldShotPull)
-            self.courtView.setOneOnOneHumanHeldMotion(high: nil)
-            self.courtView.setOneOnOneBotContestAllowed(allowed: false)
-            self.statusText.setText(res: R.string.minik_swish_one_on_one_fake_success_hold)
-            self.heldAimTouched = false
-            self.refreshShotMeterNow()
-        }, Self.HOLD_FAKE_UP_MS)
-    }
-
-    func beginHeldShotRelease(lockedChance: Int) {
-        if !humanDribblePickedUp || !aiming || shotInProgress || heldReleaseCommitted { return }
-        heldReleaseCommitted = true
-        lockedShotChancePercent = lockedChance.coerceIn(Self.MIN_SHOT_CHANCE_PERCENT, Self.MAX_SHOT_CHANCE_PERCENT)
-        stopShotMeterUpdates(hide: false)
-        showLockedShotChance(chancePercent: lockedShotChancePercent)
-        holdPoseGeneration += 1
-        courtView.setOneOnOneHumanHeldMotion(high: nil)
-        courtView.setOneOnOneBotContestAllowed(allowed: shouldBotJumpOnRealShot())
-        // A stationary jumper stays grounded when open, but if the defender is right on the
-        // shooter the release becomes a real vertical jump-shot. Starting the jump here gives
-        // the 290ms gather time to reach the air before the ball actually leaves the hand.
-        if heldFinish == TripleShotCourtView.OneOnOneDriveFinish.JUMPER {
-            _ = courtView.beginOneOnOneHumanContestedJumperIfNeeded()
+            action()
         }
-        courtView.setPullBack(normalized: kmax(heldShotPull, Self.HOLD_RELEASE_MID_PULL))
-
-        handler.postDelayed({ [weak self] in
-            guard let self = self else { return }
-            if !self.isAdded || self.ended || !self.humanDribblePickedUp || !self.aiming || self.shotInProgress { return }
-            self.heldShotPull = kmax(self.heldShotPull, Self.HOLD_RELEASE_SET_PULL)
-            self.courtView.setPullBack(normalized: self.heldShotPull)
-        }, Self.HOLD_RELEASE_SET_AT_MS)
-
-        handler.postDelayed({ [weak self] in
-            guard let self = self else { return }
-            if !self.isAdded || self.ended || !self.humanDribblePickedUp || !self.aiming || self.shotInProgress { return }
-            self.recordHumanShotDecision(fake: false)
-            let skill = ShotSkill(
-                aimError: 0,
-                powerError: 0,
-                arcError: 0,
-                rawPeakGyro: 0,
-                rawReleasePitchDeg: 0
-            )
-            self.releaseHumanShot(
-                skill: skill,
-                pullBack01: self.heldShotPull.coerceIn(0.22, 1.12),
-                releaseMs: Self.HOLD_RELEASE_TOTAL_MS,
-                movingEscape: self.shotEscapeUsed,
-                shotChancePercent: self.lockedShotChancePercent,
-                finish: self.heldFinish
-            )
-        }, Self.HOLD_RELEASE_TOTAL_MS)
+        shotReleaseRunnable = runnable
+        handler.postDelayed(runnable, delayMs.coerceAtLeast(0))
     }
 
-    // MARK: - Shot meter (L1072-1158)
+    func cancelShotReleaseTimer() {
+        if let r = shotReleaseRunnable { handler.removeCallbacks(r) }
+        shotReleaseRunnable = nil
+    }
 
-    func startShotMeter() {
-        stopShotMeterUpdates(hide: false)
-        shotMeterStartedAtNanos = ASystem.nanoTime()
+    /** Letting go of a jump shot (or still holding at the landing): judge the timing and throw at once. */
+    func releaseJumpShotNow() {
+        if !isAdded || ended || !humanDribblePickedUp || !aiming || shotInProgress || heldReleaseCommitted ||
+            heldFinish != TripleShotCourtView.OneOnOneDriveFinish.JUMPER { return }
+        heldReleaseCommitted = true
+        cancelShotReleaseTimer()
+        let jumping = humanProfile.ratings.jumping
+        let heldMs =
+            ((ASystem.nanoTime() &- shotPressNanos) / 1_000_000).coerceIn(0, ShotRelease.landMs(jumping: jumping))
+        let judgement = ShotRelease.judge(
+            heldMs: heldMs,
+            jumping: jumping,
+            shooting: humanProfile.ratings.shootingFor(zone: shotZoneAtTakeoff)
+        )
+        let chance = ShotRelease.chance(basePercent: humanBaseChance(finish: heldFinish), judgement: judgement)
+        stopReleaseMeter()
+        let timingWord = getString(timingWordRes(timing: judgement.timing))
+        let word: String
+        if shotPlan?.kind == OneOnOneShotPlan.Kind.FADEAWAY {
+            // Kotlin's separator: U+00B7 MIDDLE DOT between two spaces.
+            word = getString(R.string.minik_swish_finish_fadeaway) + " \u{00B7} " + timingWord
+        } else {
+            word = timingWord
+        }
+        showShotResult(chancePercent: chance, word: word, color: timingColor(timing: judgement.timing))
+        ALog.i(
+            "TRIPLE_PLAY",
+            "humanRelease heldMs=\(heldMs) timing=\(judgement.timing.name) factor=\(javaString(judgement.factor)) chance=\(chance)"
+        )
+        courtView.setOneOnOneBotContestAllowed(allowed: shouldBotJumpOnRealShot())
+        recordHumanShotDecision(fake: false)
+        heldShotPull = kmax(heldShotPull, Self.HOLD_RELEASE_SET_PULL)
+        releaseHumanShot(
+            skill: ShotSkill(aimError: 0, powerError: 0, arcError: 0, rawPeakGyro: 0, rawReleasePitchDeg: 0),
+            pullBack01: heldShotPull.coerceIn(0.22, 1.12),
+            releaseMs: heldMs,
+            movingEscape: false,
+            shotChancePercent: chance,
+            finish: TripleShotCourtView.OneOnOneDriveFinish.JUMPER,
+            zone: shotZoneAtTakeoff
+        )
+    }
+
+    /** A layup lets go at the top of its jump, a dunk at take-off: no timing, the % is the finish's own. */
+    func releaseFinishNow(finish: TripleShotCourtView.OneOnOneDriveFinish) {
+        if !isAdded || ended || !humanDribblePickedUp || !aiming || shotInProgress || heldReleaseCommitted { return }
+        heldReleaseCommitted = true
+        cancelShotReleaseTimer()
+        stopReleaseMeter()
+        let zone = courtView.currentHumanShotZone()
+        let chance = humanBaseChance(finish: finish).toInt().coerceIn(Self.MIN_SHOT_CHANCE_PERCENT, Self.MAX_SHOT_CHANCE_PERCENT)
+        showShotResult(
+            chancePercent: chance,
+            word: getString(
+                finish == TripleShotCourtView.OneOnOneDriveFinish.DUNK
+                    ? R.string.minik_swish_finish_dunk
+                    : R.string.minik_swish_finish_layup
+            ),
+            color: AColor.rgb(8, 126, 112)
+        )
+        ALog.i("TRIPLE_PLAY", "humanFinish=\(finish.name) chance=\(chance) zone=\(zone.name)")
+        courtView.setOneOnOneBotContestAllowed(
+            allowed: finish == TripleShotCourtView.OneOnOneDriveFinish.LAYUP && shouldBotJumpOnRealShot()
+        )
+        recordHumanShotDecision(fake: false)
+        releaseHumanShot(
+            skill: ShotSkill(aimError: 0, powerError: 0, arcError: 0, rawPeakGyro: 0, rawReleasePitchDeg: 0),
+            pullBack01: Self.HOLD_RELEASE_SET_PULL,
+            releaseMs: 0,
+            movingEscape: false,
+            shotChancePercent: chance,
+            finish: finish,
+            zone: zone
+        )
+    }
+
+    func timingWordRes(timing: ShotRelease.Timing) -> AStringRes {
+        switch timing {
+        case .PERFECT: return R.string.minik_swish_release_perfect
+        case .EARLY: return R.string.minik_swish_release_early
+        case .LATE: return R.string.minik_swish_release_late
+        case .TOO_EARLY: return R.string.minik_swish_release_too_early
+        case .TOO_LATE: return R.string.minik_swish_release_too_late
+        }
+    }
+
+    func timingColor(timing: ShotRelease.Timing) -> Int {
+        switch timing {
+        case .PERFECT: return AColor.rgb(24, 150, 74)
+        case .EARLY, .LATE: return AColor.rgb(196, 122, 0)
+        case .TOO_EARLY, .TOO_LATE: return AColor.rgb(206, 48, 48)
+        }
+    }
+
+    // MARK: - Release meter and the big % card (L1062-1120)
+
+    /** Release meter while the jump shot is held: fills from the gather to the landing, green = the top. */
+    func startReleaseMeter() {
+        stopReleaseMeter()
+        let jumping = humanProfile.ratings.jumping
+        let band = ShotRelease.perfectBand01(jumping: jumping, shooting: humanProfile.ratings.shootingFor(zone: shotZoneAtTakeoff))
+        releaseMeter.setBand(start01: band.0, end01: band.1)
+        releaseMeter.setProgress(value01: 0)
         shotMeterCard.visibility = AView.VISIBLE
-        refreshShotMeterNow()
-
         // `lateinit var tick: Runnable; tick = Runnable { ...; handler.postDelayed(tick, ...) }`
         let tick = ARunnable(withSelf: { [weak self] tick in
             guard let self = self else { return }
-            if !self.isAdded || self.ended || !self.aiming || self.shotInProgress || !self.humanHasBall ||
-                self.heldReleaseCommitted {
-                if self.shotMeterRunnable === tick { self.shotMeterRunnable = nil }
+            if !self.isAdded || self.ended || !self.aiming || self.shotInProgress || self.heldReleaseCommitted {
+                if self.releaseMeterRunnable === tick { self.releaseMeterRunnable = nil }
                 return
             }
-            self.refreshShotMeterNow()
-            self.handler.postDelayed(tick, Self.SHOT_METER_TICK_MS)
+            let heldMs = (ASystem.nanoTime() &- self.shotPressNanos) / 1_000_000
+            self.releaseMeter.setProgress(value01: ShotRelease.meter01(heldMs: heldMs, jumping: jumping))
+            // The body follows the same clock: knees bend in the gather, the ball rises to the set point
+            // on the way up and stays there at the top.
+            let apex = ShotRelease.apexMs(jumping: jumping)
+            let pull: Float
+            if heldMs < ShotRelease.GATHER_MS {
+                pull = Self.HOLD_VISUAL_LOW_PULL
+            } else if heldMs < apex {
+                pull = Self.HOLD_VISUAL_MID_PULL_START +
+                    (Self.HOLD_RELEASE_SET_PULL - Self.HOLD_VISUAL_MID_PULL_START) *
+                    ((heldMs - ShotRelease.GATHER_MS).toFloat() / (apex - ShotRelease.GATHER_MS).toFloat())
+            } else {
+                pull = Self.HOLD_RELEASE_SET_PULL
+            }
+            self.heldShotPull = pull.coerceIn(0.02, 0.82)
+            self.courtView.setPullBack(normalized: self.heldShotPull)
+            self.courtView.oneOnOneAdvanceBotDefenseDuringGather()
+            self.handler.postDelayed(tick, Self.RELEASE_METER_TICK_MS)
         })
-        shotMeterRunnable = tick
-        handler.postDelayed(tick, Self.SHOT_METER_TICK_MS)
+        releaseMeterRunnable = tick
+        handler.post(tick)
+    }
+
+    func stopReleaseMeter() {
+        if let r = releaseMeterRunnable { handler.removeCallbacks(r) }
+        releaseMeterRunnable = nil
+        if shotMeterCard != nil { shotMeterCard.visibility = AView.GONE }
+    }
+
+    /** The make chance, big, from the moment the ball leaves the hand until after its flight. */
+    func showShotResult(chancePercent: Int, word: String, color: Int) {
+        if shotResultCard == nil { return }
+        shotMeterCard.visibility = AView.GONE
+        shotResultPercent.text = getString(R.string.minik_swish_release_percent, chancePercent)
+        shotResultWord.text = word
+        shotResultWord.setTextColor(color)
+        shotResultCard.strokeColor = color
+        shotResultCard.visibility = AView.VISIBLE
+        handler.removeCallbacks(hideShotResultRunnable)
+        handler.postDelayed(hideShotResultRunnable, Self.SHOT_RESULT_VISIBLE_MS)
+    }
+
+    func hideShotResult() {
+        handler.removeCallbacks(hideShotResultRunnable)
+        if shotResultCard != nil { shotResultCard.visibility = AView.GONE }
+    }
+
+    // MARK: - Shot-chance model (L1122-1224)
+
+    /**
+     * The make chance before the timing: distance/zone and finish, the defender's contest, the ratings and
+     * the movement (the old "hold longer = better" readiness is gone; timing now does that job).
+     * A fadeaway moves away from the hand (smaller contest) but is a little harder; a drifting jump shot
+     * costs a little.
+     */
+    func humanBaseChance(finish: TripleShotCourtView.OneOnOneDriveFinish) -> Float {
+        let base = baseShotChance(profile: humanProfile, zone: shotZoneAtTakeoff, finish: finish)
+        let plan = shotPlan
+        let contest01 = courtView.oneOnOneHumanShotContest01()
+        let offense01 = humanProfile.ratings.offense.toFloat() / Float(100)
+        let fadeaway = plan?.kind == OneOnOneShotPlan.Kind.FADEAWAY
+        let contestPenalty =
+            contest01 * (Float(41) - offense01 * Float(11)) * botDefense.shotContestPenaltyScale *
+                (fadeaway ? Self.FADEAWAY_CONTEST_SCALE : Float(1))
+        let drift: Float = plan.map { khypot($0.driftX, $0.driftZ) } ?? 0
+        let agility01 = humanProfile.ratings.agility.toFloat() / Float(100)
+        let movementPenalty: Float
+        if finish != TripleShotCourtView.OneOnOneDriveFinish.JUMPER {
+            movementPenalty = 0
+        } else if plan?.kind == OneOnOneShotPlan.Kind.DRIFT_JUMPER {
+            movementPenalty =
+                ((drift - OneOnOneShotPlan.DRIFT_MIN_M) / OneOnOneShotPlan.DRIFT_EXTRA_M).coerceIn(0, 1) *
+                    (Float(6) - agility01 * Float(2.5)) + Float(1.5)
+        } else if fadeaway {
+            movementPenalty = Self.FADEAWAY_DIFFICULTY_PENALTY
+        } else {
+            movementPenalty = 0
+        }
+        return (base - contestPenalty - movementPenalty)
+            .coerceIn(Self.MIN_SHOT_CHANCE_PERCENT.toFloat(), Self.MAX_SHOT_CHANCE_PERCENT.toFloat())
     }
 
     func stopShotMeterUpdates(hide: Bool) {
-        if let r = shotMeterRunnable { handler.removeCallbacks(r) }
-        shotMeterRunnable = nil
+        if let r = releaseMeterRunnable { handler.removeCallbacks(r) }
+        releaseMeterRunnable = nil
         if hide && shotMeterCard != nil { shotMeterCard.visibility = AView.GONE }
     }
 
+    /** Possession changes stop the meter and any pending automatic release; the % card times out itself. */
     func hideShotMeter() {
         stopShotMeterUpdates(hide: true)
+        cancelShotReleaseTimer()
         shotMeterStartedAtNanos = 0
         currentShotChancePercent = 0
         pendingHeldShotChancePercent = 0
         lockedShotChancePercent = 0
-    }
-
-    func showLockedShotChance(chancePercent: Int) {
-        if shotMeterCard == nil { return }
-        shotMeterCard.visibility = AView.VISIBLE
-        shotMeter.progress = chancePercent.coerceIn(0, Self.MAX_SHOT_CHANCE_PERCENT)
-        shotChanceText.text = getString(
-            R.string.minik_swish_one_on_one_shot_quality_locked,
-            chancePercent
-        )
-    }
-
-    @discardableResult
-    func refreshShotMeterNow() -> Int {
-        if shotMeterCard == nil || !aiming || !humanHasBall { return currentShotChancePercent }
-        courtView.oneOnOneAdvanceBotDefenseDuringGather()
-
-        /*
-         * The percentage bar and Maya's body must tell the same story. LOW -> MID -> SET is driven
-         * by how long the gather has been held, while the NUMBER can still rise/fall with spacing
-         * and defense.
-         */
-        let elapsedMs: Int64 =
-            shotMeterStartedAtNanos == 0 ? 0
-            : ((ASystem.nanoTime() - shotMeterStartedAtNanos) / 1_000_000).coerceAtLeast(0)
-        let poseSettleMs: Int64 =
-            heldFinish == TripleShotCourtView.OneOnOneDriveFinish.JUMPER
-                ? Self.SHOT_METER_POSE_TO_SET_MS
-                : Self.SHOT_METER_FINISH_POSE_TO_SET_MS
-        let pose01 = (elapsedMs.toFloat() / poseSettleMs.toFloat()).coerceIn(0, 1)
-        let posePull: Float
-        if pose01 < Float(0.24) {
-            posePull = Self.HOLD_VISUAL_LOW_PULL
-        } else if pose01 < Float(0.72) {
-            let midSpan = Self.HOLD_VISUAL_MID_PULL_END - Self.HOLD_VISUAL_MID_PULL_START
-            posePull = Self.HOLD_VISUAL_MID_PULL_START + midSpan * ((pose01 - Float(0.24)) / Float(0.48))
-        } else {
-            let setSpan = Self.HOLD_VISUAL_SET_PULL_END - Self.HOLD_VISUAL_SET_PULL_START
-            posePull = Self.HOLD_VISUAL_SET_PULL_START + setSpan * ((pose01 - Float(0.72)) / Float(0.28))
-        }
-        heldShotPull = posePull.coerceIn(0.02, 0.82)
-        courtView.setOneOnOneHumanHeldMotion(high: nil)
-        courtView.setPullBack(normalized: heldShotPull)
-
-        let chance = calculateHumanShotChance()
-        currentShotChancePercent = chance
-        shotMeterCard.visibility = AView.VISIBLE
-        shotMeter.progress = chance
-        shotChanceText.text = getString(R.string.minik_swish_one_on_one_shot_quality, chance)
-        return chance
-    }
-
-    // MARK: - Shot-chance model (L1160-1253)
-
-    /**
-     * Shot percentage is not a timing minigame. It is a readable summary of basketball quality:
-     * shot zone, how settled the gather is, defender position, movement and space created by fakes.
-     */
-    func calculateHumanShotChance() -> Int {
-        let zone = courtView.currentHumanShotZone()
-        let base = baseShotChance(profile: humanProfile, zone: zone, finish: heldFinish)
-        let elapsedMs: Int64 =
-            shotMeterStartedAtNanos == 0 ? 0
-            : ((ASystem.nanoTime() - shotMeterStartedAtNanos) / 1_000_000).coerceAtLeast(0)
-        let settleMs: Int64 =
-            heldFinish == TripleShotCourtView.OneOnOneDriveFinish.JUMPER
-                ? Self.SHOT_METER_SETTLE_MS
-                : Self.SHOT_METER_FINISH_SETTLE_MS
-        let settle01 = (elapsedMs.toFloat() / settleMs.toFloat()).coerceIn(0, 1)
-        let readiness = Float(0.67) + settle01 * Float(0.33)
-
-        let contest01 = courtView.oneOnOneHumanShotContest01()
-        let offense01 = humanProfile.ratings.offense.toFloat() / Float(100)
-        let contestPenalty = contest01 * (Float(41) - offense01 * Float(11))
-        let movement01 = currentRecentMovementIntensity()
-        let agility01 = humanProfile.ratings.agility.toFloat() / Float(100)
-        let movementPenalty: Float =
-            heldFinish == TripleShotCourtView.OneOnOneDriveFinish.JUMPER
-                ? movement01 * (Float(10) - agility01 * Float(3.5))
-                : 0
-        let escapePenalty: Float = shotEscapeUsed ? 3.0 : 0
-
-        let quality = base * readiness - contestPenalty - movementPenalty - escapePenalty
-        return quality
-            .toInt()
-            .coerceIn(Self.MIN_SHOT_CHANCE_PERCENT, Self.MAX_SHOT_CHANCE_PERCENT)
     }
 
     func calculateBotShotChance(
@@ -1199,7 +1327,7 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
         }
     }
 
-    // MARK: - Seeded make/miss translation (L1255-1330)
+    // MARK: - Seeded make/miss translation (L1226-1301)
 
     /**
      * The displayed percentage is real. We roll once, then translate that decision back into the
@@ -1280,7 +1408,7 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
         }
     }
 
-    // MARK: - Fake history and bot reads (L1332-1408)
+    // MARK: - Fake history and bot reads (L1303-1382)
 
     func recordHumanShotDecision(fake: Bool) {
         recentHumanShotFakes.append(fake)
@@ -1306,7 +1434,8 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
         let skillEdge = (fakeCraft - defenderDiscipline).coerceIn(-0.65, 0.65)
         let base = Float(0.56) + aggression01 * Float(0.22)
         let learned = base + (Float(0.34) - fakeRate) * Float(0.72) + skillEdge * Float(0.22)
-        let chance = learned.coerceIn(0.12, 0.94)
+        // An easier defender is less disciplined, so a fake fools it more often (TOUGH = original).
+        let chance = botDefense.fakeBiteChance(baseChance: learned.coerceIn(0.12, 0.94))
         // Kotlin `seed xor (shotSequence + 1L) * SALT xor recentHumanShotFakes.hashCode().toLong()`.
         let r = KotlinRandom(
             seed: seed ^ ((shotSequence &+ 1) &* Self.BOT_FAKE_READ_SEED_SALT) ^
@@ -1354,7 +1483,9 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
         } else {
             pressureFloor = 0.07
         }
-        let readChance = kmax(rawReadChance, pressureFloor).coerceIn(0.07, 0.74)
+        // An easier defender leaves the floor for real shots less often (TOUGH x1 = original).
+        let readChance =
+            kmax(rawReadChance, pressureFloor).coerceIn(0.07, 0.74) * botDefense.realShotJumpScale
 
         let r = KotlinRandom(
             seed: seed ^ ((shotSequence &+ 1) &* Self.BOT_REAL_SHOT_READ_SEED_SALT) ^
@@ -1363,9 +1494,9 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
         return r.nextFloat() < readChance
     }
 
-    // L1410-1417 setQuickShotBasePull / applyQuickShotPull and L1425-1458 handleTapCandidate (dead): not ported.
+    // L1384-1391 setQuickShotBasePull / applyQuickShotPull and L1394-1432 handleTapCandidate (dead): not ported.
 
-    // MARK: - Defensive taps (L1460-1498)
+    // MARK: - Defensive taps (L1434-1472)
 
     /**
      * Context tap is defensive-first. On offense, shooting belongs to the primary press/hold/release
@@ -1376,7 +1507,7 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
         if ended || possessionQuestionActive { return }
 
         if humanHasBall && humanDribblePickedUp && aiming {
-            // handleHeldBallTap(): unreachable in production (spec 15 section 3.9), not ported.
+            // Already rising into the shot: only letting go of the press matters now.
         } else if quickShotActive {
             // convertQuickShotToPumpFake(): quickShotActive is never set (spec 15 section 3.9), not ported.
         } else if !humanHasBall && reboundActive {
@@ -1392,15 +1523,14 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
                 statusText.setText(res: R.string.minik_swish_one_on_one_rebound_jump)
             }
         } else if !humanHasBall {
-            if courtView.oneOnOneHumanStealAttempt() {
-                statusText.setText(res: R.string.minik_swish_one_on_one_steal_reach)
-            }
+            // Reach now, or run to the ball and reach when close enough; the court view reports what happened.
+            _ = courtView.oneOnOneHumanStealTap()
         }
     }
 
-    // L1500-1682 startQuickShot, quickShotStillValid, convertQuickShotToPumpFake, releaseQuickShot (dead): not ported.
+    // L1474-1518 convertQuickShotToPumpFake (dead): not ported.
 
-    // MARK: - Momentum and dribble-move detectors (L1684-1728)
+    // MARK: - Momentum and dribble-move detectors (L1520-1561)
 
     func currentRecentMovementIntensity() -> Float {
         if recentMoveAtNanos == 0 { return 0 }
@@ -1450,7 +1580,7 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
         lastVerticalMoveSign = sign
     }
 
-    // L1730-1742 enterShotAim, L1744-1751 performPumpFake, L1753-1793 handleJumpPadTouch (no caller): not ported.
+    // L1563-1575 enterShotAim, L1577-1584 performPumpFake, L1586-1626 handleJumpPadTouch (no caller): not ported.
 }
 
 // MARK: - Layouts (res/layout and res/layout-land fragment_triple_shot_one_on_one.xml)
@@ -1571,6 +1701,17 @@ enum TripleShotOneOnOneLayouts {
         }
     }
 
+    /// <ScrollView oneOnOneQuestionScroll> fillViewport false, overScrollMode never. Android 6b21d6b (832ae1e): in both
+    /// layouts it is match_parent x 0dp with weight 1, the first child of the card's vertical LinearLayout (Continue
+    /// and Exit game sit below it, outside the scroll).
+    static func questionScrollView() -> AScrollView {
+        let scroll = AScrollView()
+        scroll.viewId = R.id.oneOnOneQuestionScroll
+        scroll.isFillViewport = false
+        scroll.overScrollMode = AView.OVER_SCROLL_NEVER
+        return scroll
+    }
+
     // MARK: Shared parts
 
     /// <ConstraintLayout> root: match_parent, background #101820, layoutDirection locale (see
@@ -1597,9 +1738,10 @@ enum TripleShotOneOnOneLayouts {
         root.addView(court, fillParent())
     }
 
-    /// The HUD row and status inside the HUD card.
+    /// The HUD row and status inside the HUD card. Android 2ba5512: the status line has no maxLines or ellipsize in
+    /// either layout (the whole line).
     static func hudContent(verticalPaddingDp: Float, scoreSp: Float, possessionSp: Float, statusSp: Float,
-                           statusTopDp: Float, statusEllipsize: Bool) -> ALinearLayout {
+                           statusTopDp: Float) -> ALinearLayout {
         let content = column(horizontalPaddingDp: 10, verticalPaddingDp: verticalPaddingDp)
 
         let row = ALinearLayout()
@@ -1623,23 +1765,59 @@ enum TripleShotOneOnOneLayouts {
 
         let status = text(R.id.oneOnOneStatus, gravity: AGravity.CENTER, color: argbInt(0xFF46545B),
                           sizeSp: statusSp, bold: false)
-        status.maxLines = 2
-        if statusEllipsize { status.ellipsize = ATextUtils.TruncateAt.END }
         status.setText(res: R.string.minik_swish_one_on_one_start_hint)
         content.addView(status, linear(MATCH, WRAP, topDp: statusTopDp))
         return content
     }
 
-    /// <ProgressBar oneOnOneShotMeter> style ?android:attr/progressBarStyleHorizontal, max 95, progress 0,
-    /// progressBackgroundTint #D8E5E1, progressTint #087E70.
-    static func shotMeter() -> AProgressBar {
-        let meter = AProgressBar(style: AProgressBar.Style.HORIZONTAL)
-        meter.viewId = R.id.oneOnOneShotMeter
-        meter.max = 95
-        meter.progress = 0
-        meter.progressTintList = AColorStateList.valueOf(argbInt(0xFF087E70))
-        meter.progressBackgroundTintList = AColorStateList.valueOf(argbInt(0xFFD8E5E1))
-        return meter
+    /// The jump-shot release meter card's content (owner 2026-11-30): <OneOnOneReleaseMeterView oneOnOneReleaseMeter>
+    /// match_parent x `meterHeightDp`, then <TextView oneOnOneReleaseHint> match x wrap, marginTop `hintTopDp`, gravity
+    /// center, includeFontPadding false, text minik_swish_release_hint, #142129, `hintSp`, bold. A vertical LinearLayout
+    /// with paddingHorizontal `horizontalPaddingDp` and paddingTop = paddingBottom = `verticalPaddingDp`.
+    static func releaseMeterContent(horizontalPaddingDp: Float, verticalPaddingDp: Float, meterHeightDp: Float,
+                                    hintTopDp: Float, hintSp: Float) -> ALinearLayout {
+        let content = column(horizontalPaddingDp: horizontalPaddingDp, verticalPaddingDp: verticalPaddingDp)
+        let meter = OneOnOneReleaseMeterView()
+        meter.viewId = R.id.oneOnOneReleaseMeter
+        content.addView(meter, linear(MATCH, px(meterHeightDp)))
+        let hint = text(R.id.oneOnOneReleaseHint, gravity: AGravity.CENTER, color: argbInt(0xFF142129),
+                        sizeSp: hintSp, bold: true)
+        hint.includeFontPadding = false
+        hint.setText(res: R.string.minik_swish_release_hint)
+        content.addView(hint, linear(MATCH, WRAP, topDp: hintTopDp))
+        return content
+    }
+
+    /// <MaterialCardView oneOnOneShotResultCard> (the make chance, big, from the moment the ball leaves the hand and
+    /// during its flight): wrap x wrap, minWidth, gone, #F5FFFDF8, radius, elevation, stroke #B0087E70 2dp. Inside, a
+    /// vertical LinearLayout wrap x wrap, layout_gravity center, gravity center_horizontal, the given paddings, with
+    /// <TextView oneOnOneShotResultPercent> (wrap, gravity center, includeFontPadding false, #142129, bold) and
+    /// <TextView oneOnOneShotResultWord> (wrap, marginTop, gravity center, includeFontPadding false, bold; no XML
+    /// colour: the game sets it when the card is shown).
+    static func shotResultCard(minWidthDp: Float, radiusDp: Float, elevationDp: Float, horizontalPaddingDp: Float,
+                               topPaddingDp: Float, bottomPaddingDp: Float, percentSp: Float, wordSp: Float,
+                               wordTopDp: Float) -> ACardView {
+        let resultCard = card(R.id.oneOnOneShotResultCard, background: argbInt(0xF5FFFDF8), radiusDp: radiusDp,
+                              elevationDp: elevationDp, strokeColor: argbInt(0xB0087E70), strokeWidthDp: 2)
+        resultCard.minimumWidth = px(minWidthDp)
+        resultCard.visibility = AView.GONE
+        let content = ALinearLayout()
+        content.setGravity(AGravity.CENTER_HORIZONTAL)
+        content.orientation = ALinearLayout.VERTICAL
+        content.setPadding(px(horizontalPaddingDp), px(topPaddingDp), px(horizontalPaddingDp), px(bottomPaddingDp))
+        let percent = text(R.id.oneOnOneShotResultPercent, gravity: AGravity.CENTER, color: argbInt(0xFF142129),
+                           sizeSp: percentSp, bold: true)
+        percent.includeFontPadding = false
+        content.addView(percent, linear(WRAP, WRAP))
+        let word = ATextView()
+        word.viewId = R.id.oneOnOneShotResultWord
+        word.setGravity(AGravity.CENTER)
+        word.includeFontPadding = false
+        word.applyXmlTextSize(wordSp)
+        bold(word)
+        content.addView(word, linear(WRAP, WRAP, topDp: wordTopDp))
+        resultCard.addView(content, AFrameLayout.LayoutParams(WRAP, WRAP, AGravity.CENTER))
+        return resultCard
     }
 
     /// <FrameLayout oneOnOneResultOverlay>: 0dp x 0dp to all edges, #B8000000, clickable, focusable, gone.
@@ -1692,7 +1870,7 @@ enum TripleShotOneOnOneLayouts {
         let hud = card(R.id.oneOnOneHudCard, background: argbInt(0xEFFFFDF7), radiusDp: 18, elevationDp: 5,
                        strokeColor: argbInt(0xD9FFFFFF), strokeWidthDp: 1)
         hud.addView(hudContent(verticalPaddingDp: 7, scoreSp: 15, possessionSp: 11, statusSp: 11,
-                               statusTopDp: 2, statusEllipsize: false),
+                               statusTopDp: 2),
                     AFrameLayout.LayoutParams(MATCH, WRAP))
         let hudParams = constrained(0, WRAP, top: true, start: true, end: true)
         hudParams.marginStart = px(8)
@@ -1700,35 +1878,57 @@ enum TripleShotOneOnOneLayouts {
         hudParams.marginEnd = px(8)
         root.addView(hud, hudParams)
 
-        // oneOnOneShotMeterCard: 220dp x wrap, marginTop 8dp, gone, #F2FFFDF8, radius 18, elevation 5,
-        // stroke #B0087E70 1dp; below the HUD, start/end to parent.
+        // Jump-shot release meter (owner 2026-11-30): shown while the shot is held. No percentage before the ball
+        // leaves the hand; the green band is the top of the jump.
+        // oneOnOneShotMeterCard: 250dp x wrap, marginTop 8dp, gone, #F2FFFDF8, radius 18, elevation 5,
+        // stroke #B0087E70 1dp; below the HUD, start/end to parent. Meter 24dp, hint 14sp 4dp below it.
         let meterCard = card(R.id.oneOnOneShotMeterCard, background: argbInt(0xF2FFFDF8), radiusDp: 18, elevationDp: 5,
                              strokeColor: argbInt(0xB0087E70), strokeWidthDp: 1)
         meterCard.visibility = AView.GONE
-        let meterContent = column(horizontalPaddingDp: 12, verticalPaddingDp: 8)
-        let chance = text(R.id.oneOnOneShotChanceText, gravity: AGravity.CENTER, color: argbInt(0xFF142129),
-                          sizeSp: 13, bold: true)
-        chance.setText(res: R.string.minik_swish_one_on_one_shot_quality_default)
-        meterContent.addView(chance, linear(MATCH, WRAP))
-        meterContent.addView(shotMeter(), linear(MATCH, px(8), topDp: 5))
-        let hint = text(nil, gravity: AGravity.CENTER, color: argbInt(0xFF5C696F), sizeSp: 9.5, bold: false)
-        hint.setText(res: R.string.minik_swish_one_on_one_shot_control_hint)
-        meterContent.addView(hint, linear(MATCH, WRAP, topDp: 4))
-        meterCard.addView(meterContent, AFrameLayout.LayoutParams(MATCH, WRAP))
-        let meterParams = constrained(px(220), WRAP, start: true, end: true)
+        meterCard.addView(releaseMeterContent(horizontalPaddingDp: 14, verticalPaddingDp: 8, meterHeightDp: 24,
+                                              hintTopDp: 4, hintSp: 14),
+                          AFrameLayout.LayoutParams(MATCH, WRAP))
+        let meterParams = constrained(px(250), WRAP, start: true, end: true)
         meterParams.topMargin = px(8)
         meterParams.topToBottom = R.id.oneOnOneHudCard
         root.addView(meterCard, meterParams)
 
-        // oneOnOneQuestionCard: 0dp x wrap, marginStart/End 14dp, marginTop 10dp, clickable, focusable, gone,
-        // #E6FFFDF8, radius 22, elevation 10, stroke #B0087E70 1dp; below the HUD, start/end to parent.
+        // The make chance, big, from the moment the ball leaves the hand and during its flight.
+        // oneOnOneShotResultCard: wrap x wrap, marginTop 8dp, minWidth 170dp, radius 20, elevation 6; below the HUD,
+        // start/end to parent. Content paddingHorizontal 22dp, top 4dp, bottom 11dp; 38sp %, 16sp word 2dp below.
+        let resultChanceCard = shotResultCard(minWidthDp: 170, radiusDp: 20, elevationDp: 6, horizontalPaddingDp: 22,
+                                              topPaddingDp: 4, bottomPaddingDp: 11, percentSp: 38, wordSp: 16,
+                                              wordTopDp: 2)
+        let resultChanceParams = constrained(WRAP, WRAP, start: true, end: true)
+        resultChanceParams.topMargin = px(8)
+        resultChanceParams.topToBottom = R.id.oneOnOneHudCard
+        root.addView(resultChanceCard, resultChanceParams)
+
+        // The whole question and every whole answer (owner, 2026-12-02). The card grows with them; only when it
+        // would be taller than the screen do the question and answers scroll. Continue and Exit game stay below them,
+        // never cut off (2026-12-03).
+        // match_parent, not 0dp: ConstraintLayout measured a 0dp card's height at the parent's full width (without
+        // its margins), where a long question fitted on one line fewer, and kept that height, so Exit game was cut.
+        // oneOnOneQuestionCard: match_parent x wrap, marginStart/End 14dp, marginTop 10dp, marginBottom 12dp,
+        // clickable, focusable, gone, #E6FFFDF8, radius 22, elevation 10, stroke #B0087E70 1dp, constrainedHeight,
+        // vertical_bias 0; below the HUD, bottom/start/end to parent.
         let questionCard = card(R.id.oneOnOneQuestionCard, background: argbInt(0xE6FFFDF8), radiusDp: 22,
                                 elevationDp: 10, strokeColor: argbInt(0xB0087E70), strokeWidthDp: 1)
         questionCard.isClickable = true
         questionCard.isFocusable = true
         questionCard.visibility = AView.GONE
-        let questionContent = column(horizontalPaddingDp: 12, verticalPaddingDp: 12)
-        let title = text(R.id.oneOnOneQuestionTitle, gravity: AGravity.CENTER, color: argbInt(0xFF7042B8),
+        // <LinearLayout match x wrap vertical>: the scroll, then Continue and Exit game.
+        let cardColumn = ALinearLayout()
+        cardColumn.orientation = ALinearLayout.VERTICAL
+        // 0dp and weight 1: as tall as its content, and shorter (scrolling) only when the card has no more room.
+        // <ScrollView oneOnOneQuestionScroll match x 0dp weight 1 fillViewport false overScrollMode never>
+        let questionScroll = questionScrollView()
+        // <LinearLayout match x wrap vertical paddingStart/Top/End 12dp>
+        let questionContent = ALinearLayout()
+        questionContent.orientation = ALinearLayout.VERTICAL
+        questionContent.setPaddingRelative(px(12), px(12), px(12), 0)
+        // @color/triple_shot_blue (Android aada212, review 2026-12-09 item 1.1; was #7042B8).
+        let title = text(R.id.oneOnOneQuestionTitle, gravity: AGravity.CENTER, color: R.color.triple_shot_blue,
                          sizeSp: 12, bold: true)
         questionContent.addView(title, linear(MATCH, WRAP))
         let prompt = text(R.id.oneOnOneQuestionPrompt, gravity: AGravity.CENTER, color: argbInt(0xFF142129),
@@ -1753,6 +1953,10 @@ enum TripleShotOneOnOneLayouts {
         let feedback = text(R.id.oneOnOneQuestionFeedback, gravity: AGravity.CENTER, color: argbInt(0xFF46545B),
                             sizeSp: 11, bold: true)
         questionContent.addView(feedback, linear(MATCH, WRAP, topDp: 6))
+        // <LinearLayout match x wrap vertical paddingStart/End/Bottom 12dp>: Continue and Exit game.
+        let actions = ALinearLayout()
+        actions.orientation = ALinearLayout.VERTICAL
+        actions.setPaddingRelative(px(12), 0, px(12), px(12))
         let continueButton = TripleShotButton()
         continueButton.viewId = R.id.oneOnOneQuestionContinue
         continueButton.setText(res: R.string.minik_swish_one_on_one_question_continue)
@@ -1763,9 +1967,10 @@ enum TripleShotOneOnOneLayouts {
         continueButton.visibility = AView.GONE
         continueButton.setBackgroundTintList(AColorStateList.valueOf(argbInt(0xFF087E70)))
         continueButton.cornerRadius = px(15)
-        questionContent.addView(continueButton, linear(MATCH, px(44), topDp: 9))
+        actions.addView(continueButton, linear(MATCH, px(44), topDp: 9))
+        // Far enough below the answers not to be tapped by mistake (owner, 2026-12-03).
         // TripleShotButton, style Widget.MaterialComponents.Button.TextButton: wrap x 48dp, centre_horizontal,
-        // marginTop 10dp, minHeight/minWidth 0, paddingHorizontal 10dp, insetTop/insetBottom 0, backgroundTint #E91E63.
+        // marginTop 26dp, minHeight/minWidth 0, paddingHorizontal 10dp, insetTop/insetBottom 0, backgroundTint #E91E63.
         let exitButton = TripleShotButton(style: AButton.Style.TEXT)
         exitButton.viewId = R.id.oneOnOneQuestionExit
         minSize(exitButton, widthDp: 0, heightDp: 0)
@@ -1778,14 +1983,20 @@ enum TripleShotOneOnOneLayouts {
         exitButton.setTextColor(argbInt(0xFFFFFFFF))
         exitButton.applyXmlTextSize(17)
         exitButton.setBackgroundTintList(AColorStateList.valueOf(argbInt(0xFFE91E63)))
-        let exitParams = linear(WRAP, px(48), topDp: 10)
+        let exitParams = linear(WRAP, px(48), topDp: 26)
         exitParams.gravity = AGravity.CENTER_HORIZONTAL
-        questionContent.addView(exitButton, exitParams)
-        questionCard.addView(questionContent, AFrameLayout.LayoutParams(MATCH, WRAP))
-        let questionParams = constrained(0, WRAP, start: true, end: true)
+        actions.addView(exitButton, exitParams)
+        questionScroll.addView(questionContent, AFrameLayout.LayoutParams(MATCH, WRAP))
+        cardColumn.addView(questionScroll, linear(MATCH, 0, weight: 1))
+        cardColumn.addView(actions, linear(MATCH, WRAP))
+        questionCard.addView(cardColumn, AFrameLayout.LayoutParams(MATCH, WRAP))
+        let questionParams = constrained(MATCH, WRAP, bottom: true, start: true, end: true)
         questionParams.marginStart = px(14)
         questionParams.topMargin = px(10)
         questionParams.marginEnd = px(14)
+        questionParams.bottomMargin = px(12)
+        questionParams.constrainedHeight = true
+        questionParams.verticalBias = 0
         questionParams.topToBottom = R.id.oneOnOneHudCard
         root.addView(questionCard, questionParams)
 
@@ -1908,44 +2119,66 @@ enum TripleShotOneOnOneLayouts {
         let hud = card(R.id.oneOnOneHudCard, background: argbInt(0xEFFFFDF7), radiusDp: 16, elevationDp: 4,
                        strokeColor: argbInt(0xD9FFFFFF), strokeWidthDp: 1)
         hud.addView(hudContent(verticalPaddingDp: 5, scoreSp: 14, possessionSp: 10.5, statusSp: 9.5,
-                               statusTopDp: 1, statusEllipsize: true),
+                               statusTopDp: 1),
                     AFrameLayout.LayoutParams(MATCH, WRAP))
         let hudParams = constrained(px(440), WRAP, top: true, start: true, end: true)
         hudParams.topMargin = px(5)
         root.addView(hud, hudParams)
 
-        // oneOnOneShotMeterCard: 205dp x wrap, marginStart 8dp, marginTop 6dp, gone, #F2FFFDF8, radius 16,
-        // elevation 4, stroke #B0087E70 1dp; below the HUD, start to parent. No hint line.
+        // Jump-shot release meter (owner 2026-11-30): shown while the shot is held.
+        // oneOnOneShotMeterCard: 230dp x wrap, marginStart 8dp, marginTop 6dp, gone, #F2FFFDF8, radius 16,
+        // elevation 4, stroke #B0087E70 1dp; below the HUD, start to parent. Meter 20dp, hint 12.5sp 3dp below it.
         let meterCard = card(R.id.oneOnOneShotMeterCard, background: argbInt(0xF2FFFDF8), radiusDp: 16, elevationDp: 4,
                              strokeColor: argbInt(0xB0087E70), strokeWidthDp: 1)
         meterCard.visibility = AView.GONE
-        let meterContent = column(horizontalPaddingDp: 10, verticalPaddingDp: 5)
-        let chance = text(R.id.oneOnOneShotChanceText, gravity: AGravity.CENTER, color: argbInt(0xFF142129),
-                          sizeSp: 11.5, bold: true)
-        chance.setText(res: R.string.minik_swish_one_on_one_shot_quality_default)
-        meterContent.addView(chance, linear(MATCH, WRAP))
-        meterContent.addView(shotMeter(), linear(MATCH, px(7), topDp: 3))
-        meterCard.addView(meterContent, AFrameLayout.LayoutParams(MATCH, WRAP))
-        let meterParams = constrained(px(205), WRAP, start: true)
+        meterCard.addView(releaseMeterContent(horizontalPaddingDp: 12, verticalPaddingDp: 6, meterHeightDp: 20,
+                                              hintTopDp: 3, hintSp: 12.5),
+                          AFrameLayout.LayoutParams(MATCH, WRAP))
+        let meterParams = constrained(px(230), WRAP, start: true)
         meterParams.marginStart = px(8)
         meterParams.topMargin = px(6)
         meterParams.topToBottom = R.id.oneOnOneHudCard
         root.addView(meterCard, meterParams)
 
-        // Questions are a compact 2x2 overlay in landscape: 560dp x wrap, clickable, focusable, gone, #F4FFFDF8,
-        // radius 20, elevation 10, stroke #B0087E70 1dp; centred (all four parent edges).
+        // The make chance, big, from the moment the ball leaves the hand and during its flight.
+        // oneOnOneShotResultCard: wrap x wrap, marginStart 8dp, marginTop 6dp, minWidth 160dp, radius 18,
+        // elevation 5; below the HUD, start to parent. Content paddingHorizontal 18dp, top 2dp, bottom 9dp;
+        // 34sp %, 14sp word 1dp below.
+        let resultChanceCard = shotResultCard(minWidthDp: 160, radiusDp: 18, elevationDp: 5, horizontalPaddingDp: 18,
+                                              topPaddingDp: 2, bottomPaddingDp: 9, percentSp: 34, wordSp: 14,
+                                              wordTopDp: 1)
+        let resultChanceParams = constrained(WRAP, WRAP, start: true)
+        resultChanceParams.marginStart = px(8)
+        resultChanceParams.topMargin = px(6)
+        resultChanceParams.topToBottom = R.id.oneOnOneHudCard
+        root.addView(resultChanceCard, resultChanceParams)
+
+        // Questions are a compact 2x2 overlay in landscape; it disappears before live play. The whole question and
+        // every whole answer (owner, 2026-12-02): the card grows with them, and only scrolls when it would be taller
+        // than the screen.
+        // 560dp x wrap, marginTop/Bottom 6dp, clickable, focusable, gone, #F4FFFDF8, radius 20, elevation 10,
+        // stroke #B0087E70 1dp, constrainedHeight; centred (all four parent edges).
         let questionCard = card(R.id.oneOnOneQuestionCard, background: argbInt(0xF4FFFDF8), radiusDp: 20,
                                 elevationDp: 10, strokeColor: argbInt(0xB0087E70), strokeWidthDp: 1)
         questionCard.isClickable = true
         questionCard.isFocusable = true
         questionCard.visibility = AView.GONE
-        let questionContent = column(horizontalPaddingDp: 10, verticalPaddingDp: 10)
-        let title = text(R.id.oneOnOneQuestionTitle, gravity: AGravity.CENTER, color: argbInt(0xFF7042B8),
+        // The question and answers scroll when the card has no more room; Continue and Exit game stay below them,
+        // never cut off (2026-12-03). <LinearLayout match x wrap vertical>
+        let cardColumn = ALinearLayout()
+        cardColumn.orientation = ALinearLayout.VERTICAL
+        // <ScrollView oneOnOneQuestionScroll match x 0dp weight 1 fillViewport false overScrollMode never>
+        let questionScroll = questionScrollView()
+        // <LinearLayout match x wrap vertical paddingStart/Top/End 10dp>
+        let questionContent = ALinearLayout()
+        questionContent.orientation = ALinearLayout.VERTICAL
+        questionContent.setPaddingRelative(px(10), px(10), px(10), 0)
+        // @color/triple_shot_blue (Android aada212, review 2026-12-09 item 1.1; was #7042B8).
+        let title = text(R.id.oneOnOneQuestionTitle, gravity: AGravity.CENTER, color: R.color.triple_shot_blue,
                          sizeSp: 10.5, bold: true)
         questionContent.addView(title, linear(MATCH, WRAP))
         let prompt = text(R.id.oneOnOneQuestionPrompt, gravity: AGravity.CENTER, color: argbInt(0xFF142129),
                           sizeSp: 15, bold: true)
-        prompt.maxLines = 3
         prompt.textDirection = AView.TEXT_DIRECTION_LOCALE
         questionContent.addView(prompt, linear(MATCH, WRAP, topDp: 3))
         questionContent.addView(
@@ -1957,9 +2190,11 @@ enum TripleShotOneOnOneLayouts {
         let feedback = text(R.id.oneOnOneQuestionFeedback, gravity: AGravity.CENTER, color: argbInt(0xFF46545B),
                             sizeSp: 9.5, bold: true)
         questionContent.addView(feedback, linear(MATCH, WRAP, topDp: 3))
+        // <LinearLayout match x wrap horizontal gravity center paddingStart/End/Bottom 10dp>
         let actions = ALinearLayout()
         actions.setGravity(AGravity.CENTER)
         actions.orientation = ALinearLayout.HORIZONTAL
+        actions.setPaddingRelative(px(10), 0, px(10), px(10))
         let continueButton = AButton()
         continueButton.viewId = R.id.oneOnOneQuestionContinue
         continueButton.setText(res: R.string.minik_swish_one_on_one_question_continue)
@@ -1972,7 +2207,7 @@ enum TripleShotOneOnOneLayouts {
         continueButton.cornerRadius = px(13)
         actions.addView(continueButton, linear(px(210), px(38), topDp: 4))
         // TripleShotButton, style Widget.MaterialComponents.Button.TextButton: wrap x 48dp, marginStart 5dp,
-        // marginTop 10dp, minHeight/minWidth 0 (default insets), backgroundTint #E91E63.
+        // marginTop 16dp, minHeight/minWidth 0 (default insets), backgroundTint #E91E63.
         let exitButton = TripleShotButton(style: AButton.Style.TEXT)
         exitButton.viewId = R.id.oneOnOneQuestionExit
         minSize(exitButton, widthDp: 0, heightDp: 0)
@@ -1981,12 +2216,18 @@ enum TripleShotOneOnOneLayouts {
         exitButton.setTextColor(argbInt(0xFFFFFFFF))
         exitButton.applyXmlTextSize(17)
         exitButton.setBackgroundTintList(AColorStateList.valueOf(argbInt(0xFFE91E63)))
-        let exitParams = linear(WRAP, px(48), topDp: 10)
+        let exitParams = linear(WRAP, px(48), topDp: 16)
         exitParams.marginStart = px(5)
         actions.addView(exitButton, exitParams)
-        questionContent.addView(actions, linear(MATCH, WRAP))
-        questionCard.addView(questionContent, AFrameLayout.LayoutParams(MATCH, WRAP))
-        root.addView(questionCard, constrained(px(560), WRAP, top: true, bottom: true, start: true, end: true))
+        questionScroll.addView(questionContent, AFrameLayout.LayoutParams(MATCH, WRAP))
+        cardColumn.addView(questionScroll, linear(MATCH, 0, weight: 1))
+        cardColumn.addView(actions, linear(MATCH, WRAP))
+        questionCard.addView(cardColumn, AFrameLayout.LayoutParams(MATCH, WRAP))
+        let questionParams = constrained(px(560), WRAP, top: true, bottom: true, start: true, end: true)
+        questionParams.topMargin = px(6)
+        questionParams.bottomMargin = px(6)
+        questionParams.constrainedHeight = true
+        root.addView(questionCard, questionParams)
 
         // Kept as compatibility ids; gameplay is gesture driven: a 1dp x 1dp invisible card at bottom-start with
         // four 1dp gone MaterialButtons.
@@ -2020,10 +2261,13 @@ enum TripleShotOneOnOneLayouts {
         resultContent.addView(resultScore, linear(MATCH, WRAP, topDp: 4))
         let buttons = ALinearLayout()
         buttons.orientation = ALinearLayout.HORIZONTAL
-        let home = AButton(style: AButton.Style.OUTLINED)
+        // Filled pink like the portrait Home button; the game-over code tints it pink with white text.
+        let home = AButton()
         home.viewId = R.id.oneOnOneHomeButton
         home.setText(res: R.string.minik_swish_one_on_one_home)
         home.setAllCaps(false)
+        home.setTextColor(argbInt(0xFFFFFFFF))
+        home.setBackgroundTintList(AColorStateList.valueOf(argbInt(0xFFE91E63)))
         home.cornerRadius = px(14)
         let homeParams = linear(0, px(42), weight: 1)
         homeParams.marginEnd = px(5)

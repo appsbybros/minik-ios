@@ -475,6 +475,13 @@ struct MultipleChoiceView: View {
                 speechPlayer.enqueuePracticeEncouragement(cleanRun: feedbackBonusRun, interfaceLocale: interfaceLocaleID)
             }
         }
+        // Learning Progress (Android WriteScreen.learningChoice): every tap; the first one is the first try.
+        if mathActivityFamily == nil {
+            LearningRecorder.record(LearningGameReports.choiceAnswer(
+                presentation: presentation, challenge: challenge, chosen: selectedChoice,
+                right: result == .correct, firstTry: attemptIndex == 0
+            ))
+        }
         attemptIndex += 1
         // Android WriteScreen counts each tap, right or wrong, for the page's word.
         let languageWord: LanguageAutoPoolItem? = mathActivityFamily == nil

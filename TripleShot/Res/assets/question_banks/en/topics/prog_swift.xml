@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_swift_001" level="1">
+    <prompt lang="en">Which keyword declares a constant in Swift?</prompt>
+    <answer correct="true">let</answer>
+    <answer correct="false">var</answer>
+    <answer correct="false">const</answer>
+    <answer correct="false">final</answer>
+    <explanation lang="en">let declares a constant that can't change once it has a value. var declares a variable.</explanation>
+  </question>
+  <question id="prog_swift_002" level="1">
+    <prompt lang="en">let x = 5 is followed by x = 6. What happens?</prompt>
+    <answer correct="false">x becomes 6</answer>
+    <answer correct="false">x silently stays 5</answer>
+    <answer correct="false">A crash at runtime</answer>
+    <answer correct="true">A compile error</answer>
+    <explanation lang="en">A let constant can't be assigned again, so the compiler rejects x = 6. Values that change need var.</explanation>
+  </question>
+  <question id="prog_swift_003" level="1">
+    <prompt lang="en">Which line prints Hi to the console in Swift?</prompt>
+    <answer correct="false">console.log("Hi")</answer>
+    <answer correct="false">echo("Hi")</answer>
+    <answer correct="false">System.out.println("Hi")</answer>
+    <answer correct="true">print("Hi")</answer>
+    <explanation lang="en">print writes its arguments to standard output and adds a line break by default.</explanation>
+  </question>
+  <question id="prog_swift_004" level="1">
+    <prompt lang="en">What type does Swift infer for let n = 42?</prompt>
+    <answer correct="false">Double</answer>
+    <answer correct="false">Int32</answer>
+    <answer correct="false">Number</answer>
+    <answer correct="true">Int</answer>
+    <explanation lang="en">A whole-number literal with no type annotation is inferred as Int.</explanation>
+  </question>
+  <question id="prog_swift_005" level="1">
+    <prompt lang="en">What type does Swift infer for let price = 9.99?</prompt>
+    <answer correct="false">Float</answer>
+    <answer correct="false">Decimal</answer>
+    <answer correct="true">Double</answer>
+    <answer correct="false">CGFloat</answer>
+    <explanation lang="en">Floating-point literals default to Double, which has 64 bits and more precision than Float.</explanation>
+  </question>
+  <question id="prog_swift_006" level="1">
+    <prompt lang="en">Which line declares a String constant with an explicit type annotation?</prompt>
+    <answer correct="false">let name = String "Ann"</answer>
+    <answer correct="false">String name = "Ann"</answer>
+    <answer correct="true">let name: String = "Ann"</answer>
+    <answer correct="false">let name as String = "Ann"</answer>
+    <explanation lang="en">A type annotation comes after the name and a colon, as in let name: String.</explanation>
+  </question>
+  <question id="prog_swift_007" level="1">
+    <prompt lang="en">let age = 30. Which string literal includes the value of age?</prompt>
+    <answer correct="false">"Age: {age}"</answer>
+    <answer correct="false">"Age: $age"</answer>
+    <answer correct="true">"Age: \(age)"</answer>
+    <answer correct="false">"Age: #{age}"</answer>
+    <explanation lang="en">String interpolation inserts a value with a backslash and parentheses, so \(age) becomes 30.</explanation>
+  </question>
+  <question id="prog_swift_008" level="1">
+    <prompt lang="en">How is a single-line comment written in Swift?</prompt>
+    <answer correct="true">// comment</answer>
+    <answer correct="false"># comment</answer>
+    <answer correct="false">-- comment</answer>
+    <answer correct="false">' comment</answer>
+    <explanation lang="en">Everything after // up to the end of the line is ignored. /* and */ mark a comment over several lines.</explanation>
+  </question>
+  <question id="prog_swift_009" level="1">
+    <prompt lang="en">Which values does the range 1...3 contain?</prompt>
+    <answer correct="false">1 and 2</answer>
+    <answer correct="true">1, 2 and 3</answer>
+    <answer correct="false">2 and 3</answer>
+    <answer correct="false">0, 1, 2 and 3</answer>
+    <explanation lang="en">The closed range operator ... includes both of its ends.</explanation>
+  </question>
+  <question id="prog_swift_010" level="1">
+    <prompt lang="en">Which values does the range 0..&lt;3 contain?</prompt>
+    <answer correct="false">0, 1, 2 and 3</answer>
+    <answer correct="true">0, 1 and 2</answer>
+    <answer correct="false">1, 2 and 3</answer>
+    <answer correct="false">1 and 2</answer>
+    <explanation lang="en">The half-open range operator ..&lt; includes its lower end but not its upper end.</explanation>
+  </question>
+  <question id="prog_swift_011" level="1">
+    <prompt lang="en">What does print(7 / 2) print?</prompt>
+    <answer correct="true">3</answer>
+    <answer correct="false">3.5</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">3.0</answer>
+    <explanation lang="en">Both numbers are Int, so this is integer division and the fractional part is dropped.</explanation>
+  </question>
+  <question id="prog_swift_012" level="1">
+    <prompt lang="en">Which keyword starts a function declaration in Swift?</prompt>
+    <answer correct="true">func</answer>
+    <answer correct="false">function</answer>
+    <answer correct="false">def</answer>
+    <answer correct="false">fn</answer>
+    <explanation lang="en">Functions are declared with func, for example func greet() { print("Hi") }.</explanation>
+  </question>
+  <question id="prog_swift_013" level="1">
+    <prompt lang="en">How is the return type of a function written?</prompt>
+    <answer correct="false">func f(): Int</answer>
+    <answer correct="true">func f() -&gt; Int</answer>
+    <answer correct="false">func f() returns Int</answer>
+    <answer correct="false">Int func f()</answer>
+    <explanation lang="en">The return type follows the arrow -&gt;. A function with no arrow returns Void.</explanation>
+  </question>
+  <question id="prog_swift_014" level="1">
+    <prompt lang="en">Which literal creates an array of three Int values?</prompt>
+    <answer correct="true">[1, 2, 3]</answer>
+    <answer correct="false">(1, 2, 3)</answer>
+    <answer correct="false">{1, 2, 3}</answer>
+    <answer correct="false">&lt;1, 2, 3&gt;</answer>
+    <explanation lang="en">Array literals use square brackets, and Swift infers the type [Int]. Parentheses make a tuple.</explanation>
+  </question>
+  <question id="prog_swift_015" level="1">
+    <prompt lang="en">let nums = [4, 8, 15]. What is nums[0]?</prompt>
+    <answer correct="true">4</answer>
+    <answer correct="false">8</answer>
+    <answer correct="false">15</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="en">Array indexes start at 0, so nums[0] is the first element and nums[2] is the last.</explanation>
+  </question>
+  <question id="prog_swift_016" level="1">
+    <prompt lang="en">Which property gives the number of elements in an array?</prompt>
+    <answer correct="false">length</answer>
+    <answer correct="false">size</answer>
+    <answer correct="true">count</answer>
+    <answer correct="false">total</answer>
+    <explanation lang="en">Swift collections such as Array, Set and Dictionary report their number of elements in count.</explanation>
+  </question>
+  <question id="prog_swift_017" level="1">
+    <prompt lang="en">var list = [1, 2]. Which call adds 3 at the end?</prompt>
+    <answer correct="false">list.push(3)</answer>
+    <answer correct="false">list.add(3)</answer>
+    <answer correct="false">list.insert(3)</answer>
+    <answer correct="true">list.append(3)</answer>
+    <explanation lang="en">append(_:) adds an element at the end. The array must be a var, because a let array can't change.</explanation>
+  </question>
+  <question id="prog_swift_018" level="1">
+    <prompt lang="en">Which literal creates a dictionary with String keys and Int values?</prompt>
+    <answer correct="true">["a": 1, "b": 2]</answer>
+    <answer correct="false">{"a": 1, "b": 2}</answer>
+    <answer correct="false">["a" =&gt; 1, "b" =&gt; 2]</answer>
+    <answer correct="false">("a": 1, "b": 2)</answer>
+    <explanation lang="en">Dictionary literals also use square brackets, with key: value pairs. The type is [String: Int].</explanation>
+  </question>
+  <question id="prog_swift_019" level="1">
+    <prompt lang="en">In var nickname: String?, what does the ? after String mean?</prompt>
+    <answer correct="true">It can hold a String or nil</answer>
+    <answer correct="false">The string can never change</answer>
+    <answer correct="false">It is always an empty string</answer>
+    <answer correct="false">It holds a list of strings</answer>
+    <explanation lang="en">String? is an optional: it holds either a String value or nil, which means no value.</explanation>
+  </question>
+  <question id="prog_swift_020" level="1">
+    <prompt lang="en">Which value means an optional holds no value?</prompt>
+    <answer correct="false">null</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="true">nil</answer>
+    <answer correct="false">None</answer>
+    <explanation lang="en">Swift uses nil for an empty optional. A non-optional type, such as a plain Int, can never be nil.</explanation>
+  </question>
+  <question id="prog_swift_021" level="1">
+    <prompt lang="en">Which if statement is valid Swift?</prompt>
+    <answer correct="true">if x &gt; 0 { print("yes") }</answer>
+    <answer correct="false">if x &gt; 0 print("yes")</answer>
+    <answer correct="false">if (x &gt; 0) print("yes");</answer>
+    <answer correct="false">if x &gt; 0 then print("yes")</answer>
+    <explanation lang="en">Parentheses around the condition are optional in Swift, but braces around the body are required.</explanation>
+  </question>
+  <question id="prog_swift_022" level="1">
+    <prompt lang="en">Which Swift type holds only true or false?</prompt>
+    <answer correct="true">Bool</answer>
+    <answer correct="false">bool</answer>
+    <answer correct="false">Boolean</answer>
+    <answer correct="false">Bit</answer>
+    <explanation lang="en">Swift's logical type is Bool, and its only values are true and false. Type names like Bool and Int start with a capital.</explanation>
+  </question>
+  <question id="prog_swift_023" level="1">
+    <prompt lang="en">Which company created the Swift programming language?</prompt>
+    <answer correct="false">Google</answer>
+    <answer correct="false">Microsoft</answer>
+    <answer correct="true">Apple</answer>
+    <answer correct="false">Meta</answer>
+    <explanation lang="en">Apple introduced Swift in 2014. It is open source and also runs on Linux and Windows.</explanation>
+  </question>
+  <question id="prog_swift_024" level="1">
+    <prompt lang="en">Which Apple app is the main tool for writing and building iOS apps?</prompt>
+    <answer correct="false">Android Studio</answer>
+    <answer correct="true">Xcode</answer>
+    <answer correct="false">Visual Studio</answer>
+    <answer correct="false">Eclipse</answer>
+    <explanation lang="en">Xcode bundles the code editor, the compiler, the Simulator and the debugger for Apple platforms.</explanation>
+  </question>
+  <question id="prog_swift_025" level="1">
+    <prompt lang="en">Which loop prints the numbers 1 to 5?</prompt>
+    <answer correct="false">for i in 1..&lt;5 { print(i) }</answer>
+    <answer correct="false">for (i = 1; i &lt;= 5; i++) { print(i) }</answer>
+    <answer correct="true">for i in 1...5 { print(i) }</answer>
+    <answer correct="false">for i in range(1, 5) { print(i) }</answer>
+    <explanation lang="en">for-in walks over the closed range 1...5. Swift has no C-style for loop, and 1..&lt;5 stops at 4.</explanation>
+  </question>
+  <question id="prog_swift_026" level="1">
+    <prompt lang="en">How are the strings "Hello, " and "Swift" joined into one string?</prompt>
+    <answer correct="true">"Hello, " + "Swift"</answer>
+    <answer correct="false">"Hello, " . "Swift"</answer>
+    <answer correct="false">"Hello, " &amp; "Swift"</answer>
+    <answer correct="false">concat("Hello, ", "Swift")</answer>
+    <explanation lang="en">The + operator joins two String values into a new string, and += appends to a var string.</explanation>
+  </question>
+  <question id="prog_swift_027" level="1">
+    <prompt lang="en">Which keyword defines a structure, a value type with properties and methods?</prompt>
+    <answer correct="false">class</answer>
+    <answer correct="true">struct</answer>
+    <answer correct="false">record</answer>
+    <answer correct="false">object</answer>
+    <explanation lang="en">struct defines a value type. Assigning a struct to another variable makes an independent copy.</explanation>
+  </question>
+  <question id="prog_swift_028" level="1">
+    <prompt lang="en">Which declaration is a valid Swift enum?</prompt>
+    <answer correct="false">enum Dir = { north, south }</answer>
+    <answer correct="false">enum Dir [north, south]</answer>
+    <answer correct="false">enum Dir: north, south</answer>
+    <answer correct="true">enum Dir { case north, south }</answer>
+    <explanation lang="en">Enum cases are listed after the case keyword inside braces, and are used as Dir.north or just .north.</explanation>
+  </question>
+  <question id="prog_swift_029" level="1">
+    <prompt lang="en">Which file extension do Swift source files use?</prompt>
+    <answer correct="false">.sw</answer>
+    <answer correct="false">.swf</answer>
+    <answer correct="true">.swift</answer>
+    <answer correct="false">.sft</answer>
+    <explanation lang="en">Swift code is saved in .swift files, which Xcode or the swift command-line tools compile.</explanation>
+  </question>
+  <question id="prog_swift_030" level="1">
+    <prompt lang="en">Which operator is logical AND in Swift?</prompt>
+    <answer correct="false">and</answer>
+    <answer correct="false">&amp;</answer>
+    <answer correct="true">&amp;&amp;</answer>
+    <answer correct="false">||</answer>
+    <explanation lang="en">&amp;&amp; is true only when both sides are true. || is logical OR, and &amp; is a bitwise AND on integers.</explanation>
+  </question>
+  <question id="prog_swift_031" level="1">
+    <prompt lang="en">What does print(10 % 3) print?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">3.33</answer>
+    <explanation lang="en">% gives the remainder: 3 goes into 10 three times, with 1 left over.</explanation>
+  </question>
+  <question id="prog_swift_032" level="1">
+    <prompt lang="en">Does every Swift statement have to end with a semicolon?</prompt>
+    <answer correct="false">Yes, always</answer>
+    <answer correct="false">Only inside functions</answer>
+    <answer correct="true">No, only to split statements on one line</answer>
+    <answer correct="false">Only inside classes</answer>
+    <explanation lang="en">A line break ends a statement. A semicolon is needed only between two statements on the same line.</explanation>
+  </question>
+  <question id="prog_swift_033" level="1">
+    <prompt lang="en">Which delimiter opens and closes a multi-line string literal?</prompt>
+    <answer correct="false">'''</answer>
+    <answer correct="false">`</answer>
+    <answer correct="false">```</answer>
+    <answer correct="true">"""</answer>
+    <explanation lang="en">Three double quotes open and close a multi-line string. The text starts on the line after the opening quotes.</explanation>
+  </question>
+  <question id="prog_swift_034" level="1">
+    <prompt lang="en">let a = 5, b = 8. What is the value of a &gt; b ? a : b?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">13</answer>
+    <answer correct="true">8</answer>
+    <answer correct="false">true</answer>
+    <explanation lang="en">The ternary operator gives the value after ? when the condition is true, and the value after : otherwise.</explanation>
+  </question>
+  <question id="prog_swift_035" level="1">
+    <prompt lang="en">var score = 10, then score += 5. What is score now?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="true">15</answer>
+    <answer correct="false">105</answer>
+    <answer correct="false">10</answer>
+    <explanation lang="en">+= adds the right side to the variable and stores the result back in it.</explanation>
+  </question>
+  <question id="prog_swift_036" level="1">
+    <prompt lang="en">let point = (3, 7). How is the second value read?</prompt>
+    <answer correct="false">point[1]</answer>
+    <answer correct="true">point.1</answer>
+    <answer correct="false">point.second</answer>
+    <answer correct="false">point(1)</answer>
+    <explanation lang="en">Tuple elements are read by position after a dot: point.0 is 3 and point.1 is 7.</explanation>
+  </question>
+  <question id="prog_swift_037" level="1">
+    <prompt lang="en">Which property checks whether a string or an array has no elements?</prompt>
+    <answer correct="false">isNil</answer>
+    <answer correct="false">empty</answer>
+    <answer correct="true">isEmpty</answer>
+    <answer correct="false">isBlank</answer>
+    <explanation lang="en">isEmpty is true when count is 0. It is the usual check for strings and collections.</explanation>
+  </question>
+  <question id="prog_swift_038" level="1">
+    <prompt lang="en">What is SwiftUI?</prompt>
+    <answer correct="true">Apple's declarative UI framework</answer>
+    <answer correct="false">A database for iOS apps</answer>
+    <answer correct="false">Swift's package manager</answer>
+    <answer correct="false">A web server written in Swift</answer>
+    <explanation lang="en">In SwiftUI the code describes what the screen shows for the current state, and the framework updates it.</explanation>
+  </question>
+  <question id="prog_swift_039" level="1">
+    <prompt lang="en">Which SwiftUI view displays read-only text?</prompt>
+    <answer correct="false">Print("Hi")</answer>
+    <answer correct="false">UILabel(text: "Hi")</answer>
+    <answer correct="true">Text("Hi")</answer>
+    <answer correct="false">Caption("Hi")</answer>
+    <explanation lang="en">Text shows a string and can be styled with modifiers such as .font(.title) and .bold().</explanation>
+  </question>
+  <question id="prog_swift_040" level="1">
+    <prompt lang="en">Which SwiftUI container stacks its views vertically?</prompt>
+    <answer correct="false">HStack</answer>
+    <answer correct="false">ZStack</answer>
+    <answer correct="false">Column</answer>
+    <answer correct="true">VStack</answer>
+    <explanation lang="en">VStack places views one above another, HStack places them side by side, and ZStack layers them.</explanation>
+  </question>
+  <question id="prog_swift_041" level="2">
+    <prompt lang="en">var n = 1, then n++. What happens?</prompt>
+    <answer correct="true">A compile error</answer>
+    <answer correct="false">n becomes 2</answer>
+    <answer correct="false">n stays 1</answer>
+    <answer correct="false">A crash at runtime</answer>
+    <explanation lang="en">The ++ and -- operators were removed in Swift 3. Write n += 1 instead.</explanation>
+  </question>
+  <question id="prog_swift_042" level="2">
+    <prompt lang="en">let a = 2 and let b = 1.5. What happens with let c = a + b?</prompt>
+    <answer correct="false">c is 3.5</answer>
+    <answer correct="true">A compile error: Int plus Double</answer>
+    <answer correct="false">c is 3</answer>
+    <answer correct="false">c is 3.5 as a Float</answer>
+    <explanation lang="en">Swift never converts number types implicitly. Write Double(a) + b to get 3.5.</explanation>
+  </question>
+  <question id="prog_swift_043" level="2">
+    <prompt lang="en">What is the value of let r = 3.0 / 2?</prompt>
+    <answer correct="true">1.5</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">The literal 2 has no fixed type yet, so Swift makes it a Double to match 3.0, and the result is 1.5.</explanation>
+  </question>
+  <question id="prog_swift_044" level="2">
+    <prompt lang="en">What is the type of Int("42")?</prompt>
+    <answer correct="false">Int</answer>
+    <answer correct="false">String</answer>
+    <answer correct="false">Double</answer>
+    <answer correct="true">Int?</answer>
+    <explanation lang="en">Converting a string can fail, as Int("abc") does, so this initializer returns an optional Int.</explanation>
+  </question>
+  <question id="prog_swift_045" level="2">
+    <prompt lang="en">let name: String? = nil. What is name ?? "Guest"?</prompt>
+    <answer correct="false">nil</answer>
+    <answer correct="false">An empty string</answer>
+    <answer correct="false">A crash at runtime</answer>
+    <answer correct="true">"Guest"</answer>
+    <explanation lang="en">The nil-coalescing operator ?? returns the optional's value if there is one, otherwise the default on its right.</explanation>
+  </question>
+  <question id="prog_swift_046" level="2">
+    <prompt lang="en">let n: Int? = nil. What happens when n! is evaluated?</prompt>
+    <answer correct="false">It gives 0</answer>
+    <answer correct="false">It gives nil</answer>
+    <answer correct="true">A crash at runtime</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">! force-unwraps the optional. If the value is nil, the program stops with a fatal error.</explanation>
+  </question>
+  <question id="prog_swift_047" level="2">
+    <prompt lang="en">Since Swift 5.7, which line unwraps the optional name into a constant of the same name?</prompt>
+    <answer correct="false">if name? { }</answer>
+    <answer correct="true">if let name { }</answer>
+    <answer correct="false">if name != nil let { }</answer>
+    <answer correct="false">if unwrap name { }</answer>
+    <explanation lang="en">if let name is short for if let name = name. Inside the braces, name is a plain String.</explanation>
+  </question>
+  <question id="prog_swift_048" level="2">
+    <prompt lang="en">What must the else block of a guard statement do?</prompt>
+    <answer correct="false">Print an error</answer>
+    <answer correct="true">Leave the scope, e.g. with return or throw</answer>
+    <answer correct="false">Assign a default value</answer>
+    <answer correct="false">Nothing; it may be empty</answer>
+    <explanation lang="en">guard is for early exit. Its else branch must leave the current scope, e.g. with return, break, continue or throw.</explanation>
+  </question>
+  <question id="prog_swift_049" level="2">
+    <prompt lang="en">user has type User?, and User has name: String. What type is user?.name?</prompt>
+    <answer correct="false">String</answer>
+    <answer correct="false">String!</answer>
+    <answer correct="true">String?</answer>
+    <answer correct="false">User?</answer>
+    <explanation lang="en">Optional chaining makes the whole result optional: it is nil when user is nil, and the name otherwise.</explanation>
+  </question>
+  <question id="prog_swift_050" level="2">
+    <prompt lang="en">A switch on an Int has only case 1 and case 2. What else does it need to compile?</prompt>
+    <answer correct="true">A default case</answer>
+    <answer correct="false">A break in every case</answer>
+    <answer correct="false">Parentheses around the value</answer>
+    <answer correct="false">Nothing more</answer>
+    <explanation lang="en">A switch must be exhaustive. An Int has too many values to list, so a default case is required.</explanation>
+  </question>
+  <question id="prog_swift_051" level="2">
+    <prompt lang="en">In a Swift switch, what happens after the body of the matching case finishes?</prompt>
+    <answer correct="true">The switch ends</answer>
+    <answer correct="false">The next case runs too</answer>
+    <answer correct="false">The default case runs</answer>
+    <answer correct="false">The switch starts over</answer>
+    <explanation lang="en">Swift cases don't fall through, so no break is needed. To continue on purpose, write fallthrough.</explanation>
+  </question>
+  <question id="prog_swift_052" level="2">
+    <prompt lang="en">Which case matches any score from 90 to 100 in switch score?</prompt>
+    <answer correct="false">case 90..100:</answer>
+    <answer correct="false">case 90 to 100:</answer>
+    <answer correct="true">case 90...100:</answer>
+    <answer correct="false">case [90, 100]:</answer>
+    <explanation lang="en">A case can match a range: case 90...100 matches every value from 90 through 100.</explanation>
+  </question>
+  <question id="prog_swift_053" level="2">
+    <prompt lang="en">How does one case match both "a" and "e" in a switch on a String?</prompt>
+    <answer correct="false">case "a" || "e":</answer>
+    <answer correct="false">case "a" or "e":</answer>
+    <answer correct="false">case "a" | "e":</answer>
+    <answer correct="true">case "a", "e":</answer>
+    <explanation lang="en">A case can list several patterns separated by commas, and it matches if any one of them matches.</explanation>
+  </question>
+  <question id="prog_swift_054" level="2">
+    <prompt lang="en">Which loop gives both the index and the value of each element in arr?</prompt>
+    <answer correct="false">for i, v in arr { }</answer>
+    <answer correct="false">for (i, v) in arr.withIndex() { }</answer>
+    <answer correct="true">for (i, v) in arr.enumerated() { }</answer>
+    <answer correct="false">for v in arr with i { }</answer>
+    <explanation lang="en">enumerated() yields (offset, element) pairs, which the tuple pattern (i, v) takes apart.</explanation>
+  </question>
+  <question id="prog_swift_055" level="2">
+    <prompt lang="en">let ages = ["Tom": 30]. What is the type of ages["Tom"]?</prompt>
+    <answer correct="false">Int</answer>
+    <answer correct="false">String</answer>
+    <answer correct="false">[Int]</answer>
+    <answer correct="true">Int?</answer>
+    <explanation lang="en">The key may be missing, so a dictionary subscript returns an optional. Here the value is Optional(30).</explanation>
+  </question>
+  <question id="prog_swift_056" level="2">
+    <prompt lang="en">var stock = ["pens": 4]. Which line removes the pens key?</prompt>
+    <answer correct="true">stock["pens"] = nil</answer>
+    <answer correct="false">stock["pens"] = 0</answer>
+    <answer correct="false">stock.delete("pens")</answer>
+    <answer correct="false">stock -= "pens"</answer>
+    <explanation lang="en">Assigning nil through the subscript removes the key. removeValue(forKey:) does the same and returns the old value.</explanation>
+  </question>
+  <question id="prog_swift_057" level="2">
+    <prompt lang="en">What is Set([1, 2, 2, 3, 3]).count?</prompt>
+    <answer correct="true">3</answer>
+    <answer correct="false">5</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">4</answer>
+    <explanation lang="en">A Set keeps each value only once, so the duplicates are dropped and 1, 2 and 3 remain.</explanation>
+  </question>
+  <question id="prog_swift_058" level="2">
+    <prompt lang="en">func greet(person name: String) is declared. How is it called?</prompt>
+    <answer correct="false">greet(name: "Ann")</answer>
+    <answer correct="true">greet(person: "Ann")</answer>
+    <answer correct="false">greet("Ann")</answer>
+    <answer correct="false">greet(person name: "Ann")</answer>
+    <explanation lang="en">person is the argument label that callers use, and name is the parameter name used inside the function.</explanation>
+  </question>
+  <question id="prog_swift_059" level="2">
+    <prompt lang="en">Which declaration lets callers write add(2, 3) without labels?</prompt>
+    <answer correct="false">func add(a: Int, b: Int)</answer>
+    <answer correct="false">func add(#a: Int, #b: Int)</answer>
+    <answer correct="true">func add(_ a: Int, _ b: Int)</answer>
+    <answer correct="false">func add(a _: Int, b _: Int)</answer>
+    <explanation lang="en">An underscore in place of the argument label removes the label, so callers pass the values by position.</explanation>
+  </question>
+  <question id="prog_swift_060" level="2">
+    <prompt lang="en">func ring(times: Int = 1) is declared. What does ring() do?</prompt>
+    <answer correct="false">A compile error: times is missing</answer>
+    <answer correct="true">It calls ring with times = 1</answer>
+    <answer correct="false">It calls ring with times = 0</answer>
+    <answer correct="false">It calls ring with times = nil</answer>
+    <explanation lang="en">A parameter with a default value can be left out of the call, and then the default is used.</explanation>
+  </question>
+  <question id="prog_swift_061" level="2">
+    <prompt lang="en">struct Point { var x: Int; var y: Int } has no init. How is a Point created?</prompt>
+    <answer correct="false">Point(1, 2)</answer>
+    <answer correct="true">Point(x: 1, y: 2)</answer>
+    <answer correct="false">new Point(x: 1, y: 2)</answer>
+    <answer correct="false">Point.init[1, 2]</answer>
+    <explanation lang="en">Structs get a memberwise initializer automatically, with one labeled argument per stored property.</explanation>
+  </question>
+  <question id="prog_swift_062" level="2">
+    <prompt lang="en">Point is a struct. var a = Point(x: 1, y: 1); var b = a; b.x = 9. What is a.x?</prompt>
+    <answer correct="false">9</answer>
+    <answer correct="false">0</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">nil</answer>
+    <explanation lang="en">Structs are value types. b = a copies the value, so changing b leaves a unchanged.</explanation>
+  </question>
+  <question id="prog_swift_063" level="2">
+    <prompt lang="en">Dog is a class with var name. let a = Dog(name: "Rex"); let b = a; b.name = "Max". a.name?</prompt>
+    <answer correct="false">"Rex"</answer>
+    <answer correct="false">nil</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">"Max"</answer>
+    <explanation lang="en">Classes are reference types. a and b refer to the same object, so the change shows through both.</explanation>
+  </question>
+  <question id="prog_swift_064" level="2">
+    <prompt lang="en">What is [1, 2, 3].map { $0 * 2 }?</prompt>
+    <answer correct="false">[1, 2, 3, 2]</answer>
+    <answer correct="false">12</answer>
+    <answer correct="true">[2, 4, 6]</answer>
+    <answer correct="false">[1, 4, 9]</answer>
+    <explanation lang="en">map runs the closure on every element and returns a new array of the results. $0 is the element.</explanation>
+  </question>
+  <question id="prog_swift_065" level="2">
+    <prompt lang="en">What is [1, 2, 3, 4].filter { $0 % 2 == 0 }?</prompt>
+    <answer correct="false">[1, 3]</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">[false, true, false, true]</answer>
+    <answer correct="true">[2, 4]</answer>
+    <explanation lang="en">filter keeps only the elements for which the closure returns true, here the even numbers.</explanation>
+  </question>
+  <question id="prog_swift_066" level="2">
+    <prompt lang="en">What is [1, 2, 3].reduce(0, +)?</prompt>
+    <answer correct="true">6</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">[1, 3, 6]</answer>
+    <answer correct="false">123</answer>
+    <explanation lang="en">reduce starts from 0 and combines each element into the running total with +: 0 + 1 + 2 + 3.</explanation>
+  </question>
+  <question id="prog_swift_067" level="2">
+    <prompt lang="en">var nums = [3, 1, 2]. What is the difference between nums.sort() and nums.sorted()?</prompt>
+    <answer correct="false">sort() returns a copy; sorted() edits nums</answer>
+    <answer correct="false">No difference</answer>
+    <answer correct="true">sort() edits nums; sorted() returns a copy</answer>
+    <answer correct="false">sorted() sorts from high to low</answer>
+    <explanation lang="en">sort() sorts the array in place, so it needs a var. sorted() leaves the array as is and returns a new one.</explanation>
+  </question>
+  <question id="prog_swift_068" level="2">
+    <prompt lang="en">What type does Swift infer for let letter = "A"?</prompt>
+    <answer correct="false">Character</answer>
+    <answer correct="true">String</answer>
+    <answer correct="false">Char</answer>
+    <answer correct="false">Unicode.Scalar</answer>
+    <explanation lang="en">A double-quoted literal is a String unless annotated. let letter: Character = "A" makes a Character.</explanation>
+  </question>
+  <question id="prog_swift_069" level="2">
+    <prompt lang="en">let items = [1, 2], then items.append(3). What happens?</prompt>
+    <answer correct="false">items becomes [1, 2, 3]</answer>
+    <answer correct="false">A crash at runtime</answer>
+    <answer correct="true">A compile error</answer>
+    <answer correct="false">A new array is returned</answer>
+    <explanation lang="en">An array declared with let is immutable: neither its elements nor its length can change.</explanation>
+  </question>
+  <question id="prog_swift_070" level="2">
+    <prompt lang="en">What is @State used for in a SwiftUI view?</prompt>
+    <answer correct="false">Saving data to disk</answer>
+    <answer correct="true">Local data whose changes redraw the view</answer>
+    <answer correct="false">Reading data from a server</answer>
+    <answer correct="false">Turning the view into a class</answer>
+    <explanation lang="en">SwiftUI keeps @State storage outside the view struct. When the value changes, the body is computed again.</explanation>
+  </question>
+  <question id="prog_swift_071" level="2">
+    <prompt lang="en">Which line creates a SwiftUI button that adds 1 to count when tapped?</prompt>
+    <answer correct="false">Button("Add", onTap: count += 1)</answer>
+    <answer correct="true">Button("Add") { count += 1 }</answer>
+    <answer correct="false">Button("Add").click { count += 1 }</answer>
+    <answer correct="false">Button { "Add" } action: count += 1</answer>
+    <explanation lang="en">Button takes a title and an action closure, which is usually written as a trailing closure.</explanation>
+  </question>
+  <question id="prog_swift_072" level="2">
+    <prompt lang="en">struct Box { var w = 2, h = 3; var area: Int { w * h } }. What kind of property is area?</prompt>
+    <answer correct="false">A stored property</answer>
+    <answer correct="false">A lazy property</answer>
+    <answer correct="false">A static property</answer>
+    <answer correct="true">A computed property</answer>
+    <explanation lang="en">area has no storage of its own; its getter computes w * h on every read. Computed properties must be var.</explanation>
+  </question>
+  <question id="prog_swift_073" level="2">
+    <prompt lang="en">func load() throws -&gt; String. Which call is valid inside a do block?</prompt>
+    <answer correct="false">let s = load()</answer>
+    <answer correct="false">let s = load()!</answer>
+    <answer correct="false">let s = catch load()</answer>
+    <answer correct="true">let s = try load()</answer>
+    <explanation lang="en">Every call to a throwing function is marked with try, and its errors go to the matching catch.</explanation>
+  </question>
+  <question id="prog_swift_074" level="2">
+    <prompt lang="en">What must a struct that conforms to SwiftUI's View protocol provide?</prompt>
+    <answer correct="true">A body property</answer>
+    <answer correct="false">A render() method</answer>
+    <answer correct="false">A draw(in:) method</answer>
+    <answer correct="false">A viewDidLoad() method</answer>
+    <explanation lang="en">View requires var body: some View, which describes the view's content from its current data.</explanation>
+  </question>
+  <question id="prog_swift_075" level="2">
+    <prompt lang="en">Inside a catch block that has no pattern, which constant holds the thrown error?</prompt>
+    <answer correct="true">error</answer>
+    <answer correct="false">e</answer>
+    <answer correct="false">exception</answer>
+    <answer correct="false">$0</answer>
+    <explanation lang="en">A catch clause with no pattern matches any error and binds it to a local constant named error.</explanation>
+  </question>
+  <question id="prog_swift_076" level="2">
+    <prompt lang="en">In Xcode, which keyboard shortcut builds and runs the app?</prompt>
+    <answer correct="true">Command-R</answer>
+    <answer correct="false">Command-B</answer>
+    <answer correct="false">Command-U</answer>
+    <answer correct="false">Command-S</answer>
+    <explanation lang="en">Command-R builds and runs, Command-B only builds, and Command-U runs the tests.</explanation>
+  </question>
+  <question id="prog_swift_077" level="2">
+    <prompt lang="en">Which feature do classes have that structs don't?</prompt>
+    <answer correct="false">Methods</answer>
+    <answer correct="true">Inheritance</answer>
+    <answer correct="false">Computed properties</answer>
+    <answer correct="false">Protocol conformance</answer>
+    <explanation lang="en">A class can inherit from a superclass. Structs have methods, computed properties and protocols, but no inheritance.</explanation>
+  </question>
+  <question id="prog_swift_078" level="2">
+    <prompt lang="en">let a = [1, 2, 3]. What happens when a[5] runs?</prompt>
+    <answer correct="false">It returns nil</answer>
+    <answer correct="false">It returns 0</answer>
+    <answer correct="true">A crash at runtime</answer>
+    <answer correct="false">It returns the last element</answer>
+    <explanation lang="en">Array subscripts are checked at runtime. An index out of range stops the program with a fatal error.</explanation>
+  </question>
+  <question id="prog_swift_079" level="2">
+    <prompt lang="en">let a: [Int] = []. What is a.first?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="true">nil</answer>
+    <answer correct="false">A crash at runtime</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">first returns an optional, so for an empty array it safely gives nil instead of crashing.</explanation>
+  </question>
+  <question id="prog_swift_080" level="2">
+    <prompt lang="en">What happens with let items = [] when nothing else gives a type?</prompt>
+    <answer correct="true">A compile error: the type is unknown</answer>
+    <answer correct="false">items becomes [Any]</answer>
+    <answer correct="false">items becomes [Int]</answer>
+    <answer correct="false">items becomes nil</answer>
+    <explanation lang="en">Swift can't infer an element type from an empty literal. Write let items: [String] = [] instead.</explanation>
+  </question>
+  <question id="prog_swift_081" level="3">
+    <prompt lang="en">A struct method changes one of the struct's own properties. What must it be marked with?</prompt>
+    <answer correct="false">static</answer>
+    <answer correct="true">mutating</answer>
+    <answer correct="false">inout</answer>
+    <answer correct="false">override</answer>
+    <explanation lang="en">Struct methods can't change self by default. mutating allows it, and it can't be called on a let instance.</explanation>
+  </question>
+  <question id="prog_swift_082" level="3">
+    <prompt lang="en">S is a struct, C a class, both with var n. let s = S(), let c = C(). Which compiles?</prompt>
+    <answer correct="false">Only s.n = 1</answer>
+    <answer correct="true">Only c.n = 1</answer>
+    <answer correct="false">Both s.n = 1 and c.n = 1</answer>
+    <answer correct="false">Neither of them</answer>
+    <explanation lang="en">let on a struct freezes the whole value. let on a class freezes only the reference, not the object's properties.</explanation>
+  </question>
+  <question id="prog_swift_083" level="3">
+    <prompt lang="en">For two class instances a and b, what does a === b check?</prompt>
+    <answer correct="false">Their properties are equal</answer>
+    <answer correct="true">They are the same instance</answer>
+    <answer correct="false">They have the same type</answer>
+    <answer correct="false">Their hash values match</answer>
+    <explanation lang="en">=== compares identity: it is true only when both references point to the same object. == checks equality.</explanation>
+  </question>
+  <question id="prog_swift_084" level="3">
+    <prompt lang="en">enum Response { case ok(Int), fail }. Which switch case reads the Int inside ok?</prompt>
+    <answer correct="false">case ok(Int):</answer>
+    <answer correct="false">case .ok:</answer>
+    <answer correct="true">case .ok(let code):</answer>
+    <answer correct="false">case .ok = code:</answer>
+    <explanation lang="en">A case pattern with let binds the associated value to a new constant that the case body can use.</explanation>
+  </question>
+  <question id="prog_swift_085" level="3">
+    <prompt lang="en">enum Level: Int { case low = 1, mid, high }. What is Level.high.rawValue?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="en">Integer raw values count up from the previous case, so mid is 2 and high is 3.</explanation>
+  </question>
+  <question id="prog_swift_086" level="3">
+    <prompt lang="en">enum Dir: String { case up, down }. What is the type of Dir(rawValue: "up")?</prompt>
+    <answer correct="false">Dir</answer>
+    <answer correct="true">Dir?</answer>
+    <answer correct="false">String</answer>
+    <answer correct="false">String?</answer>
+    <explanation lang="en">No case may match the raw value, so this initializer is failable and returns an optional.</explanation>
+  </question>
+  <question id="prog_swift_087" level="3">
+    <prompt lang="en">Which protocol gives an enum a static allCases collection?</prompt>
+    <answer correct="true">CaseIterable</answer>
+    <answer correct="false">Sequence</answer>
+    <answer correct="false">Enumerable</answer>
+    <answer correct="false">Collection</answer>
+    <explanation lang="en">For an enum without associated values, Swift synthesizes allCases when it adopts CaseIterable.</explanation>
+  </question>
+  <question id="prog_swift_088" level="3">
+    <prompt lang="en">What is special about a lazy var property?</prompt>
+    <answer correct="false">It can never change</answer>
+    <answer correct="false">It is computed again on every read</answer>
+    <answer correct="true">Its initial value is computed on first use</answer>
+    <answer correct="false">It is stored on disk</answer>
+    <explanation lang="en">A lazy property runs its initializer only when it is first accessed. It must be a var, not a let.</explanation>
+  </question>
+  <question id="prog_swift_089" level="3">
+    <prompt lang="en">Inside a didSet observer, which name holds the property's previous value by default?</prompt>
+    <answer correct="false">newValue</answer>
+    <answer correct="false">previous</answer>
+    <answer correct="false">old</answer>
+    <answer correct="true">oldValue</answer>
+    <explanation lang="en">didSet runs after the change and gets oldValue. willSet runs before the change and gets newValue.</explanation>
+  </question>
+  <question id="prog_swift_090" level="3">
+    <prompt lang="en">struct Config { static let version = 2 }. How is version read?</prompt>
+    <answer correct="true">Config.version</answer>
+    <answer correct="false">Config().version</answer>
+    <answer correct="false">self.version</answer>
+    <answer correct="false">Config.shared.version</answer>
+    <explanation lang="en">A static property belongs to the type itself, not to an instance, so it is read through the type name.</explanation>
+  </question>
+  <question id="prog_swift_091" level="3">
+    <prompt lang="en">Inside init?(name: String), how does the initializer report that it failed?</prompt>
+    <answer correct="false">throw nil</answer>
+    <answer correct="false">return false</answer>
+    <answer correct="true">return nil</answer>
+    <answer correct="false">self = nil</answer>
+    <explanation lang="en">A failable initializer returns nil to signal failure, and the caller receives an optional instance.</explanation>
+  </question>
+  <question id="prog_swift_092" level="3">
+    <prompt lang="en">What must a convenience initializer of a class eventually call?</prompt>
+    <answer correct="false">super.init() directly</answer>
+    <answer correct="true">self.init(...) of the same class</answer>
+    <answer correct="false">The class's deinit</answer>
+    <answer correct="false">Nothing; it sets properties itself</answer>
+    <explanation lang="en">Convenience initializers delegate across with self.init. Only designated initializers call super.init.</explanation>
+  </question>
+  <question id="prog_swift_093" level="3">
+    <prompt lang="en">A subclass redefines a method of its superclass. Which keyword must it write?</prompt>
+    <answer correct="false">super</answer>
+    <answer correct="false">virtual</answer>
+    <answer correct="false">redefine</answer>
+    <answer correct="true">override</answer>
+    <explanation lang="en">Swift requires override on every overriding member, so an accidental override is a compile error.</explanation>
+  </question>
+  <question id="prog_swift_094" level="3">
+    <prompt lang="en">What does final class Logger { } prevent?</prompt>
+    <answer correct="false">Creating Logger instances</answer>
+    <answer correct="true">Subclassing Logger</answer>
+    <answer correct="false">Changing Logger's properties</answer>
+    <answer correct="false">Using Logger in other files</answer>
+    <explanation lang="en">A final class can't be subclassed, and a final member can't be overridden. It also allows faster direct calls.</explanation>
+  </question>
+  <question id="prog_swift_095" level="3">
+    <prompt lang="en">How can a protocol give every adopter a default implementation of a method?</prompt>
+    <answer correct="false">Write the body inside the protocol</answer>
+    <answer correct="true">Implement it in a protocol extension</answer>
+    <answer correct="false">Mark the method default</answer>
+    <answer correct="false">Use a base class</answer>
+    <explanation lang="en">A protocol only declares requirements. An extension of the protocol can implement them for every adopter.</explanation>
+  </question>
+  <question id="prog_swift_096" level="3">
+    <prompt lang="en">What happens when an extension adds a stored property like var count = 0?</prompt>
+    <answer correct="false">It works like any property</answer>
+    <answer correct="false">It is added as a static property</answer>
+    <answer correct="true">A compile error</answer>
+    <answer correct="false">It works only in classes</answer>
+    <explanation lang="en">Extensions can add methods, computed properties and initializers, but not stored properties.</explanation>
+  </question>
+  <question id="prog_swift_097" level="3">
+    <prompt lang="en">func double(_ n: inout Int) is declared. How is it called with var x = 5?</prompt>
+    <answer correct="false">double(x)</answer>
+    <answer correct="false">double(*x)</answer>
+    <answer correct="false">double(inout x)</answer>
+    <answer correct="true">double(&amp;x)</answer>
+    <explanation lang="en">An inout argument is passed with &amp; to show that the function may change the variable.</explanation>
+  </question>
+  <question id="prog_swift_098" level="3">
+    <prompt lang="en">func sum(_ nums: Int...) -&gt; Int. What is the type of nums inside the function?</prompt>
+    <answer correct="true">[Int]</answer>
+    <answer correct="false">Int</answer>
+    <answer correct="false">Int...</answer>
+    <answer correct="false">(Int, Int)</answer>
+    <explanation lang="en">A variadic parameter accepts zero or more values, and inside the function it is seen as an array.</explanation>
+  </question>
+  <question id="prog_swift_099" level="3">
+    <prompt lang="en">Which call to sorted(by:) uses trailing closure syntax?</prompt>
+    <answer correct="true">names.sorted { $0 &lt; $1 }</answer>
+    <answer correct="false">names.sorted(by: { $0 &lt; $1 })</answer>
+    <answer correct="false">names.sorted(by: &lt;)</answer>
+    <answer correct="false">names.sorted() { by: $0 &lt; $1 }</answer>
+    <explanation lang="en">When a closure is the last argument, it can follow the parentheses, and empty parentheses can be dropped.</explanation>
+  </question>
+  <question id="prog_swift_100" level="3">
+    <prompt lang="en">A function stores its closure parameter in a property to call later. What does it need?</prompt>
+    <answer correct="false">inout</answer>
+    <answer correct="false">lazy</answer>
+    <answer correct="true">@escaping</answer>
+    <answer correct="false">@autoclosure</answer>
+    <explanation lang="en">Closure parameters are non-escaping by default. A closure that outlives the call must be marked @escaping.</explanation>
+  </question>
+  <question id="prog_swift_101" level="3">
+    <prompt lang="en">Inside a closure with the capture list [weak self], what is the type of self in class Foo?</prompt>
+    <answer correct="false">Foo</answer>
+    <answer correct="true">Foo?</answer>
+    <answer correct="false">Foo!</answer>
+    <answer correct="false">weak Foo</answer>
+    <explanation lang="en">A weak reference doesn't keep the object alive and becomes nil once it is freed, so self is an optional.</explanation>
+  </question>
+  <question id="prog_swift_102" level="3">
+    <prompt lang="en">load() throws an error. What do try? load() and try! load() do?</prompt>
+    <answer correct="false">Both return nil</answer>
+    <answer correct="true">try? gives nil; try! crashes</answer>
+    <answer correct="false">try? crashes; try! gives nil</answer>
+    <answer correct="false">Both pass the error on</answer>
+    <explanation lang="en">try? turns an error into nil and returns an optional. try! assumes no error is thrown and crashes if one is.</explanation>
+  </question>
+  <question id="prog_swift_103" level="3">
+    <prompt lang="en">A function has defer { print(1) } and then defer { print(2) }. What prints on exit?</prompt>
+    <answer correct="false">1 then 2</answer>
+    <answer correct="false">Only 2</answer>
+    <answer correct="false">Only 1</answer>
+    <answer correct="true">2 then 1</answer>
+    <explanation lang="en">defer blocks run when the scope exits, in the reverse of the order in which they appear in the code.</explanation>
+  </question>
+  <question id="prog_swift_104" level="3">
+    <prompt lang="en">User conforms to Codable. Which call, used with try, decodes a User from JSON data?</prompt>
+    <answer correct="false">User.decode(fromJSON: data)</answer>
+    <answer correct="false">JSONDecoder.parse(data, as: User)</answer>
+    <answer correct="false">JSONSerialization.decode(User, data)</answer>
+    <answer correct="true">JSONDecoder().decode(User.self, from: data)</answer>
+    <explanation lang="en">Codable means Encodable &amp; Decodable. decode(_:from:) takes the type and the data, and throws on a mismatch.</explanation>
+  </question>
+  <question id="prog_swift_105" level="3">
+    <prompt lang="en">Which nested type lets a Codable struct map its property userName to the JSON key user_name?</prompt>
+    <answer correct="false">A Keys struct</answer>
+    <answer correct="false">A JSONNames dictionary</answer>
+    <answer correct="true">A CodingKeys enum</answer>
+    <answer correct="false">A Mapping protocol</answer>
+    <explanation lang="en">case userName = "user_name" inside enum CodingKeys: String, CodingKey sets which JSON key is used.</explanation>
+  </question>
+  <question id="prog_swift_106" level="3">
+    <prompt lang="en">A child view must change a Bool kept in its parent's @State. What does the child declare?</prompt>
+    <answer correct="true">@Binding var isOn: Bool</answer>
+    <answer correct="false">@State var isOn: Bool</answer>
+    <answer correct="false">var isOn: Bool</answer>
+    <answer correct="false">@Environment var isOn: Bool</answer>
+    <explanation lang="en">@Binding refers to state stored elsewhere. The parent passes it with a dollar sign: Child(isOn: $isOn).</explanation>
+  </question>
+  <question id="prog_swift_107" level="3">
+    <prompt lang="en">names is a [String]. Which ForEach compiles, given that String isn't Identifiable?</prompt>
+    <answer correct="true">ForEach(names, id: \.self) { Text($0) }</answer>
+    <answer correct="false">ForEach(names) { Text($0) }</answer>
+    <answer correct="false">ForEach(names, key: 0) { Text($0) }</answer>
+    <answer correct="false">ForEach(names.ids) { Text($0) }</answer>
+    <explanation lang="en">ForEach needs a stable identity for each element. id: \.self uses the string itself as its id.</explanation>
+  </question>
+  <question id="prog_swift_108" level="3">
+    <prompt lang="en">Text("Hi").padding().background(.yellow). What does the yellow cover?</prompt>
+    <answer correct="false">Only the text itself</answer>
+    <answer correct="true">The text and its padding</answer>
+    <answer correct="false">The whole screen</answer>
+    <answer correct="false">Nothing; the padding hides it</answer>
+    <explanation lang="en">Each modifier wraps the view before it. background comes after padding, so it fills the padded area.</explanation>
+  </question>
+  <question id="prog_swift_109" level="3">
+    <prompt lang="en">A plain synchronous button action needs to call the async function load(). How?</prompt>
+    <answer correct="false">load()</answer>
+    <answer correct="false">await load()</answer>
+    <answer correct="false">async { load() }</answer>
+    <answer correct="true">Task { await load() }</answer>
+    <explanation lang="en">await is allowed only in an async context. Task { } starts one from synchronous code.</explanation>
+  </question>
+  <question id="prog_swift_110" level="3">
+    <prompt lang="en">Which UIViewController method runs once, after its view is loaded into memory?</prompt>
+    <answer correct="false">viewWillAppear(_:)</answer>
+    <answer correct="false">viewDidAppear(_:)</answer>
+    <answer correct="false">loadView()</answer>
+    <answer correct="true">viewDidLoad()</answer>
+    <explanation lang="en">viewDidLoad is the place for one-time setup. viewWillAppear and viewDidAppear run each time the view is shown.</explanation>
+  </question>
+  <question id="prog_swift_111" level="3">
+    <prompt lang="en">How does fileprivate differ from private?</prompt>
+    <answer correct="false">They are the same</answer>
+    <answer correct="false">fileprivate is visible in the whole module</answer>
+    <answer correct="false">private is visible in the whole file</answer>
+    <answer correct="true">fileprivate covers the entire source file</answer>
+    <explanation lang="en">private limits use to the enclosing declaration and its extensions in that file. fileprivate opens it to the whole file.</explanation>
+  </question>
+  <question id="prog_swift_112" level="3">
+    <prompt lang="en">What does open allow that public doesn't, for a class used from another module?</prompt>
+    <answer correct="true">Subclassing it</answer>
+    <answer correct="false">Creating instances</answer>
+    <answer correct="false">Calling its methods</answer>
+    <answer correct="false">Reading its properties</answer>
+    <explanation lang="en">Code in other modules can use a public class, but can subclass it and override members only if it is open.</explanation>
+  </question>
+  <question id="prog_swift_113" level="3">
+    <prompt lang="en">var a = [1, 2]; var b = a; b.append(3). What is a.count?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="en">Arrays are value types. b gets its own copy, so appending to b leaves a with two elements.</explanation>
+  </question>
+  <question id="prog_swift_114" level="3">
+    <prompt lang="en">let s = "Swift". Why doesn't s[0] compile?</prompt>
+    <answer correct="false">Strings are immutable</answer>
+    <answer correct="false">Indexes start at 1</answer>
+    <answer correct="true">Strings are indexed by String.Index, not Int</answer>
+    <answer correct="false">s must be a var</answer>
+    <explanation lang="en">Characters can take different numbers of bytes, so Swift uses String.Index, as in s[s.startIndex].</explanation>
+  </question>
+  <question id="prog_swift_115" level="3">
+    <prompt lang="en">What is "🇮🇱".count, where the flag is made of two Unicode scalars?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">8</answer>
+    <answer correct="true">1</answer>
+    <explanation lang="en">count counts Characters, and a Character is an extended grapheme cluster: the two regional indicators form one.</explanation>
+  </question>
+  <question id="prog_swift_116" level="3">
+    <prompt lang="en">What does for n in 1...10 where n % 3 == 0 { print(n) } print?</prompt>
+    <answer correct="true">3, 6 and 9</answer>
+    <answer correct="false">1 through 10</answer>
+    <answer correct="false">Only 3</answer>
+    <answer correct="false">0, 3, 6 and 9</answer>
+    <explanation lang="en">A where clause filters the loop: the body runs only for values that satisfy the condition.</explanation>
+  </question>
+  <question id="prog_swift_117" level="3">
+    <prompt lang="en">In switch 1, case 1 prints a then says fallthrough, case 2 prints b, default prints c. Output?</prompt>
+    <answer correct="false">Only a</answer>
+    <answer correct="false">a, then c</answer>
+    <answer correct="false">a, b, then c</answer>
+    <answer correct="true">a, then b</answer>
+    <explanation lang="en">fallthrough jumps into the next case's body without checking its pattern, and execution stops at its end.</explanation>
+  </question>
+  <question id="prog_swift_118" level="3">
+    <prompt lang="en">Since Swift 5.9, in let s = switch n { ... } where each case holds one String value, what is s?</prompt>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">The value of the matching case</answer>
+    <answer correct="false">The number of cases</answer>
+    <answer correct="false">An optional String</answer>
+    <explanation lang="en">if and switch can be used as expressions. Each branch gives one value, and all branches need the same type.</explanation>
+  </question>
+  <question id="prog_swift_119" level="3">
+    <prompt lang="en">What is ["1", "x", "3"].compactMap { Int($0) }?</prompt>
+    <answer correct="false">[1, nil, 3]</answer>
+    <answer correct="false">[1, 0, 3]</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">[1, 3]</answer>
+    <explanation lang="en">compactMap applies the closure and drops the nil results, so the string that isn't a number disappears.</explanation>
+  </question>
+  <question id="prog_swift_120" level="3">
+    <prompt lang="en">animal is an Animal. What is the type of animal as? Dog, where Dog is a subclass?</prompt>
+    <answer correct="false">Dog</answer>
+    <answer correct="true">Dog?</answer>
+    <answer correct="false">Animal</answer>
+    <answer correct="false">Bool</answer>
+    <explanation lang="en">as? is a conditional downcast: it gives the Dog when the cast works and nil when it doesn't.</explanation>
+  </question>
+  <question id="prog_swift_121" level="4">
+    <prompt lang="en">How does an unowned reference differ from a weak one?</prompt>
+    <answer correct="false">It keeps the object alive</answer>
+    <answer correct="false">It must always be optional</answer>
+    <answer correct="false">It works only with structs</answer>
+    <answer correct="true">It never becomes nil; use after free traps</answer>
+    <explanation lang="en">Neither keeps the object alive. weak becomes nil when the object is freed; unowned assumes the object outlives it.</explanation>
+  </question>
+  <question id="prog_swift_122" level="4">
+    <prompt lang="en">A Person and a Pet hold strong references to each other. All outside references go away. Then?</prompt>
+    <answer correct="false">ARC frees them both normally</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">Their deinit never runs: a retain cycle</answer>
+    <answer correct="false">The program crashes</answer>
+    <explanation lang="en">ARC counts strong references, and each object still holds the other, so neither is freed. Make one side weak.</explanation>
+  </question>
+  <question id="prog_swift_123" level="4">
+    <prompt lang="en">Why does enum Expr { case num(Int); case add(Expr, Expr) } need the indirect keyword?</prompt>
+    <answer correct="false">To allow raw values</answer>
+    <answer correct="false">To make it a class</answer>
+    <answer correct="true">Because a case holds an Expr inside it</answer>
+    <answer correct="false">To make it Codable</answer>
+    <explanation lang="en">A recursive enum needs indirect so Swift stores the associated value behind a reference; otherwise its size is infinite.</explanation>
+  </question>
+  <question id="prog_swift_124" level="4">
+    <prompt lang="en">How does a return type of some Shape differ from any Shape?</prompt>
+    <answer correct="false">They are identical</answer>
+    <answer correct="false">some allows returning different types</answer>
+    <answer correct="false">any is faster than some</answer>
+    <answer correct="true">some is one concrete type the compiler knows</answer>
+    <explanation lang="en">some hides one specific type that the compiler still knows. any is an existential box that can hold any Shape.</explanation>
+  </question>
+  <question id="prog_swift_125" level="4">
+    <prompt lang="en">protocol Container { associatedtype Item }. What is Item?</prompt>
+    <answer correct="false">A stored property</answer>
+    <answer correct="false">A nested class</answer>
+    <answer correct="false">A generic method</answer>
+    <answer correct="true">A placeholder type each adopter picks</answer>
+    <explanation lang="en">An associated type is a placeholder that each conforming type fills in, often inferred from its methods.</explanation>
+  </question>
+  <question id="prog_swift_126" level="4">
+    <prompt lang="en">weak var delegate: MyDelegate? fails to compile. What does protocol MyDelegate need?</prompt>
+    <answer correct="true">To inherit from AnyObject</answer>
+    <answer correct="false">To be marked @escaping</answer>
+    <answer correct="false">To be marked final</answer>
+    <answer correct="false">A default implementation</answer>
+    <explanation lang="en">weak works only with class instances. protocol MyDelegate: AnyObject restricts the protocol to classes.</explanation>
+  </question>
+  <question id="prog_swift_127" level="4">
+    <prompt lang="en">Which line adds a method only to arrays whose elements are numbers?</prompt>
+    <answer correct="false">extension Array: Numeric { }</answer>
+    <answer correct="true">extension Array where Element: Numeric { }</answer>
+    <answer correct="false">extension Numeric where Self: Array { }</answer>
+    <answer correct="false">extension Array if Element is Numeric { }</answer>
+    <explanation lang="en">A where clause on an extension limits it to types that meet the constraint, here elements conforming to Numeric.</explanation>
+  </question>
+  <question id="prog_swift_128" level="4">
+    <prompt lang="en">In Swift 6, how does a function declare that it throws only ParseError?</prompt>
+    <answer correct="false">func parse() throws ParseError</answer>
+    <answer correct="false">func parse() -&gt; throws&lt;ParseError&gt;</answer>
+    <answer correct="false">func parse() throws: ParseError</answer>
+    <answer correct="true">func parse() throws(ParseError)</answer>
+    <explanation lang="en">Typed throws puts the error type in parentheses. Code that catches it gets a ParseError, not any Error.</explanation>
+  </question>
+  <question id="prog_swift_129" level="4">
+    <prompt lang="en">fetch() returns Result&lt;Data, NetError&gt;. Which line gets the Data or throws the NetError?</prompt>
+    <answer correct="true">let data = try fetch().get()</answer>
+    <answer correct="false">let data = fetch().value!</answer>
+    <answer correct="false">let data = fetch() as! Data</answer>
+    <answer correct="false">let data = try fetch().unwrap()</answer>
+    <explanation lang="en">A Result holds .success or .failure. get() returns the success value or throws the stored error.</explanation>
+  </question>
+  <question id="prog_swift_130" level="4">
+    <prompt lang="en">actor Counter has func increment(). Code outside the actor calls it. What is required?</prompt>
+    <answer correct="false">Nothing special</answer>
+    <answer correct="true">await counter.increment()</answer>
+    <answer correct="false">counter.lock().increment()</answer>
+    <answer correct="false">DispatchQueue.main.sync</answer>
+    <explanation lang="en">A call into an actor from outside may have to wait its turn, so it is asynchronous and needs await.</explanation>
+  </question>
+  <question id="prog_swift_131" level="4">
+    <prompt lang="en">What does marking a class @MainActor guarantee?</prompt>
+    <answer correct="false">Its methods run on a background thread</answer>
+    <answer correct="false">Only one instance exists</answer>
+    <answer correct="true">Its state is used only on the main actor</answer>
+    <answer correct="false">It is never freed</answer>
+    <explanation lang="en">The main actor runs on the main thread, where UI work belongs. Calls from other contexts need await.</explanation>
+  </question>
+  <question id="prog_swift_132" level="4">
+    <prompt lang="en">What does it mean for a type to conform to Sendable?</prompt>
+    <answer correct="false">It can be sent over a network</answer>
+    <answer correct="false">It can be written to JSON</answer>
+    <answer correct="false">It runs only on the main thread</answer>
+    <answer correct="true">Its values safely cross tasks and actors</answer>
+    <explanation lang="en">The compiler checks Sendable values that move between tasks and actors, which prevents data races.</explanation>
+  </question>
+  <question id="prog_swift_133" level="4">
+    <prompt lang="en">What changes when a module switches to the Swift 6 language mode?</prompt>
+    <answer correct="false">Optionals are removed</answer>
+    <answer correct="true">Data-race risks become compile errors</answer>
+    <answer correct="false">Classes become value types</answer>
+    <answer correct="false">async/await is turned off</answer>
+    <explanation lang="en">Swift 6 mode turns on complete concurrency checking, so code that could cause a data race no longer builds.</explanation>
+  </question>
+  <question id="prog_swift_134" level="4">
+    <prompt lang="en">In Swift concurrency, which API runs a runtime-chosen number of child tasks and collects results?</prompt>
+    <answer correct="false">async let</answer>
+    <answer correct="true">withTaskGroup(of:)</answer>
+    <answer correct="false">DispatchGroup.enter()</answer>
+    <answer correct="false">Task.detached</answer>
+    <explanation lang="en">Each group.addTask adds a child task, and the group waits for all of them before withTaskGroup returns.</explanation>
+  </question>
+  <question id="prog_swift_135" level="4">
+    <prompt lang="en">async let a = loadA(); async let b = loadB(); let r = await (a, b). How do the loads run?</prompt>
+    <answer correct="false">One after the other</answer>
+    <answer correct="false">Only when r is printed</answer>
+    <answer correct="true">At the same time, as child tasks</answer>
+    <answer correct="false">On the main thread only</answer>
+    <explanation lang="en">async let starts each child task right away, and the await then waits for both results.</explanation>
+  </question>
+  <question id="prog_swift_136" level="4">
+    <prompt lang="en">task.cancel() is called on a running Task. What happens to its work?</prompt>
+    <answer correct="false">It stops at once</answer>
+    <answer correct="true">It is flagged; the code must check for it</answer>
+    <answer correct="false">It restarts from the beginning</answer>
+    <answer correct="false">It throws in the caller</answer>
+    <explanation lang="en">Cancellation is cooperative: the task keeps running until it checks Task.isCancelled or calls Task.checkCancellation().</explanation>
+  </question>
+  <question id="prog_swift_137" level="4">
+    <prompt lang="en">How does Task.detached { } differ from Task { }?</prompt>
+    <answer correct="false">It runs synchronously</answer>
+    <answer correct="true">It drops the caller's actor and priority</answer>
+    <answer correct="false">It can't return a value</answer>
+    <answer correct="false">It always runs on the main actor</answer>
+    <explanation lang="en">Task { } keeps the surrounding actor, priority and task-local values. Task.detached starts without them.</explanation>
+  </question>
+  <question id="prog_swift_138" level="4">
+    <prompt lang="en">A property wrapper has a projectedValue. How does code reach it for @Clamped var level?</prompt>
+    <answer correct="false">level.projected</answer>
+    <answer correct="false">_level.value</answer>
+    <answer correct="true">$level</answer>
+    <answer correct="false">#level</answer>
+    <explanation lang="en">The $ prefix gives the projected value. _level is the wrapper itself, and level is its wrappedValue.</explanation>
+  </question>
+  <question id="prog_swift_139" level="4">
+    <prompt lang="en">Why can a SwiftUI body return Text in its if branch and Image in its else branch?</prompt>
+    <answer correct="false">some View allows any type</answer>
+    <answer correct="false">SwiftUI casts both to AnyView</answer>
+    <answer correct="true">body uses the @ViewBuilder result builder</answer>
+    <answer correct="false">Text and Image are the same type</answer>
+    <explanation lang="en">View's body requirement is marked @ViewBuilder, which turns the if-else into one combined view type.</explanation>
+  </question>
+  <question id="prog_swift_140" level="4">
+    <prompt lang="en">On iOS 17 and later, what does the @Observable macro on a model class do?</prompt>
+    <answer correct="false">Saves it to disk</answer>
+    <answer correct="true">Lets SwiftUI track reads of its properties</answer>
+    <answer correct="false">Turns it into a struct</answer>
+    <answer correct="false">Runs it on a background thread</answer>
+    <explanation lang="en">Views that read its properties update when those properties change, without ObservableObject or @Published.</explanation>
+  </question>
+  <question id="prog_swift_141" level="4">
+    <prompt lang="en">A view receives book, an @Observable Book, and needs $book.title. How is book declared?</prompt>
+    <answer correct="true">@Bindable var book: Book</answer>
+    <answer correct="false">@Published var book: Book</answer>
+    <answer correct="false">@ObservedObject var book: Book</answer>
+    <answer correct="false">@StateObject var book: Book</answer>
+    <explanation lang="en">@Bindable creates bindings to the properties of an @Observable object, such as $book.title for a TextField.</explanation>
+  </question>
+  <question id="prog_swift_142" level="4">
+    <prompt lang="en">A sheet wants to close itself. Which declaration gives it an action to call?</prompt>
+    <answer correct="false">@State var dismiss = false</answer>
+    <answer correct="false">@Binding var close: Void</answer>
+    <answer correct="false">@Published var dismiss: Bool</answer>
+    <answer correct="true">@Environment(\.dismiss) var dismiss</answer>
+    <explanation lang="en">dismiss is read from the environment and called as dismiss() to close the sheet or pop a pushed view.</explanation>
+  </question>
+  <question id="prog_swift_143" level="4">
+    <prompt lang="en">In a NavigationStack, NavigationLink("Open", value: item) is used. What shows the destination?</prompt>
+    <answer correct="true">.navigationDestination(for: Item.self) { }</answer>
+    <answer correct="false">.sheet(item: $item) { }</answer>
+    <answer correct="false">.onTapGesture { }</answer>
+    <answer correct="false">.destination(item) { }</answer>
+    <explanation lang="en">Value-based links push data, and navigationDestination(for:) maps that type of value to the view to show.</explanation>
+  </question>
+  <question id="prog_swift_144" level="4">
+    <prompt lang="en">What happens to async work started in a view's .task { } modifier when the view disappears?</prompt>
+    <answer correct="true">It is cancelled</answer>
+    <answer correct="false">It keeps running forever</answer>
+    <answer correct="false">It restarts</answer>
+    <answer correct="false">The app crashes</answer>
+    <explanation lang="en">SwiftUI starts the task when the view appears and cancels it after the view disappears.</explanation>
+  </question>
+  <question id="prog_swift_145" level="4">
+    <prompt lang="en">var a = bigArray; var b = a. When are the elements actually copied?</prompt>
+    <answer correct="false">Right at var b = a</answer>
+    <answer correct="false">Never; they share storage forever</answer>
+    <answer correct="true">When a or b is first changed</answer>
+    <answer correct="false">When the function returns</answer>
+    <explanation lang="en">Standard collections use copy-on-write: the copies share one buffer until one of them is mutated.</explanation>
+  </question>
+  <question id="prog_swift_146" level="4">
+    <prompt lang="en">What must the very first line of a Package.swift manifest declare?</prompt>
+    <answer correct="false">The package name</answer>
+    <answer correct="true">The swift-tools-version</answer>
+    <answer correct="false">The list of targets</answer>
+    <answer correct="false">The minimum iOS version</answer>
+    <explanation lang="en">A comment such as // swift-tools-version: 6.0 tells SwiftPM which manifest API and tools version to use.</explanation>
+  </question>
+  <question id="prog_swift_147" level="4">
+    <prompt lang="en">In Package.swift, which versions does .package(url: ..., from: "1.2.0") accept?</prompt>
+    <answer correct="false">Exactly 1.2.0</answer>
+    <answer correct="false">Any version at all</answer>
+    <answer correct="false">1.2.0 up to, not including, 1.3.0</answer>
+    <answer correct="true">1.2.0 up to, not including, 2.0.0</answer>
+    <explanation lang="en">from: means up to the next major version, since semantic versioning treats a major bump as breaking.</explanation>
+  </question>
+  <question id="prog_swift_148" level="4">
+    <prompt lang="en">In an XCTestCase subclass, when does setUp() run?</prompt>
+    <answer correct="false">Once before the whole class</answer>
+    <answer correct="false">Once after all the tests</answer>
+    <answer correct="false">Only when a test fails</answer>
+    <answer correct="true">Before each test method</answer>
+    <explanation lang="en">XCTest calls setUp() before every test method and tearDown() after it, so each test starts clean.</explanation>
+  </question>
+  <question id="prog_swift_149" level="4">
+    <prompt lang="en">In Swift Testing, which line inside @Test func sum() checks that add(2, 3) is 5?</prompt>
+    <answer correct="false">expect(add(2, 3)).toBe(5)</answer>
+    <answer correct="false">#check(add(2, 3) == 5)</answer>
+    <answer correct="true">#expect(add(2, 3) == 5)</answer>
+    <answer correct="false">@Expect add(2, 3) == 5</answer>
+    <explanation lang="en">#expect takes a normal Boolean expression, and when it fails it shows the values on both sides.</explanation>
+  </question>
+  <question id="prog_swift_150" level="4">
+    <prompt lang="en">What does @Test(arguments: [1, 2, 3]) func check(n: Int) do?</prompt>
+    <answer correct="false">Runs check once with an array</answer>
+    <answer correct="false">Runs check only with n = 1</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">Runs check once for each value</answer>
+    <explanation lang="en">This is a parameterized test: each argument becomes its own test case that passes or fails separately.</explanation>
+  </question>
+  <question id="prog_swift_151" level="4">
+    <prompt lang="en">let s = "Hello, world". What is the type of s.prefix(5)?</prompt>
+    <answer correct="false">String</answer>
+    <answer correct="true">Substring</answer>
+    <answer correct="false">[Character]</answer>
+    <answer correct="false">String?</answer>
+    <explanation lang="en">Slicing a String gives a Substring, which shares the original's storage. Wrap it in String() to keep it long-term.</explanation>
+  </question>
+  <question id="prog_swift_152" level="4">
+    <prompt lang="en">var x = 1; let c = { print(x) }; x = 2; c(). What is printed?</prompt>
+    <answer correct="true">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">nil</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">A closure captures the variable itself, not a copy of its value, so it sees the latest value of x.</explanation>
+  </question>
+  <question id="prog_swift_153" level="4">
+    <prompt lang="en">A subclass adds stored properties with no defaults. What must its init do before super.init(...)?</prompt>
+    <answer correct="false">Call methods on self</answer>
+    <answer correct="false">Call methods on super</answer>
+    <answer correct="true">Set the subclass's own stored properties</answer>
+    <answer correct="false">Nothing; super.init must come first</answer>
+    <explanation lang="en">This is phase one of two-phase initialization: a class sets its own properties, then delegates up to its superclass.</explanation>
+  </question>
+  <question id="prog_swift_154" level="4">
+    <prompt lang="en">What does marking init(name:) as required in a class mean?</prompt>
+    <answer correct="false">It must be called first</answer>
+    <answer correct="false">It can't be overridden</answer>
+    <answer correct="true">Every subclass must provide it</answer>
+    <answer correct="false">It can't fail</answer>
+    <explanation lang="en">A required initializer must be implemented by every subclass, as UIView subclasses do with init(coder:).</explanation>
+  </question>
+  <question id="prog_swift_155" level="4">
+    <prompt lang="en">A struct adds its own init(text:) in the struct body. What happens to its memberwise init?</prompt>
+    <answer correct="true">It is no longer available</answer>
+    <answer correct="false">It stays available</answer>
+    <answer correct="false">It becomes private</answer>
+    <answer correct="false">It becomes failable</answer>
+    <explanation lang="en">A custom init in the type body replaces the memberwise one. Declaring the custom init in an extension keeps both.</explanation>
+  </question>
+  <question id="prog_swift_156" level="4">
+    <prompt lang="en">enum Code: Int { case ok = 200, error(String) }. What happens?</prompt>
+    <answer correct="false">error gets the raw value 201</answer>
+    <answer correct="false">It works; rawValue becomes optional</answer>
+    <answer correct="false">error's raw value is its String</answer>
+    <answer correct="true">A compile error</answer>
+    <explanation lang="en">An enum with a raw type can't have cases with associated values, because each case needs one fixed raw value.</explanation>
+  </question>
+  <question id="prog_swift_157" level="4">
+    <prompt lang="en">At runtime, an Int addition goes past Int.max. What happens by default?</prompt>
+    <answer correct="false">It wraps around to Int.min</answer>
+    <answer correct="true">The program traps with an overflow error</answer>
+    <answer correct="false">The result becomes a Double</answer>
+    <answer correct="false">It stays at Int.max</answer>
+    <explanation lang="en">Swift arithmetic checks for overflow and stops the program when it happens. The &amp;+ operator wraps on purpose.</explanation>
+  </question>
+  <question id="prog_swift_158" level="4">
+    <prompt lang="en">let w = if hot { "Wear a hat" } else { nil }. Why does this fail to compile?</prompt>
+    <answer correct="true">nil alone gives no type; w needs String?</answer>
+    <answer correct="false">if can't be an expression</answer>
+    <answer correct="false">else is not allowed here</answer>
+    <answer correct="false">Strings can't be in if branches</answer>
+    <explanation lang="en">Each branch is type-checked on its own, and nil fits any optional. Writing let w: String? fixes it.</explanation>
+  </question>
+  <question id="prog_swift_159" level="4">
+    <prompt lang="en">var counts: [String: Int] = [:]. Which line adds 1 to a word's count, starting from 0?</prompt>
+    <answer correct="false">counts[word]++</answer>
+    <answer correct="false">counts[word] += 1</answer>
+    <answer correct="false">counts[word]! += 1</answer>
+    <answer correct="true">counts[word, default: 0] += 1</answer>
+    <explanation lang="en">The default: subscript reads 0 for a missing key and writes the new value back, so no unwrapping is needed.</explanation>
+  </question>
+  <question id="prog_swift_160" level="4">
+    <prompt lang="en">func biggest&lt;T&gt;(_ a: T, _ b: T) -&gt; T { a &gt; b ? a : b } fails. Which change fixes it?</prompt>
+    <answer correct="false">Make T a class</answer>
+    <answer correct="false">Mark the function mutating</answer>
+    <answer correct="true">Write &lt;T: Comparable&gt;</answer>
+    <answer correct="false">Write &lt;T: Equatable&gt;</answer>
+    <explanation lang="en">An unconstrained T supports no operators. Constraining it to Comparable makes the &gt; operator available.</explanation>
+  </question>
+  <question id="prog_swift_161" level="5">
+    <prompt lang="en">hi() is in P's extension, not in P itself. S: P also has hi(). Which runs for (S() as any P).hi()?</prompt>
+    <answer correct="false">S's hi()</answer>
+    <answer correct="false">Both, S's first</answer>
+    <answer correct="true">P's extension hi()</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">Methods that aren't protocol requirements are statically dispatched, so the static type any P picks the extension's version.</explanation>
+  </question>
+  <question id="prog_swift_162" level="5">
+    <prompt lang="en">func f() -&gt; Int { var x = 1; defer { x = 2 }; return x }. What does f() return?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="en">The return value is computed first and defer runs afterwards, so changing x there doesn't affect the result.</explanation>
+  </question>
+  <question id="prog_swift_163" level="5">
+    <prompt lang="en">let s = [10, 20, 30][1...]. What happens when s[0] is evaluated?</prompt>
+    <answer correct="false">It returns 20</answer>
+    <answer correct="true">A crash at runtime</answer>
+    <answer correct="false">It returns 10</answer>
+    <answer correct="false">It returns nil</answer>
+    <explanation lang="en">An ArraySlice keeps the indexes of its base array, so s starts at index 1. Use s.first or s[s.startIndex].</explanation>
+  </question>
+  <question id="prog_swift_164" level="5">
+    <prompt lang="en">Since Swift 5, func f() throws -&gt; Int? is declared. What is the type of try? f()?</prompt>
+    <answer correct="false">Int</answer>
+    <answer correct="false">Int??</answer>
+    <answer correct="false">Result&lt;Int, Error&gt;</answer>
+    <answer correct="true">Int?</answer>
+    <explanation lang="en">try? flattens optionals: it doesn't wrap an optional in another one, so the result is Int?, not Int??.</explanation>
+  </question>
+  <question id="prog_swift_165" level="5">
+    <prompt lang="en">let a: Int! = 5; let b = a. What type does Swift infer for b?</prompt>
+    <answer correct="false">Int</answer>
+    <answer correct="false">Int!</answer>
+    <answer correct="false">Any</answer>
+    <answer correct="true">Int?</answer>
+    <explanation lang="en">An implicitly unwrapped optional is a normal optional that may be force-unwrapped on use. Plain inference keeps Int?.</explanation>
+  </question>
+  <question id="prog_swift_166" level="5">
+    <prompt lang="en">var x = 1; let c = { [x] in print(x) }; x = 2; c(). What is printed?</prompt>
+    <answer correct="true">1</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">nil</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">A capture list copies the value when the closure is created, so later changes to x aren't seen.</explanation>
+  </question>
+  <question id="prog_swift_167" level="5">
+    <prompt lang="en">An actor method reads balance, awaits a network call, then uses balance. What is the risk?</prompt>
+    <answer correct="true">balance may change during the await</answer>
+    <answer correct="false">A deadlock</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">None; actors block during await</answer>
+    <explanation lang="en">Actors are reentrant: while one call is suspended, others can run on the actor. Re-check state after each await.</explanation>
+  </question>
+  <question id="prog_swift_168" level="5">
+    <prompt lang="en">In Swift 6 mode, a source file other than main.swift declares global var counter = 0. Result?</prompt>
+    <answer correct="false">Nothing; globals are fine</answer>
+    <answer correct="true">Error: not concurrency-safe mutable state</answer>
+    <answer correct="false">Globals must be optional</answer>
+    <answer correct="false">It needs the lazy keyword</answer>
+    <explanation lang="en">Any code can reach a mutable global. Making it a let or isolating it to @MainActor fixes the error.</explanation>
+  </question>
+  <question id="prog_swift_169" level="5">
+    <prompt lang="en">struct S: Codable { var count = 0 } decodes the JSON {}. What happens?</prompt>
+    <answer correct="false">count is 0</answer>
+    <answer correct="false">count is nil</answer>
+    <answer correct="false">The app crashes</answer>
+    <answer correct="true">A keyNotFound decoding error</answer>
+    <explanation lang="en">The synthesized init(from:) ignores default values and requires the key. Make count an Int? or write a custom init.</explanation>
+  </question>
+  <question id="prog_swift_170" level="5">
+    <prompt lang="en">A library has public struct P { public var x: Int }. Why can't an app call P(x: 1)?</prompt>
+    <answer correct="true">The memberwise init is internal</answer>
+    <answer correct="false">Structs can't be public</answer>
+    <answer correct="false">x must be a let</answer>
+    <answer correct="false">P must be marked open</answer>
+    <explanation lang="en">The synthesized memberwise init is internal even for a public struct, so the library must write a public init.</explanation>
+  </question>
+  <question id="prog_swift_171" level="5">
+    <prompt lang="en">Two threads read a value at once for the first time. Which is guaranteed to initialize only once?</prompt>
+    <answer correct="false">A lazy var instance property</answer>
+    <answer correct="false">Both</answer>
+    <answer correct="false">Neither</answer>
+    <answer correct="true">A static let type property</answer>
+    <explanation lang="en">Stored type properties are lazily initialized exactly once, even across threads. A lazy var has no such guarantee.</explanation>
+  </question>
+  <question id="prog_swift_172" level="5">
+    <prompt lang="en">How does the cost of a Swift throw compare with exceptions in many other languages?</prompt>
+    <answer correct="true">Like a return; no stack unwinding</answer>
+    <answer correct="false">Much slower due to stack unwinding</answer>
+    <answer correct="false">It needs a garbage collector</answer>
+    <answer correct="false">It copies the whole call stack</answer>
+    <explanation lang="en">The Swift book notes that throw performs like a return statement, since error handling doesn't unwind the call stack.</explanation>
+  </question>
+  <question id="prog_swift_173" level="5">
+    <prompt lang="en">A function declares async let x = load() and returns without awaiting x. What happens to it?</prompt>
+    <answer correct="false">It keeps running, detached</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">It leaks forever</answer>
+    <answer correct="true">It is cancelled and implicitly awaited</answer>
+    <explanation lang="en">async let is structured: on scope exit an unawaited child task is cancelled, and the scope waits for it to finish.</explanation>
+  </question>
+  <question id="prog_swift_174" level="5">
+    <prompt lang="en">Inside withCheckedContinuation, how many times must the continuation be resumed?</prompt>
+    <answer correct="false">At least once</answer>
+    <answer correct="false">Any number of times</answer>
+    <answer correct="false">Zero or one time</answer>
+    <answer correct="true">Exactly once</answer>
+    <explanation lang="en">Resuming twice is a misuse the checked version detects at runtime. Never resuming leaves the awaiting task suspended.</explanation>
+  </question>
+  <question id="prog_swift_175" level="5">
+    <prompt lang="en">With Swift 6 typed throws, what does func f() throws(Never) mean?</prompt>
+    <answer correct="false">It always throws</answer>
+    <answer correct="false">It throws any Error</answer>
+    <answer correct="true">It never throws, like a plain func</answer>
+    <answer correct="false">It crashes instead of throwing</answer>
+    <explanation lang="en">throws(Never) can't throw, because Never has no values. A plain throws means the same as throws(any Error).</explanation>
+  </question>
+  <question id="prog_swift_176" level="5">
+    <prompt lang="en">func make(round: Bool) -&gt; some Shape returns Circle() if round, else Square(). What happens?</prompt>
+    <answer correct="false">It works; some allows both</answer>
+    <answer correct="false">It returns any Shape</answer>
+    <answer correct="false">It picks the first type</answer>
+    <answer correct="true">A compile error</answer>
+    <explanation lang="en">An opaque type stands for one concrete type, so every return must have that same type. Returning any Shape would work.</explanation>
+  </question>
+  <question id="prog_swift_177" level="5">
+    <prompt lang="en">A class sets its own property, which has didSet, inside its own init. Does didSet run?</prompt>
+    <answer correct="true">No, not during its own init</answer>
+    <answer correct="false">Yes, every time</answer>
+    <answer correct="false">Only if the value changes</answer>
+    <answer correct="false">Only for optional properties</answer>
+    <explanation lang="en">Values set in a class's own initializer are stored directly. A subclass init setting it after super.init does trigger it.</explanation>
+  </question>
+  <question id="prog_swift_178" level="5">
+    <prompt lang="en">A property with willSet and didSet is passed as an inout argument. What happens?</prompt>
+    <answer correct="true">Both observers run when the function ends</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">The observers are skipped</answer>
+    <answer correct="false">The observers run on each change inside</answer>
+    <explanation lang="en">inout uses copy-in copy-out: the value is written back when the function returns, which always calls the observers.</explanation>
+  </question>
+  <question id="prog_swift_179" level="5">
+    <prompt lang="en">func balance(_ a: inout Int, _ b: inout Int) is called as balance(&amp;score, &amp;score). Result?</prompt>
+    <answer correct="false">Both get the average</answer>
+    <answer correct="false">It works; b is a copy</answer>
+    <answer correct="true">An error: conflicting access to score</answer>
+    <answer correct="false">score is set to zero</answer>
+    <explanation lang="en">Two inout accesses to the same variable overlap, and Swift requires exclusive access to memory being modified.</explanation>
+  </question>
+  <question id="prog_swift_180" level="5">
+    <prompt lang="en">A custom struct wraps a class buffer and wants copy-on-write. What does it check before mutating?</prompt>
+    <answer correct="false">buffer === nil</answer>
+    <answer correct="false">MemoryLayout.size(ofValue: buffer)</answer>
+    <answer correct="false">type(of: buffer) == Buffer.self</answer>
+    <answer correct="true">isKnownUniquelyReferenced(&amp;buffer)</answer>
+    <explanation lang="en">If the buffer has only one strong reference, it is mutated in place. Otherwise the struct copies it first.</explanation>
+  </question>
+  <question id="prog_swift_181" level="5">
+    <prompt lang="en">Why write @unknown default when switching over an enum from Apple's SDK?</prompt>
+    <answer correct="true">It handles cases added in future SDKs</answer>
+    <answer correct="false">It is required for every enum</answer>
+    <answer correct="false">It makes the switch faster</answer>
+    <answer correct="false">It catches runtime errors</answer>
+    <explanation lang="en">Non-frozen enums can gain cases. @unknown default handles them, and the compiler still warns about any known case left out.</explanation>
+  </question>
+  <question id="prog_swift_182" level="5">
+    <prompt lang="en">Since Swift 5.7, how can a parameter accept any collection whose elements are Int?</prompt>
+    <answer correct="false">_ c: Collection(Int)</answer>
+    <answer correct="false">_ c: Collection where Int</answer>
+    <answer correct="true">_ c: some Collection&lt;Int&gt;</answer>
+    <answer correct="false">_ c: [Collection: Int]</answer>
+    <explanation lang="en">Collection declares Element as its primary associated type, so it can be constrained with angle brackets.</explanation>
+  </question>
+  <question id="prog_swift_183" level="5">
+    <prompt lang="en">By default, how does Swift Testing run the tests in a suite, and which trait changes that?</prompt>
+    <answer correct="false">Serially; .parallel</answer>
+    <answer correct="true">In parallel; .serialized</answer>
+    <answer correct="false">In random processes; .single</answer>
+    <answer correct="false">Alphabetically; .ordered</answer>
+    <explanation lang="en">Swift Testing runs tests in parallel, using task groups in one process. @Suite(.serialized) runs them one at a time.</explanation>
+  </question>
+  <question id="prog_swift_184" level="5">
+    <prompt lang="en">A Swift Testing suite struct has two @Test instance methods. How many suite instances are made?</prompt>
+    <answer correct="false">One, shared by both</answer>
+    <answer correct="false">None; the methods are static</answer>
+    <answer correct="true">Two, one per test</answer>
+    <answer correct="false">One per app launch</answer>
+    <explanation lang="en">Each test method runs on a fresh instance, so init() acts as the setup and no state leaks between tests.</explanation>
+  </question>
+  <question id="prog_swift_185" level="5">
+    <prompt lang="en">In Swift Testing, what does let user = try #require(findUser()) do if findUser() returns nil?</prompt>
+    <answer correct="false">Sets user to nil</answer>
+    <answer correct="false">Crashes the test process</answer>
+    <answer correct="false">Logs a warning and goes on</answer>
+    <answer correct="true">Records a failure and stops the test</answer>
+    <explanation lang="en">#require unwraps the optional. On nil it records a failure and throws, which ends the test, unlike #expect.</explanation>
+  </question>
+  <question id="prog_swift_186" level="5">
+    <prompt lang="en">A child's @State var count is set in init from a parent value. The parent passes a new one. Then?</prompt>
+    <answer correct="true">count keeps its old state</answer>
+    <answer correct="false">count resets to the new value</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">The child view crashes</answer>
+    <explanation lang="en">SwiftUI keeps @State storage for the view's identity and uses the initial value only once. Use @Binding or .id().</explanation>
+  </question>
+  <question id="prog_swift_187" level="5">
+    <prompt lang="en">With @Observable, a view's body reads only model.name. Then model.age changes. What happens?</prompt>
+    <answer correct="false">The view redraws</answer>
+    <answer correct="false">The app crashes</answer>
+    <answer correct="true">The view doesn't redraw for that change</answer>
+    <answer correct="false">All views in the app redraw</answer>
+    <explanation lang="en">Observation tracks which properties each body reads, so only changes to those update the view, unlike ObservableObject.</explanation>
+  </question>
+  <question id="prog_swift_188" level="5">
+    <prompt lang="en">In an optimized release build, which check is removed: assert or precondition?</prompt>
+    <answer correct="false">precondition</answer>
+    <answer correct="true">assert</answer>
+    <answer correct="false">Both of them</answer>
+    <answer correct="false">Neither of them</answer>
+    <explanation lang="en">assert is checked only in debug builds. precondition stays in release builds unless they are built with -Ounchecked.</explanation>
+  </question>
+  <question id="prog_swift_189" level="5">
+    <prompt lang="en">What is "caf\u{E9}" == "cafe\u{301}", where U+301 is a combining acute accent?</prompt>
+    <answer correct="false">false</answer>
+    <answer correct="true">true</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">A crash at runtime</answer>
+    <explanation lang="en">Swift compares strings by canonical equivalence: é as one scalar and e plus a combining accent are the same character.</explanation>
+  </question>
+  <question id="prog_swift_190" level="5">
+    <prompt lang="en">let xs: [Int?] = [1, nil, 3]. What does for case let x? in xs { print(x) } print?</prompt>
+    <answer correct="true">1 and 3</answer>
+    <answer correct="false">1, nil and 3</answer>
+    <answer correct="false">Optional(1) and Optional(3)</answer>
+    <answer correct="false">Nothing; it doesn't compile</answer>
+    <explanation lang="en">The optional pattern x? matches only the non-nil elements and binds the unwrapped value to x.</explanation>
+  </question>
+  <question id="prog_swift_191" level="5">
+    <prompt lang="en">Which operator does a switch call to match an expression pattern such as case 1...5?</prompt>
+    <answer correct="false">==</answer>
+    <answer correct="false">===</answer>
+    <answer correct="true">~=</answer>
+    <answer correct="false">=~</answer>
+    <explanation lang="en">Expression patterns use the ~= operator. Overloading ~= lets custom types be matched in case labels.</explanation>
+  </question>
+  <question id="prog_swift_192" level="5">
+    <prompt lang="en">What does extension Array: Summable where Element: Summable { } declare?</prompt>
+    <answer correct="false">Every array is Summable</answer>
+    <answer correct="true">Arrays conform only when their elements do</answer>
+    <answer correct="false">The elements must be arrays</answer>
+    <answer correct="false">A compile error; arrays can't conform</answer>
+    <explanation lang="en">This is conditional conformance, the same mechanism that makes [Int] Equatable because Int is Equatable.</explanation>
+  </question>
+  <question id="prog_swift_193" level="5">
+    <prompt lang="en">Inside func f(_ n: inout Int), an @escaping closure tries to capture n. What happens?</prompt>
+    <answer correct="false">It captures a copy</answer>
+    <answer correct="false">It captures a reference</answer>
+    <answer correct="false">It works only in classes</answer>
+    <answer correct="true">A compile error</answer>
+    <explanation lang="en">An inout value is valid only during the call, so only non-escaping closures may capture it.</explanation>
+  </question>
+  <question id="prog_swift_194" level="5">
+    <prompt lang="en">ARC sets a weak var with a didSet observer to nil after its object is freed. Does didSet run?</prompt>
+    <answer correct="false">Yes, always</answer>
+    <answer correct="false">Only in debug builds</answer>
+    <answer correct="true">No, observers aren't called</answer>
+    <answer correct="false">Only if it was the last reference</answer>
+    <explanation lang="en">The Swift book states that property observers aren't called when ARC sets a weak reference to nil.</explanation>
+  </question>
+  <question id="prog_swift_195" level="5">
+    <prompt lang="en">Why is a class marked @MainActor considered Sendable?</prompt>
+    <answer correct="false">All its properties are let</answer>
+    <answer correct="true">The main actor guards all its state</answer>
+    <answer correct="false">It is copied when sent</answer>
+    <answer correct="false">It has no stored properties</answer>
+    <explanation lang="en">Global-actor isolation serializes every access to its mutable state, so sharing the reference can't cause a data race.</explanation>
+  </question>
+  <question id="prog_swift_196" level="5">
+    <prompt lang="en">Why is the right side of ?? declared as an @autoclosure?</prompt>
+    <answer correct="false">To run it on another thread</answer>
+    <answer correct="false">To make it a trailing closure</answer>
+    <answer correct="false">To capture self weakly</answer>
+    <answer correct="true">So it is evaluated only if needed</answer>
+    <explanation lang="en">The default value is wrapped in a closure automatically, and it runs only when the left side is nil.</explanation>
+  </question>
+  <question id="prog_swift_197" level="5">
+    <prompt lang="en">Async code outside actor Bank (var balance, func deposit(_:)). Which line fails to compile?</prompt>
+    <answer correct="true">await bank.balance = 0</answer>
+    <answer correct="false">await bank.deposit(5)</answer>
+    <answer correct="false">let b = await bank.balance</answer>
+    <answer correct="false">Task { await bank.deposit(1) }</answer>
+    <explanation lang="en">Reads and method calls work with await, but an actor's stored property can't be mutated from outside, even with await.</explanation>
+  </question>
+  <question id="prog_swift_198" level="5">
+    <prompt lang="en">When is a struct whose stored properties are all Sendable implicitly Sendable?</prompt>
+    <answer correct="false">Always, even if public</answer>
+    <answer correct="false">Never; it must say Sendable</answer>
+    <answer correct="false">Only if it has no methods</answer>
+    <answer correct="true">When it isn't public or @usableFromInline</answer>
+    <explanation lang="en">Within a module Swift infers Sendable for such a struct. A public type must state it, since it is a promise to clients.</explanation>
+  </question>
+  <question id="prog_swift_199" level="5">
+    <prompt lang="en">In a @resultBuilder, which static methods turn an if-else block into a single value?</prompt>
+    <answer correct="true">buildEither(first:) and buildEither(second:)</answer>
+    <answer correct="false">buildIf and buildElse</answer>
+    <answer correct="false">buildBlock only</answer>
+    <answer correct="false">buildOptional and buildArray</answer>
+    <explanation lang="en">Each branch is wrapped by one of the buildEither methods. An if without else uses buildOptional instead.</explanation>
+  </question>
+  <question id="prog_swift_200" level="5">
+    <prompt lang="en">In UIKit, which method is overridden to create a view controller's root view itself in code?</prompt>
+    <answer correct="false">viewDidLoad()</answer>
+    <answer correct="false">init(coder:)</answer>
+    <answer correct="false">viewWillAppear(_:)</answer>
+    <answer correct="true">loadView()</answer>
+    <explanation lang="en">loadView creates the view and assigns it to self.view, without calling super. viewDidLoad then runs for extra setup.</explanation>
+  </question>
+</question-bank>

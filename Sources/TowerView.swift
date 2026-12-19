@@ -142,6 +142,8 @@ struct TowerView: View {
 
     @State private var activityState: TowerActivityState
     @State private var pendingLanguageTransition: LanguageTowerTransition?
+    /// Learning Progress: one answer per word (Android LettersTowerFragment.learningWord).
+    @State private var learningWords = LearningWordAnswerTracker()
     @State private var isDropTargeted = false
     @State private var targetStartedAt = Date()
     @State private var languageAttemptTracker = LanguageOrderedTokenAttemptTracker()
@@ -1718,6 +1720,16 @@ struct TowerView: View {
         }
 
         let completedRound = session.isComplete
+        if let contentItemID, let word = session.orderedTokenContent?.targetText.text {
+            LearningRecorder.record(learningWords.letter(
+                game: .letterTower, wordID: contentItemID.rawValue,
+                word: LearningGameReports.wordText(
+                    of: contentItemID, hebrew: LearningWordAnswerTracker.hasHebrewLetters(word)
+                ) ?? word,
+                hebrew: LearningWordAnswerTracker.hasHebrewLetters(word),
+                right: result == .correct, completesWord: completedRound
+            ))
+        }
         if result == .incorrect {
             feedbackSoundPlayer.play(.incorrect)
             languageRejection = LanguageTowerRejection(blockID: blockID)

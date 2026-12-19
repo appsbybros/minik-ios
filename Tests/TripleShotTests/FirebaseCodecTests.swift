@@ -63,7 +63,7 @@ final class FirebaseCodecTests: XCTestCase {
         guard let o = o else { return "null" }
         return "Meta(hostUid=" + s(o.hostUid) + ",status=" + s(o.status) + ",seed=" + l(o.seed) + ",createdAt=" + l(o.createdAt)
             + ",startedAt=" + l(o.startedAt) + ",gameType=" + s(o.gameType) + ",categories=" + strings(o.categories)
-            + ",timeLimitSeconds=" + i(o.timeLimitSeconds) + ",maxPlayers=" + i(o.maxPlayers) + ")"
+            + ",topics=" + strings(o.topics) + ",timeLimitSeconds=" + i(o.timeLimitSeconds) + ",maxPlayers=" + i(o.maxPlayers) + ")"
     }
 
     private func describe(_ o: LivePlayerState?) -> String {
@@ -205,7 +205,7 @@ final class FirebaseCodecTests: XCTestCase {
         XCTAssertEqual(wire(AFirebaseCodec.serialize(LeaderboardEntry())),
                        "{\"bestCorrectAnswers\":L(0),\"bestKnowledgeStreak\":L(0),\"bestRunCategories\":[],\"bestRunCorrectAnswers\":L(0),\"bestRunKnowledgeAccuracyPercent\":L(0),\"bestRunMadeShots\":L(0),\"bestRunShootingPercent\":L(0),\"bestRunShots\":L(0),\"bestScore\":L(0),\"bestShootingStreak\":L(0),\"name\":S(),\"uid\":S(),\"updatedAt\":L(0)}")
         XCTAssertEqual(wire(AFirebaseCodec.serialize(RoomMeta(hostUid: "h", seed: -3141592653589793238, categories: ["AI", "MATH"]))),
-                       "{\"categories\":[S(AI),S(MATH)],\"createdAt\":L(0),\"gameType\":S(SHOOTING_CHALLENGE),\"hostUid\":S(h),\"maxPlayers\":L(4),\"seed\":L(-3141592653589793238),\"startedAt\":L(0),\"status\":S(WAITING),\"timeLimitSeconds\":L(60)}")
+                       "{\"categories\":[S(AI),S(MATH)],\"createdAt\":L(0),\"gameType\":S(SHOOTING_CHALLENGE),\"hostUid\":S(h),\"maxPlayers\":L(4),\"seed\":L(-3141592653589793238),\"startedAt\":L(0),\"status\":S(WAITING),\"timeLimitSeconds\":L(60),\"topics\":[]}")
         XCTAssertEqual(wire(AFirebaseCodec.serialize(LivePlayerState(uid: "u", name: "Comet", score: 7, finished: true, updatedAt: 5))),
                        "{\"bestKnowledgeStreak\":L(0),\"bestShootingStreak\":L(0),\"correctAnswers\":L(0),\"finished\":B(true),\"knowledgeStreak\":L(0),\"lastEvent\":S(),\"madeShots\":L(0),\"name\":S(Comet),\"score\":L(7),\"shootingStreak\":L(0),\"shots\":L(0),\"uid\":S(u),\"updatedAt\":L(5)}")
     }
@@ -483,7 +483,7 @@ final class FirebaseCodecTests: XCTestCase {
                        "Horse(phase=S(SETTING),setterUid=S(),currentPlayerUid=S(),challengeEstablished=B(false),challengeCategory=S(),challengeSpotId=S(),challengeSpotX=F(3e99999a),challengeSpotY=F(0),playerOrder=[S(uidA),S(uidB)],attemptedUids=[],penalties={},spectatorSlots={\"uidB\":I(1)},winnerUid=S(),turnNumber=I(0),updatedAt=L(0),isFinished=B(false))")
         XCTAssertEqual(describe(ADataSnapshot(key: "meta", value: ["hostUid": "h", "seed": 1.7600000000009e12, "categories": ["AI", "MATH"]])
                                     .getValue(RoomMeta.self)),
-                       "Meta(hostUid=S(h),status=S(WAITING),seed=L(1760000000000),createdAt=L(0),startedAt=L(0),gameType=S(SHOOTING_CHALLENGE),categories=[S(AI),S(MATH)],timeLimitSeconds=I(60),maxPlayers=I(4))")
+                       "Meta(hostUid=S(h),status=S(WAITING),seed=L(1760000000000),createdAt=L(0),startedAt=L(0),gameType=S(SHOOTING_CHALLENGE),categories=[S(AI),S(MATH)],topics=[],timeLimitSeconds=I(60),maxPlayers=I(4))")
         // An empty map is no node: getValue(RoomMeta) is null.
         XCTAssertNil(ADataSnapshot(key: "meta", value: [String: Any]()).getValue(RoomMeta.self))
         let shot: [String: Any] = [

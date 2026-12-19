@@ -413,7 +413,11 @@ struct MinikPlusPaywallView: View {
         pendingAction = nil
         switch action {
         case .startFreeWeek:
-            Task { await commerce.startFreeWeek() }
+            Task {
+                await commerce.startFreeWeek()
+                // Android 5700e01: the parents' worksheets-by-email offer, once, once the week has started.
+                if !commerce.plusAccess.isLocked { ParentEmailOffer.shared.showAfterFreeWeek(product: variant) }
+            }
         case .unlock:
             Task { await commerce.purchaseFullAccess() }
         case .restore:

@@ -481,9 +481,32 @@ extension MinikPretty {
         guard !ink.isNull, !ink.isEmpty, ink.midY.isFinite else { return 0 }
         // Both measured upwards from the baseline; the descender is negative.
         let lineBoxCenter = (font.ascender + font.descender) / 2
-        let offset = ink.midY - lineBoxCenter
+        // Android 6562fb4 (LetterBody): a label that starts with Hebrew letters is centred on the letters' body,
+        // from the line to the top of ordinary letters (the height of ה). A ל's tall stroke pulled "לתרגול" low,
+        // and a ק, ך or niqqud below the line pulls a word up. The other scripts keep their ink centring.
+        let center = startsWithHebrewLetter(text) ? (hebrewBodyHeight(font) ?? ink.midY * 2) / 2 : ink.midY
+        let offset = center - lineBoxCenter
         let limit = fontSize * 0.2
         return (min(limit, max(-limit, offset)) * 2).rounded() / 2
+    }
+
+    /// The first letter (or digit) of `text` is a Hebrew letter (Android LetterBody.isHebrew).
+    static func startsWithHebrewLetter(_ text: String) -> Bool {
+        for scalar in text.unicodeScalars {
+            if CharacterSet.decimalDigits.contains(scalar) { return false }
+            if CharacterSet.letters.contains(scalar) {
+                return (0x05D0...0x05EA).contains(scalar.value) || (0xFB1D...0xFB4F).contains(scalar.value)
+            }
+        }
+        return false
+    }
+
+    /// The height of ordinary Hebrew letters above the line in `font` (the ink top of ה).
+    private static func hebrewBodyHeight(_ font: UIFont) -> CGFloat? {
+        let line = CTLineCreateWithAttributedString(NSAttributedString(string: "ה", attributes: [.font: font]))
+        let bounds = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
+        guard !bounds.isNull, bounds.maxY.isFinite, bounds.maxY > 0 else { return nil }
+        return bounds.maxY
     }
 }
 

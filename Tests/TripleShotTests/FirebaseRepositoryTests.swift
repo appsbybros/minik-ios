@@ -93,7 +93,7 @@ final class FirebaseRepositoryTests: XCTestCase {
         let argument = TripleShotFirebaseRepository.IllegalArgumentException("Room not found")
         XCTAssertEqual(message(argument), "Room not found")
         XCTAssertEqual(argument.description, "java.lang.IllegalArgumentException: Room not found")
-        // AndroidKit's "not configured" failure has no message, so callers fall back to minik_swish_firebase_error.
+        // AndroidKit's "not configured" failure has no message (the screens show OnlineProblemText's message anyway).
         XCTAssertNil(message(AFirebaseNotConfiguredException()))
     }
 
@@ -402,14 +402,17 @@ final class FirebaseRepositoryTests: XCTestCase {
             uid: "uidA",
             playerName: "Private Full Name",
             selectedCategories: KLinkedSet([QuestionCategory.MATH, .ENGLISH, .KIDS_ARITHMETIC, .MATH]),
+            selectedTopicKeys: KLinkedSet(["math", "english", "arithmetic_x", "math"]),
             gameType: .HORSE,
             timeLimitSeconds: 60,
             seed: -3141592653589793238
         )
         XCTAssertEqual(updates.keys.sorted(), [
             "meta/categories", "meta/createdAt", "meta/gameType", "meta/hostUid", "meta/maxPlayers", "meta/seed",
-            "meta/startedAt", "meta/status", "meta/timeLimitSeconds", "players/uidA"
+            "meta/startedAt", "meta/status", "meta/timeLimitSeconds", "meta/topics", "players/uidA"
         ])
+        // Android f5bc7f9: `if (selectedTopicKeys.isNotEmpty()) updates["meta/topics"] = selectedTopicKeys.sorted()`.
+        XCTAssertEqual(json(updates["meta/topics"]), "[S(arithmetic_x),S(english),S(math)]")
         XCTAssertEqual(json(updates["meta/hostUid"]), "S(uidA)")
         XCTAssertEqual(json(updates["meta/status"]), "S(WAITING)")
         XCTAssertEqual(json(updates["meta/seed"]), "L(-3141592653589793238)")
@@ -424,11 +427,14 @@ final class FirebaseRepositoryTests: XCTestCase {
 
         // timeLimitSeconds.coerceIn(10, 600)
         let short = repository.roomCreationUpdates(uid: "u", playerName: "", selectedCategories: KLinkedSet<QuestionCategory>(),
+                                                   selectedTopicKeys: KLinkedSet<String>(),
                                                    gameType: .SHOOTING_CHALLENGE, timeLimitSeconds: 5, seed: 1)
         XCTAssertEqual(json(short["meta/timeLimitSeconds"]), "L(10)")
+        XCTAssertNil(short["meta/topics"])                       // no topics: the key is not written
         XCTAssertEqual(json(short["meta/categories"]), "[]")
         XCTAssertEqual(json(short["meta/gameType"]), "S(SHOOTING_CHALLENGE)")
         let long = repository.roomCreationUpdates(uid: "u", playerName: "", selectedCategories: KLinkedSet<QuestionCategory>(),
+                                                  selectedTopicKeys: KLinkedSet<String>(),
                                                   gameType: .SHOOTING_CHALLENGE, timeLimitSeconds: 900, seed: 1)
         XCTAssertEqual(json(long["meta/timeLimitSeconds"]), "L(600)")
     }
@@ -633,6 +639,19 @@ final class FirebaseRepositoryTests: XCTestCase {
             qualityPercent: 100, correct: true, gameType: "HORSE", answeredAt: 400))
         XCTAssertEqual(dashboard.attempts[1], TripleShotFirebaseRepository.KnowledgeAttemptRecord(id: "-A09", answeredAt: 400))
         XCTAssertEqual(dashboard.attempts[19], TripleShotFirebaseRepository.KnowledgeAttemptRecord(id: "-A21", answeredAt: 100))
+
+        // Android 6b21d6b (8ff9833): every saved answer, briefly, in the snapshot's order (no limit, no sorting); wrong
+        // JSON types read as the defaults.
+        XCTAssertEqual(dashboard.answers.count, 25)
+        XCTAssertEqual(dashboard.answers.map { $0.answeredAtMs }, (1...25).map { Int64(($0 % 5) * 100) })
+        XCTAssertEqual(dashboard.answers[3].answeredAtMs, 400)
+        XCTAssertTrue(dashboard.answers[3].correct)
+        XCTAssertEqual(dashboard.answers[3].category, "MATH")
+        XCTAssertEqual(dashboard.answers[3].questionId, "q4")
+        XCTAssertFalse(dashboard.answers[8].correct)
+        XCTAssertEqual(dashboard.answers[8].category, "")
+        XCTAssertEqual(dashboard.answers[8].questionId, "")
+        XCTAssertEqual(dashboard.answers.filter { $0.correct }.count, 1)
 
         let empty = repository.knowledgeDashboard(userSnap: ADataSnapshot(key: "u1", value: nil), attemptLimit: 250)
         XCTAssertEqual(empty, TripleShotFirebaseRepository.KnowledgeDashboard())

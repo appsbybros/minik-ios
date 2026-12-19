@@ -62,6 +62,9 @@ struct RootView: View {
         Group {
             if configuration.launchExperience == .pingPong {
                 PingPongOnlyRootView(commerce: commerceController)
+            } else if configuration.contentDomain == .language, let letterBridgeQA = LetterBridgeQAScene.current {
+                // QA only (-MinikScreenshotScene minikqa.letterbridge.*): the Letter Bridge game in a set state.
+                LetterBridgeQAScreen(scene: letterBridgeQA, configuration: configuration)
             } else {
                 MinikActivityHubView(
                     configuration: configuration,
@@ -82,6 +85,21 @@ struct RootView: View {
                     variant: configuration.variant
                 )
                 .transition(.opacity)
+            }
+        }
+        // Android 5700e01: the parents' worksheets-by-email offer over everything (Sources/ParentEmail;
+        // QA captures: minikqa.parentemail.*).
+        .overlay { if ParentEmailRules.isEnabled(for: configuration.variant) { ParentEmailOverlay(product: configuration.variant) } }
+        // QA captures of Learning Progress (minikqa.learningprogress.*, Sources/LearningProgress).
+        .overlay {
+            if LearningRecorder.isAvailable(in: configuration.variant), let scene = LearningProgressQAScene.current {
+                LearningProgressQAScreen(state: scene, configuration: configuration)
+            }
+        }
+        // QA captures of the Toy Store (minikqa.toystore.*, Sources/ToyStore/ToyStoreQAScenes.swift).
+        .overlay {
+            if let scene = ToyStoreQAScene.current {
+                ToyStoreQAScreen(scene: scene)
             }
         }
         .overlay(alignment: .top) {

@@ -90,9 +90,21 @@ extension MPBot {
         try c.encode(serveSkill, forKey: .serveSkill)
     }
 }
+/// Android `BotCharacter` (711a4c7): `hebrewNickname` is the character's name inside a Hebrew player's nickname
+/// (`nicknameName`); without one it is the Hebrew name.
 struct MPHousePlayer: Identifiable {
-    var id: String; var english: String; var hebrew: String; var profile: MPBot
+    var id: String; var english: String; var hebrew: String; var profile: MPBot; var hebrewNickname: String
+    init(id: String, english: String, hebrew: String, profile: MPBot, hebrewNickname: String? = nil) {
+        self.id = id; self.english = english; self.hebrew = hebrew; self.profile = profile; self.hebrewNickname = hebrewNickname ?? hebrew
+    }
     func name(hebrew: Bool) -> String { hebrew ? self.hebrew : english }
+    /// Android 711a4c7 `nicknameName`: the character's name inside a player's nickname with this avatar (`MPNames.candidate`:
+    /// "<name> בכתר" in Hebrew). Usually `name(hebrew:)`, but the production Firebase rules accept only a fixed list of nicknames
+    /// (Tests/MultiPongFirebase/rules/crosspong.fragment.json, `nicknames`), written when Flare was "Flare" in Hebrew too. Flare's
+    /// Hebrew name is ברק since 2026-12-07 (owner), but its Hebrew nicknames stay "Flare בכתר" ... until those rules accept
+    /// "ברק ..." (owner's rule: the rules are not changed or deployed for this), or every Hebrew player with the Flare avatar, the
+    /// default one, would be refused online. NicknameRulesTests checks every nickname against the rules file.
+    func nicknameName(hebrew: Bool) -> String { hebrew ? self.hebrewNickname : english }
 }
 struct MPIdentity: Codable, Equatable {
     var id: String; var name: String; var avatar = 0; var characterId = ""
@@ -136,6 +148,9 @@ struct MPParticipant: Codable, Equatable {
         return character.name(hebrew: hebrew) + (mpHouseCopy(identity.name).map { " \($0)" } ?? "")
     }
 }
+/// Android 8e3778b `FriendlyExit`: a friendly room's Cancel/Finish: the host closes the room for everybody, a guest only leaves
+/// (`MPRules.friendlyExit`).
+enum MPFriendlyExit { case close, leave }
 enum MPSessionKind: String, Codable, CaseIterable {
     case friendly = "FRIENDLY", tournament = "TOURNAMENT"
     var path: String { self == .friendly ? "friendlyRooms" : "tournaments" }
@@ -642,8 +657,51 @@ enum MPRules {
     }
     /// Android `PongRules.acceptsNewPlayer`: a scheduled room never takes a new seat.
     static func acceptsNewPlayer(_ s: MPSession) -> Bool { s.state == "WAITING" && s.matches.isEmpty && s.participants.count < s.capacity }
-    /// Android `PongRules.canFinishFriendly`: either human participant may Finish (delete) a friendly game, even while playing.
-    static func canFinishFriendly(_ s: MPSession, actor: String) -> Bool { s.kind == .friendly && s.human(actor) }
+    /// Android `PongRules.canFinishFriendly` (8e3778b): only the host closes (deletes) a friendly room for everybody (lead QA 1206:
+    /// a guest's Cancel closed it for all), even while playing.
+    static func canFinishFriendly(_ s: MPSession, actor: String) -> Bool { s.kind == .friendly && s.human(actor) && actor == s.host }
+    /// Android 8e3778b `friendlyExit`: what a friendly room's Cancel or Finish does for `actor`: the host closes the room for
+    /// everybody; anyone else only leaves it (the room, its seats and the other players stay).
+    static func friendlyExit(_ s: MPSession, actor: String) -> MPFriendlyExit { canFinishFriendly(s, actor: actor) ? .close : .leave }
+    /// Android 8e3778b `confirmsFriendlyClose`: the host is asked first when closing would also end the game for another person in
+    /// the room.
+    static func confirmsFriendlyClose(_ s: MPSession, actor: String) -> Bool {
+        canFinishFriendly(s, actor: actor) && s.participants.values.contains { $0.bot == nil && $0.id != actor && s.departed[$0.id] != true }
+    }
+    /// Android 8e3778b `closedByHost`: a friendly room that disappeared while `uid` was in it as a guest, and not because it expired:
+    /// the host closed it.
+    static func closedByHost(_ last: MPSession?, uid: String, expired: Bool) -> Bool {
+        guard let last else { return false }
+        return last.kind == .friendly && last.host != uid && last.human(uid) && !expired
+    }
+    /// Android 86b9e6b `startSuperseded`: a lobby write (Ready or Start) that failed while `uid`'s match was opening has nothing
+    /// left to do when the room `fresh` already plays that match: the game screen's own presence write supersedes a Ready/Start
+    /// transaction that is still being retried after the other phone started the match first (v36 QA re-check), so no "Please try
+    /// again" is shown for it.
+    static func startSuperseded(_ fresh: MPSession?, uid: String) -> Bool {
+        guard let fresh else { return false }
+        return fresh.matches.values.contains { ($0.contains(uid) || spectatedDuel(fresh, $0, uid: uid)) && $0.phase == .playing }
+    }
+    /// Android 920d2a7 `pictured`: the character a participant is pictured as: a house player's own, else the player's chosen one,
+    /// else the app's default (`MPProfileAvatar.defaultCharacter`, also for a player who chose an icon).
+    static func pictured(_ p: MPParticipant) -> String {
+        if let own = p.bot?.characterId, !own.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return own }
+        return MPProfileAvatar.character(p.identity.characterId)
+    }
+    /// Android 920d2a7 `picturedCharacters`: every character already pictured at `s`. A friendly table never adds a house player
+    /// who looks like someone already there (no "Flare vs Flare", also in the elimination rows that show pictures without names).
+    static func picturedCharacters(_ s: MPSession) -> Set<String> { Set(s.participants.values.map { pictured($0) }) }
+    /// Android 920d2a7 `friendlyHouseRoster`: a saved friendly roster for `s`: a house player who looks like someone already at the
+    /// table is swapped for the first free character, in place (its seat is kept).
+    static func friendlyHouseRoster(_ s: MPSession, saved: [MPHousePlayer]) -> [MPHousePlayer] {
+        let taken = picturedCharacters(s)
+        var free = MPRoster.all.filter { c in !taken.contains(c.id) && !saved.contains { $0.id == c.id } }.makeIterator()
+        var roster: [MPHousePlayer] = []
+        for c in saved {
+            if !taken.contains(c.id) { roster.append(c) } else if let swap = free.next() { roster.append(swap) }
+        }
+        return roster
+    }
     static func join(_ s: MPSession, _ identity: MPIdentity) throws -> MPSession {
         guard s.departed[identity.id] != true else { throw MPError.left }
         if s.participants[identity.id] != nil {
