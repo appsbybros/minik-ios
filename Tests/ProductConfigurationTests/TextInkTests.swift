@@ -58,13 +58,14 @@ final class TextInkOverflowTests: XCTestCase {
         return ceil(label.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude)).height)
     }
 
-    func testInkOutsideTheLabelIsMeasured() throws {
+    /// A label shorter than its text: UILabel puts the text at the label's top and draws the rest below the label
+    /// (screenshot-free check, run 50486582397: in a 31 pt label the Arabic title's ink went down to 34.3 pt).
+    func testInkBelowTheLabelIsMeasured() throws {
         let font = UIFont(name: "Fredoka-Bold", size: 30) ?? UIFont.systemFont(ofSize: 30, weight: .bold)
         let text = NSAttributedString(string: "Fänger", attributes: [.font: font])
         let height = (0.6 * fitHeight(text, width: 600)).rounded()
         let ink = try XCTUnwrap(TextInk.inkRows(of: text, width: 600, height: height, scale: 3))
-        XCTAssertLessThan(ink.top, 0)
-        XCTAssertGreaterThan(ink.bottom, height)
+        XCTAssertGreaterThan(ink.bottom, height + 4)
     }
 
     /// A label as tall as its text, and the same label with room above and below (UILabel centres the text there):
