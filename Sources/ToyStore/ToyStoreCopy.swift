@@ -90,6 +90,23 @@ struct ToyStoreSpeech {
         self.init(screen: screen, spoken: learnsHebrew ? .hebrew : .english)
     }
 
+    /// The screen's language when a voice can say it, otherwise English (as on Android). The store itself speaks the
+    /// learned language now (f885564); the catch games, Big · Small · Equal and the Cinema say their screen
+    /// sentences in this language.
+    static func spokenLocale(for screen: InterfaceLocaleID) -> InterfaceLocaleID {
+        switch screen {
+        case .english, .hebrew:
+            return screen
+        default:
+            let tag = screen.rawValue
+            let code = MinikSpeechVoice.languageCode(tag) ?? tag
+            if MinikSpeechVoice.voice(for: tag) != nil || MinikSpeechVoice.voice(for: code) != nil {
+                return screen
+            }
+            return .english
+        }
+    }
+
     var screenCopy: ToyStoreCopy { ToyStoreCopy(locale: screen) }
     var spokenCopy: ToyStoreCopy { ToyStoreCopy(locale: spoken) }
 
