@@ -316,7 +316,10 @@ struct ShareText: Identifiable {
         receptionZoomOwn = (d.object(forKey: Keys.receptionZoomOwn) as? Bool) ?? true
         receptionZoomOthers = (d.object(forKey: Keys.receptionZoomOthers) as? Bool) ?? true
         gameSounds = (d.object(forKey: Keys.gameSounds) as? Bool) ?? true
-        speechReady = GameAudio.voiceAvailable()
+        // Not while the app only hosts the unit tests: on a freshly booted simulator the voice lookup can wait minutes for
+        // the speech service, and XCTest stops waiting to attach (2026-12-19 Compile Checks: 270 s on main, then "The
+        // test runner hung before establishing connection" twice). No test needs a voice.
+        speechReady = AppModel.hostsUnitTests ? false : GameAudio.voiceAvailable()
         loadRulePreferences(rules)
         // Android `FamilyMessages.get(this).setLanguage(AppText.language)`.
         FamilyMessages.shared.languageOverride = AppText.language
@@ -324,10 +327,15 @@ struct ShareText: Identifiable {
         spud.relayChanges(to: objectWillChange)
         // Not while the app only hosts the unit tests: on a simulator without an App Store account the launch-time
         // StoreKit calls keep XCTest from attaching ("The test runner hung before establishing connection").
-        if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil {
+        if !AppModel.hostsUnitTests {
             let store = spud
             Task { await store.start() }
         }
+    }
+
+    /// The app was launched only to host the unit tests (XCTest's configuration is in its environment).
+    private static var hostsUnitTests: Bool {
+        return ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
     }
 
     private static func validHouse(_ ids: [String]) -> [String] {
