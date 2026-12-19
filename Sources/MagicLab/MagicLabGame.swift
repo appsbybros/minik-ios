@@ -212,6 +212,9 @@ final class MagicLabGame: ObservableObject {
     var onLearning: (MagicLabLearningAnswer) -> Void = { _ in }
     /// The parent's setting: Minik's "Well done!" at a unit's end.
     var encourage = true
+    /// QA only (MagicLabQAScene): the first layout shows the scene's state instead of the entry, in the same pass, so
+    /// a screenshot never catches the entry first.
+    var startForQA: (@MainActor (MagicLabGame) -> Void)?
 
     let course: MagicLabCourse
     let videoPlayer: AVPlayer?
@@ -226,8 +229,7 @@ final class MagicLabGame: ObservableObject {
     private var animationEnd = Date.distantPast
     private var size: CGSize = .zero
     private var fontScale: CGFloat = 1
-    /// The first layout has come (the entry, or a focused round, is on screen). The QA scenes wait for it.
-    private(set) var started = false
+    private var started = false
     private(set) var locale: InterfaceLocaleID = .english
 
     // The task on screen.
@@ -298,7 +300,9 @@ final class MagicLabGame: ObservableObject {
         self.locale = locale
         if !started {
             started = true
-            if let focusTopic {
+            if let startForQA {
+                startForQA(self)
+            } else if let focusTopic {
                 // Straight into the topic's tasks (no entry, no lesson): the parents chose what to practise.
                 focusRound = true
                 startPractice(focusTopic)

@@ -135,6 +135,9 @@ or changed): `entry`, `start`, `book`, `teach`, `teachShin`, `sound`, `alone`, `
 `en-book`, `en-teach`, `en-case`, `en-sounds`, `en-begin`, `en-vowels`, `en-blend`, `en-families`, `en-digraphs`,
 `en-hfw`, `en-sentence`, `en-hint`, `en-unit`, `en-card`.
 
+A scene is set in the lab's first layout (`MagicLabGame.startForQA`, QA only; nil in the app), not after it: a scene
+that set its state after a wait was caught on the entry by the 8-second captures (runs 50444390717, 50455047682).
+
 ## Recorded Hebrew (Hila)
 
 `tools/hebrew-speech/magic_lab.py` lists every Hebrew text the lab says: 99 sounds (keys `magiclab sound …`),
@@ -151,3 +154,6 @@ device's Hebrew voice says them with Android's spellings.
   MagicLabSpeechTests 8). The 18 failing ProductConfigurationTests also fail on main or on the other ports' check
   branches (LanguageFirstLetter*, LanguageLetterPairs, LanguageTower, LanguageWordCatalog 1270 vs 1269,
   LanguageWordContentProvider, ModernPongParity); none is new.
+- Compile Check run 50453769609 (299a6f92): both apps build, the 51 Magic Lab tests pass. The same failures, plus
+  LanguageFirstLetterChoice testPromptUsesExactlyOneImageAssetForEnglishAndHebrew (passed in 50440318880; a
+  Language test on the word catalog, untouched here).

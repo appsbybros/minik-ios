@@ -99,19 +99,12 @@ enum MagicLabQAScene: String, CaseIterable {
 
 struct MagicLabQAScreen: View {
     let scene: MagicLabQAScene
-    @StateObject private var game: MagicLabGame
+    let englishOnly: Bool
     @Environment(\.interfaceLocaleID) private var interfaceLocaleID
 
     init(scene: MagicLabQAScene, englishOnly: Bool) {
         self.scene = scene
-        let store = MagicLabMemoryProgressStore()
-        let course: MagicLabCourse = scene.course == .english
-            ? EnglishLabCourse(store: store, englishOnly: englishOnly, random: MagicLabRandom(seed: 11))
-            : HebrewLabCourse(store: store, random: MagicLabRandom(seed: 11))
-        if scene != .start {
-            course.jump(to: scene.place.topic, stage: scene.place.stage, taught: true)
-        }
-        _game = StateObject(wrappedValue: MagicLabGame(course: course, seed: 7, speaks: false, playsMedia: false, ambient: false))
+        self.englishOnly = englishOnly
     }
 
     var body: some View {
@@ -129,24 +122,35 @@ struct MagicLabQAScreen: View {
                 }
             }
         default:
-            MagicLabView(game: game, onExit: {})
-                .task { await prepare() }
+            MagicLabView(game: Self.makeGame(scene, englishOnly: englishOnly), onExit: {})
         }
     }
 
-    /// Waits for the screen's first layout (which shows the entry), then puts the lab where the scene shows it. A
-    /// fixed wait was not enough on a slow first launch: the entry came after the scene's state and covered it.
+    /// The lab at the scene's place. Its first layout puts it where the scene shows it, in the same pass as the layout
+    /// (no entry first and no wait): a scene that set its state after a wait (a fixed 0.4 s, then a poll of the first
+    /// layout) still showed the entry in some 8-second captures (runs 50444390717 and 50455047682, English).
     @MainActor
-    private func prepare() async {
-        var tries = 0
-        while !game.started && tries < 150 {
-            try? await Task.sleep(nanoseconds: 100_000_000)
-            tries += 1
+    static func makeGame(_ scene: MagicLabQAScene, englishOnly: Bool) -> MagicLabGame {
+        let store = MagicLabMemoryProgressStore()
+        let course: MagicLabCourse = scene.course == .english
+            ? EnglishLabCourse(store: store, englishOnly: englishOnly, random: MagicLabRandom(seed: 11))
+            : HebrewLabCourse(store: store, random: MagicLabRandom(seed: 11))
+        if scene != .start {
+            course.jump(to: scene.place.topic, stage: scene.place.stage, taught: true)
         }
-        try? await Task.sleep(nanoseconds: 300_000_000)
+        let game = MagicLabGame(course: course, seed: 7, speaks: false, playsMedia: false, ambient: false)
         switch scene {
         case .entry, .start, .enEntry, .card, .enCard:
-            game.showEntry()
+            break // The lab's own start: the entry.
+        default:
+            game.startForQA = { game in prepare(game, scene) }
+        }
+        return game
+    }
+
+    @MainActor
+    private static func prepare(_ game: MagicLabGame, _ scene: MagicLabQAScene) {
+        switch scene {
         case .book, .enBook:
             game.showBookForQA()
         case .teach:
@@ -164,7 +168,10 @@ struct MagicLabQAScreen: View {
             game.showRisenForQA(LabRisen(picture: word?.picture, text: word?.pointed))
         case .hint, .hintBottle, .enHint:
             game.showTaskForQA()
-            await chooseTwoWrong()
+            Task { @MainActor [weak game] in
+                guard let game else { return }
+                await chooseTwoWrong(game)
+            }
         default:
             game.showTaskForQA()
         }
@@ -172,7 +179,7 @@ struct MagicLabQAScreen: View {
 
     /// Two wrong answers, one after the other, then the hint.
     @MainActor
-    private func chooseTwoWrong() async {
+    private static func chooseTwoWrong(_ game: MagicLabGame) async {
         guard let task = game.task else { return }
         let wrong = task.options.indices.filter { !task.correct.contains($0) }
         for i in wrong.prefix(2) {
