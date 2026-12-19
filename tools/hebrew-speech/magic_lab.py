@@ -154,6 +154,7 @@ LAB_SAID = {
     'שיקויי': '{ʃi.ku.ˈjej|שיקויי}',          # potions of (the topic's name)
     # The names of the vowels.
     'חולם': '{χo.ˈlam|חולם}', 'סגול': '{se.ˈgol|סגול}', 'צירה': '{tse.ˈʁe|צירה}', 'וצירה': '{ve.tse.ˈʁe|וצירה}',
+    'ופתח': '{ve.pa.ˈtaχ|ופתח}',             # "kamatz and patach": ve-pa-TACH (owner, website 2026-11-04; וּפַתָּח said "ve-te-ah")
     # Letters on their own are said by name (LETTER_NAMES): "ב, כ ו־פ" is "...and pe" (the owner's ve-pe on Android).
     'ב, כ ו־פ': 'בֵּת, כָּף וְפֵּי',
     'האות ו': 'האות וָו',
