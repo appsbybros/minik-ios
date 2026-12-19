@@ -206,8 +206,10 @@ final class BigSmallEqualGame: ObservableObject {
             instruction: chosen.instruction,
             titleWidth: titleWidth,
             instructionWidth: instructionWidth,
-            titleOffset: ToyStoreTextMeasure.bodyOffset(chosen.title, width: titleWidth, height: l.title.height),
-            instructionOffset: ToyStoreTextMeasure.bodyOffset(chosen.instruction, width: instructionWidth, height: l.instruction.height)
+            // Centred on the letters' body as drawn (TextInk): the store's measure takes Fredoka's ascender, but
+            // Hebrew falls back to the system font, so the Hebrew title sat about 2 pt low (UI rule 1).
+            titleOffset: TextInk.bodyOffset(chosen.title.attributed, width: titleWidth, height: l.title.height),
+            instructionOffset: TextInk.bodyOffset(chosen.instruction.attributed, width: instructionWidth, height: l.instruction.height)
         )
         layout = l
         // Every sign at home at once, the placed one in the middle square (the dragged one stays under the finger).

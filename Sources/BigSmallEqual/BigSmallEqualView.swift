@@ -349,7 +349,9 @@ struct BigSmallEqualVideoView: View {
                     .lineLimit(1)
                     .padding(.horizontal, 28)
                     .frame(minWidth: 140, minHeight: 52, maxHeight: 52)
-                    .offset(y: MinikPretty.inkCenterOffset(skip, fontSize: 19))
+                    // Centred on the letters' body (TextInk), not the whole ink, which the descender of "Skip" lifts.
+                    .offset(y: TextInk.bodyOffset(skip, font: UIFont(name: "Fredoka-Bold", size: 19)
+                        ?? UIFont.systemFont(ofSize: 19, weight: .bold)))
                     .background(
                         RoundedRectangle(cornerRadius: 26, style: .continuous)
                             .fill(Color.white.opacity(0xF2 / 255.0))
