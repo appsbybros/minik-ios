@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_cpp_001" level="1">
+    <prompt lang="en">Which function must every C++ program define as its starting point?</prompt>
+    <answer correct="false">start()</answer>
+    <answer correct="false">run()</answer>
+    <answer correct="false">init()</answer>
+    <answer correct="true">main()</answer>
+    <explanation lang="en">Execution begins in main, and the value it returns becomes the program's exit status.</explanation>
+  </question>
+  <question id="prog_cpp_002" level="1">
+    <prompt lang="en">Which header must be included to use std::cout?</prompt>
+    <answer correct="false">&lt;stdout&gt;</answer>
+    <answer correct="false">&lt;console&gt;</answer>
+    <answer correct="true">&lt;iostream&gt;</answer>
+    <answer correct="false">&lt;iostream.h&gt;</answer>
+    <explanation lang="en">&lt;iostream&gt; declares the standard stream objects std::cin, std::cout and std::cerr.</explanation>
+  </question>
+  <question id="prog_cpp_003" level="1">
+    <prompt lang="en">Which line prints Hello and then starts a new line?</prompt>
+    <answer correct="false">std::cout &gt;&gt; "Hello\n";</answer>
+    <answer correct="true">std::cout &lt;&lt; "Hello\n";</answer>
+    <answer correct="false">std::cin &lt;&lt; "Hello\n";</answer>
+    <answer correct="false">cout.println("Hello");</answer>
+    <explanation lang="en">&lt;&lt; inserts data into an output stream, and the \n escape inside the string is a newline character.</explanation>
+  </question>
+  <question id="prog_cpp_004" level="1">
+    <prompt lang="en">Which operator reads a value from std::cin into a variable x?</prompt>
+    <answer correct="false">&lt;&lt;</answer>
+    <answer correct="false">-&gt;</answer>
+    <answer correct="true">&gt;&gt;</answer>
+    <answer correct="false">::</answer>
+    <explanation lang="en">std::cin &gt;&gt; x; extracts a value from the input stream. The &lt;&lt; operator is used for output, as with std::cout.</explanation>
+  </question>
+  <question id="prog_cpp_005" level="1">
+    <prompt lang="en">What does a line like #include &lt;vector&gt; do?</prompt>
+    <answer correct="false">Runs that file as a separate helper program</answer>
+    <answer correct="true">Inserts the file's text into the source</answer>
+    <answer correct="false">Links a library while the program runs</answer>
+    <answer correct="false">Downloads a package from the internet</answer>
+    <explanation lang="en">Before compiling, the preprocessor replaces the #include line with the entire contents of the header.</explanation>
+  </question>
+  <question id="prog_cpp_006" level="1">
+    <prompt lang="en">In std::cout, what does the std:: part mean?</prompt>
+    <answer correct="true">cout belongs to the namespace std</answer>
+    <answer correct="false">cout is a pointer named std</answer>
+    <answer correct="false">It calls a function named std</answer>
+    <answer correct="false">It marks cout as static</answer>
+    <explanation lang="en">The standard library lives in namespace std, and the scope operator :: names something declared inside it.</explanation>
+  </question>
+  <question id="prog_cpp_007" level="1">
+    <prompt lang="en">Which value returned from main tells the system that the program succeeded?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">true</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">255</answer>
+    <explanation lang="en">Returning 0 (or EXIT_SUCCESS) means success. If main reaches its end without a return, it returns 0.</explanation>
+  </question>
+  <question id="prog_cpp_008" level="1">
+    <prompt lang="en">What is the main job of a C++ compiler?</prompt>
+    <answer correct="true">Translating source code into machine code</answer>
+    <answer correct="false">Running the code line by line</answer>
+    <answer correct="false">Formatting the source code</answer>
+    <answer correct="false">Finding bugs while the program runs</answer>
+    <explanation lang="en">The compiler turns each source file into object code, and the linker then joins the pieces into an executable.</explanation>
+  </question>
+  <question id="prog_cpp_009" level="1">
+    <prompt lang="en">int a = 9, b = 4; What does std::cout &lt;&lt; a / b; print?</prompt>
+    <answer correct="false">2.25</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">2.3</answer>
+    <explanation lang="en">Dividing two ints gives an int: the fraction is cut off toward zero, so 9 / 4 is 2.</explanation>
+  </question>
+  <question id="prog_cpp_010" level="1">
+    <prompt lang="en">What is the value of 23 % 4?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">5.75</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">3</answer>
+    <explanation lang="en">% gives the remainder of integer division: 23 = 5 * 4 + 3, so the remainder is 3.</explanation>
+  </question>
+  <question id="prog_cpp_011" level="1">
+    <prompt lang="en">What is the name of the C++ type whose only values are true and false?</prompt>
+    <answer correct="false">boolean</answer>
+    <answer correct="false">bit</answer>
+    <answer correct="false">logical</answer>
+    <answer correct="true">bool</answer>
+    <explanation lang="en">C++ calls its logical type bool. In arithmetic, true converts to 1 and false converts to 0.</explanation>
+  </question>
+  <question id="prog_cpp_012" level="1">
+    <prompt lang="en">Which of these is a char literal, a single character?</prompt>
+    <answer correct="false">"A"</answer>
+    <answer correct="true">'A'</answer>
+    <answer correct="false">A</answer>
+    <answer correct="false">#A</answer>
+    <explanation lang="en">Single quotes make a char literal. Double quotes make a string literal: an array of chars that ends with '\0'.</explanation>
+  </question>
+  <question id="prog_cpp_013" level="1">
+    <prompt lang="en">What is std::vector&lt;int&gt;?</prompt>
+    <answer correct="true">An array of ints that can grow and shrink</answer>
+    <answer correct="false">A math vector with x, y and z parts</answer>
+    <answer correct="false">A fixed list of exactly 10 numbers</answer>
+    <answer correct="false">A pointer to a single int</answer>
+    <explanation lang="en">std::vector is a dynamic array: its elements sit next to each other in memory, and it resizes itself as needed.</explanation>
+  </question>
+  <question id="prog_cpp_014" level="1">
+    <prompt lang="en">Which call adds the value 7 to the end of std::vector&lt;int&gt; v?</prompt>
+    <answer correct="true">v.push_back(7);</answer>
+    <answer correct="false">v.add(7);</answer>
+    <answer correct="false">v.append(7);</answer>
+    <answer correct="false">v.put(7);</answer>
+    <explanation lang="en">push_back adds a copy of the value after the last element, and the vector's size grows by one.</explanation>
+  </question>
+  <question id="prog_cpp_015" level="1">
+    <prompt lang="en">std::vector&lt;int&gt; v{4, 8, 15}; What does v.size() return?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">15</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">4</answer>
+    <explanation lang="en">size() returns how many elements the vector holds. The braces list three values, so it is 3.</explanation>
+  </question>
+  <question id="prog_cpp_016" level="1">
+    <prompt lang="en">std::string s = "Hi"; s += "!"; What does s contain now?</prompt>
+    <answer correct="false">Hi</answer>
+    <answer correct="false">!Hi</answer>
+    <answer correct="false">An error: += needs numbers</answer>
+    <answer correct="true">Hi!</answer>
+    <explanation lang="en">For std::string, += appends text to the end, so "Hi" becomes "Hi!".</explanation>
+  </question>
+  <question id="prog_cpp_017" level="1">
+    <prompt lang="en">const int n = 5; n = 6; What happens?</prompt>
+    <answer correct="false">n becomes 6</answer>
+    <answer correct="false">n silently stays 5</answer>
+    <answer correct="true">A compile error</answer>
+    <answer correct="false">A crash at run time</answer>
+    <explanation lang="en">A const variable can't be assigned after it is initialized, so the compiler rejects the assignment.</explanation>
+  </question>
+  <question id="prog_cpp_018" level="1">
+    <prompt lang="en">What does the void in void greet() mean?</prompt>
+    <answer correct="false">greet takes no arguments</answer>
+    <answer correct="true">greet returns no value</answer>
+    <answer correct="false">greet has an empty body</answer>
+    <answer correct="false">greet can't be called</answer>
+    <explanation lang="en">void as a return type means the function returns nothing. It can still end early with return;.</explanation>
+  </question>
+  <question id="prog_cpp_019" level="1">
+    <prompt lang="en">int x = 1; int&amp; r = x; r = 10; What is x now?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">10</answer>
+    <answer correct="false">11</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">A reference is another name for an existing variable, so assigning through r changes x itself.</explanation>
+  </question>
+  <question id="prog_cpp_020" level="1">
+    <prompt lang="en">int x = 7; What does the expression &amp;x give?</prompt>
+    <answer correct="false">The value 7</answer>
+    <answer correct="false">A copy of x</answer>
+    <answer correct="false">The number of bytes x takes up</answer>
+    <answer correct="true">The memory address of x</answer>
+    <explanation lang="en">The unary &amp; operator returns a pointer to x, which can be stored in a variable of type int*.</explanation>
+  </question>
+  <question id="prog_cpp_021" level="1">
+    <prompt lang="en">int x = 7; int* p = &amp;x; What is the value of *p?</prompt>
+    <answer correct="false">The address of x</answer>
+    <answer correct="true">7</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">The address of p</answer>
+    <explanation lang="en">*p dereferences the pointer: it reaches the object p points to, which is x, holding 7.</explanation>
+  </question>
+  <question id="prog_cpp_022" level="1">
+    <prompt lang="en">What does int* p = nullptr; mean?</prompt>
+    <answer correct="true">p points to no object</answer>
+    <answer correct="false">p points to the value 0</answer>
+    <answer correct="false">p is a deleted pointer</answer>
+    <answer correct="false">p points to random memory</answer>
+    <explanation lang="en">nullptr is the null pointer literal. Dereferencing a null pointer is undefined behaviour, so check it first.</explanation>
+  </question>
+  <question id="prog_cpp_023" level="1">
+    <prompt lang="en">auto x = 3.5; Which type does the compiler give x?</prompt>
+    <answer correct="false">float</answer>
+    <answer correct="false">int</answer>
+    <answer correct="false">auto</answer>
+    <answer correct="true">double</answer>
+    <explanation lang="en">auto takes the type of the initializer. A literal like 3.5 is a double; 3.5f would be a float.</explanation>
+  </question>
+  <question id="prog_cpp_024" level="1">
+    <prompt lang="en">How is the destructor of class Point declared?</prompt>
+    <answer correct="false">void ~Point();</answer>
+    <answer correct="false">Point::delete();</answer>
+    <answer correct="true">~Point();</answer>
+    <answer correct="false">destructor Point();</answer>
+    <explanation lang="en">A destructor is named ~ followed by the class name. It has no return type and runs when the object is destroyed.</explanation>
+  </question>
+  <question id="prog_cpp_025" level="1">
+    <prompt lang="en">What does std::cout &lt;&lt; 2 + 3 * 4; print?</prompt>
+    <answer correct="false">20</answer>
+    <answer correct="true">14</answer>
+    <answer correct="false">234</answer>
+    <answer correct="false">24</answer>
+    <explanation lang="en">* has higher precedence than +, so 3 * 4 = 12 is computed first, and only then is 2 added.</explanation>
+  </question>
+  <question id="prog_cpp_026" level="1">
+    <prompt lang="en">std::vector&lt;int&gt; v{1, 2, 3}; Which loop visits each element of v?</prompt>
+    <answer correct="true">for (int x : v)</answer>
+    <answer correct="false">for (int x in v)</answer>
+    <answer correct="false">foreach (int x : v)</answer>
+    <answer correct="false">for v as int x</answer>
+    <explanation lang="en">The range-based for loop, for (int x : v), hands each element of v to x in turn.</explanation>
+  </question>
+  <question id="prog_cpp_027" level="1">
+    <prompt lang="en">Which name can be used for a C++ variable?</prompt>
+    <answer correct="false">2nd_score</answer>
+    <answer correct="false">score-2</answer>
+    <answer correct="true">score_2</answer>
+    <answer correct="false">double</answer>
+    <explanation lang="en">Names may contain letters, digits and _, but can't start with a digit or be a keyword like double.</explanation>
+  </question>
+  <question id="prog_cpp_028" level="1">
+    <prompt lang="en">int a[4] = {5, 6, 7, 8}; What is a[2]?</prompt>
+    <answer correct="false">6</answer>
+    <answer correct="false">5</answer>
+    <answer correct="true">7</answer>
+    <answer correct="false">8</answer>
+    <explanation lang="en">Array indexes start at 0, so a[0] is 5, a[1] is 6 and a[2] is 7.</explanation>
+  </question>
+  <question id="prog_cpp_029" level="1">
+    <prompt lang="en">{ int n = 3; } std::cout &lt;&lt; n; What happens?</prompt>
+    <answer correct="true">A compile error: n is unknown here</answer>
+    <answer correct="false">It prints 3</answer>
+    <answer correct="false">It prints 0</answer>
+    <answer correct="false">It prints whatever value is left in memory</answer>
+    <explanation lang="en">A variable declared inside braces exists only in that block, so the name n is unknown after the }.</explanation>
+  </question>
+  <question id="prog_cpp_030" level="1">
+    <prompt lang="en">A program defines int Main() but no main(). What happens when it is built?</prompt>
+    <answer correct="false">Main() runs as usual</answer>
+    <answer correct="false">Main() is renamed to main()</answer>
+    <answer correct="true">The build fails: no main is found</answer>
+    <answer correct="false">It runs but prints nothing</answer>
+    <explanation lang="en">C++ is case-sensitive, so Main and main are different names. The linker finds no main and reports an error.</explanation>
+  </question>
+  <question id="prog_cpp_031" level="1">
+    <prompt lang="en">What does using namespace std; at the top of a .cpp file allow?</prompt>
+    <answer correct="false">Using the standard library at all</answer>
+    <answer correct="true">Writing cout instead of std::cout</answer>
+    <answer correct="false">Getting faster compiled code</answer>
+    <answer correct="false">Skipping the #include lines</answer>
+    <explanation lang="en">It brings every std name into scope. Without it the code works just the same, only with the std:: prefix.</explanation>
+  </question>
+  <question id="prog_cpp_032" level="1">
+    <prompt lang="en">Which header declares std::string?</prompt>
+    <answer correct="false">&lt;cstring&gt;</answer>
+    <answer correct="true">&lt;string&gt;</answer>
+    <answer correct="false">&lt;text&gt;</answer>
+    <answer correct="false">&lt;str.h&gt;</answer>
+    <explanation lang="en">&lt;string&gt; declares std::string. &lt;cstring&gt; is different: it holds C functions such as strlen and strcpy.</explanation>
+  </question>
+  <question id="prog_cpp_033" level="1">
+    <prompt lang="en">What does a header file such as math_utils.h usually contain?</prompt>
+    <answer correct="false">The compiled machine code of a library</answer>
+    <answer correct="false">Only the main function</answer>
+    <answer correct="false">Documentation comments only</answer>
+    <answer correct="true">Declarations shared by .cpp files</answer>
+    <explanation lang="en">A header holds declarations like int add(int, int);, so every .cpp file that includes it can use the names.</explanation>
+  </question>
+  <question id="prog_cpp_034" level="1">
+    <prompt lang="en">bool ok = (5 &gt; 3) || (2 &gt; 4); What is ok?</prompt>
+    <answer correct="true">true</answer>
+    <answer correct="false">false</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">|| is logical OR: the result is true when at least one side is true, and 5 &gt; 3 is true.</explanation>
+  </question>
+  <question id="prog_cpp_035" level="1">
+    <prompt lang="en">What does the declaration int* p; create?</prompt>
+    <answer correct="false">An int named p with the value 0</answer>
+    <answer correct="false">An array of ints</answer>
+    <answer correct="true">A variable that holds an int's address</answer>
+    <answer correct="false">A reference to an int</answer>
+    <explanation lang="en">int* is a pointer to int, so p can store the address of an int, as in p = &amp;x;.</explanation>
+  </question>
+  <question id="prog_cpp_036" level="1">
+    <prompt lang="en">What does the expression new int(5) return?</prompt>
+    <answer correct="false">The number 5</answer>
+    <answer correct="false">A reference to a new int holding 5</answer>
+    <answer correct="false">A copy of an int</answer>
+    <answer correct="true">A pointer to a new int holding 5</answer>
+    <explanation lang="en">new creates an object in dynamic memory (the heap) and returns its address. It lives until delete is called.</explanation>
+  </question>
+  <question id="prog_cpp_037" level="1">
+    <prompt lang="en">int* p = new int(5); What does delete p; do?</prompt>
+    <answer correct="true">Frees the int that p points to</answer>
+    <answer correct="false">Sets the int to 0</answer>
+    <answer correct="false">Deletes the variable p</answer>
+    <answer correct="false">Frees all of the program's memory</answer>
+    <explanation lang="en">delete destroys the object and returns its memory. p itself still exists, but it now dangles and must not be used.</explanation>
+  </question>
+  <question id="prog_cpp_038" level="1">
+    <prompt lang="en">What is a memory leak?</prompt>
+    <answer correct="false">Reading past the end of an array</answer>
+    <answer correct="false">Using a variable before setting it</answer>
+    <answer correct="false">Running out of stack in deep recursion</answer>
+    <answer correct="true">Memory from new that is never freed</answer>
+    <explanation lang="en">If nothing calls delete on memory from new, it stays taken until the program ends. Smart pointers prevent this.</explanation>
+  </question>
+  <question id="prog_cpp_039" level="1">
+    <prompt lang="en">What does std::cout &lt;&lt; "Sum: " &lt;&lt; 3 + 4; print?</prompt>
+    <answer correct="false">Sum: 3 + 4</answer>
+    <answer correct="true">Sum: 7</answer>
+    <answer correct="false">Sum: 34</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">+ binds tighter than &lt;&lt;, so 3 + 4 is computed first and the number 7 is sent to the stream after the text.</explanation>
+  </question>
+  <question id="prog_cpp_040" level="1">
+    <prompt lang="en">What is std::cerr meant for?</prompt>
+    <answer correct="false">Reading input that has errors</answer>
+    <answer correct="false">Counting compile errors</answer>
+    <answer correct="false">Clearing the screen</answer>
+    <answer correct="true">Writing error messages</answer>
+    <explanation lang="en">std::cerr is the standard error stream. It is flushed after every output, so messages show up right away.</explanation>
+  </question>
+  <question id="prog_cpp_041" level="2">
+    <prompt lang="en">double d = 10 / 4; What value does d hold?</prompt>
+    <answer correct="false">2.5</answer>
+    <answer correct="false">3</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="en">10 / 4 is integer division giving 2, and only then is it converted to double. Write 10.0 / 4 to get 2.5.</explanation>
+  </question>
+  <question id="prog_cpp_042" level="2">
+    <prompt lang="en">What is the real difference between struct and class in C++?</prompt>
+    <answer correct="false">A struct can't have functions</answer>
+    <answer correct="false">A struct can't inherit</answer>
+    <answer correct="false">A class is always created on the heap</answer>
+    <answer correct="true">The default access level</answer>
+    <explanation lang="en">Members and bases of a struct are public by default, and those of a class are private. Otherwise they're the same.</explanation>
+  </question>
+  <question id="prog_cpp_043" level="2">
+    <prompt lang="en">How does std::endl differ from writing '\n'?</prompt>
+    <answer correct="false">It works on all systems; '\n' doesn't</answer>
+    <answer correct="false">It adds two line breaks</answer>
+    <answer correct="true">It also flushes the stream</answer>
+    <answer correct="false">There is no difference</answer>
+    <explanation lang="en">std::endl writes '\n' and then flushes the buffer. Flushing often inside loops can slow the output down.</explanation>
+  </question>
+  <question id="prog_cpp_044" level="2">
+    <prompt lang="en">void f(int&amp; x) { x = 10; } int a = 1; f(a); What is a now?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">11</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">10</answer>
+    <explanation lang="en">x is a reference parameter, so it refers to a itself, and the assignment inside f changes a.</explanation>
+  </question>
+  <question id="prog_cpp_045" level="2">
+    <prompt lang="en">Why is a parameter often written as const std::string&amp; s?</prompt>
+    <answer correct="false">So the function can edit the caller's text</answer>
+    <answer correct="false">To make a copy that is safe to edit</answer>
+    <answer correct="true">To avoid a copy and block changes</answer>
+    <answer correct="false">Because strings can't be passed by value</answer>
+    <explanation lang="en">The reference avoids copying the string, and const stops the function from changing the caller's object.</explanation>
+  </question>
+  <question id="prog_cpp_046" level="2">
+    <prompt lang="en">void greet(int times = 2); What value does times get in the call greet();?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">A garbage value</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">A default argument is used when the caller leaves that argument out, so greet() is the same as greet(2).</explanation>
+  </question>
+  <question id="prog_cpp_047" level="2">
+    <prompt lang="en">std::vector&lt;int&gt; v{1, 2}; for (int x : v) x *= 2; What does v hold now?</prompt>
+    <answer correct="false">{2, 4}</answer>
+    <answer correct="false">{2, 2}</answer>
+    <answer correct="false">{1, 4}</answer>
+    <answer correct="true">{1, 2}</answer>
+    <explanation lang="en">int x is a copy of each element, so doubling it leaves v unchanged. Write for (int&amp; x : v) to change v.</explanation>
+  </question>
+  <question id="prog_cpp_048" level="2">
+    <prompt lang="en">int* a = new int[10]; How must this memory be freed?</prompt>
+    <answer correct="false">delete a;</answer>
+    <answer correct="true">delete[] a;</answer>
+    <answer correct="false">free(a);</answer>
+    <answer correct="false">a.delete();</answer>
+    <explanation lang="en">Memory from new[] must be freed with delete[]. Freeing it with plain delete or with free is undefined behaviour.</explanation>
+  </question>
+  <question id="prog_cpp_049" level="2">
+    <prompt lang="en">What do #pragma once or #ifndef include guards in a header prevent?</prompt>
+    <answer correct="false">Two .cpp files using the same header</answer>
+    <answer correct="false">The header being compiled at all</answer>
+    <answer correct="true">Its text being included twice in one file</answer>
+    <answer correct="false">Macros being defined in the header</answer>
+    <explanation lang="en">Without a guard, a header reached twice through nested includes repeats its definitions and causes errors.</explanation>
+  </question>
+  <question id="prog_cpp_050" level="2">
+    <prompt lang="en">A build fails with "undefined reference to foo()". Which stage reports this?</prompt>
+    <answer correct="false">The preprocessor</answer>
+    <answer correct="false">The compiler's syntax check</answer>
+    <answer correct="false">Running the program</answer>
+    <answer correct="true">The linker</answer>
+    <explanation lang="en">foo was declared, so every file compiled, but no object file defines it, so the linker can't resolve the call.</explanation>
+  </question>
+  <question id="prog_cpp_051" level="2">
+    <prompt lang="en">A std::map&lt;std::string, int&gt; has keys pear, apple and fig. In which order does a loop see them?</prompt>
+    <answer correct="false">pear, apple, fig</answer>
+    <answer correct="false">A random order on each run</answer>
+    <answer correct="true">apple, fig, pear</answer>
+    <answer correct="false">fig, pear, apple</answer>
+    <explanation lang="en">std::map keeps its keys sorted (with &lt; by default), so strings are visited in alphabetical order.</explanation>
+  </question>
+  <question id="prog_cpp_052" level="2">
+    <prompt lang="en">std::set&lt;int&gt; s{3, 1, 3, 2}; What does printing its elements in order show?</prompt>
+    <answer correct="false">3 1 3 2</answer>
+    <answer correct="true">1 2 3</answer>
+    <answer correct="false">1 2 3 3</answer>
+    <answer correct="false">3 2 1</answer>
+    <explanation lang="en">A set stores each value only once and keeps the values sorted, so the duplicate 3 is not kept.</explanation>
+  </question>
+  <question id="prog_cpp_053" level="2">
+    <prompt lang="en">std::vector&lt;int&gt; v(3); What does v.at(10) do?</prompt>
+    <answer correct="false">Returns 0</answer>
+    <answer correct="true">Throws std::out_of_range</answer>
+    <answer correct="false">Grows v to 11 elements</answer>
+    <answer correct="false">Returns a random value</answer>
+    <explanation lang="en">at() checks the index and throws std::out_of_range when it is too big. The [] operator does no such check.</explanation>
+  </question>
+  <question id="prog_cpp_054" level="2">
+    <prompt lang="en">Which line declares a constructor inside class Timer?</prompt>
+    <answer correct="false">void Timer();</answer>
+    <answer correct="false">Timer::new();</answer>
+    <answer correct="false">constructor Timer();</answer>
+    <answer correct="true">Timer();</answer>
+    <explanation lang="en">A constructor has the same name as its class and no return type, not even void. It runs when an object is created.</explanation>
+  </question>
+  <question id="prog_cpp_055" level="2">
+    <prompt lang="en">Which constructor sets the member x_ using a member initializer list?</prompt>
+    <answer correct="false">Point(int x) { x_(x); }</answer>
+    <answer correct="false">Point(int x) -&gt; x_(x) {}</answer>
+    <answer correct="true">Point(int x) : x_(x) {}</answer>
+    <answer correct="false">Point(int x) = x_(x) {}</answer>
+    <explanation lang="en">After the colon, members are initialized directly, before the body runs. This is required for const and reference members.</explanation>
+  </question>
+  <question id="prog_cpp_056" level="2">
+    <prompt lang="en">How does class Dog publicly inherit from class Animal?</prompt>
+    <answer correct="false">class Dog extends Animal</answer>
+    <answer correct="true">class Dog : public Animal</answer>
+    <answer correct="false">class Dog inherits Animal</answer>
+    <answer correct="false">class Dog(Animal)</answer>
+    <explanation lang="en">Base classes are listed after a colon. public keeps the public members of Animal public in Dog as well.</explanation>
+  </question>
+  <question id="prog_cpp_057" level="2">
+    <prompt lang="en">What does marking a member function virtual allow?</prompt>
+    <answer correct="false">Calling it before the object is created</answer>
+    <answer correct="false">Running it on another thread</answer>
+    <answer correct="true">Choosing the override at run time</answer>
+    <answer correct="false">Making every call run faster</answer>
+    <explanation lang="en">With virtual, a call through a Base* or Base&amp; runs the version of the object's real type, chosen at run time.</explanation>
+  </question>
+  <question id="prog_cpp_058" level="2">
+    <prompt lang="en">What is the recommended way to catch a standard exception?</prompt>
+    <answer correct="false">catch (std::exception e)</answer>
+    <answer correct="true">catch (const std::exception&amp; e)</answer>
+    <answer correct="false">catch (std::exception* e)</answer>
+    <answer correct="false">catch (e : std::exception)</answer>
+    <explanation lang="en">Catching by const reference avoids a copy and keeps the real derived type, so e.what() gives the right message.</explanation>
+  </question>
+  <question id="prog_cpp_059" level="2">
+    <prompt lang="en">What is a namespace mainly for?</prompt>
+    <answer correct="true">Grouping names to avoid clashes</answer>
+    <answer correct="false">Allocating memory faster</answer>
+    <answer correct="false">Hiding code from the debugger</answer>
+    <answer correct="false">Running some code at compile time</answer>
+    <explanation lang="en">Two libraries can each have a log() function. a::log and b::log are separate names, each in its own namespace.</explanation>
+  </question>
+  <question id="prog_cpp_060" level="2">
+    <prompt lang="en">enum class Color { Red, Green }; How is the value Red written outside the enum?</prompt>
+    <answer correct="false">Red</answer>
+    <answer correct="false">Color.Red</answer>
+    <answer correct="false">enum Red</answer>
+    <answer correct="true">Color::Red</answer>
+    <explanation lang="en">An enum class keeps its names in its own scope, so Color:: is needed. Its values don't convert to int without a cast.</explanation>
+  </question>
+  <question id="prog_cpp_061" level="2">
+    <prompt lang="en">std::unique_ptr&lt;Foo&gt; p = std::make_unique&lt;Foo&gt;(); What happens when p goes out of scope?</prompt>
+    <answer correct="false">Nothing; delete must be called</answer>
+    <answer correct="false">The Foo leaks</answer>
+    <answer correct="false">The Foo moves to the stack</answer>
+    <answer correct="true">The Foo is deleted automatically</answer>
+    <explanation lang="en">unique_ptr is the sole owner of the object and deletes it in its own destructor, so no manual delete is needed.</explanation>
+  </question>
+  <question id="prog_cpp_062" level="2">
+    <prompt lang="en">Which is a valid C++ lambda that returns its argument doubled?</prompt>
+    <answer correct="false">(int x) =&gt; x * 2</answer>
+    <answer correct="false">lambda x: x * 2</answer>
+    <answer correct="true">[](int x) { return x * 2; }</answer>
+    <answer correct="false">function(int x) { return x * 2; }</answer>
+    <explanation lang="en">A lambda starts with a capture list in square brackets, followed by parameters and a body: [](int x) { return x * 2; }.</explanation>
+  </question>
+  <question id="prog_cpp_063" level="2">
+    <prompt lang="en">std::vector&lt;int&gt; v{3, 1, 2}; std::sort(v.begin(), v.end()); What is v now?</prompt>
+    <answer correct="false">{3, 2, 1}</answer>
+    <answer correct="false">{3, 1, 2}</answer>
+    <answer correct="false">{2, 1, 3}</answer>
+    <answer correct="true">{1, 2, 3}</answer>
+    <explanation lang="en">std::sort from &lt;algorithm&gt; sorts the range in ascending order by default, using the &lt; operator.</explanation>
+  </question>
+  <question id="prog_cpp_064" level="2">
+    <prompt lang="en">std::string s = "planet"; What does s.substr(1, 3) return?</prompt>
+    <answer correct="false">"pla"</answer>
+    <answer correct="false">"la"</answer>
+    <answer correct="true">"lan"</answer>
+    <answer correct="false">"lane"</answer>
+    <explanation lang="en">substr(pos, count) takes count characters starting at index pos. Index 1 holds 'l', so the result is "lan".</explanation>
+  </question>
+  <question id="prog_cpp_065" level="2">
+    <prompt lang="en">std::string s = "cat"; What does s.find('z') return?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">An empty std::string</answer>
+    <answer correct="true">std::string::npos</answer>
+    <explanation lang="en">When find finds nothing, it returns the special value std::string::npos, so code compares with npos, not with 0.</explanation>
+  </question>
+  <question id="prog_cpp_066" level="2">
+    <prompt lang="en">int next() { static int n = 0; return ++n; } What does the third call to next() return?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">An error</answer>
+    <answer correct="true">3</answer>
+    <explanation lang="en">A static local is initialized once and keeps its value between calls, so the calls return 1, 2 and then 3.</explanation>
+  </question>
+  <question id="prog_cpp_067" level="2">
+    <prompt lang="en">int k = 1; switch (k) { case 1: std::cout &lt;&lt; "A"; case 2: std::cout &lt;&lt; "B"; } What prints?</prompt>
+    <answer correct="false">A</answer>
+    <answer correct="true">AB</answer>
+    <answer correct="false">B</answer>
+    <answer correct="false">Nothing</answer>
+    <explanation lang="en">Without break, execution falls through from case 1 straight into case 2, so both A and B are printed.</explanation>
+  </question>
+  <question id="prog_cpp_068" level="2">
+    <prompt lang="en">int i = 3; int j = ++i * 2; What are i and j?</prompt>
+    <answer correct="false">i = 3, j = 6</answer>
+    <answer correct="false">i = 4, j = 6</answer>
+    <answer correct="true">i = 4, j = 8</answer>
+    <answer correct="false">i = 3, j = 8</answer>
+    <explanation lang="en">The prefix ++ raises i to 4 first and yields the new value, so j is 4 * 2, which is 8.</explanation>
+  </question>
+  <question id="prog_cpp_069" level="2">
+    <prompt lang="en">Which sizeof value does the C++ standard guarantee on every platform?</prompt>
+    <answer correct="true">sizeof(char) == 1</answer>
+    <answer correct="false">sizeof(int) == 4</answer>
+    <answer correct="false">sizeof(long) == 8</answer>
+    <answer correct="false">sizeof(bool) == 1</answer>
+    <explanation lang="en">sizeof counts in units of char, so sizeof(char) is 1 by definition. The other sizes vary between platforms.</explanation>
+  </question>
+  <question id="prog_cpp_070" level="2">
+    <prompt lang="en">Which integer type does the standard guarantee to be at least 64 bits wide?</prompt>
+    <answer correct="false">int</answer>
+    <answer correct="false">long</answer>
+    <answer correct="false">short</answer>
+    <answer correct="true">long long</answer>
+    <explanation lang="en">long long must have at least 64 bits. int is only guaranteed 16 and long 32, though both are often larger.</explanation>
+  </question>
+  <question id="prog_cpp_071" level="2">
+    <prompt lang="en">What happens with the line int n{3.7};?</prompt>
+    <answer correct="true">A compile error (narrowing)</answer>
+    <answer correct="false">n becomes 3 (the fraction is dropped)</answer>
+    <answer correct="false">n becomes 4</answer>
+    <answer correct="false">n becomes 3.7</answer>
+    <explanation lang="en">Brace initialization forbids narrowing conversions such as double to int. int n = 3.7; would compile and give 3.</explanation>
+  </question>
+  <question id="prog_cpp_072" level="2">
+    <prompt lang="en">What happens when a function contains int&amp; r; with no initializer?</prompt>
+    <answer correct="true">A compile error</answer>
+    <answer correct="false">r refers to nothing</answer>
+    <answer correct="false">r refers to a temporary 0</answer>
+    <answer correct="false">r is null</answer>
+    <explanation lang="en">A reference must be bound to an object when it is created and can't be rebound later, so it needs an initializer.</explanation>
+  </question>
+  <question id="prog_cpp_073" level="2">
+    <prompt lang="en">struct P { P(int x); }; What happens with the line P p;?</prompt>
+    <answer correct="false">P(int) is called with x = 0 automatically</answer>
+    <answer correct="true">A compile error: there is no P()</answer>
+    <answer correct="false">p is left uninitialized</answer>
+    <answer correct="false">p is set to nullptr</answer>
+    <explanation lang="en">Declaring any constructor stops the compiler from generating P(). Add P() = default; or pass an argument.</explanation>
+  </question>
+  <question id="prog_cpp_074" level="2">
+    <prompt lang="en">Point* q = &amp;pt; Which expression reads the member x through q?</prompt>
+    <answer correct="false">q.x</answer>
+    <answer correct="false">*q.x</answer>
+    <answer correct="false">q::x</answer>
+    <answer correct="true">q-&gt;x</answer>
+    <explanation lang="en">-&gt; reaches a member through a pointer, and q-&gt;x means (*q).x. *q.x fails because the dot binds tighter than *.</explanation>
+  </question>
+  <question id="prog_cpp_075" level="2">
+    <prompt lang="en">Why write int add(int a, int b); before main when add is defined further down?</prompt>
+    <answer correct="false">To run add at startup</answer>
+    <answer correct="true">To declare add so main can call it</answer>
+    <answer correct="false">To make add inline</answer>
+    <answer correct="false">To define a second, overloaded version of add</answer>
+    <explanation lang="en">A name must be declared before it is used. The declaration gives the compiler the signature; the definition can come later.</explanation>
+  </question>
+  <question id="prog_cpp_076" level="2">
+    <prompt lang="en">What is CMake mainly used for in C++ projects?</prompt>
+    <answer correct="false">Editing source code</answer>
+    <answer correct="false">Formatting the code</answer>
+    <answer correct="true">Generating build files for a project</answer>
+    <answer correct="false">Running the project's unit tests only</answer>
+    <explanation lang="en">CMakeLists.txt describes targets and sources, and CMake turns it into build files for Make, Ninja or Visual Studio.</explanation>
+  </question>
+  <question id="prog_cpp_077" level="2">
+    <prompt lang="en">What does a breakpoint do in a debugger such as gdb or Visual Studio?</prompt>
+    <answer correct="false">Stops the build when there is an error</answer>
+    <answer correct="true">Pauses the program at a chosen line</answer>
+    <answer correct="false">Deletes a line of code</answer>
+    <answer correct="false">Splits the program into threads</answer>
+    <explanation lang="en">When execution reaches the breakpoint, the program pauses so its variables and call stack can be inspected.</explanation>
+  </question>
+  <question id="prog_cpp_078" level="2">
+    <prompt lang="en">int x = 5; if (x = 0) std::cout &lt;&lt; "zero"; What happens?</prompt>
+    <answer correct="true">Nothing prints, and x becomes 0</answer>
+    <answer correct="false">zero is printed</answer>
+    <answer correct="false">Nothing prints, and x still holds 5</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">= assigns; it does not compare. The condition's value is the new value of x, 0, which counts as false.</explanation>
+  </question>
+  <question id="prog_cpp_079" level="2">
+    <prompt lang="en">std::vector&lt;int&gt; v{1, 2, 3}; auto it = std::find(v.begin(), v.end(), 9); What is it?</prompt>
+    <answer correct="false">nullptr</answer>
+    <answer correct="false">v.begin()</answer>
+    <answer correct="true">v.end()</answer>
+    <answer correct="false">An exception is thrown</answer>
+    <explanation lang="en">std::find returns the end iterator when the value is missing, so check it != v.end() before using *it.</explanation>
+  </question>
+  <question id="prog_cpp_080" level="2">
+    <prompt lang="en">void show(int); and void show(double); are both declared. Which one runs for show(2.5)?</prompt>
+    <answer correct="false">show(int)</answer>
+    <answer correct="true">show(double)</answer>
+    <answer correct="false">Both, one after the other</answer>
+    <answer correct="false">A compile error: duplicate names</answer>
+    <explanation lang="en">This is overloading: one name with different parameters. The compiler picks the best match, here double.</explanation>
+  </question>
+  <question id="prog_cpp_081" level="3">
+    <prompt lang="en">std::vector&lt;int&gt; v(3); What does v[10] = 1; do?</prompt>
+    <answer correct="false">Throws std::out_of_range</answer>
+    <answer correct="true">Undefined behaviour</answer>
+    <answer correct="false">Grows the vector</answer>
+    <answer correct="false">Nothing; it is ignored</answer>
+    <explanation lang="en">The [] operator doesn't check bounds, so writing past the end is undefined: it may crash or silently corrupt memory.</explanation>
+  </question>
+  <question id="prog_cpp_082" level="3">
+    <prompt lang="en">std::vector&lt;int&gt; a(3), b{3}; What are a.size() and b.size()?</prompt>
+    <answer correct="false">3 and 3</answer>
+    <answer correct="false">1 and 1</answer>
+    <answer correct="true">3 and 1</answer>
+    <answer correct="false">1 and 3</answer>
+    <explanation lang="en">Parentheses call the size constructor (three zeros). Braces prefer the initializer_list constructor: one element, 3.</explanation>
+  </question>
+  <question id="prog_cpp_083" level="3">
+    <prompt lang="en">auto s = "hi"; What is the type of s?</prompt>
+    <answer correct="true">const char*</answer>
+    <answer correct="false">std::string</answer>
+    <answer correct="false">char[3]</answer>
+    <answer correct="false">std::string_view</answer>
+    <explanation lang="en">A string literal is a const char[3] array, which decays to a pointer when auto deduces by value. Use std::string s = "hi";.</explanation>
+  </question>
+  <question id="prog_cpp_084" level="3">
+    <prompt lang="en">int a = 1, b = 2; const int* p = &amp;a; Which line does not compile?</prompt>
+    <answer correct="true">*p = 5;</answer>
+    <answer correct="false">p = &amp;b;</answer>
+    <answer correct="false">int c = *p;</answer>
+    <answer correct="false">p = nullptr;</answer>
+    <explanation lang="en">const int* is a pointer to const: the int can't be changed through p, but p may point elsewhere. int* const p is the reverse.</explanation>
+  </question>
+  <question id="prog_cpp_085" level="3">
+    <prompt lang="en">Which non-static member functions can be called on a const Widget object?</prompt>
+    <answer correct="false">All public ones</answer>
+    <answer correct="true">Only those declared const</answer>
+    <answer correct="false">Only those that return void</answer>
+    <answer correct="false">Only those with no parameters</answer>
+    <explanation lang="en">A const member function, like int size() const;, promises not to change the object, so only those work on a const object.</explanation>
+  </question>
+  <question id="prog_cpp_086" level="3">
+    <prompt lang="en">Widget a; Widget b = a; Which special member function creates b?</prompt>
+    <answer correct="false">The copy assignment operator</answer>
+    <answer correct="true">The copy constructor</answer>
+    <answer correct="false">The default constructor</answer>
+    <answer correct="false">The move assignment operator</answer>
+    <explanation lang="en">The = in a declaration is initialization, not assignment, so b is built by Widget(const Widget&amp;).</explanation>
+  </question>
+  <question id="prog_cpp_087" level="3">
+    <prompt lang="en">struct Meter { explicit Meter(double v); }; void walk(Meter m); What happens with walk(5.0);?</prompt>
+    <answer correct="true">A compile error: no implicit conversion</answer>
+    <answer correct="false">5.0 is converted to Meter</answer>
+    <answer correct="false">walk gets a default Meter</answer>
+    <answer correct="false">It throws at run time</answer>
+    <explanation lang="en">explicit stops the constructor from being used for implicit conversions. walk(Meter(5.0)) states the conversion and compiles.</explanation>
+  </question>
+  <question id="prog_cpp_088" level="3">
+    <prompt lang="en">A class has its own destructor to free a raw pointer. By the rule of three, what else does it need?</prompt>
+    <answer correct="false">Both a move constructor and move assignment</answer>
+    <answer correct="false">A virtual destructor</answer>
+    <answer correct="true">A copy constructor and copy assignment</answer>
+    <answer correct="false">A default constructor</answer>
+    <explanation lang="en">The implicit copies would copy the pointer, so both objects would delete the same memory: a double free.</explanation>
+  </question>
+  <question id="prog_cpp_089" level="3">
+    <prompt lang="en">What does RAII mean in practice?</prompt>
+    <answer correct="false">A garbage collector frees resources</answer>
+    <answer correct="true">An object's destructor releases its resource</answer>
+    <answer correct="false">All resources are allocated at startup</answer>
+    <answer correct="false">Objects always live on the heap</answer>
+    <explanation lang="en">Resource Acquisition Is Initialization: the constructor acquires, the destructor releases, even when an exception is thrown.</explanation>
+  </question>
+  <question id="prog_cpp_090" level="3">
+    <prompt lang="en">What does std::move(x) do by itself?</prompt>
+    <answer correct="true">Casts x to an rvalue reference</answer>
+    <answer correct="false">Moves x's data to a new place</answer>
+    <answer correct="false">Destroys x</answer>
+    <answer correct="false">Copies x to the heap</answer>
+    <explanation lang="en">std::move is only a cast. The real move happens when a move constructor or move assignment receives the result.</explanation>
+  </question>
+  <question id="prog_cpp_091" level="3">
+    <prompt lang="en">Base* p = new Derived; delete p; Base's destructor is not virtual. What happens?</prompt>
+    <answer correct="false">Both destructors run</answer>
+    <answer correct="false">Only ~Base runs, which is safe</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">Undefined behaviour</answer>
+    <explanation lang="en">Deleting a derived object through a base pointer needs a virtual destructor in Base. Without it the behaviour is undefined.</explanation>
+  </question>
+  <question id="prog_cpp_092" level="3">
+    <prompt lang="en">What does the override keyword on a member function make the compiler check?</prompt>
+    <answer correct="true">That it overrides a virtual base function</answer>
+    <answer correct="false">That it is never called</answer>
+    <answer correct="false">That it runs faster</answer>
+    <answer correct="false">That all derived classes must redefine it too</answer>
+    <explanation lang="en">If no virtual function in a base class matches the signature, for example because const is missing, it's a compile error.</explanation>
+  </question>
+  <question id="prog_cpp_093" level="3">
+    <prompt lang="en">struct Shape { virtual double area() const = 0; }; What happens with the line Shape s;?</prompt>
+    <answer correct="false">s.area() returns 0</answer>
+    <answer correct="false">s is created with an empty area</answer>
+    <answer correct="false">It fails only when area() is called</answer>
+    <answer correct="true">A compile error: Shape is abstract</answer>
+    <explanation lang="en">= 0 makes area pure virtual, so Shape is abstract. Only derived classes that override area() can be created.</explanation>
+  </question>
+  <question id="prog_cpp_094" level="3">
+    <prompt lang="en">Derived d; Base b = d; What happens to the members that only Derived has?</prompt>
+    <answer correct="false">b keeps them hidden</answer>
+    <answer correct="true">They're cut off; b is only a Base</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">b becomes a full copy of the Derived</answer>
+    <explanation lang="en">Copying into a Base by value keeps only the Base part, which is called object slicing. Pointers or references avoid it.</explanation>
+  </question>
+  <question id="prog_cpp_095" level="3">
+    <prompt lang="en">Base and Derived each define void hi() without virtual. Base* p = new Derived; p-&gt;hi(); Which runs?</prompt>
+    <answer correct="true">Base::hi()</answer>
+    <answer correct="false">Derived::hi()</answer>
+    <answer correct="false">Both, Base first</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">Without virtual, the call is bound at compile time from the pointer's static type, which is Base.</explanation>
+  </question>
+  <question id="prog_cpp_096" level="3">
+    <prompt lang="en">template&lt;typename T&gt; T maxOf(T a, T b); What happens with maxOf(1, 2.5)?</prompt>
+    <answer correct="false">It returns 2.5</answer>
+    <answer correct="false">It returns 2</answer>
+    <answer correct="false">It returns 1</answer>
+    <answer correct="true">A compile error: T can't be deduced</answer>
+    <explanation lang="en">T is deduced as int from 1 and as double from 2.5, which conflict. maxOf&lt;double&gt;(1, 2.5) fixes it.</explanation>
+  </question>
+  <question id="prog_cpp_097" level="3">
+    <prompt lang="en">int x = 1; auto f = [x] { return x; }; x = 5; What does f() return?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">0</answer>
+    <answer correct="true">1</answer>
+    <explanation lang="en">[x] copies x when the lambda is created, so later changes to x don't affect it. With [&amp;x] it would return 5.</explanation>
+  </question>
+  <question id="prog_cpp_098" level="3">
+    <prompt lang="en">std::map&lt;std::string, int&gt; m; Which loop gets each key and value under separate names?</prompt>
+    <answer correct="true">for (const auto&amp; [key, val] : m)</answer>
+    <answer correct="false">for (auto key, val : m)</answer>
+    <answer correct="false">for (auto (key, val) : m)</answer>
+    <answer correct="false">for (auto&amp; key : val : m)</answer>
+    <explanation lang="en">Structured bindings unpack each std::pair in the map: key is its .first and val is its .second.</explanation>
+  </question>
+  <question id="prog_cpp_099" level="3">
+    <prompt lang="en">std::map&lt;std::string, int&gt; m; std::cout &lt;&lt; m["x"]; What happens?</prompt>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">It throws std::out_of_range</answer>
+    <answer correct="false">Undefined behaviour</answer>
+    <answer correct="true">It prints 0 and adds the key x</answer>
+    <explanation lang="en">The [] operator inserts a value-initialized element for a missing key. find() or contains() look without inserting.</explanation>
+  </question>
+  <question id="prog_cpp_100" level="3">
+    <prompt lang="en">std::vector&lt;int&gt; v{1, 2, 1}; std::remove(v.begin(), v.end(), 1); What is v.size() now?</prompt>
+    <answer correct="true">3</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="en">remove only shifts the kept elements forward and returns the new end. v.erase(it, v.end()) or std::erase removes them.</explanation>
+  </question>
+  <question id="prog_cpp_101" level="3">
+    <prompt lang="en">auto a = std::make_shared&lt;int&gt;(7); auto b = a; What does a.use_count() return?</prompt>
+    <answer correct="true">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">7</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="en">Copying a shared_ptr adds an owner. The int is deleted only when the last of the two shared_ptrs is destroyed.</explanation>
+  </question>
+  <question id="prog_cpp_102" level="3">
+    <prompt lang="en">auto p = std::make_unique&lt;int&gt;(1); auto q = p; What happens?</prompt>
+    <answer correct="false">q and p share the int</answer>
+    <answer correct="false">q gets a deep copy of the pointed-to int</answer>
+    <answer correct="false">p becomes null</answer>
+    <answer correct="true">A compile error: it can't be copied</answer>
+    <explanation lang="en">unique_ptr's copy constructor is deleted so there is only one owner. auto q = std::move(p); transfers ownership.</explanation>
+  </question>
+  <question id="prog_cpp_103" level="3">
+    <prompt lang="en">What does a std::weak_ptr do with the object it refers to?</prompt>
+    <answer correct="true">Observes it without keeping it alive</answer>
+    <answer correct="false">Owns it together with the shared_ptrs</answer>
+    <answer correct="false">Deletes it at the end of the scope</answer>
+    <answer correct="false">Copies it on every access</answer>
+    <explanation lang="en">A weak_ptr doesn't count as an owner. lock() gives a shared_ptr, or an empty one if the object is already gone.</explanation>
+  </question>
+  <question id="prog_cpp_104" level="3">
+    <prompt lang="en">int&amp; get() { int n = 5; return n; } What is wrong with using the result?</prompt>
+    <answer correct="false">Nothing; it returns 5</answer>
+    <answer correct="true">It refers to a destroyed local</answer>
+    <answer correct="false">It returns a copy of n, not n itself</answer>
+    <answer correct="false">It leaks memory</answer>
+    <explanation lang="en">n is destroyed when get returns, so the reference dangles and using it is undefined behaviour.</explanation>
+  </question>
+  <question id="prog_cpp_105" level="3">
+    <prompt lang="en">unsigned char a = 200, b = 100; int c = a + b; What is c?</prompt>
+    <answer correct="false">44</answer>
+    <answer correct="true">300</answer>
+    <answer correct="false">255</answer>
+    <answer correct="false">Undefined behaviour</answer>
+    <explanation lang="en">Before arithmetic, small types like unsigned char are promoted to int, so 200 + 100 is computed as an int: 300.</explanation>
+  </question>
+  <question id="prog_cpp_106" level="3">
+    <prompt lang="en">unsigned int u = 0; u = u - 1; What value does u hold?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">Undefined behaviour</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">The largest unsigned int value</answer>
+    <explanation lang="en">Unsigned arithmetic wraps modulo 2 to the power of the bit width, so 0 minus 1 becomes UINT_MAX.</explanation>
+  </question>
+  <question id="prog_cpp_107" level="3">
+    <prompt lang="en">int x = INT_MAX; x = x + 1; What does the standard say happens?</prompt>
+    <answer correct="false">x becomes INT_MIN</answer>
+    <answer correct="false">x stays INT_MAX</answer>
+    <answer correct="true">Undefined behaviour</answer>
+    <answer correct="false">An exception is thrown</answer>
+    <explanation lang="en">Signed integer overflow is undefined, and optimizers rely on that. Only unsigned types are defined to wrap around.</explanation>
+  </question>
+  <question id="prog_cpp_108" level="3">
+    <prompt lang="en">int add(int a, int b) { return a + b; } is in a header included by two .cpp files. Result?</prompt>
+    <answer correct="true">A linker error: multiple definitions</answer>
+    <answer correct="false">It works; the linker merges them</answer>
+    <answer correct="false">A compile error in the header</answer>
+    <answer correct="false">add is called twice</answer>
+    <explanation lang="en">Each translation unit gets its own definition of add, but the one-definition rule allows only one in the program.</explanation>
+  </question>
+  <question id="prog_cpp_109" level="3">
+    <prompt lang="en">constexpr int sq(int n) { return n * n; } Which use forces sq to run at compile time?</prompt>
+    <answer correct="false">int x = sq(readInt());</answer>
+    <answer correct="false">std::cout &lt;&lt; sq(4);</answer>
+    <answer correct="false">auto y = sq(2) + 1;</answer>
+    <answer correct="true">int arr[sq(3)];</answer>
+    <explanation lang="en">An array size must be a constant expression, so the compiler evaluates sq(3). The other calls may run at run time.</explanation>
+  </question>
+  <question id="prog_cpp_110" level="3">
+    <prompt lang="en">v is {1, 2, 3}. std::transform(v.begin(), v.end(), v.begin(), [](int x) { return x * x; }); v is?</prompt>
+    <answer correct="true">{1, 4, 9}</answer>
+    <answer correct="false">{1, 2, 3}</answer>
+    <answer correct="false">{2, 4, 6}</answer>
+    <answer correct="false">{1, 4, 9, 1, 2, 3}</answer>
+    <explanation lang="en">transform applies the lambda to each element and writes each result to the output, here back into v itself.</explanation>
+  </question>
+  <question id="prog_cpp_111" level="3">
+    <prompt lang="en">What does the constructor Point() : Point(0, 0) {} do?</prompt>
+    <answer correct="true">Runs Point(int, int) first, then its body</answer>
+    <answer correct="false">Creates two Point objects</answer>
+    <answer correct="false">Calls the base class constructor with (0, 0)</answer>
+    <answer correct="false">Fails to compile</answer>
+    <explanation lang="en">This is a delegating constructor (C++11): the target constructor runs completely, then the body of Point() runs.</explanation>
+  </question>
+  <question id="prog_cpp_112" level="3">
+    <prompt lang="en">#define SQ(x) x * x  What is the value of SQ(1 + 2)?</prompt>
+    <answer correct="false">9</answer>
+    <answer correct="false">6</answer>
+    <answer correct="true">5</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="en">Macros paste text, so SQ(1 + 2) becomes 1 + 2 * 1 + 2, which is 5. A constexpr function avoids this.</explanation>
+  </question>
+  <question id="prog_cpp_113" level="3">
+    <prompt lang="en">std::thread t(work); The function then returns without t.join() or t.detach(). What happens?</prompt>
+    <answer correct="false">The thread keeps running</answer>
+    <answer correct="false">The thread is joined automatically</answer>
+    <answer correct="true">std::terminate is called</answer>
+    <answer correct="false">The thread is detached automatically</answer>
+    <explanation lang="en">Destroying a std::thread that is still joinable calls std::terminate. C++20's std::jthread joins automatically.</explanation>
+  </question>
+  <question id="prog_cpp_114" level="3">
+    <prompt lang="en">What does std::lock_guard&lt;std::mutex&gt; lk(m); do?</prompt>
+    <answer correct="false">Checks whether m is locked</answer>
+    <answer correct="false">Copies m for this thread</answer>
+    <answer correct="false">Locks m until the whole program finishes</answer>
+    <answer correct="true">Locks m and unlocks it at scope exit</answer>
+    <explanation lang="en">It is RAII for mutexes: its destructor unlocks m, even when an exception leaves the scope.</explanation>
+  </question>
+  <question id="prog_cpp_115" level="3">
+    <prompt lang="en">Two threads run ++count; on a plain int count without any lock. What does the standard say?</prompt>
+    <answer correct="true">It is a data race: undefined behaviour</answer>
+    <answer correct="false">count still ends up correct on every run</answer>
+    <answer correct="false">count can only be 1 too low</answer>
+    <answer correct="false">The compiler adds a lock</answer>
+    <explanation lang="en">Unsynchronized concurrent writes to one object are a data race, which is undefined. std::atomic&lt;int&gt; or a mutex fixes it.</explanation>
+  </question>
+  <question id="prog_cpp_116" level="3">
+    <prompt lang="en">Which bugs is AddressSanitizer (-fsanitize=address) built to catch?</prompt>
+    <answer correct="true">Use-after-free and out-of-bounds access</answer>
+    <answer correct="false">Data races between threads</answer>
+    <answer correct="false">Slow functions</answer>
+    <answer correct="false">Code style problems</answer>
+    <explanation lang="en">ASan instruments memory accesses and reports heap, stack and global overflows, use-after-free and similar errors.</explanation>
+  </question>
+  <question id="prog_cpp_117" level="3">
+    <prompt lang="en">std::vector&lt;int&gt; v{1}; int* p = &amp;v[0]; v.push_back(9); When is p no longer valid?</prompt>
+    <answer correct="false">Never; vectors never move elements</answer>
+    <answer correct="false">Only after v.clear()</answer>
+    <answer correct="false">Always after any push_back</answer>
+    <answer correct="true">If push_back had to reallocate</answer>
+    <explanation lang="en">When capacity is full, push_back moves all elements to a new buffer, so old pointers, references and iterators dangle.</explanation>
+  </question>
+  <question id="prog_cpp_118" level="3">
+    <prompt lang="en">What is a translation unit?</prompt>
+    <answer correct="false">One function</answer>
+    <answer correct="false">A finished executable</answer>
+    <answer correct="false">One header file before it is included</answer>
+    <answer correct="true">A .cpp file after preprocessing</answer>
+    <explanation lang="en">The compiler works on one translation unit at a time: a .cpp file with all of its #include files pasted in.</explanation>
+  </question>
+  <question id="prog_cpp_119" level="3">
+    <prompt lang="en">std::optional&lt;int&gt; o; What does o.value_or(7) return?</prompt>
+    <answer correct="true">7</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">It throws std::bad_optional_access</answer>
+    <answer correct="false">An uninitialized int</answer>
+    <explanation lang="en">A default-constructed std::optional is empty, so value_or returns the fallback. o.value() would throw bad_optional_access.</explanation>
+  </question>
+  <question id="prog_cpp_120" level="3">
+    <prompt lang="en">class D : private B {}; B has a public function f(). Can code outside D call d.f()?</prompt>
+    <answer correct="false">Yes, f stays public</answer>
+    <answer correct="true">No, f is private in D</answer>
+    <answer correct="false">Only through a B pointer</answer>
+    <answer correct="false">Only if f is virtual</answer>
+    <explanation lang="en">Private inheritance makes B's public and protected members private in D, and outside code can't treat a D as a B.</explanation>
+  </question>
+  <question id="prog_cpp_121" level="4">
+    <prompt lang="en">S has deleted copy and move constructors. Does S make() { return S{}; } compile in C++17?</prompt>
+    <answer correct="false">No: returning needs a move</answer>
+    <answer correct="false">Only with optimizations turned on</answer>
+    <answer correct="false">Only if S is trivially copyable</answer>
+    <answer correct="true">Yes: this copy elision is guaranteed</answer>
+    <explanation lang="en">Since C++17, a prvalue like S{} initializes the result object directly, so no copy or move constructor is needed.</explanation>
+  </question>
+  <question id="prog_cpp_122" level="4">
+    <prompt lang="en">What does the rule of zero recommend?</prompt>
+    <answer correct="false">Initialize every variable to zero</answer>
+    <answer correct="false">Never use raw loops</answer>
+    <answer correct="false">Avoid all pointers</answer>
+    <answer correct="true">Use RAII members, write no special members</answer>
+    <explanation lang="en">When members like std::string and std::unique_ptr own the resources, the generated copy, move and destructor are correct.</explanation>
+  </question>
+  <question id="prog_cpp_123" level="4">
+    <prompt lang="en">A class has a destructor and both copy operations. By the rule of five, what else should it define?</prompt>
+    <answer correct="false">A default constructor</answer>
+    <answer correct="false">operator== and operator&lt;</answer>
+    <answer correct="true">The move constructor and move assignment</answer>
+    <answer correct="false">A virtual destructor</answer>
+    <explanation lang="en">User-declared copy operations or a destructor suppress the implicit moves, so write them to keep moves cheap.</explanation>
+  </question>
+  <question id="prog_cpp_124" level="4">
+    <prompt lang="en">Why should a move constructor be marked noexcept when it can't throw?</prompt>
+    <answer correct="true">So std::vector moves, not copies, on growth</answer>
+    <answer correct="false">So it runs at compile time</answer>
+    <answer correct="false">So it can't be called by mistake</answer>
+    <answer correct="false">Because the compiler requires it</answer>
+    <explanation lang="en">To keep its strong exception guarantee, vector only moves elements during reallocation if the move can't throw.</explanation>
+  </question>
+  <question id="prog_cpp_125" level="4">
+    <prompt lang="en">const std::string a = "text"; std::string b = std::move(a); What happens?</prompt>
+    <answer correct="false">a is moved into b and left empty</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">a is copied into b</answer>
+    <answer correct="false">Undefined behaviour</answer>
+    <explanation lang="en">std::move(a) yields const std::string&amp;&amp;, which can't bind to the move constructor's std::string&amp;&amp;, so the copy runs.</explanation>
+  </question>
+  <question id="prog_cpp_126" level="4">
+    <prompt lang="en">int x = 1; Which of these expressions is an lvalue?</prompt>
+    <answer correct="false">x + 1</answer>
+    <answer correct="false">42</answer>
+    <answer correct="true">x</answer>
+    <answer correct="false">x++</answer>
+    <explanation lang="en">x names an object with an identity, so it's an lvalue. x + 1, 42 and x++ produce temporary values (prvalues).</explanation>
+  </question>
+  <question id="prog_cpp_127" level="4">
+    <prompt lang="en">int x = 5; Which of these lines does not compile?</prompt>
+    <answer correct="false">int&amp; a = x;</answer>
+    <answer correct="false">int&amp;&amp; b = 5;</answer>
+    <answer correct="false">const int&amp; c = 5;</answer>
+    <answer correct="true">int&amp;&amp; d = x;</answer>
+    <explanation lang="en">An rvalue reference can't bind to an lvalue like x. A const lvalue reference, however, can bind to the temporary 5.</explanation>
+  </question>
+  <question id="prog_cpp_128" level="4">
+    <prompt lang="en">int n = 1; const int&amp; r = n; auto a = r; What is the type of a?</prompt>
+    <answer correct="false">const int&amp;</answer>
+    <answer correct="false">const int</answer>
+    <answer correct="true">int</answer>
+    <answer correct="false">int&amp;</answer>
+    <explanation lang="en">auto by value drops the reference and the top-level const, so a is a new int copy. const auto&amp; keeps both.</explanation>
+  </question>
+  <question id="prog_cpp_129" level="4">
+    <prompt lang="en">template&lt;class T&gt; struct Name {}; Which line fully specializes Name for int?</prompt>
+    <answer correct="false">template&lt;int&gt; struct Name {};</answer>
+    <answer correct="false">struct Name&lt;int&gt; : Name {};</answer>
+    <answer correct="false">template&lt;class int&gt; struct Name {};</answer>
+    <answer correct="true">template&lt;&gt; struct Name&lt;int&gt; {};</answer>
+    <explanation lang="en">template&lt;&gt; with explicit arguments defines a full specialization, which is used instead of the primary template for int.</explanation>
+  </question>
+  <question id="prog_cpp_130" level="4">
+    <prompt lang="en">template&lt;std::integral T&gt; T half(T x); What happens with half(2.5)?</prompt>
+    <answer correct="false">It returns 1.25</answer>
+    <answer correct="false">It truncates 2.5 and returns 1</answer>
+    <answer correct="true">A compile error: constraint not met</answer>
+    <answer correct="false">It throws std::invalid_argument at run time</answer>
+    <explanation lang="en">The concept std::integral constrains T, and double doesn't satisfy it, so the call is rejected at compile time.</explanation>
+  </question>
+  <question id="prog_cpp_131" level="4">
+    <prompt lang="en">consteval int sq(int n) { return n * n; } What happens with sq(k) when k is read from input?</prompt>
+    <answer correct="false">It runs at run time</answer>
+    <answer correct="false">It returns 0</answer>
+    <answer correct="true">A compile error</answer>
+    <answer correct="false">It runs once and is cached</answer>
+    <explanation lang="en">A consteval function is an immediate function: every call must be a constant expression. constexpr would allow run-time calls.</explanation>
+  </question>
+  <question id="prog_cpp_132" level="4">
+    <prompt lang="en">How do mainstream compilers usually implement virtual function calls?</prompt>
+    <answer correct="false">A switch over all derived classes</answer>
+    <answer correct="true">A per-class table of function pointers</answer>
+    <answer correct="false">Looking up the function by name on each call</answer>
+    <answer correct="false">Recompiling the call at run time</answer>
+    <explanation lang="en">Each object holds a hidden pointer to its class's vtable, and a call jumps through one slot. The standard doesn't mandate this.</explanation>
+  </question>
+  <question id="prog_cpp_133" level="4">
+    <prompt lang="en">Base's constructor calls virtual hello(), which Derived overrides. Which runs during new Derived?</prompt>
+    <answer correct="false">Derived::hello()</answer>
+    <answer correct="false">Both</answer>
+    <answer correct="true">Base::hello()</answer>
+    <answer correct="false">Neither: a compile error</answer>
+    <explanation lang="en">While Base's constructor runs, the object is still only a Base, so virtual calls go to Base's version.</explanation>
+  </question>
+  <question id="prog_cpp_134" level="4">
+    <prompt lang="en">B and C inherit A non-virtually; D inherits B and C. How many A subobjects does a D object have?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">3</answer>
+    <answer correct="true">2</answer>
+    <explanation lang="en">Each path builds its own A, so names from A are ambiguous in D. With class B : virtual public A they share one A.</explanation>
+  </question>
+  <question id="prog_cpp_135" level="4">
+    <prompt lang="en">Base has void f(int); Derived declares only void f(std::string). What happens with d.f(42)?</prompt>
+    <answer correct="false">Base::f(int) is called</answer>
+    <answer correct="true">A compile error: f(int) is hidden</answer>
+    <answer correct="false">42 is converted to a std::string first</answer>
+    <answer correct="false">It's resolved at run time</answer>
+    <explanation lang="en">A name declared in Derived hides every Base overload with that name. using Base::f; inside Derived brings them back.</explanation>
+  </question>
+  <question id="prog_cpp_136" level="4">
+    <prompt lang="en">Base* p points to a plain Base object. What does dynamic_cast&lt;Derived*&gt;(p) return?</prompt>
+    <answer correct="false">p unchanged</answer>
+    <answer correct="false">A new Derived copy</answer>
+    <answer correct="false">It throws std::bad_cast</answer>
+    <answer correct="true">nullptr</answer>
+    <explanation lang="en">A failed dynamic_cast to a pointer returns nullptr; to a reference it throws std::bad_cast. Base must be polymorphic.</explanation>
+  </question>
+  <question id="prog_cpp_137" level="4">
+    <prompt lang="en">While looping over std::vector&lt;int&gt; v with iterator it, how is the current element safely erased?</prompt>
+    <answer correct="false">v.erase(it); ++it;</answer>
+    <answer correct="false">v.erase(it++);</answer>
+    <answer correct="true">it = v.erase(it);</answer>
+    <answer correct="false">delete *it;</answer>
+    <explanation lang="en">erase invalidates it and every later iterator, but returns an iterator to the next element, so assign that back to it.</explanation>
+  </question>
+  <question id="prog_cpp_138" level="4">
+    <prompt lang="en">std::string_view sv = std::string("ab") + "cd"; What is wrong with using sv afterward?</prompt>
+    <answer correct="false">Nothing; sv keeps its own copy of "abcd"</answer>
+    <answer correct="false">sv holds only "ab"</answer>
+    <answer correct="false">It does not compile</answer>
+    <answer correct="true">It points into a destroyed temporary</answer>
+    <explanation lang="en">string_view doesn't own its text. The temporary string dies at the end of the statement, so sv dangles.</explanation>
+  </question>
+  <question id="prog_cpp_139" level="4">
+    <prompt lang="en">Two objects hold std::shared_ptr to each other, and nothing else refers to them. What happens?</prompt>
+    <answer correct="false">They're freed at the end of main</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">They're never destroyed: a leak</answer>
+    <answer correct="false">The cycle is detected and freed</answer>
+    <explanation lang="en">Each one keeps the other's count above zero. Turning one of the links into a std::weak_ptr breaks the cycle.</explanation>
+  </question>
+  <question id="prog_cpp_140" level="4">
+    <prompt lang="en">What is one advantage of std::make_shared&lt;T&gt;() over std::shared_ptr&lt;T&gt;(new T)?</prompt>
+    <answer correct="false">It allows a custom deleter</answer>
+    <answer correct="true">One allocation for object and counts</answer>
+    <answer correct="false">It makes the pointer thread-local</answer>
+    <answer correct="false">It never throws</answer>
+    <explanation lang="en">make_shared puts the object and its control block in one memory block, which is faster and more cache-friendly.</explanation>
+  </question>
+  <question id="prog_cpp_141" level="4">
+    <prompt lang="en">Since C++11, what happens by default when an exception escapes a destructor?</prompt>
+    <answer correct="true">std::terminate is called</answer>
+    <answer correct="false">The exception propagates normally</answer>
+    <answer correct="false">It is silently ignored</answer>
+    <answer correct="false">The destructor runs again</answer>
+    <explanation lang="en">Destructors are implicitly noexcept, so an exception leaving one ends the program through std::terminate.</explanation>
+  </question>
+  <question id="prog_cpp_142" level="4">
+    <prompt lang="en">Why is cv.wait(lock, [&amp;] { return ready; }) preferred over a plain cv.wait(lock)?</prompt>
+    <answer correct="false">It is faster</answer>
+    <answer correct="false">It doesn't need a mutex</answer>
+    <answer correct="false">It wakes all the waiting threads</answer>
+    <answer correct="true">It rechecks the condition on every wakeup</answer>
+    <explanation lang="en">wait can wake up without a notify, and a notify may come before the wait. The predicate is checked before blocking and after waking.</explanation>
+  </question>
+  <question id="prog_cpp_143" level="4">
+    <prompt lang="en">What is std::scoped_lock lk(m1, m2); good for?</prompt>
+    <answer correct="false">Locking only one of the two mutexes</answer>
+    <answer correct="true">Locking both mutexes without deadlock</answer>
+    <answer correct="false">Copying a mutex</answer>
+    <answer correct="false">Unlocking other threads' mutexes</answer>
+    <explanation lang="en">It locks all of its mutexes with a deadlock-avoidance algorithm (like std::lock) and unlocks them in its destructor.</explanation>
+  </question>
+  <question id="prog_cpp_144" level="4">
+    <prompt lang="en">In C++20, which line starts the interface unit of a module named math?</prompt>
+    <answer correct="false">#pragma module math</answer>
+    <answer correct="false">module interface math;</answer>
+    <answer correct="true">export module math;</answer>
+    <answer correct="false">#include module math</answer>
+    <explanation lang="en">export module math; declares the module's interface. Other files write import math; to use the names it exports.</explanation>
+  </question>
+  <question id="prog_cpp_145" level="4">
+    <prompt lang="en">What turns a C++20 function into a coroutine?</prompt>
+    <answer correct="true">Using co_await, co_yield or co_return</answer>
+    <answer correct="false">Marking it async</answer>
+    <answer correct="false">Returning a std::thread</answer>
+    <answer correct="false">Declaring it as coroutine</answer>
+    <explanation lang="en">Any of these keywords in the body makes the function a coroutine; its return type usually supplies the promise_type.</explanation>
+  </question>
+  <question id="prog_cpp_146" level="4">
+    <prompt lang="en">Using std::views: auto r = iota(1, 8) | filter(is_odd) | take(2); Which values does r yield?</prompt>
+    <answer correct="true">1 3</answer>
+    <answer correct="false">1 2</answer>
+    <answer correct="false">1 3 5 7</answer>
+    <answer correct="false">2 4</answer>
+    <explanation lang="en">Views are lazy: iota gives 1 to 7, filter keeps the odd ones, and take(2) stops after the first two: 1 and 3.</explanation>
+  </question>
+  <question id="prog_cpp_147" level="4">
+    <prompt lang="en">int i = -1; unsigned u = 1; What is the value of i &lt; u?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">Undefined behaviour</answer>
+    <answer correct="true">false</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">i is converted to unsigned, which turns -1 into the largest unsigned value, so it is not less than 1.</explanation>
+  </question>
+  <question id="prog_cpp_148" level="4">
+    <prompt lang="en">struct B { virtual void f() final; }; struct D : B { void f(); }; What happens?</prompt>
+    <answer correct="false">D::f hides B::f</answer>
+    <answer correct="false">D::f is a new, unrelated function</answer>
+    <answer correct="true">A compile error: f is final</answer>
+    <answer correct="false">B::f always runs</answer>
+    <explanation lang="en">D::f has the same signature, so it would override B::f, which final forbids. final on a class forbids deriving from it.</explanation>
+  </question>
+  <question id="prog_cpp_149" level="4">
+    <prompt lang="en">Widget w(); What does this line declare?</prompt>
+    <answer correct="true">A function w that returns a Widget</answer>
+    <answer correct="false">A default-constructed Widget w</answer>
+    <answer correct="false">A Widget w with all members zeroed</answer>
+    <answer correct="false">A pointer to a Widget</answer>
+    <explanation lang="en">It parses as a function declaration (the most vexing parse). Widget w; or Widget w{}; creates an object.</explanation>
+  </question>
+  <question id="prog_cpp_150" level="4">
+    <prompt lang="en">int n = 0; auto f = [n]() mutable { return ++n; }; f(); What do a second f() and n give?</prompt>
+    <answer correct="true">f() is 2, n is 0</answer>
+    <answer correct="false">f() is 1, n is 0</answer>
+    <answer correct="false">f() is 2, n is 2</answer>
+    <answer correct="false">f() is 1, n is 1</answer>
+    <explanation lang="en">The lambda keeps its own copy of n between calls, and mutable lets it change. The outer n stays 0.</explanation>
+  </question>
+  <question id="prog_cpp_151" level="4">
+    <prompt lang="en">std::vector&lt;double&gt; v{0.5, 0.5, 0.5}; What does std::accumulate(v.begin(), v.end(), 0) return?</prompt>
+    <answer correct="false">1.5</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">2</answer>
+    <explanation lang="en">The sum's type comes from the initial value 0, an int, so each partial sum is cut to an int. Use 0.0 to get 1.5.</explanation>
+  </question>
+  <question id="prog_cpp_152" level="4">
+    <prompt lang="en">Which GCC and Clang sanitizer is designed to detect data races between threads?</prompt>
+    <answer correct="false">AddressSanitizer</answer>
+    <answer correct="true">ThreadSanitizer</answer>
+    <answer correct="false">UndefinedBehaviorSanitizer</answer>
+    <answer correct="false">LeakSanitizer</answer>
+    <explanation lang="en">ThreadSanitizer (-fsanitize=thread) tracks memory accesses at run time and reports unsynchronized concurrent ones.</explanation>
+  </question>
+  <question id="prog_cpp_153" level="4">
+    <prompt lang="en">std::variant&lt;int, std::string&gt; v = 5; What does std::get&lt;std::string&gt;(v) do?</prompt>
+    <answer correct="false">Returns an empty std::string object</answer>
+    <answer correct="false">Converts 5 to "5"</answer>
+    <answer correct="false">Undefined behaviour</answer>
+    <answer correct="true">Throws std::bad_variant_access</answer>
+    <explanation lang="en">v currently holds an int. std::get checks the active type and throws, while std::get_if returns nullptr instead.</explanation>
+  </question>
+  <question id="prog_cpp_154" level="4">
+    <prompt lang="en">std::any a = 3; What does std::any_cast&lt;double&gt;(a) do?</prompt>
+    <answer correct="false">Converts 3 to double, returns 3.0</answer>
+    <answer correct="true">Throws std::bad_any_cast</answer>
+    <answer correct="false">Returns 0.0</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">any_cast needs the exact stored type. 3 is stored as an int, so asking for double fails instead of converting.</explanation>
+  </question>
+  <question id="prog_cpp_155" level="4">
+    <prompt lang="en">What does the inline keyword on a function mainly mean in modern C++?</prompt>
+    <answer correct="false">Every call must be inlined</answer>
+    <answer correct="true">It may be defined in many translation units</answer>
+    <answer correct="false">It runs at compile time</answer>
+    <answer correct="false">It can't be recursive</answer>
+    <explanation lang="en">Compilers choose what to inline on their own. The real effect of inline is allowing identical definitions in headers.</explanation>
+  </question>
+  <question id="prog_cpp_156" level="4">
+    <prompt lang="en">struct S { static int n; }; Code uses S::n, but it is never defined outside the class. Result?</prompt>
+    <answer correct="true">A linker error: undefined S::n</answer>
+    <answer correct="false">n is zero-initialized automatically</answer>
+    <answer correct="false">A compile error in the struct</answer>
+    <answer correct="false">Each S object gets its own n</answer>
+    <explanation lang="en">The line in the class is only a declaration. One definition, int S::n = 0;, is needed, or since C++17 inline static int n = 0;.</explanation>
+  </question>
+  <question id="prog_cpp_157" level="4">
+    <prompt lang="en">Why is operator&lt;&lt; for printing a Point written as a non-member function?</prompt>
+    <answer correct="false">Member operators can never return references</answer>
+    <answer correct="false">It must be static</answer>
+    <answer correct="false">Non-members run faster</answer>
+    <answer correct="true">Its left operand is std::ostream, not Point</answer>
+    <explanation lang="en">As a member, its left operand would have to be a Point. std::ostream&amp; operator&lt;&lt;(std::ostream&amp;, const Point&amp;) fits cout &lt;&lt; p.</explanation>
+  </question>
+  <question id="prog_cpp_158" level="4">
+    <prompt lang="en">What is the usual lookup cost of std::unordered_map compared with std::map?</prompt>
+    <answer correct="false">O(log n) vs O(1)</answer>
+    <answer correct="false">Both are O(n)</answer>
+    <answer correct="false">Both are O(log n)</answer>
+    <answer correct="true">O(1) on average vs O(log n)</answer>
+    <explanation lang="en">unordered_map is a hash table: constant time on average, linear at worst. map keeps keys sorted and guarantees log time.</explanation>
+  </question>
+  <question id="prog_cpp_159" level="4">
+    <prompt lang="en">Which container never invalidates iterators to other elements when inserting or erasing?</prompt>
+    <answer correct="false">std::vector</answer>
+    <answer correct="true">std::list</answer>
+    <answer correct="false">std::deque</answer>
+    <answer correct="false">std::string</answer>
+    <explanation lang="en">A list is a chain of separate nodes, so insert and erase only affect iterators to the erased element itself.</explanation>
+  </question>
+  <question id="prog_cpp_160" level="4">
+    <prompt lang="en">In CMake, which command makes the target app use the library mylib?</prompt>
+    <answer correct="false">add_executable(app mylib)</answer>
+    <answer correct="false">include_directories(mylib)</answer>
+    <answer correct="false">link(app, mylib)</answer>
+    <answer correct="true">target_link_libraries(app PRIVATE mylib)</answer>
+    <explanation lang="en">It links app with mylib, and if mylib is a CMake target, app also gets its public include paths and settings.</explanation>
+  </question>
+  <question id="prog_cpp_161" level="5">
+    <prompt lang="en">In C++17, what is guaranteed about when a() and b() run in the call f(a(), b())?</prompt>
+    <answer correct="false">a() always runs first</answer>
+    <answer correct="false">b() always runs first</answer>
+    <answer correct="true">Both run before f, in unspecified order</answer>
+    <answer correct="false">Nothing; the call is undefined behaviour</answer>
+    <explanation lang="en">Argument order is unspecified. Since C++17 each argument is fully evaluated before the next starts, with no interleaving.</explanation>
+  </question>
+  <question id="prog_cpp_162" level="5">
+    <prompt lang="en">float f; float and std::uint32_t are both 4 bytes. Which reads f's bits without undefined behaviour?</prompt>
+    <answer correct="false">*(std::uint32_t*)&amp;f</answer>
+    <answer correct="false">reinterpret_cast&lt;std::uint32_t&amp;&gt;(f)</answer>
+    <answer correct="false">static_cast&lt;std::uint32_t&gt;(f)</answer>
+    <answer correct="true">std::bit_cast&lt;std::uint32_t&gt;(f)</answer>
+    <explanation lang="en">Accessing a float through a uint32_t pointer or reference breaks the aliasing rules. C++20's std::bit_cast copies the bits safely.</explanation>
+  </question>
+  <question id="prog_cpp_163" level="5">
+    <prompt lang="en">struct Empty {}; What does the standard guarantee about sizeof(Empty)?</prompt>
+    <answer correct="false">It is 0</answer>
+    <answer correct="false">It equals sizeof(void*)</answer>
+    <answer correct="false">It may be 0 or 1</answer>
+    <answer correct="true">It is at least 1</answer>
+    <explanation lang="en">Distinct objects need distinct addresses, so a complete object never has size 0. As a base it may take no space (EBO).</explanation>
+  </question>
+  <question id="prog_cpp_164" level="5">
+    <prompt lang="en">template&lt;class T&gt; struct D : B&lt;T&gt; { void g() { f(); } }; f exists only in B&lt;T&gt;. What happens?</prompt>
+    <answer correct="false">B&lt;T&gt;::f() is found and called as usual</answer>
+    <answer correct="true">A compile error: write this-&gt;f()</answer>
+    <answer correct="false">g() calls itself</answer>
+    <answer correct="false">It fails only when T is int</answer>
+    <explanation lang="en">Unqualified lookup skips dependent bases like B&lt;T&gt;. this-&gt;f() makes the name dependent, so it is found at instantiation.</explanation>
+  </question>
+  <question id="prog_cpp_165" level="5">
+    <prompt lang="en">In a function template body, why write typename T::value_type x; instead of T::value_type x;?</prompt>
+    <answer correct="false">It makes x a template</answer>
+    <answer correct="false">It copies the type from T</answer>
+    <answer correct="true">It says T::value_type names a type</answer>
+    <answer correct="false">It is optional, only a matter of style</answer>
+    <explanation lang="en">A dependent name like T::value_type is assumed to name a value unless typename says it names a type.</explanation>
+  </question>
+  <question id="prog_cpp_166" level="5">
+    <prompt lang="en">Why does generic code write using std::swap; swap(a, b); instead of std::swap(a, b)?</prompt>
+    <answer correct="false">std::swap is deprecated</answer>
+    <answer correct="false">It is shorter to type</answer>
+    <answer correct="true">So ADL can find a type's own swap</answer>
+    <answer correct="false">To swap more than two objects</answer>
+    <explanation lang="en">The unqualified call lets argument-dependent lookup pick a swap from the type's namespace, with std::swap as the fallback.</explanation>
+  </question>
+  <question id="prog_cpp_167" level="5">
+    <prompt lang="en">struct B { virtual ~B() = 0; }; What else is needed for classes derived from B to work?</prompt>
+    <answer correct="true">A definition: B::~B() {}</answer>
+    <answer correct="false">Nothing else</answer>
+    <answer correct="false">Derived classes must be abstract too</answer>
+    <answer correct="false">A non-virtual destructor as well</answer>
+    <explanation lang="en">Every derived destructor calls the base destructor, so even a pure virtual one needs a body, or linking fails.</explanation>
+  </question>
+  <question id="prog_cpp_168" level="5">
+    <prompt lang="en">Base: virtual f(int n = 1). Derived's override: n = 2. Base* p = new Derived; What does p-&gt;f() do?</prompt>
+    <answer correct="false">Derived::f runs with n = 2</answer>
+    <answer correct="true">Derived::f runs with n = 1</answer>
+    <answer correct="false">Base::f runs with n = 1</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">Default arguments come from the static type, Base, while the function body comes from the dynamic type, Derived.</explanation>
+  </question>
+  <question id="prog_cpp_169" level="5">
+    <prompt lang="en">std::string make() { std::string s = "x"; return std::move(s); } Why is std::move here a bad idea?</prompt>
+    <answer correct="false">It returns a dangling reference</answer>
+    <answer correct="true">It blocks copy elision (NRVO)</answer>
+    <answer correct="false">It forces a deep copy</answer>
+    <answer correct="false">It makes s const</answer>
+    <explanation lang="en">return s; already moves or elides. std::move(s) isn't a plain variable name, so NRVO can't apply and a move is forced.</explanation>
+  </question>
+  <question id="prog_cpp_170" level="5">
+    <prompt lang="en">A class declares only ~Widget() {}. What does Widget w2 = std::move(w1); do?</prompt>
+    <answer correct="true">It copies, since no move is generated</answer>
+    <answer correct="false">It moves with an implicit move constructor</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">It leaves w1 empty</answer>
+    <explanation lang="en">A user-declared destructor stops the implicit move operations, so the rvalue binds to the copy constructor instead.</explanation>
+  </question>
+  <question id="prog_cpp_171" level="5">
+    <prompt lang="en">A class declares only a move constructor. What happens with Widget b = a; where a is an lvalue?</prompt>
+    <answer correct="false">a is moved into b</answer>
+    <answer correct="true">A compile error: the copy is deleted</answer>
+    <answer correct="false">a is copied into b member by member as usual</answer>
+    <answer correct="false">b is default-constructed</answer>
+    <explanation lang="en">Declaring a move constructor or move assignment makes the implicit copy constructor and copy assignment deleted.</explanation>
+  </question>
+  <question id="prog_cpp_172" level="5">
+    <prompt lang="en">void g(std::string&amp;); void g(std::string&amp;&amp;); void f(std::string&amp;&amp; s) { g(s); } Which g runs?</prompt>
+    <answer correct="true">g(std::string&amp;)</answer>
+    <answer correct="false">g(std::string&amp;&amp;)</answer>
+    <answer correct="false">The call is ambiguous</answer>
+    <answer correct="false">Neither; it does not compile</answer>
+    <explanation lang="en">A named rvalue reference is itself an lvalue expression, so g(std::move(s)) is needed to call the &amp;&amp; overload.</explanation>
+  </question>
+  <question id="prog_cpp_173" level="5">
+    <prompt lang="en">template&lt;class T&gt; void wrap(T&amp;&amp; arg) { use(std::forward&lt;T&gt;(arg)); } What does std::forward do?</prompt>
+    <answer correct="true">Keeps arg's original lvalue/rvalue category</answer>
+    <answer correct="false">Always moves arg</answer>
+    <answer correct="false">Always copies arg</answer>
+    <answer correct="false">Converts arg to const</answer>
+    <explanation lang="en">T&amp;&amp; here is a forwarding reference. std::forward&lt;T&gt; restores the caller's value category, so rvalues can still be moved.</explanation>
+  </question>
+  <question id="prog_cpp_174" level="5">
+    <prompt lang="en">int x = 0; What is decltype((x))?</prompt>
+    <answer correct="false">int</answer>
+    <answer correct="true">int&amp;</answer>
+    <answer correct="false">int&amp;&amp;</answer>
+    <answer correct="false">const int</answer>
+    <explanation lang="en">decltype(x) gives the declared type, int, but (x) is an lvalue expression, and decltype of an lvalue expression is int&amp;.</explanation>
+  </question>
+  <question id="prog_cpp_175" level="5">
+    <prompt lang="en">In template overload resolution, what does SFINAE mean?</prompt>
+    <answer correct="false">Every template error stops the build</answer>
+    <answer correct="false">Templates are type-checked only at link time</answer>
+    <answer correct="true">A failed substitution skips the overload</answer>
+    <answer correct="false">Failed templates fall back to void</answer>
+    <explanation lang="en">Substitution Failure Is Not An Error: if substituting types makes a signature invalid, that overload is skipped.</explanation>
+  </question>
+  <question id="prog_cpp_176" level="5">
+    <prompt lang="en">template&lt;class T&gt; concept Addable = requires(T a, T b) { a + b; }; What does it check?</prompt>
+    <answer correct="true">That a + b is a valid expression for T</answer>
+    <answer correct="false">That a + b evaluates to true</answer>
+    <answer correct="false">That a + b is not zero</answer>
+    <answer correct="false">That T has a member function called add()</answer>
+    <explanation lang="en">A requires expression only checks that its expressions compile for T. They are never evaluated at run time.</explanation>
+  </question>
+  <question id="prog_cpp_177" level="5">
+    <prompt lang="en">At namespace scope, what does constinit int n = 42; guarantee?</prompt>
+    <answer correct="false">n can never be modified</answer>
+    <answer correct="false">n is recomputed at each use</answer>
+    <answer correct="true">n is initialized at compile time</answer>
+    <answer correct="false">n is thread_local</answer>
+    <explanation lang="en">constinit requires static (compile-time) initialization, which avoids init-order bugs. Unlike constexpr, n may change later.</explanation>
+  </question>
+  <question id="prog_cpp_178" level="5">
+    <prompt lang="en">Since C++11, two threads first call a function with static Logger log; at the same time. Result?</prompt>
+    <answer correct="false">log may be constructed twice</answer>
+    <answer correct="true">log is built once; the other thread waits</answer>
+    <answer correct="false">Undefined behaviour: a data race on the log</answer>
+    <answer correct="false">Each thread gets its own log</answer>
+    <explanation lang="en">Initializing a function-local static is thread-safe: one thread runs it, and concurrent callers wait until it is done.</explanation>
+  </question>
+  <question id="prog_cpp_179" level="5">
+    <prompt lang="en">Why is an atomic's compare_exchange_weak usually called in a loop?</prompt>
+    <answer correct="true">It may fail even when the value matches</answer>
+    <answer correct="false">It only works inside loops</answer>
+    <answer correct="false">It never returns false</answer>
+    <answer correct="false">It blocks until another thread changes it</answer>
+    <explanation lang="en">The weak form may fail spuriously, which can make it cheaper on some CPUs, so callers retry until it succeeds.</explanation>
+  </question>
+  <question id="prog_cpp_180" level="5">
+    <prompt lang="en">void f() noexcept; What does the expression noexcept(f()) do?</prompt>
+    <answer correct="true">Yields true at compile time; f isn't called</answer>
+    <answer correct="false">Calls f and catches any exception</answer>
+    <answer correct="false">Marks the call as unable to throw</answer>
+    <answer correct="false">Yields false since f may terminate</answer>
+    <explanation lang="en">The noexcept operator checks whether an expression is declared not to throw. Its operand is never evaluated.</explanation>
+  </question>
+  <question id="prog_cpp_181" level="5">
+    <prompt lang="en">Is a volatile bool flag enough to safely signal between two threads?</prompt>
+    <answer correct="false">Yes, volatile makes it atomic</answer>
+    <answer correct="true">No: it is still a data race</answer>
+    <answer correct="false">Yes, on 64-bit systems</answer>
+    <answer correct="false">Only if the flag is static</answer>
+    <explanation lang="en">volatile only limits some optimizations; it gives no atomicity or ordering. Use std::atomic&lt;bool&gt; instead.</explanation>
+  </question>
+  <question id="prog_cpp_182" level="5">
+    <prompt lang="en">Threads each copy and destroy their own shared_ptr to one object. What does shared_ptr make safe?</prompt>
+    <answer correct="false">Every access to the object</answer>
+    <answer correct="false">Nothing at all</answer>
+    <answer correct="true">Only the reference count updates</answer>
+    <answer correct="false">Only reads of the object</answer>
+    <explanation lang="en">Control block updates are atomic, but the object itself, and one shared_ptr variable shared by threads, still need locks.</explanation>
+  </question>
+  <question id="prog_cpp_183" level="5">
+    <prompt lang="en">A constructor throws after members a and b were built. What happens to them and to the object?</prompt>
+    <answer correct="true">a and b are destroyed; ~T() doesn't run</answer>
+    <answer correct="false">~T() runs first, then a and b are destroyed</answer>
+    <answer correct="false">Nothing is destroyed: a leak</answer>
+    <answer correct="false">Only ~T() runs</answer>
+    <explanation lang="en">The object never finished construction, so its destructor isn't called, but its fully built members and bases are destroyed.</explanation>
+  </question>
+  <question id="prog_cpp_184" level="5">
+    <prompt lang="en">What does push_back on a std::deque invalidate?</prompt>
+    <answer correct="false">Nothing at all</answer>
+    <answer correct="false">Only the end() iterator</answer>
+    <answer correct="false">All iterators and all references</answer>
+    <answer correct="true">All iterators, but no references</answer>
+    <explanation lang="en">A deque doesn't move its elements when growing at either end, but its internal map may change, which breaks iterators.</explanation>
+  </question>
+  <question id="prog_cpp_185" level="5">
+    <prompt lang="en">An insert into std::unordered_map triggers a rehash. What stays valid?</prompt>
+    <answer correct="false">Iterators to all elements</answer>
+    <answer correct="true">References and pointers to elements</answer>
+    <answer correct="false">Nothing; every iterator and reference breaks</answer>
+    <answer correct="false">Only the begin() iterator</answer>
+    <explanation lang="en">Rehashing redistributes nodes among buckets, which breaks iterators, but the elements themselves never move in memory.</explanation>
+  </question>
+  <question id="prog_cpp_186" level="5">
+    <prompt lang="en">Why are template definitions usually written in headers rather than .cpp files?</prompt>
+    <answer correct="true">Every file using them must see the definition</answer>
+    <answer correct="false">The standard forbids templates in .cpp files</answer>
+    <answer correct="false">Headers are compiled faster</answer>
+    <answer correct="false">Templates can't have a declaration</answer>
+    <explanation lang="en">A template is instantiated where it is used, so the compiler needs its full definition in that translation unit.</explanation>
+  </question>
+  <question id="prog_cpp_187" level="5">
+    <prompt lang="en">A named module defines #define LIMIT 10. Does importing that module make LIMIT visible?</prompt>
+    <answer correct="false">Yes, just like #include</answer>
+    <answer correct="false">Yes, if LIMIT is exported</answer>
+    <answer correct="false">Only in the same directory</answer>
+    <answer correct="true">No: named modules don't export macros</answer>
+    <explanation lang="en">Importing a named module gives only its exported declarations. Macros need a header or a header unit, as in import &lt;hdr&gt;;.</explanation>
+  </question>
+  <question id="prog_cpp_188" level="5">
+    <prompt lang="en">C++20 coroutines are stackless. What does that mean?</prompt>
+    <answer correct="false">They can't call other functions</answer>
+    <answer correct="false">They use no memory at all</answer>
+    <answer correct="true">They can suspend only in their own body</answer>
+    <answer correct="false">They always run on a new thread</answer>
+    <explanation lang="en">Their state lives in a coroutine frame, often on the heap. A function they call can't suspend them; only their own co_await can.</explanation>
+  </question>
+  <question id="prog_cpp_189" level="5">
+    <prompt lang="en">get() returns a std::vector&lt;int&gt; by value. What is it in auto it = std::ranges::find(get(), 3);?</prompt>
+    <answer correct="false">An iterator into the vector</answer>
+    <answer correct="true">std::ranges::dangling, not an iterator</answer>
+    <answer correct="false">A copy of the matching value, which is 3</answer>
+    <answer correct="false">A compile error on this line</answer>
+    <explanation lang="en">The temporary vector dies at the end of the statement, so ranges returns a dangling marker, and *it won't compile.</explanation>
+  </question>
+  <question id="prog_cpp_190" level="5">
+    <prompt lang="en">struct Widget : Counter&lt;Widget&gt; {}; A class passes itself to its base template. What is this called?</prompt>
+    <answer correct="false">Pimpl idiom</answer>
+    <answer correct="true">CRTP</answer>
+    <answer correct="false">Type erasure</answer>
+    <answer correct="false">Visitor pattern</answer>
+    <explanation lang="en">In the Curiously Recurring Template Pattern the base knows the derived type and calls it via static_cast, with no virtual.</explanation>
+  </question>
+  <question id="prog_cpp_191" level="5">
+    <prompt lang="en">What did C++20 change about signed integer types?</prompt>
+    <answer correct="true">They must use two's complement</answer>
+    <answer correct="false">Overflow now wraps around</answer>
+    <answer correct="false">int must be 32 bits</answer>
+    <answer correct="false">They can no longer overflow</answer>
+    <explanation lang="en">Two's complement is now required, so -1 has all bits set, but signed overflow in arithmetic is still undefined.</explanation>
+  </question>
+  <question id="prog_cpp_192" level="5">
+    <prompt lang="en">How many distinct types are char, signed char and unsigned char?</prompt>
+    <answer correct="false">One</answer>
+    <answer correct="true">Three</answer>
+    <answer correct="false">Two: char is signed char</answer>
+    <answer correct="false">Two: char is unsigned char</answer>
+    <explanation lang="en">Plain char is its own type with the same range as one of the others; which one is implementation-defined.</explanation>
+  </question>
+  <question id="prog_cpp_193" level="5">
+    <prompt lang="en">Is std::int32_t guaranteed to exist in every C++ implementation?</prompt>
+    <answer correct="true">No, but std::int_least32_t is</answer>
+    <answer correct="false">Yes, always</answer>
+    <answer correct="false">Only on 32-bit systems</answer>
+    <answer correct="false">Only on systems where int is 32 bits</answer>
+    <explanation lang="en">Exact-width types are optional and exist only where the platform has such a type. The least and fast types are required.</explanation>
+  </question>
+  <question id="prog_cpp_194" level="5">
+    <prompt lang="en">Two .cpp files each define inline int f() with different bodies. What does the standard say?</prompt>
+    <answer correct="true">Undefined behaviour, no diagnostic required</answer>
+    <answer correct="false">The linker must report an error</answer>
+    <answer correct="false">Each file uses its own version</answer>
+    <answer correct="false">The first one linked always wins</answer>
+    <explanation lang="en">Inline definitions in different files must be identical. Otherwise the ODR is violated, and the linker may silently pick one.</explanation>
+  </question>
+  <question id="prog_cpp_195" level="5">
+    <prompt lang="en">In a diamond where B and C inherit virtually from A, which constructor initializes A in a D?</prompt>
+    <answer correct="false">B's constructor</answer>
+    <answer correct="false">C's constructor</answer>
+    <answer correct="false">Both B's and C's, in turn</answer>
+    <answer correct="true">D's, the most derived class</answer>
+    <explanation lang="en">With virtual inheritance there is one shared A, so the most derived class initializes it, and B's and C's A() calls are skipped.</explanation>
+  </question>
+  <question id="prog_cpp_196" level="5">
+    <prompt lang="en">std::vector&lt;bool&gt; v(3); Why does bool&amp; b = v[0]; fail to compile?</prompt>
+    <answer correct="true">v[0] returns a proxy object, not bool&amp;</answer>
+    <answer correct="false">v[0] is a temporary bool</answer>
+    <answer correct="false">Vectors can't hold bool</answer>
+    <answer correct="false">v must be const</answer>
+    <explanation lang="en">vector&lt;bool&gt; packs bits, so the [] operator returns a std::vector&lt;bool&gt;::reference proxy, which can't bind to bool&amp;.</explanation>
+  </question>
+  <question id="prog_cpp_197" level="5">
+    <prompt lang="en">An object is already owned by a shared_ptr. Why is std::shared_ptr&lt;T&gt;(this) in a member wrong?</prompt>
+    <answer correct="false">It doesn't compile</answer>
+    <answer correct="false">It leaks the object</answer>
+    <answer correct="true">A second control block causes a double delete</answer>
+    <answer correct="false">It copies the object</answer>
+    <explanation lang="en">Two independent owners both delete the object. Inherit std::enable_shared_from_this&lt;T&gt; and call shared_from_this().</explanation>
+  </question>
+  <question id="prog_cpp_198" level="5">
+    <prompt lang="en">Inside catch (std::exception&amp; e), how does throw e; differ from a bare throw;?</prompt>
+    <answer correct="false">They are identical</answer>
+    <answer correct="true">throw e; throws a sliced copy</answer>
+    <answer correct="false">throw; ends the program</answer>
+    <answer correct="false">throw e; doesn't compile</answer>
+    <explanation lang="en">throw e; copies e as a std::exception, losing its derived type. throw; rethrows the original exception object unchanged.</explanation>
+  </question>
+  <question id="prog_cpp_199" level="5">
+    <prompt lang="en">struct S { int a; int b; S() : b(1), a(b + 1) {} }; What is the problem?</prompt>
+    <answer correct="false">None: a is 2 and b is 1</answer>
+    <answer correct="false">It doesn't compile</answer>
+    <answer correct="true">a reads b before b is initialized</answer>
+    <answer correct="false">a and b are both 0</answer>
+    <explanation lang="en">Members are initialized in declaration order, not list order, so a is built first, from b's indeterminate value.</explanation>
+  </question>
+  <question id="prog_cpp_200" level="5">
+    <prompt lang="en">std::vector&lt;int&gt; v; v.reserve(10); v[0] = 5; What is the result?</prompt>
+    <answer correct="false">v holds {5}</answer>
+    <answer correct="false">It throws std::out_of_range at run time</answer>
+    <answer correct="true">Undefined behaviour: the size is 0</answer>
+    <answer correct="false">v grows to size 1</answer>
+    <explanation lang="en">reserve only allocates capacity; the size stays 0. Elements must be added with push_back or resize before using [].</explanation>
+  </question>
+</question-bank>

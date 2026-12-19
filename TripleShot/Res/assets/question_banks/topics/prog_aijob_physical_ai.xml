@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_aijob_physical_ai_001" level="1">
+    <prompt lang="he">מהו מחשוב קצה (edge computing)?</prompt>
+    <answer correct="false">הרצת קוד רק בחוות שרתים ענקית ומרוחקת אחת</answer>
+    <answer correct="true">עיבוד נתונים במכשיר עצמו או קרוב אליו</answer>
+    <answer correct="false">גיבוי של כל הקבצים לענן בכל לילה</answer>
+    <answer correct="false">חיבור מכשירים רבים למסך גדול אחד</answer>
+    <explanation lang="he">מחשוב קצה מריץ את העבודה על מכשירים כמו טלפונים, מצלמות או רובוטים, או קרוב אליהם, במקום בענן רחוק.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_002" level="1">
+    <prompt lang="he">מהי בינה מלאכותית פיזית (Physical AI)?</prompt>
+    <answer correct="false">מערכת שרק כותבת טקסט בצ'אט</answer>
+    <answer correct="false">מודל AI שאומן רק על ספרי לימוד בפיזיקה</answer>
+    <answer correct="false">אפליקציית כושר שסופרת צעדים</answer>
+    <answer correct="true">מערכת שחשה את העולם האמיתי ופועלת בו</answer>
+    <explanation lang="he">בינה מלאכותית פיזית מחברת מודלים לרובוטים, לחיישנים ולמכונות, כדי שיוכלו לקלוט את העולם ולפעול בו.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_003" level="1">
+    <prompt lang="he">איזה מהבאים הוא חיישן שרובוט יכול להשתמש בו כדי לראות?</prompt>
+    <answer correct="false">מנוע</answer>
+    <answer correct="true">מצלמה</answer>
+    <answer correct="false">סוללה</answer>
+    <answer correct="false">רמקול</answer>
+    <explanation lang="he">מצלמה קולטת אור ומספקת לרובוט תמונות. מנועים מזיזים אותו, סוללות מספקות חשמל ורמקולים משמיעים קול.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_004" level="1">
+    <prompt lang="he">למה מאמנים רובוטים קודם בסימולציה?</prompt>
+    <answer correct="false">תוצאות סימולציה לא צריכות בדיקה על רובוט</answer>
+    <answer correct="false">רובוטים אמיתיים לא מסוגלים ללמוד מתרגול</answer>
+    <answer correct="true">זה בטוח, מהיר וזול יותר לתרגל שם</answer>
+    <answer correct="false">סימולציה מבטלת את הצורך בחיישנים</answer>
+    <explanation lang="he">בעולם וירטואלי רובוט יכול לנסות מיליוני פעמים, בלי חלקים שבורים ובלי סיכון לאנשים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_005" level="1">
+    <prompt lang="he">מה עושים בעיקר מהנדסי בינה מלאכותית פיזית ושילוב קצה (edge)?</prompt>
+    <answer correct="false">מתכננים שבבי AI חדשים לחוות שרתים גדולות</answer>
+    <answer correct="false">בונים קמפיינים שיווקיים למוצרי AI</answer>
+    <answer correct="true">מחברים מודלי AI לרובוטים ולחיישנים</answer>
+    <answer correct="false">מתקנים מנועי רובוטים ידנית בשטח</answer>
+    <explanation lang="he">הם מחברים מודלי שפה וראייה לרובוטים, לחיישנים, לקווי ייצור ולמכשירי קצה, כדי ש-AI יוכל לחוש ולפעול בעולם האמיתי.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_006" level="1">
+    <prompt lang="he">מה שימוש נפוץ בבינה מלאכותית פיזית במחסן?</prompt>
+    <answer correct="true">רובוטים ניידים שמביאים סחורה למלקטים</answer>
+    <answer correct="false">צ'טבוט שעונה לעובדים על שאלות משאבי אנוש</answer>
+    <answer correct="false">כלי שכותב דוחות מכירות חודשיים</answer>
+    <answer correct="false">אפליקציה שעורכת תמונות של מוצרים</answer>
+    <explanation lang="he">רובוטים במחסן מזיזים מדפים, ארגזים ומשטחים ומלקטים פריטים, בעזרת חיישנים ו-AI שעוזרים להם לנווט ולאחוז.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_007" level="1">
+    <prompt lang="he">מה עושה בדיקה חזותית מבוססת AI בקו ייצור?</prompt>
+    <answer correct="false">מדפיסה תוויות למוצרים מהר יותר</answer>
+    <answer correct="false">עוקבת אחרי שעות המשמרת וההפסקות של העובדים</answer>
+    <answer correct="false">מזמינה חומרי גלם באופן אוטומטי</answer>
+    <answer correct="true">מאתרת פגמים במוצרים בעזרת מצלמות</answer>
+    <explanation lang="he">מצלמות מצלמות כל פריט, ומודל ראייה מסמן שריטות, שקעים או חלקים חסרים, לרוב מהר ועקבי יותר מעין אנושית.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_008" level="1">
+    <prompt lang="he">מהו מפעיל (actuator) ברובוט?</prompt>
+    <answer correct="false">חיישן שמודד מרחק</answer>
+    <answer correct="true">רכיב שיוצר תנועה, כמו מנוע</answer>
+    <answer correct="false">הסוללה שמספקת לרובוט חשמל</answer>
+    <answer correct="false">התוכנה שמתכננת את המסלול של הרובוט</answer>
+    <explanation lang="he">מפעילים, כמו מנועים חשמליים או בוכנות פנאומטיות והידראוליות, הופכים פקודות לתנועה פיזית.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_009" level="1">
+    <prompt lang="he">מה דוגמה לשימוש ב-edge AI בעיר חכמה?</prompt>
+    <answer correct="false">אתר עירוני עם שעות קבלת קהל</answer>
+    <answer correct="false">ניוזלטר שבועי שנשלח במייל לכל התושבים</answer>
+    <answer correct="true">מצלמות בצמתים שמכוונות את הרמזורים</answer>
+    <answer correct="false">דוחות חניה מנייר עם ברקוד</answer>
+    <explanation lang="he">מצלמות או חיישנים בצומת סופרים רכבים והולכי רגל במקום, ותזמון הרמזור מותאם לתנועה בפועל.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_010" level="1">
+    <prompt lang="he">מהו רובוט נייד אוטונומי (AMR)?</prompt>
+    <answer correct="false">זרוע רובוטית שמוברגת לשולחן עבודה</answer>
+    <answer correct="true">רובוט שמוצא את דרכו לבד בעזרת חיישנים</answer>
+    <answer correct="false">מכונית צעצוע על שלט רחוק</answer>
+    <answer correct="false">מסוע עם חיישן מהירות</answer>
+    <explanation lang="he">AMR משתמש בחיישנים ובמפה כדי לתכנן מסלול בעצמו ולעקוף מכשולים, בלי מסילות קבועות ובלי נהג.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_011" level="1">
+    <prompt lang="he">למה חברות חשמל משתמשות ברחפנים עם AI לבדיקת קווי מתח?</prompt>
+    <answer correct="true">להגיע בבטחה למקומות רחוקים ולאתר נזקים</answer>
+    <answer correct="false">כדי שהרחפנים יתקנו את הקווים בזמן הטיסה</answer>
+    <answer correct="false">כדי להעביר חשמל בין העמודים</answer>
+    <answer correct="false">כדי לוותר לגמרי על תחזוקה</answer>
+    <explanation lang="he">רחפנים טסים לאורך הקווים והעמודים, ומודלי ראייה מסמנים חלודה, סדקים או נזק, כך שצוותים מטפסים רק איפה שצריך.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_012" level="1">
+    <prompt lang="he">במחזור 'חישה-חשיבה-פעולה' של רובוט, מה קורה בשלב הפעולה?</prompt>
+    <answer correct="false">המצלמות מצלמות תמונה חדשה</answer>
+    <answer correct="false">מודל מחליט מהי המטרה הבאה של הרובוט</answer>
+    <answer correct="false">היומנים נשלחים לענן</answer>
+    <answer correct="true">המנועים זזים ומשנים את העולם</answer>
+    <explanation lang="he">הרובוט חש בעזרת החיישנים, חושב כשהוא מתכנן, ואז פועל: שולח פקודות למנועים ולתפסנים, וחוזר חלילה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_013" level="1">
+    <prompt lang="he">למה רובוטים דמויי אדם (humanoid) מעניינים למפעלים ולבתים?</prompt>
+    <answer correct="false">הם לא צריכים סוללה או טעינה</answer>
+    <answer correct="false">הם תמיד זולים יותר מזרועות רובוטיות קבועות</answer>
+    <answer correct="true">הם יכולים לעבוד במקומות שנבנו לאנשים</answer>
+    <answer correct="false">הם אף פעם לא צריכים נתוני אימון</answer>
+    <explanation lang="he">גוף דמוי אדם יכול להשתמש במדרגות, בדלתות, במדפים ובכלים שנבנו לאנשים, בלי לבנות מחדש את מקום העבודה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_014" level="1">
+    <prompt lang="he">מה מודד חיישן LiDAR?</prompt>
+    <answer correct="false">את טמפרטורת האוויר סביב הרובוט</answer>
+    <answer correct="true">מרחקים, בעזרת פולסים של אור לייזר</answer>
+    <answer correct="false">את המתח של סוללת הרובוט</answer>
+    <answer correct="false">הדים של קול שחוזרים מהקירות סביב הרובוט</answer>
+    <explanation lang="he">LiDAR מודד כמה זמן לוקח לאור הלייזר לחזור, ומקבל מרחקים מדויקים לנקודות רבות סביבו.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_015" level="1">
+    <prompt lang="he">מה מודד חיישן IMU (יחידת מדידה אינרציאלית)?</prompt>
+    <answer correct="false">מרחק לקיר הקרוב ביותר</answer>
+    <answer correct="false">צבעים וצורות שנמצאים מולו</answer>
+    <answer correct="false">את מיקום ה-GPS המדויק של הרובוט</answer>
+    <answer correct="true">תאוצה וקצב סיבוב</answer>
+    <explanation lang="he">IMU משלב מדי תאוצה וג'ירוסקופים, ולפעמים גם מגנטומטר, כדי לחוש איך הגוף מאיץ ומסתובב.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_016" level="1">
+    <prompt lang="he">מה מצלמת עומק מוסיפה על מצלמת צבע רגילה?</prompt>
+    <answer correct="true">ערך מרחק לכל פיקסל</answer>
+    <answer correct="false">צבעים חדים ונקיים יותר בתאורה חלשה</answer>
+    <answer correct="false">טווח זום רחב יותר</answer>
+    <answer correct="false">זיהוי פנים מובנה</answer>
+    <explanation lang="he">מצלמת עומק, בעזרת סטריאו, אור מובנה או זמן מעבר (ToF), נותנת לכל פיקסל את המרחק שלו, כך שהרובוט רואה בתלת-ממד.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_017" level="1">
+    <prompt lang="he">למה מכיילים את החיישנים של רובוט?</prompt>
+    <answer correct="false">כדי שהחיישנים יצרכו פחות חשמל</answer>
+    <answer correct="false">כדי לעדכן את הקושחה של החיישנים</answer>
+    <answer correct="true">כדי שהמדידות יהיו מדויקות ותואמות</answer>
+    <answer correct="false">כדי להצפין את הנתונים שהחיישנים שולחים</answer>
+    <explanation lang="he">כיול מוצא את הפרמטרים של כל חיישן ואת מיקומו על הרובוט, כך שהמדידות נכונות ומתאימות זו לזו.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_018" level="1">
+    <prompt lang="he">מהו sensor fusion (היתוך חיישנים)?</prompt>
+    <answer correct="false">בניית כמה חיישנים בתוך שבב אחד</answer>
+    <answer correct="true">שילוב חיישנים להערכה אחת טובה יותר</answer>
+    <answer correct="false">חיבור כל החיישנים לכבל יחיד</answer>
+    <answer correct="false">החלפת חיישנים רבים במצלמה אחת משוכללת</answer>
+    <explanation lang="he">לכל חיישן יש נקודות תורפה. שילוב נתונים ממצלמה, LiDAR, מכ״ם או IMU נותן תמונה מדויקת ואמינה יותר מכל אחד לבד.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_019" level="1">
+    <prompt lang="he">בתוכנה של רובוט, מהי תפיסה (perception)?</prompt>
+    <answer correct="true">הבנת הסביבה מתוך נתוני החיישנים</answer>
+    <answer correct="false">תכנון מסלול בטוח אל המטרה</answer>
+    <answer correct="false">שליחת פקודות למנועים בזמן</answer>
+    <answer correct="false">שמירת יומני החיישנים בענן</answer>
+    <explanation lang="he">תפיסה הופכת תמונות גולמיות, ענני נקודות ואותות לאובייקטים, למיקומים ולשטח פנוי שהתכנון יכול להשתמש בהם.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_020" level="1">
+    <prompt lang="he">מה מחזיר מודל לזיהוי אובייקטים (object detection) עבור תמונה?</prompt>
+    <answer correct="false">כיתוב אחד לכל התמונה</answer>
+    <answer correct="false">גרסה חדה יותר של התמונה</answer>
+    <answer correct="false">את המיקום המדויק של המצלמה בחדר</answer>
+    <answer correct="true">תוויות ותיבה סביב כל אובייקט</answer>
+    <explanation lang="he">המודל מוצא כל אובייקט, מסמן סביבו תיבה תוחמת (bounding box) ונותן לו תווית וציון ביטחון.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_021" level="1">
+    <prompt lang="he">בתפיסה מווידאו, מה עושה מעקב אחרי אובייקטים (tracking)?</prompt>
+    <answer correct="false">מוצא אובייקטים בתמונה בודדת בלבד</answer>
+    <answer correct="false">מודד כמה הסצנה מוארת</answer>
+    <answer correct="true">עוקב אחרי כל אובייקט לאורך הפריימים</answer>
+    <answer correct="false">דוחס את הווידאו כדי לחסוך מקום באחסון</answer>
+    <explanation lang="he">מעקב מקשר בין זיהויים מפריים לפריים ושומר מזהה (ID) לכל אובייקט, כך שהרובוט יודע לאן כל אחד זז.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_022" level="1">
+    <prompt lang="he">מהו מודל ראייה-שפה (VLM)?</prompt>
+    <answer correct="false">מצלמה שמקריאה טקסט בקול</answer>
+    <answer correct="true">מודל שמקבל תמונות וטקסט כקלט</answer>
+    <answer correct="false">מאגר של תמונות מתויגות</answer>
+    <answer correct="false">מודל שרק מתרגם טקסט בין שפות שונות</answer>
+    <explanation lang="he">VLM יכול להסתכל על תמונות ולקרוא טקסט, ואז לענות בטקסט: לתאר סצנה, לענות על שאלות או למצוא אובייקטים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_023" level="1">
+    <prompt lang="he">ברובוטיקה, מה מוציא מודל ראייה-שפה-פעולה (VLA)?</prompt>
+    <answer correct="true">פעולות לרובוט, כמו תנועות זרוע</answer>
+    <answer correct="false">רק כיתובים לתמונות מהמצלמה</answer>
+    <answer correct="false">תרגומים של פקודות קוליות</answer>
+    <answer correct="false">תמונות אימון חדשות למודלים אחרים</answer>
+    <explanation lang="he">VLA מקבל תמונות ממצלמה והוראה בשפה טבעית, ומוציא פעולות שהרובוט מבצע, כמו תנועות של הזרוע והתפסנית.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_024" level="1">
+    <prompt lang="he">מה עושה לולאת בקרה (control loop)?</prompt>
+    <answer correct="false">מריצה את אותה אנימציה שוב ושוב</answer>
+    <answer correct="false">מפעילה מחדש את הרובוט כשהוא קורס</answer>
+    <answer correct="false">חוזרת על משימה עד שטיימר נגמר</answer>
+    <answer correct="true">מודדת, משווה למטרה ומתקנת</answer>
+    <explanation lang="he">לולאת משוב קוראת חיישנים, משווה את התוצאה ליעד ומתקנת את הפקודה, פעמים רבות בכל שנייה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_025" level="1">
+    <prompt lang="he">מהו תכנון מסלול (path planning) לרובוט נייד?</prompt>
+    <answer correct="false">שרטוט של עיצוב הרובוט על נייר</answer>
+    <answer correct="false">תכנון מתי להטעין את הסוללה במהלך היום</answer>
+    <answer correct="true">מציאת דרך אל מטרה תוך עקיפת מכשולים</answer>
+    <answer correct="false">בחירה אילו חיישנים לקנות</answer>
+    <explanation lang="he">המתכנן מחפש במפה דרך בלי התנגשויות ממיקום הרובוט אל המטרה, לרוב הקצרה או הבטוחה ביותר.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_026" level="1">
+    <prompt lang="he">מהו ROS 2 (Robot Operating System 2)?</prompt>
+    <answer correct="false">מערכת הפעלה מלאה שמחליפה את Linux</answer>
+    <answer correct="true">ספריות וכלים בקוד פתוח לרובוטים</answer>
+    <answer correct="false">שפת תכנות לזרועות רובוטיות</answer>
+    <answer correct="false">מותג של שואבי אבק רובוטיים</answer>
+    <explanation lang="he">למרות השם, ROS 2 אינו מערכת הפעלה: זו מסגרת של ספריות וכלים שרצה לרוב על Linux ומחברת בין חלקי התוכנה של הרובוט.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_027" level="1">
+    <prompt lang="he">מהו תאום דיגיטלי (digital twin) של קו ייצור?</prompt>
+    <answer correct="true">מודל וירטואלי שמתעדכן מנתונים אמיתיים</answer>
+    <answer correct="false">עותק גיבוי של קובצי המפעל</answer>
+    <answer correct="false">קו ייצור פיזי שני וזהה</answer>
+    <answer correct="false">אלבום תמונות של קו הייצור</answer>
+    <explanation lang="he">תאום דיגיטלי משקף את הקו האמיתי בעזרת נתוני חיישנים חיים, כך שאפשר לנטר אותו ולנסות שינויים קודם באופן וירטואלי.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_028" level="1">
+    <prompt lang="he">מהו NVIDIA Jetson?</prompt>
+    <answer correct="false">שירות ענן לאימון מודלים</answer>
+    <answer correct="false">פלטפורמה להזרמת משחקי וידאו</answer>
+    <answer correct="false">שפת תכנות למעבדים גרפיים</answer>
+    <answer correct="true">מודולי מחשב קטנים ל-AI בקצה</answer>
+    <explanation lang="he">מודולי Jetson משלבים מעבד ו-GPU של NVIDIA בלוח קטן וחסכוני בחשמל, כך שרובוטים ומצלמות מריצים AI על המכשיר.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_029" level="1">
+    <prompt lang="he">למה רובוט לא אמור לחכות לתשובה מהענן לפני בלימה מול מכשול?</prompt>
+    <answer correct="false">שרתי ענן לא יכולים להריץ מודלי AI גדולים</answer>
+    <answer correct="false">בלימה תופסת יותר מדי אחסון בענן</answer>
+    <answer correct="true">עיכוב או ניתוק ברשת עלולים לגרום לאסון</answer>
+    <answer correct="false">אסור לרובוטים להתחבר לאינטרנט</answer>
+    <explanation lang="he">נסיעה הלוך-חזור לענן מוסיפה עיכוב ועלולה להיכשל, ולכן החלטות דחופות כמו עצירה רצות על הרובוט עצמו.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_030" level="1">
+    <prompt lang="he">למה משמש לחצן עצירת חירום (E-stop) ברובוט?</prompt>
+    <answer correct="false">להשהיית ההקלטה של מצלמת הרובוט</answer>
+    <answer correct="true">לעצירה מיידית של המכונה בזמן סכנה</answer>
+    <answer correct="false">לשמירת התוכנית הנוכחית לפני יציאה</answer>
+    <answer correct="false">להעברת הרובוט למצב מהיר יותר</answer>
+    <explanation lang="he">עצירת חירום היא לחצן אדום גדול שעוצר מיד תנועה מסוכנת, דרך מעגלים שפועלים גם אם התוכנה נכשלה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_031" level="2">
+    <prompt lang="he">במה שונה AMR מ-AGV קלאסי במחסן?</prompt>
+    <answer correct="false">AMR תמיד נושא מטענים כבדים יותר</answer>
+    <answer correct="false">AGV משתמש במצלמות ו-AMR בלי מצלמות</answer>
+    <answer correct="false">AGV לא צריך מפה, סרט מגנטי או הכוונה</answer>
+    <answer correct="true">AMR מתכנן מסלול, AGV נוסע בנתיב קבוע</answer>
+    <explanation lang="he">AGV קלאסי נוסע לאורך הכוונה קבועה, כמו סרט מגנטי או סמנים. AMR משתמש במפה ומתכנן בעצמו דרך סביב מכשולים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_032" level="2">
+    <prompt lang="he">במפעל, מה עושה תחזוקה חזויה (predictive maintenance) מבוססת AI?</prompt>
+    <answer correct="true">חוזה תקלות מוקדם מתוך נתוני חיישנים</answer>
+    <answer correct="false">קובעת תיקונים בתאריכים קבועים מראש</answer>
+    <answer correct="false">מחליפה כל חלק בכל חודש ליתר ביטחון</answer>
+    <answer correct="false">מזמינה חלקי חילוף אחרי שמכונה מתקלקלת</answer>
+    <explanation lang="he">מודלים עוקבים אחרי רעידות, טמפרטורה או זרם חשמלי ומזהים סימני בלאי מוקדמים, כך שמתקנים חלקים לפני שהם נכשלים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_033" level="2">
+    <prompt lang="he">מה הרעיון המרכזי של רובוטי goods-to-person במחסן?</prompt>
+    <answer correct="false">העובדים נוסעים על הרובוטים בין המעברים</answer>
+    <answer correct="false">רובוטים מביאים הזמנות לבתי הלקוחות</answer>
+    <answer correct="true">רובוטים מביאים את הסחורה למלקט קבוע</answer>
+    <answer correct="false">רחפנים סורקים ברקודים במדפים העליונים</answer>
+    <explanation lang="he">במקום שאנשים יסתובבו בין המעברים, רובוטים מביאים מדפים או ארגזים לעמדה שבה עובד או זרוע רובוטית מלקטים את הפריטים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_034" level="2">
+    <prompt lang="he">מהו bin picking בייצור?</prompt>
+    <answer correct="false">מיון פסולת לפחי מחזור</answer>
+    <answer correct="true">רובוט שמלקט חלקים מעורבבים מתוך מכל</answer>
+    <answer correct="false">בחירת גודל המכל שכדאי להזמין</answer>
+    <answer correct="false">ריקון מכלים לפי לוח זמנים קבוע</answer>
+    <explanation lang="he">בעזרת ראייה תלת-ממדית הרובוט מוצא ואוחז חלקים שמונחים בתנוחות אקראיות במכל, משימה קלאסית וקשה לתפיסה ולאחיזה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_035" level="2">
+    <prompt lang="he">מה יתרון מרכזי של מכ״ם (radar) לעומת מצלמות ברכב?</prompt>
+    <answer correct="false">הוא קורא תמרורים ורמזורים</answer>
+    <answer correct="false">הוא רואה צבעים בדיוק רב יותר</answer>
+    <answer correct="true">הוא רואה דרך ערפל ומודד מהירות</answer>
+    <answer correct="false">הוא נותן תמונות חדות בהרבה של צורות</answer>
+    <explanation lang="he">גלי רדיו עוברים דרך ערפל, גשם וחושך, ואפקט דופלר נותן את מהירות כל מטרה. הרזולוציה נמוכה מזו של מצלמה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_036" level="2">
+    <prompt lang="he">מה LiDAR נותן לרובוט שמצלמה בודדת לא נותנת?</prompt>
+    <answer correct="false">את הצבעים של אובייקטים</answer>
+    <answer correct="false">טקסט שמודפס על שלטים, תוויות ואריזות</answer>
+    <answer correct="false">שדה ראייה רחב יותר תמיד</answer>
+    <answer correct="true">מרחקים תלת-ממדיים מדויקים וישירים</answer>
+    <explanation lang="he">מצלמה אחת רואה צבע ומרקם, אבל צריכה להסיק עומק. LiDAR מודד מרחקים ישירות, ולכן נותן גאומטריה תלת-ממדית מדויקת.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_037" level="2">
+    <prompt lang="he">איך מצלמת סטריאו מעריכה עומק?</prompt>
+    <answer correct="true">לפי ההזזה של נקודה בין שתי התמונות</answer>
+    <answer correct="false">לפי הזמן שלוקח לאור לחזור מהעצמים אליה</answer>
+    <answer correct="false">לפי חדות המיקוד של התמונה</answer>
+    <answer correct="false">לפי הבהירות של כל פיקסל</answer>
+    <explanation lang="he">שתי מצלמות במרחק ידוע זו מזו רואות כל נקודה במיקום מעט שונה. ההזזה הזו, ה-disparity, נותנת את העומק.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_038" level="2">
+    <prompt lang="he">למה מיקום שמחושב רק מ-IMU סוחף (drift) עם הזמן?</prompt>
+    <answer correct="false">חיישני IMU מפסיקים לעבוד אחרי שעה</answer>
+    <answer correct="true">שגיאות קטנות מצטברות באינטגרציה</answer>
+    <answer correct="false">מגנטים במנועים סמוכים מוחקים את הזיכרון שלו</answer>
+    <answer correct="false">אותות GPS מפריעים לו</answer>
+    <explanation lang="he">המיקום מתקבל מאינטגרציה כפולה של התאוצה, ולכן הטיה ורעש קטנים גדלים מהר. חיישנים אחרים צריכים לתקן אותו.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_039" level="2">
+    <prompt lang="he">אילו פרמטרים מעריך כיול פנימי (intrinsic) של מצלמה?</prompt>
+    <answer correct="false">את המיקום והזווית של המצלמה על הרובוט</answer>
+    <answer correct="false">את זמן החשיפה ואיזון הלבן</answer>
+    <answer correct="true">אורך מוקד, מרכז אופטי ועיוות</answer>
+    <answer correct="false">את כתובת הרשת של המצלמה</answer>
+    <explanation lang="he">פרמטרים פנימיים מתארים את המצלמה עצמה: אורך מוקד, מרכז אופטי ועיוות העדשה. מוצאים אותם לרוב בעזרת לוח שחמט.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_040" level="2">
+    <prompt lang="he">מה מוצא כיול חיצוני (extrinsic) בין LiDAR למצלמה?</prompt>
+    <answer correct="true">את הסיבוב וההזזה התלת-ממדיים ביניהם</answer>
+    <answer correct="false">את עיוות העדשה של כל חיישן</answer>
+    <answer correct="false">את קצב הפריימים המשותף הטוב ביותר לשניהם</answer>
+    <answer correct="false">איזה מהחיישנים מדויק יותר</answer>
+    <explanation lang="he">הפרמטרים החיצוניים הם הטרנספורמציה הקשיחה, סיבוב והזזה, ממערכת הצירים של חיישן אחד לשני, כדי שאפשר יהיה ללכד את הנתונים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_041" level="2">
+    <prompt lang="he">במה שונה סגמנטציית מופעים (instance) מסגמנטציה סמנטית?</prompt>
+    <answer correct="false">היא עובדת רק על תמונות עומק</answer>
+    <answer correct="false">היא מציירת תיבות במקום מסכות פיקסלים</answer>
+    <answer correct="false">היא לא צריכה נתוני אימון מתויגים</answer>
+    <answer correct="true">היא מפרידה בין עצמים שונים מאותו סוג</answer>
+    <explanation lang="he">סגמנטציה סמנטית מסמנת לכל פיקסל סוג, כמו 'ארגז'. סגמנטציית מופעים גם מבדילה בין ארגז 1 לארגז 2.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_042" level="2">
+    <prompt lang="he">ברצפת מפעל, מה יכולה לתת הערכת תנוחה (pose estimation) של אנשים?</prompt>
+    <answer correct="true">נקודות מפתח בגוף לזיהוי תנוחות מסוכנות</answer>
+    <answer correct="false">את השם ומספר העובד של כל אחד</answer>
+    <answer correct="false">את קצב הלב ורמת הלחץ של כל אחד מהעובדים</answer>
+    <answer correct="false">סריקה תלת-ממדית של כל הבניין</answer>
+    <explanation lang="he">מודלי תנוחה מוצאים מפרקים כמו כתפיים, מרפקים וברכיים, כך שאפשר לזהות הרמה מסוכנת או להרחיק רובוטים מאנשים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_043" level="2">
+    <prompt lang="he">בזיהוי אובייקטים, מה מודד IoU (intersection over union)?</prompt>
+    <answer correct="false">כמה מהר המודל רץ על כל תמונה</answer>
+    <answer correct="false">כמה אובייקטים יש בתמונה</answer>
+    <answer correct="true">חפיפה בין התיבה החזויה לתיבה האמיתית</answer>
+    <answer correct="false">כמה המודל בטוח בסוג האובייקט</answer>
+    <explanation lang="he">IoU הוא שטח החפיפה בין התיבה החזויה לאמיתית חלקי השטח המשותף של שתיהן: 1 התאמה מושלמת, 0 בלי חפיפה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_044" level="2">
+    <prompt lang="he">סף הביטחון של גלאי עולה מ-0.3 ל-0.7. מה קורה בדרך כלל?</prompt>
+    <answer correct="false">יותר זיהויים וגם יותר התרעות שווא</answer>
+    <answer correct="true">פחות התרעות שווא, אבל יותר החטאות</answer>
+    <answer correct="false">המודל רץ פי שניים מהר יותר</answer>
+    <answer correct="false">הדיוק משתפר בכל מדד</answer>
+    <explanation lang="he">סף גבוה משאיר רק תיבות בטוחות: ה-precision נוטה לעלות וה-recall לרדת. הערך הנכון תלוי בשימוש.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_045" level="2">
+    <prompt lang="he">מהו ענן נקודות (point cloud)?</prompt>
+    <answer correct="false">שירות ענן ששומר את היומנים של הרובוטים</answer>
+    <answer correct="false">מפה של עוצמת אות ה-Wi-Fi</answer>
+    <answer correct="false">תמונה מטושטשת שצולמה בערפל</answer>
+    <answer correct="true">אוסף נקודות תלת-ממדיות, למשל מ-LiDAR</answer>
+    <explanation lang="he">LiDAR ומצלמות עומק מוציאים נקודות רבות עם קואורדינטות x, y, z, לפעמים עם עוצמה או צבע, שמתארות משטחים בתלת-ממד.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_046" level="2">
+    <prompt lang="he">איך VLM יכול לעזור לרובוט במחסן?</prompt>
+    <answer correct="false">בטעינה מהירה יותר של הסוללה</answer>
+    <answer correct="false">בהחלפת חיישני הבטיחות של הרובוט</answer>
+    <answer correct="true">בקביעה מתוך תמונה אם מדף ריק</answer>
+    <answer correct="false">בהרצת לולאת הבקרה של המנועים ב-1 kHz</answer>
+    <explanation lang="he">VLM מסיק מסקנות על תמונות בשפה: בודק מדפים, קורא תוויות או מתאר סצנה, ואילו הבקרה המהירה רצה במקום אחר.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_047" level="2">
+    <prompt lang="he">בלמידת רובוטים, מהי למידה מחיקוי (behavior cloning)?</prompt>
+    <answer correct="true">למידת מדיניות (policy) מתוך הדגמות</answer>
+    <answer correct="false">העתקה של קובצי תוכנה מרובוט אחר</answer>
+    <answer correct="false">למידה רק מניסוי, טעייה ותגמולים</answer>
+    <answer correct="false">בניית רובוט שנראה כמו אדם</answer>
+    <explanation lang="he">הרובוט לומד למפות תצפיות לפעולות בעזרת העתקת דוגמאות, שלרוב הוקלטו כשאנשים הפעילו אותו מרחוק.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_048" level="2">
+    <prompt lang="he">למה מודלי VLA נחשבים מבטיחים לרובוטים כלליים?</prompt>
+    <answer correct="false">הם לא צריכים נתוני רובוט בכלל</answer>
+    <answer correct="false">הם רצים על כל מיקרו-בקר</answer>
+    <answer correct="false">הם מבטיחים התנהגות בטוחה גם בלי חיישנים</answer>
+    <answer correct="true">הם מעבירים ידע מהרשת למשימות חדשות</answer>
+    <explanation lang="he">VLA נבנה על מודלים שאומנו מראש על תמונות וטקסט מהרשת, ולכן הוא מכליל לעצמים ולפקודות חדשים טוב יותר ממדיניות צרה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_049" level="2">
+    <prompt lang="he">איך רובוט לומד בלמידת חיזוק (reinforcement learning)?</prompt>
+    <answer correct="false">בקריאת מדריך המשתמש של הרובוט</answer>
+    <answer correct="true">בניסוי וטעייה, בהכוונת תגמולים</answer>
+    <answer correct="false">בהעתקת תמונות מתויגות מהרשת</answer>
+    <answer correct="false">בכך שמהנדסים מתכנתים כל תנועה</answer>
+    <explanation lang="he">ב-RL הרובוט מנסה פעולות, מקבל תגמול על תוצאות טובות ומשפר את המדיניות שלו. לרוב עושים זאת קודם בסימולציה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_050" level="2">
+    <prompt lang="he">בבקר PID, מה עושה הרכיב האינטגרלי (I)?</prompt>
+    <answer correct="false">מגיב לקצב שבו השגיאה משתנה</answer>
+    <answer correct="false">קובע את המהירות המרבית של הרובוט</answer>
+    <answer correct="true">מבטל שגיאה קבועה שלא נעלמת</answer>
+    <answer correct="false">מסנן רעש מהחיישן</answer>
+    <explanation lang="he">P מגיב לשגיאה הנוכחית, D לקצב השינוי שלה, ו-I סוכם את השגיאה לאורך זמן, כך שסטייה קטנה וקבועה נדחפת לאפס.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_051" level="2">
+    <prompt lang="he">מנוע פועל בדיוק 2 שניות בלי שום בדיקה של חיישן. איזה סוג בקרה זה?</prompt>
+    <answer correct="true">בקרה בחוג פתוח (open-loop)</answer>
+    <answer correct="false">בקרה בחוג סגור (closed-loop)</answer>
+    <answer correct="false">בקרת משוב (feedback)</answer>
+    <answer correct="false">בקרה חזויה מבוססת מודל (MPC)</answer>
+    <explanation lang="he">בקרה בחוג פתוח שולחת פקודות בלי למדוד את התוצאה, ולכן החלקה או עומס לא מתגלים. בחוג סגור יש משוב מהחיישנים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_052" level="2">
+    <prompt lang="he">ברובוטיקה, מה מערכת זמן אמת (real-time) מבטיחה בעיקר?</prompt>
+    <answer correct="false">את המהירות הממוצעת הגבוהה ביותר</answer>
+    <answer correct="false">שלא תשתמש לעולם ביותר מליבת מעבד אחת</answer>
+    <answer correct="false">שתרוץ בלי שום מערכת הפעלה</answer>
+    <answer correct="true">שכל משימה תסתיים עד הדדליין שלה</answer>
+    <explanation lang="he">זמן אמת פירושו זמני תגובה צפויים: לולאה של 1 kHz חייבת לסיים כל מחזור תוך 1 ms, בכל פעם, ולא רק בממוצע.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_053" level="2">
+    <prompt lang="he">מה מחשבת קינמטיקה הפוכה (inverse kinematics) לזרוע רובוטית?</prompt>
+    <answer correct="false">איפה התפסנית נמצאת בזוויות מפרקים נתונות</answer>
+    <answer correct="true">זוויות מפרקים שמביאות את התפסנית לתנוחה</answer>
+    <answer correct="false">את המומנט שהמנוע צריך כדי להרים משא</answer>
+    <answer correct="false">את הדרך הקצרה ביותר בין שני חדרים</answer>
+    <explanation lang="he">קינמטיקה ישירה ממפה זוויות מפרקים לתנוחת התפסנית. IK הולכת בכיוון ההפוך, ויכולים להיות לה כמה פתרונות או אף אחד.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_054" level="2">
+    <prompt lang="he">למה לזרועות רובוטיות תעשייתיות רבות יש שישה מפרקים (6 DoF)?</prompt>
+    <answer correct="true">כדי לקבוע גם מיקום וגם כיוון של הכלי</answer>
+    <answer correct="false">שישה מנועים הם האפשרות הזולה ביותר</answer>
+    <answer correct="false">תקני בטיחות אוסרים יותר משישה מפרקים</answer>
+    <answer correct="false">כדי לנוע פי שניים מהר מזרוע עם 3 מפרקים</answer>
+    <explanation lang="he">לגוף קשיח בתלת-ממד יש שש דרגות חופש, שלוש למיקום ושלוש לכיוון, ולכן שישה מפרקים יכולים לשלוט בשניהם.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_055" level="2">
+    <prompt lang="he">ב-ROS 2, מהו node?</prompt>
+    <answer correct="false">כבל שמחבר בין שני רובוטים</answer>
+    <answer correct="false">הקלטה שמורה של נתוני חיישנים</answer>
+    <answer correct="true">יחידת תוכנה שמבצעת תפקיד אחד מוגדר</answer>
+    <answer correct="false">נקודה על המפה של הרובוט</answer>
+    <explanation lang="he">node הוא יחידת חישוב, כמו דרייבר של מצלמה או מתכנן מסלול. ה-nodes מתקשרים זה עם זה דרך topics, services ו-actions.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_056" level="2">
+    <prompt lang="he">node של מצלמה משדר תמונות 30 פעמים בשנייה לכל מי שמאזין. איזה מנגנון של ROS 2 מתאים?</prompt>
+    <answer correct="true">topic (פרסום/הרשמה)</answer>
+    <answer correct="false">service (בקשה/תשובה)</answer>
+    <answer correct="false">action (מטרה עם משוב)</answer>
+    <answer correct="false">parameter (ערך תצורה)</answer>
+    <explanation lang="he">topic הוא ערוץ בעל שם, רבים-לרבים: publishers שולחים הודעות וכל מספר של subscribers מקבלים אותן, בלי לחכות לתשובה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_057" level="2">
+    <prompt lang="he">node אחד מבקש מאחר לאפס מונה וצריך תשובה שזה הצליח. איזה מנגנון של ROS 2 מתאים?</prompt>
+    <answer correct="false">topic עם תור גדול</answer>
+    <answer correct="false">ארגומנט בקובץ launch</answer>
+    <answer correct="false">הקלטת rosbag</answer>
+    <answer correct="true">קריאה ל-service</answer>
+    <explanation lang="he">services הם קריאות בקשה/תשובה למשימות קצרות: הלקוח שולח בקשה ומקבל תשובה אחת.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_058" level="2">
+    <prompt lang="he">משימת ניווט של 2 דקות צריכה לדווח על התקדמות ולאפשר ביטול. איזה מנגנון של ROS 2 מתאים?</prompt>
+    <answer correct="false">service</answer>
+    <answer correct="true">action</answer>
+    <answer correct="false">topic</answer>
+    <answer correct="false">parameter</answer>
+    <explanation lang="he">actions מיועדים למטרות ארוכות: הלקוח שולח מטרה, מקבל משוב בזמן הביצוע, יכול לבטל, ובסוף מקבל תוצאה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_059" level="2">
+    <prompt lang="he">למה משמש קובץ launch ב-ROS 2?</prompt>
+    <answer correct="true">להפעלת nodes רבים יחד עם ההגדרות שלהם</answer>
+    <answer correct="false">לקומפילציה של nodes ב-C++ לקובצי הרצה</answer>
+    <answer correct="false">לשליחת פקודת המנוע הראשונה של הרובוט</answer>
+    <answer correct="false">להתקנת ROS 2 במחשב חדש</answer>
+    <explanation lang="he">קובץ launch, לרוב ב-Python, מפעיל קבוצה של nodes בבת אחת עם הפרמטרים, ה-remapping וה-namespaces שלהם.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_060" level="2">
+    <prompt lang="he">מהו פער sim-to-real?</prompt>
+    <answer correct="false">הזמן שלוקח להתקין סימולטור</answer>
+    <answer correct="false">פער המחיר בין סימולציה לרובוט אמיתי</answer>
+    <answer correct="false">המרחק בין שני רובוטים בצי</answer>
+    <answer correct="true">כשמיומנות מהסימולציה נכשלת ברובוט האמיתי</answer>
+    <explanation lang="he">סימולטורים מפשטים חיכוך, מגע, רעש חיישנים ועיכובים, ולכן מדיניות שעובדת בסימולציה יכולה להיכשל על החומרה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_061" level="2">
+    <prompt lang="he">מה יתרון גדול של תמונות סינתטיות לאימון מודלי תפיסה?</prompt>
+    <answer correct="true">תיוג מושלם מגיע בחינם ובכמויות גדולות</answer>
+    <answer correct="false">הן תמיד נראות בדיוק כמו המציאות</answer>
+    <answer correct="false">הן מבטלות את הצורך בכל בדיקה אמיתית</answer>
+    <answer correct="false">הקבצים שלהן קטנים מתמונות אמיתיות</answer>
+    <explanation lang="he">המנוע שמרנדר יודע את הסוג, התיבה, המסכה והתנוחה של כל עצם, כך שהתיוג מדויק ואוטומטי, אבל נשאר פער תחום (domain gap).</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_062" level="2">
+    <prompt lang="he">בסימולטור רובוטים, מה עושה מנוע הפיזיקה?</prompt>
+    <answer correct="false">מצייר צללים והשתקפויות ריאליסטיים</answer>
+    <answer correct="true">מחשב כוחות, מגעים ותנועה</answer>
+    <answer correct="false">שומר את המפות והיומנים של הרובוט</answer>
+    <answer correct="false">מתרגם פקודות להודעות של ROS 2</answer>
+    <explanation lang="he">מנוע הפיזיקה מקדם את העולם בזמן: כבידה, כוחות במפרקים, התנגשויות וחיכוך. הרינדור הוא משימה נפרדת.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_063" level="2">
+    <prompt lang="he">עירייה רוצה מצלמות תנועה עם AI, אבל חייבת לשמור על פרטיות. איזה תכנון קצה עוזר הכי הרבה?</prompt>
+    <answer correct="false">הזרמת כל הווידאו הגולמי לענן ציבורי</answer>
+    <answer correct="false">שמירת כל הפנים במאגר מרכזי</answer>
+    <answer correct="true">ניתוח במצלמה ושליחת ספירות בלבד</answer>
+    <answer correct="false">הקלטה ברזולוציה גבוהה יותר לביקורת</answer>
+    <explanation lang="he">עיבוד במכשיר אומר שהתמונות הגולמיות לא יוצאות ממנו. נשלחים רק נתונים אנונימיים כמו ספירות או מהירויות, בהתאם לעקרון צמצום המידע.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_064" level="2">
+    <prompt lang="he">מה עושה קוונטיזציה של מודל מ-FP32 ל-INT8?</prompt>
+    <answer correct="false">מוסיפה שכבות כדי לשפר דיוק</answer>
+    <answer correct="false">מצפינה את המשקולות לשם אבטחה</answer>
+    <answer correct="false">ממירה את המודל לרוץ רק על CPU</answer>
+    <answer correct="true">שומרת משקולות בפחות ביטים: קטן ומהיר יותר</answer>
+    <explanation lang="he">INT8 משתמש ב-8 ביטים במקום 32, כך שהמודל קטן בערך פי 4 ורץ מהר יותר על חומרה עם יחידות INT8, במחיר סיכון לדיוק.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_065" level="2">
+    <prompt lang="he">קופסת edge AI מאטה אחרי 20 דקות בארון חם. מה הסיבה הסבירה?</prompt>
+    <answer correct="true">האטה תרמית (thermal throttling) של השבב</answer>
+    <answer correct="false">המודל לומד נתונים חדשים</answer>
+    <answer correct="false">הסוללה טעונה עד הסוף</answer>
+    <answer correct="false">עדשת המצלמה מתלכלכת</answer>
+    <explanation lang="he">כשהשבב מגיע למגבלת הטמפרטורה הוא מוריד תדר כדי להגן על עצמו, וה-inference מאט. קירור ומצבי הספק חשובים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_066" level="2">
+    <prompt lang="he">מהו NPU במכשיר קצה?</prompt>
+    <answer correct="false">יציאת רשת להעלאת נתונים מהירה</answer>
+    <answer correct="true">רכיב שבב שנבנה לחישובי רשתות נוירונים</answer>
+    <answer correct="false">יחידת חשמל גיבוי ללוח</answer>
+    <answer correct="false">כונן אחסון לתמונות מהמצלמה</answer>
+    <explanation lang="he">יחידת עיבוד עצבית (NPU) מריצה את חישובי המטריצות של רשתות נוירונים ביעילות גבוהה בהרבה לכל ואט מאשר CPU כללי.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_067" level="2">
+    <prompt lang="he">מהו MQTT, שנפוץ מאוד ב-IoT?</prompt>
+    <answer correct="false">קודק וידאו למצלמות אבטחה</answer>
+    <answer correct="false">מסד נתונים לנתוני חיישנים לאורך זמן</answer>
+    <answer correct="true">פרוטוקול publish/subscribe קל משקל</answer>
+    <answer correct="false">תקן אלחוטי כמו Wi-Fi</answer>
+    <explanation lang="he">לקוחות MQTT מפרסמים ונרשמים ל-topics דרך broker. התקורה הקטנה שלו מתאימה למכשירים ברשתות חלשות או יקרות.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_068" level="2">
+    <prompt lang="he">במפעלים, למה משמש בעיקר OPC UA?</prompt>
+    <answer correct="true">החלפת נתונים מאובטחת ומובנית עם מכונות</answer>
+    <answer correct="false">אימון מודלי ראייה על תמונות מהמפעל</answer>
+    <answer correct="false">הזרמת וידאו באיכות גבוהה בין מצלמות</answer>
+    <answer correct="false">טעינה של מלגזות חשמליות במחסן</answer>
+    <explanation lang="he">OPC UA (תקן IEC 62541) אינו תלוי ספק, ויש בו אבטחה מובנית ומודל מידע שמתאר את נתוני המכונה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_069" level="2">
+    <prompt lang="he">באתר יש 200 מצלמות. למה לנתח את הווידאו בקצה ולשלוח לענן רק אירועים?</prompt>
+    <answer correct="false">AI בענן לא יכול לעבד וידאו בכלל</answer>
+    <answer correct="false">אירועים מדויקים יותר מווידאו</answer>
+    <answer correct="false">שבבי קצה זולים יותר מכל ענן</answer>
+    <answer correct="true">וידאו גולמי ידרוש רוחב פס עצום</answer>
+    <explanation lang="he">מאות זרמי וידאו צריכים הרבה יותר רוחב פס להעלאה ממה שיש לרוב האתרים. שליחת זיהויים או קטעים קצרים חוסכת תעבורה ועלות.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_070" level="2">
+    <prompt lang="he">במה שונה רובוט שיתופי (cobot) מרובוט תעשייתי קלאסי?</prompt>
+    <answer correct="false">הוא תמיד מהיר יותר</answer>
+    <answer correct="true">הוא תוכנן לעבוד בבטחה ליד אנשים</answer>
+    <answer correct="false">הוא אף פעם לא צריך תכנות</answer>
+    <answer correct="false">הוא מרים רק פריטים קלים כמו קופסאות נייר</answer>
+    <explanation lang="he">cobot מגביל כוח, מהירות והספק ומרגיש מגע, ולכן אחרי הערכת סיכונים הוא יכול לחלוק מרחב עבודה עם אנשים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_071" level="2">
+    <prompt lang="he">מה פירוש תכנון fail-safe לרובוט?</prompt>
+    <answer correct="false">אין בו אף פעם תקלות</answer>
+    <answer correct="false">הוא מנסה שוב עד שהמשימה מצליחה</answer>
+    <answer correct="true">בתקלה, הוא עובר למצב בטוח</answer>
+    <answer correct="false">הוא שולח מייל אחרי כל שגיאה</answer>
+    <explanation lang="he">תקלות יקרו. תכנון fail-safe גורם למערכת לעבור כברירת מחדל למצב בטוח, למשל לעצור ולהפעיל בלמים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_072" level="2">
+    <prompt lang="he">איך מגינים באופן מסורתי על אנשים מפני רובוטים תעשייתיים גדולים?</prompt>
+    <answer correct="true">גדרות ודלתות עם נעילה שעוצרות אותו</answer>
+    <answer correct="false">מדבקות אזהרה שמודבקות על זרוע הרובוט</answer>
+    <answer correct="false">בקשה מהעובדים לזוז מהר</answer>
+    <answer correct="false">הפעלת הרובוט רק בלילה</answer>
+    <explanation lang="he">תאי עבודה קלאסיים מרחיקים אנשים בעזרת גדרות, וילונות אור ושערים עם נעילה. פתיחת שער עוצרת את הרובוט.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_073" level="2">
+    <prompt lang="he">מהי הפעלה מרחוק (teleoperation) של רובוט?</prompt>
+    <answer correct="false">רובוט שמלמד את עצמו לבד</answer>
+    <answer correct="false">ביצוע שיחות טלפון דרך רובוט</answer>
+    <answer correct="false">הרצת קוד של רובוט על מסך טלוויזיה</answer>
+    <answer correct="true">אדם ששולט ברובוט מרחוק</answer>
+    <explanation lang="he">ב-teleoperation אדם מפעיל את הרובוט מרחוק, עם ג'ויסטיק, זרוע מובילה או VR, לרוב כדי להקליט נתוני אימון.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_074" level="2">
+    <prompt lang="he">למה צוותים מקליטים הדגמות בהפעלה מרחוק כדי לאמן מדיניות לרובוט?</prompt>
+    <answer correct="false">כדי לבדוק את מהירות הרשת של הרובוט</answer>
+    <answer correct="true">כדי לקבל דוגמאות לפעולות נכונות על הרובוט</answer>
+    <answer correct="false">כדי למדוד כמה המפעילים מתעייפים</answer>
+    <answer correct="false">כדי להחליף את מערכת הבטיחות של הרובוט</answer>
+    <explanation lang="he">ההפעלה מרחוק מראה לרובוט פעולות נכונות דרך המצלמות והמפרקים שלו עצמו, וכך נוצרים זוגות של תצפית ופעולה ללמידה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_075" level="2">
+    <prompt lang="he">מדיניות ליקוט שאומנה עם שולחן אחד ומנורה אחת נכשלת במקומות אחרים. מה יעזור הכי הרבה?</prompt>
+    <answer correct="false">אימון ארוך יותר על אותן הדגמות בדיוק</answer>
+    <answer correct="false">שימוש ב-GPU גדול יותר באימון</answer>
+    <answer correct="true">עוד הדגמות עם סצנות ותאורה מגוונות</answer>
+    <answer correct="false">הורדת המהירות המרבית של הרובוט</answer>
+    <explanation lang="he">מדיניות מכלילה למה שהיא ראתה. גיוון של עצמים, מיקומים, רקעים ותאורה בנתונים משפר את העמידות.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_076" level="3">
+    <prompt lang="he">בנהיגה אוטומטית, מהו תחום התכנון התפעולי (ODD)?</prompt>
+    <answer correct="false">ערוץ עדכוני התוכנה של הרכב</answer>
+    <answer correct="true">התנאים שהמערכת תוכננה לפעול בהם</answer>
+    <answer correct="false">השטח שמכוסה על ידי כל המצלמות של הרכב</answer>
+    <answer correct="false">פרופיל ההגדרות האישיות של הנהג</answer>
+    <explanation lang="he">ה-ODD מגדיר איפה ומתי המערכת רשאית לפעול, כמו סוגי כבישים, מהירויות, מזג אוויר ושעות. מחוץ לו היא לא אמורה לנהוג לבד.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_077" level="3">
+    <prompt lang="he">לפי SAE J3016, במה שונה רמה 2 מרמה 4 של אוטומציית נהיגה?</prompt>
+    <answer correct="false">ברמה 2 אין צורך במצלמות בכלל</answer>
+    <answer correct="false">רמה 4 מותרת רק במסלולי ניסוי סגורים</answer>
+    <answer correct="false">ברמה 2 הרכב נוסע מהר יותר בכבישים מהירים</answer>
+    <answer correct="true">ברמה 2 הנהג חייב לפקח כל הזמן</answer>
+    <explanation lang="he">ברמה 2 המערכת מסייעת בהיגוי ובמהירות, אבל האדם נוהג ומפקח. ברמה 4 הרכב נוהג לבד בתוך ה-ODD, בלי אדם כגיבוי.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_078" level="3">
+    <prompt lang="he">פגמים בקו הייצור נדירים ומגוונים. למה לאמן גלאי חריגות (anomaly detection) רק על חלקים תקינים?</prompt>
+    <answer correct="true">הוא לומד מה 'תקין' ומסמן כל דבר אחר</answer>
+    <answer correct="false">אסור לשמור תמונות של פגמים</answer>
+    <answer correct="false">זול יותר לצלם חלקים תקינים</answer>
+    <answer correct="false">זה גורם למצלמה לעבוד מהר יותר</answer>
+    <explanation lang="he">כשיש מעט דוגמאות של פגמים, מודל שלומד איך נראה מוצר תקין יכול לסמן גם סוגי פגמים חדשים שלא ראה כחריגות.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_079" level="3">
+    <prompt lang="he">מצלמה על זרוע מהירה מראה קצוות עקומים ומעוותים. מה הסיבה הסבירה והפתרון?</prompt>
+    <answer correct="false">אבק על העדשה; לנקות אותה</answer>
+    <answer correct="false">רזולוציה נמוכה; לעבור לחיישן 4K</answer>
+    <answer correct="true">rolling shutter; לעבור ל-global shutter</answer>
+    <answer correct="false">איזון לבן שגוי; לכייל צבעים מחדש</answer>
+    <explanation lang="he">ב-rolling shutter השורות נקראות בזמנים מעט שונים, ולכן תנועה מהירה מעוותת את התמונה. ב-global shutter כל הפיקסלים נחשפים יחד.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_080" level="3">
+    <prompt lang="he">למה עומק מסטריאו נעשה הרבה פחות מדויק לעצמים רחוקים?</prompt>
+    <answer correct="false">עצמים רחוקים מחזירים הרבה פחות מאור הלייזר</answer>
+    <answer correct="true">ה-disparity קטן, ושגיאת פיקסל הופכת לגדולה</answer>
+    <answer correct="false">המצלמות מאבדות מיקוד אחרי 2 מטרים</answer>
+    <answer correct="false">שתי התמונות נשלחות עם עיכוב גדול יותר</answer>
+    <explanation lang="he">העומק הפוך ל-disparity, ולכן במרחק גדול שגיאה של פיקסל אחד היא שגיאת עומק גדולה, שגדלה בריבוע המרחק.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_081" level="3">
+    <prompt lang="he">מצלמת עומק עם IR אקטיבי עובדת בפנים, אבל בחוץ בצהריים יש בה חורים. למה?</prompt>
+    <answer correct="false">כבל ה-USB שלה מתחמם בשמש</answer>
+    <answer correct="false">העצמים בחוץ רחוקים מדי</answer>
+    <answer correct="false">אור השמש משנה את אורך המוקד</answer>
+    <answer correct="true">ה-IR של השמש מטביע את אות ה-IR שלה</answer>
+    <explanation lang="he">מצלמות אור מובנה ו-ToF מסתמכות על אור אינפרא-אדום משלהן, ואור שמש חזק מוסיף רעש IR שמסתיר אותו. סטריאו פסיבי מתמודד טוב יותר.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_082" level="3">
+    <prompt lang="he">מה עושה מסנן קלמן (Kalman filter) ב-sensor fusion?</prompt>
+    <answer correct="true">משלב מודל תנועה עם מדידות רועשות</answer>
+    <answer correct="false">מסיר את כל הרעש מכל החיישנים</answer>
+    <answer correct="false">דוחס את נתוני החיישנים לאחסון</answer>
+    <answer correct="false">בוחר בכל צעד את החיישן הטוב ביותר</answer>
+    <explanation lang="he">הוא חוזה את המצב בעזרת מודל ומתקן אותו לפי המדידות, ונותן לכל אחד משקל לפי אי-הוודאות שלו. אופטימלי למקרה ליניארי וגאוסי.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_083" level="3">
+    <prompt lang="he">זיהויים מ-LiDAR וממצלמה מתלכדים כשהרכב חונה, אבל נפרדים בנסיעה. מה הסיבה הסבירה?</prompt>
+    <answer correct="false">הלייזר של ה-LiDAR חלש מדי</answer>
+    <answer correct="false">הרזולוציה של המצלמה נמוכה מדי</answer>
+    <answer correct="true">השעונים של החיישנים לא מסונכרנים</answer>
+    <answer correct="false">המפה הדיגיטלית של האזור לא מעודכנת</answer>
+    <explanation lang="he">בתנועה, הפרש של כמה אלפיות שנייה בחותמות הזמן הופך לשגיאת מיקום. טריגר חומרה או סנכרון שעונים ב-PTP פותרים זאת.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_084" level="3">
+    <prompt lang="he">רובוט על רצפה רטובה מדווח שנסע 10 מטרים, אבל זז רק 8. מה קורה?</prompt>
+    <answer correct="false">ה-IMU מודד מהירות גבוהה מדי</answer>
+    <answer correct="true">החלקת גלגלים מטעה את מקודדי הגלגלים</answer>
+    <answer correct="false">המפה צוירה בקנה מידה שגוי</answer>
+    <answer correct="false">המנועים צורכים הרבה פחות מדי חשמל מהסוללה</answer>
+    <explanation lang="he">אודומטריית גלגלים סופרת סיבובי גלגל. כשהגלגלים מחליקים, הסיבובים כבר לא שווים למרחק. שילוב עם IMU, LiDAR או ראייה מתקן זאת.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_085" level="3">
+    <prompt lang="he">גלאי מצייר חמש תיבות חופפות על משטח אחד. איזה שלב בדרך כלל מתקן זאת?</prompt>
+    <answer correct="false">הגדלת נתונים (data augmentation)</answer>
+    <answer correct="false">הגדלת תמונת הקלט</answer>
+    <answer correct="false">הורדת סף ה-IoU באימון</answer>
+    <answer correct="true">Non-maximum suppression (NMS)</answer>
+    <explanation lang="he">NMS שומר את התיבה עם הציון הגבוה ומסיר תיבות אחרות שחופפות לה מעל סף IoU, כך שנשארת תיבה אחת לכל עצם.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_086" level="3">
+    <prompt lang="he">במעקב מבוסס זיהוי (tracking-by-detection), כמו SORT, איך מעדכנים מסלולים בכל פריים?</prompt>
+    <answer correct="true">מתאימים זיהויים חדשים למסלולים החזויים</answer>
+    <answer correct="false">מזהים פעם אחת ומשתמשים שוב באותן תיבות</answer>
+    <answer correct="false">עוקבים רק אחרי העצם הגדול ביותר</answer>
+    <answer correct="false">מאמנים מחדש את הגלאי בכל פריים</answer>
+    <explanation lang="he">כל מסלול נחזה קדימה, לרוב בעזרת מסנן קלמן, ואז מותאם לזיהויים החדשים, למשל לפי IoU עם האלגוריתם ההונגרי.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_087" level="3">
+    <prompt lang="he">שתי מלגזות חוצות זו את זו, והמעקב מחליף ביניהן את המזהים. איך נקראת השגיאה?</prompt>
+    <answer correct="false">התרעת שווא (false positive)</answer>
+    <answer correct="false">החטאה בזיהוי (missed detection)</answer>
+    <answer correct="true">החלפת מזהה (ID switch)</answer>
+    <answer correct="false">התאמת יתר (overfitting)</answer>
+    <explanation lang="he">החלפת מזהה היא כשמסלול קופץ לעצם אחר. מאפייני מראה, כמו ב-DeepSORT, ומודלי תנועה מצמצמים אותה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_088" level="3">
+    <prompt lang="he">מה יכול גלאי open-vocabulary כמו Grounding DINO לעשות, וגלאי קלאסי לא?</prompt>
+    <answer correct="false">לרוץ בלי GPU ובלי NPU</answer>
+    <answer correct="true">למצוא עצמים לפי שם שכתוב ב-prompt</answer>
+    <answer correct="false">לזהות עצמים מבעד לקירות</answer>
+    <answer correct="false">לאמן את עצמו לבד בלי שום נתוני אימון</answer>
+    <explanation lang="he">הוא מקשר בין אזורים בתמונה לטקסט, כך שהוא מוצא סוגים שלא אומן עליהם כתוויות קבועות, למשל 'ארגז כלים אדום'.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_089" level="3">
+    <prompt lang="he">מה מקבל מודל Segment Anything (SAM) המקורי כ-prompt כדי ליצור מסכה?</prompt>
+    <answer correct="false">תמונת עומק ממצלמת סטריאו</answer>
+    <answer correct="false">מודל תלת-ממדי מלא של העצם</answer>
+    <answer correct="false">ענן נקודות של הסצנה מ-LiDAR</answer>
+    <answer correct="true">נקודות או תיבות שמסומנות על התמונה</answer>
+    <explanation lang="he">SAM מקבל prompt: נקודות, תיבה או מסכה גסה, ומחזיר מסכות של עצמים, גם כאלה שלא ראה מתויגים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_090" level="3">
+    <prompt lang="he">למה רובוט שאוחז חלק צריך את תנוחת ה-6D שלו ולא רק תיבה דו-ממדית?</prompt>
+    <answer correct="true">כדי לדעת מיקום וכיוון בתלת-ממד</answer>
+    <answer correct="false">כדי לקרוא את המספר הסידורי של החלק</answer>
+    <answer correct="false">כדי להעריך את הצבע של החלק</answer>
+    <answer correct="false">כדי לספור כמה חלקים נשארו במכל</answer>
+    <explanation lang="he">תנוחת 6D נותנת x, y, z ושלוש זוויות סיבוב, כך שהתפסנית יכולה להתקרב לחלק בזווית הנכונה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_091" level="3">
+    <prompt lang="he">איך גרם RT-2 של Google DeepMind (2023) למודל ראייה-שפה להוציא פעולות לרובוט?</prompt>
+    <answer correct="false">בהוספת מנוע פיזיקה נפרד</answer>
+    <answer correct="false">בכתיבת קוד Python נפרד לכל משימה ומשימה</answer>
+    <answer correct="true">בייצוג הפעולות כטוקנים של טקסט</answer>
+    <answer correct="false">באימון בסימולציה בלבד</answer>
+    <explanation lang="he">RT-2 חילק כל ממד של פעולה לתאים (bins) וכתב אותם כטוקנים, כך שאותו מודל שכותב מילים יכול לכתוב גם פעולות.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_092" level="3">
+    <prompt lang="he">למה מדיניות כמו ACT חוזה רצף (chunk) של פעולות עתידיות ולא פעולה אחת?</prompt>
+    <answer correct="false">כדי להשתמש בהרבה פחות זיכרון GPU באימון</answer>
+    <answer correct="true">תנועה חלקה יותר ופחות הצטברות שגיאות</answer>
+    <answer correct="false">כדי לוותר על קלט מהמצלמה</answer>
+    <answer correct="false">כדי לאפשר לרובוט לפעול בלי חשמל</answer>
+    <explanation lang="he">חיזוי של כמה צעדים בבת אחת מצמצם את הצטברות השגיאות הקטנות ונותן תנועה חלקה ועקבית יותר.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_093" level="3">
+    <prompt lang="he">מדיניות שאומנה בחיקוי סוטה מעט מהמסלול של ההדגמה, ואז נכשלת לגמרי. למה?</prompt>
+    <answer correct="false">הסוללה של הרובוט נחלשת עם הזמן</answer>
+    <answer correct="false">קצב הפריימים של המצלמה גבוה מדי</answer>
+    <answer correct="false">ההדגמות הוקלטו לאט מדי</answer>
+    <answer correct="true">היא מגיעה למצבים שלא הופיעו בהדגמות</answer>
+    <explanation lang="he">שגיאות קטנות מובילות למצבים לא מוכרים, שבהם המדיניות פועלת גרוע יותר, וכך השגיאות מצטברות. נתוני תיקון או DAgger עוזרים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_094" level="3">
+    <prompt lang="he">למה מערכות רובוט רבות משלבות מתכנן VLM גדול עם בקר קטן ומהיר?</prompt>
+    <answer correct="true">המודל הגדול איטי מדי לבקרה מהירה</answer>
+    <answer correct="false">בקרים קטנים מבינים שפה טוב יותר</answer>
+    <answer correct="false">מודלי VLM לא יכולים לקרוא תמונות</answer>
+    <answer correct="false">רגולטורים אוסרים מודלים גדולים ברובוטים</answer>
+    <explanation lang="he">מודל גדול רץ אולי כמה פעמים בשנייה, אבל מנועים צריכים פקודות במאות הרץ, ולכן מדיניות מהירה ברמה נמוכה משלימה את הפער.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_095" level="3">
+    <prompt lang="he">מה איחד מאגר הנתונים Open X-Embodiment (2023)?</prompt>
+    <answer correct="false">תמונות של רובוטים מהרשת עם כיתובים מתאימים</answer>
+    <answer correct="false">נתוני סימולציה מזרוע רובוטית אחת</answer>
+    <answer correct="true">נתוני רובוטים מיותר מ-20 סוגי רובוטים</answer>
+    <answer correct="false">יומני רכב אוטונומי מעיר אחת</answer>
+    <explanation lang="he">הוא איחד יותר ממיליון מסלולים של רובוטים אמיתיים מ-22 סוגי רובוטים ממעבדות רבות, כדי לאמן מודלים חוצי-רובוטים כמו RT-X.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_096" level="3">
+    <prompt lang="he">לולאת PID מגיעה למגבלת המומנט של המנוע, ואחרי שהמגבלה משתחררת יש קפיצת יתר חזקה. למה?</prompt>
+    <answer correct="false">ההגבר הדיפרנציאלי מוגדר לאפס</answer>
+    <answer correct="true">integral windup הצטבר בזמן הרוויה</answer>
+    <answer correct="false">החיישן דוגם מהר מדי</answer>
+    <answer correct="false">ההגבר הפרופורציונלי נמוך מדי בהרבה</answer>
+    <explanation lang="he">כשהמפעיל ברוויה, האינטגרל ממשיך לגדול. מנגנון anti-windup, כמו הגבלת האינטגרל, מונע את קפיצת היתר.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_097" level="3">
+    <prompt lang="he">לולאת בקרה של 1 kHz לוקחת בדרך כלל 0.4 ms, אבל לפעמים 3 ms. למה זו בעיה?</prompt>
+    <answer correct="false">השימוש הממוצע במעבד גבוה מדי</answer>
+    <answer correct="false">המנועים מושכים יותר מדי זרם</answer>
+    <answer correct="false">היומנים גדלים מעבר למה שאפשר לשמור</answer>
+    <answer correct="true">החמצת דדליינים ו-jitter פוגעים ביציבות</answer>
+    <explanation lang="he">חישובי בקרה מניחים מחזור קבוע. מחזורים מאוחרים או לא אחידים פועלים כמו עיכוב ורעש נוספים, ועלולים לגרום לרעידות או לחוסר יציבות.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_098" level="3">
+    <prompt lang="he">למה לולאה ב-Python עם garbage collection לא מתאימה לבקר מומנט של מפרקים ב-1 kHz?</prompt>
+    <answer correct="false">Python לא יודעת לחשב מספרים עשרוניים</answer>
+    <answer correct="false">Python לא יכולה לדבר עם דרייברים של מנועים</answer>
+    <answer correct="true">ההשהיות והתזמון לא צפויים</answer>
+    <answer correct="false">קוד Python לא רץ על Linux</answer>
+    <explanation lang="he">לולאות עם תזמון קשיח נכתבות לרוב ב-C או ב-C++ עם זיכרון שמוקצה מראש, כדי שאף הקצאה או עצירת איסוף לא תשבור דדליין של 1 ms.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_099" level="3">
+    <prompt lang="he">קישור ה-Wi-Fi לרובוט נייד נופל בזמן נסיעה. מה צריך watchdog לעשות?</prompt>
+    <answer correct="true">לעצור את הרובוט אם הפקודות מפסיקות להגיע</answer>
+    <answer correct="false">לשמור על המהירות האחרונה עד שהקשר יחזור לפעול</answer>
+    <answer correct="false">להפעיל מחדש את הנתב מרחוק</answer>
+    <answer correct="false">להעביר את הרובוט למצב מהיר יותר</answer>
+    <explanation lang="he">watchdog מצפה לפקודות או ל-heartbeat עדכניים. אם הם נעצרים לזמן מוגדר, הוא מביא את הרובוט לעצירה בטוחה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_100" level="3">
+    <prompt lang="he">במה שונה חיפוש A* מאלגוריתם Dijkstra בתכנון מסלול?</prompt>
+    <answer correct="false">הוא מתעלם מהמכשולים שבמפה</answer>
+    <answer correct="true">הוא משתמש בהיוריסטיקה למטרה ומחפש פחות</answer>
+    <answer correct="false">הוא תמיד מוצא מסלול ארוך יותר</answer>
+    <answer correct="false">הוא עובד רק על ענני נקודות תלת-ממדיים</answer>
+    <explanation lang="he">A* מוסיף הערכה של העלות שנותרה, כמו מרחק בקו ישר. עם היוריסטיקה קבילה (admissible) הוא עדיין מוצא את המסלול הקצר ביותר.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_101" level="3">
+    <prompt lang="he">למה מתכנני תנועה לזרועות מחפשים לרוב במרחב התצורה (C-space)?</prompt>
+    <answer correct="false">זה המרחב היחיד שמצלמות רואות</answer>
+    <answer correct="false">הוא מבטל לגמרי את הצורך בבדיקות התנגשות</answer>
+    <answer correct="false">הוא הופך כל מסלול לקו ישר</answer>
+    <answer correct="true">כל נקודה בו היא סט מלא של ערכי מפרקים</answer>
+    <explanation lang="he">ב-C-space נקודה אחת היא תנוחה שלמה של הזרוע, ומכשולים הופכים לאזורים אסורים, כך שהתכנון הוא מציאת דרך פנויה בין שתי נקודות.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_102" level="3">
+    <prompt lang="he">topic של מצלמה ב-ROS 2 משדר 30 פריימים בשנייה דרך Wi-Fi. איזו אמינות QoS מתאימה בדרך כלל?</prompt>
+    <answer correct="false">Reliable, כדי שכל פריים יישלח מחדש</answer>
+    <answer correct="false">Transient local, כדי שכל הפריימים יישמרו</answer>
+    <answer correct="true">Best effort: פריים שמגיע באיחור חסר ערך</answer>
+    <answer correct="false">Keep all, כדי ששום דבר לא יאבד לעולם</answer>
+    <explanation lang="he">פרופיל ה-QoS של ROS 2 לנתוני חיישנים משתמש ב-best effort ובתור קטן: נתונים טריים חשובים יותר משליחה חוזרת של פריימים ישנים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_103" level="3">
+    <prompt lang="he">subscriber מבקש QoS מסוג RELIABLE, אבל ה-publisher מציע BEST_EFFORT. מה קורה?</prompt>
+    <answer correct="true">הם לא מתחברים ולא מגיעים נתונים</answer>
+    <answer correct="false">הנתונים מגיעים, אבל לאט מהרגיל</answer>
+    <answer correct="false">ה-publisher עובר ל-reliable</answer>
+    <answer correct="false">כל הודעה מגיעה פעמיים</answer>
+    <explanation lang="he">QoS עובד כבקשה מול הצעה: הצעת best effort לא עונה על בקשת reliable, ולכן הזוג לא תואם ולא עוברים נתונים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_104" level="3">
+    <prompt lang="he">ב-ROS 2, אחרי מה tf2 עוקב?</prompt>
+    <answer correct="true">טרנספורמציות בין מערכות צירים לאורך זמן</answer>
+    <answer correct="false">טמפרטורת המעבד של כל node</answer>
+    <answer correct="false">רשימת כל חבילות ה-ROS 2 שהותקנו על הרובוט</answer>
+    <answer correct="false">תעבורת הרשת בין המחשבים</answer>
+    <explanation lang="he">tf2 שומר איך מערכות צירים כמו map, base_link ו-camera קשורות זו לזו לאורך זמן, כך שנקודה שהמצלמה ראתה נמצאת גם בקואורדינטות המפה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_105" level="3">
+    <prompt lang="he">רובוט מתנהג לא תקין פעם ביום בשטח. איזה כלי של ROS 2 עוזר לשחזר את זה אחר כך?</prompt>
+    <answer correct="false">rqt_graph, לציור גרף ה-nodes</answer>
+    <answer correct="false">colcon, לבנייה מחדש של ה-workspace</answer>
+    <answer correct="false">ros2 doctor, לבדיקת ההתקנה</answer>
+    <answer correct="true">rosbag2, להקלטה ולהשמעה חוזרת של topics</answer>
+    <explanation lang="he">ros2 bag מקליט topics נבחרים עם חותמות זמן, כברירת מחדל בקובצי MCAP, כך שאפשר להשמיע שוב את אותם נתונים ולדבג אחר כך.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_106" level="3">
+    <prompt lang="he">מה עושה DDS מתחת ל-ROS 2 כברירת מחדל?</prompt>
+    <answer correct="false">מקמפל הודעות לקוד Python</answer>
+    <answer correct="true">מגלה nodes ומעביר ביניהם הודעות</answer>
+    <answer correct="false">שומר את המפות של הרובוט בדיסק</answer>
+    <answer correct="false">מצייר את מודל הרובוט בתלת-ממד</answer>
+    <explanation lang="he">ROS 2 מתקשר דרך שכבת middleware (RMW). ברירת המחדל היא DDS, שמטפל בגילוי, בהעברה וב-QoS בין ה-nodes.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_107" level="3">
+    <prompt lang="he">מה עושה domain randomization באימון מדיניות לרובוט בסימולציה?</prompt>
+    <answer correct="true">מגוון מאוד טקסטורות, תאורה ופיזיקה</answer>
+    <answer correct="false">בוחר אתר אמיתי אקראי אחד לבדיקה</answer>
+    <answer correct="false">מערבב את סדר קבוצות האימון</answer>
+    <answer correct="false">מגריל לרובוט כתובת רשת אקראית</answer>
+    <explanation lang="he">באימון על הרבה וריאציות אקראיות, העולם האמיתי נראה כמו עוד וריאציה, וזה עוזר במעבר מסימולציה למציאות.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_108" level="3">
+    <prompt lang="he">לפני אימון בסימולציה, צוות מודד את החיכוך, המסות והעיכובים במנועים של הזרוע האמיתית. למה?</prompt>
+    <answer correct="false">כדי לקבוע את מחיר המכירה של הרובוט</answer>
+    <answer correct="false">כדי לעמוד בכללים של ספק הענן</answer>
+    <answer correct="true">כדי שהסימולטור יתאים לרובוט האמיתי במדויק</answer>
+    <answer correct="false">כדי לבחור צבעים למודל התלת-ממדי</answer>
+    <explanation lang="he">זיהוי מערכת (system identification) מתאים את פרמטרי הסימולטור למדידות אמיתיות ומקטין את הפער לפני כל randomization.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_109" level="3">
+    <prompt lang="he">על איזו פלטפורמה ובאיזה פורמט סצנות בנוי NVIDIA Isaac Sim?</prompt>
+    <answer correct="false">Unity, עם קובצי FBX</answer>
+    <answer correct="false">Unreal Engine, עם סצנות glTF</answer>
+    <answer correct="false">Gazebo, עם קובצי עולם SDF</answer>
+    <answer correct="true">Omniverse, עם סצנות OpenUSD</answer>
+    <explanation lang="he">Isaac Sim רץ על NVIDIA Omniverse ומתאר עולמות ב-OpenUSD, עם רינדור RTX ופיזיקה על GPU לסימולציית רובוטים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_110" level="3">
+    <prompt lang="he">במה ידוע MuJoCo במחקר רובוטיקה?</prompt>
+    <answer correct="false">רינדור פוטוריאליסטי למצלמות</answer>
+    <answer correct="true">פיזיקה מהירה ומדויקת עם מגעים</answer>
+    <answer correct="false">ניהול ציי רובוטים בענן</answer>
+    <answer correct="false">תיוג תמונות לאימון מודלים לזיהוי אובייקטים</answer>
+    <explanation lang="he">MuJoCo (Multi-Joint dynamics with Contact) הוא מנוע פיזיקה נפוץ לבקרה ול-RL. Google DeepMind הפכה אותו לחינמי ולקוד פתוח.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_111" level="3">
+    <prompt lang="he">למה מסגרות כמו Isaac Lab מריצות אלפי רובוטים מדומים במקביל על GPU?</prompt>
+    <answer correct="false">כדי לרנדר רובוט אחד בפירוט גבוה יותר</answer>
+    <answer correct="false">כדי לבדוק את העומס על רשת האשכול</answer>
+    <answer correct="true">כדי לאסוף ניסיון ל-RL מהר בהרבה</answer>
+    <answer correct="false">כדי לא לכתוב פונקציית תגמול בכלל</answer>
+    <explanation lang="he">RL צריך כמויות עצומות של ניסוי וטעייה. הרצת סביבות רבות במקביל על GPU הופכת שנים של ניסיון לשעות.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_112" level="3">
+    <prompt lang="he">מה עושה NVIDIA TensorRT למודל מאומן?</prompt>
+    <answer correct="true">ממטב אותו ל-inference מהיר על GPU</answer>
+    <answer correct="false">מאמן אותו מאפס על יותר נתונים</answer>
+    <answer correct="false">ממיר אותו לרוץ על כל מעבד של טלפון</answer>
+    <answer correct="false">מתייג נתונים חדשים לאימון מחדש</answer>
+    <explanation lang="he">TensorRT ממזג שכבות, בוחר kernels מהירים ומוריד דיוק ל-FP16 או INT8 כדי להאיץ inference על GPU של NVIDIA ועל Jetson.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_113" level="3">
+    <prompt lang="he">קוונטיזציית INT8 אחרי אימון מבקשת כמה מאות תמונות לדוגמה. בשביל מה?</prompt>
+    <answer correct="false">לאימון מחדש של כל המשקולות מאפס</answer>
+    <answer correct="false">לבדיקת הדרייבר של המצלמה</answer>
+    <answer correct="false">להצפנת קובץ המודל</answer>
+    <answer correct="true">לכיול טווחי הערכים לקביעת scale</answer>
+    <explanation lang="he">הכיול מריץ נתונים טיפוסיים במודל כדי למדוד את טווחי האקטיבציות, שקובעים את מקדמי ה-scale של INT8 ומגבילים את אובדן הדיוק.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_114" level="3">
+    <prompt lang="he">ספק מציין 100 TOPS לשבב קצה. למה מודל עדיין עלול לרוץ לאט מהצפוי?</prompt>
+    <answer correct="false">TOPS סופר רק פעולות FP64</answer>
+    <answer correct="true">TOPS שיא מתעלם מזיכרון ומתמיכה בשכבות</answer>
+    <answer correct="false">TOPS רלוונטי רק לשרתי ענן</answer>
+    <answer correct="false">TOPS נמדד כשהשבב במנוחה</answer>
+    <explanation lang="he">TOPS שיא נמדד לרוב ב-INT8, לפעמים עם sparsity. המהירות בפועל תלויה גם ברוחב פס הזיכרון, בשכבות הנתמכות ובניצולת.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_115" level="3">
+    <prompt lang="he">Jetson בתוך קופסה אטומה ברובוט מאט בימים חמים. מה הפתרון הטוב ביותר?</prompt>
+    <answer correct="false">לבצע overclock כדי לסיים מהר יותר</answer>
+    <answer correct="false">להריץ את המודל ב-FP32 ליציבות</answer>
+    <answer correct="true">לבחור מצב הספק נמוך יותר ולשפר קירור</answer>
+    <answer correct="false">לנטרל את חיישני החום של השבב</answer>
+    <explanation lang="he">בוחרים מצב הספק שמתאים לתקציב החום ומשפרים את פיזור החום, כמו גוף קירור או זרימת אוויר, ובודקים בטמפרטורת הסביבה החמה ביותר.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_116" level="3">
+    <prompt lang="he">מכשירים שולחים קריאות ב-MQTT עם QoS 1. במה השירות המקבל חייב לטפל?</prompt>
+    <answer correct="false">הודעות שמגיעות בפורמט שבור</answer>
+    <answer correct="false">הודעות שאולי לעולם לא יגיעו</answer>
+    <answer correct="false">הודעות גדולות מ-1 KB</answer>
+    <answer correct="true">כפילויות: QoS 1 הוא לפחות פעם אחת</answer>
+    <explanation lang="he">QoS 0: לכל היותר פעם אחת, 1: לפחות פעם אחת, 2: בדיוק פעם אחת. ב-QoS 1 שליחה חוזרת יוצרת כפילויות, ולכן מטפלים בהן באופן אידמפוטנטי.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_117" level="3">
+    <prompt lang="he">איך מערכת MQTT יכולה לדעת שרובוט איבד חשמל בלי להתנתק כראוי?</prompt>
+    <answer correct="true">הודעת Last Will שה-broker מפרסם</answer>
+    <answer correct="false">הודעה שמורה שנשלחת פעם בשנה</answer>
+    <answer correct="false">שם topic ארוך יותר לכל רובוט</answer>
+    <answer correct="false">סיסמה קצרה יותר ב-broker</answer>
+    <explanation lang="he">הלקוח רושם הודעת Last Will כשהוא מתחבר. אם הוא מתנתק בלי ניתוק מסודר, ה-broker מפרסם אותה, למשל 'robot7 offline'.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_118" level="3">
+    <prompt lang="he">מה OPC UA מציע ש-Modbus רגיל לא מציע?</prompt>
+    <answer correct="false">כבלים פיזיים מהירים יותר</answer>
+    <answer correct="false">תמיכה בספק אחד בלבד</answer>
+    <answer correct="true">מודלי נתונים עם טיפוסים ואבטחה מובנית</answer>
+    <answer correct="false">עלות נמוכה יותר לכל חיישן</answer>
+    <explanation lang="he">Modbus מעביר רגיסטרים ממוספרים וגולמיים בלי אבטחה. OPC UA חושף עצמים עם שמות, טיפוסים ומטא-דאטה, יחד עם הצפנה ואימות.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_119" level="3">
+    <prompt lang="he">צי רובוטים משתמש גם בקצה וגם בענן. איזו חלוקה הגיונית בדרך כלל?</prompt>
+    <answer correct="false">בקרת מנועים בענן, יומנים ברובוט</answer>
+    <answer correct="true">בקרה ברובוט, למידה של כל הצי בענן</answer>
+    <answer correct="false">הכול בענן, כדי לחסוך בשבבים</answer>
+    <answer correct="false">הכול ברובוט, בלי להעלות נתונים לעולם</answer>
+    <explanation lang="he">תפיסה, בקרה ובטיחות שהזמן קריטי להן רצות על הרובוט. הענן מטפל בניתוח הצי, בעדכוני מפות ובאימון מחדש של מודלים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_120" level="3">
+    <prompt lang="he">מה מהבאים הוא אחד מאופני העבודה השיתופית לרובוטים שמתוארים ב-ISO/TS 15066?</prompt>
+    <answer correct="true">ניטור מהירות ומרחק הפרדה</answer>
+    <answer correct="false">מהירות בלי הגבלה ליד אנשים</answer>
+    <answer correct="false">הפעלה מרחוק דרך האינטרנט</answer>
+    <answer correct="false">תאי רובוט מגודרים לגמרי</answer>
+    <explanation lang="he">ארבעת האופנים: עצירה מנוטרת בדירוג בטיחות, הנחיה ביד, ניטור מהירות ומרחק הפרדה, והגבלת הספק וכוח.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_121" level="3">
+    <prompt lang="he">בהגבלת הספק וכוח (PFL), מה מותר בין cobot לאדם?</prompt>
+    <answer correct="false">שום מגע, אף פעם</answer>
+    <answer correct="false">מגע בכל כוח, אם התנועה איטית</answer>
+    <answer correct="false">מגע רק כשיש גדר</answer>
+    <answer correct="true">מגע, מתחת למגבלות כוח מוגדרות</answer>
+    <explanation lang="he">PFL מקבל שמגע יכול לקרות, אבל מגביל כוח ולחץ, עם מגבלות שתלויות באזור הגוף שנפגע.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_122" level="3">
+    <prompt lang="he">בניטור מהירות ומרחק הפרדה, מה עושה רובוט כשאדם מתקרב?</prompt>
+    <answer correct="false">מאיץ כדי לסיים את המשימה קודם</answer>
+    <answer correct="true">מאט, ועוצר אם האדם קרוב מדי</answer>
+    <answer correct="false">משמיע אזעקה אבל ממשיך לנוע</answer>
+    <answer correct="false">נע לכיוון האדם כדי לברך אותו</answer>
+    <explanation lang="he">חיישנים עוקבים אחרי המרחק לאנשים. הרובוט מאט כשהם מתקרבים ועוצר לפני שנחצה מרחק ההפרדה המגן.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_123" level="3">
+    <prompt lang="he">למה גלאי אנשים מבוסס רשת נוירונים לא צריך להיות פונקציית הבטיחות היחידה של רובוט?</prompt>
+    <answer correct="false">רשתות נוירונים מהירות מדי לבטיחות</answer>
+    <answer correct="false">כללי בטיחות אוסרים כל מצלמה</answer>
+    <answer correct="true">קשה לאמת אותו והוא עלול להיכשל בשקט</answer>
+    <answer correct="false">הוא צורך יותר מדי חשמל ברובוט</answer>
+    <explanation lang="he">פונקציות בטיחות צריכות התנהגות צפויה ומאומתת. בקר בטיחות מאושר וחיישנים ייעודיים צריכים לאכוף מגבלות באופן בלתי תלוי ב-AI.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_124" level="3">
+    <prompt lang="he">בהפעלה מרחוק בשיטת leader-follower, כמו ALOHA, איך שולטים בזרוע הרובוט?</prompt>
+    <answer correct="true">היא מעתיקה את זוויות המפרקים של זרוע מובילה</answer>
+    <answer correct="false">היא מצייתת לפקודות קוליות של המפעיל</answer>
+    <answer correct="false">היא משקפת וידאו של ידיים אנושיות</answer>
+    <answer correct="false">היא משמיעה מחדש תסריט תנועה קבוע</answer>
+    <explanation lang="he">המפעיל מזיז ביד זרוע מובילה קטנה, והרובוט העוקב מתאים את מיקומי המפרקים שלו, וכך מתקבלות הדגמות טבעיות ומדויקות.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_125" level="3">
+    <prompt lang="he">בהקלטת הדגמות ללמידת מדיניות, מה חייבים לתעד יחד?</prompt>
+    <answer correct="false">רק את ההצלחה או הכישלון בסוף</answer>
+    <answer correct="false">רק את וידאו המצלמה, דחוס</answer>
+    <answer correct="false">את שם המפעיל ואת המשמרת שלו</answer>
+    <answer correct="true">תמונות, מצב הרובוט ופעולות, מסונכרנים</answer>
+    <explanation lang="he">כל צעד זמן צריך את התצפיות ואת הפעולה שבוצעה, מיושרות בזמן. זרמים לא מסונכרנים מלמדים את המדיניות מיפוי שגוי.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_126" level="4">
+    <prompt lang="he">למה ציי רובוטקסי מעדיפים סיוע מרחוק (עצות) על פני נהיגה מרחוק בג'ויסטיק?</prompt>
+    <answer correct="false">נהיגה בג'ויסטיק דורשת פחות עובדים</answer>
+    <answer correct="true">עיכובים וניתוקים ברשת הופכים אותה למסוכנת</answer>
+    <answer correct="false">רכבים לא יכולים להזרים וידאו בכלל</answer>
+    <answer correct="false">סיוע מרחוק לא צריך רשת בכלל</answer>
+    <explanation lang="he">בקישור סלולרי ההשהיה משתנה והוא יכול להתנתק. צוות מרוחק יכול לאשר מסלול או לתת רמז, והרכב ממשיך לשלוט בזמן אמת.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_127" level="4">
+    <prompt lang="he">רובוטי AMR עוברים כל בדיקת מעבדה, אבל נתקעים במשמרות אמיתיות. איזה מדד חושף זאת הכי טוב?</prompt>
+    <answer correct="false">מהירות מרבית במסדרון ישר</answer>
+    <answer correct="false">קיבולת הסוללה בוואט-שעה</answer>
+    <answer correct="false">מספר החיישנים על כל רובוט</answer>
+    <answer correct="true">התערבויות אנושיות לכל שעת פעולה</answer>
+    <explanation lang="he">ספירת עזרות לשעה או לקילומטר בתפעול אמיתי מראה כמה פעמים הרובוטים נתקעים, מה ששיעורי הצלחה במעבדה מסתירים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_128" level="4">
+    <prompt lang="he">איך מסנן קלמן מורחב (EKF) מתמודד עם מודל תנועה או חיישן לא ליניארי?</prompt>
+    <answer correct="true">מבצע ליניאריזציה של המודל סביב ההערכה</answer>
+    <answer correct="false">מתעלם לגמרי מהאיברים הלא ליניאריים</answer>
+    <answer correct="false">דורש רובוט ליניארי לגמרי</answer>
+    <answer correct="false">מריץ אלפי חלקיקים אקראיים</answer>
+    <explanation lang="he">EKF משתמש ביעקוביאנים כדי לבצע ליניאריזציה סביב ההערכה בכל צעד. אי-ליניאריות חזקה עלולה לגרום לו להתבדר, ואז UKF או חלקיקים עוזרים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_129" level="4">
+    <prompt lang="he">מה מוצא כיול hand-eye עבור מצלמה שמותקנת על פרק כף היד של רובוט?</prompt>
+    <answer correct="false">את עיוות העדשה של המצלמה</answer>
+    <answer correct="false">את הגדרת החשיפה הטובה ביותר לתפסנית</answer>
+    <answer correct="true">את תנוחת המצלמה ביחס לכף היד</answer>
+    <answer correct="false">את היסטי האפס של המפרקים</answer>
+    <explanation lang="he">הוא פותר את בעיית AX = XB מכמה תנוחות של הרובוט מול מטרת כיול, ומקבל את הטרנספורמציה הקבועה בין התפסנית למצלמה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_130" level="4">
+    <prompt lang="he">בכיול חיצוני בין LiDAR למצלמה יש שגיאת סיבוב של מעלה אחת. בכמה בערך תזוז נקודה במרחק 20 מטרים?</prompt>
+    <answer correct="false">בערך 3.5 mm</answer>
+    <answer correct="false">בערך 3.5 cm</answer>
+    <answer correct="true">בערך 35 cm</answer>
+    <answer correct="false">בערך 3.5 m</answer>
+    <explanation lang="he">ההזזה היא בערך המרחק כפול tan של הזווית: 20 מטר × 0.0175 ≈ 0.35 מטר. שגיאות זווית קטנות הופכות להיסטים גדולים במרחק.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_131" level="4">
+    <prompt lang="he">מה פשרה מרכזית של היתוך מוקדם (נתונים גולמיים או מאפיינים) לעומת היתוך מאוחר?</prompt>
+    <answer correct="true">רמזים עשירים יותר, אבל דורש כיול מדויק</answer>
+    <answer correct="false">פחות חישוב, אבל מתעלם מחיישן אחד</answer>
+    <answer correct="false">לא צריך נתוני אימון, אבל איטי יותר</answer>
+    <answer correct="false">עובד גם בלי חותמות זמן, אבל פחות מדויק ממנו</answer>
+    <explanation lang="he">היתוך מוקדם משלב נתונים גולמיים או מאפיינים, כך שהמודל מנצל פרטים משני החיישנים, אבל הוא תלוי בכיול ובתזמון מדויקים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_132" level="4">
+    <prompt lang="he">למה רחפן עשוי להשתמש במצלמת אירועים (event camera) לתנועה מהירה מאוד?</prompt>
+    <answer correct="false">היא מקליטה פריימים מלאים בצבע ב-8K</answer>
+    <answer correct="false">היא לא צריכה שום מקור חשמל כדי לפעול בכלל</answer>
+    <answer correct="false">היא רואה דרך קירות ועשן</answer>
+    <answer correct="true">היא מדווחת על שינויים בפיקסלים כמעט מיד</answer>
+    <explanation lang="he">מצלמת אירועים מוציאה שינויי בהירות לכל פיקסל באופן אסינכרוני, בתזמון של מיקרו-שניות ובטווח דינמי גבוה, כמעט בלי טשטוש תנועה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_133" level="4">
+    <prompt lang="he">רובוט מופעל בנקודה לא ידועה במפה מוכרת. למה להשתמש במסנן חלקיקים כמו AMCL?</prompt>
+    <answer correct="false">הוא לא צריך מפה של הבניין</answer>
+    <answer correct="true">הוא מחזיק הרבה השערות מיקום בבת אחת</answer>
+    <answer correct="false">הוא לא צריך נתוני חיישנים</answer>
+    <answer correct="false">הוא סוג של רשת נוירונים</answer>
+    <explanation lang="he">חלקיקים מייצגים תנוחות אפשריות רבות. ככל שמגיעות סריקות, ההשערות הלא סבירות נעלמות עד שמתגלה התנוחה האמיתית.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_134" level="4">
+    <prompt lang="he">מודל A עוקף את B ב-mAP@0.5, אבל מפסיד ב-mAP@0.5:0.95. מה זה מרמז?</prompt>
+    <answer correct="false">A מזהה פחות סוגי עצמים</answer>
+    <answer correct="false">B רץ מהר יותר ב-inference</answer>
+    <answer correct="true">התיבות של A ממוקמות בפחות דיוק</answer>
+    <answer correct="false">B אומן על הרבה יותר תמונות מתויגות</answer>
+    <explanation lang="he">mAP@0.5:0.95 ממצע על ספי IoU מחמירים יותר, ולכן מתגמל תיבות הדוקות. A מוצא עצמים, אבל ממקם אותם בפחות דיוק.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_135" level="4">
+    <prompt lang="he">מה הרעיון המרכזי של ByteTrack להתמודדות עם עצמים מוסתרים חלקית?</prompt>
+    <answer correct="true">להתאים למסלולים גם זיהויים עם ציון נמוך</answer>
+    <answer correct="false">לזרוק כל תיבה מתחת לביטחון 0.9</answer>
+    <answer correct="false">להשתמש רק במראה, בלי מודל תנועה</answer>
+    <answer correct="false">להריץ את הגלאי רק בפריים אחד מכל שניים ברצף</answer>
+    <explanation lang="he">עצמים מוסתרים מקבלים לרוב ציון נמוך. ByteTrack מתאים קודם תיבות עם ציון גבוה, ואז משתמש בנמוכות כדי לשמור מסלולים בחיים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_136" level="4">
+    <prompt lang="he">בגלאי הולכי רגל שמפעיל בלימה, איזו שגיאה בדרך כלל יקרה יותר?</prompt>
+    <answer correct="false">התרעת שווא שמאטה את הרכב</answer>
+    <answer correct="true">החטאה של הולך רגל</answer>
+    <answer correct="false">תיבה גדולה מעט מדי</answer>
+    <answer correct="false">בלבול בין רוכב אופניים להולך רגל</answer>
+    <explanation lang="he">החטאה עלולה לפגוע באדם, ולכן נותנים עדיפות ל-recall. בהתרעות שווא מטפלים בעזרת מעקב ואישור מכמה חיישנים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_137" level="4">
+    <prompt lang="he">למה מערכות נהיגה רבות מאחדות מאפיינים מכמה מצלמות לרשת מבט-על (BEV)?</prompt>
+    <answer correct="false">זה הופך תמונות לחדות יותר</answer>
+    <answer correct="false">זה מבטל את הצורך בכיול</answer>
+    <answer correct="false">זה מקטין את מספר המצלמות שצריך</answer>
+    <answer correct="true">זה נותן מרחב אחד מלמעלה לתכנון</answer>
+    <explanation lang="he">רשת מבט-על משותפת מאחדת את המבטים מכל המצלמות והחיישנים במרחב שבו התכנון והחיזוי כבר עובדים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_138" level="4">
+    <prompt lang="he">הדיוק של גלאי פגמים יורד אחרי שהמפעל מתקין תאורת LED חדשה. מה זה?</prompt>
+    <answer correct="false">התאמת יתר לסט הבדיקה</answer>
+    <answer correct="false">תקלת חומרה בשבבי הזיכרון של ה-GPU</answer>
+    <answer correct="true">סחיפת נתונים (data drift)</answer>
+    <answer correct="false">דליפת תוויות באימון</answer>
+    <explanation lang="he">התפלגות הקלט השתנתה, והמודל רואה תמונות שונות מנתוני האימון. מנטרים את הקלט, אוספים דוגמאות חדשות ומאמנים מחדש.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_139" level="4">
+    <prompt lang="he">מה מהבאים מתאר הכי טוב את OpenVLA (2024)?</prompt>
+    <answer correct="false">מודל סגור של 55B מבית Google</answer>
+    <answer correct="true">VLA פתוח של 7B שאומן על כ-970 אלף אפיזודות</answer>
+    <answer correct="false">סימולטור לרובוטים דמויי אדם</answer>
+    <answer correct="false">תקן בטיחות לזרועות רובוטיות</answer>
+    <explanation lang="he">OpenVLA הוא מודל קוד פתוח של 7B שבנוי על Llama 2 עם ראייה של DINOv2 ו-SigLIP, ואומן על 970 אלף אפיזודות מ-Open X-Embodiment.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_140" level="4">
+    <prompt lang="he">איך מודל π0 של Physical Intelligence (2024) מפיק פעולות רציפות לרובוט?</prompt>
+    <answer correct="false">בכתיבת הפעולות כטוקנים של טקסט</answer>
+    <answer correct="false">בחיפוש ההדגמה הקרובה ביותר</answer>
+    <answer correct="false">רק בפתרון קינמטיקה הפוכה</answer>
+    <answer correct="true">בעזרת action expert מבוסס flow matching</answer>
+    <explanation lang="he">π0 מוסיף action expert למודל VLM מאומן מראש ומייצר רצפי פעולות בעזרת flow matching, ושולט ברובוטים בקצב של עד 50 Hz.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_141" level="4">
+    <prompt lang="he">בהדגמות עוקפים מכשול משמאל או מימין. למה Diffusion Policy מצליח יותר מרגרסיה רגילה?</prompt>
+    <answer correct="true">הוא ממדל כמה אפשרויות, לא את הממוצע שלהן</answer>
+    <answer correct="false">הוא מתאמן מהר יותר על פחות GPU</answer>
+    <answer correct="false">הוא לא צריך הדגמות בכלל</answer>
+    <answer correct="false">הוא משתמש בנתוני LiDAR במקום בתמונות מצלמה</answer>
+    <explanation lang="he">רגרסיה עם MSE ממצעת שמאל וימין למסלול שעובר ישר דרך המכשול. דיפוזיה דוגמת אפשרות אחת עקבית.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_142" level="4">
+    <prompt lang="he">למה לכוונן VLA על נתוני רובוט מעורבבים עם נתוני ראייה-שפה מהרשת?</prompt>
+    <answer correct="false">כדי לחזק את המנועים של הרובוט</answer>
+    <answer correct="false">כדי להקטין את המודל לשבבי קצה</answer>
+    <answer correct="true">כדי לשמור על הידע הכללי שהוא למד</answer>
+    <answer correct="false">כדי שלא יהיה צורך לאסוף הרבה נתוני רובוט</answer>
+    <explanation lang="he">אימון רק על נתוני רובוט צרים עלול למחוק ידע רחב מהרשת. ערבוב נתוני רשת שומר על הכישורים הסמנטיים שעוזרים להכליל.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_143" level="4">
+    <prompt lang="he">מדיניות שאומנה על זרוע אחת נכשלת על זרוע חדשה עם מפרקים ומיקומי מצלמה אחרים. למה?</prompt>
+    <answer correct="false">הזרוע החדשה משתמשת במערכת הפעלה אחרת</answer>
+    <answer correct="true">הפעולות והמבטים שונים: פער embodiment</answer>
+    <answer correct="false">הזרוע החדשה צבועה בצבע אחר</answer>
+    <answer correct="false">המודל שכח את כישורי השפה שלו</answer>
+    <explanation lang="he">קינמטיקה, מרחב פעולות ונקודות מבט שונים משנים את המיפוי מתצפית לפעולה, ולכן צריך כוונון על הרובוט החדש.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_144" level="4">
+    <prompt lang="he">במערכות בסגנון SayCan, איך מעגנים את התוכנית של ה-LLM במה שהרובוט באמת יכול לעשות?</prompt>
+    <answer correct="false">ה-LLM מוציא ישירות פקודות מומנט לכל המנועים</answer>
+    <answer correct="false">אדם בודק את התוכנית בכל צעד</answer>
+    <answer correct="false">ה-LLM מאומן רק על יומני רובוט</answer>
+    <answer correct="true">ציוני מיומנויות בודקים מה אפשרי עכשיו</answer>
+    <explanation lang="he">ה-LLM מדרג איזו מיומנות מועילה, ופונקציות ערך נלמדות מדרגות איזו מיומנות יכולה להצליח עכשיו. המכפלה שלהן בוחרת את הצעד הבא.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_145" level="4">
+    <prompt lang="he">למה לכוונן VLA גדול בעזרת LoRA ולא לעדכן את כל המשקולות?</prompt>
+    <answer correct="true">הרבה פחות משקולות לאימון ופחות זיכרון</answer>
+    <answer correct="false">זה הופך את ה-inference למדויק פי שניים</answer>
+    <answer correct="false">זה מבטל את הצורך בנתוני רובוט</answer>
+    <answer correct="false">זה ממיר את כל המודל ל-INT4 בחינם</answer>
+    <explanation lang="he">LoRA מאמן מטריצות מתאם קטנות בדרגה נמוכה בזמן שמודל הבסיס קפוא, וכך חוסך זיכרון GPU ואחסון לכל משימה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_146" level="4">
+    <prompt lang="he">איך בקרה חזויה מבוססת מודל (MPC) בוחרת כל פקודה?</prompt>
+    <answer correct="false">מעתיקה את הפקודה האחרונה ששלחה</answer>
+    <answer correct="false">משתמשת בטבלה קבועה של הגברים</answer>
+    <answer correct="true">ממטבת על אופק ומבצעת את הצעד הראשון</answer>
+    <answer correct="false">מחכה שאדם יאשר אותה</answer>
+    <explanation lang="he">MPC פותרת בעיית אופטימיזציה על אופק עתידי קצר בעזרת המודל והאילוצים, מבצעת רק את הפעולה הראשונה, וחוזרת על התהליך.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_147" level="4">
+    <prompt lang="he">ליד סינגולריות, תזוזה קטנה במרחב גורמת לכמה מפרקים להסתובב מהר מאוד. למה?</prompt>
+    <answer correct="true">היעקוביאן מאבד דרגה (rank) שם</answer>
+    <answer correct="false">המנועים מתחממים בנקודה הזו</answer>
+    <answer correct="false">המצלמה מאבדת קשר עין עם הכלי שבקצה</answer>
+    <answer correct="false">התפסנית כבדה מדי בשבילה</answer>
+    <explanation lang="he">בסינגולריות הזרוע מאבדת כיוון תנועה, ולכן היפוך היעקוביאן דורש מהירויות מפרקים עצומות. מתכננים נמנעים ממנה או מרסנים אותה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_148" level="4">
+    <prompt lang="he">למה מתכננים מבוססי דגימה כמו RRT פופולריים לזרועות עם 7 מפרקים?</prompt>
+    <answer correct="false">הם תמיד מוצאים את המסלול הקצר ביותר</answer>
+    <answer correct="false">הם לא צריכים בדיקת התנגשויות</answer>
+    <answer correct="false">הם עובדים רק במפות דו-ממדיות</answer>
+    <answer correct="true">הם מתמודדים עם מרחבים רב-ממדיים</answer>
+    <explanation lang="he">חיפוש ברשת קבועה מתפוצץ ב-7 ממדים. RRT מגדל עץ מדגימות אקראיות ומוצא מסלול אם קיים, בהינתן מספיק דגימות.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_149" level="4">
+    <prompt lang="he">בבקר מנוע מדורג (cascaded), איך משתווים בדרך כלל קצבי הלולאות?</prompt>
+    <answer correct="false">כל הלולאות רצות באותו קצב</answer>
+    <answer correct="true">הזרם הכי מהיר, המיקום הכי איטי</answer>
+    <answer correct="false">לולאת המיקום הכי מהירה, לולאת הזרם הכי איטית</answer>
+    <answer correct="false">רק הלולאה החיצונית רצה בזמן אמת</answer>
+    <explanation lang="he">לולאת הזרם או המומנט הפנימית רצה הכי מהר, אחריה המהירות ואז המיקום, כך שכל לולאה חיצונית רואה לולאה פנימית שכבר התייצבה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_150" level="4">
+    <prompt lang="he">הוספת השהיה של 50 ms בחישה ללולאת משוב מכוונת היטב, מה היא כנראה תעשה?</prompt>
+    <answer correct="false">תגרום ללולאה להגיב מהר יותר</answer>
+    <answer correct="false">לא תשפיע, כל עוד ההגברים לא משתנים בכלל</answer>
+    <answer correct="true">תקטין את שולי היציבות, ייתכנו תנודות</answer>
+    <answer correct="false">תבטל את השגיאה במצב יציב</answer>
+    <explanation lang="he">השהיה מוסיפה פיגור פאזה, והבקר מגיב לנתונים ישנים ועלול לתקן יותר מדי. הורדת הגברים או פיצוי על ההשהיה מחזירים את שולי היציבות.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_151" level="4">
+    <prompt lang="he">למה להשתמש ב-lifecycle nodes (managed nodes) של ROS 2 לדרייברים?</prompt>
+    <answer correct="true">הפעלה מבוקרת: הגדרה ואז הפעלה</answer>
+    <answer correct="false">כדי להריץ nodes בתוך לשונית של דפדפן</answer>
+    <answer correct="false">כדי לאפשר ל-nodes לדלג על הגדרות QoS</answer>
+    <answer correct="false">כדי לקמפל nodes מהר יותר</answer>
+    <explanation lang="he">lifecycle nodes עוברים בין מצבים כמו unconfigured, inactive ו-active, כך שהמערכת מגדירה, מפעילה ועוצרת דרייברים בסדר מבוקר.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_152" level="4">
+    <prompt lang="he">ב-ros2_control, מה עושה ה-controller manager?</prompt>
+    <answer correct="false">מתכנן מסלולים סביב מכשולים</answer>
+    <answer correct="false">מקליט topics לקובצי bag</answer>
+    <answer correct="false">מארח את לוח הבקרה של הרובוט בדפדפן</answer>
+    <answer correct="true">מריץ בקרים בלולאה מול החומרה</answer>
+    <explanation lang="he">הוא טוען בקרים ומריץ לולאת קריאה-עדכון-כתיבה מול ממשקי החומרה, וכך הבקרה המהירה נפרדת מה-topics הרגילים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_153" level="4">
+    <prompt lang="he">תמונות גדולות בין nodes של ROS 2 על אותו מחשב צורכות יותר מדי CPU. מה עוזר לרוב?</prompt>
+    <answer correct="false">העברת כל topic של תמונות ל-QoS מסוג RELIABLE</answer>
+    <answer correct="true">הרכבת ה-nodes בתהליך אחד (zero-copy)</answer>
+    <answer correct="false">העלאת קצב הפרסום</answer>
+    <answer correct="false">המרת התמונות לטקסט JSON</answer>
+    <explanation lang="he">nodes שמורכבים בתהליך אחד יכולים להשתמש בתקשורת פנים-תהליכית ולהעביר מצביעים, במקום לבצע סריאליזציה ולהעתיק כל תמונה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_154" level="4">
+    <prompt lang="he">שני צוותי רובוטים על אותו Wi-Fi רואים כל הזמן את ה-topics של ROS 2 זה של זה. מה הפתרון הפשוט?</prompt>
+    <answer correct="false">לשנות ידנית את השם של כל node</answer>
+    <answer correct="false">לכבות את מנגנון הגילוי של DDS</answer>
+    <answer correct="true">להגדיר ROS_DOMAIN_ID שונה</answer>
+    <answer correct="false">להשתמש רק ב-services ולעולם לא ב-topics</answer>
+    <explanation lang="he">הגילוי ב-DDS מופרד לפי מזהה domain, ולכן רובוטים עם ROS_DOMAIN_ID שונה באותה רשת לא רואים זה את זה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_155" level="4">
+    <prompt lang="he">למה להוסיף רעש חיישנים והשהיית בקרה לסימולטור באימון מדיניות?</prompt>
+    <answer correct="false">כדי שהסימולציה תרוץ מהר יותר</answer>
+    <answer correct="true">כדי שלא תסתמך על נתונים מושלמים ומיידיים</answer>
+    <answer correct="false">כדי להקטין את גודל מאגר הנתונים</answer>
+    <answer correct="false">כדי שהרובוט ייראה הרבה יותר ריאליסטי בתמונות</answer>
+    <explanation lang="he">מדיניות שאומנה על אותות נקיים ומיידיים לומדת לסמוך עליהם ונשברת על חומרה אמיתית, שבה הנתונים רועשים ומאוחרים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_156" level="4">
+    <prompt lang="he">מדיניות RL מקבלת ציון גבוה בסימולציה כשהיא מחליקה את הרגליים דרך הרצפה. מה קורה?</prompt>
+    <answer correct="false">התגמול קטן מדי כדי ללמוד ממנו</answer>
+    <answer correct="false">ה-GPU איטי מדי לחישובי הפיזיקה</answer>
+    <answer correct="false">במודל הרובוט יש יותר מדי מפרקים</answer>
+    <answer correct="true">היא מנצלת פגם בסימולטור</answer>
+    <explanation lang="he">מדיניות ממקסמת תגמול בכל דרך, כולל באגים בפיזיקה. מתקנים את המגעים, מוסיפים קנסות ובודקים את ההתנהגות בעיניים, לא רק את הציון.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_157" level="4">
+    <prompt lang="he">גלאי שאומן רק על תמונות סינתטיות מחמיץ חלקים אמיתיים. מה בדרך כלל עוזר הכי הרבה?</prompt>
+    <answer correct="true">כוונון על סט קטן של תמונות אמיתיות מתויגות</answer>
+    <answer correct="false">רינדור חוזר של אותן סצנות סינתטיות בדיוק</answer>
+    <answer correct="false">הורדת רזולוציית הקלט של הגלאי</answer>
+    <answer correct="false">הסרת כל התאורה מהרינדורים</answer>
+    <explanation lang="he">נתונים סינתטיים נותנים כמות, אבל נשאר פער תחום. שילוב או כוונון על אפילו כמה מאות תמונות אמיתיות סוגר לרוב חלק גדול ממנו.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_158" level="4">
+    <prompt lang="he">מה משנה domain randomization אוטומטי (ADR) לעומת randomization קבוע?</prompt>
+    <answer correct="false">הוא מבטל את ה-randomization אחרי האימון</answer>
+    <answer correct="false">הוא מגריל רק את צבעי הרובוט</answer>
+    <answer correct="true">מרחיב טווחים ככל שהמדיניות משתפרת</answer>
+    <answer correct="false">הוא מחליף את הסימולציה בנתונים אמיתיים</answer>
+    <explanation lang="he">ADR מתחיל בטווחים צרים ומרחיב אותם כשהמדיניות מצליחה, וכך בונה תוכנית לימודים של סביבות שהולכות ונעשות קשות יותר.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_159" level="4">
+    <prompt lang="he">אחרי קוונטיזציה ל-INT8 שכבה אחת גורמת לירידה גדולה בדיוק. מה פתרון נפוץ?</prompt>
+    <answer correct="false">לבצע קוונטיזציה של כל המודל ל-INT4</answer>
+    <answer correct="true">להשאיר אותה ב-FP16 (דיוק מעורב)</answer>
+    <answer correct="false">למחוק את השכבה מהרשת</answer>
+    <answer correct="false">להגדיל את ה-batch בזמן inference</answer>
+    <explanation lang="he">שכבות רגישות, לרוב הראשונה, האחרונה או חלקי attention, יכולות להישאר בדיוק גבוה, וכל השאר רץ ב-INT8.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_160" level="4">
+    <prompt lang="he">מה צריך מודל להיות לפני שאפשר להריץ אותו על Google Coral Edge TPU?</prompt>
+    <answer correct="false">checkpoint של PyTorch ב-FP32</answer>
+    <answer correct="false">גרף ONNX ב-FP16 עם צורות קלט דינמיות</answer>
+    <answer correct="false">מודל שגודלו הכולל פחות מ-1 MB</answer>
+    <answer correct="true">מודל TFLite מלא ב-INT8, מקומפל עבורו</answer>
+    <explanation lang="he">ה-Edge TPU מריץ רק מודלי TensorFlow Lite שעברו קוונטיזציה מלאה ל-8 ביט וקומפילציה ב-Edge TPU Compiler. פעולות לא נתמכות רצות על ה-CPU.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_161" level="4">
+    <prompt lang="he">רובוט מריץ תפיסה על כל פריים מהמצלמה ברגע שהוא מגיע. למה לא לאסוף batch של 32 פריימים?</prompt>
+    <answer correct="true">ההמתנה למילוי ה-batch מוסיפה השהיה</answer>
+    <answer correct="false">batch מוריד את הדיוק של המודל</answer>
+    <answer correct="false">שבבי קצה לא יודעים לעבד batch</answer>
+    <answer correct="false">batch צורך פחות זיכרון מעיבוד של פריים בודד</answer>
+    <explanation lang="he">batch מעלה תפוקה, אבל הרובוט צריך כל תוצאה מהר. המתנה ל-32 פריימים ב-30 פריימים בשנייה מוסיפה בערך שנייה של השהיה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_162" level="4">
+    <prompt lang="he">למה גיזום מובנה (structured pruning) מאיץ inference בקצה יותר מגיזום לא מובנה?</prompt>
+    <answer correct="false">הוא שומר כל משקולת במודל אבל מעגל אותה</answer>
+    <answer correct="false">הוא גוזם רק את השכבה הראשונה</answer>
+    <answer correct="true">הסרת ערוצים שלמים מקטינה את החישוב</answer>
+    <answer correct="false">הוא לא צריך כוונון נוסף אחר כך</answer>
+    <explanation lang="he">אפסים מפוזרים מגיזום לא מובנה כמעט לא מאיצים kernels רגילים. הסרת ערוצים או heads שלמים מקטינה את השכבות עצמן.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_163" level="4">
+    <prompt lang="he">מתי מערכת OPC UA תשתמש ב-PubSub ולא בסשנים של client/server?</prompt>
+    <answer correct="false">כדי לדפדף במרחב הכתובות של מכונה אחת בלבד</answer>
+    <answer correct="true">כדי להזרים נתונים לרבים, למשל דרך MQTT</answer>
+    <answer correct="false">כדי לקרוא למתודה על PLC יחיד</answer>
+    <answer correct="false">כדי לכתוב ערך יעד אחד ולאשר אותו</answer>
+    <explanation lang="he">PubSub (חלק 14) שולח נתונים למנויים רבים דרך broker כמו MQTT או ב-UDP בלי broker, ואילו client/server מתאים לדפדוף ולקריאות.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_164" level="4">
+    <prompt lang="he">מה Sparkplug B מוסיף מעל MQTT רגיל למערכות תעשייתיות?</prompt>
+    <answer correct="false">הזרמת וידאו בין מכשירים</answer>
+    <answer correct="false">מחסנית TCP מהירה שנבנתה ל-brokers של MQTT</answer>
+    <answer correct="false">החלפה של ה-broker של MQTT</answer>
+    <answer correct="true">מבנה topics, פורמט payload וכללי מצב</answer>
+    <explanation lang="he">Sparkplug מגדיר מרחב שמות ל-topics, payload ב-Protobuf והודעות birth/death, כך שהמערכות יודעות מה מצב המכשירים ומה משמעות הנתונים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_165" level="4">
+    <prompt lang="he">הקישור של אתר מרוחק לאינטרנט נופל לכמה שעות. איך שער הקצה (edge gateway) צריך לטפל בנתוני החיישנים?</prompt>
+    <answer correct="false">לזרוק את כל הנתונים עד שהקישור חוזר</answer>
+    <answer correct="false">לעצור את כל המכונות באתר עד שהקשר יחזור לפעול</answer>
+    <answer correct="true">לשמור מקומית ולשלוח אחר כך עם חותמות זמן</answer>
+    <answer correct="false">לשלוח פי שניים מהר כשהקישור חוזר</answer>
+    <explanation lang="he">store-and-forward שומר נתונים עם חותמות זמן באחסון מקומי בזמן הנפילה ומעלה אותם לפי הסדר כשהחיבור חוזר.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_166" level="4">
+    <prompt lang="he">בתקן ISO 13849-1, מה מתארת רמת ביצועים (PL) מ-a עד e?</prompt>
+    <answer correct="true">עד כמה פונקציית בטיחות מתבצעת באמינות</answer>
+    <answer correct="false">כמה מהר הרובוט יכול לנוע</answer>
+    <answer correct="false">כמה מדויקים חיישני המיקום שמותקנים ברובוט</answer>
+    <answer correct="false">כמה חשמל המכונה צורכת</answer>
+    <explanation lang="he">PL מדרג את היכולת של חלקי מערכת הבקרה הקשורים לבטיחות לבצע פונקציית בטיחות, מ-PL a (הנמוכה) עד PL e (הגבוהה).</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_167" level="4">
+    <prompt lang="he">לפי IEC 60204-1, במה שונה עצירה בקטגוריה 1 מקטגוריה 0?</prompt>
+    <answer correct="false">קטגוריה 1 אף פעם לא מנתקת חשמל</answer>
+    <answer correct="false">קטגוריה 1 מיועדת רק לתקלות תוכנה במערכת</answer>
+    <answer correct="true">בקטגוריה 1 בולמים עם חשמל ואז מנתקים</answer>
+    <answer correct="false">קטגוריה 1 מפעילה מחדש את המכונה מיד</answer>
+    <explanation lang="he">קטגוריה 0 מנתקת מיד את החשמל למפעילים (עצירה לא מבוקרת). קטגוריה 1 היא עצירה מבוקרת עם חשמל, ואחר כך החשמל מנותק.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_168" level="4">
+    <prompt lang="he">למה עצירת חירום מחווטת דרך מעגל בטיחות מאושר ולא נשלחת רק כהודעת תוכנה?</prompt>
+    <answer correct="false">שליחת הודעות תוכנה עולה יותר מדי כסף</answer>
+    <answer correct="true">היא חייבת לעבוד גם כשהתוכנה קורסת</answer>
+    <answer correct="false">חוטים זולים יותר ממודולי Wi-Fi</answer>
+    <answer correct="false">התקנות אוסרות תוכנה ברובוטים</answer>
+    <explanation lang="he">עצירת חירום חייבת לעצור את המכונה גם בקריסה, בתקיעה או בניתוק, ולכן היא משתמשת בערוצי חומרה כפולים ומנוטרים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_169" level="4">
+    <prompt lang="he">למה לכלול הדגמות שבהן המפעיל מתקן טעויות קטנות?</prompt>
+    <answer correct="false">כדי שמאגר הנתונים ייראה גדול יותר</answer>
+    <answer correct="false">כדי ללמד את המפעיל לעבוד מהר יותר</answer>
+    <answer correct="false">כדי לבדוק את עצירת החירום של הרובוט</answer>
+    <answer correct="true">כדי שהמדיניות תלמד לתקן סטיות</answer>
+    <explanation lang="he">הדגמות מושלמות אף פעם לא מראות מצבים שסטו מהמסלול. הדגמות תיקון מראות איך לחזור, וכך מצמצמות הצטברות שגיאות.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_170" level="4">
+    <prompt lang="he">רובוטים בשטח מתעדים כל פעם שאדם לוקח שליטה. למה הנתונים האלה כל כך שווים?</prompt>
+    <answer correct="true">הם מראים בדיוק איפה המדיניות נכשלת</answer>
+    <answer correct="false">הם מוכיחים שהרובוטים אף פעם לא צריכים עזרה</answer>
+    <answer correct="false">הם מודדים את רוחב הפס של הרשת</answer>
+    <answer correct="false">הם נדרשים כדי לשחרר את המנועים</answer>
+    <explanation lang="he">רגעי ההשתלטות מסמנים מקרי כישלון. הוספה שלהם לאימון, יחד עם הפעולות המתקנות של האדם, מכוונת לנקודות החולשה של המדיניות.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_171" level="5">
+    <prompt lang="he">מתי קו עבודה קלאסי ומתוסרט עדיף על VLA בקו ייצור?</prompt>
+    <answer correct="false">כשהמשימות משתנות כל שעה</answer>
+    <answer correct="false">כשאין שום מצלמה על הקו</answer>
+    <answer correct="true">חלקים ותנוחות קבועים וזמני מחזור צפופים</answer>
+    <answer correct="false">כשהלקוח מבקש שיהיה בקו AI כלשהו בכל מחיר</answer>
+    <explanation lang="he">כשהחלקים, המתקנים והמיקומים קבועים, תנועה מתוסרטת עם ראייה קלאסית מהירה, זולה וקלה יותר לאישור מאשר מודל גדול.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_172" level="5">
+    <prompt lang="he">למערך סטריאו יש שגיאת עומק של 1 cm במרחק 1 מטר. מה השגיאה בערך במרחק 2 מטרים, כשכל השאר זהה?</prompt>
+    <answer correct="false">בערך 2 cm</answer>
+    <answer correct="true">בערך 4 cm</answer>
+    <answer correct="false">בערך 1 cm</answer>
+    <answer correct="false">בערך 8 cm</answer>
+    <explanation lang="he">שגיאת העומק בסטריאו גדלה בריבוע המרחק, ΔZ ≈ Z²·Δd/(f·B), ולכן הכפלת המרחק נותנת בערך פי ארבעה שגיאה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_173" level="5">
+    <prompt lang="he">במסנן קלמן, רעש המדידה R מוגדר נמוך בהרבה מהרעש האמיתי של החיישן. מה התוצאה?</prompt>
+    <answer correct="true">הוא סומך מדי על המדידות ונעשה קופצני</answer>
+    <answer correct="false">המסנן מתעלם לגמרי מכל הנתונים של החיישן</answer>
+    <answer correct="false">ההערכות חלקות אבל מפגרות מאוד</answer>
+    <answer correct="false">הקווריאנס של המצב גדל בלי גבול</answer>
+    <explanation lang="he">R קטן אומר למסנן שהחיישן מדויק מאוד, ולכן ההגבר גבוה והרעש עובר ישר להערכה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_174" level="5">
+    <prompt lang="he">למה מערכות אודומטריה חזותית-אינרציאלית (VIO) מעריכות את הפרש הזמן בין המצלמה ל-IMU?</prompt>
+    <answer correct="false">כדי לחסוך בסוללה של ה-IMU</answer>
+    <answer correct="false">כדי לקבוע את החשיפה של המצלמה</answer>
+    <answer correct="false">כדי להתאים את קצב הפריימים לקצב המסך</answer>
+    <answer correct="true">הפרש של כמה ms מעוות סיבובים מהירים</answer>
+    <explanation lang="he">בתנועה מהירה, אפילו כמה אלפיות שנייה של חוסר התאמה מצמידות תמונות לקריאות IMU שגויות, וגורמות לסחיפה או לכישלון.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_175" level="5">
+    <prompt lang="he">LiDAR מסתובב על רובוט מהיר גורם לקירות ישרים להיראות עקומים. מה הפתרון המקובל?</prompt>
+    <answer correct="false">להאט את קצב הסיבוב של ה-LiDAR</answer>
+    <answer correct="false">להשתמש רק בחצי הראשון של כל סריקה</answer>
+    <answer correct="true">deskew: תיקון כל נקודה לפי התנועה</answer>
+    <answer correct="false">למצע הרבה סריקות לסריקה אחת</answer>
+    <explanation lang="he">סריקה אחת לוקחת עשרות אלפיות שנייה בזמן שהרובוט זז. כל נקודה מתוקנת לפי חותמת הזמן שלה והתנועה מה-IMU או מהאודומטריה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_176" level="5">
+    <prompt lang="he">גלאי רץ ב-10 Hz, אבל המתכנן צריך מצב עצמים ב-30 Hz. מה הגישה המקובלת?</prompt>
+    <answer correct="true">חיזוי במודל התנועה של ה-tracker</answer>
+    <answer correct="false">לחזור על כל זיהוי שלוש פעמים</answer>
+    <answer correct="false">להריץ את הגלאי רק על שליש מהתמונה</answer>
+    <answer correct="false">להוריד את קצב המתכנן ל-10 Hz</answer>
+    <explanation lang="he">tracker כמו מסנן קלמן חוזה את מצב כל עצם בין הזיהויים ומתקן אותו כשמגיע זיהוי חדש.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_177" level="5">
+    <prompt lang="he">למה SLAM חזותי עם מצלמה אחת לא יכול לשחזר לבד את קנה המידה האמיתי (במטרים)?</prompt>
+    <answer correct="false">מצלמה אחת לא מזהה שום מאפיינים</answer>
+    <answer correct="false">SLAM עם מצלמה אחת עובד רק בתוך מבנים סגורים</answer>
+    <answer correct="false">אי אפשר לכייל עיוות עדשה עד הסוף</answer>
+    <answer correct="true">מבט יחיד לא מבחין בין גודל למרחק</answer>
+    <explanation lang="he">עצם קטן וקרוב ועצם גדול ורחוק נראים זהים למצלמה אחת, ולכן קנה המידה דורש IMU, סטריאו, אודומטריה או גודל ידוע.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_178" level="5">
+    <prompt lang="he">זיהויים עם ציון 0.9 מתבררים כנכונים רק ב-60% מהמקרים. מה הבעיה ומה הפתרון?</prompt>
+    <answer correct="false">מעט מדי סוגים; להוסיף תוויות</answer>
+    <answer correct="true">כיול גרוע; להתאים temperature scaling</answer>
+    <answer correct="false">inference איטי; לבצע קוונטיזציה ל-INT8</answer>
+    <answer correct="false">NMS גרוע; להעלות את סף ה-IoU שלו</answer>
+    <explanation lang="he">ציונים צריכים להתאים לדיוק בפועל. temperature scaling על סט נפרד מכייל אותם מחדש, כך שלוגיקת הבטיחות יכולה לסמוך על הספים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_179" level="5">
+    <prompt lang="he">איך מחולק מודל ה-humanoid של NVIDIA, GR00T N1 (2025), בין חשיבה לבקרת מנועים?</prompt>
+    <answer correct="false">LLM אחד כותב קוד Python לכל תנועה</answer>
+    <answer correct="false">מודל שמתארח בענן מפעיל ישירות את כל המפרקים</answer>
+    <answer correct="true">VLM בכ-10 Hz מכוון מודל פעולה מהיר</answer>
+    <answer correct="false">מודלים נפרדים לכל מפרק באצבעות</answer>
+    <explanation lang="he">GR00T N1 מצמיד מודל ראייה-שפה של System 2 (כ-10 Hz) ל-diffusion transformer של System 1 שמוציא פעולות מנוע ב-120 Hz.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_180" level="5">
+    <prompt lang="he">ב-ACT, מה עושה temporal ensembling עם רצפי פעולות (chunks) חופפים?</prompt>
+    <answer correct="false">זורק את כל הרצפים חוץ מהחדש ביותר</answer>
+    <answer correct="true">ממצע את החיזויים לאותו צעד זמן</answer>
+    <answer correct="false">מריץ כל רצף על רובוט אחר</answer>
+    <answer correct="false">מאמן מודל חדש על כל רצף</answer>
+    <explanation lang="he">המדיניות נשאלת בכל צעד, והחיזויים של הרצפים החופפים לצעד הנוכחי ממוצעים במשקלים, וכך התנועה נעשית חלקה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_181" level="5">
+    <prompt lang="he">VLA מוציא רצפי פעולות של שנייה שמתבצעים בלי תכנון מחדש. מה הסיכון העיקרי?</prompt>
+    <answer correct="false">זיכרון ה-GPU מתמלא</answer>
+    <answer correct="false">המודל שוכח את ההוראה שקיבל בשפה טבעית</answer>
+    <answer correct="false">המצלמה מפסיקה להקליט</answer>
+    <answer correct="true">הוא לא מגיב לשינויים באמצע הרצף</answer>
+    <explanation lang="he">בזמן רצף שמתבצע בחוג פתוח הרובוט מתעלם מתצפיות חדשות, כך שהחלקה או עצם שזז לא מתגלים. אופק ביצוע קצר יותר עוזר.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_182" level="5">
+    <prompt lang="he">בהכנסת פין לחור, למה להשתמש בבקרת עכבה (impedance control) ולא בבקרת מיקום קשיחה?</prompt>
+    <answer correct="true">כוחות המגע נעשים גמישים ובטוחים</answer>
+    <answer correct="false">היא נותנת דיוק מיקום גבוה יותר באוויר</answer>
+    <answer correct="false">היא מבטלת את הצורך בחיישני מפרקים</answer>
+    <answer correct="false">היא מאפשרת לרובוט להתעלם לגמרי ממגע</answer>
+    <explanation lang="he">בקרת עכבה גורמת לזרוע להתנהג כמו קפיץ ומרסן, כך שטעויות מיקום קטנות יוצרות כוחות עדינים במקום היתקעות או נזק.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_183" level="5">
+    <prompt lang="he">thread בקרה בעדיפות גבוהה מחכה ל-mutex שמחזיק thread של יומן בעדיפות נמוכה. מה פותר זאת?</prompt>
+    <answer correct="false">הגדלת הבאפר של ה-logger</answer>
+    <answer correct="false">העלאת הקצב של לולאת הבקרה</answer>
+    <answer correct="true">ירושת עדיפות (priority inheritance) ב-mutex</answer>
+    <answer correct="false">העברת ה-logger ל-Python</answer>
+    <explanation lang="he">זה היפוך עדיפויות: משימה בעדיפות בינונית יכולה לדחוק את ה-logger לאורך זמן. ירושת עדיפות מעלה זמנית את עדיפות מחזיק המנעול.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_184" level="5">
+    <prompt lang="he">לולאת PID נותנת מכה בכל פעם שנקודת היעד קופצת. מה פתרון נפוץ ל-derivative kick?</prompt>
+    <answer correct="false">להגדיל את ההגבר הדיפרנציאלי</answer>
+    <answer correct="true">לגזור רק את המדידה ולא את השגיאה</answer>
+    <answer correct="false">להסיר את הרכיב הפרופורציונלי</answer>
+    <answer correct="false">לדגום את החיישן לאט יותר</answer>
+    <explanation lang="he">קפיצה בנקודת היעד יוצרת זינוק בנגזרת של השגיאה. גזירה של הערך הנמדד בלבד, לרוב עם סינון, מונעת את המכה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_185" level="5">
+    <prompt lang="he">לולאה של 1 kHz על Linux מראה לפעמים קפיצות השהיה של 2 ms. איזה סט צעדים הוא הפתרון המקובל?</prompt>
+    <answer correct="false">קובץ swap גדול יותר ויותר threads</answer>
+    <answer correct="false">הרצה כ-root וכיבוי כל היומנים</answer>
+    <answer correct="false">הורדת הלולאה ל-100 Hz בכל מקום</answer>
+    <answer correct="true">PREEMPT_RT, בידוד ליבה וזיכרון נעול</answer>
+    <explanation lang="he">קרנל PREEMPT_RT, עדיפות זמן אמת, ליבת מעבד מבודדת ו-mlockall שמונע page faults מקטינים את ההשהיה במקרה הגרוע.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_186" level="5">
+    <prompt lang="he">ענני נקודות שנשלחים ב-RELIABLE דרך Wi-Fi עם איבודים מגיעים באיחור הולך וגדל. מה הסיבה הסבירה?</prompt>
+    <answer correct="true">שליחות חוזרות נערמות מאחורי מקטעים שאבדו</answer>
+    <answer correct="false">ה-LiDAR מתחמם יותר מדי</answer>
+    <answer correct="false">DDS דוחס את הנתונים יותר מדי</answer>
+    <answer correct="false">ה-subscriber מוגדר ל-QoS מסוג best effort</answer>
+    <explanation lang="he">הודעות גדולות מתפצלות להרבה מקטעים. ב-RELIABLE כל איבוד גורם לשליחה חוזרת שחוסמת נתונים חדשים. best effort עם keep last 1 עוזר.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_187" level="5">
+    <prompt lang="he">מפה מתפרסמת פעם אחת בעלייה. nodes שעולים אחר כך אף פעם לא מקבלים אותה. מה מתקן זאת?</prompt>
+    <answer correct="false">פרסום המפה שוב ושוב עם תור עמוק יותר</answer>
+    <answer correct="false">BEST_EFFORT בשני הצדדים</answer>
+    <answer correct="true">durability מסוג TRANSIENT_LOCAL בשני הצדדים</answer>
+    <answer correct="false">הפעלה מחדש של שרת המפה כל דקה</answer>
+    <explanation lang="he">ב-transient local ה-publisher שומר את הדגימות האחרונות למצטרפים מאוחרים, כמו latching ב-ROS 1. גם ה-subscriber חייב לבקש זאת.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_188" level="5">
+    <prompt lang="he">איזה זמן דרייבר של מצלמה צריך לשים ב-header.stamp של כל תמונה ב-ROS 2?</prompt>
+    <answer correct="false">הזמן שבו ה-node עלה</answer>
+    <answer correct="false">הזמן שבו ההודעה פורסמה</answer>
+    <answer correct="false">הזמן שבו ה-subscriber קיבל אותה</answer>
+    <answer correct="true">הזמן שבו התמונה צולמה</answer>
+    <explanation lang="he">חיפושים ב-tf וסנכרון ב-message_filters מסתמכים על זמן הלכידה. זמן הפרסום כולל השהיית עיבוד, שמזיזה את הנתונים כשהרובוט בתנועה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_189" level="5">
+    <prompt lang="he">עצמים בסימולציה רועדים ועוברים זה דרך זה במהירות גבוהה. מה פתרון סביר?</prompt>
+    <answer correct="false">הגדלת רזולוציית הרינדור</answer>
+    <answer correct="true">צעד פיזיקה קטן יותר או substeps</answer>
+    <answer correct="false">הוספת עוד תאורה לסצנה</answer>
+    <answer correct="false">הורדת החיכוך בכל המשטחים בסצנה</answer>
+    <explanation lang="he">צעדי זמן גדולים מאפשרים לעצמים מהירים לקפוץ מעבר לגופים דקים ומערערים מגעים קשיחים. צעדים קטנים יותר פותרים זאת, במחיר חישוב.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_190" level="5">
+    <prompt lang="he">הליכה שאומנה בסימולציה נכשלת כי המנועים האמיתיים מאחרים ונכנסים לרוויה. מה הפתרון הטוב?</prompt>
+    <answer correct="true">למדל בסימולציה את המפעילים וההשהיות</answer>
+    <answer correct="false">לאמן יותר זמן באותו סימולטור</answer>
+    <answer correct="false">להתקין מנועים גדולים בהרבה רק ברובוט האמיתי</answer>
+    <answer correct="false">לבטל את מגבלות המומנט של המנועים</answer>
+    <explanation lang="he">התאמת מודל מפעיל, אפילו מודל נלמד מנתונים אמיתיים, ו-randomization של השהיות מאפשרים למדיניות ללמוד עם מנועים מציאותיים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_191" level="5">
+    <prompt lang="he">מדיניות מצליחה ב-95% בסימולציה אבל ב-40% ברובוט האמיתי. מה צעד אבחון ראשון טוב?</prompt>
+    <answer correct="false">לאסוף מיד פי עשרה נתוני סימולציה</answer>
+    <answer correct="false">להחליף את הרובוט האמיתי ברובוט אחר</answer>
+    <answer correct="true">השוואת יומנים אמיתיים לסימולציה</answer>
+    <answer correct="false">להעלות את קצב הפריימים של הסימולטור</answer>
+    <explanation lang="he">השוואה של תגובות אמיתיות ומדומות לאותן פקודות ותצפיות מראה איזה פער חשוב, כמו השהיה, חיכוך או ראייה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_192" level="5">
+    <prompt lang="he">מודל של 8B ב-4 ביט (כ-4 GB) רץ עם רוחב פס זיכרון של 100 GB/s. מה בערך המהירות המרבית לזרם יחיד?</prompt>
+    <answer correct="false">בערך 2.5 טוקנים בשנייה</answer>
+    <answer correct="false">בערך 250 טוקנים בשנייה</answer>
+    <answer correct="false">בערך 2,500 טוקנים בשנייה</answer>
+    <answer correct="true">בערך 25 טוקנים בשנייה</answer>
+    <explanation lang="he">כל טוקן דורש לקרוא את כל המשקולות פעם אחת, ולכן הקצב לכל היותר רוחב הפס חלקי גודל המודל: 100 ÷ 4 ≈ 25 טוקנים בשנייה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_193" level="5">
+    <prompt lang="he">למה קוונטיזציה של משקולות לפי ערוץ (per-channel) מדויקת בדרך כלל יותר מ-per-tensor?</prompt>
+    <answer correct="false">היא שומרת משקולות ב-16 ביט במקום</answer>
+    <answer correct="true">לכל ערוץ scale שמתאים לטווח שלו</answer>
+    <answer correct="false">היא מדלגת על קוונטיזציה של שכבות הקונבולוציה</answer>
+    <answer correct="false">היא לא צריכה נתוני כיול בכלל</answer>
+    <explanation lang="he">לערוצים יש טווחי משקולות שונים מאוד. scale משותף אחד מבזבז דיוק על ערוצים קטנים, ו-scale לכל ערוץ מונע זאת.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_194" level="5">
+    <prompt lang="he">למה לקוחות OPC UA משתמשים ב-subscriptions עם monitored items במקום לתשאל ערכים שוב ושוב?</prompt>
+    <answer correct="true">השרת דוגם ושולח רק שינויים</answer>
+    <answer correct="false">התקן אוסר תשאול של ערכים</answer>
+    <answer correct="false">subscriptions מכבים את כל ההצפנה</answer>
+    <answer correct="false">monitored items רצים בתוך הקוד של ה-PLC</answer>
+    <explanation lang="he">השרת דוגם את הפריטים בקצב מוגדר ומדווח על שינויים, למשל מעבר ל-deadband, באצוות, וכך חוסך תעבורה ועומס על הלקוח.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_195" level="5">
+    <prompt lang="he">למה מערכים מרובי חיישנים משתמשים ב-PTP (IEEE 1588) ולא ב-NTP לסנכרון שעונים?</prompt>
+    <answer correct="false">PTP עובד בלי רשת בכלל</answer>
+    <answer correct="false">NTP לא יכול לרוץ על Linux</answer>
+    <answer correct="false">PTP מצפין את כל נתוני החיישנים</answer>
+    <answer correct="true">חותמות זמן בחומרה: דיוק תת-מיקרו-שנייה</answer>
+    <explanation lang="he">PTP עם חותמות זמן בחומרה מסנכרן שעונים ברשת מקומית בדרך כלל בדיוק של מיקרו-שנייה, ואילו NTP מגיע לרוב רק לאלפיות שנייה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_196" level="5">
+    <prompt lang="he">גלאי מבוסס מצלמה מחמיץ הולכי רגל בשעת דמדומים, בלי שום תקלת חומרה. איזה תקן עוסק בזה?</prompt>
+    <answer correct="false">ISO 26262 (בטיחות פונקציונלית)</answer>
+    <answer correct="false">IEC 62443 (אבטחת סייבר)</answer>
+    <answer correct="true">ISO 21448 (SOTIF)</answer>
+    <answer correct="false">ISO 9001 (ניהול איכות)</answer>
+    <explanation lang="he">ISO 21448, בטיחות הפונקציונליות המיועדת, עוסק בסכנות ממגבלות ביצועים או משימוש שגוי בלי תקלה, ש-ISO 26262 לא מכסה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_197" level="5">
+    <prompt lang="he">בניטור מהירות ומרחק הפרדה, במה תלוי בעיקר מרחק ההפרדה המגן?</prompt>
+    <answer correct="false">בצבע ובגודל של הרובוט</answer>
+    <answer correct="true">במהירויות ובזמני התגובה והעצירה</answer>
+    <answer correct="false">במספר העובדים הכולל שמועסקים במפעל</answer>
+    <answer correct="false">בתיעוד המשקל המותר של הרובוט</answer>
+    <explanation lang="he">הוא מסכם את המרחק שהאדם והרובוט יכולים לעבור בזמן החישה, התגובה והבלימה, ועוד תוספות לחדירה ולשגיאת מדידה.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_198" level="5">
+    <prompt lang="he">בתקן ISO 26262 לרכבי כביש, איזו רמת שלמות בטיחות (ASIL) היא המחמירה ביותר?</prompt>
+    <answer correct="true">ASIL D</answer>
+    <answer correct="false">ASIL A</answer>
+    <answer correct="false">ASIL QM</answer>
+    <answer correct="false">ASIL 4</answer>
+    <explanation lang="he">ISO 26262 מדרג מ-ASIL A עד ASIL D, ו-D המחמירה, למשל להיגוי או לבלימה. QM פירושו שתהליכי איכות רגילים מספיקים.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_199" level="5">
+    <prompt lang="he">לעומת מערך של זרוע מובילה, מה חולשה מרכזית של הפעלה מרחוק במעקב ידיים ב-VR?</prompt>
+    <answer correct="false">היא לא יכולה להקליט וידאו</answer>
+    <answer correct="true">אין משוב כוח ויש שגיאות retargeting</answer>
+    <answer correct="false">היא עובדת רק ברובוטים על גלגלים</answer>
+    <answer correct="false">היא דורשת שהרובוט יהיה בדיוק בגודל של אדם</answer>
+    <explanation lang="he">ידיים אנושיות שונות מתפסניות, ולכן צריך להתאים את התנועה (retargeting), ובלי משוב כוח המפעילים לוחצים חזק מדי או מפספסים מגע.</explanation>
+  </question>
+  <question id="prog_aijob_physical_ai_200" level="5">
+    <prompt lang="he">למה לחלק נתוני הדגמות לאימון ולוולידציה לפי אפיזודה או סצנה שלמה, ולא לפי פריים?</prompt>
+    <answer correct="false">פריימים גדולים מדי לשמירה בנפרד</answer>
+    <answer correct="false">זה מאיץ את האימון</answer>
+    <answer correct="false">ולידציה תמיד צריכה יותר פריימים מאשר אימון</answer>
+    <answer correct="true">פריימים סמוכים כמעט זהים: יש דליפה</answer>
+    <explanation lang="he">פריימים מאותה אפיזודה מתואמים מאוד, ולכן חלוקה אקראית לפי פריים שמה כמעט-כפילויות בשני הסטים ומנפחת את הדיוק.</explanation>
+  </question>
+</question-bank>

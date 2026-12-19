@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="GENERAL_KNOWLEDGE" language="he">
+  <question id="bagrut_civics_001" level="1">
+    <prompt lang="he">באיזו שנה הוכרזה הקמת מדינת ישראל?</prompt>
+    <answer correct="true">1948</answer>
+    <answer correct="false">1947</answer>
+    <answer correct="false">1949</answer>
+    <answer correct="false">1945</answer>
+    <explanation lang="he">ההכרזה על הקמת המדינה נקראה ב-14 במאי 1948, ה' באייר תש"ח, ערב סיום המנדט הבריטי.</explanation>
+  </question>
+  <question id="bagrut_civics_002" level="1">
+    <prompt lang="he">מי קרא את מגילת העצמאות בטקס הכרזת המדינה?</prompt>
+    <answer correct="true">דוד בן-גוריון</answer>
+    <answer correct="false">חיים ויצמן</answer>
+    <answer correct="false">תאודור הרצל</answer>
+    <answer correct="false">מנחם בגין</answer>
+    <explanation lang="he">דוד בן-גוריון, יו"ר מנהלת העם, קרא את המגילה בטקס והיה לראש הממשלה הראשון.</explanation>
+  </question>
+  <question id="bagrut_civics_003" level="1">
+    <prompt lang="he">באיזו עיר הוכרזה הקמת המדינה?</prompt>
+    <answer correct="false">ירושלים</answer>
+    <answer correct="false">חיפה</answer>
+    <answer correct="false">ראשון לציון</answer>
+    <answer correct="true">תל אביב</answer>
+    <explanation lang="he">הטקס נערך בבית דיזנגוף בשדרות רוטשילד בתל אביב, שנקרא היום היכל העצמאות.</explanation>
+  </question>
+  <question id="bagrut_civics_004" level="1">
+    <prompt lang="he">כמה חברים יש בכנסת?</prompt>
+    <answer correct="false">80</answer>
+    <answer correct="false">100</answer>
+    <answer correct="true">120</answer>
+    <answer correct="false">150</answer>
+    <explanation lang="he">חוק-יסוד: הכנסת קובע שהכנסת מונה 120 חברים, ומספר זה לא השתנה מאז הכנסת הראשונה.</explanation>
+  </question>
+  <question id="bagrut_civics_005" level="1">
+    <prompt lang="he">מהי הכנסת?</prompt>
+    <answer correct="false">בית המשפט הגבוה בישראל</answer>
+    <answer correct="false">המשרד לענייני חוץ</answer>
+    <answer correct="false">מועצת השרים של המדינה</answer>
+    <answer correct="true">הפרלמנט הנבחר של ישראל</answer>
+    <explanation lang="he">הכנסת היא הרשות המחוקקת: היא נבחרת בידי האזרחים, מחוקקת חוקים ומפקחת על הממשלה.</explanation>
+  </question>
+  <question id="bagrut_civics_006" level="1">
+    <prompt lang="he">מי עומד בראש הממשלה?</prompt>
+    <answer correct="true">ראש הממשלה</answer>
+    <answer correct="false">נשיא המדינה</answer>
+    <answer correct="false">יושב ראש הכנסת</answer>
+    <answer correct="false">נשיא בית המשפט העליון</answer>
+    <explanation lang="he">ראש הממשלה מוביל את הממשלה, שקובעת את המדיניות ומנהלת את משרדי הממשלה.</explanation>
+  </question>
+  <question id="bagrut_civics_007" level="1">
+    <prompt lang="he">מאיזה גיל אפשר להצביע בבחירות לכנסת?</prompt>
+    <answer correct="true">18</answer>
+    <answer correct="false">17</answer>
+    <answer correct="false">16</answer>
+    <answer correct="false">21</answer>
+    <explanation lang="he">אזרחיות ואזרחים שמלאו להם 18 ביום הבחירות זכאים לבחור לכנסת.</explanation>
+  </question>
+  <question id="bagrut_civics_008" level="1">
+    <prompt lang="he">מהו ההמנון הלאומי של מדינת ישראל?</prompt>
+    <answer correct="false">ירושלים של זהב</answer>
+    <answer correct="false">שיר לשלום</answer>
+    <answer correct="true">התקווה</answer>
+    <answer correct="false">הליכה לקיסריה</answer>
+    <explanation lang="he">"התקווה", שמילותיו מבוססות על שיר של נפתלי הרץ אימבר, הוא ההמנון הלאומי.</explanation>
+  </question>
+  <question id="bagrut_civics_009" level="1">
+    <prompt lang="he">מה מופיע במרכז דגל ישראל, בין שני הפסים הכחולים?</prompt>
+    <answer correct="false">מנורה</answer>
+    <answer correct="true">מגן דוד</answer>
+    <answer correct="false">ענף זית</answer>
+    <answer correct="false">אריה</answer>
+    <explanation lang="he">בדגל מגן דוד כחול בין שני פסים כחולים על רקע לבן, בהשראת הטלית ודגל התנועה הציונית.</explanation>
+  </question>
+  <question id="bagrut_civics_010" level="1">
+    <prompt lang="he">מה מופיע בסמל המדינה?</prompt>
+    <answer correct="false">מגן דוד בין שני אריות</answer>
+    <answer correct="false">כתר ושתי חרבות</answer>
+    <answer correct="true">מנורה ושני ענפי זית</answer>
+    <answer correct="false">יונה ועלה זית</answer>
+    <explanation lang="he">סמל המדינה הוא מנורת שבעת הקנים ולצידה שני ענפי זית, ומתחתיה המילה "ישראל".</explanation>
+  </question>
+  <question id="bagrut_civics_011" level="1">
+    <prompt lang="he">מהן שלוש הרשויות במדינה דמוקרטית?</prompt>
+    <answer correct="false">צבאית, דתית ומשפטית</answer>
+    <answer correct="false">מבצעת, תקשורתית ומשטרתית</answer>
+    <answer correct="true">מחוקקת, מבצעת ושופטת</answer>
+    <answer correct="false">שופטת, כלכלית ועירונית</answer>
+    <explanation lang="he">הפרדת הרשויות מחלקת את השלטון בין רשות מחוקקת, רשות מבצעת ורשות שופטת.</explanation>
+  </question>
+  <question id="bagrut_civics_012" level="1">
+    <prompt lang="he">לאיזו רשות שייכת הממשלה?</prompt>
+    <answer correct="true">הרשות המבצעת</answer>
+    <answer correct="false">הרשות המחוקקת</answer>
+    <answer correct="false">הרשות השופטת</answer>
+    <answer correct="false">השלטון המקומי</answer>
+    <explanation lang="he">הממשלה מבצעת את החוקים ומנהלת את ענייני המדינה באמצעות משרדי הממשלה.</explanation>
+  </question>
+  <question id="bagrut_civics_013" level="1">
+    <prompt lang="he">מהו בית המשפט הגבוה ביותר בישראל?</prompt>
+    <answer correct="false">בית משפט השלום</answer>
+    <answer correct="true">בית המשפט העליון</answer>
+    <answer correct="false">בית המשפט המחוזי</answer>
+    <answer correct="false">בית הדין לעבודה</answer>
+    <explanation lang="he">בית המשפט העליון בירושלים עומד בראש מערכת בתי המשפט, ופסיקתו מחייבת את כל הערכאות שמתחתיו.</explanation>
+  </question>
+  <question id="bagrut_civics_014" level="1">
+    <prompt lang="he">באיזו עיר נמצא משכן הכנסת?</prompt>
+    <answer correct="false">תל אביב</answer>
+    <answer correct="true">ירושלים</answer>
+    <answer correct="false">חיפה</answer>
+    <answer correct="false">באר שבע</answer>
+    <explanation lang="he">משכן הכנסת נמצא בגבעת רם בירושלים, והכנסת יושבת בו מאז 1966.</explanation>
+  </question>
+  <question id="bagrut_civics_015" level="1">
+    <prompt lang="he">מה פירוש המילה "דמוקרטיה" ביוונית?</prompt>
+    <answer correct="true">שלטון העם</answer>
+    <answer correct="false">שלטון החוק</answer>
+    <answer correct="false">שלטון היחיד</answer>
+    <answer correct="false">שלטון החכמים</answer>
+    <explanation lang="he">המילה באה מ"דמוס" (עם) ו"קרטוס" (שלטון): מקור הסמכות של השלטון הוא העם.</explanation>
+  </question>
+  <question id="bagrut_civics_016" level="1">
+    <prompt lang="he">מיהו ראש המדינה בישראל?</prompt>
+    <answer correct="false">ראש הממשלה</answer>
+    <answer correct="false">יושב ראש הכנסת</answer>
+    <answer correct="false">הרמטכ"ל</answer>
+    <answer correct="true">נשיא המדינה</answer>
+    <explanation lang="he">נשיא המדינה הוא ראש המדינה ומייצג את האחדות הממלכתית; את הרשות המבצעת מוביל ראש הממשלה.</explanation>
+  </question>
+  <question id="bagrut_civics_017" level="1">
+    <prompt lang="he">מדוע ההצבעה בבחירות חשאית?</prompt>
+    <answer correct="false">כדי שספירת הקולות תהיה מהירה</answer>
+    <answer correct="false">כדי שהמפלגות לא ידעו כמה הצביעו</answer>
+    <answer correct="false">כדי להוזיל את עלות הבחירות</answer>
+    <answer correct="true">כדי שאפשר יהיה לבחור בלי לחץ</answer>
+    <explanation lang="he">החשאיות מגינה על הבוחרים מאיומים, מלחץ ומקניית קולות, ולכן היא מעקרונות היסוד של בחירות דמוקרטיות.</explanation>
+  </question>
+  <question id="bagrut_civics_018" level="1">
+    <prompt lang="he">מה פירוש עקרון הכרעת הרוב?</prompt>
+    <answer correct="true">מתקבלת העמדה שרוב המשתתפים תומכים בה</answer>
+    <answer correct="false">שום דבר לא מוחלט בלי הסכמת כולם</answer>
+    <answer correct="false">המבוגר ביותר בקבוצה מחליט</answer>
+    <answer correct="false">ההחלטה נקבעת בהגרלה בין ההצעות</answer>
+    <explanation lang="he">בדמוקרטיה, כשאין הסכמה, ההכרעה היא לפי עמדת הרוב, תוך שמירה על זכויות המיעוט.</explanation>
+  </question>
+  <question id="bagrut_civics_019" level="1">
+    <prompt lang="he">מה פירוש העיקרון "שלטון החוק"?</prompt>
+    <answer correct="false">החוק חל רק על אזרחים מן השורה</answer>
+    <answer correct="true">החוק חל על כולם, גם על השלטון</answer>
+    <answer correct="false">השלטון רשאי לשנות חוקים כרצונו</answer>
+    <answer correct="false">רק שופטים ובתי משפט חייבים לציית לחוק</answer>
+    <explanation lang="he">שלטון החוק פירושו שכולם, כולל ראש הממשלה, השרים והמשטרה, כפופים לחוק במידה שווה.</explanation>
+  </question>
+  <question id="bagrut_civics_020" level="1">
+    <prompt lang="he">מה המטרה העיקרית של הפרדת הרשויות?</prompt>
+    <answer correct="false">לחסוך כסף רב בהוצאות של הממשלה</answer>
+    <answer correct="false">להגדיל את מספר הפקידים</answer>
+    <answer correct="true">למנוע ריכוז כוח בידי גוף אחד</answer>
+    <answer correct="false">לזרז את חקיקת החוקים</answer>
+    <explanation lang="he">חלוקת השלטון לשלוש רשויות שמפקחות זו על זו מונעת שימוש לרעה בכוח ופגיעה בזכויות.</explanation>
+  </question>
+  <question id="bagrut_civics_021" level="1">
+    <prompt lang="he">מהי מפלגה?</prompt>
+    <answer correct="false">ארגון שמגן על עובדים במקום העבודה</answer>
+    <answer correct="true">ארגון שמתמודד בבחירות כדי להשפיע על השלטון</answer>
+    <answer correct="false">גוף ממשלתי שמפקח על הבחירות</answer>
+    <answer correct="false">עמותה שמספקת שירותי רווחה לנזקקים</answer>
+    <explanation lang="he">מפלגה מאגדת אנשים בעלי השקפה דומה ומתמודדת בבחירות כדי לייצג אותם ולהשפיע על המדיניות.</explanation>
+  </question>
+  <question id="bagrut_civics_022" level="1">
+    <prompt lang="he">מה פירוש הזכות לשוויון בפני החוק?</prompt>
+    <answer correct="false">לכל האזרחים אותו שכר</answer>
+    <answer correct="true">החוק חל באותה מידה על כל האזרחים</answer>
+    <answer correct="false">כל אחד רשאי לחוקק חוקים</answer>
+    <answer correct="false">כולם חייבים להחזיק באותה דעה פוליטית</answer>
+    <explanation lang="he">שוויון בפני החוק פירושו שהחוק ומוסדות המדינה אינם מפלים על רקע דת, לאום, מין או מוצא.</explanation>
+  </question>
+  <question id="bagrut_civics_023" level="1">
+    <prompt lang="he">איזה גוף מבקר את משרדי הממשלה ומפרסם דוחות על ליקויים?</prompt>
+    <answer correct="false">בית המשפט העליון</answer>
+    <answer correct="false">הכנסת</answer>
+    <answer correct="false">נשיא המדינה</answer>
+    <answer correct="true">מבקר המדינה</answer>
+    <explanation lang="he">מבקר המדינה בודק את החוקיות, היעילות וטוהר המידות של גופי השלטון ומדווח לכנסת.</explanation>
+  </question>
+  <question id="bagrut_civics_024" level="1">
+    <prompt lang="he">מי עומד בראש עירייה?</prompt>
+    <answer correct="false">הממונה על המחוז</answer>
+    <answer correct="false">שר הפנים</answer>
+    <answer correct="true">ראש העירייה</answer>
+    <answer correct="false">שופט השלום</answer>
+    <explanation lang="he">ראש העירייה עומד בראש השלטון המקומי ומנהל את שירותי העיר, כמו חינוך, ניקיון ותכנון.</explanation>
+  </question>
+  <question id="bagrut_civics_025" level="1">
+    <prompt lang="he">מהו פלורליזם?</prompt>
+    <answer correct="false">שלטון של מפלגה אחת</answer>
+    <answer correct="false">ציות מלא לכל החלטה של השלטון</answer>
+    <answer correct="false">ביטול ההבדלים בין הקבוצות</answer>
+    <answer correct="true">דעות וקבוצות שונות זו לצד זו</answer>
+    <explanation lang="he">פלורליזם מכיר בריבוי של השקפות, תרבויות ואורחות חיים, ורואה בו דבר לגיטימי ורצוי.</explanation>
+  </question>
+  <question id="bagrut_civics_026" level="1">
+    <prompt lang="he">מהי סובלנות בדמוקרטיה?</prompt>
+    <answer correct="true">קבלת זכותם של אחרים לחשוב אחרת</answer>
+    <answer correct="false">הסכמה עם כל דעה שמושמעת בציבור</answer>
+    <answer correct="false">ויתור על הדעה האישית</answer>
+    <answer correct="false">הימנעות מוויכוחים פוליטיים</answer>
+    <explanation lang="he">סובלנות היא נכונות לאפשר לאחרים להחזיק בדעות ולחיות לפי ערכים שונים משלנו, גם כשאיננו מסכימים.</explanation>
+  </question>
+  <question id="bagrut_civics_027" level="1">
+    <prompt lang="he">איזה מסמך הכריז על הקמת המדינה והציג את חזונה?</prompt>
+    <answer correct="false">הצהרת בלפור</answer>
+    <answer correct="false">תוכנית החלוקה</answer>
+    <answer correct="true">מגילת העצמאות</answer>
+    <answer correct="false">חוק השבות</answer>
+    <explanation lang="he">מגילת העצמאות הכריזה על הקמת מדינת ישראל וקבעה את ערכי היסוד שעליהם תתבסס.</explanation>
+  </question>
+  <question id="bagrut_civics_028" level="1">
+    <prompt lang="he">מהי האופוזיציה בכנסת?</prompt>
+    <answer correct="false">השרים שמנהלים את משרדי הממשלה</answer>
+    <answer correct="false">הוועדה שבוחרת את השופטים</answer>
+    <answer correct="false">חברי הכנסת שבחרו בנשיא</answer>
+    <answer correct="true">הסיעות שאינן חלק מהקואליציה</answer>
+    <explanation lang="he">האופוזיציה מבקרת את הממשלה ומציעה חלופות למדיניותה, וזה תפקיד חשוב בדמוקרטיה.</explanation>
+  </question>
+  <question id="bagrut_civics_029" level="1">
+    <prompt lang="he">מהי קואליציה?</prompt>
+    <answer correct="false">כל 120 חברי הכנסת יחד</answer>
+    <answer correct="true">הסיעות שמרכיבות את הממשלה</answer>
+    <answer correct="false">ועדה קבועה של הכנסת</answer>
+    <answer correct="false">איגוד של רשויות מקומיות</answer>
+    <explanation lang="he">בישראל אף מפלגה לא זכתה לבדה ברוב בכנסת, ולכן הממשלה נשענת על קואליציה של כמה סיעות.</explanation>
+  </question>
+  <question id="bagrut_civics_030" level="1">
+    <prompt lang="he">מהן זכויות אדם?</prompt>
+    <answer correct="true">זכויות שמגיעות לכל אדם באשר הוא אדם</answer>
+    <answer correct="false">זכויות שניתנות רק לחיילים</answer>
+    <answer correct="false">זכויות שמגיעות רק לבעלי רכוש</answer>
+    <answer correct="false">זכויות שאפשר לרכוש בתשלום מן המדינה</answer>
+    <explanation lang="he">זכויות אדם נובעות מעצם היותנו בני אדם, כמו הזכות לחיים, לכבוד ולחירות, ואינן תלויות באזרחות.</explanation>
+  </question>
+  <question id="bagrut_civics_031" level="1">
+    <prompt lang="he">איזו מהאפשרויות היא חובה של אזרחים ולא זכות?</prompt>
+    <answer correct="false">חופש הביטוי</answer>
+    <answer correct="true">תשלום מסים כחוק</answer>
+    <answer correct="false">חופש התנועה</answer>
+    <answer correct="false">הזכות להפגין</answer>
+    <explanation lang="he">לצד הזכויות יש לאזרחים חובות, כמו ציות לחוק ותשלום מסים, שבלעדיהן המדינה לא יכולה לתפקד.</explanation>
+  </question>
+  <question id="bagrut_civics_032" level="1">
+    <prompt lang="he">לפי איזה תאריך עברי נקבע יום העצמאות?</prompt>
+    <answer correct="false">כ"ה בכסלו</answer>
+    <answer correct="true">ה' באייר</answer>
+    <answer correct="false">ט"ו בשבט</answer>
+    <answer correct="false">י"ז בתמוז</answer>
+    <explanation lang="he">המדינה הוכרזה בה' באייר תש"ח; כשהתאריך חל סמוך לשבת, החגיגות מוקדמות או נדחות ביום או ביומיים.</explanation>
+  </question>
+  <question id="bagrut_civics_033" level="1">
+    <prompt lang="he">מה התפקיד העיקרי של בתי המשפט?</prompt>
+    <answer correct="true">להכריע בסכסוכים ולפרש את החוק</answer>
+    <answer correct="false">לחוקק חוקים חדשים</answer>
+    <answer correct="false">לנהל את משרדי הממשלה</answer>
+    <answer correct="false">לגבות מסים וקנסות מכל האזרחים</answer>
+    <explanation lang="he">הרשות השופטת מכריעה בסכסוכים, שופטת נאשמים ומפרשת את החוקים שהכנסת מחוקקת.</explanation>
+  </question>
+  <question id="bagrut_civics_034" level="1">
+    <prompt lang="he">לכמה שנים נבחרת הכנסת?</prompt>
+    <answer correct="false">שנתיים</answer>
+    <answer correct="false">שלוש שנים</answer>
+    <answer correct="false">חמש שנים</answer>
+    <answer correct="true">ארבע שנים</answer>
+    <explanation lang="he">הכנסת נבחרת לארבע שנים, אך היא רשאית להחליט על פיזורה ועל בחירות מוקדמות.</explanation>
+  </question>
+  <question id="bagrut_civics_035" level="1">
+    <prompt lang="he">מה מאפשר חופש הביטוי?</prompt>
+    <answer correct="false">לפרסם כל דבר, גם הסתה לאלימות</answer>
+    <answer correct="false">להתקבל לכל משרה שרוצים</answer>
+    <answer correct="false">לקבל מידע סודי מהצבא</answer>
+    <answer correct="true">להביע דעות, גם ביקורת על השלטון</answer>
+    <explanation lang="he">חופש הביטוי מאפשר להביע דעות ולבקר את השלטון, אך יש לו גבולות, למשל הסתה ולשון הרע.</explanation>
+  </question>
+  <question id="bagrut_civics_036" level="1">
+    <prompt lang="he">מי בוחר את חברי הכנסת?</prompt>
+    <answer correct="false">נשיא המדינה</answer>
+    <answer correct="false">הממשלה</answer>
+    <answer correct="true">האזרחים בעלי זכות הבחירה</answer>
+    <answer correct="false">בית המשפט העליון</answer>
+    <explanation lang="he">בבחירות לכנסת האזרחים בוחרים את נציגיהם, וכך מתממש עקרון שלטון העם.</explanation>
+  </question>
+  <question id="bagrut_civics_037" level="1">
+    <prompt lang="he">מה פירוש הדבר שהבחירות בדמוקרטיה הן מחזוריות?</prompt>
+    <answer correct="false">הן נערכות רק בשעת חירום</answer>
+    <answer correct="false">רק קבוצה אחת של בוחרים משתתפת</answer>
+    <answer correct="true">הן חוזרות בפרקי זמן קבועים</answer>
+    <answer correct="false">הן נערכות פעם אחת בחיים</answer>
+    <explanation lang="he">בחירות מחזוריות מאפשרות לעם להחליף את השלטון, ולכן הן מגבילות את כוחו.</explanation>
+  </question>
+  <question id="bagrut_civics_038" level="1">
+    <prompt lang="he">מדוע חשוב להגן על זכויות המיעוט בדמוקרטיה?</prompt>
+    <answer correct="true">כדי שהרוב לא יפגע בזכויות היסוד שלו</answer>
+    <answer correct="false">כדי שהמיעוט יקבל כל החלטה סופית לבדו</answer>
+    <answer correct="false">כדי שלא יהיה צורך בבחירות</answer>
+    <answer correct="false">כדי לבטל את הכרעת הרוב</answer>
+    <explanation lang="he">הכרעת הרוב אינה מתירה לפגוע בזכויות היסוד של המיעוט; אחרת נוצרת "עריצות הרוב".</explanation>
+  </question>
+  <question id="bagrut_civics_039" level="1">
+    <prompt lang="he">איזו מהדרכים היא דרך דמוקרטית להשפיע על השלטון?</prompt>
+    <answer correct="false">איום באלימות על נבחרי ציבור</answer>
+    <answer correct="false">מתן שוחד לפקידים</answer>
+    <answer correct="false">זיוף תוצאות הבחירות</answer>
+    <answer correct="true">הצבעה בבחירות והפגנה חוקית</answer>
+    <explanation lang="he">בדמוקרטיה משפיעים בדרכים חוקיות ובלי אלימות: הצבעה, הפגנה, עצומה, פנייה לנבחרים והתארגנות אזרחית.</explanation>
+  </question>
+  <question id="bagrut_civics_040" level="1">
+    <prompt lang="he">לפי החוק, מהו יום המנוחה השבועי של עובדים יהודים?</prompt>
+    <answer correct="true">שבת</answer>
+    <answer correct="false">יום שישי</answer>
+    <answer correct="false">יום ראשון</answer>
+    <answer correct="false">יום שני</answer>
+    <explanation lang="he">חוק שעות עבודה ומנוחה קובע את השבת ליהודים; מי שאינם יהודים נחים בשבת, בראשון או בשישי לפי מנהגם.</explanation>
+  </question>
+  <question id="bagrut_civics_041" level="2">
+    <prompt lang="he">מי בוחר את נשיא המדינה?</prompt>
+    <answer correct="false">העם, בבחירות ישירות</answer>
+    <answer correct="false">הממשלה</answer>
+    <answer correct="true">הכנסת</answer>
+    <answer correct="false">בית המשפט העליון</answer>
+    <explanation lang="he">את נשיא המדינה בוחרת הכנסת בהצבעה חשאית.</explanation>
+  </question>
+  <question id="bagrut_civics_042" level="2">
+    <prompt lang="he">כמה זמן נמשכת כהונת נשיא המדינה?</prompt>
+    <answer correct="false">ארבע שנים, עם אפשרות לכהונה נוספת</answer>
+    <answer correct="true">שבע שנים, כהונה אחת בלבד</answer>
+    <answer correct="false">חמש שנים, עם אפשרות לכהונה נוספת</answer>
+    <answer correct="false">עשר שנים, כהונה אחת בלבד</answer>
+    <explanation lang="he">נשיא המדינה מכהן תקופה אחת של שבע שנים ואינו יכול להיבחר לכהונה נוספת.</explanation>
+  </question>
+  <question id="bagrut_civics_043" level="2">
+    <prompt lang="he">מאיזה גיל אפשר להיבחר לכנסת?</prompt>
+    <answer correct="false">18</answer>
+    <answer correct="false">25</answer>
+    <answer correct="false">30</answer>
+    <answer correct="true">21</answer>
+    <explanation lang="he">אזרחים שמלאו להם 21 ביום הגשת רשימת המועמדים זכאים להיבחר לכנסת, אלא אם החוק שולל זאת מהם.</explanation>
+  </question>
+  <question id="bagrut_civics_044" level="2">
+    <prompt lang="he">במה בוחרים המצביעים בבחירות לכנסת?</prompt>
+    <answer correct="true">ברשימת מועמדים של מפלגה</answer>
+    <answer correct="false">במועמד אחד מאזור מגוריהם</answer>
+    <answer correct="false">ישירות בראש הממשלה</answer>
+    <answer correct="false">בנשיא המדינה ובשרים</answer>
+    <explanation lang="he">בבחירות לכנסת מצביעים בעד רשימה, והמושבים ניתנים למועמדים לפי הסדר שבו הם מופיעים ברשימה.</explanation>
+  </question>
+  <question id="bagrut_civics_045" level="2">
+    <prompt lang="he">איך מחולקים המושבים בכנסת בין הרשימות?</prompt>
+    <answer correct="false">כל רשימה מקבלת מספר שווה</answer>
+    <answer correct="false">הרשימה הגדולה מקבלת את כולם</answer>
+    <answer correct="false">לפי מספר הערים שבהן ניצחה</answer>
+    <answer correct="true">באופן יחסי לקולות שקיבלה</answer>
+    <explanation lang="he">הבחירות יחסיות: רשימה שעברה את אחוז החסימה מקבלת מושבים בהתאם לחלקה בקולות.</explanation>
+  </question>
+  <question id="bagrut_civics_046" level="2">
+    <prompt lang="he">כמה אזורי בחירה יש בבחירות לכנסת?</prompt>
+    <answer correct="true">אזור אחד: כל המדינה</answer>
+    <answer correct="false">שישה, אחד לכל מחוז</answer>
+    <answer correct="false">120, אחד לכל מושב</answer>
+    <answer correct="false">אזור אחד לכל עירייה</answer>
+    <explanation lang="he">הבחירות לכנסת ארציות: כל המדינה היא אזור בחירה אחד, וכל הבוחרים בוחרים מאותן רשימות.</explanation>
+  </question>
+  <question id="bagrut_civics_047" level="2">
+    <prompt lang="he">מהו אחוז החסימה?</prompt>
+    <answer correct="false">שיעור ההצבעה המזערי בבחירות</answer>
+    <answer correct="false">השיעור המרבי של נשים ברשימת המועמדים</answer>
+    <answer correct="true">שיעור הקולות הנדרש לזכייה במושבים</answer>
+    <answer correct="false">מספר החתימות להקמת מפלגה</answer>
+    <explanation lang="he">רשימה שלא עברה את אחוז החסימה אינה מקבלת מושבים, והקולות שקיבלה אינם נספרים בחלוקה.</explanation>
+  </question>
+  <question id="bagrut_civics_048" level="2">
+    <prompt lang="he">מה קובע חוק השבות?</prompt>
+    <answer correct="false">כל תושב חייב לשרת בצבא</answer>
+    <answer correct="true">כל יהודי זכאי לעלות לישראל</answer>
+    <answer correct="false">כל אזרח זכאי לדיור ציבורי</answer>
+    <answer correct="false">עולים פטורים מכל מס</answer>
+    <explanation lang="he">חוק השבות (1950) מעגן את זכותו של כל יהודי לעלות לישראל ומבטא את אופייה היהודי של המדינה.</explanation>
+  </question>
+  <question id="bagrut_civics_049" level="2">
+    <prompt lang="he">לפי חוק-יסוד: ישראל – מדינת הלאום של העם היהודי, מהי שפת המדינה?</prompt>
+    <answer correct="true">עברית</answer>
+    <answer correct="false">ערבית</answer>
+    <answer correct="false">אנגלית</answer>
+    <answer correct="false">יידיש</answer>
+    <explanation lang="he">החוק קובע שהעברית היא שפת המדינה ושלשפה הערבית מעמד מיוחד במדינה.</explanation>
+  </question>
+  <question id="bagrut_civics_050" level="2">
+    <prompt lang="he">מהם חוקי היסוד?</prompt>
+    <answer correct="false">חוקים שנשארו מתקופת המנדט</answer>
+    <answer correct="false">חוקים שהממשלה קבעה לבדה</answer>
+    <answer correct="true">פרקים בחוקה שתושלם בעתיד</answer>
+    <answer correct="false">החוקים הדתיים של כל עדה</answer>
+    <explanation lang="he">בהיעדר חוקה כתובה, הכנסת מחוקקת חוקי יסוד שנועדו להיות פרקים בחוקה שתושלם בעתיד.</explanation>
+  </question>
+  <question id="bagrut_civics_051" level="2">
+    <prompt lang="he">מהו הסדר הנכון של בתי המשפט, מהנמוך לגבוה?</prompt>
+    <answer correct="true">שלום, מחוזי, עליון</answer>
+    <answer correct="false">מחוזי, שלום, עליון</answer>
+    <answer correct="false">עליון, מחוזי, שלום</answer>
+    <answer correct="false">שלום, עליון, מחוזי</answer>
+    <explanation lang="he">בתי המשפט הכלליים בנויים משלוש ערכאות: בתי משפט השלום, בתי המשפט המחוזיים ובית המשפט העליון.</explanation>
+  </question>
+  <question id="bagrut_civics_052" level="2">
+    <prompt lang="he">כמה קריאות במליאת הכנסת עוברת הצעת חוק ממשלתית עד שהיא מתקבלת?</prompt>
+    <answer correct="false">אחת</answer>
+    <answer correct="false">שתיים</answer>
+    <answer correct="true">שלוש</answer>
+    <answer correct="false">ארבע</answer>
+    <explanation lang="he">הצעת חוק עוברת קריאה ראשונה, דיון בוועדה, ואחר כך קריאה שנייה ושלישית במליאה.</explanation>
+  </question>
+  <question id="bagrut_civics_053" level="2">
+    <prompt lang="he">איזו סמכות נתונה לנשיא המדינה?</prompt>
+    <answer correct="false">לפטר שרים מהממשלה</answer>
+    <answer correct="true">לחון עבריינים ולהקל בעונשים</answer>
+    <answer correct="false">לבטל חוקים של הכנסת</answer>
+    <answer correct="false">למנות את מבקר המדינה</answer>
+    <explanation lang="he">חוק-יסוד: נשיא המדינה מסמיך את הנשיא לחון עבריינים ולהקל בעונשים.</explanation>
+  </question>
+  <question id="bagrut_civics_054" level="2">
+    <prompt lang="he">מה כולל חופש הדת?</prompt>
+    <answer correct="false">חובה להשתייך לדת המדינה</answer>
+    <answer correct="false">איסור לחגוג חגים בציבור</answer>
+    <answer correct="false">זכות לכפות את אמונתך על אחרים</answer>
+    <answer correct="true">חופש לקיים דת או לא לקיים דת</answer>
+    <explanation lang="he">חופש הדת כולל את החופש לקיים מצוות דת וגם את החופש מדת, כלומר לא להיכפות לאורח חיים דתי.</explanation>
+  </question>
+  <question id="bagrut_civics_055" level="2">
+    <prompt lang="he">איזה מקרה הוא פגיעה בזכות לפרטיות?</prompt>
+    <answer correct="false">פרסום ביקורת על ראש הממשלה</answer>
+    <answer correct="true">האזנה לשיחות טלפון בלי היתר</answer>
+    <answer correct="false">הפגנה מול משרד ממשלתי</answer>
+    <answer correct="false">קריאת דוח שנתי של מבקר המדינה</answer>
+    <explanation lang="he">חוק-יסוד: כבוד האדם וחירותו מגן על הפרטיות, ובכלל זה על סודיות השיחות, הכתבים והרשומות.</explanation>
+  </question>
+  <question id="bagrut_civics_056" level="2">
+    <prompt lang="he">איזה ביטוי אינו מוגן בחופש הביטוי?</prompt>
+    <answer correct="false">ביקורת חריפה על הממשלה</answer>
+    <answer correct="false">מאמר נגד המדיניות הכלכלית</answer>
+    <answer correct="true">הסתה לאלימות נגד קבוצה</answer>
+    <answer correct="false">סאטירה על פוליטיקאים</answer>
+    <explanation lang="he">חופש הביטוי מגן גם על דעות קשות, אבל הסתה לאלימות או לגזענות היא עבירה פלילית.</explanation>
+  </question>
+  <question id="bagrut_civics_057" level="2">
+    <prompt lang="he">איך נבחר ראש עירייה בישראל?</prompt>
+    <answer correct="true">בבחירה ישירה של התושבים</answer>
+    <answer correct="false">בידי מועצת העיר</answer>
+    <answer correct="false">בידי שר הפנים</answer>
+    <answer correct="false">בידי הממשלה</answer>
+    <explanation lang="he">מאז 1978 ראשי רשויות נבחרים בבחירה ישירה, בפתק נפרד מזה של מועצת הרשות.</explanation>
+  </question>
+  <question id="bagrut_civics_058" level="2">
+    <prompt lang="he">מהי הארנונה?</prompt>
+    <answer correct="false">מס הכנסה שמשלמים למדינה</answer>
+    <answer correct="false">קנס על חניה במקום אסור</answer>
+    <answer correct="false">תשלום לביטוח הלאומי</answer>
+    <answer correct="true">מס לרשות המקומית על נכס</answer>
+    <explanation lang="he">הארנונה היא מס עירוני שמשלמים המחזיקים בנכסים, והיא מקור הכנסה מרכזי לשירותי הרשות המקומית.</explanation>
+  </question>
+  <question id="bagrut_civics_059" level="2">
+    <prompt lang="he">מהי החברה האזרחית?</prompt>
+    <answer correct="false">משרדי הממשלה וכל הפקידים העובדים בהם</answer>
+    <answer correct="false">כל האזרחים בעלי זכות הבחירה</answer>
+    <answer correct="true">ארגונים וולונטריים מחוץ לשלטון</answer>
+    <answer correct="false">בתי המשפט ובתי הדין</answer>
+    <explanation lang="he">החברה האזרחית כוללת עמותות, תנועות וארגונים שאזרחים מקימים מרצונם, בין הפרט לבין המדינה.</explanation>
+  </question>
+  <question id="bagrut_civics_060" level="2">
+    <prompt lang="he">מדוע התקשורת מכונה "כלב השמירה של הדמוקרטיה"?</prompt>
+    <answer correct="false">כי היא אחראית לשמירה על משכן הכנסת</answer>
+    <answer correct="true">כי היא חושפת ליקויים ומבקרת את השלטון</answer>
+    <answer correct="false">כי היא קובעת מי ייבחר</answer>
+    <answer correct="false">כי היא כפופה לממשלה</answer>
+    <explanation lang="he">עיתונות חופשית מספקת לציבור מידע ומפקחת על השלטון, וכך מסייעת להגביל את כוחו.</explanation>
+  </question>
+  <question id="bagrut_civics_061" level="2">
+    <prompt lang="he">על אילו זכויות נשענת בעיקר הזכות להפגין?</prompt>
+    <answer correct="true">חופש הביטוי וחופש ההתאספות</answer>
+    <answer correct="false">חופש העיסוק וזכות הקניין</answer>
+    <answer correct="false">הזכות לחינוך והזכות לבריאות</answer>
+    <answer correct="false">הזכות לפרטיות וחופש הדת</answer>
+    <explanation lang="he">הפגנה היא דרך להביע עמדה בציבור, ולכן היא נשענת על חופש הביטוי ועל חופש ההתאספות.</explanation>
+  </question>
+  <question id="bagrut_civics_062" level="2">
+    <prompt lang="he">מה החליטה עצרת האו"ם ב-29 בנובמבר 1947?</prompt>
+    <answer correct="false">על הקמת המנדט הבריטי על ארץ ישראל</answer>
+    <answer correct="false">על קבלת ישראל לאו"ם</answer>
+    <answer correct="false">על הסכמי שביתת הנשק</answer>
+    <answer correct="true">על חלוקת הארץ לשתי מדינות</answer>
+    <explanation lang="he">החלטת החלוקה מוזכרת במגילת העצמאות כהכרה בינלאומית בזכותו של העם היהודי להקים מדינה.</explanation>
+  </question>
+  <question id="bagrut_civics_063" level="2">
+    <prompt lang="he">לפי מגילת העצמאות, שוויון הזכויות יהיה בלי הבדל של:</prompt>
+    <answer correct="true">דת, גזע ומין</answer>
+    <answer correct="false">מעמד, השכלה וגיל</answer>
+    <answer correct="false">השקפה, מקצוע ועושר</answer>
+    <answer correct="false">מוצא, מגורים ושפה</answer>
+    <explanation lang="he">המגילה מבטיחה "שוויון זכויות חברתי ומדיני גמור לכל אזרחיה בלי הבדל דת, גזע ומין".</explanation>
+  </question>
+  <question id="bagrut_civics_064" level="2">
+    <prompt lang="he">מי מנהל את ישיבות מליאת הכנסת?</prompt>
+    <answer correct="false">ראש הממשלה</answer>
+    <answer correct="false">נשיא המדינה</answer>
+    <answer correct="true">יושב ראש הכנסת</answer>
+    <answer correct="false">מזכיר הממשלה</answer>
+    <explanation lang="he">יושב ראש הכנסת נבחר בידי חברי הכנסת, מנהל את הדיונים במליאה ומייצג את הכנסת.</explanation>
+  </question>
+  <question id="bagrut_civics_065" level="2">
+    <prompt lang="he">מי בוחר את מבקר המדינה?</prompt>
+    <answer correct="false">הממשלה</answer>
+    <answer correct="false">נשיא המדינה</answer>
+    <answer correct="true">הכנסת</answer>
+    <answer correct="false">שר המשפטים</answer>
+    <explanation lang="he">מבקר המדינה נבחר בידי הכנסת ואחראי בפניה בלבד, כדי שיהיה עצמאי מהממשלה שאותה הוא מבקר.</explanation>
+  </question>
+  <question id="bagrut_civics_066" level="2">
+    <prompt lang="he">מהו משאל עם?</prompt>
+    <answer correct="false">בחירות לראשות העירייה</answer>
+    <answer correct="false">סקר דעת קהל שעורכת חברה פרטית</answer>
+    <answer correct="false">הצבעה של שרי הממשלה בלבד</answer>
+    <answer correct="true">הצבעת כלל הבוחרים על הצעה אחת</answer>
+    <explanation lang="he">במשאל עם הבוחרים מכריעים ישירות בסוגיה אחת, וזה ביטוי של דמוקרטיה ישירה.</explanation>
+  </question>
+  <question id="bagrut_civics_067" level="2">
+    <prompt lang="he">בדמוקרטיה ייצוגית, מי מקבל את ההחלטות השוטפות?</prompt>
+    <answer correct="false">כל האזרחים, בכל נושא</answer>
+    <answer correct="true">נציגים שהעם בחר</answer>
+    <answer correct="false">מומחים שלא נבחרו</answer>
+    <answer correct="false">מנהיג דתי</answer>
+    <explanation lang="he">בדמוקרטיה ייצוגית העם בוחר נציגים, והם מחוקקים ומחליטים בשמו עד הבחירות הבאות.</explanation>
+  </question>
+  <question id="bagrut_civics_068" level="2">
+    <prompt lang="he">מה מעמדו של יום הבחירות לכנסת?</prompt>
+    <answer correct="true">יום שבתון</answer>
+    <answer correct="false">יום עבודה רגיל</answer>
+    <answer correct="false">יום אבל לאומי</answer>
+    <answer correct="false">יום לימודים מקוצר</answer>
+    <explanation lang="he">יום הבחירות לכנסת הוא יום שבתון, כדי שכל בעלי זכות הבחירה יוכלו להגיע לקלפי.</explanation>
+  </question>
+  <question id="bagrut_civics_069" level="2">
+    <prompt lang="he">איזו זכות היא זכות חברתית?</prompt>
+    <answer correct="false">חופש הביטוי</answer>
+    <answer correct="false">חופש ההתאגדות</answer>
+    <answer correct="false">הזכות לבחור</answer>
+    <answer correct="true">הזכות לחינוך</answer>
+    <explanation lang="he">זכויות חברתיות, כמו חינוך, בריאות ורווחה, מחייבות את המדינה לספק שירותים ולא רק להימנע מפגיעה.</explanation>
+  </question>
+  <question id="bagrut_civics_070" level="2">
+    <prompt lang="he">איזו זכות היא זכות פוליטית?</prompt>
+    <answer correct="true">הזכות לבחור ולהיבחר</answer>
+    <answer correct="false">הזכות לבריאות</answer>
+    <answer correct="false">הזכות לדיור</answer>
+    <answer correct="false">הזכות לביטחון סוציאלי</answer>
+    <explanation lang="he">זכויות פוליטיות מאפשרות להשתתף בשלטון: לבחור, להיבחר ולהקים מפלגות.</explanation>
+  </question>
+  <question id="bagrut_civics_071" level="2">
+    <prompt lang="he">מה תפקידו של בית המשפט הגבוה לצדק (בג"ץ)?</prompt>
+    <answer correct="false">לדון בעבירות של חיילים</answer>
+    <answer correct="false">לפקח על הבחירות לרשויות המקומיות</answer>
+    <answer correct="false">לדון בערעורים בדיני משפחה</answer>
+    <answer correct="true">לדון בעתירות נגד רשויות המדינה</answer>
+    <explanation lang="he">בית המשפט העליון בשבתו כבג"ץ דן בעתירות נגד רשויות השלטון, כערכאה ראשונה ואחרונה.</explanation>
+  </question>
+  <question id="bagrut_civics_072" level="2">
+    <prompt lang="he">מי ממנה באופן רשמי את השופטים בישראל?</prompt>
+    <answer correct="false">ראש הממשלה</answer>
+    <answer correct="true">נשיא המדינה</answer>
+    <answer correct="false">שר המשפטים</answer>
+    <answer correct="false">יושב ראש הכנסת</answer>
+    <explanation lang="he">השופטים מתמנים בידי נשיא המדינה לפי בחירת הוועדה לבחירת שופטים.</explanation>
+  </question>
+  <question id="bagrut_civics_073" level="2">
+    <prompt lang="he">איך מגדירה מגילת העצמאות את המדינה שהוקמה?</prompt>
+    <answer correct="false">מדינה דו-לאומית</answer>
+    <answer correct="false">מדינת כל אזרחיה</answer>
+    <answer correct="true">מדינה יהודית בארץ ישראל</answer>
+    <answer correct="false">מדינה שמתנהלת לפי ההלכה</answer>
+    <explanation lang="he">המגילה מכריזה על "הקמת מדינה יהודית בארץ ישראל, היא מדינת ישראל".</explanation>
+  </question>
+  <question id="bagrut_civics_074" level="2">
+    <prompt lang="he">איזו זכות נפגעת כשרשות לוקחת אדמה פרטית בלי פיצוי?</prompt>
+    <answer correct="false">חופש הביטוי</answer>
+    <answer correct="false">חופש הדת</answer>
+    <answer correct="false">הזכות לבחור</answer>
+    <answer correct="true">זכות הקניין</answer>
+    <explanation lang="he">חוק-יסוד: כבוד האדם וחירותו קובע שאין פוגעים בקניינו של אדם, אלא לפי תנאי פסקת ההגבלה.</explanation>
+  </question>
+  <question id="bagrut_civics_075" level="2">
+    <prompt lang="he">מה מבטיח חוק-יסוד: חופש העיסוק?</prompt>
+    <answer correct="false">עבודה שהמדינה מספקת לכולם</answer>
+    <answer correct="true">זכות לעסוק בכל עיסוק חוקי</answer>
+    <answer correct="false">חובה לעבוד במקצוע שנלמד</answer>
+    <answer correct="false">שכר שווה לכל העובדים</answer>
+    <explanation lang="he">החוק מבטיח לכל אזרח ותושב את הזכות לעסוק בכל עיסוק, מקצוע או משלח יד.</explanation>
+  </question>
+  <question id="bagrut_civics_076" level="2">
+    <prompt lang="he">איזה גוף מנהל את הבחירות לכנסת ומפקח עליהן?</prompt>
+    <answer correct="false">משרד הפנים</answer>
+    <answer correct="true">ועדת הבחירות המרכזית</answer>
+    <answer correct="false">הלשכה המרכזית לסטטיסטיקה</answer>
+    <answer correct="false">משטרת ישראל</answer>
+    <explanation lang="he">ועדת הבחירות המרכזית מורכבת מנציגי הסיעות, ובראשה עומד שופט של בית המשפט העליון.</explanation>
+  </question>
+  <question id="bagrut_civics_077" level="2">
+    <prompt lang="he">איזה משרד ממשלתי מפקח על הרשויות המקומיות?</prompt>
+    <answer correct="false">משרד החוץ</answer>
+    <answer correct="false">משרד הביטחון</answer>
+    <answer correct="false">משרד התיירות</answer>
+    <answer correct="true">משרד הפנים</answer>
+    <explanation lang="he">משרד הפנים מפקח על הרשויות המקומיות, למשל באישור תקציביהן ובפיקוח על חוקי העזר שלהן.</explanation>
+  </question>
+  <question id="bagrut_civics_078" level="2">
+    <prompt lang="he">איזו רשות מקומית מאגדת כמה יישובים כפריים, כמו קיבוצים ומושבים?</prompt>
+    <answer correct="false">עירייה</answer>
+    <answer correct="false">מועצה מקומית</answer>
+    <answer correct="true">מועצה אזורית</answer>
+    <answer correct="false">מינהלת שכונה</answer>
+    <explanation lang="he">מועצה אזורית מאגדת כמה יישובים כפריים, ולכל יישוב בה יש לרוב גם ועד מקומי.</explanation>
+  </question>
+  <question id="bagrut_civics_079" level="2">
+    <prompt lang="he">איזו ועדה של הכנסת דנה בהצעת חוק התקציב?</prompt>
+    <answer correct="true">ועדת הכספים</answer>
+    <answer correct="false">ועדת החינוך</answer>
+    <answer correct="false">ועדת הכנסת</answer>
+    <answer correct="false">ועדת הפנים</answer>
+    <explanation lang="he">ועדת הכספים דנה בהצעת חוק התקציב ובהעברות תקציביות, ומכינה את החוק לקריאה השנייה והשלישית.</explanation>
+  </question>
+  <question id="bagrut_civics_080" level="2">
+    <prompt lang="he">לפי חוק-יסוד: הצבא, מיהו הדרג הפיקודי העליון בצבא?</prompt>
+    <answer correct="false">שר הביטחון</answer>
+    <answer correct="true">ראש המטה הכללי (הרמטכ"ל)</answer>
+    <answer correct="false">נשיא המדינה</answer>
+    <answer correct="false">ראש המטה לביטחון לאומי</answer>
+    <explanation lang="he">חוק-יסוד: הצבא קובע שהדרג הפיקודי העליון בצבא הוא ראש המטה הכללי, הכפוף למרות הממשלה.</explanation>
+  </question>
+  <question id="bagrut_civics_081" level="3">
+    <prompt lang="he">איזו תפיסה רואה בדמוקרטיה בעיקר הליך: בחירות והכרעת רוב?</prompt>
+    <answer correct="true">התפיסה הפורמלית</answer>
+    <answer correct="false">התפיסה המהותית</answer>
+    <answer correct="false">התפיסה הרפובליקנית</answer>
+    <answer correct="false">התפיסה הסוציאל-דמוקרטית</answer>
+    <explanation lang="he">התפיסה הפורמלית מתמקדת בכללי ההכרעה; התפיסה המהותית דורשת גם הגנה על ערכים כמו זכויות האדם.</explanation>
+  </question>
+  <question id="bagrut_civics_082" level="3">
+    <prompt lang="he">איזו גישה רואה בפרט ובזכויותיו את הערך העליון, ובמדינה כלי לשמירה עליהם?</prompt>
+    <answer correct="false">הגישה הרפובליקנית</answer>
+    <answer correct="false">הגישה האוטוריטרית</answer>
+    <answer correct="false">הגישה הדתית</answer>
+    <answer correct="true">הגישה הליברלית</answer>
+    <explanation lang="he">בגישה הליברלית המדינה נועדה לשמור על חירות הפרט; הגישה הרפובליקנית מדגישה את טובת הכלל ואת החובות האזרחיות.</explanation>
+  </question>
+  <question id="bagrut_civics_083" level="3">
+    <prompt lang="he">איזו גישה כלכלית תומכת במעורבות המדינה בכלכלה כדי לצמצם פערים?</prompt>
+    <answer correct="false">הגישה הליברלית-קפיטליסטית</answer>
+    <answer correct="false">גישת השוק החופשי</answer>
+    <answer correct="true">הגישה הסוציאל-דמוקרטית</answer>
+    <answer correct="false">גישת "היד הנעלמה"</answer>
+    <explanation lang="he">הגישה הסוציאל-דמוקרטית רואה במדינה אחראית לרווחה, לשירותים ציבוריים ולצמצום אי-השוויון.</explanation>
+  </question>
+  <question id="bagrut_civics_084" level="3">
+    <prompt lang="he">באילו נושאים עסק "מכתב הסטטוס קוו" מ-1947?</prompt>
+    <answer correct="false">גבולות, צבא, עלייה ושפה</answer>
+    <answer correct="true">שבת, כשרות, אישות וחינוך</answer>
+    <answer correct="false">מסים, קרקעות, בחירות ומשפט</answer>
+    <answer correct="false">דגל, סמל, המנון ובירה</answer>
+    <explanation lang="he">במכתב לאגודת ישראל התחייבה הנהלת הסוכנות לשמור בנושאים אלה על המצב הקיים, וכך נוצר הסטטוס קוו בענייני דת.</explanation>
+  </question>
+  <question id="bagrut_civics_085" level="3">
+    <prompt lang="he">מה קבעה החלטת הררי (1950)?</prompt>
+    <answer correct="true">החוקה תיכתב בפרקים, כחוקי יסוד</answer>
+    <answer correct="false">ועדת מומחים תכתוב את החוקה</answer>
+    <answer correct="false">החוקה תאושר במשאל עם</answer>
+    <answer correct="false">החוקה תיכתב רק אחרי השלום</answer>
+    <explanation lang="he">הכנסת הראשונה החליטה לא לחוקק חוקה אחת, אלא חוקי יסוד שיאוחדו בעתיד לחוקה.</explanation>
+  </question>
+  <question id="bagrut_civics_086" level="3">
+    <prompt lang="he">באיזו שנה נחקק חוק-יסוד: כבוד האדם וחירותו?</prompt>
+    <answer correct="false">1948</answer>
+    <answer correct="false">1967</answer>
+    <answer correct="true">1992</answer>
+    <answer correct="false">2018</answer>
+    <explanation lang="he">חוק-יסוד: כבוד האדם וחירותו וחוק-יסוד: חופש העיסוק נחקקו ב-1992, והם מעין מגילת זכויות חלקית.</explanation>
+  </question>
+  <question id="bagrut_civics_087" level="3">
+    <prompt lang="he">מהו חוק היסוד הראשון שנחקק?</prompt>
+    <answer correct="false">חוק-יסוד: הממשלה</answer>
+    <answer correct="false">חוק-יסוד: השפיטה</answer>
+    <answer correct="false">חוק-יסוד: כבוד האדם וחירותו</answer>
+    <answer correct="true">חוק-יסוד: הכנסת</answer>
+    <explanation lang="he">חוק-יסוד: הכנסת, שנחקק ב-1958, היה חוק היסוד הראשון.</explanation>
+  </question>
+  <question id="bagrut_civics_088" level="3">
+    <prompt lang="he">מי מבין אלה חייב להיות חבר כנסת?</prompt>
+    <answer correct="false">כל שר בממשלה</answer>
+    <answer correct="true">ראש הממשלה</answer>
+    <answer correct="false">נשיא המדינה</answer>
+    <answer correct="false">מבקר המדינה</answer>
+    <explanation lang="he">לפי חוק-יסוד: הממשלה, ראש הממשלה חייב להיות חבר כנסת, ואילו שר יכול להיות גם מי שאינו חבר כנסת.</explanation>
+  </question>
+  <question id="bagrut_civics_089" level="3">
+    <prompt lang="he">מה פירוש "אחריות משותפת" של הממשלה?</prompt>
+    <answer correct="true">השרים אחראים יחד להחלטות הממשלה</answer>
+    <answer correct="false">כל שר אחראי רק למשרד שלו</answer>
+    <answer correct="false">הממשלה אחראית רק בפני הנשיא</answer>
+    <answer correct="false">השרים אחראים רק בפני בית המשפט העליון</answer>
+    <explanation lang="he">חוק-יסוד: הממשלה קובע שהממשלה אחראית בפני הכנסת אחריות משותפת, כך שכל השרים נושאים יחד בהחלטותיה.</explanation>
+  </question>
+  <question id="bagrut_civics_090" level="3">
+    <prompt lang="he">איזה שסע בחברה הישראלית נוגע ליחסים בין יהודים לערבים?</prompt>
+    <answer correct="false">השסע הדתי</answer>
+    <answer correct="false">השסע העדתי</answer>
+    <answer correct="true">השסע הלאומי</answer>
+    <answer correct="false">השסע הכלכלי</answer>
+    <explanation lang="he">השסע הלאומי הוא בין הרוב היהודי למיעוט הערבי; לצידו יש שסעים דתי, עדתי, חברתי-כלכלי ופוליטי.</explanation>
+  </question>
+  <question id="bagrut_civics_091" level="3">
+    <prompt lang="he">בין אילו קבוצות עובר השסע הדתי בחברה היהודית?</prompt>
+    <answer correct="false">אשכנזים לעומת מזרחים</answer>
+    <answer correct="false">ותיקים לעומת עולים חדשים</answer>
+    <answer correct="false">תושבי המרכז לעומת תושבי הפריפריה</answer>
+    <answer correct="true">דתיים וחרדים לעומת חילונים</answer>
+    <explanation lang="he">השסע הדתי נוגע ליחסי דת ומדינה, כמו שבת, נישואין וגיוס, בין דתיים וחרדים לבין חילונים.</explanation>
+  </question>
+  <question id="bagrut_civics_092" level="3">
+    <prompt lang="he">איזה הסדר מבטא זכות קיבוצית של המיעוט הערבי בישראל?</prompt>
+    <answer correct="false">פטור מתשלום מסים</answer>
+    <answer correct="true">חינוך ממלכתי בשפה הערבית</answer>
+    <answer correct="false">זכות בחירה מגיל 16</answer>
+    <answer correct="false">מושבים שמורים בכנסת</answer>
+    <explanation lang="he">זכויות קיבוציות ניתנות לקבוצה כולה; למיעוט הערבי יש מערכת חינוך בערבית ובתי דין דתיים משלו.</explanation>
+  </question>
+  <question id="bagrut_civics_093" level="3">
+    <prompt lang="he">גברים מאילו עדות מיעוט מגויסים לשירות חובה בצה"ל?</prompt>
+    <answer correct="true">דרוזים וצ'רקסים</answer>
+    <answer correct="false">בדואים ומוסלמים</answer>
+    <answer correct="false">נוצרים וארמנים</answer>
+    <answer correct="false">מוסלמים ונוצרים</answer>
+    <explanation lang="he">מאז 1956 גברים דרוזים מגויסים לשירות חובה, ובהמשך גם צ'רקסים; בני מיעוטים אחרים יכולים להתנדב.</explanation>
+  </question>
+  <question id="bagrut_civics_094" level="3">
+    <prompt lang="he">איך מקבלים עולים יהודים אזרחות ישראלית?</prompt>
+    <answer correct="false">בהתאזרחות אחרי חמש שנים</answer>
+    <answer correct="false">בהגרלה שנתית</answer>
+    <answer correct="false">רק אחרי שירות צבאי</answer>
+    <answer correct="true">מכוח השבות</answer>
+    <explanation lang="he">חוק האזרחות מעניק לעולה אזרחות מכוח השבות; דרכים אחרות הן לידה, ישיבה בארץ והתאזרחות.</explanation>
+  </question>
+  <question id="bagrut_civics_095" level="3">
+    <prompt lang="he">מהי שאילתה בכנסת?</prompt>
+    <answer correct="false">הצעת חוק של חבר כנסת</answer>
+    <answer correct="false">הצבעת אי-אמון בממשלה</answer>
+    <answer correct="true">שאלה של חבר כנסת לשר בנושא משרדו</answer>
+    <answer correct="false">בקשה של נאשם לחנינה</answer>
+    <explanation lang="he">שאילתה היא כלי פיקוח: חבר כנסת שואל שר על נושא שבתחום משרדו, והשר חייב להשיב.</explanation>
+  </question>
+  <question id="bagrut_civics_096" level="3">
+    <prompt lang="he">מהי העדפה מתקנת?</prompt>
+    <answer correct="true">יתרון זמני לקבוצה שהופלתה בעבר</answer>
+    <answer correct="false">פיטורים של עובדים ותיקים</answer>
+    <answer correct="false">קביעת שכר אחיד לכל העובדים במשק</answer>
+    <answer correct="false">ביטול מכרזים ציבוריים</answer>
+    <explanation lang="he">העדפה מתקנת נועדה לצמצם פערים מהעבר, למשל ייצוג הולם לנשים או לערבים בשירות הציבורי.</explanation>
+  </question>
+  <question id="bagrut_civics_097" level="3">
+    <prompt lang="he">מהי "דמוקרטיה מתגוננת"?</prompt>
+    <answer correct="false">מדינה שמשקיעה סכומי עתק בצבא</answer>
+    <answer correct="true">דמוקרטיה שמונעת מאנטי-דמוקרטים לפגוע בה</answer>
+    <answer correct="false">דמוקרטיה שאין בה בחירות</answer>
+    <answer correct="false">משטר צבאי זמני בשעת מלחמה</answer>
+    <explanation lang="he">דמוקרטיה מתגוננת מגבילה זכויות כדי להגן על עצמה, למשל בפסילת רשימות ששוללות את אופייה הדמוקרטי.</explanation>
+  </question>
+  <question id="bagrut_civics_098" level="3">
+    <prompt lang="he">איזה גוף דן בנישואין ובגירושין של יהודים בישראל?</prompt>
+    <answer correct="false">בתי המשפט המחוזיים</answer>
+    <answer correct="false">בתי הדין לעבודה</answer>
+    <answer correct="false">בית המשפט העליון</answer>
+    <answer correct="true">בתי הדין הרבניים</answer>
+    <explanation lang="he">לפי חוק משנת 1953, נישואין וגירושין של יהודים בישראל נעשים לפי דין תורה, בסמכות בתי הדין הרבניים.</explanation>
+  </question>
+  <question id="bagrut_civics_099" level="3">
+    <prompt lang="he">איזו דוגמה מתארת "איזונים ובלמים" בין הרשויות?</prompt>
+    <answer correct="false">שר ממנה לעצמו עוזרים</answer>
+    <answer correct="false">הכנסת יוצאת לפגרה</answer>
+    <answer correct="true">בג"ץ פוסל החלטה לא חוקית של שר</answer>
+    <answer correct="false">הנשיא נואם בטקס ממלכתי רשמי</answer>
+    <explanation lang="he">באיזונים ובלמים כל רשות מגבילה את האחרות; ביקורת שיפוטית על החלטות השלטון היא דוגמה לכך.</explanation>
+  </question>
+  <question id="bagrut_civics_100" level="3">
+    <prompt lang="he">באיזה ביטוי משתמשת מגילת העצמאות במקום אזכור מפורש של אלוהים?</prompt>
+    <answer correct="true">צור ישראל</answer>
+    <answer correct="false">אלוהי ישראל</answer>
+    <answer correct="false">ריבונו של עולם</answer>
+    <answer correct="false">שומר ישראל</answer>
+    <explanation lang="he">הביטוי "מתוך בטחון בצור ישראל" היה פשרה בין חותמים דתיים לחותמים חילונים.</explanation>
+  </question>
+  <question id="bagrut_civics_101" level="3">
+    <prompt lang="he">לפי מגילת העצמאות, על איזה יסוד יוזמנו ערביי המדינה ליטול חלק בבניינה?</prompt>
+    <answer correct="false">אוטונומיה מדינית נפרדת</answer>
+    <answer correct="false">מעמד של תושבי קבע בלבד</answer>
+    <answer correct="true">אזרחות מלאה ושווה וייצוג מתאים</answer>
+    <answer correct="false">שירות צבאי כתנאי לקבלת זכויות</answer>
+    <explanation lang="he">המגילה קוראת לבני העם הערבי לשמור על השלום וליטול חלק "על יסוד אזרחות מלאה ושווה ועל יסוד נציגות מתאימה".</explanation>
+  </question>
+  <question id="bagrut_civics_102" level="3">
+    <prompt lang="he">איזו הצדקה להקמת המדינה מופיעה בפתיחת מגילת העצמאות?</prompt>
+    <answer correct="false">עושרה של הארץ במשאבי טבע</answer>
+    <answer correct="true">הקשר ההיסטורי של העם לארצו</answer>
+    <answer correct="false">בקשה של מדינות ערב השכנות</answer>
+    <answer correct="false">הסכם עם האימפריה העות'מאנית</answer>
+    <explanation lang="he">המגילה פותחת בכך שבארץ ישראל קם העם היהודי ובה עוצבה דמותו, ומוסיפה הצדקות כמו השואה והחלטת האו"ם.</explanation>
+  </question>
+  <question id="bagrut_civics_103" level="3">
+    <prompt lang="he">איזה מסמך משנת 1917 מוזכר במגילת העצמאות?</prompt>
+    <answer correct="false">הספר הלבן</answer>
+    <answer correct="false">המלצות ועדת פיל</answer>
+    <answer correct="false">הסכם סייקס-פיקו</answer>
+    <answer correct="true">הצהרת בלפור</answer>
+    <explanation lang="he">המגילה מזכירה את הצהרת בלפור ואת המנדט של חבר הלאומים כהכרה בינלאומית בקשר ההיסטורי לארץ.</explanation>
+  </question>
+  <question id="bagrut_civics_104" level="3">
+    <prompt lang="he">לפי ג'ון לוק, מהן הזכויות הטבעיות של האדם?</prompt>
+    <answer correct="true">חיים, חירות וקניין</answer>
+    <answer correct="false">שוויון, אחווה וחירות</answer>
+    <answer correct="false">לחם, עבודה ושלום</answer>
+    <answer correct="false">דת, שפה ותרבות</answer>
+    <explanation lang="he">ג'ון לוק טען שלבני אדם זכויות טבעיות לחיים, לחירות ולקניין, ושהשלטון קם כדי להגן עליהן.</explanation>
+  </question>
+  <question id="bagrut_civics_105" level="3">
+    <prompt lang="he">איזה הוגה פיתח את רעיון הפרדת הרשויות בספרו "רוח החוקים"?</prompt>
+    <answer correct="false">תומס הובס</answer>
+    <answer correct="false">ז'אן-ז'אק רוסו</answer>
+    <answer correct="true">מונטסקיה</answer>
+    <answer correct="false">קרל מרקס</answer>
+    <explanation lang="he">מונטסקיה טען ב"רוח החוקים" (1748) שחלוקת השלטון בין רשויות נפרדות מגינה על החירות.</explanation>
+  </question>
+  <question id="bagrut_civics_106" level="3">
+    <prompt lang="he">איזו רשות מקומית מנהלת יישוב יחיד שאין לו מעמד של עיר?</prompt>
+    <answer correct="false">מועצה אזורית</answer>
+    <answer correct="true">מועצה מקומית</answer>
+    <answer correct="false">עירייה</answer>
+    <answer correct="false">מינהלת שכונה</answer>
+    <explanation lang="he">בישראל שלושה סוגי רשויות מקומיות: עירייה, מועצה מקומית שמנהלת יישוב יחיד, ומועצה אזורית.</explanation>
+  </question>
+  <question id="bagrut_civics_107" level="3">
+    <prompt lang="he">מהי עמותה?</prompt>
+    <answer correct="false">חברה בע"מ שנסחרת בבורסה</answer>
+    <answer correct="false">משרד ממשלתי קטן</answer>
+    <answer correct="false">מפלגה שאינה מיוצגת בכנסת</answer>
+    <answer correct="true">תאגיד שאינו מחלק רווחים לחבריו</answer>
+    <explanation lang="he">עמותה היא תאגיד ללא כוונת רווח לפי חוק העמותות (1980), ורבים מארגוני החברה האזרחית פועלים כעמותות.</explanation>
+  </question>
+  <question id="bagrut_civics_108" level="3">
+    <prompt lang="he">מה מבדיל קבוצת אינטרס ממפלגה?</prompt>
+    <answer correct="true">משפיעה בלי להתמודד בבחירות</answer>
+    <answer correct="false">מתמודדת רק בבחירות מקומיות</answer>
+    <answer correct="false">היא חלק מהרשות המבצעת</answer>
+    <answer correct="false">כל חבריה נבחרים בידי הכנסת</answer>
+    <explanation lang="he">קבוצות אינטרס, כמו ארגוני עובדים או ארגוני סביבה, פועלות להשפיע על החלטות, אך אינן מבקשות לשלוט.</explanation>
+  </question>
+  <question id="bagrut_civics_109" level="3">
+    <prompt lang="he">איזה מגזר מכונה "המגזר השלישי"?</prompt>
+    <answer correct="false">משרדי הממשלה</answer>
+    <answer correct="false">החברות העסקיות</answer>
+    <answer correct="true">הארגונים ללא כוונת רווח</answer>
+    <answer correct="false">הרשויות המקומיות</answer>
+    <explanation lang="he">המגזר הראשון הוא הציבורי, השני הוא העסקי, והשלישי הוא הארגונים ללא כוונת רווח והמתנדבים.</explanation>
+  </question>
+  <question id="bagrut_civics_110" level="3">
+    <prompt lang="he">מהם "פריימריז" במפלגה?</prompt>
+    <answer correct="false">בחירות ישירות לתפקיד ראש הממשלה</answer>
+    <answer correct="false">סקר שמתפרסם לפני הבחירות</answer>
+    <answer correct="false">הספירה הראשונה של הקולות</answer>
+    <answer correct="true">בחירה פנימית של מועמדי המפלגה</answer>
+    <explanation lang="he">בפריימריז חברי המפלגה בוחרים את מועמדיה ואת מיקומם ברשימה; מפלגות אחרות קובעות זאת בוועדה מסדרת או בידי מנהיג.</explanation>
+  </question>
+  <question id="bagrut_civics_111" level="3">
+    <prompt lang="he">מי עומד בראש התביעה הכללית ומייעץ לממשלה בענייני משפט?</prompt>
+    <answer correct="false">נשיא בית המשפט העליון</answer>
+    <answer correct="true">היועץ המשפטי לממשלה</answer>
+    <answer correct="false">מבקר המדינה</answer>
+    <answer correct="false">יושב ראש הכנסת</answer>
+    <explanation lang="he">היועץ המשפטי לממשלה מייעץ לממשלה בענייני משפט, עומד בראש התביעה ומייצג את המדינה בבתי המשפט.</explanation>
+  </question>
+  <question id="bagrut_civics_112" level="3">
+    <prompt lang="he">מי מטיל על חבר כנסת את התפקיד להרכיב ממשלה?</prompt>
+    <answer correct="true">נשיא המדינה</answer>
+    <answer correct="false">יושב ראש הכנסת</answer>
+    <answer correct="false">ועדת הבחירות המרכזית</answer>
+    <answer correct="false">נשיא בית המשפט העליון</answer>
+    <explanation lang="he">אחרי התייעצות עם נציגי הסיעות, הנשיא מטיל על חבר כנסת להרכיב ממשלה.</explanation>
+  </question>
+  <question id="bagrut_civics_113" level="3">
+    <prompt lang="he">באילו עניינים דנים בתי הדין לעבודה?</prompt>
+    <answer correct="false">עבירות תנועה</answer>
+    <answer correct="false">נישואין וגירושין</answer>
+    <answer correct="false">עתירות נגד הממשלה</answer>
+    <answer correct="true">סכסוכים בין עובדים למעסיקים</answer>
+    <explanation lang="he">בתי הדין לעבודה דנים בסכסוכי עבודה ובתביעות ביטוח לאומי, ומעליהם בית הדין הארצי לעבודה.</explanation>
+  </question>
+  <question id="bagrut_civics_114" level="3">
+    <prompt lang="he">באיזה גיל פורשים שופטים בישראל לגמלאות?</prompt>
+    <answer correct="false">60</answer>
+    <answer correct="false">65</answer>
+    <answer correct="true">70</answer>
+    <answer correct="false">75</answer>
+    <explanation lang="he">שופטים מכהנים עד גיל 70, וקביעות זו מחזקת את עצמאותם מול הרשויות האחרות.</explanation>
+  </question>
+  <question id="bagrut_civics_115" level="3">
+    <prompt lang="he">מה עושה בית משפט כשזכות אחת מתנגשת בזכות אחרת?</prompt>
+    <answer correct="false">בוחר תמיד בזכות של הרוב</answer>
+    <answer correct="true">מאזן ביניהן לפי הנסיבות</answer>
+    <answer correct="false">מבטל את שתי הזכויות</answer>
+    <answer correct="false">מעביר את ההכרעה לממשלה</answer>
+    <explanation lang="he">זכויות אינן מוחלטות; כשהן מתנגשות, למשל חופש ביטוי ופרטיות, בית המשפט מאזן ביניהן.</explanation>
+  </question>
+  <question id="bagrut_civics_116" level="3">
+    <prompt lang="he">מהי זכות ההגדרה העצמית של עם?</prompt>
+    <answer correct="true">זכותו של עם לשלוט בעצמו</answer>
+    <answer correct="false">זכותו של אדם לבחור לעצמו שם</answer>
+    <answer correct="false">חובה לשרת בצבא</answer>
+    <answer correct="false">זכות להחליף אזרחות</answer>
+    <explanation lang="he">זכות ההגדרה העצמית היא זכותו של עם לקבוע את עתידו המדיני, ולרוב היא מתממשת בהקמת מדינת לאום.</explanation>
+  </question>
+  <question id="bagrut_civics_117" level="3">
+    <prompt lang="he">מי ממלא בישראל את תפקיד נציב תלונות הציבור?</prompt>
+    <answer correct="false">היועץ המשפטי לממשלה</answer>
+    <answer correct="false">שר הפנים</answer>
+    <answer correct="false">נשיא המדינה</answer>
+    <answer correct="true">מבקר המדינה</answer>
+    <explanation lang="he">מבקר המדינה משמש גם נציב תלונות הציבור ומברר תלונות של אזרחים נגד גופים ציבוריים.</explanation>
+  </question>
+  <question id="bagrut_civics_118" level="3">
+    <prompt lang="he">מה הנימוק העיקרי להעלאת אחוז החסימה?</prompt>
+    <answer correct="false">להגדיל את מספר המפלגות בכנסת</answer>
+    <answer correct="false">להגדיל את ייצוג המיעוטים</answer>
+    <answer correct="true">לצמצם את מספר המפלגות הקטנות</answer>
+    <answer correct="false">לקצר את משך יום הבחירות</answer>
+    <explanation lang="he">אחוז חסימה גבוה יותר מצמצם פיצול ומקל על הרכבת קואליציה, אך פוגע בייצוג של קבוצות קטנות.</explanation>
+  </question>
+  <question id="bagrut_civics_119" level="3">
+    <prompt lang="he">מהי לגיטימיות של שלטון?</prompt>
+    <answer correct="false">הכוח הצבאי שבידי השלטון</answer>
+    <answer correct="true">הכרת הציבור בזכות השלטון לשלוט</answer>
+    <answer correct="false">העושר הכלכלי של המדינה</answer>
+    <answer correct="false">מספר החוקים שהשלטון חוקק</answer>
+    <explanation lang="he">שלטון לגיטימי נתפס בעיני הציבור כמוצדק, למשל משום שנבחר בבחירות חופשיות ופועל לפי החוק.</explanation>
+  </question>
+  <question id="bagrut_civics_120" level="3">
+    <prompt lang="he">מהי הצעת חוק פרטית?</prompt>
+    <answer correct="true">הצעת חוק שמגיש חבר כנסת</answer>
+    <answer correct="false">הצעת חוק שמגישה הממשלה</answer>
+    <answer correct="false">הצעת חוק של ועדה בכנסת</answer>
+    <answer correct="false">חוק שחל על אדם אחד בלבד</answer>
+    <explanation lang="he">הצעת חוק פרטית מוגשת בידי חבר כנסת ועוברת קריאה טרומית לפני שלוש הקריאות.</explanation>
+  </question>
+  <question id="bagrut_civics_121" level="4">
+    <prompt lang="he">מה נדרש כדי שהצבעת אי-אמון תפיל את הממשלה?</prompt>
+    <answer correct="false">רוב רגיל של המצביעים</answer>
+    <answer correct="false">הסכמה של נשיא המדינה</answer>
+    <answer correct="false">רוב של 80 חברי כנסת</answer>
+    <answer correct="true">61 תומכים בממשלה חלופית</answer>
+    <explanation lang="he">אי-אמון קונסטרוקטיבי: הממשלה נופלת רק אם רוב חברי הכנסת מביעים אמון בממשלה חלופית ובראש ממשלה אחר.</explanation>
+  </question>
+  <question id="bagrut_civics_122" level="4">
+    <prompt lang="he">באילו שנים נבחר ראש הממשלה בבחירה ישירה?</prompt>
+    <answer correct="false">1948–1977</answer>
+    <answer correct="true">1996–2001</answer>
+    <answer correct="false">1977–1992</answer>
+    <answer correct="false">2003–2015</answer>
+    <explanation lang="he">בבחירות 1996, 1999 ו-2001 בחרו האזרחים בראש הממשלה בפתק נפרד; השיטה בוטלה ב-2001.</explanation>
+  </question>
+  <question id="bagrut_civics_123" level="4">
+    <prompt lang="he">לפי עקרון חוקיות המינהל, מה מותר לרשות ציבורית לעשות?</prompt>
+    <answer correct="false">כל מה שהחוק אינו אוסר</answer>
+    <answer correct="false">כל מה שהשר מאשר</answer>
+    <answer correct="true">רק מה שהחוק הסמיך אותה לעשות</answer>
+    <answer correct="false">כל מה שרוב הציבור תומך בו בסקרים</answer>
+    <explanation lang="he">לפרט מותר כל מה שלא נאסר, אבל לרשות מותר לפעול רק במסגרת הסמכות שהחוק נתן לה.</explanation>
+  </question>
+  <question id="bagrut_civics_124" level="4">
+    <prompt lang="he">מה מאפיין אי-ציות אזרחי?</prompt>
+    <answer correct="true">הפרת חוק גלויה ולא אלימה, וקבלת העונש</answer>
+    <answer correct="false">הפרת חוק בסתר כדי להתחמק מעונש פלילי</answer>
+    <answer correct="false">מרד מזוין נגד השלטון</answer>
+    <answer correct="false">הימנעות מהצבעה בבחירות</answer>
+    <explanation lang="he">אי-ציות אזרחי הוא הפרה גלויה ולא אלימה של חוק כדי לשנות מדיניות, תוך קבלת העונש מתוך כבוד לשלטון החוק.</explanation>
+  </question>
+  <question id="bagrut_civics_125" level="4">
+    <prompt lang="he">איזו היא עילה לפסילת רשימה לפי סעיף 7א לחוק-יסוד: הכנסת?</prompt>
+    <answer correct="false">ביקורת על הממשלה</answer>
+    <answer correct="false">הצעה לשנות את שיטת הבחירות</answer>
+    <answer correct="false">תמיכה בהפרטת שירותים</answer>
+    <answer correct="true">הסתה לגזענות</answer>
+    <explanation lang="he">העילות: שלילת קיום ישראל כמדינה יהודית ודמוקרטית, הסתה לגזענות ותמיכה במאבק מזוין של אויב או ארגון טרור.</explanation>
+  </question>
+  <question id="bagrut_civics_126" level="4">
+    <prompt lang="he">מה מאפיין את המשטר הפרלמנטרי בישראל?</prompt>
+    <answer correct="false">הנשיא עומד בראש הרשות המבצעת</answer>
+    <answer correct="true">הממשלה זקוקה לאמון הכנסת</answer>
+    <answer correct="false">אין קשר בין הממשלה לכנסת</answer>
+    <answer correct="false">השרים נבחרים בבחירות נפרדות</answer>
+    <explanation lang="he">במשטר פרלמנטרי הממשלה צומחת מתוך הפרלמנט וכהונתה תלויה באמונו, בשונה ממשטר נשיאותי כמו בארה"ב.</explanation>
+  </question>
+  <question id="bagrut_civics_127" level="4">
+    <prompt lang="he">מהו הסכם עודפים?</prompt>
+    <answer correct="false">הסכם קואליציוני בין מפלגות</answer>
+    <answer correct="false">הסכם בין המדינה לבין כל הרשויות המקומיות</answer>
+    <answer correct="true">הסכם בין רשימות על צירוף קולות עודפים</answer>
+    <answer correct="false">הסכם על חלוקת עודף בתקציב</answer>
+    <explanation lang="he">שתי רשימות יכולות להסכים שקולותיהן העודפים ייספרו יחד, כדי להגדיל את הסיכוי לזכות במושב נוסף.</explanation>
+  </question>
+  <question id="bagrut_civics_128" level="4">
+    <prompt lang="he">באיזו שנה עוגן "התקווה" בחוק כהמנון המדינה?</prompt>
+    <answer correct="false">1948</answer>
+    <answer correct="false">1967</answer>
+    <answer correct="true">2004</answer>
+    <answer correct="false">2018</answer>
+    <explanation lang="he">"התקווה" שימש המנון מאז קום המדינה, אך עוגן בחוק רק ב-2004, בתיקון לחוק הדגל והסמל.</explanation>
+  </question>
+  <question id="bagrut_civics_129" level="4">
+    <prompt lang="he">מתי יחס שונה לאנשים שונים אינו נחשב הפליה?</prompt>
+    <answer correct="false">כשהרוב מעדיף זאת</answer>
+    <answer correct="false">כשהדבר חוסך כסף למדינה</answer>
+    <answer correct="false">כשמדובר במיעוט קטן</answer>
+    <answer correct="true">כשיש ביניהם שוני רלוונטי לעניין</answer>
+    <explanation lang="he">"הבחנה מותרת" נשענת על שוני רלוונטי, כמו הנחה לקשישים בתחבורה ציבורית; הפליה נשענת על שוני לא רלוונטי.</explanation>
+  </question>
+  <question id="bagrut_civics_130" level="4">
+    <prompt lang="he">באיזו שנה נחקק חוק שיווי זכויות האישה?</prompt>
+    <answer correct="true">1951</answer>
+    <answer correct="false">1967</answer>
+    <answer correct="false">1988</answer>
+    <answer correct="false">2000</answer>
+    <explanation lang="he">החוק קבע דין אחד לאישה ולאיש בכל פעולה משפטית, אך אינו חל על ענייני נישואין וגירושין.</explanation>
+  </question>
+  <question id="bagrut_civics_131" level="4">
+    <prompt lang="he">איזה חוק נחקק כבר ב-1949 ומממש את הזכות לחינוך?</prompt>
+    <answer correct="false">חוק ביטוח בריאות ממלכתי</answer>
+    <answer correct="true">חוק לימוד חובה</answer>
+    <answer correct="false">חוק חופש המידע</answer>
+    <answer correct="false">חוק זכויות התלמיד</answer>
+    <explanation lang="he">חוק לימוד חובה (1949) מחייב לימודים ומבטיח חינוך חינם לגילים שבחוק, ביטוי לזכות חברתית.</explanation>
+  </question>
+  <question id="bagrut_civics_132" level="4">
+    <prompt lang="he">איזה חוק משנת 1994 מבטיח לכל התושבים סל שירותי בריאות?</prompt>
+    <answer correct="false">חוק זכויות החולה</answer>
+    <answer correct="false">חוק הביטוח הלאומי</answer>
+    <answer correct="false">חוק לימוד חובה</answer>
+    <answer correct="true">חוק ביטוח בריאות ממלכתי</answer>
+    <explanation lang="he">החוק מחייב כל תושב להיות חבר בקופת חולים ומבטיח סל שירותי בריאות, ביטוי לזכות חברתית.</explanation>
+  </question>
+  <question id="bagrut_civics_133" level="4">
+    <prompt lang="he">מה מאפשר חוק חופש המידע (1998)?</prompt>
+    <answer correct="false">לקבל מידע אישי על אנשים פרטיים</answer>
+    <answer correct="false">לפרסם סודות ביטחוניים</answer>
+    <answer correct="true">לקבל מידע מרשויות ציבוריות</answer>
+    <answer correct="false">לעיין בתיקי חקירה של המשטרה</answer>
+    <explanation lang="he">כל אזרח או תושב רשאי לקבל מידע מרשות ציבורית, בכפוף לחריגים כמו ביטחון ופרטיות.</explanation>
+  </question>
+  <question id="bagrut_civics_134" level="4">
+    <prompt lang="he">לפי תיקון 1970 לחוק השבות, למי ניתנות זכויות עולה, נוסף על יהודים?</prompt>
+    <answer correct="false">לכל מי שגר בארץ שנה</answer>
+    <answer correct="true">לילדים ולנכדים של יהודים ולבני זוגם</answer>
+    <answer correct="false">לכל מי ששירת בצבא</answer>
+    <answer correct="false">לבני משפחה של תושבי קבע</answer>
+    <explanation lang="he">התיקון מעניק זכויות עולה גם לילד ולנכד של יהודי ולבני זוגם, וגם לבן הזוג של יהודי.</explanation>
+  </question>
+  <question id="bagrut_civics_135" level="4">
+    <prompt lang="he">איך מגדיר חוק השבות "יהודי"?</prompt>
+    <answer correct="true">נולד לאם יהודייה או התגייר, ללא דת אחרת</answer>
+    <answer correct="false">מי שנולד בישראל להורה יהודי</answer>
+    <answer correct="false">מי שאביו יהודי, גם אם המיר את דתו</answer>
+    <answer correct="false">מי ששומר מצוות ושייך לקהילה</answer>
+    <explanation lang="he">מאז תיקון 1970, יהודי הוא מי שנולד לאם יהודייה או שהתגייר, והוא אינו בן דת אחרת.</explanation>
+  </question>
+  <question id="bagrut_civics_136" level="4">
+    <prompt lang="he">לפי חוק-יסוד: השפיטה, את מי מחייבת הלכה של בית המשפט העליון?</prompt>
+    <answer correct="false">רק את בתי משפט השלום</answer>
+    <answer correct="false">רק את חברי הכנסת ואת שרי הממשלה</answer>
+    <answer correct="false">רק את הצדדים לתיק</answer>
+    <answer correct="true">כל בית משפט, חוץ מהעליון עצמו</answer>
+    <explanation lang="he">"הלכה פסוקה" של העליון מחייבת את כל הערכאות שמתחתיו, אך העליון עצמו רשאי לסטות ממנה.</explanation>
+  </question>
+  <question id="bagrut_civics_137" level="4">
+    <prompt lang="he">איזה פסק דין משנת 1995 כונה "המהפכה החוקתית"?</prompt>
+    <answer correct="false">קול העם</answer>
+    <answer correct="true">בנק המזרחי</answer>
+    <answer correct="false">ברגמן</answer>
+    <answer correct="false">ירדור</answer>
+    <explanation lang="he">בפסק הדין נקבע שלחוקי היסוד מעמד חוקתי על-חוקי, ושבית המשפט מוסמך לפסול חוק הסותר אותם.</explanation>
+  </question>
+  <question id="bagrut_civics_138" level="4">
+    <prompt lang="he">לפי תומס הובס, מדוע בני אדם מעבירים את כוחם לשליט חזק?</prompt>
+    <answer correct="false">כדי להתעשר במהירות</answer>
+    <answer correct="false">כדי לקיים מצוות דת</answer>
+    <answer correct="true">כדי לצאת ממלחמת כל בכל</answer>
+    <answer correct="false">כדי לבחור נציגים לפרלמנט</answer>
+    <explanation lang="he">ב"לוויתן" טען הובס שבמצב הטבעי החיים מסוכנים, ולכן אנשים כורתים אמנה ומעבירים את הכוח לריבון.</explanation>
+  </question>
+  <question id="bagrut_civics_139" level="4">
+    <prompt lang="he">איזו מדינה מזוהה עם הפרדה קפדנית בין דת ומדינה ("לאיסיטה")?</prompt>
+    <answer correct="false">בריטניה</answer>
+    <answer correct="false">איראן</answer>
+    <answer correct="false">יוון</answer>
+    <answer correct="true">צרפת</answer>
+    <explanation lang="he">בצרפת המדינה ניטרלית לגמרי כלפי הדתות; בבריטניה, לעומת זאת, יש כנסייה ממוסדת.</explanation>
+  </question>
+  <question id="bagrut_civics_140" level="4">
+    <prompt lang="he">מה מאפיין את המודל "מדינת כל אזרחיה"?</prompt>
+    <answer correct="false">המדינה שייכת ללאום אחד</answer>
+    <answer correct="true">המדינה אינה מזוהה עם לאום מסוים</answer>
+    <answer correct="false">שני לאומים חולקים ביניהם את השלטון</answer>
+    <answer correct="false">הדת קובעת את החוקים</answer>
+    <explanation lang="he">במודל זה הזהות המשותפת היא האזרחות בלבד, והמדינה ניטרלית כלפי הקבוצות הלאומיות שבה.</explanation>
+  </question>
+  <question id="bagrut_civics_141" level="4">
+    <prompt lang="he">מה מאפיין לאומיות אזרחית-פוליטית?</prompt>
+    <answer correct="false">לאום המבוסס על מוצא ותרבות</answer>
+    <answer correct="false">לאום המבוסס על דת בלבד</answer>
+    <answer correct="true">לאום המבוסס על אזרחות משותפת</answer>
+    <answer correct="false">לאום המבוסס על מעמד כלכלי</answer>
+    <explanation lang="he">בלאומיות אזרחית כל אזרחי המדינה הם חלק מהלאום; בלאומיות אתנית-תרבותית ההשתייכות נקבעת לפי מוצא ותרבות.</explanation>
+  </question>
+  <question id="bagrut_civics_142" level="4">
+    <prompt lang="he">באילו חוקי יסוד הופיע לראשונה הביטוי "מדינה יהודית ודמוקרטית"?</prompt>
+    <answer correct="true">כבוד האדם וחירותו; חופש העיסוק</answer>
+    <answer correct="false">הכנסת; הממשלה</answer>
+    <answer correct="false">השפיטה; מבקר המדינה</answer>
+    <answer correct="false">ירושלים בירת ישראל; הצבא</answer>
+    <explanation lang="he">חוקי היסוד מ-1992 נועדו לעגן את ערכיה של ישראל "כמדינה יהודית ודמוקרטית".</explanation>
+  </question>
+  <question id="bagrut_civics_143" level="4">
+    <prompt lang="he">איזה תנאי הוא חלק מפסקת ההגבלה?</prompt>
+    <answer correct="false">הפגיעה אושרה במשאל עם</answer>
+    <answer correct="false">הפגיעה נעשתה בהסכמת הנפגע</answer>
+    <answer correct="false">הפגיעה אושרה בידי הנשיא</answer>
+    <answer correct="true">הפגיעה נעשית לתכלית ראויה</answer>
+    <explanation lang="he">פסקת ההגבלה מתירה פגיעה בזכות רק בחוק ההולם את ערכי המדינה, לתכלית ראויה ובמידה שאינה עולה על הנדרש.</explanation>
+  </question>
+  <question id="bagrut_civics_144" level="4">
+    <prompt lang="he">איך זכו זכויות כמו שוויון וחופש ביטוי, שאינן מפורשות בחוקי היסוד, להגנה?</prompt>
+    <answer correct="false">בחוק-יסוד: הכנסת</answer>
+    <answer correct="true">בפסיקה, כחלק מהזכות לכבוד</answer>
+    <answer correct="false">בתקנות שהממשלה התקינה</answer>
+    <answer correct="false">במשאל עם מיוחד</answer>
+    <explanation lang="he">בית המשפט העליון פירש את הזכות לכבוד כך שהיא כוללת היבטים של שוויון ושל חופש ביטוי.</explanation>
+  </question>
+  <question id="bagrut_civics_145" level="4">
+    <prompt lang="he">מה הייתה הכנסת הראשונה במקורה?</prompt>
+    <answer correct="false">מועצת העם של 1948</answer>
+    <answer correct="false">ועדה מטעם האו"ם</answer>
+    <answer correct="true">האספה המכוננת שנבחרה ב-1949</answer>
+    <answer correct="false">הוועד הלאומי של היישוב</answer>
+    <explanation lang="he">האספה המכוננת נבחרה בינואר 1949 כדי לכונן חוקה, ובחוק המעבר הפכה לכנסת הראשונה.</explanation>
+  </question>
+  <question id="bagrut_civics_146" level="4">
+    <prompt lang="he">עד איזה מועד קבעה מגילת העצמאות שתתקבל חוקה?</prompt>
+    <answer correct="true">1 באוקטובר 1948</answer>
+    <answer correct="false">1 בינואר 1949</answer>
+    <answer correct="false">15 במאי 1948</answer>
+    <answer correct="false">29 בנובמבר 1948</answer>
+    <explanation lang="he">המגילה קבעה שאספה מכוננת נבחרת תקבע חוקה עד 1 באוקטובר 1948, אך הדבר לא נעשה עד היום.</explanation>
+  </question>
+  <question id="bagrut_civics_147" level="4">
+    <prompt lang="he">כמה אנשים חתמו על מגילת העצמאות?</prompt>
+    <answer correct="false">12</answer>
+    <answer correct="true">37</answer>
+    <answer correct="false">61</answer>
+    <answer correct="false">120</answer>
+    <explanation lang="he">על המגילה חתמו 37 חברי מועצת העם; 25 חתמו ביום ההכרזה והשאר מאוחר יותר, רובם מירושלים הנצורה.</explanation>
+  </question>
+  <question id="bagrut_civics_148" level="4">
+    <prompt lang="he">מי ממנה את הרמטכ"ל?</prompt>
+    <answer correct="false">נשיא המדינה</answer>
+    <answer correct="false">הכנסת, ברוב של 61</answer>
+    <answer correct="true">הממשלה, בהמלצת שר הביטחון</answer>
+    <answer correct="false">ראש הממשלה לבדו</answer>
+    <explanation lang="he">חוק-יסוד: הצבא קובע שהרמטכ"ל מתמנה בידי הממשלה, לפי המלצת שר הביטחון.</explanation>
+  </question>
+  <question id="bagrut_civics_149" level="4">
+    <prompt lang="he">באיזו שנה נחקק חוק-יסוד: ירושלים בירת ישראל?</prompt>
+    <answer correct="false">1949</answer>
+    <answer correct="false">1967</answer>
+    <answer correct="false">1995</answer>
+    <answer correct="true">1980</answer>
+    <explanation lang="he">החוק קובע ש"ירושלים השלמה והמאוחדת היא בירת ישראל" ומקום מושבם של הנשיא, הכנסת, הממשלה והעליון.</explanation>
+  </question>
+  <question id="bagrut_civics_150" level="4">
+    <prompt lang="he">מי מוגדר בחוק "ראש האופוזיציה"?</prompt>
+    <answer correct="true">ראש הסיעה הגדולה באופוזיציה</answer>
+    <answer correct="false">חבר הכנסת הוותיק ביותר</answer>
+    <answer correct="false">יושב ראש ועדת הכנסת</answer>
+    <answer correct="false">מי שהפסיד בבחירות לראשות הממשלה</answer>
+    <explanation lang="he">חוק הכנסת מעניק לראש הסיעה הגדולה באופוזיציה מעמד רשמי, וראש הממשלה מעדכן אותו בענייני המדינה.</explanation>
+  </question>
+  <question id="bagrut_civics_151" level="4">
+    <prompt lang="he">לפי מה נקבע בעיקר המימון הציבורי למפלגות בכנסת?</prompt>
+    <answer correct="true">מספר המושבים של הסיעה</answer>
+    <answer correct="false">מספר החברים הרשומים במפלגה</answer>
+    <answer correct="false">מספר הסניפים של המפלגה</answer>
+    <answer correct="false">מספר השנים שהמפלגה קיימת</answer>
+    <explanation lang="he">חוק מימון מפלגות מעניק לכל סיעה מימון לפי מספר המושבים שלה, כדי לצמצם את התלות בתורמים.</explanation>
+  </question>
+  <question id="bagrut_civics_152" level="4">
+    <prompt lang="he">איזה גוף רשאי לאסור פרסום ידיעות שעלולות לפגוע בביטחון המדינה?</prompt>
+    <answer correct="false">מבקר המדינה</answer>
+    <answer correct="true">הצנזור הצבאי</answer>
+    <answer correct="false">ועדת הבחירות המרכזית</answer>
+    <answer correct="false">נציב תלונות הציבור</answer>
+    <explanation lang="he">הצנזורה הצבאית בודקת פרסומים בנושאי ביטחון, וזו הגבלה מוכרת על חופש העיתונות.</explanation>
+  </question>
+  <question id="bagrut_civics_153" level="4">
+    <prompt lang="he">מאיזה גיל אפשר להצביע בבחירות לרשויות המקומיות?</prompt>
+    <answer correct="false">16</answer>
+    <answer correct="true">17</answer>
+    <answer correct="false">18</answer>
+    <answer correct="false">21</answer>
+    <explanation lang="he">בבחירות המקומיות מצביעים תושבים רשומים שמלאו להם 17, כולל תושבי קבע שאינם אזרחים.</explanation>
+  </question>
+  <question id="bagrut_civics_154" level="4">
+    <prompt lang="he">כל כמה שנים נערכות הבחירות לרשויות המקומיות?</prompt>
+    <answer correct="false">כל 3 שנים</answer>
+    <answer correct="false">כל 4 שנים</answer>
+    <answer correct="true">כל 5 שנים</answer>
+    <answer correct="false">כל 6 שנים</answer>
+    <explanation lang="he">הבחירות לרשויות המקומיות נערכות אחת לחמש שנים, ובהן בוחרים גם בראש הרשות וגם במועצה.</explanation>
+  </question>
+  <question id="bagrut_civics_155" level="4">
+    <prompt lang="he">לפי חוק-יסוד: הממשלה, מי מכריז על מצב חירום במדינה?</prompt>
+    <answer correct="false">נשיא המדינה</answer>
+    <answer correct="false">הרמטכ"ל</answer>
+    <answer correct="false">בית המשפט העליון</answer>
+    <answer correct="true">הכנסת</answer>
+    <explanation lang="he">הכנסת רשאית להכריז על מצב חירום לתקופה שתקבע, עד שנה, ואפשר לחדש את ההכרזה.</explanation>
+  </question>
+  <question id="bagrut_civics_156" level="4">
+    <prompt lang="he">מהי תקופת הכהונה של מבקר המדינה?</prompt>
+    <answer correct="false">ארבע שנים</answer>
+    <answer correct="false">חמש שנים, עד שתי כהונות</answer>
+    <answer correct="true">שבע שנים, כהונה אחת</answer>
+    <answer correct="false">עשר שנים, כהונה אחת</answer>
+    <explanation lang="he">מבקר המדינה מכהן שבע שנים ואינו נבחר לכהונה נוספת, וכך אינו תלוי בפוליטיקאים לבחירה מחדש.</explanation>
+  </question>
+  <question id="bagrut_civics_157" level="4">
+    <prompt lang="he">באיזו ועדה של הכנסת נדונים דוחות מבקר המדינה?</prompt>
+    <answer correct="true">הוועדה לביקורת המדינה</answer>
+    <answer correct="false">ועדת הכספים</answer>
+    <answer correct="false">ועדת הכנסת</answer>
+    <answer correct="false">ועדת החוקה, חוק ומשפט</answer>
+    <explanation lang="he">הוועדה לביקורת המדינה דנה בדוחות המבקר ועוקבת אחר תיקון הליקויים שנמצאו.</explanation>
+  </question>
+  <question id="bagrut_civics_158" level="4">
+    <prompt lang="he">לפי חוק-יסוד: הכנסת, הבחירות כלליות, ארציות, ישירות, שוות, חשאיות ו...?</prompt>
+    <answer correct="false">אזוריות</answer>
+    <answer correct="true">יחסיות</answer>
+    <answer correct="false">רובניות</answer>
+    <answer correct="false">עקיפות</answer>
+    <explanation lang="he">סעיף 4 משוריין: שינוי שיטת הבחירות הזו מחייב רוב של חברי הכנסת, כלומר 61 לפחות.</explanation>
+  </question>
+  <question id="bagrut_civics_159" level="4">
+    <prompt lang="he">לפי חוק-יסוד הלאום, למי ייחודי מימוש הזכות להגדרה עצמית לאומית בישראל?</prompt>
+    <answer correct="false">לכל אזרחי המדינה</answer>
+    <answer correct="false">לכל תושבי הארץ</answer>
+    <answer correct="false">לעולים חדשים בלבד</answer>
+    <answer correct="true">לעם היהודי</answer>
+    <explanation lang="he">החוק (2018) קובע ש"מימוש הזכות להגדרה עצמית לאומית במדינת ישראל ייחודי לעם היהודי".</explanation>
+  </question>
+  <question id="bagrut_civics_160" level="4">
+    <prompt lang="he">לאיזה שיעור הועלה אחוז החסימה בבחירות לכנסת ב-2014?</prompt>
+    <answer correct="false">1%</answer>
+    <answer correct="false">2%</answer>
+    <answer correct="true">3.25%</answer>
+    <answer correct="false">5%</answer>
+    <explanation lang="he">ב-2014 הועלה אחוז החסימה מ-2% ל-3.25%, והוא חל בבחירות לכנסת מאז 2015.</explanation>
+  </question>
+  <question id="bagrut_civics_161" level="5">
+    <prompt lang="he">באיזו שיטה מחולקים בישראל המושבים העודפים בין הרשימות?</prompt>
+    <answer correct="false">שיטת הייר-נימאייר</answer>
+    <answer correct="true">שיטת בדר-עופר</answer>
+    <answer correct="false">שיטת סנט-לגה</answer>
+    <answer correct="false">שיטת "המנצח לוקח הכול"</answer>
+    <explanation lang="he">שיטת בדר-עופר, גרסה של שיטת ד'הונדט, מחלקת את המושבים העודפים ומעניקה יתרון קל לרשימות הגדולות.</explanation>
+  </question>
+  <question id="bagrut_civics_162" level="5">
+    <prompt lang="he">מה קורה אם חוק התקציב לא התקבל בתוך שלושה חודשים מתחילת שנת הכספים?</prompt>
+    <answer correct="true">רואים את הכנסת כאילו החליטה להתפזר</answer>
+    <answer correct="false">הנשיא ממנה ממשלה חדשה</answer>
+    <answer correct="false">התקציב הקודם הופך לקבוע</answer>
+    <answer correct="false">בית המשפט קובע את התקציב</answer>
+    <explanation lang="he">חוק-יסוד: הכנסת קובע שאם חוק התקציב לא התקבל במועד, רואים את הכנסת כאילו התפזרה, ונערכות בחירות.</explanation>
+  </question>
+  <question id="bagrut_civics_163" level="5">
+    <prompt lang="he">כמה ימים עומדים לרשות חבר כנסת שהוטל עליו להרכיב ממשלה, לפני הארכה?</prompt>
+    <answer correct="false">7</answer>
+    <answer correct="false">14</answer>
+    <answer correct="true">28</answer>
+    <answer correct="false">90</answer>
+    <explanation lang="he">המוטל מקבל 28 ימים, והנשיא רשאי להאריך את התקופה ב-14 ימים נוספים לכל היותר.</explanation>
+  </question>
+  <question id="bagrut_civics_164" level="5">
+    <prompt lang="he">מה נקבע בבג"ץ פונק-שלזינגר (1963)?</prompt>
+    <answer correct="false">נישואין אזרחיים ייערכו בישראל</answer>
+    <answer correct="false">נישואין בין בני דתות שונות ייאסרו</answer>
+    <answer correct="false">בתי הדין הרבניים יבוטלו</answer>
+    <answer correct="true">פקיד הרישום ירשום זוג שנישא בחו"ל</answer>
+    <explanation lang="he">בג"ץ קבע שפקיד מרשם האוכלוסין אינו בודק את תוקף הנישואין, ועליו לרשום זוג שהציג תעודת נישואין מחו"ל.</explanation>
+  </question>
+  <question id="bagrut_civics_165" level="5">
+    <prompt lang="he">מה נקבע בפרשת האח דניאל (רופאייזן, 1962)?</prompt>
+    <answer correct="false">כל נוצרי זכאי לעלות לישראל לפי חוק השבות</answer>
+    <answer correct="true">יהודי שהמיר את דתו אינו עולה לפי החוק</answer>
+    <answer correct="false">האח דניאל קיבל אזרחות מכוח השבות</answer>
+    <answer correct="false">מומר נחשב יהודי לכל דבר</answer>
+    <explanation lang="he">בג"ץ קבע שלפי ההבנה המקובלת, יהודי שהמיר את דתו אינו "יהודי" לעניין חוק השבות.</explanation>
+  </question>
+  <question id="bagrut_civics_166" level="5">
+    <prompt lang="he">מה היה ייחודו של בג"ץ ברגמן (1969)?</prompt>
+    <answer correct="true">לראשונה נפסל חוק של הכנסת</answer>
+    <answer correct="false">לראשונה נפסלה רשימה לכנסת</answer>
+    <answer correct="false">לראשונה הוכרה זכות השביתה</answer>
+    <answer correct="false">לראשונה הוקמה ועדת חקירה</answer>
+    <explanation lang="he">בג"ץ פסל חוק מימון בחירות שפגע בשוויון בבחירות, המוגן בסעיף 4 המשוריין בחוק-יסוד: הכנסת.</explanation>
+  </question>
+  <question id="bagrut_civics_167" level="5">
+    <prompt lang="he">איזה מבחן קבע בג"ץ קול העם (1953) להגבלת חופש הביטוי?</prompt>
+    <answer correct="false">מבחן האפשרות הרחוקה</answer>
+    <answer correct="false">מבחן הרוב המיוחס</answer>
+    <answer correct="true">מבחן הוודאות הקרובה</answer>
+    <answer correct="false">מבחן השכל הישר</answer>
+    <explanation lang="he">השופט אגרנט קבע שמותר להגביל ביטוי רק כשיש ודאות קרובה לפגיעה ממשית בשלום הציבור.</explanation>
+  </question>
+  <question id="bagrut_civics_168" level="5">
+    <prompt lang="he">מה נקבע במשפט כפר קאסם לגבי פקודה בלתי חוקית בעליל?</prompt>
+    <answer correct="false">יש לבצע אותה ולהתלונן אחר כך</answer>
+    <answer correct="false">מותר לבצע אותה בשעת מלחמה</answer>
+    <answer correct="false">רק קצינים רשאים לסרב לה</answer>
+    <answer correct="true">חובה לסרב לה: "דגל שחור" מתנוסס מעליה</answer>
+    <explanation lang="he">השופט בנימין הלוי קבע שחייל חייב לסרב לפקודה שאי-חוקיותה בולטת לעין, וציות לה אינו פוטר מאחריות.</explanation>
+  </question>
+  <question id="bagrut_civics_169" level="5">
+    <prompt lang="he">מה נקבע בבג"ץ אליס מילר (1995)?</prompt>
+    <answer correct="false">נשים פטורות משירות צבאי</answer>
+    <answer correct="true">אסור לפסול נשים מקורס טיס בשל מינן</answer>
+    <answer correct="false">נשים זכאיות לשכר שווה לשכר הגברים בצבא</answer>
+    <answer correct="false">נשים רשאיות לכהן כשופטות</answer>
+    <explanation lang="he">בג"ץ קבע שסירוב לאפשר לאליס מילר להיבחן לקורס טיס בגלל היותה אישה הוא הפליה פסולה.</explanation>
+  </question>
+  <question id="bagrut_civics_170" level="5">
+    <prompt lang="he">מה נקבע בבג"ץ קעדאן (2000)?</prompt>
+    <answer correct="false">ערבים פטורים מתשלום ארנונה</answer>
+    <answer correct="false">יוקמו יישובים נפרדים לכל עדה ולכל דת</answer>
+    <answer correct="true">אין להפלות ערבים בהקצאת קרקע ליישוב</answer>
+    <answer correct="false">מינהל מקרקעי ישראל יבוטל</answer>
+    <explanation lang="he">בג"ץ קבע שהמדינה אינה רשאית להקצות קרקע ליישוב קציר באופן שמונע ממשפחה ערבית לגור בו בגלל לאומיותה.</explanation>
+  </question>
+  <question id="bagrut_civics_171" level="5">
+    <prompt lang="he">מדוע נפסלה "הרשימה הסוציאליסטית" בפרשת ירדור (1965)?</prompt>
+    <answer correct="false">כי לא עברה את אחוז החסימה</answer>
+    <answer correct="false">כי לא הגישה חתימות</answer>
+    <answer correct="false">כי לא היו בה מספיק מועמדים</answer>
+    <answer correct="true">כי שללה את עצם קיום המדינה</answer>
+    <explanation lang="he">בג"ץ אישר את הפסילה אף שלא היה חוק מפורש, כי הרשימה שללה את קיום המדינה: ביטוי לדמוקרטיה מתגוננת.</explanation>
+  </question>
+  <question id="bagrut_civics_172" level="5">
+    <prompt lang="he">איזה מהבאים הוא אחד משלושת מבחני המשנה של המידתיות?</prompt>
+    <answer correct="false">מבחן הוודאות הקרובה</answer>
+    <answer correct="true">מבחן האמצעי שפגיעתו פחותה</answer>
+    <answer correct="false">מבחן הרוב המיוחס</answer>
+    <answer correct="false">מבחן התועלת הכלכלית</answer>
+    <explanation lang="he">המידתיות נבחנת בשלושה מבחנים: קשר רציונלי, האמצעי שפגיעתו פחותה, ומידתיות במובן הצר.</explanation>
+  </question>
+  <question id="bagrut_civics_173" level="5">
+    <prompt lang="he">מה מאפשרת "פסקת ההתגברות" בחוק-יסוד: חופש העיסוק?</prompt>
+    <answer correct="true">תוקף לחוק פוגע שהתקבל ברוב 61, לזמן מוגבל</answer>
+    <answer correct="false">ביטול חוק בידי נשיא המדינה</answer>
+    <answer correct="false">חקיקה בידי בית המשפט העליון</answer>
+    <answer correct="false">הארכה של כהונת הכנסת</answer>
+    <explanation lang="he">חוק הפוגע בחופש העיסוק תקף אם התקבל ברוב חברי הכנסת, נאמר בו במפורש, ולתקופה של עד ארבע שנים.</explanation>
+  </question>
+  <question id="bagrut_civics_174" level="5">
+    <prompt lang="he">איזה רוב נדרש כדי לשנות את חוק-יסוד: חופש העיסוק?</prompt>
+    <answer correct="false">רוב רגיל של המצביעים</answer>
+    <answer correct="false">רוב של 80 חברי כנסת</answer>
+    <answer correct="true">רוב חברי הכנסת (61)</answer>
+    <answer correct="false">שני שלישים מהמצביעים</answer>
+    <explanation lang="he">החוק משוריין: אפשר לשנותו רק בחוק יסוד שהתקבל ברוב חברי הכנסת.</explanation>
+  </question>
+  <question id="bagrut_civics_175" level="5">
+    <prompt lang="he">מה קובע סעיף "יציבות החוק" בחוק-יסוד: כבוד האדם וחירותו?</prompt>
+    <answer correct="false">אפשר לשנותו רק במשאל עם</answer>
+    <answer correct="false">אפשר לשנותו רק ברוב של 80</answer>
+    <answer correct="false">תוקפו פג אחרי ארבע שנים</answer>
+    <answer correct="true">אין לשנותו בתקנות שעת חירום</answer>
+    <explanation lang="he">החוק אינו משוריין ברוב מיוחס, אך אי-אפשר לשנותו, להשעותו או להתנותו בתקנות שעת חירום.</explanation>
+  </question>
+  <question id="bagrut_civics_176" level="5">
+    <prompt lang="he">מהי "הסמכות השיורית" של הממשלה לפי סעיף 32 לחוק-יסוד: הממשלה?</prompt>
+    <answer correct="false">לבטל חוקים של הכנסת</answer>
+    <answer correct="false">לפזר את הכנסת בכל עת</answer>
+    <answer correct="false">למנות שופטים בלי ועדה</answer>
+    <answer correct="true">לפעול בכל עניין שלא נמסר לרשות אחרת</answer>
+    <explanation lang="he">הממשלה מוסמכת לעשות כל פעולה שעשייתה אינה מוטלת בדין על רשות אחרת, בכפוף לחוק.</explanation>
+  </question>
+  <question id="bagrut_civics_177" level="5">
+    <prompt lang="he">כמה זמן תקפות תקנות שעת חירום אם לא הוארכו בחוק?</prompt>
+    <answer correct="false">שבוע</answer>
+    <answer correct="false">חודש</answer>
+    <answer correct="true">שלושה חודשים</answer>
+    <answer correct="false">שנה</answer>
+    <explanation lang="he">תקנות שעת חירום פוקעות שלושה חודשים מיום התקנתן, אלא אם הוארך תוקפן בחוק.</explanation>
+  </question>
+  <question id="bagrut_civics_178" level="5">
+    <prompt lang="he">לפי חוק-יסוד: הממשלה, מי מחליט לפתוח במלחמה?</prompt>
+    <answer correct="true">הממשלה</answer>
+    <answer correct="false">הכנסת</answer>
+    <answer correct="false">נשיא המדינה</answer>
+    <answer correct="false">הרמטכ"ל</answer>
+    <explanation lang="he">המדינה פותחת במלחמה רק לפי החלטת הממשלה, וראש הממשלה מודיע על כך בהקדם לוועדת החוץ והביטחון.</explanation>
+  </question>
+  <question id="bagrut_civics_179" level="5">
+    <prompt lang="he">מה השתנה ב-2005 בחסינות חברי הכנסת מפני העמדה לדין?</prompt>
+    <answer correct="false">החסינות בוטלה לגמרי</answer>
+    <answer correct="true">החסינות אינה אוטומטית ויש לבקש אותה</answer>
+    <answer correct="false">החסינות הורחבה גם לבני המשפחה של חברי הכנסת</answer>
+    <answer correct="false">החסינות ניתנת רק לשרים</answer>
+    <explanation lang="he">מאז התיקון, חבר כנסת שהוגש נגדו כתב אישום יכול לבקש חסינות, והכנסת מחליטה אם להעניק אותה.</explanation>
+  </question>
+  <question id="bagrut_civics_180" level="5">
+    <prompt lang="he">איזה הוגה טבע את המושג "הרצון הכללי" בספרו "האמנה החברתית"?</prompt>
+    <answer correct="false">ג'ון לוק</answer>
+    <answer correct="false">תומס הובס</answer>
+    <answer correct="false">ג'ון סטיוארט מיל</answer>
+    <answer correct="true">ז'אן-ז'אק רוסו</answer>
+    <explanation lang="he">רוסו טען שהריבונות שייכת לעם ומתבטאת ב"רצון הכללי", המכוון לטובת הכלל.</explanation>
+  </question>
+  <question id="bagrut_civics_181" level="5">
+    <prompt lang="he">מתי מפעיל בית המשפט "איזון אופקי"?</prompt>
+    <answer correct="true">כשמתנגשות שתי זכויות בעלות משקל דומה</answer>
+    <answer correct="false">כשזכות מתנגשת באינטרס ציבורי, כמו ביטחון</answer>
+    <answer correct="false">כשחוק רגיל מתנגש בחוק יסוד</answer>
+    <answer correct="false">כששתי רשויות חלוקות על סמכות</answer>
+    <explanation lang="he">באיזון אופקי כל זכות מוותרת מעט כדי ששתיהן יתקיימו; באיזון אנכי ערך אחד גובר בתנאים מסוימים.</explanation>
+  </question>
+  <question id="bagrut_civics_182" level="5">
+    <prompt lang="he">מדוע שסעים חופפים מסוכנים יותר ללכידות החברתית?</prompt>
+    <answer correct="false">כי הם מצמצמים פערים</answer>
+    <answer correct="false">כי הם קיימים רק בזמן בחירות</answer>
+    <answer correct="true">כי אותן קבוצות נבדלות בכמה תחומים יחד</answer>
+    <answer correct="false">כי הם מחזקים מכנה משותף</answer>
+    <explanation lang="he">כששסעים חופפים, למשל לאומי וכלכלי, הפערים מצטברים ומעמיקים קיטוב; שסעים חוצים ממתנים אותו.</explanation>
+  </question>
+  <question id="bagrut_civics_183" level="5">
+    <prompt lang="he">לפי חוק-יסוד: משאל עם, מתי אין צורך במשאל עם לוויתור על שטח ריבוני?</prompt>
+    <answer correct="false">כשהממשלה מאשרת פה אחד</answer>
+    <answer correct="true">כש-80 חברי כנסת מאשרים את ההסכם</answer>
+    <answer correct="false">כשנשיא המדינה חותם</answer>
+    <answer correct="false">כשהשטח קטן מקילומטר רבוע אחד בלבד</answer>
+    <explanation lang="he">חוק היסוד (2014) מחייב משאל עם לוויתור על שטח שחל עליו המשפט הישראלי, אלא אם אישרו זאת 80 חברי כנסת.</explanation>
+  </question>
+  <question id="bagrut_civics_184" level="5">
+    <prompt lang="he">מה קובע חוק-יסוד: מקרקעי ישראל (1960)?</prompt>
+    <answer correct="true">אין להעביר את הבעלות בהם, במכר או אחרת</answer>
+    <answer correct="false">כל הקרקעות יימכרו במכרז פתוח</answer>
+    <answer correct="false">הקרקעות יחולקו בין הרשויות</answer>
+    <answer correct="false">כל אדמה פרטית תולאם</answer>
+    <explanation lang="he">מקרקעי ישראל, של המדינה, רשות הפיתוח וקק"ל, אינם נמכרים, אלא במקרים שחוק מתיר.</explanation>
+  </question>
+  <question id="bagrut_civics_185" level="5">
+    <prompt lang="he">מה קובע חוק-יסוד: משק המדינה לגבי מסים?</prompt>
+    <answer correct="false">כל שר רשאי להטיל מס</answer>
+    <answer correct="false">מסים נקבעים בצו של הנשיא</answer>
+    <answer correct="false">מסים טעונים אישור במשאל עם</answer>
+    <answer correct="true">מסים יוטלו רק בחוק או על פיו</answer>
+    <explanation lang="he">מסים, מלוות חובה ואגרות יוטלו רק בחוק או על פיו, וזה ביטוי לשלטון החוק.</explanation>
+  </question>
+  <question id="bagrut_civics_186" level="5">
+    <prompt lang="he">לפי חוק המפלגות (1992), היכן נרשמת מפלגה?</prompt>
+    <answer correct="false">בוועדת הכנסת</answer>
+    <answer correct="true">אצל רשם המפלגות</answer>
+    <answer correct="false">במשרד הפנים</answer>
+    <answer correct="false">אצל מבקר המדינה</answer>
+    <explanation lang="he">רשם המפלגות רשאי לסרב לרשום מפלגה, למשל אם היא שוללת את קיום ישראל כמדינה יהודית ודמוקרטית.</explanation>
+  </question>
+  <question id="bagrut_civics_187" level="5">
+    <prompt lang="he">מי ממנה את חברי ועדת חקירה ממלכתית?</prompt>
+    <answer correct="false">ראש הממשלה</answer>
+    <answer correct="false">יושב ראש הכנסת</answer>
+    <answer correct="true">נשיא בית המשפט העליון</answer>
+    <answer correct="false">מבקר המדינה</answer>
+    <explanation lang="he">הממשלה מחליטה להקים ועדת חקירה ממלכתית, ונשיא בית המשפט העליון ממנה את חבריה ואת יושב הראש.</explanation>
+  </question>
+  <question id="bagrut_civics_188" level="5">
+    <prompt lang="he">איזה פסק דין משנת 1988, בעניין דחיית שירות של תלמידי ישיבות, הרחיב את זכות העמידה?</prompt>
+    <answer correct="true">בג"ץ רסלר</answer>
+    <answer correct="false">בג"ץ ברגמן</answer>
+    <answer correct="false">בג"ץ קול העם</answer>
+    <answer correct="false">בג"ץ קעדאן</answer>
+    <explanation lang="he">בבג"ץ רסלר נקבע שגם עותר ציבורי רשאי לעתור, ושכמעט כל נושא שפיט מבחינה משפטית.</explanation>
+  </question>
+  <question id="bagrut_civics_189" level="5">
+    <prompt lang="he">באיזה רוב מתקבל חוק להתפזרות הכנסת לפני תום כהונתה?</prompt>
+    <answer correct="false">רוב רגיל של המצביעים</answer>
+    <answer correct="true">רוב חברי הכנסת (61)</answer>
+    <answer correct="false">רוב של 80 חברי כנסת</answer>
+    <answer correct="false">פה אחד</answer>
+    <explanation lang="he">הכנסת רשאית להחליט על התפזרותה רק בחוק שהתקבל ברוב חבריה, ובחוק נקבע גם מועד הבחירות.</explanation>
+  </question>
+  <question id="bagrut_civics_190" level="5">
+    <prompt lang="he">איזה רוב נדרש כדי להאריך את כהונת הכנסת מעבר לארבע שנים?</prompt>
+    <answer correct="false">61</answer>
+    <answer correct="false">70</answer>
+    <answer correct="true">80</answer>
+    <answer correct="false">90</answer>
+    <explanation lang="he">הארכת כהונת הכנסת אפשרית רק בנסיבות מיוחדות, בחוק שהתקבל ברוב של 80 חברי כנסת.</explanation>
+  </question>
+  <question id="bagrut_civics_191" level="5">
+    <prompt lang="he">מה קורה לממשלה כשראש הממשלה מתפטר?</prompt>
+    <answer correct="false">הממשלה ממשיכה בלי שינוי</answer>
+    <answer correct="false">השר הבכיר בממשלה הופך לראש ממשלה קבוע</answer>
+    <answer correct="false">הכנסת מתפזרת מיד</answer>
+    <answer correct="true">רואים את הממשלה כולה כאילו התפטרה</answer>
+    <explanation lang="he">התפטרות ראש הממשלה נחשבת להתפטרות הממשלה כולה, והיא ממשיכה לכהן כממשלת מעבר עד שתקום חדשה.</explanation>
+  </question>
+  <question id="bagrut_civics_192" level="5">
+    <prompt lang="he">מה ביטל חוק חינוך ממלכתי (1953)?</prompt>
+    <answer correct="false">את חובת הלימוד</answer>
+    <answer correct="true">את שיטת הזרמים בחינוך</answer>
+    <answer correct="false">את בתי הספר בערבית</answer>
+    <answer correct="false">את לימודי האנגלית</answer>
+    <explanation lang="he">החוק ביטל את הזרמים המפלגתיים וקבע חינוך ממלכתי וממלכתי-דתי, לצד חינוך מוכר שאינו רשמי.</explanation>
+  </question>
+  <question id="bagrut_civics_193" level="5">
+    <prompt lang="he">לפי "עקרון הנזק" של ג'ון סטיוארט מיל, מתי מותר להגביל את חירות הפרט?</prompt>
+    <answer correct="true">כדי למנוע נזק לאחרים</answer>
+    <answer correct="false">כדי לשפר את מוסר הפרט</answer>
+    <answer correct="false">כדי לחזק את הדת</answer>
+    <answer correct="false">כדי להגדיל את הכנסות המדינה</answer>
+    <explanation lang="he">בספרו "על החירות" טען מיל שמותר להגביל חירות רק כדי למנוע נזק לאחרים, ולא לטובת האדם עצמו.</explanation>
+  </question>
+  <question id="bagrut_civics_194" level="5">
+    <prompt lang="he">מהי "חירות שלילית" לפי ישעיהו ברלין?</prompt>
+    <answer correct="false">היכולת לממש את עצמך בעזרת המדינה</answer>
+    <answer correct="false">חובת הציות לחוק</answer>
+    <answer correct="true">חופש מהתערבות ומכפייה של אחרים</answer>
+    <answer correct="false">הזכות לבטל חוקים</answer>
+    <explanation lang="he">חירות שלילית היא היעדר כפייה והתערבות; חירות חיובית היא היכולת לשלוט בחייך ולממש את עצמך.</explanation>
+  </question>
+  <question id="bagrut_civics_195" level="5">
+    <prompt lang="he">הסדר הסטטוס קוו בענייני דת הוא דוגמה לאיזה עיקרון?</prompt>
+    <answer correct="false">הכרעת רוב פשוטה</answer>
+    <answer correct="false">שלטון יחיד</answer>
+    <answer correct="false">הפרדת דת ומדינה</answer>
+    <answer correct="true">הסכמיות ופשרה בין קבוצות</answer>
+    <explanation lang="he">עקרון ההסכמיות מבקש הסדרים מוסכמים בנושאים שנויים במחלוקת; הסטטוס קוו הוא דוגמה מוכרת לכך.</explanation>
+  </question>
+  <question id="bagrut_civics_196" level="5">
+    <prompt lang="he">איזה תנאי נדרש להתאזרחות לפי חוק האזרחות?</prompt>
+    <answer correct="false">שירות צבאי מלא</answer>
+    <answer correct="true">ידיעה כלשהי של השפה העברית</answer>
+    <answer correct="false">בעלות על נכס בישראל</answer>
+    <answer correct="false">תואר אקדמי מוכר</answer>
+    <explanation lang="he">להתאזרחות נדרשים, בין השאר, ישיבה בישראל שלוש שנים מתוך חמש וידיעה כלשהי של עברית.</explanation>
+  </question>
+  <question id="bagrut_civics_197" level="5">
+    <prompt lang="he">לאיזו עדה הוקמו בחוק משנת 1962 בתי דין דתיים משלה?</prompt>
+    <answer correct="true">העדה הדרוזית</answer>
+    <answer correct="false">הקהילה הבהאית</answer>
+    <answer correct="false">העדה השומרונית</answer>
+    <answer correct="false">הקהילה הקראית</answer>
+    <explanation lang="he">חוק בתי הדין הדתיים הדרוזיים (1962) הקים לדרוזים בתי דין משלהם בענייני נישואין וגירושין.</explanation>
+  </question>
+  <question id="bagrut_civics_198" level="5">
+    <prompt lang="he">מה דינה של החלטת ועדת הבחירות המרכזית לפסול מועמד יחיד?</prompt>
+    <answer correct="false">היא סופית ואין עליה שום ערעור לבית משפט</answer>
+    <answer correct="true">היא טעונה אישור של בית המשפט העליון</answer>
+    <answer correct="false">היא טעונה אישור של הכנסת</answer>
+    <answer correct="false">היא טעונה אישור של הנשיא</answer>
+    <explanation lang="he">לפי סעיף 7א, פסילת מועמד טעונה אישור של בית המשפט העליון; על פסילת רשימה אפשר לערער אליו.</explanation>
+  </question>
+  <question id="bagrut_civics_199" level="5">
+    <prompt lang="he">מהם "שיקולים זרים" במשפט המינהלי?</prompt>
+    <answer correct="false">שיקולים שמעלות מדינות זרות בפני הרשות</answer>
+    <answer correct="false">שיקולים כלכליים מכל סוג</answer>
+    <answer correct="true">שיקולים שאינם קשורים למטרת הסמכות</answer>
+    <answer correct="false">שיקולים שבית המשפט מוסיף</answer>
+    <explanation lang="he">רשות מינהלית חייבת לשקול רק שיקולים ענייניים; החלטה שנשענת על שיקול זר, כמו טובה אישית, פסולה.</explanation>
+  </question>
+  <question id="bagrut_civics_200" level="5">
+    <prompt lang="he">מה רשאי שר הפנים לעשות, בתנאים שבחוק, ברשות מקומית שאינה מתפקדת?</prompt>
+    <answer correct="false">לבטל את הבחירות לכנסת</answer>
+    <answer correct="false">למנות את ראש העירייה לשופט</answer>
+    <answer correct="false">לאחד אותה עם משרד ממשלתי</answer>
+    <answer correct="true">לפזר את המועצה ולמנות ועדה קרואה</answer>
+    <explanation lang="he">שר הפנים רשאי, בתנאים שבחוק, לפזר מועצה של רשות מקומית ולמנות במקומה ועדה קרואה עד לבחירות.</explanation>
+  </question>
+</question-bank>

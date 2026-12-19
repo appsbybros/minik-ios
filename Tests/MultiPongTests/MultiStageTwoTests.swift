@@ -2,58 +2,68 @@ import XCTest
 @testable import MinikMultiPingPong
 
 // Multi Ping Pong iOS stage 2 (2026-11-09): the court, camera and characters of Android MinikCrossPong 257e058 … fcfd6b2 (at
-// dd94c09). Pins the camera transforms (a9140c3 CrossCamera, 5375378 ReceptionCamera), the shared close-camera preference
+// dd94c09); the camera tests follow the v36 CrossCamera (e7fb968 … 91541e1, the court round of 2026-12-06). Pins the camera
+// transforms (CrossCamera, 5375378 ReceptionCamera), the shared close-camera preference
 // (`cross/close_camera`, default off), the terrace foliage pass (3b52d51) and the traced front hands (4969038, d376d64, b0cdeb3,
 // fcfd6b2). The court's numbers themselves (tilt, margin, fit, reach) are compared with the Kotlin source by
 // Scripts/audit-multi-pong.py.
 final class MultiStageTwoTests: XCTestCase {
     private let viewport = CGRect(x: 8, y: 74, width: 414, height: 678)
 
-    // ---- Android CrossCamera (a9140c3, 5375378) ----
+    // ---- Android CrossCamera (e7fb968, 2039041, 0a88c47 replaced the a9140c3 close camera; its rules: CrossFramingTests) ----
 
     /// The default whole-court view never zooms or slides, whatever the rally does.
     func testWholeCourtViewIsStationary() {
         var camera = CrossCamera()
+        let view = CrossBox(viewport)
+        camera.reset(view)
         for _ in 0..<120 {
-            camera.update(1.0 / 60, close: false, viewport: viewport, required: CGRect(x: 200, y: 400, width: 10, height: 10), holding: false)
+            camera.update(1.0 / 60, view: view, target: nil, must: CrossBox(200, 400, 210, 410), margin: 6)
         }
         XCTAssertEqual(1, camera.zoom)
         XCTAssertEqual(CGPoint(x: 123, y: 456), camera.painted(CGPoint(x: 123, y: 456)))
-        XCTAssertEqual(.zero, camera.shift)
+        XCTAssertEqual(CrossFraming.whole(view), camera.shot)
     }
 
-    /// The close view zooms at most 1.48 times about the fixed centre of the court area (no tracking pan), and touches use the
-    /// exact inverse.
-    func testCloseCameraZoomsAboutAFixedPivotWithoutPan() {
+    /// The camera eases to its target (at most followZoom), touches use the exact inverse, and one gesture keeps the transform of
+    /// its first touch while the picture moves on. `quick` (the ball assistance) skips the zoom-in hysteresis, which stops a plain
+    /// follow zoom-in within `zoomDeadband` of its target (CrossFramingTests), so the picture lands exactly on the target here.
+    func testFollowCameraEasesAndAGestureKeepsItsTransform() {
         var camera = CrossCamera()
-        let centre = CGPoint(x: viewport.midX, y: viewport.midY)
-        for _ in 0..<600 {
-            camera.update(1.0 / 60, close: true, viewport: viewport, required: CGRect(x: centre.x - 5, y: centre.y - 5, width: 10, height: 10), holding: false)
-        }
-        XCTAssertEqual(1.48, camera.zoom, accuracy: 1e-6)
-        XCTAssertEqual(centre.x, camera.painted(centre).x, accuracy: 1e-9)
-        XCTAssertEqual(centre.y, camera.painted(centre).y, accuracy: 1e-9)
+        let view = CrossBox(viewport)
+        camera.reset(view)
+        let target = CrossShot(CrossFraming.followZoom, view.centerX + 20, view.centerY - 30)
+        for _ in 0..<600 { camera.update(1.0 / 60, view: view, target: target, must: nil, margin: 0, quick: true) }
+        XCTAssertEqual(target, camera.shot)
         let p = CGPoint(x: 31, y: 642), back = camera.base(camera.painted(p))
         XCTAssertEqual(p.x, back.x, accuracy: 1e-9)
         XCTAssertEqual(p.y, back.y, accuracy: 1e-9)
-        // A required area reaching the viewport's edge leaves no room to zoom.
-        for _ in 0..<600 { camera.update(1.0 / 60, close: true, viewport: viewport, required: viewport, holding: false) }
-        XCTAssertEqual(1, camera.zoom)
+        // A finger goes down: the picture eases back to the whole table, the touch keeps the first transform.
+        let down = camera.painted(p)
+        camera.beginGesture()
+        for _ in 0..<60 { camera.update(1.0 / 60, view: view, target: nil, must: nil, margin: 0) }
+        XCTAssertLessThan(camera.zoom, CrossFraming.followZoom)
+        XCTAssertEqual(p.x, camera.touch(down).x, accuracy: 1e-9)
+        XCTAssertEqual(p.y, camera.touch(down).y, accuracy: 1e-9)
+        camera.endGesture()
+        XCTAssertEqual(camera.base(down), camera.touch(down))
     }
 
-    /// A held finger freezes the transform so a drag keeps its coordinates; a new layout resets it.
-    func testCloseCameraFreezesWhileHoldingAndResets() {
+    /// A held finger freezes the picture (it moves only as far as `must` requires); a reset returns to the whole table. The zoom
+    /// reaches its target with `quick` (no zoom-in hysteresis).
+    func testCameraHoldsStillUnderAFingerAndResets() {
         var camera = CrossCamera()
-        let small = CGRect(x: viewport.midX - 5, y: viewport.midY - 5, width: 10, height: 10)
-        camera.update(0.1, close: true, viewport: viewport, required: small, holding: false)
-        let zoom = camera.zoom
-        XCTAssertGreaterThan(zoom, 1)
-        camera.update(0.1, close: true, viewport: viewport, required: small, holding: true)
-        XCTAssertEqual(zoom, camera.zoom)
-        // Android: (1 − e^(−dt / 0.65)) of the way while zooming in.
-        XCTAssertEqual(1 + 0.48 * (1 - exp(-0.1 / 0.65)), zoom, accuracy: 1e-12)
+        let view = CrossBox(viewport)
+        camera.reset(view)
+        let target = CrossShot(1.3, view.centerX, view.centerY)
+        for _ in 0..<600 { camera.update(1.0 / 60, view: view, target: target, must: nil, margin: 0, quick: true) }
+        let held = camera.shot
+        XCTAssertEqual(1.3, held.zoom, accuracy: 1e-9)
+        for _ in 0..<30 { camera.update(1.0 / 60, view: view, target: nil, must: nil, margin: 0, holding: true) }
+        XCTAssertEqual(held, camera.shot)
         camera.reset()
         XCTAssertEqual(1, camera.zoom)
+        XCTAssertEqual(CrossFraming.whole(view), camera.shot)
     }
 
     /// Android 5375378 ReceptionCamera: the classic court's reception zoom pivots at (50 %, 62 %) of the view and never pans.

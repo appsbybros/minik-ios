@@ -1,6 +1,7 @@
 import Foundation
 
-// Port of game/TripleShotBotOpponent.kt (Android snapshot dd722e5), statement by statement.
+// Port of game/TripleShotBotOpponent.kt (Android 69f01a4; cfa656a added the Psychometric and SAT accuracies),
+// statement by statement.
 // Every decision draws from one KotlinRandom (bit-exact XorWow) in the Kotlin order; all release
 // maths stays in Float like the JVM.
 
@@ -250,6 +251,9 @@ final class TripleShotBotOpponent {
         case .PROGRAMMING: return 0.62
         case .MATRICULATION_MATH: return 0.58
         case .PARADOX: return 0.56
+        // Exam preparation: about as hard as Bagrut.
+        case .PSYCHOMETRIC: return 0.58
+        case .SAT: return 0.58
         }
     }
 

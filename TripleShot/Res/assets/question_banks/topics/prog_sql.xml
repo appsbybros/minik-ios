@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_sql_001" level="1">
+    <prompt lang="he">מה פירוש ראשי התיבות SQL?</prompt>
+    <answer correct="false">Simple Query Logic</answer>
+    <answer correct="false">Sequential Query Layer</answer>
+    <answer correct="true">Structured Query Language</answer>
+    <answer correct="false">Standard Quick Lookup</answer>
+    <explanation lang="he">SQL הוא Structured Query Language, השפה הסטנדרטית לעבודה עם מסדי נתונים רלציוניים.</explanation>
+  </question>
+  <question id="prog_sql_002" level="1">
+    <prompt lang="he">איך מאורגנים הנתונים במסד נתונים רלציוני?</prompt>
+    <answer correct="false">במסמך טקסט ארוך אחד</answer>
+    <answer correct="true">בטבלאות שבנויות משורות ועמודות</answer>
+    <answer correct="false">בעץ של תיקיות מקוננות</answer>
+    <answer correct="false">ברשימה אחת של זוגות מפתח-ערך</answer>
+    <explanation lang="he">מסד נתונים רלציוני שומר את הנתונים בטבלאות. כל שורה היא רשומה, וכל עמודה מחזיקה סוג אחד של ערך.</explanation>
+  </question>
+  <question id="prog_sql_003" level="1">
+    <prompt lang="he">בטבלת customers, מה מייצגת בדרך כלל שורה אחת?</prompt>
+    <answer correct="true">רשומה של לקוח אחד</answer>
+    <answer correct="false">סוג אחד של שדה נתונים</answer>
+    <answer correct="false">את שם הטבלה</answer>
+    <answer correct="false">רשימה של כל העמודות</answer>
+    <explanation lang="he">כל שורה היא רשומה אחת, כאן לקוח אחד, עם ערך לכל אחת מהעמודות של הטבלה.</explanation>
+  </question>
+  <question id="prog_sql_004" level="1">
+    <prompt lang="he">מה מתארת עמודה בטבלה?</prompt>
+    <answer correct="false">רשומה שלמה אחת מתוך הטבלה</answer>
+    <answer correct="true">תכונה אחת שיש לכל שורה</answer>
+    <answer correct="false">את הסדר שבו השורות נשמרות</answer>
+    <answer correct="false">עותק של הנתונים מטבלה אחרת</answer>
+    <explanation lang="he">עמודה היא תכונה אחת, כמו email או price, עם שם וטיפוס נתונים שמשותפים לכל השורות.</explanation>
+  </question>
+  <question id="prog_sql_005" level="1">
+    <prompt lang="he">איזו פקודת SQL קוראת נתונים מטבלה?</prompt>
+    <answer correct="false">READ</answer>
+    <answer correct="false">RETRIEVE</answer>
+    <answer correct="true">SELECT</answer>
+    <answer correct="false">GET</answer>
+    <explanation lang="he">SELECT שולפת שורות ועמודות מטבלה אחת או יותר ומחזירה אותן כתוצאה.</explanation>
+  </question>
+  <question id="prog_sql_006" level="1">
+    <prompt lang="he">מה מחזירה SELECT * FROM products?</prompt>
+    <answer correct="true">את כל העמודות של כל השורות</answer>
+    <answer correct="false">רק את השורה הראשונה של הטבלה</answer>
+    <answer correct="false">רק את השמות של העמודות</answer>
+    <answer correct="false">את המספר הכולל של השורות</answer>
+    <explanation lang="he">* פירושו כל העמודות. בלי WHERE מוחזרות כל השורות של products.</explanation>
+  </question>
+  <question id="prog_sql_007" level="1">
+    <prompt lang="he">איזה חלק בשאילתה משאיר רק שורות שעונות על תנאי?</prompt>
+    <answer correct="false">ORDER BY</answer>
+    <answer correct="false">GROUP BY</answer>
+    <answer correct="false">FROM</answer>
+    <answer correct="true">WHERE</answer>
+    <explanation lang="he">WHERE בודק כל שורה מול תנאי ומשאיר רק את השורות שהתנאי מתקיים בהן.</explanation>
+  </question>
+  <question id="prog_sql_008" level="1">
+    <prompt lang="he">איזה חלק בשאילתה ממיין את שורות התוצאה?</prompt>
+    <answer correct="false">SORT</answer>
+    <answer correct="false">WHERE</answer>
+    <answer correct="false">GROUP BY</answer>
+    <answer correct="true">ORDER BY</answer>
+    <explanation lang="he">ORDER BY ממיין את התוצאה לפי עמודה אחת או יותר, או לפי ביטויים.</explanation>
+  </question>
+  <question id="prog_sql_009" level="1">
+    <prompt lang="he">ORDER BY price בלי ASC או DESC: איך ימוינו השורות?</prompt>
+    <answer correct="true">בסדר עולה, המחיר הנמוך קודם</answer>
+    <answer correct="false">בסדר יורד, המחיר הגבוה קודם</answer>
+    <answer correct="false">בסדר אקראי</answer>
+    <answer correct="false">לפי סדר ההכנסה לטבלה</answer>
+    <explanation lang="he">ASC (סדר עולה) הוא ברירת המחדל. כדי למיין מהגדול לקטן מוסיפים DESC.</explanation>
+  </question>
+  <question id="prog_sql_010" level="1">
+    <prompt lang="he">ב-SQL, מה זו שאילתה (query)?</prompt>
+    <answer correct="false">טבלה ששומרת תוצאות</answer>
+    <answer correct="true">בקשה לקרוא או לשנות נתונים</answer>
+    <answer correct="false">עותק גיבוי של מסד הנתונים</answer>
+    <answer correct="false">רשימה של המשתמשים במסד</answer>
+    <explanation lang="he">שאילתה היא פקודה שנשלחת למסד הנתונים, למשל SELECT שקורא שורות או UPDATE שמשנה אותן.</explanation>
+  </question>
+  <question id="prog_sql_011" level="1">
+    <prompt lang="he">מה מחזירה SELECT DISTINCT city FROM customers?</prompt>
+    <answer correct="false">כל עיר, כולל חזרות</answer>
+    <answer correct="true">כל עיר פעם אחת בלבד</answer>
+    <answer correct="false">רק ערים שמופיעות פעם אחת</answer>
+    <answer correct="false">את מספר הערים</answer>
+    <explanation lang="he">DISTINCT מסיר שורות כפולות מהתוצאה, ולכן כל עיר מופיעה פעם אחת.</explanation>
+  </question>
+  <question id="prog_sql_012" level="1">
+    <prompt lang="he">איזו פקודה מוסיפה שורות חדשות לטבלה?</prompt>
+    <answer correct="false">ADD</answer>
+    <answer correct="false">UPDATE</answer>
+    <answer correct="false">CREATE</answer>
+    <answer correct="true">INSERT</answer>
+    <explanation lang="he">INSERT INTO table (columns) VALUES (...) מוסיפה שורות חדשות. UPDATE משנה שורות שכבר קיימות.</explanation>
+  </question>
+  <question id="prog_sql_013" level="1">
+    <prompt lang="he">איזו פקודה משנה ערכים בשורות שכבר קיימות?</prompt>
+    <answer correct="false">ALTER</answer>
+    <answer correct="false">INSERT</answer>
+    <answer correct="true">UPDATE</answer>
+    <answer correct="false">MODIFY</answer>
+    <explanation lang="he">UPDATE table SET column = value WHERE ... משנה שורות קיימות. ALTER משנה את מבנה הטבלה.</explanation>
+  </question>
+  <question id="prog_sql_014" level="1">
+    <prompt lang="he">איזו מילת מפתח משאירה שורה כשלפחות אחד משני תנאים מתקיים?</prompt>
+    <answer correct="false">AND</answer>
+    <answer correct="false">NOT</answer>
+    <answer correct="false">BOTH</answer>
+    <answer correct="true">OR</answer>
+    <explanation lang="he">OR מתקיים כשאחד התנאים מתקיים, או שניהם. AND דורש את שניהם, ו-NOT הופך תנאי.</explanation>
+  </question>
+  <question id="prog_sql_015" level="1">
+    <prompt lang="he">איזו פקודה יוצרת טבלה חדשה?</prompt>
+    <answer correct="false">NEW TABLE</answer>
+    <answer correct="false">DEFINE TABLE</answer>
+    <answer correct="true">CREATE TABLE</answer>
+    <answer correct="false">MAKE TABLE</answer>
+    <explanation lang="he">CREATE TABLE נותנת שם לטבלה ומגדירה את העמודות שלה עם טיפוסי הנתונים והאילוצים.</explanation>
+  </question>
+  <question id="prog_sql_016" level="1">
+    <prompt lang="he">מה מחזירה SELECT COUNT(*) FROM orders?</prompt>
+    <answer correct="false">את הסכום של כל ההזמנות</answer>
+    <answer correct="true">את מספר כל השורות בטבלה orders</answer>
+    <answer correct="false">את מספר העמודות</answer>
+    <answer correct="false">את מזהה ההזמנה הגבוה ביותר</answer>
+    <explanation lang="he">COUNT(*) סופרת שורות. כאן היא סופרת את כל השורות בטבלה orders.</explanation>
+  </question>
+  <question id="prog_sql_017" level="1">
+    <prompt lang="he">איזו פונקציה מחזירה את הערך הגדול ביותר בעמודה?</prompt>
+    <answer correct="false">TOP()</answer>
+    <answer correct="false">BIG()</answer>
+    <answer correct="true">MAX()</answer>
+    <answer correct="false">HIGH()</answer>
+    <explanation lang="he">MAX מחזירה את הערך הגדול ביותר ו-MIN את הקטן ביותר. שתיהן מדלגות על NULL.</explanation>
+  </question>
+  <question id="prog_sql_018" level="1">
+    <prompt lang="he">איזו פונקציה מחזירה את הממוצע של עמודה מספרית?</prompt>
+    <answer correct="false">MEAN()</answer>
+    <answer correct="false">MID()</answer>
+    <answer correct="false">MEDIAN()</answer>
+    <answer correct="true">AVG()</answer>
+    <explanation lang="he">AVG מחברת את הערכים שאינם NULL ומחלקת במספר שלהם.</explanation>
+  </question>
+  <question id="prog_sql_019" level="1">
+    <prompt lang="he">איזו פונקציה מחברת את כל הערכים של עמודה?</prompt>
+    <answer correct="false">ADD()</answer>
+    <answer correct="false">PLUS()</answer>
+    <answer correct="false">COUNT()</answer>
+    <answer correct="true">SUM()</answer>
+    <explanation lang="he">SUM מחברת את הערכים בעמודה, ואילו COUNT סופרת שורות ולא מחברת ערכים.</explanation>
+  </question>
+  <question id="prog_sql_020" level="1">
+    <prompt lang="he">ב-SQL התקני, איך כותבים את ערך הטקסט Tel Aviv?</prompt>
+    <answer correct="false">(Tel Aviv)</answer>
+    <answer correct="true">'Tel Aviv'</answer>
+    <answer correct="false">[Tel Aviv]</answer>
+    <answer correct="false">{Tel Aviv}</answer>
+    <explanation lang="he">ערכי טקסט נכתבים בין מירכאות בודדות. מירכאות כפולות מיועדות לשמות, כמו שמות של עמודות.</explanation>
+  </question>
+  <question id="prog_sql_021" level="1">
+    <prompt lang="he">ב-SQL התקני, אילו תווים פותחים הערה של שורה אחת?</prompt>
+    <answer correct="false">//</answer>
+    <answer correct="false">%</answer>
+    <answer correct="true">--</answer>
+    <answer correct="false">;</answer>
+    <explanation lang="he">-- פותח הערה שנמשכת עד סוף השורה. הערות בצורה /* ... */ יכולות להשתרע על כמה שורות.</explanation>
+  </question>
+  <question id="prog_sql_022" level="1">
+    <prompt lang="he">איזה אופרטור פירושו "לא שווה" ב-SQL התקני?</prompt>
+    <answer correct="false">=/=</answer>
+    <answer correct="true">&lt;&gt;</answer>
+    <answer correct="false">=!</answer>
+    <answer correct="false">~=</answer>
+    <explanation lang="he">&lt;&gt; הוא אופרטור אי-השוויון התקני. רוב מסדי הנתונים מקבלים גם את != באותה משמעות.</explanation>
+  </question>
+  <question id="prog_sql_023" level="1">
+    <prompt lang="he">מה פירוש NULL ב-SQL?</prompt>
+    <answer correct="false">המספר אפס בעמודה</answer>
+    <answer correct="false">ערך טקסט בלי תווים</answer>
+    <answer correct="false">שורה שנמחקה מהטבלה</answer>
+    <answer correct="true">ערך שחסר או שאינו ידוע</answer>
+    <explanation lang="he">NULL מסמן ערך שחסר או לא ידוע. הוא לא 0 ולא מחרוזת ריקה.</explanation>
+  </question>
+  <question id="prog_sql_024" level="1">
+    <prompt lang="he">איך מוצאים שורות שבהן אין ערך ב-phone (כלומר NULL)?</prompt>
+    <answer correct="false">WHERE phone = NULL</answer>
+    <answer correct="false">WHERE phone == NULL</answer>
+    <answer correct="false">WHERE phone = ''</answer>
+    <answer correct="true">WHERE phone IS NULL</answer>
+    <explanation lang="he">השוואה עם = NULL אף פעם לא מחזירה true. הבדיקה לערך חסר היא IS NULL.</explanation>
+  </question>
+  <question id="prog_sql_025" level="1">
+    <prompt lang="he">אילו שורות מתאימות ל-WHERE name LIKE 'A%'?</prompt>
+    <answer correct="false">שמות שמסתיימים ב-A</answer>
+    <answer correct="false">שמות שהם בדיוק A%</answer>
+    <answer correct="false">שמות שאין בהם A</answer>
+    <answer correct="true">שמות שהאות הראשונה שלהם היא A</answer>
+    <explanation lang="he">ב-LIKE, % מייצג רצף כלשהו של תווים, גם ריק, ולכן 'A%' מתאים לשמות שמתחילים ב-A.</explanation>
+  </question>
+  <question id="prog_sql_026" level="1">
+    <prompt lang="he">ב-LIKE, איזה תו כללי מתאים לתו אחד בדיוק?</prompt>
+    <answer correct="false">%</answer>
+    <answer correct="false">*</answer>
+    <answer correct="true">_</answer>
+    <answer correct="false">?</answer>
+    <explanation lang="he">_ מתאים לתו אחד בדיוק ו-% לכל מספר של תווים. לכן 'c_t' מתאים ל-cat אבל לא ל-cart.</explanation>
+  </question>
+  <question id="prog_sql_027" level="1">
+    <prompt lang="he">מה עושה WHERE id IN (1, 2, 3)?</prompt>
+    <answer correct="true">משאיר שורות שה-id שלהן 1, 2 או 3</answer>
+    <answer correct="false">משאיר שורות שה-id שלהן אינו 1, 2 או 3</answer>
+    <answer correct="false">מכניס שורות עם id 1, 2 ו-3</answer>
+    <answer correct="false">משאיר רק את שלוש השורות הראשונות</answer>
+    <explanation lang="he">IN בודק אם הערך שווה לאחד מהערכים ברשימה. זו דרך קצרה לכתוב id = 1 OR id = 2 OR id = 3.</explanation>
+  </question>
+  <question id="prog_sql_028" level="1">
+    <prompt lang="he">מה התפקיד העיקרי של מפתח ראשי (primary key)?</prompt>
+    <answer correct="false">למיין את הטבלה</answer>
+    <answer correct="false">להצפין את הנתונים בטבלה</answer>
+    <answer correct="false">לקשר למסד נתונים אחר</answer>
+    <answer correct="true">לזהות כל שורה באופן ייחודי</answer>
+    <explanation lang="he">ערכי המפתח הראשי ייחודיים ואף פעם לא NULL, ולכן כל ערך מזהה שורה אחת בדיוק.</explanation>
+  </question>
+  <question id="prog_sql_029" level="1">
+    <prompt lang="he">העמודה orders.customer_id מפנה אל customers.id. מה היא customer_id?</prompt>
+    <answer correct="false">המפתח הראשי של orders</answer>
+    <answer correct="true">מפתח זר (foreign key) אל הטבלה customers</answer>
+    <answer correct="false">עותק של הטבלה customers</answer>
+    <answer correct="false">כינוי (alias) של customers</answer>
+    <explanation lang="he">מפתח זר מחזיק ערכים של מפתח בטבלה אחרת, וכך מקשר כל הזמנה ללקוח שביצע אותה.</explanation>
+  </question>
+  <question id="prog_sql_030" level="1">
+    <prompt lang="he">מה עושה AS ב-SELECT price * 2 AS double_price?</prompt>
+    <answer correct="false">ממיר את הטיפוס של הערך</answer>
+    <answer correct="false">יוצר עמודה חדשה בטבלה</answer>
+    <answer correct="false">שומר את התוצאה במשתנה</answer>
+    <answer correct="true">נותן שם לעמודה בתוצאה</answer>
+    <explanation lang="he">AS נותן כינוי (alias), שם זמני לעמודה או לטבלה שקיים רק בשאילתה הזאת.</explanation>
+  </question>
+  <question id="prog_sql_031" level="1">
+    <prompt lang="he">ב-SELECT name FROM users, מה אומר FROM?</prompt>
+    <answer correct="false">איזו עמודה להציג</answer>
+    <answer correct="false">איך למיין את השורות</answer>
+    <answer correct="true">מאיזו טבלה לקרוא את הנתונים</answer>
+    <answer correct="false">אילו שורות להשאיר</answer>
+    <explanation lang="he">FROM מציין את הטבלה, או את הטבלאות המצורפות, שמהן השאילתה קוראת שורות.</explanation>
+  </question>
+  <question id="prog_sql_032" level="1">
+    <prompt lang="he">האם מילות מפתח כמו SELECT רגישות לאותיות גדולות וקטנות?</prompt>
+    <answer correct="false">כן, חייבים לכתוב באותיות גדולות</answer>
+    <answer correct="false">כן, חייבים לכתוב באותיות קטנות</answer>
+    <answer correct="true">לא, select זהה ל-SELECT</answer>
+    <answer correct="false">רק בתוך פסוקית WHERE</answer>
+    <explanation lang="he">מילות מפתח אינן רגישות לגודל אותיות. כתיבה באותיות גדולות היא רק מוסכמה שמקלה על הקריאה.</explanation>
+  </question>
+  <question id="prog_sql_033" level="1">
+    <prompt lang="he">אילו שורות משאיר WHERE age &gt; 18 AND city = 'Haifa'?</prompt>
+    <answer correct="true">שורות ששני התנאים מתקיימים בהן</answer>
+    <answer correct="false">שורות שלפחות תנאי אחד מתקיים בהן</answer>
+    <answer correct="false">שורות ששני התנאים לא מתקיימים בהן</answer>
+    <answer correct="false">את כל השורות, ממוינות לפי age</answer>
+    <explanation lang="he">AND דורש ששני התנאים יתקיימו, ולכן שורה עם age = 30 ו-city = 'Eilat' לא תיכלל.</explanation>
+  </question>
+  <question id="prog_sql_034" level="1">
+    <prompt lang="he">ב-PostgreSQL, ב-MySQL וב-SQLite, איזו פסוקית מחזירה לכל היותר 10 שורות?</prompt>
+    <answer correct="true">LIMIT 10</answer>
+    <answer correct="false">TOP 10</answer>
+    <answer correct="false">FIRST 10</answer>
+    <answer correct="false">ROWS 10</answer>
+    <explanation lang="he">LIMIT 10 בסוף השאילתה מגביל את התוצאה ל-10 שורות. ב-SQL Server משתמשים במקום זה ב-TOP.</explanation>
+  </question>
+  <question id="prog_sql_035" level="1">
+    <prompt lang="he">מה עושה JOIN בשאילתה?</prompt>
+    <answer correct="false">ממזג שני מסדי נתונים לאחד</answer>
+    <answer correct="false">מעתיק טבלה אחת לתוך אחרת</answer>
+    <answer correct="false">מוסיף עמודה לטבלה</answer>
+    <answer correct="true">משלב שורות מטבלאות קשורות</answer>
+    <explanation lang="he">JOIN מתאים בין שורות משתי טבלאות לפי תנאי, למשל orders.customer_id = customers.id.</explanation>
+  </question>
+  <question id="prog_sql_036" level="1">
+    <prompt lang="he">איזו מהמערכות הבאות היא מסד נתונים רלציוני?</prompt>
+    <answer correct="true">PostgreSQL</answer>
+    <answer correct="false">MongoDB</answer>
+    <answer correct="false">Redis</answer>
+    <answer correct="false">Elasticsearch</answer>
+    <explanation lang="he">PostgreSQL שומר נתונים בטבלאות ועובד עם SQL. MongoDB הוא מסד מסמכים ו-Redis הוא מסד מפתח-ערך.</explanation>
+  </question>
+  <question id="prog_sql_037" level="1">
+    <prompt lang="he">מה קובע טיפוס הנתונים של עמודה, למשל INTEGER?</prompt>
+    <answer correct="false">איך העמודה ממוינת</answer>
+    <answer correct="false">אילו משתמשים רשאים לקרוא אותה</answer>
+    <answer correct="false">את המיקום של העמודה</answer>
+    <answer correct="true">איזה סוג ערכים היא מחזיקה</answer>
+    <explanation lang="he">הטיפוס קובע אילו ערכים מתאימים, למשל מספרים שלמים ב-INTEGER, ואיך מסד הנתונים שומר אותם.</explanation>
+  </question>
+  <question id="prog_sql_038" level="1">
+    <prompt lang="he">מה משאיר WHERE price &gt;= 100?</prompt>
+    <answer correct="true">שורות שהמחיר בהן 100 או יותר</answer>
+    <answer correct="false">רק שורות שהמחיר בהן מעל 100</answer>
+    <answer correct="false">שורות שהמחיר בהן מתחת ל-100</answer>
+    <answer correct="false">שורות שהמחיר בהן בדיוק 100</answer>
+    <explanation lang="he">&gt;= פירושו גדול או שווה, ולכן גם מחיר של בדיוק 100 נשאר בתוצאה.</explanation>
+  </question>
+  <question id="prog_sql_039" level="1">
+    <prompt lang="he">איזה תו מסיים בדרך כלל פקודת SQL?</prompt>
+    <answer correct="false">.</answer>
+    <answer correct="false">:</answer>
+    <answer correct="true">;</answer>
+    <answer correct="false">!</answer>
+    <explanation lang="he">נקודה-פסיק מסיימת פקודה, וכך אפשר להריץ כמה פקודות אחת אחרי השנייה.</explanation>
+  </question>
+  <question id="prog_sql_040" level="1">
+    <prompt lang="he">מה מחזירה SELECT name, email FROM users?</prompt>
+    <answer correct="false">רק משתמשים שיש להם email</answer>
+    <answer correct="false">את כל העמודות של הטבלה users</answer>
+    <answer correct="false">רק את הפרטים של המשתמש הראשון</answer>
+    <answer correct="true">שם ו-email של כל משתמש</answer>
+    <explanation lang="he">רשימת ה-SELECT בוחרת עמודות. בלי WHERE מקבלים את שתי העמודות האלה לכל השורות.</explanation>
+  </question>
+  <question id="prog_sql_041" level="2">
+    <prompt lang="he">האם WHERE price BETWEEN 10 AND 20 כולל את 10 ואת 20?</prompt>
+    <answer correct="false">לא, שני הקצוות לא נכללים</answer>
+    <answer correct="false">רק 10 נכלל</answer>
+    <answer correct="false">רק 20 נכלל</answer>
+    <answer correct="true">כן, שני הקצוות נכללים</answer>
+    <explanation lang="he">BETWEEN כולל את הקצוות: פירושו price &gt;= 10 AND price &lt;= 20.</explanation>
+  </question>
+  <question id="prog_sql_042" level="2">
+    <prompt lang="he">מה עושה GROUP BY country בשאילתה עם COUNT(*)?</prompt>
+    <answer correct="false">ממיין את השורות לפי country</answer>
+    <answer correct="false">מסיר את העמודה country</answer>
+    <answer correct="false">משאיר מדינה אחת בלבד</answer>
+    <answer correct="true">סופר שורות לכל מדינה</answer>
+    <explanation lang="he">GROUP BY מכנס שורות עם אותו country לקבוצה אחת, ו-COUNT(*) מחושב פעם אחת לכל קבוצה.</explanation>
+  </question>
+  <question id="prog_sql_043" level="2">
+    <prompt lang="he">איזו פסוקית מסננת קבוצות אחרי GROUP BY, למשל לפי COUNT(*) &gt; 5?</prompt>
+    <answer correct="true">HAVING</answer>
+    <answer correct="false">WHERE</answer>
+    <answer correct="false">ON</answer>
+    <answer correct="false">LIMIT</answer>
+    <explanation lang="he">WHERE מסנן שורות לפני הקיבוץ. HAVING מסנן את הקבוצות אחר כך ויכול להשתמש בפונקציות צבירה.</explanation>
+  </question>
+  <question id="prog_sql_044" level="2">
+    <prompt lang="he">אילו שורות מחזיר INNER JOIN?</prompt>
+    <answer correct="true">רק שורות שיש להן התאמה בשתי הטבלאות</answer>
+    <answer correct="false">כל השורות של הטבלה השמאלית</answer>
+    <answer correct="false">כל השורות משתי הטבלאות</answer>
+    <answer correct="false">שורות שאין להן התאמה באף צד</answer>
+    <explanation lang="he">INNER JOIN משאיר רק זוגות שורות שעונים על תנאי ה-JOIN. שורות בלי התאמה לא מופיעות.</explanation>
+  </question>
+  <question id="prog_sql_045" level="2">
+    <prompt lang="he">ב-customers LEFT JOIN orders, מה קורה ללקוח בלי הזמנות?</prompt>
+    <answer correct="true">מופיע עם NULL בעמודות של orders</answer>
+    <answer correct="false">לא מופיע בתוצאה</answer>
+    <answer correct="false">מופיע עם 0 בעמודות של orders</answer>
+    <answer correct="false">מועבר לשורה האחרונה</answer>
+    <explanation lang="he">LEFT JOIN שומר את כל השורות של הטבלה השמאלית. כשאין התאמה, העמודות של הצד הימני הן NULL.</explanation>
+  </question>
+  <question id="prog_sql_046" level="2">
+    <prompt lang="he">מה ההבדל בין UNION ל-UNION ALL?</prompt>
+    <answer correct="false">UNION ALL מסיר כפילויות</answer>
+    <answer correct="false">UNION עובד רק על טבלה אחת</answer>
+    <answer correct="false">UNION ALL ממיין את התוצאה</answer>
+    <answer correct="true">רק UNION מסיר שורות כפולות</answer>
+    <explanation lang="he">שניהם מחברים את התוצאות של שתי שאילתות. UNION מסיר אחר כך שורות כפולות, ו-UNION ALL משאיר את כולן.</explanation>
+  </question>
+  <question id="prog_sql_047" level="2">
+    <prompt lang="he">מה קורה אחרי UPDATE products SET price = 0; בלי WHERE?</prompt>
+    <answer correct="false">רק השורה הראשונה משתנה</answer>
+    <answer correct="false">מסד הנתונים דוחה את הפקודה</answer>
+    <answer correct="false">שום דבר לא משתנה</answer>
+    <answer correct="true">המחיר בכל השורות הופך ל-0</answer>
+    <explanation lang="he">בלי WHERE, הפקודה UPDATE משנה את כל השורות בטבלה. תמיד כדאי לבדוק את ה-WHERE לפני ההרצה.</explanation>
+  </question>
+  <question id="prog_sql_048" level="2">
+    <prompt lang="he">מה ההבדל בין DELETE FROM t לבין DROP TABLE t?</prompt>
+    <answer correct="true">DELETE מוחק שורות, DROP את הטבלה</answer>
+    <answer correct="false">DROP מוחק שורות, DELETE את הטבלה</answer>
+    <answer correct="false">DELETE מוחק את הטבלה ואת השורות שלה</answer>
+    <answer correct="false">שתיהן עושות בדיוק אותו דבר</answer>
+    <explanation lang="he">DELETE בלי WHERE מוחק את כל השורות ומשאיר טבלה ריקה. DROP TABLE מוחק את הטבלה עצמה.</explanation>
+  </question>
+  <question id="prog_sql_049" level="2">
+    <prompt lang="he">מה עושה INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y')?</prompt>
+    <answer correct="false">מוסיפה שורה אחת עם ארבעה ערכים</answer>
+    <answer correct="true">מוסיפה ל-t שתי שורות חדשות</answer>
+    <answer correct="false">מעדכנת את שורות 1 ו-2</answer>
+    <answer correct="false">יוצרת את העמודות a ו-b</answer>
+    <explanation lang="he">כל רשימה בסוגריים אחרי VALUES היא שורה אחת, ולכן הפקודה מכניסה שתי שורות בבת אחת.</explanation>
+  </question>
+  <question id="prog_sql_050" level="2">
+    <prompt lang="he">מה עושה האילוץ NOT NULL?</prompt>
+    <answer correct="true">אוסר ערכי NULL בעמודה</answer>
+    <answer correct="false">מחליף ערכים חסרים באפס</answer>
+    <answer correct="false">מסתיר NULL בתוצאות של שאילתות</answer>
+    <answer correct="false">הופך כל ערך בעמודה לייחודי</answer>
+    <explanation lang="he">עם NOT NULL, כל INSERT או UPDATE שמשאירים את העמודה בלי ערך נכשלים עם שגיאה.</explanation>
+  </question>
+  <question id="prog_sql_051" level="2">
+    <prompt lang="he">מה עושה אילוץ UNIQUE על email?</prompt>
+    <answer correct="false">הופך את email למפתח הראשי</answer>
+    <answer correct="true">מונע שתי שורות עם אותו email</answer>
+    <answer correct="false">שומר את השורות ממוינות לפי email</answer>
+    <answer correct="false">מחייב שכל email יהיה באותיות קטנות</answer>
+    <explanation lang="he">UNIQUE דוחה כל INSERT או UPDATE שהיו יוצרים שתי שורות עם אותו ערך email.</explanation>
+  </question>
+  <question id="prog_sql_052" level="2">
+    <prompt lang="he">מה עושה DEFAULT 0 על עמודה?</prompt>
+    <answer correct="false">משנה מייד את כל הערכים הקיימים ל-0</answer>
+    <answer correct="true">נותן 0 כש-INSERT משמיט את העמודה</answer>
+    <answer correct="false">לא מאפשר בעמודה שום ערך מלבד 0</answer>
+    <answer correct="false">הופך כל NULL שכבר בעמודה ל-0</answer>
+    <explanation lang="he">ערך DEFAULT נכנס כש-INSERT לא נותן ערך לעמודה. הוא לא משנה ערכים שכבר שמורים בטבלה.</explanation>
+  </question>
+  <question id="prog_sql_053" level="2">
+    <prompt lang="he">מה מחזירה COALESCE(phone, 'none') כש-phone הוא NULL?</prompt>
+    <answer correct="false">NULL</answer>
+    <answer correct="true">'none'</answer>
+    <answer correct="false">מחרוזת ריקה</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">COALESCE מחזירה את הארגומנט הראשון שאינו NULL, ולכן טלפון חסר הופך ל-'none'.</explanation>
+  </question>
+  <question id="prog_sql_054" level="2">
+    <prompt lang="he">מה מחזירה REPLACE('a-b-c', '-', '+')?</prompt>
+    <answer correct="true">'a+b+c'</answer>
+    <answer correct="false">'a+b-c'</answer>
+    <answer correct="false">'abc'</answer>
+    <answer correct="false">'a-b-c'</answer>
+    <explanation lang="he">REPLACE מחליפה כל מופע של המחרוזת השנייה במחרוזת השלישית, ולא רק את המופע הראשון.</explanation>
+  </question>
+  <question id="prog_sql_055" level="2">
+    <prompt lang="he">ב-PostgreSQL, איזו פסוקית מחזירה את שורות 21 עד 30 של תוצאה ממוינת?</prompt>
+    <answer correct="false">LIMIT 20 OFFSET 10</answer>
+    <answer correct="false">LIMIT 30 OFFSET 20</answer>
+    <answer correct="false">LIMIT 21, 30</answer>
+    <answer correct="true">LIMIT 10 OFFSET 20</answer>
+    <explanation lang="he">OFFSET 20 מדלג על 20 השורות הראשונות ו-LIMIT 10 מחזיר את 10 הבאות, כלומר שורות 21 עד 30.</explanation>
+  </question>
+  <question id="prog_sql_056" level="2">
+    <prompt lang="he">ב-SQL Server, איך מקבלים רק את 5 השורות הראשונות?</prompt>
+    <answer correct="false">SELECT * FROM t LIMIT 5</answer>
+    <answer correct="true">SELECT TOP 5 * FROM t</answer>
+    <answer correct="false">SELECT FIRST 5 * FROM t</answer>
+    <answer correct="false">SELECT * FROM t ROWS 5</answer>
+    <explanation lang="he">ב-SQL Server כותבים TOP n מייד אחרי SELECT. יש בו גם את הצורה התקנית OFFSET ... FETCH.</explanation>
+  </question>
+  <question id="prog_sql_057" level="2">
+    <prompt lang="he">מהי הדרך של תקן SQL להחזיר רק את 10 השורות הראשונות?</prompt>
+    <answer correct="false">LIMIT 10</answer>
+    <answer correct="false">TOP 10</answer>
+    <answer correct="true">FETCH FIRST 10 ROWS ONLY</answer>
+    <answer correct="false">WHERE ROWNUM &lt;= 10</answer>
+    <explanation lang="he">FETCH FIRST n ROWS ONLY היא הצורה של תקן SQL. LIMIT ו-TOP הן תוספות של מוצרים מסוימים.</explanation>
+  </question>
+  <question id="prog_sql_058" level="2">
+    <prompt lang="he">מה מחזירה AVG(score) עבור הערכים 10, NULL ו-20?</prompt>
+    <answer correct="true">15</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">NULL</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="he">פונקציות צבירה מדלגות על NULL, ולכן AVG מחשבת רק את 10 ו-20: (10 + 20) / 2 = 15.</explanation>
+  </question>
+  <question id="prog_sql_059" level="2">
+    <prompt lang="he">מה מחזירה SELECT COUNT(DISTINCT city) FROM customers?</prompt>
+    <answer correct="false">את מספר השורות של הלקוחות</answer>
+    <answer correct="false">את העיר שמופיעה הכי הרבה פעמים</answer>
+    <answer correct="true">כמה ערים שונות מופיעות</answer>
+    <answer correct="false">כל שם עיר פעם אחת, כרשימה</answer>
+    <explanation lang="he">COUNT(DISTINCT city) סופרת כל עיר שונה שאינה NULL פעם אחת ומחזירה מספר אחד.</explanation>
+  </question>
+  <question id="prog_sql_060" level="2">
+    <prompt lang="he">ב-PostgreSQL וב-SQLite, מה מחזיר 'ab' || 'cd'?</prompt>
+    <answer correct="true">'abcd'</answer>
+    <answer correct="false">TRUE</answer>
+    <answer correct="false">NULL</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">|| הוא אופרטור השרשור התקני. ב-MySQL הוא מתפרש כברירת מחדל כ-OR, ולכן שם משתמשים ב-CONCAT().</explanation>
+  </question>
+  <question id="prog_sql_061" level="2">
+    <prompt lang="he">מה מחזירה SUBSTRING('database', 1, 4)?</prompt>
+    <answer correct="false">'atab'</answer>
+    <answer correct="false">'base'</answer>
+    <answer correct="true">'data'</answer>
+    <answer correct="false">'datab'</answer>
+    <explanation lang="he">ב-SQL המיקומים במחרוזת מתחילים מ-1, ולכן נלקחים 4 תווים החל מהתו הראשון: 'data'.</explanation>
+  </question>
+  <question id="prog_sql_062" level="2">
+    <prompt lang="he">מה הסיבה העיקרית להוסיף אינדקס לעמודה?</prompt>
+    <answer correct="false">כדי לחסוך מקום בדיסק</answer>
+    <answer correct="false">כדי להאיץ הכנסת שורות</answer>
+    <answer correct="false">כדי לאכוף טיפוס נתונים</answer>
+    <answer correct="true">כדי למצוא מהר יותר שורות מתאימות</answer>
+    <explanation lang="he">אינדקס מאפשר למסד הנתונים למצוא שורות מתאימות בלי לקרוא את כל הטבלה, כמו מפתח בסוף ספר.</explanation>
+  </question>
+  <question id="prog_sql_063" level="2">
+    <prompt lang="he">בתוך טרנזקציה, מה עושה ROLLBACK?</prompt>
+    <answer correct="true">מבטלת את השינויים של הטרנזקציה</answer>
+    <answer correct="false">שומרת את השינויים לצמיתות</answer>
+    <answer correct="false">משחזרת את הגיבוי האחרון של המסד</answer>
+    <answer correct="false">מריצה שוב את הפקודה האחרונה</answer>
+    <explanation lang="he">ROLLBACK מבטלת את כל השינויים שנעשו בטרנזקציה. COMMIT היא זו שהופכת אותם לקבועים.</explanation>
+  </question>
+  <question id="prog_sql_064" level="2">
+    <prompt lang="he">איזו פקודה הופכת את השינויים של טרנזקציה לקבועים?</prompt>
+    <answer correct="true">COMMIT</answer>
+    <answer correct="false">SAVE</answer>
+    <answer correct="false">PERSIST</answer>
+    <answer correct="false">PUSH</answer>
+    <explanation lang="he">COMMIT מסיימת את הטרנזקציה, והשינויים שלה הופכים לקבועים וגלויים לחיבורים אחרים.</explanation>
+  </question>
+  <question id="prog_sql_065" level="2">
+    <prompt lang="he">מהו view ב-SQL?</prompt>
+    <answer correct="false">עותק לקריאה בלבד של טבלה, שנשמר בדיסק</answer>
+    <answer correct="false">צילום מסך של תוצאות שאילתה</answer>
+    <answer correct="true">שאילתה שמורה שמשתמשים בה כמו בטבלה</answer>
+    <answer correct="false">גיבוי של מסד הנתונים</answer>
+    <explanation lang="he">view שומר משפט SELECT ולא נתונים. בכל שאילתה על ה-view מורץ ה-SELECT הזה מחדש.</explanation>
+  </question>
+  <question id="prog_sql_066" level="2">
+    <prompt lang="he">מה זה SQL injection?</prompt>
+    <answer correct="false">דרך מהירה לטעון הרבה נתונים</answer>
+    <answer correct="true">קלט שמורץ כחלק מקוד ה-SQL</answer>
+    <answer correct="false">הוספת אינדקסים בזמן שהשאילתות רצות</answer>
+    <answer correct="false">העתקת נתונים בין שני שרתים</answer>
+    <explanation lang="he">כשמדביקים קלט לתוך טקסט השאילתה, תוקף יכול להוסיף SQL משלו, למשל ' OR '1'='1.</explanation>
+  </question>
+  <question id="prog_sql_067" level="2">
+    <prompt lang="he">מהי ההגנה המקובלת מפני SQL injection?</prompt>
+    <answer correct="false">להסתיר את הסיסמה</answer>
+    <answer correct="false">להסיר מירכאות מהקלט</answer>
+    <answer correct="false">להריץ את השאילתות בלילה</answer>
+    <answer correct="true">להשתמש בשאילתות עם פרמטרים</answer>
+    <explanation lang="he">עם placeholders כמו ? או $1 הקלט נשלח בנפרד כנתון, ומסד הנתונים לא מפרש אותו כ-SQL.</explanation>
+  </question>
+  <question id="prog_sql_068" level="2">
+    <prompt lang="he">טבלה עם 3 שורות עוברת CROSS JOIN עם טבלה של 4 שורות. כמה שורות יתקבלו?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">7</answer>
+    <answer correct="false">24</answer>
+    <answer correct="true">12</answer>
+    <explanation lang="he">CROSS JOIN מצמיד כל שורה מטבלה אחת לכל שורה מהשנייה: 3 × 4 = 12.</explanation>
+  </question>
+  <question id="prog_sql_069" level="2">
+    <prompt lang="he">העמודה employees.manager_id מפנה ל-employees.id. מה יציג כל עובד עם שם המנהל שלו?</prompt>
+    <answer correct="false">UNION של שתי שאילתות</answer>
+    <answer correct="false">GROUP BY על manager_id</answer>
+    <answer correct="false">אינדקס על manager_id</answer>
+    <answer correct="true">self join של employees</answer>
+    <explanation lang="he">self join מצרף טבלה לעצמה עם שני כינויים, למשל employees e JOIN employees m ON e.manager_id = m.id.</explanation>
+  </question>
+  <question id="prog_sql_070" level="2">
+    <prompt lang="he">מה זה subquery?</prompt>
+    <answer correct="false">שאילתה ששומרים לשימוש מאוחר יותר</answer>
+    <answer correct="true">SELECT שנמצא בתוך פקודה אחרת</answer>
+    <answer correct="false">שאילתה שרצה על עותק גיבוי</answer>
+    <answer correct="false">שאילתה איטית ש-EXPLAIN מצא</answer>
+    <explanation lang="he">subquery הוא SELECT שמקונן בתוך פקודה אחרת, למשל WHERE id IN (SELECT customer_id FROM orders).</explanation>
+  </question>
+  <question id="prog_sql_071" level="2">
+    <prompt lang="he">מה עושה ORDER BY last_name, first_name?</prompt>
+    <answer correct="false">ממיין רק לפי first_name</answer>
+    <answer correct="false">ממיין כל עמודה בנפרד</answer>
+    <answer correct="false">ממיין לפי first_name, ואז לפי last_name</answer>
+    <answer correct="true">ממיין לפי last_name, ואז לפי first_name</answer>
+    <explanation lang="he">השורות ממוינות לפי last_name, ו-first_name קובע את הסדר רק בין שורות עם אותו last_name.</explanation>
+  </question>
+  <question id="prog_sql_072" level="2">
+    <prompt lang="he">מה עושה ביטוי CASE?</prompt>
+    <answer correct="false">הופך טקסט לאותיות גדולות או קטנות</answer>
+    <answer correct="true">בוחר ערך לפי בדיקת תנאים</answer>
+    <answer correct="false">פותח וסוגר בלוק של טרנזקציה</answer>
+    <answer correct="false">חוזר על פקודה עבור כל שורה</answer>
+    <explanation lang="he">CASE WHEN cond THEN value ... ELSE other END מחזיר את הערך של התנאי הראשון שמתקיים.</explanation>
+  </question>
+  <question id="prog_sql_073" level="2">
+    <prompt lang="he">איזו מהפקודות הבאות היא פקודת DDL?</prompt>
+    <answer correct="false">SELECT</answer>
+    <answer correct="false">INSERT</answer>
+    <answer correct="true">CREATE TABLE</answer>
+    <answer correct="false">UPDATE</answer>
+    <explanation lang="he">DDL (Data Definition Language) מגדירה מבנה בעזרת CREATE, ALTER ו-DROP. הפקודות INSERT ו-UPDATE משנות נתונים.</explanation>
+  </question>
+  <question id="prog_sql_074" level="2">
+    <prompt lang="he">מה עושה ALTER TABLE users ADD COLUMN age INT?</prompt>
+    <answer correct="true">מוסיפה ל-users עמודה בשם age</answer>
+    <answer correct="false">מוסיפה שורה עם ערך age</answer>
+    <answer correct="false">יוצרת טבלה חדשה בשם age</answer>
+    <answer correct="false">מוסיפה 1 לגיל של כל משתמש</answer>
+    <explanation lang="he">ALTER TABLE משנה מבנה של טבלה קיימת. בשורות הקיימות העמודה החדשה תהיה NULL, אלא אם הוגדר DEFAULT.</explanation>
+  </question>
+  <question id="prog_sql_075" level="2">
+    <prompt lang="he">ב-PostgreSQL, האם עמודת מפתח ראשי יכולה להכיל NULL?</prompt>
+    <answer correct="false">כן, בשורה אחת בלבד</answer>
+    <answer correct="false">כן, בכל מספר של שורות</answer>
+    <answer correct="true">לא, היא תמיד NOT NULL</answer>
+    <answer correct="false">רק כשהמפתח הוא טקסט</answer>
+    <explanation lang="he">מפתח ראשי כולל UNIQUE ו-NOT NULL. עובדה מוזרה: SQLite מאפשר NULL בחלק מהמפתחות הראשיים מסיבות היסטוריות.</explanation>
+  </question>
+  <question id="prog_sql_076" level="2">
+    <prompt lang="he">יש מפתח זר מ-orders.customer_id אל customers. מה קורה כשמכניסים הזמנה ללקוח שלא קיים?</prompt>
+    <answer correct="false">הלקוח נוצר באופן אוטומטי</answer>
+    <answer correct="false">ההזמנה נשמרת עם אזהרה</answer>
+    <answer correct="true">ה-INSERT נכשל עם שגיאה</answer>
+    <answer correct="false">customer_id מקבל NULL</answer>
+    <explanation lang="he">מפתח זר שומר על שלמות ההפניות: שורה לא יכולה להפנות לשורת אב שלא קיימת.</explanation>
+  </question>
+  <question id="prog_sql_077" level="2">
+    <prompt lang="he">איזה ביטוי בתקן SQL מחזיר את התאריך של היום?</prompt>
+    <answer correct="false">TODAY()</answer>
+    <answer correct="false">DATE_TODAY()</answer>
+    <answer correct="true">CURRENT_DATE</answer>
+    <answer correct="false">THIS_DAY</answer>
+    <explanation lang="he">CURRENT_DATE היא הדרך התקנית, ו-PostgreSQL, MySQL ו-SQLite תומכים בה.</explanation>
+  </question>
+  <question id="prog_sql_078" level="2">
+    <prompt lang="he">מה פירוש ORDER BY 2 ב-SELECT name, price FROM products ORDER BY 2?</prompt>
+    <answer correct="true">מיון לפי price, העמודה השנייה</answer>
+    <answer correct="false">החזרה של 2 השורות הראשונות בלבד</answer>
+    <answer correct="false">מיון לפי name ואז לפי price</answer>
+    <answer correct="false">מיון של כל שורה לפי המספר 2</answer>
+    <explanation lang="he">מספר ב-ORDER BY מפנה למיקום ברשימת ה-SELECT, ולכן 2 הוא price. שמות של עמודות קריאים יותר.</explanation>
+  </question>
+  <question id="prog_sql_079" level="2">
+    <prompt lang="he">למה SQL נקראת שפה הצהרתית (declarative)?</prompt>
+    <answer correct="true">מתארים מה רוצים לקבל, לא איך</answer>
+    <answer correct="false">חייבים להצהיר על כל משתנה מראש</answer>
+    <answer correct="false">היא מריצה פקודות שורה אחר שורה</answer>
+    <answer correct="false">היא רק מגדירה טבלאות</answer>
+    <explanation lang="he">מתארים אילו שורות רוצים, והמתכנן (query planner) של מסד הנתונים מחליט איך למצוא אותן.</explanation>
+  </question>
+  <question id="prog_sql_080" level="2">
+    <prompt lang="he">מה מחזירה MIN(name) עבור 'pear', 'apple' ו-'fig'?</prompt>
+    <answer correct="false">'pear'</answer>
+    <answer correct="true">'apple'</answer>
+    <answer correct="false">'fig'</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="he">על טקסט, MIN ו-MAX עובדות לפי סדר אלפביתי (collation), ולכן 'apple' מגיע ראשון.</explanation>
+  </question>
+  <question id="prog_sql_081" level="3">
+    <prompt lang="he">ב-PostgreSQL, מה מחזירה SELECT NULL = NULL?</prompt>
+    <answer correct="false">TRUE</answer>
+    <answer correct="true">NULL</answer>
+    <answer correct="false">FALSE</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">כל השוואה עם NULL נותנת "לא ידוע", ש-SQL מציג כ-NULL. כדי לבדוק NULL משתמשים ב-IS NULL.</explanation>
+  </question>
+  <question id="prog_sql_082" level="3">
+    <prompt lang="he">בטבלה t יש ערכי x של 1, NULL ו-3. מה מחזירה SELECT COUNT(*), COUNT(x) FROM t?</prompt>
+    <answer correct="false">3, 3</answer>
+    <answer correct="true">3, 2</answer>
+    <answer correct="false">2, 2</answer>
+    <answer correct="false">2, 3</answer>
+    <explanation lang="he">COUNT(*) סופרת את כל השורות, ו-COUNT(x) סופרת רק שורות שבהן x אינו NULL.</explanation>
+  </question>
+  <question id="prog_sql_083" level="3">
+    <prompt lang="he">מה התוצאה של 2 NOT IN (1, NULL, 3)?</prompt>
+    <answer correct="false">TRUE</answer>
+    <answer correct="true">NULL</answer>
+    <answer correct="false">FALSE</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">פירוש הביטוי הוא 2 &lt;&gt; 1 AND 2 &lt;&gt; NULL AND 2 &lt;&gt; 3. החלק עם NULL לא ידוע, ולכן כל התוצאה היא NULL.</explanation>
+  </question>
+  <question id="prog_sql_084" level="3">
+    <prompt lang="he">באיזה סדר לוגי מחושבות הפסוקיות האלה?</prompt>
+    <answer correct="false">SELECT, FROM, WHERE, GROUP BY</answer>
+    <answer correct="true">FROM, WHERE, GROUP BY, SELECT</answer>
+    <answer correct="false">WHERE, FROM, SELECT, GROUP BY</answer>
+    <answer correct="false">FROM, GROUP BY, WHERE, SELECT</answer>
+    <explanation lang="he">מבחינה לוגית, FROM בונה את השורות, WHERE מסנן אותן, GROUP BY מקבץ אותן, ורק אז SELECT מחשב את הפלט.</explanation>
+  </question>
+  <question id="prog_sql_085" level="3">
+    <prompt lang="he">למה SELECT price * 2 AS p FROM t WHERE p &gt; 10 נכשלת ב-PostgreSQL?</prompt>
+    <answer correct="false">p היא מילה שמורה ב-PostgreSQL</answer>
+    <answer correct="true">WHERE רץ לפני ש-SELECT מגדיר את p</answer>
+    <answer correct="false">כינויים חייבים להיות בתוך מירכאות</answer>
+    <answer correct="false">WHERE לא יכול לחשב על עמודות</answer>
+    <explanation lang="he">WHERE מחושב לפני רשימת ה-SELECT, ולכן הכינוי p עוד לא קיים. אפשר לחזור על הביטוי עצמו במקומו.</explanation>
+  </question>
+  <question id="prog_sql_086" level="3">
+    <prompt lang="he">האם אפשר להשתמש ב-ORDER BY בכינוי של עמודה מרשימת ה-SELECT?</prompt>
+    <answer correct="true">כן, ORDER BY רץ אחרי SELECT</answer>
+    <answer correct="false">לא, אפשר להשתמש בו רק ב-WHERE</answer>
+    <answer correct="false">לא, כינויים עובדים רק ב-GROUP BY</answer>
+    <answer correct="false">רק כשיש בשאילתה DISTINCT</answer>
+    <explanation lang="he">ORDER BY מחושב אחרי רשימת ה-SELECT, ולכן אפשר להפנות בו לכינויים, למשל ORDER BY total DESC.</explanation>
+  </question>
+  <question id="prog_sql_087" level="3">
+    <prompt lang="he">מה נותן ROW_NUMBER() OVER (ORDER BY score DESC) לכל שורה?</prompt>
+    <answer correct="false">את המיקום שלה בטבלה על הדיסק</answer>
+    <answer correct="false">את מספר השורות עם אותו score</answer>
+    <answer correct="true">מספר ייחודי לפי score, החל מ-1</answer>
+    <answer correct="false">אותו מספר לציונים שווים</answer>
+    <explanation lang="he">ROW_NUMBER ממספרת את השורות 1, 2, 3 וכן הלאה לפי סדר החלון. גם שורות עם ערך שווה מקבלות מספרים שונים.</explanation>
+  </question>
+  <question id="prog_sql_088" level="3">
+    <prompt lang="he">הציונים 10, 20, 20, 30 ממוינים בסדר עולה. איזה RANK ואיזה DENSE_RANK מקבל 30?</prompt>
+    <answer correct="false">RANK 3, DENSE_RANK 4</answer>
+    <answer correct="false">RANK 3, DENSE_RANK 3</answer>
+    <answer correct="false">RANK 4, DENSE_RANK 4</answer>
+    <answer correct="true">RANK 4, DENSE_RANK 3</answer>
+    <explanation lang="he">שתיהן נותנות לשני ה-20 את הדירוג 2. אחר כך RANK מדלגת ל-4, ו-DENSE_RANK ממשיכה ל-3.</explanation>
+  </question>
+  <question id="prog_sql_089" level="3">
+    <prompt lang="he">מה מחזירה LAG(price) OVER (ORDER BY day)?</prompt>
+    <answer correct="false">את ה-price של השורה הבאה</answer>
+    <answer correct="false">את ה-price הנמוך ביותר עד כה</answer>
+    <answer correct="true">את ה-price של השורה הקודמת</answer>
+    <answer correct="false">את ה-price הממוצע של היום</answer>
+    <explanation lang="he">LAG מסתכלת שורה אחת אחורה לפי סדר החלון, ו-LEAD מסתכלת קדימה. בשורה הראשונה LAG מחזירה NULL.</explanation>
+  </question>
+  <question id="prog_sql_090" level="3">
+    <prompt lang="he">מה עושה PARTITION BY dept בביטוי SUM(salary) OVER (PARTITION BY dept)?</prompt>
+    <answer correct="true">מחשב את הסכום בנפרד לכל dept</answer>
+    <answer correct="false">מפצל את הטבלה לקבצים לפי dept</answer>
+    <answer correct="false">משאיר שורה אחת לכל dept</answer>
+    <answer correct="false">ממיין את השורות לפי dept</answer>
+    <explanation lang="he">כל שורה מקבלת את סך המשכורות של המחלקה שלה, ובניגוד ל-GROUP BY, כל השורות נשארות.</explanation>
+  </question>
+  <question id="prog_sql_091" level="3">
+    <prompt lang="he">איזה ביטוי חלון נותן סכום מצטבר של amount לפי date?</prompt>
+    <answer correct="false">SUM(amount) GROUP BY date</answer>
+    <answer correct="true">SUM(amount) OVER (ORDER BY date)</answer>
+    <answer correct="false">COUNT(amount) OVER (date)</answer>
+    <answer correct="false">SUM(amount) OVER (PARTITION BY date)</answer>
+    <explanation lang="he">כשיש ORDER BY בתוך OVER, הפונקציה SUM מחברת את כל השורות מהראשונה ועד השורה הנוכחית.</explanation>
+  </question>
+  <question id="prog_sql_092" level="3">
+    <prompt lang="he">מה מגדיר WITH big AS (SELECT ...) SELECT * FROM big?</prompt>
+    <answer correct="false">טבלה שנשמרת בדיסק</answer>
+    <answer correct="true">תת-שאילתה עם שם, שנקראת CTE</answer>
+    <answer correct="false">view קבוע</answer>
+    <answer correct="false">stored procedure בשם big</answer>
+    <explanation lang="he">CTE (Common Table Expression) נותן שם לתת-שאילתה שקיימת רק בזמן הריצה של הפקודה הזאת.</explanation>
+  </question>
+  <question id="prog_sql_093" level="3">
+    <prompt lang="he">מתי WHERE EXISTS (subquery) מתקיים?</prompt>
+    <answer correct="false">כשה-subquery לא מחזיר אף ערך NULL</answer>
+    <answer correct="false">כשה-subquery מחזיר את הערך TRUE</answer>
+    <answer correct="false">כשיש ל-subquery עמודה אחת בלבד</answer>
+    <answer correct="true">כשה-subquery מחזיר שורה כלשהי</answer>
+    <explanation lang="he">EXISTS בודק רק אם חוזרת לפחות שורה אחת. הערכים שבשורה עצמה לא משנים.</explanation>
+  </question>
+  <question id="prog_sql_094" level="3">
+    <prompt lang="he">מה הופך subquery ל-correlated (מתואם)?</prompt>
+    <answer correct="false">הוא מחזיר ערך אחד בלבד</answer>
+    <answer correct="false">יש בו פונקציית צבירה כמו MAX</answer>
+    <answer correct="true">הוא מפנה לשאילתה החיצונית</answer>
+    <answer correct="false">הוא כתוב בתוך פסוקית FROM</answer>
+    <explanation lang="he">subquery מתואם משתמש בערכים מהשורה הנוכחית של השאילתה החיצונית, ולכן לוגית הוא רץ פעם אחת לכל שורה.</explanation>
+  </question>
+  <question id="prog_sql_095" level="3">
+    <prompt lang="he">מה מחזיר FULL OUTER JOIN?</prompt>
+    <answer correct="false">רק את השורות שיש להן התאמה</answer>
+    <answer correct="true">את כל השורות משתי הטבלאות</answer>
+    <answer correct="false">את כל השורות השמאליות וההתאמות שלהן</answer>
+    <answer correct="false">כל זוג אפשרי של שורות משתיהן</answer>
+    <explanation lang="he">FULL JOIN שומר גם שורות בלי התאמה משתי הטבלאות וממלא את הצד החסר ב-NULL. ב-MySQL אין FULL JOIN.</explanation>
+  </question>
+  <question id="prog_sql_096" level="3">
+    <prompt lang="he">A RIGHT JOIN B מחזיר את אותן שורות כמו איזה JOIN?</prompt>
+    <answer correct="false">A LEFT JOIN B</answer>
+    <answer correct="false">A INNER JOIN B</answer>
+    <answer correct="true">B LEFT JOIN A</answer>
+    <answer correct="false">B CROSS JOIN A</answer>
+    <explanation lang="he">RIGHT JOIN שומר את כל השורות של הטבלה הימנית. החלפת סדר הטבלאות ושימוש ב-LEFT JOIN נותנים אותן שורות.</explanation>
+  </question>
+  <question id="prog_sql_097" level="3">
+    <prompt lang="he">מה מחזיר query1 INTERSECT query2?</prompt>
+    <answer correct="false">שורות שנמצאות באחת מהשאילתות</answer>
+    <answer correct="false">שורות שב-query1 ולא ב-query2</answer>
+    <answer correct="true">שורות שמופיעות בשתיהן</answer>
+    <answer correct="false">כל זוג של שורות משתי השאילתות</answer>
+    <explanation lang="he">INTERSECT משאיר רק שורות ששתי השאילתות מחזירות. כמו UNION, הוא מסיר כפילויות אלא אם כותבים ALL.</explanation>
+  </question>
+  <question id="prog_sql_098" level="3">
+    <prompt lang="he">שאילתה A מחזירה 1, 2, 3 ושאילתה B מחזירה 2, 3, 4. מה מחזיר A EXCEPT B?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">2, 3</answer>
+    <answer correct="false">1, 4</answer>
+    <explanation lang="he">EXCEPT מחזיר את השורות של השאילתה הראשונה שלא מופיעות בשנייה, ולכן נשאר רק 1.</explanation>
+  </question>
+  <question id="prog_sql_099" level="3">
+    <prompt lang="he">למה כותבים total / NULLIF(count, 0)?</prompt>
+    <answer correct="true">כדי להימנע מחלוקה באפס</answer>
+    <answer correct="false">כדי לעגל את התוצאה</answer>
+    <answer correct="false">כדי להפוך NULL ל-0</answer>
+    <answer correct="false">כדי לספור שורות שאינן NULL</answer>
+    <explanation lang="he">NULLIF מחזירה NULL כששני הארגומנטים שלה שווים. חלוקה ב-NULL נותנת NULL במקום שגיאה.</explanation>
+  </question>
+  <question id="prog_sql_100" level="3">
+    <prompt lang="he">מה עושה ON DELETE CASCADE על מפתח זר?</prompt>
+    <answer correct="false">חוסם מחיקה של שורת אב שיש לה ילדים</answer>
+    <answer correct="true">מוחק את שורות הילד יחד עם שורת האב</answer>
+    <answer correct="false">מציב NULL במפתח של שורות הילד</answer>
+    <answer correct="false">מוחק את האב יחד עם הילד האחרון שלו</answer>
+    <explanation lang="he">כשמוחקים שורת אב, CASCADE מוחק גם את השורות שמפנות אליה. SET NULL היה מנקה את המפתח שלהן.</explanation>
+  </question>
+  <question id="prog_sql_101" level="3">
+    <prompt lang="he">מה עושה CHECK (quantity &gt; 0) על עמודה?</prompt>
+    <answer correct="false">סופר כמה שורות גדולות מ-0</answer>
+    <answer correct="false">הופך ערכים שליליים ל-0</answer>
+    <answer correct="true">דוחה ערכים שלא עומדים בתנאי</answer>
+    <answer correct="false">מסתיר שורות שה-quantity בהן 0</answer>
+    <explanation lang="he">אילוץ CHECK גורם ל-INSERT או UPDATE להיכשל כשהתנאי שלו לא מתקיים, ולכן quantity חייב להיות חיובי.</explanation>
+  </question>
+  <question id="prog_sql_102" level="3">
+    <prompt lang="he">מה דורשת הצורה הנורמלית הראשונה (1NF)?</prompt>
+    <answer correct="false">שבכל טבלה יהיה לפחות מפתח זר אחד</answer>
+    <answer correct="true">שכל עמודה תחזיק ערך אטומי אחד</answer>
+    <answer correct="false">שאף עמודה לא תהיה תלויה בעמודה אחרת</answer>
+    <answer correct="false">שלכל עמודה יהיה אינדקס משלה</answer>
+    <explanation lang="he">1NF אוסרת רשימות או קבוצות חוזרות בתוך עמודה אחת, כמו tags = 'red,blue'. במקום זה שומרים ערך אחד בכל שורה.</explanation>
+  </question>
+  <question id="prog_sql_103" level="3">
+    <prompt lang="he">המפתח הוא (order_id, product_id), ו-product_name תלוי רק ב-product_id. מה זה מפר?</prompt>
+    <answer correct="true">2NF: אין תלות בחלק מהמפתח</answer>
+    <answer correct="false">1NF: ערך אחד בכל עמודה</answer>
+    <answer correct="false">3NF: אין תלויות טרנזיטיביות</answer>
+    <answer correct="false">שלמות ישות: אין מפתח NULL</answer>
+    <explanation lang="he">2NF דורשת שכל עמודה שאינה מפתח תהיה תלויה במפתח כולו. את product_name מעבירים לטבלת products.</explanation>
+  </question>
+  <question id="prog_sql_104" level="3">
+    <prompt lang="he">ב-employees(id, dept_id, dept_name), העמודה dept_name תלויה ב-dept_id. מה זה מפר?</prompt>
+    <answer correct="false">1NF: ערך אחד בכל עמודה</answer>
+    <answer correct="false">2NF: אין תלות בחלק מהמפתח</answer>
+    <answer correct="false">שלמות ישות: אין מפתח NULL</answer>
+    <answer correct="true">3NF: אין תלויות טרנזיטיביות</answer>
+    <explanation lang="he">3NF אוסרת עמודות שאינן מפתח שתלויות בעמודות אחרות שאינן מפתח: id → dept_id → dept_name.</explanation>
+  </question>
+  <question id="prog_sql_105" level="3">
+    <prompt lang="he">מה זה denormalization?</prompt>
+    <answer correct="false">הסרה של כל המפתחות הזרים</answer>
+    <answer correct="false">פיצול של טבלאות גדולות</answer>
+    <answer correct="false">מחיקה של שורות כפולות</answer>
+    <answer correct="true">הוספת כפילות כדי להאיץ קריאות</answer>
+    <explanation lang="he">דה-נורמליזציה שומרת חלק מהנתונים פעמיים, למשל סכום בטבלת orders, כדי לחסוך JOINs. המחיר: לשמור על העותקים מסונכרנים.</explanation>
+  </question>
+  <question id="prog_sql_106" level="3">
+    <prompt lang="he">מה החיסרון בהוספת אינדקסים רבים לטבלה?</prompt>
+    <answer correct="false">SELECT מתחיל להחזיר שורות שגויות</answer>
+    <answer correct="true">INSERT ו-UPDATE נעשים איטיים</answer>
+    <answer correct="false">אי אפשר יותר לבצע JOIN עם הטבלה</answer>
+    <answer correct="false">המפתחות הראשיים מפסיקים לעבוד</answer>
+    <explanation lang="he">כל אינדקס צריך להתעדכן בכל INSERT, UPDATE ו-DELETE, וכל אחד מהם גם תופס מקום אחסון.</explanation>
+  </question>
+  <question id="prog_sql_107" level="3">
+    <prompt lang="he">מה מציג EXPLAIN לפני שאילתה?</prompt>
+    <answer correct="false">את השורות שהשאילתה הייתה מחזירה</answer>
+    <answer correct="false">טקסט עזרה לכל מילת מפתח</answer>
+    <answer correct="true">את תוכנית הביצוע שמסד הנתונים ישתמש בה</answer>
+    <answer correct="false">את השגיאות שהשאילתה גרמה בעבר</answer>
+    <explanation lang="he">EXPLAIN מציג את תוכנית הביצוע: באילו אינדקסים ובאילו שיטות JOIN ישתמשו, ומה העלות המשוערת.</explanation>
+  </question>
+  <question id="prog_sql_108" level="3">
+    <prompt lang="he">ב-ACID, מה פירוש Atomicity?</prompt>
+    <answer correct="true">טרנזקציה מתבצעת כולה או בכלל לא</answer>
+    <answer correct="false">כל שורה נשמרת בנפרד</answer>
+    <answer correct="false">הנתונים מפוצלים ליחידות קטנות</answer>
+    <answer correct="false">נתונים שנשמרו שורדים קריסה</answer>
+    <explanation lang="he">Atomicity פירושה שהשינויים של טרנזקציה מתבצעים במלואם או בכלל לא, אף פעם לא בחצי.</explanation>
+  </question>
+  <question id="prog_sql_109" level="3">
+    <prompt lang="he">ב-ACID, מה פירוש Durability?</prompt>
+    <answer correct="false">שאילתות שרצות אף פעם לא נקטעות</answer>
+    <answer correct="true">שינויים אחרי COMMIT שורדים קריסת מערכת</answer>
+    <answer correct="false">החומרה בנויה להחזיק שנים רבות</answer>
+    <answer correct="false">אי אפשר למחוק טבלאות בטעות</answer>
+    <explanation lang="he">אחרי ש-COMMIT מסתיים, השינויים שמורים בבטחה, בדרך כלל ביומן (log), ושורדים קריסה או הפסקת חשמל.</explanation>
+  </question>
+  <question id="prog_sql_110" level="3">
+    <prompt lang="he">מה זה dirty read?</prompt>
+    <answer correct="false">קריאה מטבלה שאין עליה שום אינדקס</answer>
+    <answer correct="false">קריאה של שורות שמלאות בערכי NULL</answer>
+    <answer correct="true">קריאת שינויים לפני ה-COMMIT שלהם</answer>
+    <answer correct="false">קריאה של טקסט עם קידוד שבור</answer>
+    <explanation lang="he">ב-dirty read רואים שינויים של טרנזקציה אחרת לפני ה-COMMIT שלה. אם היא תבוטל, הנתונים האלה בכלל לא היו קיימים.</explanation>
+  </question>
+  <question id="prog_sql_111" level="3">
+    <prompt lang="he">ב-PostgreSQL וב-SQLite, איזו פסוקית הופכת INSERT ל-upsert?</prompt>
+    <answer correct="false">ON DUPLICATE KEY UPDATE</answer>
+    <answer correct="true">ON CONFLICT ... DO UPDATE</answer>
+    <answer correct="false">IF EXISTS UPDATE</answer>
+    <answer correct="false">WHEN MATCHED UPDATE</answer>
+    <explanation lang="he">INSERT ... ON CONFLICT (key) DO UPDATE SET ... מעדכן את השורה הקיימת במקום להיכשל על מפתח כפול.</explanation>
+  </question>
+  <question id="prog_sql_112" level="3">
+    <prompt lang="he">באיזו פסוקית MySQL משתמש כדי לבצע upsert עם INSERT?</prompt>
+    <answer correct="true">ON DUPLICATE KEY UPDATE</answer>
+    <answer correct="false">ON CONFLICT DO UPDATE</answer>
+    <answer correct="false">WHEN MATCHED THEN UPDATE</answer>
+    <answer correct="false">UPSERT INTO</answer>
+    <explanation lang="he">INSERT ... ON DUPLICATE KEY UPDATE col = ... משנה את השורה הקיימת כשמפתח ראשי או ייחודי היה חוזר על עצמו.</explanation>
+  </question>
+  <question id="prog_sql_113" level="3">
+    <prompt lang="he">באיזו פקודה SQL Server משתמש כדי להכניס או לעדכן שורות בפעולה אחת?</prompt>
+    <answer correct="false">UPSERT</answer>
+    <answer correct="false">REPLACE</answer>
+    <answer correct="true">MERGE</answer>
+    <answer correct="false">COMBINE</answer>
+    <explanation lang="he">MERGE מתאים שורות מקור לטבלת יעד: WHEN MATCHED THEN UPDATE, ו-WHEN NOT MATCHED THEN INSERT.</explanation>
+  </question>
+  <question id="prog_sql_114" level="3">
+    <prompt lang="he">ב-PostgreSQL, מה מחזירה SELECT 7 / 2?</prompt>
+    <answer correct="true">3</answer>
+    <answer correct="false">3.5</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">3.50</answer>
+    <explanation lang="he">חלוקה של שני מספרים שלמים נותנת מספר שלם, והשבר נחתך. כדי לקבל 3.5 כותבים 7 / 2.0.</explanation>
+  </question>
+  <question id="prog_sql_115" level="3">
+    <prompt lang="he">a LEFT JOIN b ON ... WHERE b.status = 'paid'. מה קורה לשורות של a שאין להן התאמה ב-b?</prompt>
+    <answer correct="true">הן נעלמות, כמו ב-inner join</answer>
+    <answer correct="false">הן נשארות עם NULL בעמודות של b</answer>
+    <answer correct="false">הן נשארות עם status שהוא 'paid'</answer>
+    <answer correct="false">השאילתה נכשלת עם שגיאה</answer>
+    <explanation lang="he">בשורות בלי התאמה ה-status הוא NULL, ו-NULL = 'paid' לא מתקיים. כדי להשאיר אותן מעבירים את התנאי ל-ON.</explanation>
+  </question>
+  <question id="prog_sql_116" level="3">
+    <prompt lang="he">איזו שאילתה מוצאת כתובות email שמופיעות יותר מפעם אחת ב-users?</prompt>
+    <answer correct="true">GROUP BY email HAVING COUNT(*) &gt; 1</answer>
+    <answer correct="false">WHERE COUNT(email) &gt; 1</answer>
+    <answer correct="false">SELECT DISTINCT email</answer>
+    <answer correct="false">ORDER BY email HAVING COUNT(*) &gt; 1</answer>
+    <explanation lang="he">מקבצים לפי email ומשאירים קבוצות עם יותר משורה אחת. ב-WHERE אי אפשר להשתמש ב-COUNT, ולכן צריך HAVING.</explanation>
+  </question>
+  <question id="prog_sql_117" level="3">
+    <prompt lang="he">ב-PostgreSQL, מה לא תקין ב-SELECT dept, name, COUNT(*) FROM emp GROUP BY dept?</prompt>
+    <answer correct="false">ל-COUNT(*) חייבת להיות עמודה בתוכה</answer>
+    <answer correct="true">name לא מקובצת ולא מחושבת בצבירה</answer>
+    <answer correct="false">GROUP BY חייב לבוא לפני FROM</answer>
+    <answer correct="false">dept חייבת להופיע אחרונה</answer>
+    <explanation lang="he">בכל קבוצה יש הרבה ערכי name, ולכן PostgreSQL דוחה את השאילתה. SQLite מאפשר אותה ובוחר name משורה כלשהי.</explanation>
+  </question>
+  <question id="prog_sql_118" level="3">
+    <prompt lang="he">מה מאפשר WITH RECURSIVE לשאילתה?</prompt>
+    <answer correct="true">לעבור על היררכיות כמו מבנה ארגוני</answer>
+    <answer correct="false">להריץ אותה שאילתה במקביל</answer>
+    <answer correct="false">להריץ שאילתה לפי טיימר קבוע</answer>
+    <answer correct="false">לקרוא ל-stored procedure</answer>
+    <explanation lang="he">CTE רקורסיבי מפנה לעצמו: שאילתת עוגן מתחילה אותו, והחלק הרקורסיבי מוסיף שורות עד שהוא לא מחזיר עוד שורות.</explanation>
+  </question>
+  <question id="prog_sql_119" level="3">
+    <prompt lang="he">במה materialized view שונה מ-view רגיל?</prompt>
+    <answer correct="false">אי אפשר לשלוף ממנו נתונים</answer>
+    <answer correct="true">הוא שומר את שורות התוצאה</answer>
+    <answer correct="false">הוא תמיד מציג נתונים עדכניים</answer>
+    <answer correct="false">הוא יכול להכיל שורה אחת בלבד</answer>
+    <explanation lang="he">materialized view שומר את התוצאה של השאילתה, ולכן קריאה ממנו מהירה, אבל הנתונים מתיישנים עד שמרעננים אותו.</explanation>
+  </question>
+  <question id="prog_sql_120" level="3">
+    <prompt lang="he">מה זה trigger?</prompt>
+    <answer correct="false">שאילתה שרצה כל לילה לפי לוח זמנים</answer>
+    <answer correct="false">אינדקס שמעדכן את עצמו</answer>
+    <answer correct="true">קוד שרץ ב-INSERT, UPDATE או DELETE</answer>
+    <answer correct="false">התראה על שאילתות איטיות</answer>
+    <explanation lang="he">trigger מוצמד לטבלה ורץ אוטומטית לפני או אחרי הכנסה, עדכון או מחיקה של שורות.</explanation>
+  </question>
+  <question id="prog_sql_121" level="4">
+    <prompt lang="he">יש אינדקס על (last_name, first_name). לאיזה סינון הוא מתאים במיוחד?</prompt>
+    <answer correct="false">WHERE first_name = 'Dana'</answer>
+    <answer correct="true">WHERE last_name = 'Cohen'</answer>
+    <answer correct="false">WHERE first_name LIKE '%a'</answer>
+    <answer correct="false">WHERE first_name &lt;&gt; 'Dana'</answer>
+    <explanation lang="he">אינדקס מורכב ממוין לפי העמודה הראשונה ואז לפי השנייה. סינון על העמודה המובילה משתמש בו ישירות.</explanation>
+  </question>
+  <question id="prog_sql_122" level="4">
+    <prompt lang="he">על email יש אינדקס B-tree רגיל. למה WHERE LOWER(email) = 'a@b.com' עלול לא להשתמש בו?</prompt>
+    <answer correct="false">אסור להשתמש בפונקציה LOWER בתוך WHERE</answer>
+    <answer correct="false">האינדקס עובד רק עם ORDER BY</answer>
+    <answer correct="true">הוא בנוי על email ולא על LOWER(email)</answer>
+    <answer correct="false">אי אפשר לבנות אינדקס על עמודות טקסט</answer>
+    <explanation lang="he">פונקציה על העמודה מסתירה אותה מאינדקס רגיל. הפתרון הוא אינדקס על הביטוי LOWER(email) עצמו.</explanation>
+  </question>
+  <question id="prog_sql_123" level="4">
+    <prompt lang="he">למה אינדקס B-tree על name לא מאיץ את WHERE name LIKE '%son'?</prompt>
+    <answer correct="false">LIKE אף פעם לא משתמש באינדקס</answer>
+    <answer correct="false">% בהתחלה הוא שגיאת תחביר</answer>
+    <answer correct="true">תחילת הערך לא ידועה</answer>
+    <answer correct="false">האינדקס שומר את השמות הפוך</answer>
+    <explanation lang="he">B-tree מסודר לפי התווים הראשונים. כש-% בהתחלה אין תחילית לחפש לפיה, בניגוד ל-'abc%'.</explanation>
+  </question>
+  <question id="prog_sql_124" level="4">
+    <prompt lang="he">מה זה covering index עבור שאילתה?</prompt>
+    <answer correct="false">אינדקס על כל העמודות של הטבלה</answer>
+    <answer correct="true">אינדקס עם כל העמודות שהיא צריכה</answer>
+    <answer correct="false">אינדקס שכולל את המפתח הראשי</answer>
+    <answer correct="false">אינדקס שמשותף לשתי טבלאות שונות</answer>
+    <explanation lang="he">כשהאינדקס מכיל את כל העמודות שהשאילתה קוראת, אפשר לענות מתוך האינדקס בלי לגשת לטבלה עצמה.</explanation>
+  </question>
+  <question id="prog_sql_125" level="4">
+    <prompt lang="he">מה זה non-repeatable read?</prompt>
+    <answer correct="false">קריאת נתונים לפני שעברו COMMIT</answer>
+    <answer correct="false">שאילתה שנכשלת כשמריצים אותה שוב</answer>
+    <answer correct="true">שורה שמשתנה בין שתי קריאות</answer>
+    <answer correct="false">שורות חדשות שמופיעות בשאילתת טווח</answer>
+    <explanation lang="he">באותה טרנזקציה קוראים את אותה שורה פעמיים והיא השתנתה, כי טרנזקציה אחרת ביצעה בינתיים UPDATE ו-COMMIT.</explanation>
+  </question>
+  <question id="prog_sql_126" level="4">
+    <prompt lang="he">מה זה phantom read?</prompt>
+    <answer correct="false">קריאת שורה שהשינוי בה בוטל</answer>
+    <answer correct="true">שאילתה חוזרת שמחזירה שורות חדשות</answer>
+    <answer correct="false">שורה עם עמודה בלתי נראית</answer>
+    <answer correct="false">deadlock בין שני קוראים</answer>
+    <explanation lang="he">טרנזקציה מריצה שוב שאילתה עם תנאי ורואה שורות חדשות שטרנזקציה אחרת הכניסה וביצעה להן COMMIT.</explanation>
+  </question>
+  <question id="prog_sql_127" level="4">
+    <prompt lang="he">מה עושים רוב מסדי הנתונים כשהם מזהים deadlock?</prompt>
+    <answer correct="false">מחכים עד ש-timeout יסיים את שתיהן</answer>
+    <answer correct="false">מפעילים מחדש את שרת מסד הנתונים</answer>
+    <answer correct="true">מבטלים את אחת מהטרנזקציות</answer>
+    <answer correct="false">מבצעים COMMIT לשתי הטרנזקציות</answer>
+    <explanation lang="he">ב-deadlock שתי טרנזקציות מחכות כל אחת לנעילה של השנייה. מסד הנתונים מבטל אחת מהן, והשנייה ממשיכה.</explanation>
+  </question>
+  <question id="prog_sql_128" level="4">
+    <prompt lang="he">מה מבטיחה רמת הבידוד SERIALIZABLE?</prompt>
+    <answer correct="false">שהטרנזקציות באמת רצות אחת-אחת</answer>
+    <answer correct="false">שאף פעם לא לוקחים נעילות</answer>
+    <answer correct="false">שקריאות לא רואות נתונים שעברו COMMIT</answer>
+    <answer correct="true">תוצאה כאילו רצו אחת אחרי השנייה</answer>
+    <explanation lang="he">SERIALIZABLE היא הרמה המחמירה ביותר: טרנזקציות שרצות במקביל מתנהגות כאילו רצו בזו אחר זו בסדר כלשהו.</explanation>
+  </question>
+  <question id="prog_sql_129" level="4">
+    <prompt lang="he">באיזו רמת בידוד PostgreSQL משתמש כברירת מחדל?</prompt>
+    <answer correct="false">READ UNCOMMITTED</answer>
+    <answer correct="false">REPEATABLE READ</answer>
+    <answer correct="false">SERIALIZABLE</answer>
+    <answer correct="true">READ COMMITTED</answer>
+    <explanation lang="he">ברירת המחדל של PostgreSQL היא READ COMMITTED: כל פקודה רואה נתונים שעברו COMMIT לפני שהתחילה.</explanation>
+  </question>
+  <question id="prog_sql_130" level="4">
+    <prompt lang="he">באיזו רמת בידוד מנוע InnoDB של MySQL משתמש כברירת מחדל?</prompt>
+    <answer correct="true">REPEATABLE READ</answer>
+    <answer correct="false">READ COMMITTED</answer>
+    <answer correct="false">READ UNCOMMITTED</answer>
+    <answer correct="false">SERIALIZABLE</answer>
+    <explanation lang="he">ברירת המחדל של InnoDB היא REPEATABLE READ, וכך טרנזקציה ממשיכה לראות את ה-snapshot מהקריאה הראשונה שלה.</explanation>
+  </question>
+  <question id="prog_sql_131" level="4">
+    <prompt lang="he">ב-PostgreSQL, מה עושה SELECT ... FOR UPDATE?</prompt>
+    <answer correct="false">משנה בבת אחת כל שורה שהיא בוחרת</answer>
+    <answer correct="true">נועלת את השורות עד סוף הטרנזקציה</answer>
+    <answer correct="false">מעתיקה את השורות לטבלה זמנית</answer>
+    <answer correct="false">מריצה את השאילתה שוב אחרי כל עדכון</answer>
+    <explanation lang="he">FOR UPDATE נועלת את השורות שהיא מחזירה, כך שטרנזקציות אחרות לא יכולות לשנות אותן עד ה-COMMIT.</explanation>
+  </question>
+  <question id="prog_sql_132" level="4">
+    <prompt lang="he">ORM טוען 100 פוסטים, ואז את הכותב של כל פוסט בנפרד. כמה שאילתות רצות?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">101</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">100</answer>
+    <explanation lang="he">זו בעיית N+1: שאילתה אחת לפוסטים, ועוד 100 שאילתות, אחת לכל כותב.</explanation>
+  </question>
+  <question id="prog_sql_133" level="4">
+    <prompt lang="he">מה פתרון נפוץ לבעיית N+1 ב-ORM?</prompt>
+    <answer correct="true">eager loading עם JOIN או IN</answer>
+    <answer correct="false">הוספת אינדקס נוסף לכל טבלה</answer>
+    <answer correct="false">הרצה במקביל של כל השאילתות</answer>
+    <answer correct="false">שמירה במטמון של השאילתה הראשונה</answer>
+    <explanation lang="he">eager loading מביא את כל הכותבים בבת אחת, עם JOIN או עם שאילתת WHERE id IN (...) אחת, וכך 101 שאילתות הופכות ל-1 או 2.</explanation>
+  </question>
+  <question id="prog_sql_134" level="4">
+    <prompt lang="he">האם placeholder כמו ? יכול לייצג שם של טבלה ב-prepared statement?</prompt>
+    <answer correct="true">לא, הם יכולים לייצג רק ערכים</answer>
+    <answer correct="false">כן, כל שם או ערך</answer>
+    <answer correct="false">כן, אבל רק בתוך SELECT</answer>
+    <answer correct="false">רק טבלאות, לא עמודות</answer>
+    <explanation lang="he">פרמטרים מעבירים רק ערכי נתונים. שמות של טבלאות ועמודות צריכים להגיע מרשימה קבועה ומאושרת בקוד.</explanation>
+  </question>
+  <question id="prog_sql_135" level="4">
+    <prompt lang="he">למה NOT EXISTS בטוח יותר בדרך כלל מ-NOT IN עם subquery?</prompt>
+    <answer correct="false">NOT EXISTS תמיד רץ מהר יותר</answer>
+    <answer correct="true">NULL ב-subquery לא משבש אותו</answer>
+    <answer correct="false">NOT IN אינו חלק מתקן SQL</answer>
+    <answer correct="false">NOT EXISTS מתעלם מה-WHERE</answer>
+    <explanation lang="he">אם ה-subquery מחזיר NULL, הביטוי NOT IN לא מחזיר אף שורה. NOT EXISTS רק בודק אם יש שורות מתאימות.</explanation>
+  </question>
+  <question id="prog_sql_136" level="4">
+    <prompt lang="he">איזו שאילתה מציגה לקוחות שאין להם הזמנות?</prompt>
+    <answer correct="false">INNER JOIN orders, WHERE o.id IS NULL</answer>
+    <answer correct="false">LEFT JOIN orders, WHERE o.id = 0</answer>
+    <answer correct="true">LEFT JOIN orders, WHERE o.id IS NULL</answer>
+    <answer correct="false">CROSS JOIN orders, WHERE o.id IS NULL</answer>
+    <explanation lang="he">LEFT JOIN שומר לקוחות בלי הזמנות וממלא את העמודות של o ב-NULL. השארה של השורות האלה בלבד נקראת anti-join.</explanation>
+  </question>
+  <question id="prog_sql_137" level="4">
+    <prompt lang="he">customers c LEFT JOIN orders o עם GROUP BY c.id. מה ייתן 0 ללקוח בלי הזמנות?</prompt>
+    <answer correct="false">COUNT(*)</answer>
+    <answer correct="true">COUNT(o.id)</answer>
+    <answer correct="false">SUM(c.id)</answer>
+    <answer correct="false">COUNT(c.id)</answer>
+    <explanation lang="he">השורה בלי ההתאמה היא עדיין שורה, ולכן COUNT(*) נותן 1. COUNT(o.id) מדלג על ה-NULL ונותן 0.</explanation>
+  </question>
+  <question id="prog_sql_138" level="4">
+    <prompt lang="he">מה מחזירה LAG(x, 1, 0) OVER (ORDER BY d) בשורה הראשונה?</prompt>
+    <answer correct="false">NULL</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">את ה-x של השורה עצמה</answer>
+    <answer correct="true">0</answer>
+    <explanation lang="he">הארגומנט השני הוא כמה שורות להסתכל אחורה, והשלישי הוא ערך ברירת המחדל כשאין שורה כזו.</explanation>
+  </question>
+  <question id="prog_sql_139" level="4">
+    <prompt lang="he">איך מקבלים את 3 העובדים עם המשכורת הגבוהה ביותר בכל מחלקה?</prompt>
+    <answer correct="true">ROW_NUMBER() לכל dept, ואז rn &lt;= 3</answer>
+    <answer correct="false">GROUP BY dept עם LIMIT 3</answer>
+    <answer correct="false">ORDER BY salary DESC LIMIT 3</answer>
+    <answer correct="false">MAX(salary) HAVING COUNT(*) = 3</answer>
+    <explanation lang="he">ממספרים שורות עם ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary DESC) בתת-שאילתה, ואז משאירים rn &lt;= 3.</explanation>
+  </question>
+  <question id="prog_sql_140" level="4">
+    <prompt lang="he">למה WHERE ROW_NUMBER() OVER (ORDER BY x) &lt;= 3 נכשל?</prompt>
+    <answer correct="false">ל-ROW_NUMBER חייב להיות PARTITION BY</answer>
+    <answer correct="true">פונקציות חלון מחושבות אחרי WHERE</answer>
+    <answer correct="false">WHERE לא יכול להשוות מספרים</answer>
+    <answer correct="false">OVER מותר רק בתוך view</answer>
+    <explanation lang="he">פונקציות חלון מחושבות אחרי WHERE, GROUP BY ו-HAVING. מסננים לפיהן בשאילתה חיצונית או ב-CTE.</explanation>
+  </question>
+  <question id="prog_sql_141" level="4">
+    <prompt lang="he">מה מחזיר CASE WHEN x &gt; 10 THEN 'big' END כש-x הוא 5?</prompt>
+    <answer correct="false">'small'</answer>
+    <answer correct="false">''</answer>
+    <answer correct="true">NULL</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">כשאין ענף ELSE ואף תנאי לא מתקיים, CASE מחזיר NULL.</explanation>
+  </question>
+  <question id="prog_sql_142" level="4">
+    <prompt lang="he">בשאילתה עם GROUP BY, איזה ביטוי סופר רק שורות שה-status שלהן 'paid'?</prompt>
+    <answer correct="false">COUNT(status = 'paid')</answer>
+    <answer correct="false">COUNT(*) HAVING status = 'paid'</answer>
+    <answer correct="false">COUNT(CASE WHEN status &lt;&gt; 'paid' THEN 1 END)</answer>
+    <answer correct="true">COUNT(CASE WHEN status = 'paid' THEN 1 END)</answer>
+    <explanation lang="he">CASE נותן 1 לשורות paid ו-NULL לשאר, ו-COUNT מדלג על NULL. COUNT(status = 'paid') סופר כל status שאינו NULL.</explanation>
+  </question>
+  <question id="prog_sql_143" level="4">
+    <prompt lang="he">ב-MySQL, מה מחזירה SELECT 1 / 2?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">NULL</answer>
+    <answer correct="true">0.5000</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">ב-MySQL האופרטור / תמיד מחלק עם שבר ונותן 0.5000. לחלוקה שלמה משתמשים ב-DIV. ב-PostgreSQL וב-SQLite התוצאה 0.</explanation>
+  </question>
+  <question id="prog_sql_144" level="4">
+    <prompt lang="he">איזה אופרטור ב-PostgreSQL מבצע LIKE שלא תלוי בגודל האותיות?</prompt>
+    <answer correct="false">LIKE ANY</answer>
+    <answer correct="false">SIMILAR TO</answer>
+    <answer correct="false">~~</answer>
+    <answer correct="true">ILIKE</answer>
+    <explanation lang="he">ILIKE עובד כמו LIKE אבל מתעלם מגודל האותיות. ב-PostgreSQL, LIKE רגיל רגיש לגודל אותיות.</explanation>
+  </question>
+  <question id="prog_sql_145" level="4">
+    <prompt lang="he">למה מתאים LIKE '%!%%' ESCAPE '!'?</prompt>
+    <answer correct="true">לטקסט שיש בו את הסימן % עצמו</answer>
+    <answer correct="false">לטקסט שיש בו את הצירוף !%</answer>
+    <answer correct="false">לטקסט שמסתיים בסימן !</answer>
+    <answer correct="false">לכל טקסט, כי % מתאים לכול</answer>
+    <explanation lang="he">ESCAPE '!' הופך את התו שאחרי ! לתו רגיל, ולכן !% הוא סימן % אמיתי בין שני תווים כלליים.</explanation>
+  </question>
+  <question id="prog_sql_146" level="4">
+    <prompt lang="he">created_at הוא timestamp. למה BETWEEN '2024-01-01' AND '2024-01-31' עלול לפספס שורות?</prompt>
+    <answer correct="false">BETWEEN לא כולל את תאריכי הקצה</answer>
+    <answer correct="true">הוא נעצר ב-31 בינואר, 00:00</answer>
+    <answer correct="false">תאריכים חייבים להיכתב כמספרים</answer>
+    <answer correct="false">BETWEEN לא עובד עם תאריכים</answer>
+    <explanation lang="he">ערך הסיום הוא חצות בתחילת 31 בינואר. עדיף created_at &gt;= '2024-01-01' AND created_at &lt; '2024-02-01'.</explanation>
+  </question>
+  <question id="prog_sql_147" level="4">
+    <prompt lang="he">x הוא 3. האם WHERE x BETWEEN 5 AND 1 מתקיים?</prompt>
+    <answer correct="false">כן, הגבולות מתחלפים אוטומטית</answer>
+    <answer correct="false">כן, 3 נמצא בין 1 ל-5</answer>
+    <answer correct="false">הוא גורם לשגיאה</answer>
+    <answer correct="true">לא: x &gt;= 5 AND x &lt;= 1</answer>
+    <explanation lang="he">BETWEEN a AND b פירושו x &gt;= a AND x &lt;= b, ולכן טווח הפוך תמיד שקרי. ב-PostgreSQL יש BETWEEN SYMMETRIC.</explanation>
+  </question>
+  <question id="prog_sql_148" level="4">
+    <prompt lang="he">למה SELECT a, b FROM t1 UNION SELECT c FROM t2 נכשלת?</prompt>
+    <answer correct="false">UNION חייב ORDER BY</answer>
+    <answer correct="false">שמות העמודות שונים</answer>
+    <answer correct="true">מספר העמודות שונה</answer>
+    <answer correct="false">UNION עובד רק על טבלה אחת</answer>
+    <explanation lang="he">כל שאילתה ב-UNION חייבת להחזיר אותו מספר עמודות עם טיפוסים תואמים. השמות יכולים להיות שונים.</explanation>
+  </question>
+  <question id="prog_sql_149" level="4">
+    <prompt lang="he">ב-PostgreSQL, איזו פסוקית גורמת ל-INSERT להחזיר את ה-id שנוצר לשורה החדשה?</prompt>
+    <answer correct="false">OUTPUT id</answer>
+    <answer correct="true">RETURNING id</answer>
+    <answer correct="false">SELECT LAST id</answer>
+    <answer correct="false">WITH id</answer>
+    <explanation lang="he">INSERT ... RETURNING id מחזיר את הערכים של השורה החדשה. גם SQLite תומך בזה, וב-SQL Server משתמשים ב-OUTPUT.</explanation>
+  </question>
+  <question id="prog_sql_150" level="4">
+    <prompt lang="he">במה TRUNCATE TABLE t שונה מ-DELETE FROM t?</prompt>
+    <answer correct="true">מרוקן את הטבלה מהר, בלי WHERE</answer>
+    <answer correct="false">מוחק את הטבלה ואת ההגדרה שלה</answer>
+    <answer correct="false">מוחק רק שורות שיש בהן NULL</answer>
+    <answer correct="false">מעביר את השורות לטבלת ארכיון</answer>
+    <explanation lang="he">TRUNCATE מוחק את כל השורות בפעולה מהירה אחת במקום שורה אחר שורה. הוא לא מסנן, והטבלה עצמה נשארת.</explanation>
+  </question>
+  <question id="prog_sql_151" level="4">
+    <prompt lang="he">מה עושה ROLLBACK TO SAVEPOINT s?</prompt>
+    <answer correct="false">מסיימת את כל הטרנזקציה</answer>
+    <answer correct="false">מוחקת את ה-savepoint ומבצעת COMMIT</answer>
+    <answer correct="true">מבטלת רק את השינויים שאחרי s</answer>
+    <answer correct="false">משחזרת את מסד הנתונים מגיבוי</answer>
+    <explanation lang="he">savepoint מסמן נקודה בתוך טרנזקציה. חזרה אליה מבטלת את מה שנעשה אחריה, והטרנזקציה נשארת פתוחה.</explanation>
+  </question>
+  <question id="prog_sql_152" level="4">
+    <prompt lang="he">ב-PostgreSQL, במה EXPLAIN ANALYZE שונה מ-EXPLAIN?</prompt>
+    <answer correct="false">הוא רק בודק את התחביר של השאילתה</answer>
+    <answer correct="true">הוא מריץ את השאילתה ומציג זמנים אמיתיים</answer>
+    <answer correct="false">הוא משכתב את השאילתה לריצה מהירה יותר</answer>
+    <answer correct="false">הוא מציג תוכנית לכל טבלה במסד</answer>
+    <explanation lang="he">EXPLAIN ANALYZE באמת מריץ את השאילתה, ולכן UPDATE בתוכו משנה נתונים. כדי להיות בטוחים עוטפים אותו בטרנזקציה.</explanation>
+  </question>
+  <question id="prog_sql_153" level="4">
+    <prompt lang="he">בתוכנית של PostgreSQL מופיע Seq Scan on orders. מה זה אומר?</prompt>
+    <answer correct="true">קוראים את כל שורות הטבלה</answer>
+    <answer correct="false">קוראים שורות דרך אינדקס</answer>
+    <answer correct="false">ממיינים את הטבלה לפי sequence</answer>
+    <answer correct="false">סורקים רק את השורות החדשות</answer>
+    <explanation lang="he">Seq Scan קורא את כל השורות בטבלה. בטבלה גדולה עם סינון חד, זה סימן נפוץ לכך שחסר אינדקס.</explanation>
+  </question>
+  <question id="prog_sql_154" level="4">
+    <prompt lang="he">ב-PostgreSQL, איך materialized view מקבל נתונים חדשים?</prompt>
+    <answer correct="false">אוטומטית בכל כתיבה לטבלאות שלו</answer>
+    <answer correct="false">בכל פעם ששולפים ממנו נתונים</answer>
+    <answer correct="true">עם REFRESH MATERIALIZED VIEW</answer>
+    <answer correct="false">רק כשמוחקים אותו ויוצרים מחדש</answer>
+    <explanation lang="he">PostgreSQL שומר את התוצאה פעם אחת, ומעדכן אותה רק כשמריצים REFRESH MATERIALIZED VIEW.</explanation>
+  </question>
+  <question id="prog_sql_155" level="4">
+    <prompt lang="he">ב-PostgreSQL, ב-trigger ברמת שורה על UPDATE, מה הם OLD ו-NEW?</prompt>
+    <answer correct="false">השמות הישן והחדש של הטבלה</answer>
+    <answer correct="true">השורה לפני השינוי ואחריו</answer>
+    <answer correct="false">השורה הקודמת והשורה הבאה</answer>
+    <answer correct="false">הגרסה הישנה והחדשה של ה-trigger</answer>
+    <explanation lang="he">OLD מכיל את ערכי השורה לפני ה-UPDATE, ו-NEW את הערכים אחריו. trigger מסוג BEFORE יכול גם לשנות את NEW.</explanation>
+  </question>
+  <question id="prog_sql_156" level="4">
+    <prompt lang="he">מה אפשר לקרוא לו בתוך SELECT, למשל SELECT f(x) FROM t?</prompt>
+    <answer correct="false">stored procedure</answer>
+    <answer correct="false">trigger מסוג AFTER INSERT</answer>
+    <answer correct="true">פונקציה שהמשתמש הגדיר</answer>
+    <answer correct="false">savepoint של טרנזקציה</answer>
+    <explanation lang="he">פונקציות מחזירות ערך ואפשר לשלב אותן בביטויים. procedures מריצים בנפרד עם CALL או EXEC.</explanation>
+  </question>
+  <question id="prog_sql_157" level="4">
+    <prompt lang="he">איך שומרים בדרך כלל קשר רבים-לרבים בין students ל-courses?</prompt>
+    <answer correct="false">עמודת רשימה course_ids בתוך students</answer>
+    <answer correct="false">מפתח זר בכל טבלה אל הטבלה השנייה</answer>
+    <answer correct="false">טבלה אחת שמחזיקה סטודנטים וקורסים</answer>
+    <answer correct="true">טבלת קישור עם שני מפתחות זרים</answer>
+    <explanation lang="he">טבלת קישור כמו enrollments(student_id, course_id) מחזיקה שורה לכל זוג, ולרוב יש לה מפתח מורכב.</explanation>
+  </question>
+  <question id="prog_sql_158" level="4">
+    <prompt lang="he">מה פשרה אופיינית של מסד מסמכים כמו MongoDB לעומת SQL?</prompt>
+    <answer correct="true">סכמה גמישה, אבל JOINs חלשים יותר</answer>
+    <answer correct="false">סכמה נוקשה, ואין תמיכה באינדקסים</answer>
+    <answer correct="false">JOINs מהירים יותר, אבל אין שאילתות</answer>
+    <answer correct="false">תחביר SQL, אבל בלי טרנזקציות</answer>
+    <explanation lang="he">מסמכים יכולים להכיל נתונים מקוננים בלי סכמה קבועה, אבל קשרים בין collections מסובכים יותר מ-JOINs ב-SQL.</explanation>
+  </question>
+  <question id="prog_sql_159" level="4">
+    <prompt lang="he">באילו שאילתות אינדקס B-tree יכול לעזור ואינדקס hash לא?</prompt>
+    <answer correct="false">בדיקות שוויון, כמו id = 5</answer>
+    <answer correct="false">חיפוש לפי מפתח ראשי</answer>
+    <answer correct="true">בדיקות טווח, כמו price &gt; 100</answer>
+    <answer correct="false">ספירת השורות בטבלה</answer>
+    <explanation lang="he">B-tree שומר את המפתחות ממוינים ולכן משרת טווחים ו-ORDER BY. אינדקס hash תומך רק בחיפושי שוויון.</explanation>
+  </question>
+  <question id="prog_sql_160" level="4">
+    <prompt lang="he">ב-PostgreSQL או ב-MySQL, איזה טיפוס מתאים ביותר לסכומי כסף כמו 19.99?</prompt>
+    <answer correct="false">FLOAT</answer>
+    <answer correct="false">DOUBLE</answer>
+    <answer correct="true">DECIMAL(10, 2)</answer>
+    <answer correct="false">VARCHAR(10)</answer>
+    <explanation lang="he">DECIMAL (או NUMERIC) שומר ספרות עשרוניות במדויק. FLOAT ו-DOUBLE בינאריים ולא יכולים לייצג 0.1 במדויק.</explanation>
+  </question>
+  <question id="prog_sql_161" level="5">
+    <prompt lang="he">x הוא 10, 20, 20, 30. מה SUM(x) OVER (ORDER BY x) בשורה הראשונה עם 20?</prompt>
+    <answer correct="false">30</answer>
+    <answer correct="false">20</answer>
+    <answer correct="false">80</answer>
+    <answer correct="true">50</answer>
+    <explanation lang="he">מסגרת ברירת המחדל היא RANGE עד השורה הנוכחית, והיא כוללת את כל השווים לה, ולכן שני ה-20 מקבלים 50. עם ROWS יתקבל 30.</explanation>
+  </question>
+  <question id="prog_sql_162" level="5">
+    <prompt lang="he">למה LAST_VALUE(x) OVER (ORDER BY d) מחזירה לרוב את ה-x של השורה הנוכחית?</prompt>
+    <answer correct="false">LAST_VALUE מתעלמת מה-ORDER BY</answer>
+    <answer correct="false">היא קוראת את הטבלה בסדר הפוך</answer>
+    <answer correct="false">ORDER BY d ממיין בסדר יורד</answer>
+    <answer correct="true">המסגרת הרגילה נגמרת בשורה הזאת</answer>
+    <explanation lang="he">כשיש ORDER BY, המסגרת מגיעה רק עד השורה הנוכחית. מוסיפים ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING.</explanation>
+  </question>
+  <question id="prog_sql_163" level="5">
+    <prompt lang="he">הטבלה t ריקה. כמה שורות מחזירה SELECT COUNT(*) FROM t GROUP BY x?</prompt>
+    <answer correct="true">אף שורה</answer>
+    <answer correct="false">שורה אחת עם 0</answer>
+    <answer correct="false">שורה אחת עם NULL</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">עם GROUP BY יש שורת פלט אחת לכל קבוצה, ובטבלה ריקה אין קבוצות. בלי GROUP BY מתקבלת שורה עם 0.</explanation>
+  </question>
+  <question id="prog_sql_164" level="5">
+    <prompt lang="he">הטבלה t ריקה. מה מחזירה SELECT SUM(x) FROM t?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">אף שורה</answer>
+    <answer correct="true">NULL</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">בלי GROUP BY פונקציית צבירה מחזירה שורה אחת. SUM של אפס ערכים היא NULL, ולכן כותבים COALESCE(SUM(x), 0).</explanation>
+  </question>
+  <question id="prog_sql_165" level="5">
+    <prompt lang="he">על price מוגדר CHECK (price &gt; 0) בלי NOT NULL. מה קורה כשמכניסים NULL?</prompt>
+    <answer correct="false">ה-CHECK דוחה את השורה</answer>
+    <answer correct="false">ה-NULL הופך ל-0</answer>
+    <answer correct="true">השורה מתקבלת</answer>
+    <answer correct="false">ה-CHECK מבוטל</answer>
+    <explanation lang="he">CHECK נכשל רק כשהתנאי שלו שקרי. NULL &gt; 0 הוא "לא ידוע", ולכן השורה עוברת. כדי לחסום מוסיפים NOT NULL.</explanation>
+  </question>
+  <question id="prog_sql_166" level="5">
+    <prompt lang="he">ב-PostgreSQL, כמה שורות עם email שהוא NULL מותרות כברירת מחדל בעמודה עם UNIQUE(email)?</prompt>
+    <answer correct="false">רק אחת</answer>
+    <answer correct="true">כל מספר</answer>
+    <answer correct="false">אף אחת</answer>
+    <answer correct="false">לכל היותר שתיים</answer>
+    <explanation lang="he">ערכי NULL אינם שווים זה לזה ולכן לא מתנגשים. אילוץ UNIQUE ב-SQL Server מתיר רק NULL אחד.</explanation>
+  </question>
+  <question id="prog_sql_167" level="5">
+    <prompt lang="he">ב-SQLite, למה FOREIGN KEY עלול לא למנוע שורה יתומה?</prompt>
+    <answer correct="false">אין ב-SQLite תחביר FOREIGN KEY</answer>
+    <answer correct="false">הבדיקה נעשית רק ב-COMMIT</answer>
+    <answer correct="false">הוא עובד רק על עמודות INTEGER</answer>
+    <answer correct="true">האכיפה כבויה כברירת מחדל</answer>
+    <explanation lang="he">מטעמי תאימות לאחור, SQLite בודק מפתחות זרים רק אחרי PRAGMA foreign_keys = ON בכל חיבור.</explanation>
+  </question>
+  <question id="prog_sql_168" level="5">
+    <prompt lang="he">בלוגיקה התלת-ערכית של SQL, מה התוצאה של NULL AND FALSE?</prompt>
+    <answer correct="false">NULL</answer>
+    <answer correct="false">TRUE</answer>
+    <answer correct="true">FALSE</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">FALSE AND כל ערך הוא FALSE, ולכן הצד הלא ידוע לא משנה. לעומת זאת, NULL AND TRUE הוא NULL.</explanation>
+  </question>
+  <question id="prog_sql_169" level="5">
+    <prompt lang="he">ב-PostgreSQL, מה עושה a IS NOT DISTINCT FROM b?</prompt>
+    <answer correct="false">כמו a &lt;&gt; b, אבל מהר יותר</answer>
+    <answer correct="false">בודק ש-a ו-b שונים זה מזה</answer>
+    <answer correct="false">משווה שורות שלמות, לא ערכים</answer>
+    <answer correct="true">שוויון שבו שני NULL נחשבים שווים</answer>
+    <explanation lang="he">זה שוויון בטוח ל-NULL: השוואה של NULL ל-NULL נותנת TRUE, ושל NULL ל-1 נותנת FALSE. ב-MySQL כותבים &lt;=&gt;.</explanation>
+  </question>
+  <question id="prog_sql_170" level="5">
+    <prompt lang="he">ב-MySQL, מה מחזירה CONCAT('a', NULL, 'b')?</prompt>
+    <answer correct="false">'ab'</answer>
+    <answer correct="false">'aNULLb'</answer>
+    <answer correct="false">'a b'</answer>
+    <answer correct="true">NULL</answer>
+    <explanation lang="he">ב-MySQL, CONCAT מחזירה NULL אם אחד הארגומנטים הוא NULL. ב-PostgreSQL הפונקציה מדלגת על NULL ומחזירה 'ab'.</explanation>
+  </question>
+  <question id="prog_sql_171" level="5">
+    <prompt lang="he">ב-PostgreSQL, מה מקבלים אחרי SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED?</prompt>
+    <answer correct="false">dirty reads של שורות בלי COMMIT</answer>
+    <answer correct="false">שגיאה: הרמה לא נתמכת</answer>
+    <answer correct="false">התנהגות של SERIALIZABLE</answer>
+    <answer correct="true">התנהגות של READ COMMITTED</answer>
+    <explanation lang="he">PostgreSQL מקבל את ההגדרה אבל מתייחס אליה כ-READ COMMITTED, ולכן dirty reads לא קורים בו אף פעם.</explanation>
+  </question>
+  <question id="prog_sql_172" level="5">
+    <prompt lang="he">שתי טרנזקציות קוראות stock = 10, כל אחת כותבת 9 ומבצעת COMMIT. איזו אנומליה זו?</prompt>
+    <answer correct="false">Dirty read</answer>
+    <answer correct="false">Phantom read</answer>
+    <answer correct="false">Deadlock</answer>
+    <answer correct="true">Lost update</answer>
+    <explanation lang="he">הורדה אחת דרסה את השנייה, ולכן stock הוא 9 במקום 8. הפתרון: UPDATE ... SET stock = stock - 1 או נעילת שורות.</explanation>
+  </question>
+  <question id="prog_sql_173" level="5">
+    <prompt lang="he">ב-PostgreSQL, SELECT רגיל קורא שורה שטרנזקציה אחרת מעדכנת. מה קורה?</prompt>
+    <answer correct="false">הקורא מחכה ל-COMMIT</answer>
+    <answer correct="false">הקורא מקבל שגיאה של התנגשות</answer>
+    <answer correct="true">הוא רואה את הגרסה שעברה COMMIT</answer>
+    <answer correct="false">הכותב מחכה עד שהקורא יסיים</answer>
+    <explanation lang="he">MVCC שומר גרסאות ישנות של שורות, ולכן קוראים רואים תמונת מצב עקבית. קוראים לא חוסמים כותבים, וכותבים לא חוסמים קוראים.</explanation>
+  </question>
+  <question id="prog_sql_174" level="5">
+    <prompt lang="he">מהי דרך מקובלת לצמצם deadlocks בין טרנזקציות?</prompt>
+    <answer correct="false">להוסיף אינדקס לכל עמודה</answer>
+    <answer correct="false">להשתמש ב-READ UNCOMMITTED בכל חיבור</answer>
+    <answer correct="false">להימנע מ-COMMIT בתוך טרנזקציה</answer>
+    <answer correct="true">לנעול שורות תמיד באותו סדר קבוע</answer>
+    <explanation lang="he">אם כל הטרנזקציות נועלות באותו סדר, למשל לפי id, אף שתיים מהן לא יחכו זו לזו במעגל.</explanation>
+  </question>
+  <question id="prog_sql_175" level="5">
+    <prompt lang="he">עמודים עמוקים עם OFFSET 100000 איטיים. מה הפתרון המקובל?</prompt>
+    <answer correct="true">WHERE id &gt; last_seen_id ORDER BY id</answer>
+    <answer correct="false">כמה צעדי OFFSET קטנים יותר במקום אחד</answer>
+    <answer correct="false">SELECT DISTINCT לפני ה-LIMIT</answer>
+    <answer correct="false">ORDER BY RANDOM() LIMIT 20</answer>
+    <explanation lang="he">OFFSET עדיין קורא ומשליך את כל השורות שמדלגים עליהן. keyset pagination קופץ ישר למפתח האחרון שנראה, דרך האינדקס.</explanation>
+  </question>
+  <question id="prog_sql_176" level="5">
+    <prompt lang="he">מה עושה optimistic locking עם עמודת version?</prompt>
+    <answer correct="false">נועל את הטבלה לפני כל קריאה</answer>
+    <answer correct="false">מנסה כל שאילתה שלוש פעמים</answer>
+    <answer correct="false">נותן למסד לבחור רמת נעילה</answer>
+    <answer correct="true">מעדכן רק אם ה-version לא השתנה</answer>
+    <explanation lang="he">לא מחזיקים נעילה בזמן העבודה. UPDATE ... WHERE id = ? AND version = ? משנה 0 שורות אם מישהו אחר שמר קודם.</explanation>
+  </question>
+  <question id="prog_sql_177" level="5">
+    <prompt lang="he">ב-InnoDB של MySQL, איך השורות של טבלה מאורגנות פיזית?</prompt>
+    <answer correct="false">לפי סדר ההכנסה, ב-heap</answer>
+    <answer correct="false">ממוינות לפי האינדקס האחרון שנוצר</answer>
+    <answer correct="false">בסדר אקראי על הדיסק</answer>
+    <answer correct="true">באינדקס מקובץ לפי המפתח הראשי</answer>
+    <explanation lang="he">InnoDB שומר את השורות בתוך ה-B-tree של המפתח הראשי, ולכן אינדקסים משניים מפנים לשורות לפי ערך המפתח הראשי.</explanation>
+  </question>
+  <question id="prog_sql_178" level="5">
+    <prompt lang="he">מה זה CREATE INDEX ... WHERE status = 'open' ב-PostgreSQL?</prompt>
+    <answer correct="false">אינדקס שנבדק פעמיים</answer>
+    <answer correct="false">כלל שחוסם ערכי status אחרים</answer>
+    <answer correct="false">אינדקס שרק views משתמשים בו</answer>
+    <answer correct="true">partial index על השורות המתאימות</answer>
+    <explanation lang="he">partial index מכסה רק שורות שעונות על ה-WHERE שלו, ולכן הוא קטן ומהיר לשאילתות על שורות פתוחות.</explanation>
+  </question>
+  <question id="prog_sql_179" level="5">
+    <prompt lang="he">ב-95% מהשורות is_active = true. למה המתכנן עשוי לוותר על האינדקס לסינון הזה?</prompt>
+    <answer correct="true">קריאה של כל הטבלה זולה יותר</answer>
+    <answer correct="false">אי אפשר לבנות אינדקס על עמודה בוליאנית</answer>
+    <answer correct="false">האינדקס משמש רק לערך false</answer>
+    <answer correct="false">אינדקסים עובדים רק על עמודות ייחודיות</answer>
+    <explanation lang="he">כשהסינון מתאים לרוב השורות, גישה דרך האינדקס יקרה יותר ממעבר רציף אחד. אינדקס משתלם בסינון חד.</explanation>
+  </question>
+  <question id="prog_sql_180" level="5">
+    <prompt lang="he">ב-PostgreSQL, מה עושה INCLUDE (name) ב-CREATE INDEX ON users (email) INCLUDE (name)?</prompt>
+    <answer correct="false">מוסיף עמודת מפתח שנייה למיון</answer>
+    <answer correct="false">בודק ש-name ייחודי</answer>
+    <answer correct="true">שומר את name כעמודה שאינה מפתח</answer>
+    <answer correct="false">יוצר מפתח זר לטבלת name</answer>
+    <explanation lang="he">INCLUDE שומר את name ברמת העלים של האינדקס בלי למיין לפיו, וכך חיפוש לפי email יכול להתבצע כ-index-only scan.</explanation>
+  </question>
+  <question id="prog_sql_181" level="5">
+    <prompt lang="he">למה אחרי טעינה גדולה של נתונים שאילתות עלולות לבחור תוכניות גרועות עד שמריצים ANALYZE?</prompt>
+    <answer correct="false">האינדקסים נמחקו בזמן הטעינה</answer>
+    <answer correct="false">השורות החדשות עדיין רק בזיכרון</answer>
+    <answer correct="true">הסטטיסטיקות של המתכנן ישנות</answer>
+    <answer correct="false">הטבלאות נשארו נעולות</answer>
+    <explanation lang="he">המתכנן מעריך כמויות שורות לפי סטטיסטיקות שמורות. ANALYZE מרענן אותן כך שההערכות יתאימו לנתונים החדשים.</explanation>
+  </question>
+  <question id="prog_sql_182" level="5">
+    <prompt lang="he">ב-PostgreSQL, האם הוספת FOREIGN KEY יוצרת אינדקס על העמודה המפנה?</prompt>
+    <answer correct="false">כן, אינדקס B-tree בכל פעם</answer>
+    <answer correct="true">לא, צריך ליצור אותו ידנית</answer>
+    <answer correct="false">רק עם ON DELETE CASCADE</answer>
+    <answer correct="false">כן, אבל רק בטבלאות קטנות</answer>
+    <explanation lang="he">PostgreSQL מחייב אינדקס רק על המפתח שאליו מפנים. בלי אינדקס על עמודת הילד, JOINs ומחיקת אב איטיים. MySQL יוצר אותו.</explanation>
+  </question>
+  <question id="prog_sql_183" level="5">
+    <prompt lang="he">ב-PostgreSQL, INSERT לוקח id 7 מ-sequence ומתבטל ב-ROLLBACK. מה יקבל ה-INSERT הבא?</prompt>
+    <answer correct="false">7 שוב, כי היה ROLLBACK</answer>
+    <answer correct="true">8, המספר 7 לא חוזר לשימוש</answer>
+    <answer correct="false">1, ה-sequence מתחיל מחדש</answer>
+    <answer correct="false">שגיאה עד שמאפסים אותו</answer>
+    <explanation lang="he">ערכי sequence לא מתבטלים ב-ROLLBACK, כדי שהכנסות במקביל לא יחכו זו לזו. חורים במספור ה-id הם תקינים.</explanation>
+  </question>
+  <question id="prog_sql_184" level="5">
+    <prompt lang="he">ב-INSERT ... ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, מה זה EXCLUDED?</prompt>
+    <answer correct="true">השורה שניסו להכניס ולא נכנסה</answer>
+    <answer correct="false">השורה שכבר קיימת בטבלה</answer>
+    <answer correct="false">השורות שהפקודה מחקה</answer>
+    <answer correct="false">העמודות שלא צוינו ב-INSERT</answer>
+    <explanation lang="he">EXCLUDED מכיל את השורה המוצעת. name = EXCLUDED.name מעתיק את הערך החדש לשורה הקיימת.</explanation>
+  </question>
+  <question id="prog_sql_185" level="5">
+    <prompt lang="he">ב-MySQL, מה עושה REPLACE INTO כשהמפתח הראשי כבר קיים?</prompt>
+    <answer correct="true">מוחק את השורה הישנה ואז מכניס</answer>
+    <answer correct="false">מעדכן רק את העמודות ששונו</answer>
+    <answer correct="false">מתעלם מהשורה החדשה בשקט</answer>
+    <answer correct="false">נכשל עם שגיאת מפתח כפול</answer>
+    <explanation lang="he">REPLACE מוחק את השורה המתנגשת ומכניס שורה חדשה, וזה מפעיל triggers של מחיקה ועלול לגרום למחיקות ב-CASCADE.</explanation>
+  </question>
+  <question id="prog_sql_186" level="5">
+    <prompt lang="he">ב-PostgreSQL, מה עושה SELECT COUNT(*) FROM t HAVING COUNT(*) &gt; 5?</prompt>
+    <answer correct="false">נכשלת: HAVING דורש GROUP BY</answer>
+    <answer correct="false">מסננת כל שורה לפי הספירה שלה</answer>
+    <answer correct="true">מתייחסת לכל הטבלה כקבוצה אחת</answer>
+    <answer correct="false">מחזירה שורה אחת לכל ערך</answer>
+    <explanation lang="he">בלי GROUP BY כל הטבלה היא קבוצה אחת. השאילתה מחזירה שורה אחת אם יש ב-t יותר מ-5 שורות, ואחרת אף שורה.</explanation>
+  </question>
+  <question id="prog_sql_187" level="5">
+    <prompt lang="he">בשאילתה יש LIMIT 10 בלי ORDER BY. אילו שורות יחזרו?</prompt>
+    <answer correct="true">10 שורות כלשהן, הסדר אינו מוגדר</answer>
+    <answer correct="false">10 השורות הראשונות שהוכנסו לטבלה</answer>
+    <answer correct="false">10 השורות עם ה-id הנמוך ביותר</answer>
+    <answer correct="false">10 השורות שנקראו לאחרונה</answer>
+    <explanation lang="he">בלי ORDER BY, SQL לא מבטיח שום סדר. השורות יכולות להשתנות בגלל התוכנית, סריקה מקבילית או עדכונים.</explanation>
+  </question>
+  <question id="prog_sql_188" level="5">
+    <prompt lang="he">ב-PostgreSQL או ב-SQL Server, מה מוסיף GROUP BY ROLLUP (year, month) לתוצאה?</prompt>
+    <answer correct="true">סיכומי ביניים לכל שנה וסיכום כולל</answer>
+    <answer correct="false">שורה לכל חודש, גם לחודשים ריקים</answer>
+    <answer correct="false">מיון של השורות לפי שנה ואז חודש</answer>
+    <answer correct="false">סכום מצטבר לאורך השורות</answer>
+    <explanation lang="he">ROLLUP מוסיף שורות שמקובצות לפי year בלבד ושורה בלי קיבוץ בכלל, עם NULL בעמודות שסוכמו.</explanation>
+  </question>
+  <question id="prog_sql_189" level="5">
+    <prompt lang="he">מה מחשב AVG(x) OVER (ORDER BY d ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)?</prompt>
+    <answer correct="false">את הממוצע של כל הטבלה</answer>
+    <answer correct="false">את הממוצע של כל שורה שנייה</answer>
+    <answer correct="false">את הממוצע של 2 השורות הקודמות</answer>
+    <answer correct="true">ממוצע נע של עד 3 שורות</answer>
+    <explanation lang="he">המסגרת כוללת את השורה הנוכחית ואת שתי השורות שלפניה, ולכן כל שורה מקבלת ממוצע של עד שלוש שורות.</explanation>
+  </question>
+  <question id="prog_sql_190" level="5">
+    <prompt lang="he">ב-SQLite מכניסים 'hello' לעמודת INTEGER בטבלה רגילה. מה קורה?</prompt>
+    <answer correct="true">הערך נשמר כטקסט</answer>
+    <answer correct="false">נכשל עם שגיאת טיפוס</answer>
+    <answer correct="false">הערך נשמר כ-0</answer>
+    <answer correct="false">הערך נשמר כ-NULL</answer>
+    <explanation lang="he">SQLite משתמש ב-type affinity: הוא ממיר ערכים כשאפשר, ואחרת שומר אותם כמו שהם. טבלאות STRICT דוחות הכנסה כזאת.</explanation>
+  </question>
+  <question id="prog_sql_191" level="5">
+    <prompt lang="he">ב-SQL Server, מה מחזירה LEN('abc   ') (המחרוזת נגמרת בשלושה רווחים)?</prompt>
+    <answer correct="false">6</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">NULL</answer>
+    <answer correct="true">3</answer>
+    <explanation lang="he">LEN מתעלמת מרווחים בסוף המחרוזת ולכן מחזירה 3. DATALENGTH סופרת בתים, כולל הרווחים.</explanation>
+  </question>
+  <question id="prog_sql_192" level="5">
+    <prompt lang="he">ב-SQLite, מה מחזירה SELECT 10 / 0?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">שגיאה</answer>
+    <answer correct="false">Infinity</answer>
+    <answer correct="true">NULL</answer>
+    <explanation lang="he">SQLite מחזיר NULL בחלוקה באפס. PostgreSQL ו-SQL Server זורקים במקום זאת שגיאת חלוקה באפס.</explanation>
+  </question>
+  <question id="prog_sql_193" level="5">
+    <prompt lang="he">כמה טרנזקציות יכולות לכתוב למסד SQLite אחד באותו רגע?</prompt>
+    <answer correct="false">אחת לכל טבלה</answer>
+    <answer correct="true">רק אחת</answer>
+    <answer correct="false">אחת לכל ליבת מעבד</answer>
+    <answer correct="false">כל מספר</answer>
+    <explanation lang="he">SQLite מתיר כותב אחד בכל פעם לכל מסד. במצב WAL קוראים ממשיכים בזמן הכתיבה, אבל כתיבות ממתינות בתור.</explanation>
+  </question>
+  <question id="prog_sql_194" level="5">
+    <prompt lang="he">מה מונעת רמת REPEATABLE READ של PostgreSQL, למרות שתקן SQL מתיר זאת ברמה הזאת?</prompt>
+    <answer correct="false">Dirty reads</answer>
+    <answer correct="false">Non-repeatable reads</answer>
+    <answer correct="true">Phantom reads</answer>
+    <answer correct="false">Deadlocks</answer>
+    <explanation lang="he">REPEATABLE READ ב-PostgreSQL משתמשת ב-snapshot אחד לכל הטרנזקציה, ולכן שורות חדשות של אחרים לא מופיעות.</explanation>
+  </question>
+  <question id="prog_sql_195" level="5">
+    <prompt lang="he">מה עושה WITH CHECK OPTION ב-view שמוגדר עם WHERE region = 'EU'?</prompt>
+    <answer correct="true">חוסם כתיבות שהתוצאה שלהן מחוץ ל-'EU'</answer>
+    <answer correct="false">בודק מחדש את ה-SQL של ה-view בכל קריאה</answer>
+    <answer correct="false">מסתיר שורות שה-region שלהן NULL</answer>
+    <answer correct="false">מוסיף אינדקס על region</answer>
+    <explanation lang="he">דרך ה-view, כל INSERT או UPDATE חייבים ליצור שורות שה-view היה מציג, ולכן אי אפשר לכתוב דרכו region = 'US'.</explanation>
+  </question>
+  <question id="prog_sql_196" level="5">
+    <prompt lang="he">ב-PostgreSQL, איפה מופיעים ערכי NULL עם ORDER BY x ASC?</prompt>
+    <answer correct="true">בסוף, כאילו הם גדולים מכל ערך</answer>
+    <answer correct="false">בהתחלה, כאילו הם קטנים מכל ערך</answer>
+    <answer correct="false">מפוזרים באקראי בין הערכים</answer>
+    <answer correct="false">הם לא מופיעים בתוצאה</answer>
+    <explanation lang="he">PostgreSQL ממיין NULL כאילו הוא גדול מכל ערך. ב-MySQL, ב-SQLite וב-SQL Server הם מופיעים ראשונים. NULLS FIRST משנה זאת.</explanation>
+  </question>
+  <question id="prog_sql_197" level="5">
+    <prompt lang="he">מה דורשת הצורה הנורמלית BCNF (Boyce-Codd)?</prompt>
+    <answer correct="false">שלכל טבלה יהיה מפתח surrogate משלה</answer>
+    <answer correct="true">שכל determinant יהיה מפתח מועמד</answer>
+    <answer correct="false">שאף עמודה לא תהיה NULL אף פעם</answer>
+    <answer correct="false">שבכל טבלה יהיו לכל היותר חמש עמודות</answer>
+    <explanation lang="he">ב-BCNF, לכל תלות X → Y, הצד X חייב להיות מפתח מועמד (candidate key). זו גרסה מחמירה של 3NF.</explanation>
+  </question>
+  <question id="prog_sql_198" level="5">
+    <prompt lang="he">ב-SQLite, מה מחזיר 'abc' LIKE 'ABC' כברירת מחדל?</prompt>
+    <answer correct="false">0, כי LIKE תמיד רגיש לגודל אותיות</answer>
+    <answer correct="false">NULL</answer>
+    <answer correct="false">שגיאה</answer>
+    <answer correct="true">1, LIKE מתעלם מגודל אותיות ASCII</answer>
+    <explanation lang="he">ב-SQLite, LIKE מתעלם כברירת מחדל מגודל של אותיות ASCII, בעוד ש-= רגיש לו. ב-PostgreSQL, LIKE רגיש לגודל אותיות.</explanation>
+  </question>
+  <question id="prog_sql_199" level="5">
+    <prompt lang="he">ב-PostgreSQL, מה קורה כש-subquery סקלרי בתוך SELECT מחזיר שתי שורות?</prompt>
+    <answer correct="false">הוא משתמש בשורה הראשונה</answer>
+    <answer correct="false">הוא מחזיר NULL</answer>
+    <answer correct="true">השאילתה נכשלת עם שגיאה</answer>
+    <answer correct="false">השאילתה החיצונית מחזירה שתי שורות</answer>
+    <explanation lang="he">subquery סקלרי חייב להחזיר לכל היותר שורה אחת, אחרת PostgreSQL זורק שגיאה. SQLite פשוט לוקח את השורה הראשונה.</explanation>
+  </question>
+  <question id="prog_sql_200" level="5">
+    <prompt lang="he">מסדי NoSQL רבים מציעים eventual consistency. מה זה אומר?</prompt>
+    <answer correct="true">העותקים מתיישרים כשהכתיבות נעצרות</answer>
+    <answer correct="false">כל קריאה רואה את הכתיבה האחרונה</answer>
+    <answer correct="false">הנתונים נבדקים פעם ביום</answer>
+    <answer correct="false">הטרנזקציות עומדות ב-ACID במלואו</answer>
+    <explanation lang="he">קריאות עשויות להחזיר לזמן קצר נתונים ישנים מעותק, אבל אם אין כתיבות חדשות כל העותקים מגיעים לאותו ערך.</explanation>
+  </question>
+</question-bank>
