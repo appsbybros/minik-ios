@@ -10,6 +10,8 @@ enum CinemaQAScene: String, CaseIterable {
     case select
     /// The first viewing: the film playing in the middle, its name under it.
     case watch
+    /// The first viewing paused by a tap on the film: the film stands still under the play button (2026-12-21).
+    case paused
     /// The ordering activity: two pictures in their places, the rest on the tray.
     case order
     /// A picture chosen by a tap: lifted with a glow, the empty places glowing.
@@ -94,6 +96,9 @@ struct CinemaQAScreen: View {
         switch scene {
         case .select, .card, .watch:
             break
+        case .paused:
+            try? await Task.sleep(nanoseconds: 2_500_000_000)
+            game.tapScreen()
         case .order:
             game.qaOrder(placed: 2)
         case .choose:

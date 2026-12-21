@@ -175,6 +175,11 @@ LAB_SAID = {
     'בחלקים': '{be.χa.la.ˈkim|בחלקים}',       # be-cha-la-KIM (in parts)
     'לאות הגדולה': 'לָאוֹת הגדולה', 'לאות הקטנה': 'לָאוֹת הקטנה',
     'ציוותי': '{tsi.vu.ˈtej|ציוותי}',         # teams of (the topic's name)
+    # The name first, before its verb: a short break cut out again (the films, owner 2026-12-19; rules.md 4).
+    'מיניק מחבר': '{ˈmi.nɪk|מיניק} ⏸50→40 מחבר',
+    # The missing sound: ha-cha-SER. Hila said the formal he-cha-SER (recognizer), the he- the owner rejected in
+    # החבילה ("There's no E-ha-vi-la", 2026-12-16) and והחבר (2026-12-19).
+    'החסר': '{ha.χa.ˈseʁ|החסר}',
 }
 
 # The words the child reads that the voice says wrong (Android LabSpeech.content), whole pointed words.
@@ -192,6 +197,16 @@ WORD = re.compile(r'[א-ת֑-ׇ]+')
 
 def content_said(text):
     return WORD.sub(lambda m: CONTENT_SAID.get(normalize(m.group(0)), m.group(0)), text)
+
+
+# The name first and its verb straight after: the owner rejected the films' "מיניק היה שמח מאוד!", "מיניק התעורר
+# בבוקר." and five more (2026-12-19, "Came back to not good מיניק"): a short break after the name, cut out again, as the
+# approved "עזרו למיניק ⏸50→40 להכין הזמנה!" (rules.md 4).
+NAME_FIRST = re.compile(r'^(\{ˈmi\.nɪk\|מיניק\}|\{le\.ˈmi\.nɪk\|למיניק\}) (?=[^\s.!?])')
+
+
+def sentence_said(pointed):
+    return NAME_FIRST.sub(lambda m: m.group(1) + ' ⏸50→40 ', content_said(pointed))
 
 
 # ---- The host's lines -------------------------------------------------------------------------------------------------
@@ -273,7 +288,7 @@ def magic_lab_texts(hebrew, english):
     for pointed, picture in lab_words():
         out.append((pointed, content_said(pointed), f'Magic Lab word ({picture})', 'magic lab word'))
     for pointed, scene in lab_sentences():
-        out.append((pointed, content_said(pointed), f'Magic Lab sentence (picture {scene})', 'magic lab sentence'))
+        out.append((pointed, sentence_said(pointed), f'Magic Lab sentence (picture {scene})', 'magic lab sentence'))
     for keys, topics, next_alone, source in [
         (HEBREW_SPOKEN, HEBREW_TOPICS, 'magicLab.nextAlone', 'magic lab'),
         (ENGLISH_SPOKEN, ENGLISH_TOPICS, 'magicLabEn.nextAlone', 'magic lab (English course)'),

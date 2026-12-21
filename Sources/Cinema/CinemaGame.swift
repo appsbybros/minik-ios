@@ -65,7 +65,10 @@ final class CinemaGame: ObservableObject {
     /// Changes whenever the session changes (its places, its question).
     @Published private(set) var revision = 0
     @Published private(set) var playing = false
-    /// The play button over the film (it is not playing).
+    /// The child paused the film with a tap on it, or the app went away while it played: the film, its voice and its
+    /// clock stand still (`playing` stays true); a tap on the film goes on from the same moment (Android `paused`).
+    @Published private(set) var paused = false
+    /// The play button over the film (it is not playing, or it is paused).
     @Published private(set) var showPlay = false
     @Published private(set) var speakerShown = false
     /// The first viewing: how far the screen and the film's name sit lower (points); it slides up for the activity.
@@ -130,7 +133,7 @@ final class CinemaGame: ObservableObject {
     private(set) var narrationLanguage = "en"
     private var speechGeneration = 0
     private var viewings = 0
-    private var resumeFilm = false
+    private var pausedAt = Date()
     /// The story was completed during Watch again: the question is read when the film and its narration end.
     private var questionPending = false
     private var sliding = false
@@ -191,19 +194,12 @@ final class CinemaGame: ObservableObject {
         player.unload()
     }
 
-    /// Android onPause: a playing film stops (the narration cannot resume); onResume plays it again from its start.
+    /// Android onPause: a playing film pauses; back in the app it waits, paused, for a tap to go on.
     func appWentAway() {
-        if playing {
-            resumeFilm = true
-            stopFilm()
-        }
+        if playing { pauseFilm() }
     }
 
-    func appCameBack() {
-        guard resumeFilm else { return }
-        resumeFilm = false
-        if current != nil, stage != .select, stage != .success { playFilm() }
-    }
+    func appCameBack() {}
 
     private func after(_ seconds: Double, _ action: @escaping @MainActor (CinemaGame) -> Void) {
         let task = Task { [weak self] in
@@ -264,6 +260,7 @@ final class CinemaGame: ObservableObject {
         speechGeneration += 1
         session.startViewing()
         playing = true
+        paused = false
         filmEnded = false
         clockStarted = false
         lastFilmMs = 0
@@ -281,10 +278,14 @@ final class CinemaGame: ObservableObject {
         after(Self.firstFrameWaitSeconds) { game in
             if viewing == game.viewings { game.clockStarted = true }
         }
+        startTicking()
+    }
+
+    private func startTicking() {
         tickTask?.cancel()
         tickTask = Task { [weak self] in
             while !Task.isCancelled {
-                guard let self, self.playing else { return }
+                guard let self, self.playing, !self.paused else { return }
                 self.tick()
                 try? await Task.sleep(nanoseconds: UInt64(Self.tickSeconds * 1_000_000_000))
             }
@@ -302,7 +303,7 @@ final class CinemaGame: ObservableObject {
     }
 
     private func tick() {
-        guard playing, let timeline = narration else { return }
+        guard playing, !paused, let timeline = narration else { return }
         // Android's first-frame callback: the film is showing its pictures.
         if !clockStarted, player.ready, player.positionMs > 0 { clockStarted = true }
         let now = filmClock()
@@ -415,7 +416,55 @@ final class CinemaGame: ObservableObject {
         playFilm()
     }
 
-    /// Stops the film and the narration (leaving the film, closing the game, the app going away).
+    /// A tap on the film (the owner, 2026-12-21: "you can't stop the film; a tap starts it from the beginning"): while
+    /// it plays, it pauses or goes on from the same moment; once it is over, it plays again (when the game offers that).
+    func tapScreen() {
+        if telling { return }
+        if playing && paused {
+            continueFilm()
+        } else if playing {
+            pauseFilm()
+        } else {
+            watchAgain()
+        }
+    }
+
+    /// The film, its voice and its clock stand still; the sentence being said is said again when it goes on.
+    private func pauseFilm() {
+        guard playing, !paused else { return }
+        paused = true
+        pausedAt = Date()
+        tickTask?.cancel()
+        tickTask = nil
+        // The voice stops: its late "done" (and the wait for a silent voice) belong to the sentence it stopped.
+        speechGeneration += 1
+        voice.stop()
+        narration?.interrupt()
+        filmHeld = false
+        player.pause()
+        showPlay = true
+    }
+
+    /// Goes on from where the film was paused: the cut-off sentence again from its start, then the rest.
+    private func continueFilm() {
+        guard playing, paused else { return }
+        paused = false
+        let now = Date()
+        // The paused time is not the film's: after its end its clock counts on from where it stood.
+        if filmEnded { endedAt = endedAt.addingTimeInterval(now.timeIntervalSince(max(pausedAt, endedAt))) }
+        showPlay = false
+        if !filmEnded { player.resume() }
+        startTicking()
+    }
+
+    /// VoiceOver's name for the film: pause it while it plays, go on while paused, else watch it again.
+    var screenLabel: String {
+        if playing && paused { return copy.continueFilm }
+        if playing { return copy.pauseFilm }
+        return copy.watchAgain
+    }
+
+    /// Stops the film and the narration (leaving the film, closing the game).
     private func stopFilm() {
         tickTask?.cancel()
         tickTask = nil
@@ -423,6 +472,7 @@ final class CinemaGame: ObservableObject {
         speechGeneration += 1
         if playing { voice.stop() }
         playing = false
+        paused = false
         player.stop()
     }
 
@@ -841,7 +891,7 @@ final class CinemaGame: ObservableObject {
         rightEmotion = nil
         emotionRotations = [:]
         caption = nil
-        showPlay = !playing
+        showPlay = !playing || paused
         telling = false
         busy = false
         revision += 1
@@ -966,8 +1016,6 @@ final class CinemaGame: ObservableObject {
     func qaOrder(placed: Int) {
         guard let game = session else { return }
         stopFilm()
-        // The screen stays still even if the app was away for a moment while the film played (it would play again).
-        resumeFilm = false
         showPlay = true
         game.viewingFinished()
         for picture in 0..<min(placed, game.film.pictureCount) { _ = try? game.drop(picture: picture, place: picture) }

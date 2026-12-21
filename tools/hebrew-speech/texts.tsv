@@ -159,16 +159,16 @@ magiclab sound ב dagesh kamatz ה	בָּה	magic lab sound
 magiclab sound ב dagesh segol ה	בֶּה	magic lab sound
 magiclab sound ב dagesh ו dagesh	בּוּ	magic lab sound
 magiclab sound ב dagesh ו holam	בּוֹ	magic lab sound
-magiclab sound ג dagesh hirik י	גִּי	magic lab sound
-magiclab sound ג dagesh kamatz א	גָּא	magic lab sound
-magiclab sound ג dagesh segol ה	גֶּה	magic lab sound
-magiclab sound ג dagesh ו dagesh	גּוּ	magic lab sound
-magiclab sound ג dagesh ו holam	גּוֹ	magic lab sound
-magiclab sound ד dagesh hirik י	דִּי	magic lab sound
-magiclab sound ד dagesh kamatz ה	דָּה	magic lab sound
-magiclab sound ד dagesh segol ה	דֶּה	magic lab sound
-magiclab sound ד dagesh ו dagesh	דּוּ	magic lab sound
-magiclab sound ד dagesh ו holam	דּוֹ	magic lab sound
+magiclab sound ג dagesh hirik י	{ɡi|גי}	magic lab sound
+magiclab sound ג dagesh kamatz א	{ˈga|גָּא}	magic lab sound
+magiclab sound ג dagesh segol ה	{ˈge|גֶּה}	magic lab sound
+magiclab sound ג dagesh ו dagesh	{ˈgu|גּוּ}	magic lab sound
+magiclab sound ג dagesh ו holam	{ˈgo|גּוֹ}	magic lab sound
+magiclab sound ד dagesh hirik י	{ˈdi|דִּי}	magic lab sound
+magiclab sound ד dagesh kamatz ה	{ˈda|דָּה}	magic lab sound
+magiclab sound ד dagesh segol ה	{ˈde|דֶּה}	magic lab sound
+magiclab sound ד dagesh ו dagesh	{ˈdu|דּוּ}	magic lab sound
+magiclab sound ד dagesh ו holam	{ˈdo|דּוֹ}	magic lab sound
 magiclab sound ו hirik י	וִי	magic lab sound
 magiclab sound ו kamatz ה	וָה	magic lab sound
 magiclab sound ו segol ה	וֶה	magic lab sound
@@ -222,17 +222,17 @@ magiclab sound פ dagesh ו holam	פּוֹ	magic lab sound
 magiclab sound פ hirik י	פִי	magic lab sound
 magiclab sound פ kamatz א	פָא	magic lab sound
 magiclab sound פ segol א	פֶא	magic lab sound
-magiclab sound פ ו dagesh	פוּ	magic lab sound
-magiclab sound פ ו holam	פוֹ	magic lab sound
+magiclab sound פ ו dagesh	{ˈfu|פוּ}	magic lab sound
+magiclab sound פ ו holam	{ˈfo|פוֹ}	magic lab sound
 magiclab sound צ hirik י	צִי	magic lab sound
 magiclab sound צ kamatz ה	צָה	magic lab sound
 magiclab sound צ segol ה	צֶה	magic lab sound
-magiclab sound צ ו dagesh	צוּ	magic lab sound
-magiclab sound צ ו holam	צוֹ	magic lab sound
+magiclab sound צ ו dagesh	{ˈtsu|צוּ}	magic lab sound
+magiclab sound צ ו holam	{ˈtso|צוֹ}	magic lab sound
 magiclab sound ק hirik י	קִי	magic lab sound
 magiclab sound ק kamatz ה	קָה	magic lab sound
 magiclab sound ק segol ה	קֶה	magic lab sound
-magiclab sound ק ו dagesh	קוּ	magic lab sound
+magiclab sound ק ו dagesh	{ˈku|קוּ}	magic lab sound
 magiclab sound ק ו holam	קוֹ	magic lab sound
 magiclab sound ר hirik י	רִי	magic lab sound
 magiclab sound ר kamatz ה	רָה	magic lab sound
@@ -244,10 +244,10 @@ magiclab sound ש shindot kamatz א	שָׁא	magic lab sound
 magiclab sound ש shindot segol ה	שֶׁה	magic lab sound
 magiclab sound ש shindot ו dagesh	שׁוּ	magic lab sound
 magiclab sound ש shindot ו holam	שׁוֹ	magic lab sound
-magiclab sound ת dagesh hirik י	תִּי	magic lab sound
-magiclab sound ת dagesh kamatz א	תָּא	magic lab sound
-magiclab sound ת dagesh segol ה	תֶּה	magic lab sound
-magiclab sound ת dagesh ו dagesh	תּוּ	magic lab sound
+magiclab sound ת dagesh hirik י	{ˈti|תִּי}	magic lab sound
+magiclab sound ת dagesh kamatz א	{ˈta|תָּא}	magic lab sound
+magiclab sound ת dagesh segol ה	{ˈte|תֶּה}	magic lab sound
+magiclab sound ת dagesh ו dagesh	{ˈtu|תּוּ}	magic lab sound
 syllables part a	אָה	syllables part
 syllables part ach	{ʔaχ|עַכְ}	syllables part
 syllables part ag	{ʔag|עַגְ}	syllables part
@@ -728,7 +728,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 ארצות הברית	ארצות הברית	word
 אשה	אִשָּׁה	magic lab word
 אשכולית	{eʃ.ko.ˈlit|אשכולית}	word
-אתגר הקסמים הגדול הראו למיניק את כל מה שלמדתם	אתגר הקסמים הגדול! {haʁ.ˈʔu|הראו} {le.ˈmi.nɪk|למיניק} את כל מה שֶׁלְּמַדְתֶּם.	magic lab, magic lab (English course)
+אתגר הקסמים הגדול הראו למיניק את כל מה שלמדתם	אתגר הקסמים הגדול! {haʁ.ˈʔu|הראו} {le.ˈmi.nɪk|למיניק} ⏸50→40 את כל מה שֶׁלְּמַדְתֶּם.	magic lab, magic lab (English course)
 אתם לומדים מהר	אתם לומדים מהר!	encouragement
 אתם על הגל	אתם על הגל!	encouragement
 אתמול	אתמול	word
@@ -838,14 +838,14 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 גררו את האותיות לפי הסדר הנכון כדי להרכיב את המילה שמופיעה נסו להבקיע גול נגד מיניק עם כל אות אות נכונה + גול = נקודה אחת לכם אות לא נכונה + בלי גול = נקודה אחת למיניק לחצו על להתחיל על מנת להתחיל את המשחק בהצלחה	{gʁe.ˈʁu|גררו} את האותיות לפי הסדר הנכון כדי להרכיב את המילה שמופיעה. / {na.ˈsu|נסו} להבקיע גול {ne.ˈged ˈmi.nɪk|נגד מיניק} עם {kol|כל} {ʔot|אות}. / גול עם אות נכונה יעניק לכם נקודה. / החמצה עם אות לא נכונה תעניק נקודה {le.ˈmi.nɪk|למיניק}. / {liχ.ˈtsu|לחצו} על הכפתור להתחיל על מנת להתחיל את המשחק. בהצלחה!	soccer introduction
 גשר	גשר	word
 ד	{ˈda.let|דלת}	letter
-דבדבן	דֻּבְדְּבָן	magic lab word
+דבדבן	{duv.de.ˈvan|דֻּבְדְּבָן}	magic lab word
 דבק	דבק	word
 דג	דג	word, alphabet word, magic lab word
 דגל	דגל	word, magic lab word
 דגני בוקר	{digˈnej ˈbokeʁ|דגני בוקר}	word
 דוב	דוב	word, magic lab word
 דובדבן	דובדבן	word
-דובדבנים	דובדבנים	picture games
+דובדבנים	{duv.de.va.ˈnim|דובדבנים}	picture games
 דובי אחד	{ˈdu.bi|דובי} אחד	toy store
 דוד	דוד	word
 דוח	דוח	word
@@ -856,7 +856,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 דחליל	דחליל	word
 דיג	{ˈdajig|דיג}	word
 דיון	דיון	word
-דלי	דְּלִי	magic lab word
+דלי	{ˈdli|דְּלִי}	magic lab word
 דלעת	{ˈdlaʔat|דלעת}	word
 דלת	דלת	word, magic lab word
 דנית	{de.ˈnit|דנית}	word
@@ -910,11 +910,11 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 החבילה עולה תשע עשרה	החבילה {ʔo.ˈla|עולה} {tʃa.es.ˈʁe|תשע עשרה}.	toy store
 החלטה	החלטה	word
 החתול ליד הכסא	הֶחָתוּל לְיַד הַכִּסֵּא.	magic lab sentence
-החתול מתחת לכסא	הֶחָתוּל מִתַּחַת לַכִּסֵּא.	magic lab sentence
+החתול מתחת לכסא	הֶחָתוּל {mi.ˈta.χat|מִתַּחַת} לַכִּסֵּא.	magic lab sentence
 החתול על הכסא	הֶחָתוּל עַל הַכִּסֵּא.	magic lab sentence
 היום	היום	word
 היום הוא היום הראשון שלו בבית הספר	היום הוא היום {ha.ʁi.ˈʃon.ʃe.lo|הראשון שלו} בבית הספר!	cinema
-היום נכיר קסם חדש כשמוסיפים לאות סימן קטן הצליל שלה משתנה	היום נכיר קסם חדש! כשמוסיפים לאות סימן קטן, הצליל שלה מִשְׁתַּנֶּה.	magic lab
+היום נכיר קסם חדש כשמוסיפים לאות סימן קטן הצליל שלה משתנה	היום נכיר קסם חדש! כשמוסיפים לאות סימן קטן, הצליל שלה {miʃ.ta.ˈne|משתנה}.	magic lab
 הכדור האדם מתחת לשלחן	הַכַּדּוּר הָאָדֹם מִתַּחַת לַשֻּׁלְחָן.	magic lab sentence
 הכדור האדם על השלחן	הַכַּדּוּר הָאָדֹם עַל הַשֻּׁלְחָן.	magic lab sentence
 הכדור הכחל על השלחן	הַכַּדּוּר הַכָּחֹל עַל הַשֻּׁלְחָן.	magic lab sentence
@@ -937,7 +937,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 הקשיבו איזו תמונה מתחילה בצליל הזה	הַקְשִׁיבוּ. איזו תמונה מתחילה {ba.ˈtslil|בצליל} הזה?	magic lab (English course)
 הקשיבו למילה איזו אות עושה את הצליל האחרון שלה	הַקְשִׁיבוּ למילה. איזו אות עוֹשָׂה את הצליל האחרון שלה?	magic lab (English course)
 הקשיבו למילה איזו תנועה שומעים באמצע	הַקְשִׁיבוּ למילה. איזו תנועה שומעים באמצע?	magic lab (English course)
-הקשיבו למילה אילו שתי אותיות עושות את הצליל החסר	הַקְשִׁיבוּ למילה. אילו שתי אותיות עושות את הצליל החסר?	magic lab (English course)
+הקשיבו למילה אילו שתי אותיות עושות את הצליל החסר	הַקְשִׁיבוּ למילה. {ˈej.lu|אילו} שתי אותיות עושות את הצליל {ha.χa.ˈseʁ|החסר}?	magic lab (English course)
 הקשיבו למילה ובחרו את האות שבה היא מתחילה	הַקְשִׁיבוּ למילה {u.viχ.ˈʁu|ובחרו} את האות שבה היא מתחילה:	magic lab
 הקשיבו למילה ובחרו את התמונה שמתאימה לה	הַקְשִׁיבוּ למילה {u.viχ.ˈʁu|ובחרו} את התמונה שמתאימה לה:	magic lab
 הקשיבו למילה ומצאו אותה	הַקְשִׁיבוּ למילה {u.mits.ˈʔu|ומצאו} אותה:	magic lab (English course)
@@ -952,7 +952,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 הר	הר	alphabet word
 הרבה	{haʁ.ˈbe|הרבה}	picture games
 השוו בין הכמויות גררו את הסימן המתאים לריבוע האמצעי	{haʃ.ˈvu|השוו} בין הכמויות. {ɡʁʁe.ˈʁu|גררו} את הסימן המתאים {la.ʁi.ˈbu.a|לריבוע} האמצעי.	big small equal
-השניים שיחקו בכדור והחבר שמח מאוד	השניים שיחקו {ba.ka.ˈduʁ|בכדור}, והחבר {sa.ˈmaχ|שמח} מאוד.	cinema
+השניים שיחקו בכדור והחבר שמח מאוד	⧉chet.py: page 3 take (‖{ve.ha.χa.ˈveʁ|והחבר} ⏸50→40 …) with its ח 3 dB louder⧉	cinema
 השערה	{haʃʔaˈʁa|השערה}	word
 השפעה	השפעה	word
 התנצלות	התנצלות	word
@@ -1097,7 +1097,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 יום שלישי	יום שלישי	word
 יופי	יופי!	encouragement
 יופי של משחק	יופי של משחק!	encouragement
-יופי של תרגול נתרגל עוד קצת לפני שנמשיך הלאה	יופי של תרגול! נְתַרְגֵּל עוד קצת לפני שנמשיך הלאה.	magic lab, end of a unit, magic lab (English course), end of a unit
+יופי של תרגול נתרגל עוד קצת לפני שנמשיך הלאה	יופי של תרגול! {ne.taʁ.ˈgel|נתרגל} עוד קצת לפני שנמשיך הלאה.	magic lab, end of a unit, magic lab (English course), end of a unit
 ילד	ילד	word, magic lab word
 ילדה	ילדה	word, magic lab word
 ימינה	ימינה	word
@@ -1149,48 +1149,47 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 כיריים	כִּירַיִים	word
 כיתה	כיתה	word
 כך נראית האות בדפוס ובכתב מצאו אותה בכתב	כך נראית האות {bi.ˈdfus|בדפוס} {u.viχ.ˈtav|ובכתב}. {mits.ˈu|מצאו} אותה {biχ.ˈtav|בכתב}!	catch letters
-כל הכבוד	כל הכבוד	encouragement
+כל הכבוד	כל הכבוד	encouragement, magic lab, end of a unit, magic lab (English course), end of a unit
+כל הכבוד יופי של תרגול נתרגל עוד קצת לפני שנמשיך הלאה	כל הכבוד! יופי של תרגול! {ne.taʁ.ˈgel|נתרגל} עוד קצת לפני שנמשיך הלאה.	magic lab, end of a unit, magic lab (English course), end of a unit
+כל הכבוד למדתם קסם חדש ar or er	⧉he-de94007a3f14.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab (English course), end of a unit
+כל הכבוד למדתם קסם חדש magic e	כל הכבוד! לְמַדְתֶּם קסם חדש: {ˈme.dʒik ˈi|מג'יק אי}!	magic lab (English course), end of a unit
+כל הכבוד למדתם קסם חדש אותיות גדולות וקטנות	⧉he-c9337fe5108e.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab (English course), end of a unit
+כל הכבוד למדתם קסם חדש אתגר הקסמים הגדול	⧉he-2cd53a36fb08.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit, magic lab (English course), end of a unit
+כל הכבוד למדתם קסם חדש חולם	⧉he-7f61398dd905.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit
+כל הכבוד למדתם קסם חדש חיבור צלילים	⧉he-3688fc0c3ebc.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab (English course), end of a unit
+כל הכבוד למדתם קסם חדש חיריק	כל הכבוד! לְמַדְתֶּם קסם חדש: {χi.ˈʁik|חיריק}!	magic lab, end of a unit
+כל הכבוד למדתם קסם חדש כל התנועות יחד	⧉he-3c3094759127.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit
+כל הכבוד למדתם קסם חדש מילים נפוצות	⧉he-40a6c1dcdcb7.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab (English course), end of a unit
+כל הכבוד למדתם קסם חדש משפחות מילים	⧉he-734c596fb939.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab (English course), end of a unit
+כל הכבוד למדתם קסם חדש סגול וצירה	⧉he-c3c7c746cc01.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit
+כל הכבוד למדתם קסם חדש ציוותי תנועות	⧉he-64591c97009a.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab (English course), end of a unit
+כל הכבוד למדתם קסם חדש צירופי אותיות	⧉he-3124ad9b2059.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab (English course), end of a unit
+כל הכבוד למדתם קסם חדש צליל סוגר	⧉he-413a5d11feb4.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab (English course), end of a unit
+כל הכבוד למדתם קסם חדש צליל פותח	⧉he-5805e995faf1.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab (English course), end of a unit
+כל הכבוד למדתם קסם חדש צלילי האותיות	⧉he-3e9c6f7c4696.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab (English course), end of a unit
+כל הכבוד למדתם קסם חדש קוראים מילים	⧉he-a1d55c057c07.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit, magic lab (English course), end of a unit
+כל הכבוד למדתם קסם חדש קוראים משפטים	⧉he-c94f7ce04e52.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit, magic lab (English course), end of a unit
+כל הכבוד למדתם קסם חדש קמץ ופתח	⧉he-ee06c123675f.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit
+כל הכבוד למדתם קסם חדש קסם הדגש	⧉he-adefa9316419.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit
+כל הכבוד למדתם קסם חדש קסם השווא	⧉he-a5ed454c2953.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit
+כל הכבוד למדתם קסם חדש ש ימנית וש שמאלית	כל הכבוד! לְמַדְתֶּם קסם חדש: {ˈʃin|שין} יְמָנִית וְסִין שְׂמָאלִית!	magic lab, end of a unit
+כל הכבוד למדתם קסם חדש שורוק וקובוץ	כל הכבוד! לְמַדְתֶּם קסם חדש: {ʃu.ˈʁuk|שורוק} {ve.ku.ˈbuts|וקובוץ}!	magic lab, end of a unit
+כל הכבוד למדתם קסם חדש שיקויי ניקוד	⧉he-1a147a1b1e84.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit
+כל הכבוד למדתם קסם חדש תנועות קצרות	⧉he-0ac9cfcb4c6c.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab (English course), end of a unit
+כל הכבוד ניצחתם באתגר הקסמים הגדול עכשיו הקריאה היא הקסם שלכם	⧉he-05b17518d4f9.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit, magic lab (English course), end of a unit
 כל הכבוד סיימתם את התרגול	כל הכבוד! סיימתם את התרגול!	learning progress
 כל הכבוד סיימתם את רמה אחת	כל הכבוד! סיימתם את רמה אחת!	catch games
 כל הכבוד סיימתם את רמה ארבע	כל הכבוד! סיימתם את רמה ארבע!	catch games
 כל הכבוד סיימתם את רמה שלוש	כל הכבוד! סיימתם את רמה שלוש!	catch games
 כל הכבוד סיימתם את רמה שתיים	כל הכבוד! סיימתם את רמה שתיים!	catch games
-כל הכבוד סיימתם יחידה	כל הכבוד! סִיַּמְתֶּם יחידה!	magic lab, end of a unit, magic lab (English course), end of a unit
-כל הכבוד סיימתם יחידה יופי של תרגול נתרגל עוד קצת לפני שנמשיך הלאה	כל הכבוד! סִיַּמְתֶּם יחידה! יופי של תרגול! נְתַרְגֵּל עוד קצת לפני שנמשיך הלאה.	magic lab, end of a unit, magic lab (English course), end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש ar or er	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: אַר, אוֹר, אֶר!	magic lab (English course), end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש magic e	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: מֶגִ׳יק אִי!	magic lab (English course), end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש אותיות גדולות וקטנות	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: אותיות גדולות וקטנות!	magic lab (English course), end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש אתגר הקסמים הגדול	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: אתגר הקסמים הגדול!	magic lab, end of a unit, magic lab (English course), end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש חולם	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: {χo.ˈlam|חולם}!	magic lab, end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש חיבור צלילים	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: חיבור צלילים!	magic lab (English course), end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש חיריק	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: חיריק!	magic lab, end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש כל התנועות יחד	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: כל התנועות יחד!	magic lab, end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש מילים נפוצות	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: מילים נפוצות!	magic lab (English course), end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש משפחות מילים	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: מִשְׁפָּחוֹת מילים!	magic lab (English course), end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש סגול וצירה	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: {se.ˈgol|סגול} {ve.tse.ˈʁe|וצירה}!	magic lab, end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש ציוותי תנועות	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: {tsi.vu.ˈtej|ציוותי} תנועות!	magic lab (English course), end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש צירופי אותיות	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: צירופי אותיות!	magic lab (English course), end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש צליל סוגר	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: צליל סוגר!	magic lab (English course), end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש צליל פותח	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: צליל פותח!	magic lab (English course), end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש צלילי האותיות	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: צלילי האותיות!	magic lab (English course), end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש קוראים מילים	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: קוראים מילים!	magic lab, end of a unit, magic lab (English course), end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש קוראים משפטים	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: קוראים משפטים!	magic lab, end of a unit, magic lab (English course), end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש קמץ ופתח	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: קָמָץ {ve.pa.ˈtaχ|ופתח}!	magic lab, end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש קסם הדגש	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: קסם הדגש!	magic lab, end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש קסם השווא	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: קסם {ha.ˈʃva|השווא}!	magic lab, end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש ש ימנית וש שמאלית	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: שִׁין יְמָנִית וְסִין שְׂמָאלִית!	magic lab, end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש שורוק וקובוץ	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: שורוק וקובוץ!	magic lab, end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש שיקויי ניקוד	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: {ʃi.ku.ˈjej|שיקויי} ניקוד!	magic lab, end of a unit
-כל הכבוד סיימתם יחידה למדתם קסם חדש תנועות קצרות	כל הכבוד! סִיַּמְתֶּם יחידה! לְמַדְתֶּם קסם חדש: תנועות קצרות!	magic lab (English course), end of a unit
-כל הכבוד סיימתם יחידה ניצחתם באתגר הקסמים הגדול עכשיו הקריאה היא הקסם שלכם	כל הכבוד! סִיַּמְתֶּם יחידה! נִצַּחְתֶּם באתגר הקסמים הגדול! עכשיו הקריאה היא הקסם שלכם!	magic lab, end of a unit, magic lab (English course), end of a unit
-כל הכבוד סיימתם יחידה עכשיו נסו לבד	כל הכבוד! סִיַּמְתֶּם יחידה! עכשיו {na.ˈsu|נסו} לבד!	magic lab (English course), end of a unit
-כל הכבוד סיימתם יחידה עכשיו קוראים לבד בלי צליל	כל הכבוד! סִיַּמְתֶּם יחידה! עכשיו קוראים לבד, בלי צליל!	magic lab, end of a unit
-כל הכבוד סיימתם יחידה עליתם לרמה 2	כל הכבוד! סִיַּמְתֶּם יחידה! עֲלִיתֶם לרמה 2!	magic lab, end of a unit, magic lab (English course), end of a unit
-כל הכבוד סיימתם יחידה עליתם לרמה 3	כל הכבוד! סִיַּמְתֶּם יחידה! עֲלִיתֶם לרמה 3!	magic lab, end of a unit, magic lab (English course), end of a unit
-כל הכבוד סיימתם יחידה עליתם לרמה 4	כל הכבוד! סִיַּמְתֶּם יחידה! עֲלִיתֶם לרמה 4!	magic lab, end of a unit, magic lab (English course), end of a unit
-כל הכבוד סיימתם יחידה עליתם לרמה 5	כל הכבוד! סִיַּמְתֶּם יחידה! עֲלִיתֶם לרמה 5!	magic lab, end of a unit, magic lab (English course), end of a unit
-כל הכבוד עזרתם למיניק להשלים את הגשר	כל הכבוד! עזרתם {le.ˈmi.nɪk|למיניק} להשלים את הגשר!	letter bridge
-כל הכבוד עזרתם למיניק לשלם על החבילה	כל הכבוד! עזרתם {le.ˈmi.nɪk|למיניק} לשלם על החבילה!	toy store
+כל הכבוד עזרתם למיניק להשלים את הגשר	⧉splice.py lemi3: "…עזרתם לְ" of the no-break take + "מיניק" of he-925a7a2eca70 + "להשלים את הגשר!" from its k⧉	letter bridge
+כל הכבוד עזרתם למיניק לשלם על החבילה	⧉splice.py lemi3: "…עזרתם לְ" of the no-break take + "מיניק" of he-925a7a2eca70 + "לשלם על החבילה!" from its k⧉	toy store
+כל הכבוד עכשיו נסו לבד	⧉he-a77e04fc220e.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab (English course), end of a unit
+כל הכבוד עכשיו קוראים לבד בלי צליל	⧉he-c962635a2de3.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit
+כל הכבוד עליתם לרמה 2	⧉he-7425789a037e.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit, magic lab (English course), end of a unit
+כל הכבוד עליתם לרמה 3	⧉he-5ef87ffff8aa.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit, magic lab (English course), end of a unit
+כל הכבוד עליתם לרמה 4	⧉he-dd01678459c2.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit, magic lab (English course), end of a unit
+כל הכבוד עליתם לרמה 5	⧉he-2ec9843467ff.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit, magic lab (English course), end of a unit
 כל מילה מתחילה בצליל הקשיבו לצליל הראשון	כל מילה מתחילה {be.ˈtslil|בצליל}. הַקְשִׁיבוּ לצליל הראשון.	magic lab (English course)
 כלב	כלב	word, magic lab word
 כלה	כלה	word
@@ -1213,10 +1212,10 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 כריך	כריך	word, magic lab word
 כריש	כָּרִישׁ	word, magic lab word
 כרישה	כרישה	word
-כשהאות r מגיעה אחרי תנועה הצליל של התנועה משתנה	כשהאות אַר מגיעה אחרי תנועה, הצליל של התנועה מִשְׁתַּנֶּה.	magic lab (English course)
+כשהאות r מגיעה אחרי תנועה הצליל של התנועה משתנה	כשהאות אַר מגיעה אחרי תנועה, הצליל של התנועה {miʃ.ta.ˈne|משתנה}.	magic lab (English course)
 כשמוצאים את הזוג המתאים שתי הצורות יוצאות יחד מהסיר	כשמוצאים את הזוג המתאים, שתי הצורות יוצאות יחד מהסיר!	magic lab (English course)
 כשמחליפים את האות הראשונה מקבלים מילה חדשה	כשמחליפים את האות הראשונה, מקבלים מילה חדשה!	magic lab (English course)
-כשנכנסת נקודה לתוך האותיות ב כ ו פ הצליל שלהן משתנה	כשנכנסת נקודה לתוך האותיות בֵּת, כָּף וְפֵּי, הצליל שלהן מִשְׁתַּנֶּה.	magic lab
+כשנכנסת נקודה לתוך האותיות ב כ ו פ הצליל שלהן משתנה	כשנכנסת נקודה לתוך האותיות בֵּת, כָּף וְפֵּי, הצליל שלהן {miʃ.ta.ˈne|משתנה}.	magic lab
 כתר	כתר	word, magic lab word
 ל	{ˈlamed|לָמֵד}	letter
 לא	לא	word
@@ -1279,12 +1278,12 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 ללכת	ללכת	word
 למדוד	למדוד	word
 למדתם קסם חדש ar or er	לְמַדְתֶּם קסם חדש: אַר, אוֹר, אֶר!	magic lab (English course), end of a unit
-למדתם קסם חדש magic e	לְמַדְתֶּם קסם חדש: מֶגִ׳יק אִי!	magic lab (English course), end of a unit
+למדתם קסם חדש magic e	לְמַדְתֶּם קסם חדש: {ˈme.dʒik ˈi|מג'יק אי}!	magic lab (English course), end of a unit
 למדתם קסם חדש אותיות גדולות וקטנות	לְמַדְתֶּם קסם חדש: אותיות גדולות וקטנות!	magic lab (English course), end of a unit
 למדתם קסם חדש אתגר הקסמים הגדול	לְמַדְתֶּם קסם חדש: אתגר הקסמים הגדול!	magic lab, end of a unit, magic lab (English course), end of a unit
 למדתם קסם חדש חולם	לְמַדְתֶּם קסם חדש: {χo.ˈlam|חולם}!	magic lab, end of a unit
 למדתם קסם חדש חיבור צלילים	לְמַדְתֶּם קסם חדש: חיבור צלילים!	magic lab (English course), end of a unit
-למדתם קסם חדש חיריק	לְמַדְתֶּם קסם חדש: חיריק!	magic lab, end of a unit
+למדתם קסם חדש חיריק	לְמַדְתֶּם קסם חדש: {χi.ˈʁik|חיריק}!	magic lab, end of a unit
 למדתם קסם חדש כל התנועות יחד	לְמַדְתֶּם קסם חדש: כל התנועות יחד!	magic lab, end of a unit
 למדתם קסם חדש מילים נפוצות	לְמַדְתֶּם קסם חדש: מילים נפוצות!	magic lab (English course), end of a unit
 למדתם קסם חדש משפחות מילים	לְמַדְתֶּם קסם חדש: מִשְׁפָּחוֹת מילים!	magic lab (English course), end of a unit
@@ -1299,20 +1298,20 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 למדתם קסם חדש קמץ ופתח	לְמַדְתֶּם קסם חדש: קָמָץ {ve.pa.ˈtaχ|ופתח}!	magic lab, end of a unit
 למדתם קסם חדש קסם הדגש	לְמַדְתֶּם קסם חדש: קסם הדגש!	magic lab, end of a unit
 למדתם קסם חדש קסם השווא	לְמַדְתֶּם קסם חדש: קסם {ha.ˈʃva|השווא}!	magic lab, end of a unit
-למדתם קסם חדש ש ימנית וש שמאלית	לְמַדְתֶּם קסם חדש: שִׁין יְמָנִית וְסִין שְׂמָאלִית!	magic lab, end of a unit
-למדתם קסם חדש שורוק וקובוץ	לְמַדְתֶּם קסם חדש: שורוק וקובוץ!	magic lab, end of a unit
+למדתם קסם חדש ש ימנית וש שמאלית	לְמַדְתֶּם קסם חדש: {ˈʃin|שין} יְמָנִית וְסִין שְׂמָאלִית!	magic lab, end of a unit
+למדתם קסם חדש שורוק וקובוץ	לְמַדְתֶּם קסם חדש: {ʃu.ˈʁuk|שורוק} {ve.ku.ˈbuts|וקובוץ}!	magic lab, end of a unit
 למדתם קסם חדש שיקויי ניקוד	לְמַדְתֶּם קסם חדש: {ʃi.ku.ˈjej|שיקויי} ניקוד!	magic lab, end of a unit
 למדתם קסם חדש תנועות קצרות	לְמַדְתֶּם קסם חדש: תנועות קצרות!	magic lab (English course), end of a unit
 למטה	למטה	word
-למיניק יש בלון אדם	{le.ˈmi.nɪk|למיניק} יֵשׁ בָּלוֹן אָדֹם.	magic lab sentence
-למיניק יש בלון כחל	{le.ˈmi.nɪk|למיניק} יֵשׁ בָּלוֹן כָּחֹל.	magic lab sentence
-למיניק יש בלון צהב	{le.ˈmi.nɪk|למיניק} יֵשׁ בָּלוֹן צָהֹב.	magic lab sentence
-למיניק יש כדור אדם	{le.ˈmi.nɪk|למיניק} יֵשׁ כַּדּוּר אָדֹם.	magic lab sentence
-למיניק יש כדור ירק	{le.ˈmi.nɪk|למיניק} יֵשׁ כַּדּוּר יָרֹק.	magic lab sentence
-למיניק יש כדור כחל	{le.ˈmi.nɪk|למיניק} יֵשׁ כַּדּוּר כָּחֹל.	magic lab sentence
-למיניק יש כדור צהב	{le.ˈmi.nɪk|למיניק} יֵשׁ כַּדּוּר צָהֹב.	magic lab sentence
-למיניק יש שלושה בלונים	{le.ˈmi.nɪk|למיניק} יֵשׁ שְׁלוֹשָׁה בָּלוֹנִים.	magic lab sentence
-למיניק יש שני בלונים	{le.ˈmi.nɪk|למיניק} יֵשׁ שְׁנֵי בָּלוֹנִים.	magic lab sentence
+למיניק יש בלון אדם	{le.ˈmi.nɪk|למיניק} ⏸50→40 יֵשׁ בָּלוֹן אָדֹם.	magic lab sentence
+למיניק יש בלון כחל	{le.ˈmi.nɪk|למיניק} ⏸50→40 יֵשׁ בָּלוֹן כָּחֹל.	magic lab sentence
+למיניק יש בלון צהב	{le.ˈmi.nɪk|למיניק} ⏸50→40 יֵשׁ בָּלוֹן צָהֹב.	magic lab sentence
+למיניק יש כדור אדם	{le.ˈmi.nɪk|למיניק} ⏸50→40 יֵשׁ כַּדּוּר אָדֹם.	magic lab sentence
+למיניק יש כדור ירק	{le.ˈmi.nɪk|למיניק} ⏸50→40 יֵשׁ כַּדּוּר יָרֹק.	magic lab sentence
+למיניק יש כדור כחל	{le.ˈmi.nɪk|למיניק} ⏸50→40 יֵשׁ כַּדּוּר כָּחֹל.	magic lab sentence
+למיניק יש כדור צהב	{le.ˈmi.nɪk|למיניק} ⏸50→40 יֵשׁ כַּדּוּר צָהֹב.	magic lab sentence
+למיניק יש שלושה בלונים	{le.ˈmi.nɪk|למיניק} ⏸50→40 יֵשׁ שְׁלוֹשָׁה {ba.lo.ˈnim|בָּלוֹנִים}.	magic lab sentence
+למיניק יש שני בלונים	{le.ˈmi.nɪk|למיניק} ⏸50→40 יֵשׁ שְׁנֵי {ba.lo.ˈnim|בָּלוֹנִים}.	magic lab sentence
 למעלה	למעלה	word
 למצוא	למצוא	word
 לנקות	לנקות	word
@@ -1326,7 +1325,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 לעצור	לעצור	word
 לפני	לפני	word
 לפעמים אנחנו צריכים עזרה וזה בסדר גם אם קצת מתביישים אפשר להרים את היד ולבקש עזרה מהמורה לא חייבים להסתדר עם הכול לבד	לפעמים אנחנו צריכים עזרה, וזה בסדר! גם אם קצת מתביישים, אפשר להרים את היד ולבקש עזרה {me.ha.mo.ˈʁa|מהמורה}. לא חייבים להסתדר עם הכול לבד.	cinema
-לפעמים הסימן נמצא על האות ו או בתוכה ואז קוראים אותה יחד עם האות שלפניה	לפעמים הסימן נמצא על האות וָו או בתוכה, ואז קוראים אותה יחד עם האות שלפניה.	magic lab
+לפעמים הסימן נמצא על האות ו או בתוכה ואז קוראים אותה יחד עם האות שלפניה	לפעמים הסימן נמצא על האות {ˈvav|וו} או בתוכה, ואז קוראים אותה יחד עם האות שלפניה.	magic lab
 לפעמים שתי אותיות מתחברות ועושות צליל אחד חדש	לפעמים שתי אותיות מתחברות ועושות צליל אחד חדש.	magic lab (English course)
 לפת	{ˈlefet|לפת}	word
 לפתוח	לפתוח	word
@@ -1409,7 +1408,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 מחשב	מחשב	word, magic lab word
 מחשב נייד	מחשב נייד	word
 מחשבון	מחשבון	word
-מטה	מִטָּה	magic lab word
+מטה	{mi.ˈta|מִטָּה}	magic lab word
 מטוס	מטוס	word, magic lab word
 מטלה	מטלה	word
 מטען	מַטְעֵן	word
@@ -1424,39 +1423,39 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 מיליון	מיליון	word
 מילים ארוכות קוראים בחלקים קוראים כל חלק ואז מחברים	מילים ארוכות קוראים {be.χa.la.ˈkim|בחלקים}: קוראים כל {ˈχe.lek|חלק}, ואז מחברים.	magic lab (English course)
 מים	מים	word, magic lab word
-מיניק אוכל	{ˈmi.nɪk|מיניק} {ʔo.ˈχel|אוכל}.	magic lab sentence
-מיניק אוכל תפוח	{ˈmi.nɪk|מיניק} {ʔo.ˈχel|אוכל} תַּפּוּחַ.	magic lab sentence
-מיניק אוכל תפוח אדם	{ˈmi.nɪk|מיניק} {ʔo.ˈχel|אוכל} תַּפּוּחַ אָדֹם.	magic lab sentence
-מיניק אוכל תפוח ירק	{ˈmi.nɪk|מיניק} {ʔo.ˈχel|אוכל} תַּפּוּחַ יָרֹק.	magic lab sentence
-מיניק אוכל תפוח צהב	{ˈmi.nɪk|מיניק} {ʔo.ˈχel|אוכל} תַּפּוּחַ צָהֹב.	magic lab sentence
-מיניק בונה	{ˈmi.nɪk|מיניק} בּוֹנֶה.	magic lab sentence
-מיניק בונה מגדל	{ˈmi.nɪk|מיניק} בּוֹנֶה מִגְדָּל.	magic lab sentence
-מיניק בועט	{ˈmi.nɪk|מיניק} בּוֹעֵט.	magic lab sentence
-מיניק בועט בכדור	{ˈmi.nɪk|מיניק} בּוֹעֵט {ba.ka.ˈduʁ|בכדור}.	magic lab sentence
-מיניק היה שמח מאוד	{ˈmi.nɪk|מיניק} היה שמח מאוד!	cinema
-מיניק הציע לו לשחק יחד	{ˈmi.nɪk|מיניק} הציע לו לשחק יחד.	cinema
-מיניק הרגיש עצוב	{ˈmi.nɪk hiʁ.ˈgiʃ|מיניק הרגיש} עצוב.	cinema
-מיניק התארגן והכניס לתיק קופסת אוכל ובקבוק מים	{ˈmi.nɪk|מיניק} התארגן והכניס {laa.ˈtik|לתיק} קופסת אוכל {u.vak.ˈbuk|ובקבוק} מים.	cinema
-מיניק התעורר בבוקר	{ˈmi.nɪk|מיניק} התעורר בבוקר.	cinema
+מיניק אוכל	{ˈmi.nɪk|מיניק} ⏸50→40 {ʔo.ˈχel|אוכל}.	magic lab sentence
+מיניק אוכל תפוח	{ˈmi.nɪk|מיניק} ⏸50→40 {ʔo.ˈχel|אוכל} תַּפּוּחַ.	magic lab sentence
+מיניק אוכל תפוח אדם	{ˈmi.nɪk|מיניק} ⏸50→40 {ʔo.ˈχel|אוכל} תַּפּוּחַ אָדֹם.	magic lab sentence
+מיניק אוכל תפוח ירק	{ˈmi.nɪk|מיניק} ⏸50→40 {ʔo.ˈχel|אוכל} תַּפּוּחַ יָרֹק.	magic lab sentence
+מיניק אוכל תפוח צהב	{ˈmi.nɪk|מיניק} ⏸50→40 {ʔo.ˈχel|אוכל} תַּפּוּחַ צָהֹב.	magic lab sentence
+מיניק בונה	{ˈmi.nɪk|מיניק} ⏸50→40 בּוֹנֶה.	magic lab sentence
+מיניק בונה מגדל	{ˈmi.nɪk|מיניק} ⏸50→40 בּוֹנֶה מִגְדָּל.	magic lab sentence
+מיניק בועט	{ˈmi.nɪk|מיניק} ⏸50→40 בּוֹעֵט.	magic lab sentence
+מיניק בועט בכדור	{ˈmi.nɪk|מיניק} ⏸50→40 בּוֹעֵט {ba.ka.ˈduʁ|בכדור}.	magic lab sentence
+מיניק היה שמח מאוד	⧉splice.py row 0: name of he-fec395cdf56f + "{ˈmi.nɪk|מיניק} היה שמח מאוד!" from its k⧉	cinema
+מיניק הציע לו לשחק יחד	⧉splice.py row 1: name of he-93091a54fe95 + "הציע לו לשחק יחד." of he-ac7f444983f7 from its k⧉	cinema
+מיניק הרגיש עצוב	⧉splice.py row 2: name of he-fec395cdf56f + "{ˈmi.nɪk|מיניק} {hiʁ.ˈgiʃ|הרגיש} עצוב." from its k⧉	cinema
+מיניק התארגן והכניס לתיק קופסת אוכל ובקבוק מים	{ˈmi.nɪk|מיניק} התארגן והכניס {la.ˈtik|לתיק} קופסת אוכל {u.vak.ˈbuk|ובקבוק} מים.	cinema
+מיניק התעורר בבוקר	⧉splice.py row 3: name of he-93091a54fe95 + "{ˈmi.nɪk|מיניק} התעורר בבוקר." from its k⧉	cinema
 מיניק חגג יום הולדת וקיבל מכונית צעצוע במתנה	{ˈmi.nɪk|מיניק} חגג יום הולדת וקיבל מכונית צעצוע {be.ma.ta.ˈna|במתנה}.	cinema
-מיניק יושב	{ˈmi.nɪk|מיניק} יוֹשֵׁב.	magic lab sentence
-מיניק יושב ליד הכסא	{ˈmi.nɪk|מיניק} יוֹשֵׁב לְיַד הַכִּסֵּא.	magic lab sentence
-מיניק יושב על הכסא	{ˈmi.nɪk|מיניק} יוֹשֵׁב עַל הַכִּסֵּא.	magic lab sentence
-מיניק יושב על כסא אדם	{ˈmi.nɪk|מיניק} יוֹשֵׁב עַל כִּסֵּא אָדֹם.	magic lab sentence
-מיניק יושב על כסא כחל	{ˈmi.nɪk|מיניק} יוֹשֵׁב עַל כִּסֵּא כָּחֹל.	magic lab sentence
-מיניק יצא לחצר בהפסקה	{ˈmi.nɪk|מיניק} יצא לחצר {ba.haf.sa.ˈka|בהפסקה}.	cinema
-מיניק לובש חלצה ירקה	{ˈmi.nɪk|מיניק} לוֹבֵשׁ חֻלְצָה יְרֻקָּה.	magic lab sentence
-מיניק לובש חלצה כחלה	{ˈmi.nɪk|מיניק} לוֹבֵשׁ חֻלְצָה כְּחֻלָּה.	magic lab sentence
-מיניק לובש חלצה צהבה	{ˈmi.nɪk|מיניק} לוֹבֵשׁ חֻלְצָה צְהֻבָּה.	magic lab sentence
-מיניק מחבר את הצלילים ויוצר מילה הקשיבו	{ˈmi.nɪk|מיניק} מחבר את הצלילים ויוצר מילה. הַקְשִׁיבוּ!	magic lab (English course)
+מיניק יושב	{ˈmi.nɪk|מיניק} ⏸50→40 יוֹשֵׁב.	magic lab sentence
+מיניק יושב ליד הכסא	{ˈmi.nɪk|מיניק} ⏸50→40 יוֹשֵׁב לְיַד הַכִּסֵּא.	magic lab sentence
+מיניק יושב על הכסא	{ˈmi.nɪk|מיניק} ⏸50→40 יוֹשֵׁב עַל הַכִּסֵּא.	magic lab sentence
+מיניק יושב על כסא אדם	{ˈmi.nɪk|מיניק} ⏸50→40 יוֹשֵׁב עַל כִּסֵּא אָדֹם.	magic lab sentence
+מיניק יושב על כסא כחל	{ˈmi.nɪk|מיניק} ⏸50→40 יוֹשֵׁב עַל כִּסֵּא כָּחֹל.	magic lab sentence
+מיניק יצא לחצר בהפסקה	{ˈmi.nɪk|מיניק} ⏸50→40 יצא לחצר {ba.haf.sa.ˈka|בהפסקה}.	cinema
+מיניק לובש חלצה ירקה	{ˈmi.nɪk|מיניק} ⏸50→40 לוֹבֵשׁ חֻלְצָה יְרֻקָּה.	magic lab sentence
+מיניק לובש חלצה כחלה	{ˈmi.nɪk|מיניק} ⏸50→40 לוֹבֵשׁ חֻלְצָה כְּחֻלָּה.	magic lab sentence
+מיניק לובש חלצה צהבה	{ˈmi.nɪk|מיניק} ⏸50→40 לוֹבֵשׁ חֻלְצָה צְהֻבָּה.	magic lab sentence
+מיניק מחבר את הצלילים ויוצר מילה הקשיבו	{ˈmi.nɪk|מיניק} ⏸50→40 מחבר את הצלילים ויוצר מילה. הַקְשִׁיבוּ!	magic lab (English course)
 מיניק ניצח	{ˈmi.nɪk|מיניק} ניצח!	soccer
-מיניק קופץ	{ˈmi.nɪk|מיניק} קוֹפֵץ.	magic lab sentence
-מיניק רץ בחדר עם המכונית	{ˈmi.nɪk|מיניק} רץ {baa.ˈχe.deʁ|בחדר} עם המכונית.	cinema
+מיניק קופץ	{ˈmi.nɪk|מיניק} ⏸50→40 קוֹפֵץ.	magic lab sentence
+מיניק רץ בחדר עם המכונית	{ˈmi.nɪk|מיניק} רץ {ba.ˈχe.deʁ|בחדר} עם המכונית.	cinema
 מיניק רצה למחוק טעות אבל לא מצא את המחק שלו	{ˈmi.nɪk ʁa.ˈtsa|מיניק רצה} למחוק טעות, אבל לא מצא את הַמַּחַק שלו.	cinema
-מיניק שותה	{ˈmi.nɪk|מיניק} שׁוֹתֶה.	magic lab sentence
-מיניק שותה חלב	{ˈmi.nɪk|מיניק} שׁוֹתֶה חָלָב.	magic lab sentence
-מיניק שותה מים	{ˈmi.nɪk|מיניק} שׁוֹתֶה מַיִם.	magic lab sentence
-מיניק שותה מיץ	{ˈmi.nɪk|מיניק} שׁוֹתֶה מִיץ.	magic lab sentence
+מיניק שותה	{ˈmi.nɪk|מיניק} ⏸50→40 שׁוֹתֶה.	magic lab sentence
+מיניק שותה חלב	{ˈmi.nɪk|מיניק} ⏸50→40 שׁוֹתֶה חָלָב.	magic lab sentence
+מיניק שותה מים	{ˈmi.nɪk|מיניק} ⏸50→40 שׁוֹתֶה מַיִם.	magic lab sentence
+מיניק שותה מיץ	{ˈmi.nɪk|מיניק} ⏸50→40 שׁוֹתֶה מִיץ.	magic lab sentence
 מיניק שילם עשר החבילה עולה חמש	{ˈmi.nɪk|מיניק} שילם {ˈʔe.seʁ|עשר}. החבילה {ʔo.ˈla|עולה} חמש.	toy store
 מיניק שילם עשר החבילה עולה שבע	{ˈmi.nɪk|מיניק} שילם {ˈʔe.seʁ|עשר}. החבילה {ʔo.ˈla|עולה} שבע.	toy store
 מיניק שילם עשר החבילה עולה שמונה	{ˈmi.nɪk|מיניק} שילם {ˈʔe.seʁ|עשר}. החבילה {ʔo.ˈla|עולה} {ʃmo.ˈne|שמונה}.	toy store
@@ -1506,7 +1505,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 מסלול טיול	מסלול טיול	word
 מסעדה	מסעדה	word
 מספריים	מספריים	word
-מספרים	מִסְפָּרַיִם	magic lab word
+מספרים	{mis.pa.ˈʁa.jim|מִסְפָּרַיִם}	magic lab word
 מסקנה	מסקנה	word
 מעבדה	{ma.ʔa.ba.ˈda|מעבדה}	word
 מעבר חציה	מעבר חציה	word
@@ -1535,7 +1534,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 מצאו את האות הקטנה שמתאימה לאות הגדולה	{mits.ˈʔu|מצאו} את האות הקטנה שמתאימה לָאוֹת הגדולה:	magic lab (English course)
 מצאו את האות ו	{mits.ˈu|מצאו} את האות וָו	catch letters
 מצאו את האות ז	{mits.ˈu|מצאו} את האות זַיִן	catch letters
-מצאו את האות ח	{mits.ˈu|מצאו} את האות חֵית	catch letters
+מצאו את האות ח	{mits.ˈu|מצאו} את האות {ˈχet|חית}	catch letters
 מצאו את האות ט	{mits.ˈu|מצאו} את האות טֵת	catch letters
 מצאו את האות י	{mits.ˈu|מצאו} את האות יוֹד	catch letters
 מצאו את האות כ	{mits.ˈu|מצאו} את האות כָּף	catch letters
@@ -1601,9 +1600,9 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 מצאו את המספר עשרים ותשע	{mits.ˈu|מצאו} את המספר עשרים ותשע	catch numbers
 מצאו את המספר שבע	{mits.ˈu|מצאו} את המספר שבע	catch numbers
 מצאו את המספר שבע עשרה	{mits.ˈu|מצאו} את המספר {ʃva.es.ˈʁe|שבע עשרה}	catch numbers
-מצאו את המספר שבעים	{mits.ˈu|מצאו} את המספר שבעים	catch numbers
-מצאו את המספר שבעים ואחת	{mits.ˈu|מצאו} את המספר שבעים ואחת	catch numbers
-מצאו את המספר שבעים וארבע	{mits.ˈu|מצאו} את המספר שבעים וארבע	catch numbers
+מצאו את המספר שבעים	{mits.ˈu|מצאו} את המספר {ʃiv.ˈim|שבעים}	catch numbers
+מצאו את המספר שבעים ואחת	{mits.ˈu|מצאו} את המספר {ʃiv.ˈim|שבעים} ואחת	catch numbers
+מצאו את המספר שבעים וארבע	{mits.ˈu|מצאו} את המספר {ʃiv.ˈim|שבעים} וארבע	catch numbers
 מצאו את המספר שבעים וחמש	{mits.ˈu|מצאו} את המספר שבעים וחמש	catch numbers
 מצאו את המספר שבעים ושבע	{mits.ˈu|מצאו} את המספר שבעים ושבע	catch numbers
 מצאו את המספר שבעים ושלוש	{mits.ˈu|מצאו} את המספר שבעים ושלוש	catch numbers
@@ -1760,9 +1759,9 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 נכון	נכון!	encouragement
 נכון הילד היה עצוב כשישב לבד על הספסל	נכון! הילד היה עצוב כשישב לבד על הספסל.	cinema
 נכון הילד שמח כשמיניק הציע לו לשחק יחד	נכון! הילד {sa.ˈmaχ|שמח} {ke.ʃe.ˈmi.nɪk|כשמיניק} הציע לו לשחק יחד.	cinema
-נכון מיניק היה מודאג כשלא מצא את המחק שלו	נכון! {ˈmi.nɪk|מיניק} היה מודאג כשלא מצא את הַמַּחַק שלו.	cinema
-נכון מיניק התרגש לקראת היום הראשון שלו בבית הספר טבעי להתרגש כשמתחילים משהו חדש	נכון! {ˈmi.nɪk|מיניק} התרגש לקראת היום {ha.ʁi.ˈʃon.ʃe.lo|הראשון שלו} בבית הספר. טבעי להתרגש כשמתחילים משהו חדש!	cinema
-נכון מיניק נרגע אחרי שהמורה עזרה לו	נכון! {ˈmi.nɪk|מיניק} נרגע אחרי {ʃe.ha.mo.ˈʁa|שהמורה} {ʔaz.ˈʁa|עזרה} לו.	cinema
+נכון מיניק היה מודאג כשלא מצא את המחק שלו	⧉splice.py row 5: "נכון!" of this take + name of he-fec395cdf56f + "{ˈmi.nɪk|מיניק} היה מודאג…" from its k⧉	cinema
+נכון מיניק התרגש לקראת היום הראשון שלו בבית הספר טבעי להתרגש כשמתחילים משהו חדש	⧉splice.py row 6: "נכון!" of this take + name of he-93091a54fe95 + "{ˈmi.nɪk|מיניק} התרגש…" from its k⧉	cinema
+נכון מיניק נרגע אחרי שהמורה עזרה לו	⧉splice.py row 7: "נכון!" of this take + name of he-fec395cdf56f + "{ˈmi.nɪk|מיניק} נרגע…" from its k⧉	cinema
 נמר	נמר	word, alphabet word, magic lab word
 נסו שוב	{na.ˈsu|נסו} שוב!	catch games
 נסיך	נסיך	word, magic lab word
@@ -1785,7 +1784,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 סגור	{sa.ˈguʁ|סגור}	picture games
 סדרו את התמונות לפי סדר האירועים בסיפור	{sad.ˈʁu|סדרו} את התמונות לפי סדר האירועים {ba.si.ˈpuʁ|בסיפור}.	cinema
 סהר	סהר	word
-סוכריות	סוכריות	picture games
+סוכריות	{su.ka.ʁi.ˈjot|סוכריות}	picture games
 סוכרייה	{su.kaʁ.ˈja|סוכרייה}	word
 סוכרייה על מקל	סוכרייה על מקל	word
 סוללה	{so.le.ˈla|סוללה}	word
@@ -1826,13 +1825,13 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 עדיפות	עדיפות	word
 עדכון	עדכון	word
 עוגה	עוגה	word, magic lab word
-עוגיה	עוּגִיָּה	magic lab word
+עוגיה	{ʔu.gi.ˈja|עוּגִיָּה}	magic lab word
 עוגייה	עוגייה	word
 עולם	עולם	alphabet word
 עורך דין	עורך דין	word
 עז	{ʔez|עז}	word, magic lab word
 עזרו למיניק להכין הזמנה	{ʔiz.ˈʁu|עזרו} {le.ˈmi.nɪk|למיניק} ⏸50→40 להכין הזמנה!	toy store
-עזרו למיניק למצוא את המילה שמתחילה בצליל	{ʔiz.ˈʁu|עזרו} {le.ˈmi.nɪk|למיניק} למצוא את המילה שמתחילה {ba.ˈtslil|בצליל}:	magic lab
+עזרו למיניק למצוא את המילה שמתחילה בצליל	{ʔiz.ˈʁu|עזרו} {le.ˈmi.nɪk|למיניק} ⏸50→40 למצוא את המילה שמתחילה {ba.ˈtslil|בצליל}:	magic lab
 עט	עט	word, magic lab word
 עיגול	עיגול	word, catch shapes
 עיכוב	עיכוב	word
@@ -1851,8 +1850,8 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 עכשיו קוראים לבד בלי צליל	עכשיו קוראים לבד, בלי צליל!	magic lab, end of a unit
 עכשיו קוראים מילים שלמות קראו את המילה ובחרו את התמונה	עכשיו קוראים מילים שלמות! {kiʁ.ˈʔu|קראו} את המילה {u.viχ.ˈʁu|ובחרו} את התמונה.	magic lab, magic lab (English course)
 עכשיו קוראים משפטים קראו את המשפט ובחרו את הציור שמתאים לו	עכשיו קוראים משפטים! {kiʁ.ˈʔu|קראו} את המשפט {u.viχ.ˈʁu|ובחרו} את הציור שמתאים לו.	magic lab, magic lab (English course)
-עכשיו תורכם	עכשיו תורכם!	magic lab, magic lab (English course)
-עכשיו תורכם כמה מחיאות כפיים יש במילה	עכשיו תורכם! כמה מְחִיאוֹת כפיים יש בַּמִּילָה?	syllables
+עכשיו תורכם	⧉"עכשיו תורכם!" of the approved "עכשיו תורכם! כמה מחיאות כפיים יש במילה?"⧉	magic lab, magic lab (English course)
+עכשיו תורכם כמה מחיאות כפיים יש במילה	עכשיו {toʁ.ˈχem|תורכם}! כמה מְחִיאוֹת כפיים יש בַּמִּילָה?	syllables
 על	על	word
 עליתם לרמה 2	עֲלִיתֶם לרמה 2!	magic lab, end of a unit, magic lab (English course), end of a unit
 עליתם לרמה 3	עֲלִיתֶם לרמה 3!	magic lab, end of a unit, magic lab (English course), end of a unit
@@ -1899,14 +1898,14 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 עשרים פחות חמש עשרה שווה חמש כל הכבוד	עשרים פחות {χa.meʃ.es.ˈʁe|חמש עשרה} שווה חמש. כל הכבוד!	toy store
 עשרים פחות עשר שווה עשר	עשרים פחות {ˈʔe.seʁ|עשר} שווה {ˈʔe.seʁ|עשר}.	toy store
 עשרים פחות עשר שווה עשר כל הכבוד	עשרים פחות {ˈʔe.seʁ|עשר} שווה {ˈʔe.seʁ|עשר}. כל הכבוד!	toy store
-עשרים פחות שבע עשרה שווה שלוש	עשרים פחות {ʃva.es.ˈʁe|שבע עשרה} שווה שלוש.	toy store
-עשרים פחות שבע עשרה שווה שלוש כל הכבוד	עשרים פחות {ʃva.es.ˈʁe|שבע עשרה} שווה שלוש. כל הכבוד!	toy store
-עשרים פחות שמונה עשרה שווה שתיים	עשרים פחות {ʃmo.ne.es.ˈʁe|שמונה עשרה} שווה שתיים.	toy store
-עשרים פחות שמונה עשרה שווה שתיים כל הכבוד	עשרים פחות {ʃmo.ne.es.ˈʁe|שמונה עשרה} שווה שתיים. כל הכבוד!	toy store
-עשרים פחות שש עשרה שווה ארבע	עשרים פחות {ʃeʃ.es.ˈʁe|שש עשרה} שווה ארבע.	toy store
-עשרים פחות שש עשרה שווה ארבע כל הכבוד	עשרים פחות {ʃeʃ.es.ˈʁe|שש עשרה} שווה ארבע. כל הכבוד!	toy store
-עשרים פחות תשע עשרה שווה אחת	עשרים פחות {tʃa.es.ˈʁe|תשע עשרה} שווה אחת.	toy store
-עשרים פחות תשע עשרה שווה אחת כל הכבוד	עשרים פחות {tʃa.es.ˈʁe|תשע עשרה} שווה אחת. כל הכבוד!	toy store
+עשרים פחות שבע עשרה שווה שלוש	עשרים פחות {ʃvaa.es.ˈʁe|שבע עשרה} {ʃa.ˈve|שווה} שלוש.	toy store
+עשרים פחות שבע עשרה שווה שלוש כל הכבוד	עשרים פחות {ʃvaa.es.ˈʁe|שבע עשרה} {ʃa.ˈve|שווה} שלוש. כל הכבוד!	toy store
+עשרים פחות שמונה עשרה שווה שתיים	עשרים פחות {ʃmo.ne.es.ˈʁe|שמונה עשרה} {ʃa.ˈve|שווה} שתיים.	toy store
+עשרים פחות שמונה עשרה שווה שתיים כל הכבוד	עשרים פחות {ʃmo.ne.es.ˈʁe|שמונה עשרה} {ʃa.ˈve|שווה} שתיים. כל הכבוד!	toy store
+עשרים פחות שש עשרה שווה ארבע	עשרים פחות {ʃeʃ.es.ˈʁe|שש עשרה} {ʃa.ˈve|שווה} ארבע.	toy store
+עשרים פחות שש עשרה שווה ארבע כל הכבוד	עשרים פחות {ʃeʃ.es.ˈʁe|שש עשרה} {ʃa.ˈve|שווה} ארבע. כל הכבוד!	toy store
+עשרים פחות תשע עשרה שווה אחת	עשרים פחות {tʃaa.es.ˈʁe|תשע עשרה} {ʃa.ˈve|שווה} אחת.	toy store
+עשרים פחות תשע עשרה שווה אחת כל הכבוד	עשרים פחות {tʃaa.es.ˈʁe|תשע עשרה} {ʃa.ˈve|שווה} אחת. כל הכבוד!	toy store
 עשרת אלפים	עשרת אלפים	word
 עתיד	עתיד	word
 ף	פֵּי סוֹפִית	letter
@@ -2213,7 +2212,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 שלושים ושש	שלושים ושש	catch numbers
 שלושים ושתיים	שלושים ושתיים	catch numbers
 שלושים ותשע	שלושים ותשע	catch numbers
-שלחן	שֻׁלְחָן	magic lab word
+שלחן	{ʃul.ˈχan|שֻׁלְחָן}	magic lab word
 שלט	שֶׁלֶט	word
 שלט רחוק	שַׁלָּט רָחוֹק	word
 שליש	שליש	word
@@ -2225,7 +2224,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 שמונה ועוד עשר זה שמונה עשרה לא עשר	{ʃmo.ˈne|שמונה} ועוד {ˈʔe.seʁ|עשר} זה {ʃmo.ne.es.ˈʁe|שמונה עשרה}, לא {ˈʔe.seʁ|עשר}.	toy store
 שמונה ועוד שלוש זה אחת עשרה לא עשר	{ʃmo.ˈne|שמונה} ועוד שלוש זה {ʔa.χat.es.ˈʁe|אחת עשרה}, לא {ˈʔe.seʁ|עשר}.	toy store
 שמונה עשר	שְׁמוֹנָה עָשָׂר	word
-שמונה עשרה	{ʃmo.ne.es.ˈʁe|שמונה עשרה}	catch numbers
+שמונה עשרה	⧉"שמונה עשרה" of the approved "מצאו את המספר שמונה עשרה"⧉	catch numbers
 שמונה עשרה ועוד אחת זה תשע עשרה לא עשרים	{ʃmo.ne.es.ˈʁe|שמונה עשרה} ועוד אחת זה {tʃa.es.ˈʁe|תשע עשרה}, לא עשרים.	toy store
 שמונה עשרה ועוד ארבע זה עשרים ושתיים לא עשרים	{ʃmo.ne.es.ˈʁe|שמונה עשרה} ועוד ארבע זה עשרים ושתיים, לא עשרים.	toy store
 שמונה עשרה ועוד חמש זה עשרים ושלוש לא עשרים	{ʃmo.ne.es.ˈʁe|שמונה עשרה} ועוד חמש זה עשרים ושלוש, לא עשרים.	toy store
@@ -2331,7 +2330,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 תרופה	תרופה	word
 תרמוסטט	{teʁmosˈtat|תרמוסטט}	word
 תרנגולת	{taʁ.ne.ˈgoː.let|תרנגולת}	word
-תרנגלת	תַּרְנְגֹלֶת	magic lab word
+תרנגלת	{taʁ.ne.ˈgo.let|תַּרְנְגֹלֶת}	magic lab word
 תשובה נכונה	{tʃu.ˈvaː|תשובה} נְכוֹנָה!	encouragement
 תשע	תשע	word, catch numbers
 תשע ועוד ארבע זה שלוש עשרה לא עשר	תשע ועוד ארבע זה {ʃloʃ.es.ˈʁe|שלוש עשרה}, לא {ˈʔe.seʁ|עשר}.	toy store

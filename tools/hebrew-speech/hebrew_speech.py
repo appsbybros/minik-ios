@@ -143,8 +143,8 @@ PICTURE_GAME_WORDS = {
     'חבית': (None, 'barrel'),
     'כפית': (None, 'teaspoon'),
     'מעיל': (None, 'coat'),
-    'דובדבנים': (None, 'cherries'),
-    'סוכריות': (None, 'candies'),
+    'דובדבנים': ('{duv.de.va.ˈnim|דובדבנים}', 'cherries'),  # duv-de-va-NIM (owner 2026-12-19: Hila said duv-dva-nim)
+    'סוכריות': ('{su.ka.ʁi.ˈjot|סוכריות}', 'candies'),     # su-ka-ri-YOT, מלרע (owner 2026-12-19: "מלעיל מלרע")
     'צבעים': (None, 'crayons'),
     'קטן': (None, 'small'),
     'ארוך': (None, 'long'),
@@ -226,8 +226,14 @@ TOY_STORE_SAID = {
     # The feminine teens: one word, one stress, X-esRE (website page 4, approved).
     'אחת עשרה': '{ʔa.χat.es.ˈʁe|אחת עשרה}', 'שתים עשרה': '{ʃtejm.es.ˈʁe|שתים עשרה}',
     'שלוש עשרה': '{ʃloʃ.es.ˈʁe|שלוש עשרה}', 'ארבע עשרה': '{ʔaʁ.ba.es.ˈʁe|ארבע עשרה}',
-    'חמש עשרה': '{χa.meʃ.es.ˈʁe|חמש עשרה}', 'שש עשרה': '{ʃeʃ.es.ˈʁe|שש עשרה}', 'שבע עשרה': '{ʃva.es.ˈʁe|שבע עשרה}',
-    'שמונה עשרה': '{ʃmo.ne.es.ˈʁe|שמונה עשרה}', 'תשע עשרה': '{tʃa.es.ˈʁe|תשע עשרה}',
+    'חמש עשרה': '{χa.meʃ.es.ˈʁe|חמש עשרה}', 'שש עשרה': '{ʃeʃ.es.ˈʁe|שש עשרה}',
+    'שבע עשרה': '{ʃva.es.ˈʁe|שבע עשרה}', 'שמונה עשרה': '{ʃmo.ne.es.ˈʁe|שמונה עשרה}', 'תשע עשרה': '{tʃa.es.ˈʁe|תשע עשרה}',
+    # Before שווה Hila swallowed the a of shva-esRE and tsha-esRE ("shvesre", "tshesre"; owner 2026-12-19: "not good");
+    # a doubled a keeps it (recognizer: tʃ-v-aɪ-s-r-e). At the end ("החבילה עולה שבע עשרה.") the plain tag is approved.
+    # "X פחות Y שווה Z" is the masculine sha-VE (rules.md 3); after a feminine teen Hila said sha-VA (owner 2026-12-19:
+    # "שווה male, not Sha-va"). Only after these four: the plain שווה was approved after חמש עשרה, עשר and every 10 - N.
+    'שש עשרה שווה': '{ʃeʃ.es.ˈʁe|שש עשרה} {ʃa.ˈve|שווה}', 'שבע עשרה שווה': '{ʃvaa.es.ˈʁe|שבע עשרה} {ʃa.ˈve|שווה}',
+    'שמונה עשרה שווה': '{ʃmo.ne.es.ˈʁe|שמונה עשרה} {ʃa.ˈve|שווה}', 'תשע עשרה שווה': '{tʃaa.es.ˈʁe|תשע עשרה} {ʃa.ˈve|שווה}',
 }
 # The store's sentences with no placeholder (catalog keys), recorded whole.
 TOY_STORE_FIXED = ['toyStore.help', 'toyStore.place', 'toyStore.tapCoins', 'toyStore.onlyOrder', 'toyStore.rightCount',
@@ -600,19 +606,28 @@ CINEMA_SAID = {
     'מיניק הרגיש': '{ˈmi.nɪk hiʁ.ˈgiʃ|מיניק הרגיש}',
     'הרגיש': '{hiʁ.ˈgiʃ|הרגיש}',
     'מיניק רצה': '{ˈmi.nɪk ʁa.ˈtsa|מיניק רצה}',
+    # The owner (Hila page, 2026-12-19) rejected the name at the start of these sentences, plain and with the two-word
+    # tag ("מיניק הרגיש עצוב."): a short break after it, cut out again (⏸50→40), as the approved "עזרו למיניק ⏸ להכין".
+    'מיניק היה': '{ˈmi.nɪk|מיניק} ⏸50→40 היה', 'מיניק הציע': '{ˈmi.nɪk|מיניק} ⏸50→40 הציע',
+    'מיניק הרגיש עצוב': '{ˈmi.nɪk|מיניק} ⏸50→40 {hiʁ.ˈgiʃ|הרגיש} עצוב', 'מיניק התעורר': '{ˈmi.nɪk|מיניק} ⏸50→40 התעורר',
+    'מיניק יצא': '{ˈmi.nɪk|מיניק} ⏸50→40 יצא', 'מיניק התרגש': '{ˈmi.nɪk|מיניק} ⏸50→40 התרגש',
+    'מיניק נרגע': '{ˈmi.nɪk|מיניק} ⏸50→40 נרגע',
     # Tags that start with an unstressed syllable keep MI-nik inside a sentence, as {le.ˈmi.nɪk|למיניק}.
     'ומיניק': '{u.ˈmi.nɪk|ומיניק}',             # u-MI-nik (Android וּמִינִק)
     'כשמיניק': '{ke.ʃe.ˈmi.nɪk|כשמיניק}',       # ke-she-MI-nik (Android כְּשֶׁמִינִק)
     'במתנה': '{be.ma.ta.ˈna|במתנה}',             # be-ma-ta-NA, as a gift (Android בְּמַתָּנָא)
     # ba-CHE-der, in the room (a segolate stays מלעיל). Android added a comma before עם for Google's voice; Hila gets
-    # no comma (no pause the text has not), and the doubled vowel keeps the pretonic "ba" full (the לסל lesson).
-    'בחדר': '{baa.ˈχe.deʁ|בחדר}',
-    'לתיק': '{laa.ˈtik|לתיק}',                   # la-TIK, into the bag (Android לַתִּיק; the לסל lesson)
+    # no comma (no pause the text has not). The doubled vowel (the לסל trick) gave an extra syllable here: the owner
+    # heard "בה-החדר" and לתיק as "להעתיק" (2026-12-19), so one plain a (recognizer: b-ə-CHE-der, l-a-TIK).
+    'בחדר': '{ba.ˈχe.deʁ|בחדר}',
+    'לתיק': '{la.ˈtik|לתיק}',                    # la-TIK, into the bag
     'ובקבוק': '{u.vak.ˈbuk|ובקבוק}',             # u-vak-BUK (Android וּבָקְבּוּק)
     'בהפסקה': '{ba.haf.sa.ˈka|בהפסקה}',          # ba-haf-sa-KA, at the recess (Android בַּהַפְסָקָה)
     'בכדור': '{ba.ka.ˈduʁ|בכדור}',               # ba-ka-DUR (the Magic Lab's approved form; כדור as {ka.ˈduʁ|כדור})
     # The friend "was happy": the verb sa-MACH (Android שָׂמַח); "היה שמח" stays the adjective sa-ME-ach.
-    'והחבר שמח': 'והחבר {sa.ˈmaχ|שמח}',
+    # והחבר is ve-a-cha-VER, not ve-he-cha-VER (owner 2026-12-19). {ve.(h)a.χa.ˈveʁ} and וְהַחָבֵר lost the middle
+    # syllable (ve-cha-ver); only the pharyngeal ħ kept an "a" there (recognizer), so it is that (trying).
+    'והחבר שמח': '{ve.ha.ħa.ˈveʁ|והחבר} {sa.ˈmaχ|שמח}',
     'הילד שמח': 'הילד {sa.ˈmaχ|שמח}',
     'שם לב': '{sam.ˈlev|שם לב}',                 # sam LEV, noticed (Android שָׂם לֵב), not sham (there) or shem (name)
     # The eraser, MA-chak (a segolate), not mi-CHEK (he erased): Android's spelling.
@@ -822,8 +837,13 @@ def collect_mathplus():
     for number in MATH_NUMBERS:
         add(str(number), 'number', english=str(number))
         add(f'{number:,}', 'number', english=str(number))  # 1,000 as the Hebrew locale writes it
-    for entry in texts.values():
-        entry['record'] = overrides.get(entry['text'], respell(entry['text'], respellings))
+    # A text Minik Plus also says is recorded as Minik Plus records it, with its game's own spellings (TOY_STORE_SAID,
+    # PLUS_CATCH_SAID, CINEMA_SAID, magic_lab.py). With only respellings.tsv, Math Plus said "גשר האותיות של מיניק" and
+    # "השמיעו" unfixed (owner's Math Plus page, 2026-12-19).
+    plus = collect()
+    for k, entry in texts.items():
+        same = k in plus and plus[k]['text'] == entry['text']  # the same key can be another text ("מספרים" / scissors)
+        entry['record'] = overrides.get(entry['text'], plus[k]['record'] if same else respell(entry['text'], respellings))
     return texts
 
 
@@ -840,22 +860,38 @@ PAUSE = re.compile(r'\s*⏸(\d+)\s*')
 # (owner 2026-12-16, Toy Store). One per text; Minik Plus clips (synthesize_tail).
 PAUSE_CUT = re.compile(r'⏸(\d+)→(\d+)')
 QUIET_DB = -32  # 10 ms stretches this far under the clip's loudest are quiet (it takes the end of a k release too)
+# The quiet to cut is the break's own. "נכון! {ˈmi.nɪk|מיניק} ⏸50→40 היה…" has a longer quiet after "נכון!", and
+# cutting the longest one (before 2026-12-20) left the whole break after the name (owner: "pauses afterwards",
+# "returns to the big pause"). Each . ! ? , : ; before the break makes a quiet of its own first.
+PAUSE_BEFORE = re.compile(r'[.!?,:;](?=\s)')
 
 
-def shorten_quiet(samples, rate, keep_ms):
-    """samples with their longest quiet stretch inside the speech cut down to keep_ms (a 5 ms crossfade)."""
+def break_index(text):
+    """Which quiet stretch (0 = the first) the ⏸N→M break leaves, counting the punctuation before it."""
+    cut = PAUSE_CUT.search(text)
+    return len(PAUSE_BEFORE.findall(text[:cut.start()])) if cut else None
+
+
+def shorten_quiet(samples, rate, keep_ms, which=None):
+    """samples with one quiet stretch inside the speech cut down to keep_ms (a 5 ms crossfade): the which-th stretch of
+    120 ms or more, in time order, or the longest when which is None or there are fewer."""
     import math
     step = rate // 100
     levels = [math.sqrt(sum(s * s for s in samples[i:i + step]) / step) for i in range(0, len(samples) - step, step)]
     peak = max(levels) or 1
     quiet = [20 * math.log10(level / peak + 1e-9) <= QUIET_DB for level in levels]
     loud = [i for i, q in enumerate(quiet) if not q]
-    best, start = (0, 0, 0), None
+    best, start, stretches = (0, 0, 0), None, []
     for i in range(loud[0], loud[-1] + 1):
         if quiet[i] and start is None:
             start = i
         if not quiet[i] and start is not None:
-            best, start = max(best, (i - start, start, i)), None
+            best = max(best, (i - start, start, i))
+            if i - start >= 12:
+                stretches.append((i - start, start, i))
+            start = None
+    if which is not None and which < len(stretches):
+        best = stretches[which]
     _, first, last = best
     cut_from, cut_to = (first * 10 + keep_ms // 2) * rate // 1000, (last * 10 - keep_ms // 2) * rate // 1000
     out, rest, fade = samples[:cut_from], samples[cut_to:], int(0.005 * rate)
@@ -910,10 +946,17 @@ def user_variable(name):
         return None
 
 
+# MP3 bit rate. 48 until 2026-12-20: the owner heard a "metallic, squeaky echo" (כל הכבוד at the start of a sentence,
+# מקום, הכול, כדי, קודם, a held קוֹ). Measured: at 48 kbps LAME switches whole bands above 4 kHz on and off (holes and
+# streaks in the spectrogram), its noise only 2-8 dB under the voice there, and before a k after a pause it smears
+# noise into the silence (pre-echo). At 128 kbps the noise is 15-22 dB under the voice and the pre-echo is gone.
+# `reencode` rebuilds the clips already in the app at this rate, from the same Azure takes.
+BIT_RATE = 128
+
 # Azure returns at least 1.8 s, so a short word ends in a second of silence, and the app waits
 # for a clip to end before it says the next thing. The tail is cut at whole MP3 frames (this
-# format's frames are all 144 bytes, 24 ms), so nothing is re-encoded.
-FRAME_BYTES, FRAME_SECONDS, TAIL_SECONDS = 144, 0.024, 0.15
+# format's frames are all 72 * bit rate / 24 kHz bytes: 144 at 48 kbps, 384 at 128 kbps; 24 ms), so nothing is re-encoded.
+FRAME_BYTES, FRAME_SECONDS, TAIL_SECONDS = 72 * BIT_RATE * 1000 // 24000, 0.024, 0.15
 
 
 def trim(data):
@@ -933,13 +976,20 @@ LEAD_SECONDS, CLOSE_TAIL_SECONDS = 0.03, 0.08
 
 
 def synthesize_close(text, voice, region, secret):
-    """An MP3 cut close at both ends: Azure's PCM, trimmed, then encoded (needs lameenc)."""
+    """An MP3 cut close at both ends: Azure's PCM, trimmed, then encoded (needs lameenc). "⏸50→40" is recorded
+    with the break and its quiet cut to 40 ms, as in synthesize_tail (before 2026-12-19 Math Plus sent "→40" to Azure)."""
     import array
     import io
     import wave
-    with wave.open(io.BytesIO(synthesize(text, voice, region, secret, 'riff-24khz-16bit-mono-pcm'))) as audio:
+    cut = PAUSE_CUT.search(text)
+    # ⏸\1 keeps the break's length. Before 2026-12-20 this line sent "⏸" and a control character to Azure: no
+    # break, and Hila read the sign as a sound (owner: "להשלים sounds like כשלהשלים").
+    with wave.open(io.BytesIO(synthesize(PAUSE_CUT.sub(r'⏸\1', text), voice, region, secret,
+                                         'riff-24khz-16bit-mono-pcm'))) as audio:
         rate = audio.getframerate()
         samples = array.array('h', audio.readframes(audio.getnframes()))
+    if cut:
+        samples = shorten_quiet(samples, rate, int(cut.group(2)), break_index(text))
     loud = [i for i, sample in enumerate(samples) if abs(sample) > 500]
     if loud:
         start = max(0, loud[0] - int(LEAD_SECONDS * rate))
@@ -954,13 +1004,16 @@ def synthesize_close(text, voice, region, secret):
 # "✂…/0,0/wav✂" keeps the piece as 16-bit PCM (a .wav clip): an MP3 starts and ends with the
 # encoder's own quiet (tens of ms), which would open a gap where the app plays two parts of one
 # sentence back to back (the Toy Store's order list).
-CUT = re.compile(r'^✂(\d+)-(\d+)(?:/(\d+),(\d+))?(/wav)?✂')
+# "✂0-1790+1890-4421/0,0✂נכון! {ve.ˈmi.nɪk|ומיניק} היה…": two stretches put end to end (5 ms fades), to take a sound out
+# of the middle: here the "ve" of a name recorded as ve-MI-nik, so Hila stresses MI (an unstressed syllable before the
+# name, as in the approved למיניק) and no break is needed (owner 2026-12-20: the break made "a big pause").
+CUT = re.compile(r'^✂(?P<a>\d+)-(?P<b>\d+)(?:\+(?P<c>\d+)-(?P<d>\d+))?(?:/(?P<lead>\d+),(?P<tail>\d+))?(?P<wav>/wav)?✂')
 _CUT_SENTENCES = {}  # the whole recordings of this run: several parts are cut out of one sentence
 
 
 def is_wav(record):
     cut = CUT.match(record)
-    return bool(cut and cut.group(5))
+    return bool(cut and cut.group('wav'))
 
 
 def clip_file(text_key, record):
@@ -984,16 +1037,23 @@ def synthesize_cut(text, voice, region, secret):
         with wave.open(io.BytesIO(synthesize(sentence, voice, region, secret, 'riff-24khz-16bit-mono-pcm'))) as audio:
             _CUT_SENTENCES[(sentence, voice)] = (audio.getframerate(), array.array('h', audio.readframes(audio.getnframes())))
     rate, samples = _CUT_SENTENCES[(sentence, voice)]
-    piece = samples[int(cut.group(1)) * rate // 1000:int(cut.group(2)) * rate // 1000]
-    fade = min(int(0.005 * rate), len(piece) // 2)
-    for i in range(fade):
-        piece[i] = int(piece[i] * i / fade)
-        piece[-1 - i] = int(piece[-1 - i] * i / fade)
+
+    def stretch(start, end):
+        part = samples[int(start) * rate // 1000:int(end) * rate // 1000]
+        fade = min(int(0.005 * rate), len(part) // 2)
+        for i in range(fade):
+            part[i] = int(part[i] * i / fade)
+            part[-1 - i] = int(part[-1 - i] * i / fade)
+        return part
+
+    piece = stretch(cut.group('a'), cut.group('b'))
+    if cut.group('c'):
+        piece += stretch(cut.group('c'), cut.group('d'))
     quiet = array.array('h', [0])
-    lead = int(cut.group(3)) / 1000 if cut.group(3) else LEAD_SECONDS
-    tail = int(cut.group(4)) / 1000 if cut.group(4) else CLOSE_TAIL_SECONDS
+    lead = int(cut.group('lead')) / 1000 if cut.group('lead') else LEAD_SECONDS
+    tail = int(cut.group('tail')) / 1000 if cut.group('tail') else CLOSE_TAIL_SECONDS
     samples = quiet * int(lead * rate) + piece + quiet * int(tail * rate)
-    if cut.group(5):
+    if cut.group('wav'):
         out = io.BytesIO()
         with wave.open(out, 'wb') as audio:
             audio.setnchannels(1)
@@ -1017,7 +1077,7 @@ def synthesize_tail(text, voice, region, secret):
         rate = audio.getframerate()
         samples = array.array('h', audio.readframes(audio.getnframes()))
     if cut:
-        samples = shorten_quiet(samples, rate, int(cut.group(2)))
+        samples = shorten_quiet(samples, rate, int(cut.group(2)), break_index(text))
     loud = [i for i, sample in enumerate(samples) if abs(sample) > 500]
     if loud:
         samples = samples[:loud[-1] + int(TAIL_SECONDS * rate)]
@@ -1037,8 +1097,15 @@ def synthesize_split(text, voice, region, secret, pause=0.0):
     import wave
 
     def pcm(said):
-        with wave.open(io.BytesIO(synthesize(said, voice, region, secret, 'riff-24khz-16bit-mono-pcm'))) as audio:
-            return audio.getframerate(), array.array('h', audio.readframes(audio.getnframes()))
+        # "⏸50→40" works here too (the rest "{ve.ha.χa.ˈveʁ|והחבר} ⏸50→40 שמח מאוד.": only on its own, with that break,
+        # does Hila keep the h of והחבר, 2026-12-20). Before, "→40" reached Azure as text.
+        cut = PAUSE_CUT.search(said)
+        with wave.open(io.BytesIO(synthesize(PAUSE_CUT.sub(r'⏸\1', said), voice, region, secret,
+                                             'riff-24khz-16bit-mono-pcm'))) as audio:
+            rate, samples = audio.getframerate(), array.array('h', audio.readframes(audio.getnframes()))
+        if cut:
+            samples = shorten_quiet(samples, rate, int(cut.group(2)), break_index(said))
+        return rate, samples
 
     rate, whole = pcm(text.replace(SPLIT, ''))
     time.sleep(pause)
@@ -1080,7 +1147,7 @@ def synthesize_split(text, voice, region, secret, pause=0.0):
 def encode(samples, rate):
     import lameenc
     encoder = lameenc.Encoder()
-    encoder.set_bit_rate(48)
+    encoder.set_bit_rate(BIT_RATE)
     encoder.set_in_sample_rate(rate)
     encoder.set_channels(1)
     encoder.set_quality(2)
@@ -1135,6 +1202,14 @@ def record(texts, voice, per_minute, dry_run=False):
             if recorded.get(name) != {'voice': voice, 'text': entry['record']} or not (CLIPS / name).exists()]
     stale = sorted(p for p in CLIPS.glob('he-*.*') if p.suffix in ('.mp3', '.wav') and p.name not in wanted)
     print(f'{len(wanted)} texts, {len(todo)} to record with {voice}, {len(stale)} clips to delete')
+    # A clip the owner approved on a check page is never recorded again or deleted (approved.json): pin its recording
+    # with an override instead (rules.md 0). Synthesis varies, so a new take of the same text can sound different.
+    approved = approved_clips()
+    hit = [name for name, entry in todo if name in approved] + [p.name for p in stale if p.name in approved]
+    if hit:
+        for name in hit:
+            print(f'  APPROVED {name}: {approved[name]["text"][:60]!r} was approved as {approved[name]["record"][:80]!r}')
+        sys.exit(f'{len(hit)} approved clips would change: pin each with an override (its approved recording) first.')
     if dry_run:
         # What a record run would do, without Azure: every clip it records (new, or recorded again because its
         # text or voice changed) and every clip it deletes. Owner-approved clips must never be in either list.
@@ -1183,6 +1258,88 @@ def record(texts, voice, per_minute, dry_run=False):
     print(f'Done: {len(wanted)} clips, {size / 1024 / 1024:.1f} MB in {CLIPS.relative_to(REPO)}')
 
 
+def reencode(texts, voice, app_name, out, per_minute):
+    """Every clip in the app again at BIT_RATE, from the same Azure take, into <out>/<app>/ (the app is not changed).
+    The same recording gives the same take; each new clip is checked against the app's clip by waveform (correlation
+    of the two, under 4 kHz, at least 0.95, and the same length within 60 ms) and kept only then; the rest are listed in
+    <out>/<app>-report.json with the reason. Clips made by hand (records starting with ⧉) and PCM parts are skipped.
+    Azure's answers are cached in <out>/cache (the two apps share many texts). Runs again from where it stopped."""
+    import hashlib
+    import miniaudio
+    import numpy as np
+    global synthesize
+    cache = out / 'cache'
+    cache.mkdir(parents=True, exist_ok=True)
+    dst = out / app_name
+    dst.mkdir(parents=True, exist_ok=True)
+    report_file = out / f'{app_name}-report.json'
+    report = json.loads(report_file.read_text(encoding='utf-8')) if report_file.exists() else {}
+    real = synthesize
+
+    def cached(text, voice_, region_, secret_, output_format='audio-24khz-48kbitrate-mono-mp3'):
+        path = cache / (hashlib.sha1(f'{voice_}|{output_format}|{text}'.encode('utf-8')).hexdigest() + '.bin')
+        if path.exists():
+            return path.read_bytes()
+        started = time.monotonic()
+        data = real(text, voice_, region_, secret_, output_format)
+        path.write_bytes(data)
+        time.sleep(max(0.0, 60.0 / per_minute - (time.monotonic() - started)))
+        return data
+    synthesize = cached
+
+    def pcm(mp3):
+        d = miniaudio.decode(mp3, output_format=miniaudio.SampleFormat.FLOAT32, nchannels=1, sample_rate=24000)
+        return np.frombuffer(d.samples, dtype=np.float32).astype(float)
+
+    def same_take(a, b):
+        n = 1 << int(np.ceil(np.log2(len(a) + len(b))))
+        keep = np.fft.rfftfreq(n, 1 / 24000) <= 4000
+        fa, fb = np.fft.rfft(a, n) * keep, np.fft.rfft(b, n) * keep
+        c = np.fft.irfft(fa * np.conj(fb), n)
+        norm = np.sqrt((np.abs(fa) ** 2).sum() * (np.abs(fb) ** 2).sum()) / n * 2
+        return float(c.max() / norm) if norm else 0.0
+
+    secret = user_variable('AZURE_SPEECH_KEY')
+    region = user_variable('AZURE_SPEECH_REGION')
+    if not secret or not region:
+        sys.exit("Set the user environment variables AZURE_SPEECH_KEY and AZURE_SPEECH_REGION first.")
+    recorded = json.loads(RECORDED.read_text(encoding='utf-8'))
+    wanted = {clip_file(k, entry['record']): entry for k, entry in texts.items()}
+    todo = [(name, entry) for name, entry in sorted(wanted.items())
+            if name.endswith('.mp3') and not entry['record'].startswith('⧉') and name not in report
+            and recorded.get(name) == {'voice': voice, 'text': entry['record']} and (CLIPS / name).exists()]
+    print(f'{len(wanted)} clips, {len(todo)} to re-encode at {BIT_RATE} kbps into {dst}')
+    for index, (name, entry) in enumerate(todo, 1):
+        rec = entry['record']
+        try:
+            if CUT.match(rec):
+                clip = synthesize_cut(rec, voice, region, secret)
+            elif SPLIT in rec:
+                clip = synthesize_split(rec, voice, region, secret, 0.0)
+            elif JOIN.search(rec):
+                clip = synthesize_joined(rec, voice, region, secret, 0.0)
+            elif APP['close']:
+                clip = synthesize_close(rec, voice, region, secret)
+            else:
+                clip = synthesize_tail(rec, voice, region, secret)
+        except Exception as error:  # noqa: BLE001 - one bad text must not stop the run
+            report[name] = {'ok': False, 'why': f'error: {error}', 'text': entry['text']}
+            continue
+        old, new = pcm((CLIPS / name).read_bytes()), pcm(clip)
+        corr = same_take(old, new)
+        diff_ms = (len(new) - len(old)) / 24
+        ok = corr >= 0.95 and abs(diff_ms) <= 60
+        report[name] = {'ok': ok, 'corr': round(corr, 3), 'len_ms': round(diff_ms), 'text': entry['text']}
+        if ok:
+            (dst / name).write_bytes(clip)
+        if index % 20 == 0 or index == len(todo):
+            report_file.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
+            bad = sum(1 for r in report.values() if not r['ok'])
+            print(f'  {index}/{len(todo)}, {bad} not the same take', flush=True)
+    report_file.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
+    synthesize = real
+
+
 def voice_display_name(voice):
     """he-IL-HilaNeural -> Hila"""
     return re.sub(r'Neural$', '', voice.split('-')[-1])
@@ -1226,6 +1383,13 @@ APPS = {
 APP = APPS['plus']
 
 
+def approved_clips():
+    """{clip name: {text, record, page}} of the clips the owner approved, for the current app (approved.json)."""
+    path = HERE / 'approved.json'
+    data = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+    return data.get('mathplus' if APP is APPS.get('mathplus') else 'plus', {})
+
+
 def use_app(name):
     global APP, CLIPS, RECORDED
     APP = APPS[name]
@@ -1245,11 +1409,18 @@ def main():
                            help='list the clips it would record and delete, without Azure')
     commands.add_parser('trim')
     commands.add_parser('review')
+    again = commands.add_parser('reencode', help=f'the clips in the app again at {BIT_RATE} kbps, the same takes')
+    again.add_argument('--voice', required=True)
+    again.add_argument('--out', required=True, help='folder outside the repo; the app is not changed')
+    again.add_argument('--per-minute', type=float, default=18)
     args = parser.parse_args()
     use_app(args.app)
     texts = APP['collect']()
-    if not (args.command == 'record' and args.dry_run):
+    if args.command not in ('record', 'reencode') or (args.command == 'record' and not args.dry_run):
         write_texts(texts)
+    if args.command == 'reencode':
+        reencode(texts, args.voice, args.app, Path(args.out), args.per_minute)
+        return
     if APP is APPS['plus']:
         missing = [k for k in toy_store_part_keys() if k not in read_table(TOY_STORE_PARTS_FILE)]
         if missing:

@@ -24,7 +24,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-00ee3ce4efe5.mp3": {
-  "text": "{ˈmi.nɪk|מיניק} מחבר את הצלילים ויוצר מילה. הַקְשִׁיבוּ!",
+  "text": "{ˈmi.nɪk|מיניק} ⏸50→40 מחבר את הצלילים ויוצר מילה. הַקְשִׁיבוּ!",
   "voice": "he-IL-HilaNeural"
  },
  "he-00f7eea0d077.mp3": {
@@ -152,11 +152,11 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-03ea42024f0b.mp3": {
-  "text": "השוו בין הכמויות.",
+  "text": "{haʃ.ˈvu|השוו} בין הכמויות.",
   "voice": "he-IL-HilaNeural"
  },
  "he-03ee56dbb077.mp3": {
-  "text": "{mits.ˈʔu|מצאו} את העיגול!",
+  "text": "{mits.ˈu|מצאו} את העיגול!",
   "voice": "he-IL-HilaNeural"
  },
  "he-03f30c6054d1.mp3": {
@@ -272,7 +272,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-06d44612f2a8.mp3": {
-  "text": "{mits.ˈʔu|מצאו} את הכוכב!",
+  "text": "{mits.ˈu|מצאו} את הכוכב!",
   "voice": "he-IL-HilaNeural"
  },
  "he-0707dcc10ec1.mp3": {
@@ -384,7 +384,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-0964f5a0014f.mp3": {
-  "text": "הַקְשִׁיבוּ ומצאו את הצורה הנכונה!",
+  "text": "הַקְשִׁיבוּ {u.mits.ˈʔu|ומצאו} את הצורה הנכונה!",
   "voice": "he-IL-HilaNeural"
  },
  "he-097ccd4f03d9.mp3": {
@@ -420,7 +420,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-0aae3314c417.mp3": {
-  "text": "בדקו את כתובת המייל: נראה שחסר בה משהו.",
+  "text": "{bid.ˈku|בדקו} את כתובת המייל: נראה שחסר בה משהו.",
   "voice": "he-IL-HilaNeural"
  },
  "he-0aafc98ba48d.mp3": {
@@ -436,7 +436,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-0b4e44c77070.mp3": {
-  "text": "בואו לשחק וללמוד עם {ˈmi.nɪk|מיניק} היום.",
+  "text": "בואו לשחק וללמוד {ʔi.ˈmi.nɪk|עם מיניק} היום.",
   "voice": "he-IL-HilaNeural"
  },
  "he-0b5c0577a986.mp3": {
@@ -488,7 +488,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-0d838db6006d.mp3": {
-  "text": "מילים ארוכות קוראים בחלקים: קוראים כל {ˈχe.lek|חלק}, ואז מחברים.",
+  "text": "מילים ארוכות קוראים {be.χa.la.ˈkim|בחלקים}: קוראים כל {ˈχe.lek|חלק}, ואז מחברים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-0d990fa9636d.mp3": {
@@ -788,11 +788,11 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-17887ce572e3.mp3": {
-  "text": "{mits.ˈʔu|מצאו} את האות",
+  "text": "{mits.ˈu|מצאו} את האות",
   "voice": "he-IL-HilaNeural"
  },
  "he-179d3458014e.mp3": {
-  "text": "שני תופים",
+  "text": "שני {tu.ˈpim|תופים}",
   "voice": "he-IL-HilaNeural"
  },
  "he-17ba0791499d.mp3": {
@@ -848,7 +848,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-19a97df4ec65.mp3": {
-  "text": "הרפתקת הלמידה של {ˈmi.nɪk|מיניק}",
+  "text": "הרפתקת הלמידה {ʃel.ˈmi.nɪk|של מיניק}",
   "voice": "he-IL-HilaNeural"
  },
  "he-19abe7a36db4.mp3": {
@@ -1100,7 +1100,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-2137d7c65fd5.mp3": {
-  "text": "גדול • קטן • שווה",
+  "text": "גדול, קטן, {ʃa.ˈve|שווה}",
   "voice": "he-IL-HilaNeural"
  },
  "he-214346094ab4.mp3": {
@@ -1172,11 +1172,11 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-23f500b47e53.mp3": {
-  "text": "הַקְשִׁיבוּ למילה ומצאו אותה:",
+  "text": "הַקְשִׁיבוּ למילה {u.mits.ˈʔu|ומצאו} אותה:",
   "voice": "he-IL-HilaNeural"
  },
  "he-24149b7204b6.mp3": {
-  "text": "ה־App Store לא עונה כרגע. {na.ˈsu|נסו} שוב בעוד כמה רגעים.",
+  "text": "{ha.ʔep.ˈstoʁ|ה־App Store} לא עונה כרגע. {na.ˈsu|נסו} שוב בעוד כמה רגעים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-243004e2e509.mp3": {
@@ -1204,7 +1204,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-24fe76d963a9.mp3": {
-  "text": "{mits.ˈʔu|מצאו} את הלב!",
+  "text": "{mits.ˈu|מצאו} את הלב!",
   "voice": "he-IL-HilaNeural"
  },
  "he-25250e46745c.mp3": {
@@ -1324,7 +1324,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-27e926e1581d.mp3": {
-  "text": "{mits.ˈʔu|מצאו} את האליפסה!",
+  "text": "{mits.ˈu|מצאו} את {ha.ʔe.ˈlip.sa|האליפסה}!",
   "voice": "he-IL-HilaNeural"
  },
  "he-27ea279f6204.mp3": {
@@ -1416,7 +1416,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-29eb5e142297.mp3": {
-  "text": "שבוע הניסיון נמשך 7 ימים. אחריו כל האפליקציה נעולה עד שפותחים אותה ברכישה חד־פעמית.",
+  "text": "שבוע הניסיון נמשך {ʃiv.ˈʔa|שבעה} ימים. אחריו כל האפליקציה נעולה עד שפותחים אותה ברכישה חד־פעמית.",
   "voice": "he-IL-HilaNeural"
  },
  "he-29ee65eb010a.mp3": {
@@ -1468,7 +1468,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-2a9a6824a961.mp3": {
-  "text": "פתחו את הכול",
+  "text": "{pit.ˈχu|פתחו} את הכול",
   "voice": "he-IL-HilaNeural"
  },
  "he-2aed8cef33a6.mp3": {
@@ -1488,7 +1488,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-2beffe6d19a8.mp3": {
-  "text": "איזו תמונה מתחילה בצליל של האות?",
+  "text": "איזו תמונה מתחילה {ba.ˈtslil|בצליל} של האות?",
   "voice": "he-IL-HilaNeural"
  },
  "he-2bfba6b3b2af.mp3": {
@@ -1544,7 +1544,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-2df432527ff9.mp3": {
-  "text": "{ˈmi.nɪk|מיניק} פלוס",
+  "text": "{ˈmi.nɪk ˈplus|מיניק פלוס}",
   "voice": "he-IL-HilaNeural"
  },
  "he-2e01e1746789.mp3": {
@@ -1560,7 +1560,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-2e4d90271503.mp3": {
-  "text": "השמיעו שוב",
+  "text": "הַשְׁמִיעוּ שוב",
   "voice": "he-IL-HilaNeural"
  },
  "he-2e62bc4f02cf.mp3": {
@@ -1588,7 +1588,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-2f190b97c053.mp3": {
-  "text": "כל הכבוד! עזרתם {le.ˈmi.nɪk|למיניק} להשלים את הגשר!",
+  "text": "⧉splice.py lemi3: \"…עזרתם לְ\" of the no-break take + \"מיניק\" of he-925a7a2eca70 + \"להשלים את הגשר!\" from its k⧉",
   "voice": "he-IL-HilaNeural"
  },
  "he-2f34b09c5c83.mp3": {
@@ -1708,7 +1708,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-33399a67d96b.mp3": {
-  "text": "אתגר הקסמים הגדול! הראו {le.ˈmi.nɪk|למיניק} את כל מה שלמדתם.",
+  "text": "אתגר הקסמים הגדול! {haʁ.ˈʔu|הראו} {le.ˈmi.nɪk|למיניק} ⏸50→40 את כל מה שֶׁלְּמַדְתֶּם.",
   "voice": "he-IL-HilaNeural"
  },
  "he-333dcd68096e.mp3": {
@@ -1732,7 +1732,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-33c7d7782e51.mp3": {
-  "text": "הנה האות הגדולה והאות הקטנה. {mits.ˈʔu|מצאו} את הקטנה!",
+  "text": "הנה האות הגדולה והאות הקטנה. {mits.ˈu|מצאו} את הקטנה!",
   "voice": "he-IL-HilaNeural"
  },
  "he-341f683c2a52.mp3": {
@@ -1784,7 +1784,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-34f397048b22.mp3": {
-  "text": "עכשיו תורכם! כמה מְחִיאוֹת כפיים יש בַּמִּילָה?",
+  "text": "עכשיו {toʁ.ˈχem|תורכם}! כמה מְחִיאוֹת כפיים יש בַּמִּילָה?",
   "voice": "he-IL-HilaNeural"
  },
  "he-35139ef894b2.mp3": {
@@ -1812,7 +1812,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-368ad16d0b52.mp3": {
-  "text": "כך נראית האות בדפוס ובכתב. {mits.ˈʔu|מצאו} אותה בכתב!",
+  "text": "כך נראית האות {bi.ˈdfus|בדפוס} {u.viχ.ˈtav|ובכתב}. {mits.ˈu|מצאו} אותה {biχ.ˈtav|בכתב}!",
   "voice": "he-IL-HilaNeural"
  },
  "he-36f894a94fa5.mp3": {
@@ -1848,7 +1848,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-37986b06ab37.mp3": {
-  "text": "{mits.ˈʔu|מצאו} את המשושה!",
+  "text": "{mits.ˈu|מצאו} את {ha.me.ʃu.ˈʃe|המשושה}!",
   "voice": "he-IL-HilaNeural"
  },
  "he-37a53dc01b25.mp3": {
@@ -1944,7 +1944,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-3a544931a5b4.mp3": {
-  "text": "השמיעו את ההוראות",
+  "text": "הַשְׁמִיעוּ את ההוראות",
   "voice": "he-IL-HilaNeural"
  },
  "he-3a69aa1b60fe.mp3": {
@@ -1972,7 +1972,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-3aefa20e5e9b.mp3": {
-  "text": "שלחנו לכם מייל עם דפי העבודה. אם הוא לא מגיע, בדקו גם בתיקיית הספאם או קידומי המכירות.",
+  "text": "שלחנו לכם מייל עם דפי העבודה. אם הוא לא מגיע, {bid.ˈku|בדקו} גם בתיקיית הספאם או קידומי המכירות.",
   "voice": "he-IL-HilaNeural"
  },
  "he-3af0af21718a.mp3": {
@@ -2088,7 +2088,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-3ec61f5ccb73.mp3": {
-  "text": "האות E הקסומה! כשהיא בסוף המילה, התנועה אומרת את השם שלה.",
+  "text": "האות אִי הקסומה! כשהיא בסוף המילה, התנועה אומרת את השם שלה.",
   "voice": "he-IL-HilaNeural"
  },
  "he-3ed8fae07b54.mp3": {
@@ -2380,7 +2380,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-47f277f48441.mp3": {
-  "text": "{mits.ˈʔu|מצאו} את האות הקטנה",
+  "text": "{mits.ˈu|מצאו} את האות הקטנה",
   "voice": "he-IL-HilaNeural"
  },
  "he-480e632ffce6.mp3": {
@@ -2476,7 +2476,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-4adfe6236366.mp3": {
-  "text": "הַקְשִׁיבוּ לצליל. איזו אות עושה אותו?",
+  "text": "הַקְשִׁיבוּ לצליל. איזו אות עוֹשָׂה אותו?",
   "voice": "he-IL-HilaNeural"
  },
  "he-4af7f9edc0f5.mp3": {
@@ -2588,7 +2588,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-4db9e11962d2.mp3": {
-  "text": "{biχ.ˈʁu|בחרו} את השיקוי שיוצר את הצליל הראשון של התמונה:",
+  "text": "{biχ.ˈʁu|בחרו} את {ha.ʃi.ˈkuj|השיקוי} שיוצר את הצליל הראשון של התמונה:",
   "voice": "he-IL-HilaNeural"
  },
  "he-4dbe63dbc5cb.mp3": {
@@ -2620,7 +2620,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-4e2ac3822b43.mp3": {
-  "text": "גשר האותיות של {ˈmi.nɪk|מיניק}",
+  "text": "גשר האותיות {ʃel.ˈmi.nɪk|של מיניק}",
   "voice": "he-IL-HilaNeural"
  },
  "he-4e6b185ae3a7.mp3": {
@@ -2636,7 +2636,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-4ea9982dc5ef.mp3": {
-  "text": "{mits.ˈʔu|מצאו} את הטרפז!",
+  "text": "{mits.ˈu|מצאו} את {ha.tʁa.ˈpez|הטרפז}!",
   "voice": "he-IL-HilaNeural"
  },
  "he-4eb3712ee65a.mp3": {
@@ -2656,7 +2656,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-4f358dda5ef6.mp3": {
-  "text": "{mits.ˈʔu|מצאו} את האות המתאימה בכתב!",
+  "text": "{mits.ˈu|מצאו} את האות המתאימה {biχ.ˈtav|בכתב}!",
   "voice": "he-IL-HilaNeural"
  },
  "he-4f3f6fb530f1.mp3": {
@@ -2668,7 +2668,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-4f4df87fe275.mp3": {
-  "text": "הַקְשִׁיבוּ ומצאו את האות הקטנה!",
+  "text": "הַקְשִׁיבוּ {u.mits.ˈʔu|ומצאו} את האות הקטנה!",
   "voice": "he-IL-HilaNeural"
  },
  "he-4f4f9383f542.mp3": {
@@ -2732,7 +2732,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-52cd94b7e829.mp3": {
-  "text": "כשנכנסת נקודה לתוך האותיות ב, כ ו־פ, הצליל שלהן משתנה.",
+  "text": "כשנכנסת נקודה לתוך האותיות בֵּת, כָּף וְפֵּי, הצליל שלהן {miʃ.ta.ˈne|משתנה}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-52fdb9f68c50.mp3": {
@@ -2768,7 +2768,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-53f705aef757.mp3": {
-  "text": "לפעמים הסימן נמצא על האות ו או בתוכה, ואז קוראים אותה יחד עם האות שלפניה.",
+  "text": "לפעמים הסימן נמצא על האות {ˈvav|וו} או בתוכה, ואז קוראים אותה יחד עם האות שלפניה.",
   "voice": "he-IL-HilaNeural"
  },
  "he-540d3e47795c.mp3": {
@@ -2944,7 +2944,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-5986572005b5.mp3": {
-  "text": "קבלו למייל דפי עבודה להדפסה לתרגול נוסף",
+  "text": "{ka.be.ˈlu|קבלו} למייל דפי עבודה להדפסה לתרגול נוסף",
   "voice": "he-IL-HilaNeural"
  },
  "he-5994e39b009f.mp3": {
@@ -3004,7 +3004,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-5b5631d092fd.mp3": {
-  "text": "הַקְשִׁיבוּ ומצאו את האות בכתב!",
+  "text": "הַקְשִׁיבוּ {u.mits.ˈʔu|ומצאו} את האות בכתב!",
   "voice": "he-IL-HilaNeural"
  },
  "he-5b5b3319a315.mp3": {
@@ -3020,7 +3020,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-5b91e178f37e.mp3": {
-  "text": "כשהאות R מגיעה אחרי תנועה, הצליל של התנועה משתנה.",
+  "text": "כשהאות אַר מגיעה אחרי תנועה, הצליל של התנועה {miʃ.ta.ˈne|משתנה}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-5ba729875940.mp3": {
@@ -3056,7 +3056,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-5cf26a6f52f6.mp3": {
-  "text": ": {ha.ki.ˈʃu|הקישו} כדי לשמוע את המילה",
+  "text": "⧉rest.py: {ha.ˈki.ʃu|הקישו} + \"כדי לשמוע את המילה\" of the current take from the k of כדי⧉",
   "voice": "he-IL-HilaNeural"
  },
  "he-5cff43c9b71b.mp3": {
@@ -3168,7 +3168,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-5fbe72b431f2.mp3": {
-  "text": "ניצחתם באתגר הקסמים הגדול! עכשיו הקריאה היא הקסם שלכם!",
+  "text": "נִצַּחְתֶּם באתגר הקסמים הגדול! עכשיו הקריאה היא הקסם שלכם!",
   "voice": "he-IL-HilaNeural"
  },
  "he-5fd7e33e01c8.mp3": {
@@ -3232,7 +3232,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-61dc7d669dc8.mp3": {
-  "text": "פתחו את הכול לא זמין כרגע ב־App Store. {na.ˈsu|נסו} שוב מאוחר יותר.",
+  "text": "{pit.ˈχu|פתחו} את הכול לא זמין כרגע {ba.ʔep.ˈstoʁ|ב־App Store}. {na.ˈsu|נסו} שוב מאוחר יותר.",
   "voice": "he-IL-HilaNeural"
  },
  "he-61f4d299bc50.mp3": {
@@ -3352,7 +3352,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-646ba9304e29.mp3": {
-  "text": "הנושא הזה ייפתח אחרי הנושאים שלפניו.",
+  "text": "הנושא הזה יִפָּתַח אחרי הנושאים שלפניו.",
   "voice": "he-IL-HilaNeural"
  },
  "he-647638469d4b.mp3": {
@@ -3360,7 +3360,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-6491a063675c.mp3": {
-  "text": "לאות ש יש נקודה למעלה. נקודה בצד ימין ונקודה בצד שמאל נשמעות אחרת!",
+  "text": "לָאוֹת {ʃin|שין} יש נקודה למעלה. נקודה בצד ימין ונקודה בצד שמאל נשמעות אחרת!",
   "voice": "he-IL-HilaNeural"
  },
  "he-64d1da489b4b.mp3": {
@@ -3412,7 +3412,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-664f71374981.mp3": {
-  "text": "ניתן להסיר את ההרשמה בכל עת.",
+  "text": "ניתן להסיר את ההרשמה {be.ˈχol|בכל} עת.",
   "voice": "he-IL-HilaNeural"
  },
  "he-6656bd413f67.mp3": {
@@ -3460,7 +3460,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-674bf94750f4.mp3": {
-  "text": "ספרתם נכון!",
+  "text": "{sfaʁ.ˈtem|ספרתם} נכון!",
   "voice": "he-IL-HilaNeural"
  },
  "he-6765c043a097.mp3": {
@@ -3476,7 +3476,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-67f41091bd06.mp3": {
-  "text": "הַקְשִׁיבוּ לצליל. איזו תנועה עושה אותו?",
+  "text": "הַקְשִׁיבוּ לצליל. איזו תנועה עוֹשָׂה אותו?",
   "voice": "he-IL-HilaNeural"
  },
  "he-682a03f4cd9e.mp3": {
@@ -3492,7 +3492,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-68a018aa9b0b.mp3": {
-  "text": "גלו מה הילדים כבר יודעים ומה כדאי לחזק",
+  "text": "{ga.ˈlu|גלו} מה הילדים כבר יודעים ומה כדאי לחזק",
   "voice": "he-IL-HilaNeural"
  },
  "he-68b5193fd0f5.mp3": {
@@ -3520,7 +3520,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-69643d5302e1.mp3": {
-  "text": "השרת לא קיבל את הבקשה. עדכנו את האפליקציה מ-App Store ונסו שוב.",
+  "text": "השרת לא קיבל את הבקשה. {ʔad.ke.ˈnu|עדכנו} את האפליקציה {me.ʔep.ˈstoʁ|מ-App Store} {ve.na.ˈsu|ונסו} שוב.",
   "voice": "he-IL-HilaNeural"
  },
  "he-698c8d3f2bca.mp3": {
@@ -3528,7 +3528,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-69a8bb49e838.mp3": {
-  "text": "הקולנוע של {ˈmi.nɪk|מיניק}",
+  "text": "הקולנוע {ʃel.ˈmi.nɪk|של מיניק}",
   "voice": "he-IL-HilaNeural"
  },
  "he-69e56976fc9b.mp3": {
@@ -3548,7 +3548,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-6a113a5587da.mp3": {
-  "text": "זה השווא: שתי נקודות, אחת מעל השנייה, מתחת לאות. הַקְשִׁיבוּ איך הוא נשמע בתוך מילים.",
+  "text": "זה {ha.ˈʃva|השווא}: שתי נקודות, אחת מעל השנייה, מתחת לָאוֹת. הַקְשִׁיבוּ איך הוא נשמע בתוך מילים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-6a429f4a4881.mp3": {
@@ -3620,7 +3620,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-6cc5f770423d.mp3": {
-  "text": "{mits.ˈʔu|מצאו} את האות עם השווא:",
+  "text": "{mits.ˈʔu|מצאו} את האות עם {ha.ˈʃva|השווא}:",
   "voice": "he-IL-HilaNeural"
  },
  "he-6cc71d91778f.mp3": {
@@ -3704,7 +3704,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-6f29239d63ab.mp3": {
-  "text": "עכשיו קוראים משפטים! קראו את המשפט {u.viχ.ˈʁu|ובחרו} את הציור שמתאים לו.",
+  "text": "עכשיו קוראים משפטים! {kiʁ.ˈʔu|קראו} את המשפט {u.viχ.ˈʁu|ובחרו} את הציור שמתאים לו.",
   "voice": "he-IL-HilaNeural"
  },
  "he-6f2c73e47a4a.mp3": {
@@ -3840,7 +3840,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-727f1dd4e058.mp3": {
-  "text": "התחילו לשחק",
+  "text": "הַתְחִילוּ לשחק",
   "voice": "he-IL-HilaNeural"
  },
  "he-728fe81060b3.mp3": {
@@ -3996,7 +3996,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-75f240b738ee.mp3": {
-  "text": "{mits.ˈʔu|מצאו} את המחומש!",
+  "text": "{mits.ˈu|מצאו} את {ha.me.χu.ˈmaʃ|המחומש}!",
   "voice": "he-IL-HilaNeural"
  },
  "he-761f22b2c159.mp3": {
@@ -4136,7 +4136,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-7ae22564f7cd.mp3": {
-  "text": "בחינם למשך 7 ימים",
+  "text": "בחינם למשך {ʃiv.ˈʔa|שבעה} ימים",
   "voice": "he-IL-HilaNeural"
  },
  "he-7aeed2e80f47.mp3": {
@@ -4164,7 +4164,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-7bc0b5bafa95.mp3": {
-  "text": "היום נכיר קסם חדש! כשמוסיפים לאות סימן קטן, הצליל שלה משתנה.",
+  "text": "היום נכיר קסם חדש! כשמוסיפים לאות סימן קטן, הצליל שלה {miʃ.ta.ˈne|משתנה}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-7bd7b3620b20.mp3": {
@@ -4224,11 +4224,11 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-7ddb86aeaba1.mp3": {
-  "text": "כל הכבוד! עזרתם {le.ˈmi.nɪk|למיניק} לשלם על החבילה!",
+  "text": "⧉splice.py lemi3: \"…עזרתם לְ\" of the no-break take + \"מיניק\" of he-925a7a2eca70 + \"לשלם על החבילה!\" from its k⧉",
   "voice": "he-IL-HilaNeural"
  },
  "he-7e15d7838f38.mp3": {
-  "text": "ברוכים הבאים למעבדת הקסמים! כאן לומדים לקרוא עם ניקוד.",
+  "text": "ברוכים הבאים {le.ma.ʔa.ba.ˈdat|למעבדת} הקסמים! כאן לומדים לקרוא עם ניקוד.",
   "voice": "he-IL-HilaNeural"
  },
  "he-7e30d31ece07.mp3": {
@@ -4264,7 +4264,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-7ec662305e70.mp3": {
-  "text": "{mits.ˈʔu|מצאו} את המעוין!",
+  "text": "{mits.ˈu|מצאו} את {ha.me.ʔu.ˈjan|המעוין}!",
   "voice": "he-IL-HilaNeural"
  },
  "he-7ed28031fea3.mp3": {
@@ -4492,7 +4492,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-841635c60585.mp3": {
-  "text": "הַקְשִׁיבוּ למילה. איזו אות עושה את הצליל האחרון שלה?",
+  "text": "הַקְשִׁיבוּ למילה. איזו אות עוֹשָׂה את הצליל האחרון שלה?",
   "voice": "he-IL-HilaNeural"
  },
  "he-842066fdfe3f.mp3": {
@@ -4532,7 +4532,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-84e76fd064f0.mp3": {
-  "text": "נקודה בצד שמאל, כמו ס:",
+  "text": "נקודה בצד שמאל, כמו סָמֶךְ:",
   "voice": "he-IL-HilaNeural"
  },
  "he-851cd04fbcac.mp3": {
@@ -4664,7 +4664,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-883ce37fc63c.mp3": {
-  "text": "{mits.ˈʔu|מצאו} את המלבן!",
+  "text": "{mits.ˈu|מצאו} את הַמַּלְבֵּן!",
   "voice": "he-IL-HilaNeural"
  },
  "he-88547be11308.mp3": {
@@ -4700,7 +4700,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-89438a26e957.mp3": {
-  "text": "גשר המספרים של {ˈmi.nɪk|מיניק}",
+  "text": "גשר המספרים {ʃel.ˈmi.nɪk|של מיניק}",
   "voice": "he-IL-HilaNeural"
  },
  "he-8949eb0b6a2e.mp3": {
@@ -4728,7 +4728,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-89bc51d60ecd.mp3": {
-  "text": "חנות הצעצועים של {ˈmi.nɪk|מיניק}",
+  "text": "חנות הצעצועים {ʃel.ˈmi.nɪk|של מיניק}",
   "voice": "he-IL-HilaNeural"
  },
  "he-89c48c47268e.mp3": {
@@ -4840,7 +4840,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-8ccf3c9fb630.mp3": {
-  "text": "ו",
+  "text": "וָו",
   "voice": "he-IL-HilaNeural"
  },
  "he-8cfde85884db.mp3": {
@@ -4868,7 +4868,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-8d4058e2b689.mp3": {
-  "text": "{mits.ˈʔu|מצאו} את הריבוע!",
+  "text": "{mits.ˈu|מצאו} את הריבוע!",
   "voice": "he-IL-HilaNeural"
  },
  "he-8d6f9131366d.mp3": {
@@ -4932,7 +4932,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-8f85e8922eb3.mp3": {
-  "text": "פתחו את כל",
+  "text": "{pit.ˈχu|פתחו} את כל",
   "voice": "he-IL-HilaNeural"
  },
  "he-8f98b68c4d83.mp3": {
@@ -5048,7 +5048,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-931c84fc117c.mp3": {
-  "text": "אילו צורות חסרות? {gʁe.ˈʁu|גררו} אותן כדי להשלים את הסדרה בגשר",
+  "text": "אילו צורות חֲסֵרוֹת? {ɡʁʁe.ˈʁu|גררו} אותן כדי להשלים את הַסִּדְרָה בַּגשר",
   "voice": "he-IL-HilaNeural"
  },
  "he-9331e809cf1e.mp3": {
@@ -5124,7 +5124,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-94a08f52b62a.mp3": {
-  "text": "{liχ.ˈtsu|לחצו} בכל מקום כדי לעבור למילה הבאה",
+  "text": "⧉notch.py: the current take with the 3.1 kHz tone at the start of \"-kom\" taken out⧉",
   "voice": "he-IL-HilaNeural"
  },
  "he-94fb55736052.mp3": {
@@ -5140,7 +5140,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-95d73b66f66d.mp3": {
-  "text": "{na.ˈsu|נסו} את",
+  "text": "{na.ˈsu|נסו} {ˈʔet|את}",
   "voice": "he-IL-HilaNeural"
  },
  "he-95d86d7f5f6b.mp3": {
@@ -5168,7 +5168,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-964d5df4179a.mp3": {
-  "text": "שבוע הניסיון נמשך 7 ימים. אחריו כל האפליקציה נעולה עד שפותחים אותה ברכישה חד־פעמית ב־",
+  "text": "שבוע הניסיון נמשך {ʃiv.ˈʔa|שבעה} ימים. אחריו כל האפליקציה נעולה עד שפותחים אותה ברכישה חד־פעמית ב־",
   "voice": "he-IL-HilaNeural"
  },
  "he-9672b9428e86.mp3": {
@@ -5280,7 +5280,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-9914681e98f3.mp3": {
-  "text": "{mits.ˈʔu|מצאו} את האות הגדולה המתאימה!",
+  "text": "{mits.ˈu|מצאו} את האות הגדולה המתאימה!",
   "voice": "he-IL-HilaNeural"
  },
  "he-9918041a13c8.mp3": {
@@ -5304,7 +5304,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-99b5005a4676.mp3": {
-  "text": "{mits.ˈʔu|מצאו} את האות הקטנה המתאימה!",
+  "text": "{mits.ˈu|מצאו} את האות הקטנה המתאימה!",
   "voice": "he-IL-HilaNeural"
  },
  "he-99f6d32fde69.mp3": {
@@ -5352,7 +5352,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-9b084c045b8d.mp3": {
-  "text": "איזו צורה חסרה? {gʁe.ˈʁu|גררו} אותה כדי להשלים את הסדרה בגשר",
+  "text": "איזו צורה חֲסֵרָה? {ɡʁʁe.ˈʁu|גררו} אותה כדי להשלים את הַסִּדְרָה בַּגשר",
   "voice": "he-IL-HilaNeural"
  },
  "he-9b17d41f195d.mp3": {
@@ -5476,7 +5476,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-9e84f7c1a69f.mp3": {
-  "text": "הַקְשִׁיבוּ, קראו את המילה {u.viχ.ˈʁu|ובחרו} את התמונה שלה:",
+  "text": "הַקְשִׁיבוּ, {kiʁ.ˈʔu|קראו} את המילה {u.viχ.ˈʁu|ובחרו} את התמונה שלה:",
   "voice": "he-IL-HilaNeural"
  },
  "he-9e8a6f53bfab.mp3": {
@@ -5516,7 +5516,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-9feca300dbe6.mp3": {
-  "text": "גשר הצורות של {ˈmi.nɪk|מיניק}",
+  "text": "גשר הצורות {ʃel.ˈmi.nɪk|של מיניק}",
   "voice": "he-IL-HilaNeural"
  },
  "he-9ffd1ae121c4.mp3": {
@@ -5628,7 +5628,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-a2d3129e3ea2.mp3": {
-  "text": "דלגו והתחילו לשחק",
+  "text": "{da.le.ˈgu|דלגו} {ve.at.χi.ˈlu|והתחילו} לשחק",
   "voice": "he-IL-HilaNeural"
  },
  "he-a2e1f888753f.mp3": {
@@ -5640,7 +5640,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-a2eb89caf204.mp3": {
-  "text": "עכשיו קוראים מילים שלמות! קראו את המילה {u.viχ.ˈʁu|ובחרו} את התמונה.",
+  "text": "עכשיו קוראים מילים שלמות! {kiʁ.ˈʔu|קראו} את המילה {u.viχ.ˈʁu|ובחרו} את התמונה.",
   "voice": "he-IL-HilaNeural"
  },
  "he-a32c5cfee764.mp3": {
@@ -5772,7 +5772,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-a82ffd5b333e.mp3": {
-  "text": "לכל אות יש שם ויש צליל. הַקְשִׁיבוּ: קודם השם, ואחר כך הצליל.",
+  "text": "לכל אות יש שֵׁם ויש צליל. הַקְשִׁיבוּ: קודם השם, ואחר כך הצליל.",
   "voice": "he-IL-HilaNeural"
  },
  "he-a84c9aa070f9.mp3": {
@@ -6052,7 +6052,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-afc0e05428ff.mp3": {
-  "text": "ברוכים הבאים למעבדת הקסמים! כאן לומדים לקרוא באנגלית: האותיות והצלילים שלהן.",
+  "text": "ברוכים הבאים {le.ma.ʔa.ba.ˈdat|למעבדת} הקסמים! כאן לומדים לקרוא באנגלית: האותיות והצלילים שלהן.",
   "voice": "he-IL-HilaNeural"
  },
  "he-afc3bf9d346f.mp3": {
@@ -6336,7 +6336,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-b7003ec6604e.mp3": {
-  "text": "עזרו {le.ˈmi.nɪk|למיניק} למצוא את המילה שמתחילה בצליל:",
+  "text": "{ʔiz.ˈʁu|עזרו} {le.ˈmi.nɪk|למיניק} ⏸50→40 למצוא את המילה שמתחילה {ba.ˈtslil|בצליל}:",
   "voice": "he-IL-HilaNeural"
  },
  "he-b70158055ed1.mp3": {
@@ -6400,7 +6400,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-b8618db7f0ea.mp3": {
-  "text": "קראו בעצמכם: איזו מילה מתחילה בצליל הזה?",
+  "text": "{kiʁ.ˈʔu|קראו} בעצמכם: איזו מילה מתחילה {ba.ˈtslil|בצליל} הזה?",
   "voice": "he-IL-HilaNeural"
  },
  "he-b87bed129548.mp3": {
@@ -6420,7 +6420,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-b97593180140.mp3": {
-  "text": "דובי אחד",
+  "text": "{ˈdu.bi|דובי} אחד",
   "voice": "he-IL-HilaNeural"
  },
  "he-ba007cbeebcd.mp3": {
@@ -6468,7 +6468,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-bbb4ca584668.mp3": {
-  "text": "כל מילה מתחילה בצליל. הַקְשִׁיבוּ לצליל הראשון.",
+  "text": "כל מילה מתחילה {be.ˈtslil|בצליל}. הַקְשִׁיבוּ לצליל הראשון.",
   "voice": "he-IL-HilaNeural"
  },
  "he-bbcbb1e84426.mp3": {
@@ -6604,7 +6604,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-be9f5b1f842a.mp3": {
-  "text": "{sif.ˈʁu|ספרו} ומצאו את המספר הנכון!",
+  "text": "{sif.ˈʁu|ספרו} {u.mits.ˈʔu|ומצאו} את המספר הנכון!",
   "voice": "he-IL-HilaNeural"
  },
  "he-beba4d5d3ffb.mp3": {
@@ -6832,7 +6832,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-c75b82357d7a.mp3": {
-  "text": "{mits.ˈʔu|מצאו} את האות הגדולה שמתאימה לאות הקטנה:",
+  "text": "{mits.ˈʔu|מצאו} את האות הגדולה שמתאימה לָאוֹת הקטנה:",
   "voice": "he-IL-HilaNeural"
  },
  "he-c7a12f541656.mp3": {
@@ -6888,7 +6888,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-c8f878b3ed26.mp3": {
-  "text": "התחילו את שבוע הניסיון",
+  "text": "הַתְחִילוּ את שבוע הניסיון",
   "voice": "he-IL-HilaNeural"
  },
  "he-c9264fc806cd.mp3": {
@@ -7012,7 +7012,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-cc840fa2ef2c.mp3": {
-  "text": "מתוך 6 כוכבים לרמה הבאה",
+  "text": "מתוך שִׁשָּׁה כוכבים לרמה הבאה",
   "voice": "he-IL-HilaNeural"
  },
  "he-cc8cd1ceed58.mp3": {
@@ -7020,7 +7020,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-ccb31480192c.mp3": {
-  "text": "מתוך 3 כוכבים לרמה הבאה",
+  "text": "מתוך שְׁלוֹשָׁה כוכבים לרמה הבאה",
   "voice": "he-IL-HilaNeural"
  },
  "he-ccb7008c3c3d.mp3": {
@@ -7040,7 +7040,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-ccedbd8b4582.mp3": {
-  "text": "הַקְשִׁיבוּ לתנועה. באיזו תמונה יש את הצליל הזה?",
+  "text": "הַקְשִׁיבוּ לַתְּנוּעָה. באיזו תמונה יש את הצליל הזה?",
   "voice": "he-IL-HilaNeural"
  },
  "he-cd0613ba91fb.mp3": {
@@ -7124,7 +7124,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-cecceaadc08d.mp3": {
-  "text": "הַקְשִׁיבוּ ומצאו את המספר הנכון!",
+  "text": "הַקְשִׁיבוּ {u.mits.ˈʔu|ומצאו} את המספר הנכון!",
   "voice": "he-IL-HilaNeural"
  },
  "he-ceeffc7a3ec3.mp3": {
@@ -7220,7 +7220,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-d088c0cb158f.mp3": {
-  "text": "{mits.ˈʔu|מצאו} את המשולש!",
+  "text": "{mits.ˈu|מצאו} את המשולש!",
   "voice": "he-IL-HilaNeural"
  },
  "he-d094700e379f.mp3": {
@@ -7252,7 +7252,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-d18ef7e0515b.mp3": {
-  "text": "יופי של תרגול! נתרגל עוד קצת לפני שנמשיך הלאה.",
+  "text": "יופי של תרגול! {ne.taʁ.ˈgel|נתרגל} עוד קצת לפני שנמשיך הלאה.",
   "voice": "he-IL-HilaNeural"
  },
  "he-d1cf155b880e.mp3": {
@@ -7424,7 +7424,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-d6e56b47a91d.mp3": {
-  "text": "קראו את החלקים אחד אחרי השני {u.viχ.ˈʁu|ובחרו} את התמונה:",
+  "text": "{kiʁ.ˈʔu|קראו} את החלקים אחד אחרי השני {u.viχ.ˈʁu|ובחרו} את התמונה:",
   "voice": "he-IL-HilaNeural"
  },
  "he-d731e99fde34.mp3": {
@@ -7436,7 +7436,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-d75c73698f31.mp3": {
-  "text": "כמה עודף {ˈmi.nɪk|מיניק} צריך לקבל? {liχ.ˈtsu|לחצו} על המטבע המתאים.",
+  "text": "כמה עודף {ˈmi.nɪk tsa.ˈʁiχ|מיניק צריך} לקבל? {liχ.ˈtsu|לחצו} על המטבע המתאים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-d771652a087a.mp3": {
@@ -7492,11 +7492,11 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-d9c15ea56152.mp3": {
-  "text": "עכשיו השוו בין המספרים.",
+  "text": "עכשיו {haʃ.ˈvu|השוו} בין המספרים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-d9ded6a9605e.mp3": {
-  "text": "קראו את הצלילים יחד. איזו תמונה זו?",
+  "text": "{kiʁ.ˈʔu|קראו} את הצלילים יחד. איזו תמונה זו?",
   "voice": "he-IL-HilaNeural"
  },
  "he-d9fce1720031.mp3": {
@@ -7596,7 +7596,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-dc9365821701.mp3": {
-  "text": "השמיעו את השם",
+  "text": "הַשְׁמִיעוּ את השם",
   "voice": "he-IL-HilaNeural"
  },
  "he-dca7d04102c3.mp3": {
@@ -7636,7 +7636,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-dd412fe57bcf.mp3": {
-  "text": "אין חיבור לאינטרנט. התחברו ונסו שוב.",
+  "text": "אין חיבור לאינטרנט. התחברו {ve.na.ˈsu|ונסו} שוב.",
   "voice": "he-IL-HilaNeural"
  },
  "he-dd500e1c0fa5.mp3": {
@@ -7664,7 +7664,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-de5d4020ae26.mp3": {
-  "text": "הרכישות כבויות במכשיר הזה. הורה יכול לאפשר אותן בהגדרות > זמן מסך.",
+  "text": "הרכישות כבויות במכשיר הזה. הורה יכול לאפשר אותן בהגדרות, תחת זמן מסך.",
   "voice": "he-IL-HilaNeural"
  },
  "he-de8627f75ba1.mp3": {
@@ -7692,7 +7692,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-dfc2e3bafdee.mp3": {
-  "text": "הַקְשִׁיבוּ ומצאו את האות הנכונה!",
+  "text": "הַקְשִׁיבוּ {u.mits.ˈʔu|ומצאו} את האות הנכונה!",
   "voice": "he-IL-HilaNeural"
  },
  "he-dfcfcd50abe1.mp3": {
@@ -7784,7 +7784,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-e1fccdd60f37.mp3": {
-  "text": "אין כרגע חיבור לחנות. בדקו את החיבור לאינטרנט ונסו שוב.",
+  "text": "אין כרגע חיבור לחנות. {bid.ˈku|בדקו} את החיבור לאינטרנט {ve.na.ˈsu|ונסו} שוב.",
   "voice": "he-IL-HilaNeural"
  },
  "he-e2154fea5da2.mp3": {
@@ -7800,7 +7800,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-e25e28a777de.mp3": {
-  "text": "{mits.ˈʔu|מצאו} את האות הקטנה שמתאימה לאות הגדולה:",
+  "text": "{mits.ˈʔu|מצאו} את האות הקטנה שמתאימה לָאוֹת הגדולה:",
   "voice": "he-IL-HilaNeural"
  },
  "he-e26973e6ee8a.mp3": {
@@ -7824,7 +7824,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-e396d2442200.mp3": {
-  "text": "הכניסו לסל את הכמות המתאימה.",
+  "text": "הַכְנִיסוּ {laa.ˈsal|לסל} את הכמות המתאימה.",
   "voice": "he-IL-HilaNeural"
  },
  "he-e3bbf49b1fc1.mp3": {
@@ -7920,7 +7920,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-e75f85497bfc.mp3": {
-  "text": "הַקְשִׁיבוּ לצליל {u.viχ.ˈʁu|ובחרו} את השיקוי שיוצר אותו:",
+  "text": "הַקְשִׁיבוּ לצליל {u.viχ.ˈʁu|ובחרו} את {ha.ʃi.ˈkuj|השיקוי} שיוצר אותו:",
   "voice": "he-IL-HilaNeural"
  },
  "he-e774b07ee3e7.mp3": {
@@ -7976,7 +7976,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-e8c669dc0145.mp3": {
-  "text": "עכשיו תורכם!",
+  "text": "⧉\"עכשיו תורכם!\" of the approved \"עכשיו תורכם! כמה מחיאות כפיים יש במילה?\"⧉",
   "voice": "he-IL-HilaNeural"
  },
  "he-e8ead92c92cd.mp3": {
@@ -8016,7 +8016,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-e9fc7c89943f.mp3": {
-  "text": "איזה מספר חסר? {gʁe.ˈʁu|גררו} אותו למקום שלו בגשר",
+  "text": "איזה מספר חָסֵר? {ɡʁʁe.ˈʁu|גררו} אותו לַמָּקוֹם שלו בַּגשר",
   "voice": "he-IL-HilaNeural"
  },
  "he-ea34b9ba888f.mp3": {
@@ -8052,7 +8052,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-eae8fd600f80.mp3": {
-  "text": "{mits.ˈʔu|מצאו} את האות המתאימה בדפוס!",
+  "text": "{mits.ˈu|מצאו} את האות המתאימה {bi.ˈdfus|בדפוס}!",
   "voice": "he-IL-HilaNeural"
  },
  "he-eaef52968c5b.mp3": {
@@ -8100,7 +8100,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-ec670dd419ba.mp3": {
-  "text": "מעולה! עליתם לרמה",
+  "text": "{me.u.ˈle|מעולה}! עליתם לרמה",
   "voice": "he-IL-HilaNeural"
  },
  "he-ec6ec3967e7e.mp3": {
@@ -8184,7 +8184,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-ee52540f1db7.mp3": {
-  "text": "הַקְשִׁיבוּ למילה. אילו שתי אותיות עושות את הצליל החסר?",
+  "text": "הַקְשִׁיבוּ למילה. {ˈej.lu|אילו} שתי אותיות עושות את הצליל {ha.χa.ˈseʁ|החסר}?",
   "voice": "he-IL-HilaNeural"
  },
  "he-eef70f1030d9.mp3": {
@@ -8388,7 +8388,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-f3a76c1f511d.mp3": {
-  "text": "הַקְשִׁיבוּ. איזו תמונה מתחילה בצליל הזה?",
+  "text": "הַקְשִׁיבוּ. איזו תמונה מתחילה {ba.ˈtslil|בצליל} הזה?",
   "voice": "he-IL-HilaNeural"
  },
  "he-f3ab235bea1b.mp3": {
@@ -8512,7 +8512,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-f78c0da7ec0d.mp3": {
-  "text": "אילו מספרים חסרים? {gʁe.ˈʁu|גררו} אותם למקום שלהם בגשר",
+  "text": "אילו מספרים חֲסֵרִים? {ɡʁʁe.ˈʁu|גררו} אותם לַמָּקוֹם שלהם בַּגשר",
   "voice": "he-IL-HilaNeural"
  },
  "he-f7a1b60e57ef.mp3": {
@@ -8680,7 +8680,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-fc455901615f.mp3": {
-  "text": "סדרו את התמונות לפי סדר האירועים בסיפור.",
+  "text": "{sad.ˈʁu|סדרו} את התמונות לפי סדר האירועים {ba.si.ˈpuʁ|בסיפור}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-fc4bcf654bee.mp3": {
@@ -8736,15 +8736,11 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-fdbeb22d0d1f.mp3": {
-  "text": "אשמח לקבל גם עדכונים ותכנים נוספים ממועדון {ˈmi.nɪk|מיניק}.",
+  "text": "אשמח לקבל גם עדכונים ותכנים נוספים {mi.mo.ʔa.don.ˈmi.nɪk|ממועדון מיניק}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-fdd3c61cde85.mp3": {
   "text": "בהתחלה",
-  "voice": "he-IL-HilaNeural"
- },
- "he-fe2569c0eac0.mp3": {
-  "text": "כל הכבוד! סיימתם יחידה!",
   "voice": "he-IL-HilaNeural"
  },
  "he-fe2ef495a115.mp3": {

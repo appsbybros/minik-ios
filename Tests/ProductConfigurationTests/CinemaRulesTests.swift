@@ -343,6 +343,34 @@ final class CinemaRulesTests: XCTestCase {
         }
     }
 
+    /// The owner, 2026-12-21: the film can be paused. The sentence cut off by the pause is said again from its start.
+    func testASentenceCutOffByAPauseIsSaidAgainFromItsStart() {
+        let timeline = CinemaNarrationTimeline(startsMs: [200, 2300, 4300, 5000], joined: [false, false, false, true])
+        XCTAssertEqual(timeline.interrupt(), -1, "nothing was being said")
+        XCTAssertEqual(timeline.due(200), 0)
+        timeline.started(0)
+        timeline.finished(0, nowMs: 1500)
+        XCTAssertEqual(timeline.due(2300), 1)
+        timeline.started(1)
+        XCTAssertEqual(timeline.interrupt(), 1, "paused while sentence 2 is said")
+        XCTAssertFalse(timeline.filmMustWait(4400), "the film does not wait for a voice that stopped")
+        XCTAssertEqual(timeline.due(2600), 1, "sentence 2 again, at once")
+        timeline.started(1)
+        timeline.finished(1, nowMs: 3500)
+        // A joined part the voice had reached: the whole breath is said again, from the part before the comma.
+        XCTAssertEqual(timeline.due(4300), 2)
+        timeline.started(2)
+        timeline.reached(3)
+        XCTAssertEqual(timeline.interrupt(), 2)
+        XCTAssertEqual(timeline.next, 2)
+        XCTAssertEqual(timeline.due(5100), 2)
+        timeline.started(2)
+        XCTAssertTrue(timeline.filmMustWait(5100), "the joined part waits for the voice again")
+        timeline.reached(3)
+        timeline.finished(2, nowMs: 6000)
+        XCTAssertTrue(timeline.isDone)
+    }
+
     func testTheFilmWaitsForALongSentenceThenGoesOn() {
         let timeline = CinemaNarrationTimeline(startsMs: [200, 2300, 4300])
         XCTAssertEqual(timeline.due(200), 0)

@@ -14,6 +14,10 @@ struct CinemaCopy {
     /// Under the title on the film selection; said by the speaker button there.
     var chooseFilm: String { locale.text("cinema.chooseFilm") }
     var watchAgain: String { locale.text("cinema.watchAgain") }
+    /// VoiceOver: the film while it plays (a tap pauses it).
+    var pauseFilm: String { locale.text("cinema.pause") }
+    /// VoiceOver: the paused film (a tap goes on from the same moment).
+    var continueFilm: String { locale.text("cinema.continue") }
     /// The ordering activity's heading, read aloud when it appears.
     var putInOrder: String { locale.text("cinema.putInOrder") }
     var playAgain: String { locale.text("cinema.playAgain") }

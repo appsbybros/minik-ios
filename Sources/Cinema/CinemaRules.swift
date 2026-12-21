@@ -276,6 +276,19 @@ final class CinemaNarrationTimeline {
         lastEndMs = nowMs
     }
 
+    /// The child paused the film while a sentence was being said: the voice stopped, so that sentence (with the parts
+    /// joined to it) is said again from its start when the film goes on (`due` gives it at once). Returns its index,
+    /// or -1 when nothing was being said (Android NarrationTimeline.interrupt).
+    @discardableResult
+    func interrupt() -> Int {
+        guard speaking >= 0 else { return -1 }
+        let first = speaking
+        speaking = -1
+        groupEnd = -1
+        next = first
+        return first
+    }
+
     /// Every sentence was said to its end.
     var isDone: Bool { next >= startsMs.count && speaking < 0 }
 

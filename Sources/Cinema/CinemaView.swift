@@ -453,11 +453,11 @@ private struct CinemaScreenView: View {
                 context.fill(triangle, with: .color(.white))
             }
             .contentShape(Rectangle())
-            .onTapGesture { game.watchAgain() }
+            .onTapGesture { game.tapScreen() }
             .accessibilityElement()
-            .accessibilityLabel(Text(verbatim: game.copy.watchAgain))
+            .accessibilityLabel(Text(verbatim: game.screenLabel))
             .accessibilityAddTraits(.isButton)
-            .accessibilityHidden(!game.showPlay)
+            .accessibilityHidden(!game.showPlay && !game.playing)
 
             if game.stage == .emotion, let caption = game.caption {
                 CinemaCaption(text: caption)
