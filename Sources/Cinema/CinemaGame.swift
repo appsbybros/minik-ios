@@ -1012,6 +1012,12 @@ final class CinemaGame: ObservableObject {
         startFilm(entry)
     }
 
+    /// The film paused as by a tap. Never a toggle: the simulator may take the app's focus for a moment at launch,
+    /// which pauses the film already (appWentAway), and a tap would then play it on (the iPad run of 2026-12-21).
+    func qaPause() {
+        if playing && !paused { pauseFilm() }
+    }
+
     /// The ordering activity at once, with the first `placed` pictures in their places and the film stopped.
     func qaOrder(placed: Int) {
         guard let game = session else { return }

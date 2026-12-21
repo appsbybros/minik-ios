@@ -98,7 +98,7 @@ struct CinemaQAScreen: View {
             break
         case .paused:
             try? await Task.sleep(nanoseconds: 2_500_000_000)
-            game.tapScreen()
+            game.qaPause()
         case .order:
             game.qaOrder(placed: 2)
         case .choose:
