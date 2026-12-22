@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="GENERAL_KNOWLEDGE" language="en">
+  <question id="bagrut_geography_001" level="1">
+    <prompt lang="en">How many continents are there on Earth?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">6</answer>
+    <answer correct="true">7</answer>
+    <answer correct="false">8</answer>
+    <explanation lang="en">By the common division there are seven: Asia, Africa, North America, South America, Antarctica, Europe and Australia.</explanation>
+  </question>
+  <question id="bagrut_geography_002" level="1">
+    <prompt lang="en">Which is the largest ocean?</prompt>
+    <answer correct="false">The Atlantic Ocean</answer>
+    <answer correct="false">The Indian Ocean</answer>
+    <answer correct="false">The Arctic Ocean</answer>
+    <answer correct="true">The Pacific Ocean</answer>
+    <explanation lang="en">The Pacific covers about a third of Earth's surface, more than all the land combined.</explanation>
+  </question>
+  <question id="bagrut_geography_003" level="1">
+    <prompt lang="en">Which continent is the largest by area?</prompt>
+    <answer correct="true">Asia</answer>
+    <answer correct="false">Africa</answer>
+    <answer correct="false">Europe</answer>
+    <answer correct="false">North America</answer>
+    <explanation lang="en">Asia is the largest continent both in area and in population.</explanation>
+  </question>
+  <question id="bagrut_geography_004" level="1">
+    <prompt lang="en">Which sea lies to the west of Israel?</prompt>
+    <answer correct="false">The Red Sea</answer>
+    <answer correct="false">The Dead Sea</answer>
+    <answer correct="true">The Mediterranean Sea</answer>
+    <answer correct="false">The Black Sea</answer>
+    <explanation lang="en">The Mediterranean coast is Israel's western edge; in the south, Eilat sits on the Gulf of Eilat of the Red Sea.</explanation>
+  </question>
+  <question id="bagrut_geography_005" level="1">
+    <prompt lang="en">Where is the lowest point on dry land on Earth?</prompt>
+    <answer correct="false">Death Valley</answer>
+    <answer correct="true">The Dead Sea shores</answer>
+    <answer correct="false">The Caspian Sea shores</answer>
+    <answer correct="false">The Sea of Galilee shores</answer>
+    <explanation lang="en">The Dead Sea shores lie more than 400 meters below sea level, the lowest dry land on Earth.</explanation>
+  </question>
+  <question id="bagrut_geography_006" level="1">
+    <prompt lang="en">Which desert covers most of southern Israel?</prompt>
+    <answer correct="true">The Negev</answer>
+    <answer correct="false">Sinai</answer>
+    <answer correct="false">The Sahara</answer>
+    <answer correct="false">The Arabian Desert</answer>
+    <explanation lang="en">The Negev is the desert region of southern Israel, with cities such as Beersheba, Dimona and Eilat.</explanation>
+  </question>
+  <question id="bagrut_geography_007" level="1">
+    <prompt lang="en">Which river flows into the Dead Sea?</prompt>
+    <answer correct="false">The Yarkon</answer>
+    <answer correct="false">The Kishon</answer>
+    <answer correct="true">The Jordan</answer>
+    <answer correct="false">The Nile</answer>
+    <explanation lang="en">The Jordan flows south through the Sea of Galilee into the Dead Sea, which has no outlet to the ocean.</explanation>
+  </question>
+  <question id="bagrut_geography_008" level="1">
+    <prompt lang="en">Which Israeli city lies on the Red Sea?</prompt>
+    <answer correct="false">Haifa</answer>
+    <answer correct="true">Eilat</answer>
+    <answer correct="false">Ashdod</answer>
+    <answer correct="false">Tiberias</answer>
+    <explanation lang="en">Eilat lies at Israel's southern tip on the Gulf of Eilat, an arm of the Red Sea.</explanation>
+  </question>
+  <question id="bagrut_geography_009" level="1">
+    <prompt lang="en">What is the highest mountain in the world?</prompt>
+    <answer correct="false">Aconcagua</answer>
+    <answer correct="false">Kilimanjaro</answer>
+    <answer correct="false">Mont Blanc</answer>
+    <answer correct="true">Everest</answer>
+    <explanation lang="en">Everest, in the Himalayas on the Nepal-China border, rises to about 8,850 meters.</explanation>
+  </question>
+  <question id="bagrut_geography_010" level="1">
+    <prompt lang="en">What is the Equator?</prompt>
+    <answer correct="false">A line dividing east from west</answer>
+    <answer correct="true">A line dividing north from south</answer>
+    <answer correct="false">The line between land and sea</answer>
+    <answer correct="false">The line between day and night</answer>
+    <explanation lang="en">The Equator is latitude 0°, halfway between the North Pole and the South Pole.</explanation>
+  </question>
+  <question id="bagrut_geography_011" level="1">
+    <prompt lang="en">Which is the coldest continent?</prompt>
+    <answer correct="false">Europe</answer>
+    <answer correct="false">Asia</answer>
+    <answer correct="false">North America</answer>
+    <answer correct="true">Antarctica</answer>
+    <explanation lang="en">Antarctica is almost entirely covered by ice and holds the lowest temperatures ever measured on Earth.</explanation>
+  </question>
+  <question id="bagrut_geography_012" level="1">
+    <prompt lang="en">Which instrument records earthquakes?</prompt>
+    <answer correct="false">A barometer</answer>
+    <answer correct="false">A thermometer</answer>
+    <answer correct="true">A seismograph</answer>
+    <answer correct="false">An anemometer</answer>
+    <explanation lang="en">A seismograph records the waves moving through the ground; from them the quake's strength and location are worked out.</explanation>
+  </question>
+  <question id="bagrut_geography_013" level="1">
+    <prompt lang="en">What is molten rock called once it erupts onto the surface?</prompt>
+    <answer correct="false">Magma</answer>
+    <answer correct="true">Lava</answer>
+    <answer correct="false">Basalt</answer>
+    <answer correct="false">Ash</answer>
+    <explanation lang="en">Molten rock underground is magma; once it erupts onto the surface it is called lava.</explanation>
+  </question>
+  <question id="bagrut_geography_014" level="1">
+    <prompt lang="en">In which process does water turn into vapor?</prompt>
+    <answer correct="false">Condensation</answer>
+    <answer correct="true">Evaporation</answer>
+    <answer correct="false">Precipitation</answer>
+    <answer correct="false">Infiltration</answer>
+    <explanation lang="en">In evaporation, water from seas, lakes and soil turns into vapor, powered by the Sun's heat.</explanation>
+  </question>
+  <question id="bagrut_geography_015" level="1">
+    <prompt lang="en">Which process forms clouds from water vapor?</prompt>
+    <answer correct="false">Evaporation</answer>
+    <answer correct="false">Melting</answer>
+    <answer correct="false">Freezing</answer>
+    <answer correct="true">Condensation</answer>
+    <explanation lang="en">When moist air cools, water vapor condenses into tiny droplets that form clouds.</explanation>
+  </question>
+  <question id="bagrut_geography_016" level="1">
+    <prompt lang="en">What is the largest hot desert in the world?</prompt>
+    <answer correct="false">The Gobi</answer>
+    <answer correct="false">The Kalahari</answer>
+    <answer correct="true">The Sahara</answer>
+    <answer correct="false">The Atacama</answer>
+    <explanation lang="en">The Sahara in North Africa is the world's largest hot desert, roughly the size of the United States.</explanation>
+  </question>
+  <question id="bagrut_geography_017" level="1">
+    <prompt lang="en">Which river flows through Egypt?</prompt>
+    <answer correct="true">The Nile</answer>
+    <answer correct="false">The Amazon</answer>
+    <answer correct="false">The Danube</answer>
+    <answer correct="false">The Ganges</answer>
+    <explanation lang="en">The Nile flows north through Egypt into the Mediterranean, and most Egyptians live along it.</explanation>
+  </question>
+  <question id="bagrut_geography_018" level="1">
+    <prompt lang="en">On which continent does the Amazon River flow?</prompt>
+    <answer correct="false">Africa</answer>
+    <answer correct="false">Asia</answer>
+    <answer correct="true">South America</answer>
+    <answer correct="false">North America</answer>
+    <explanation lang="en">The Amazon flows mainly through Brazil into the Atlantic; the world's largest rainforest lines it.</explanation>
+  </question>
+  <question id="bagrut_geography_019" level="1">
+    <prompt lang="en">What is the Kinneret (Sea of Galilee)?</prompt>
+    <answer correct="true">A freshwater lake</answer>
+    <answer correct="false">A saltwater lake</answer>
+    <answer correct="false">A bay of the Mediterranean</answer>
+    <answer correct="false">An artificial reservoir</answer>
+    <explanation lang="en">The Kinneret is Israel's largest freshwater lake and lies below sea level in the Jordan Rift.</explanation>
+  </question>
+  <question id="bagrut_geography_020" level="1">
+    <prompt lang="en">What is an island?</prompt>
+    <answer correct="false">Land lying between two rivers</answer>
+    <answer correct="false">A bay cutting into the land</answer>
+    <answer correct="false">Land with sea on three sides</answer>
+    <answer correct="true">Land with water on all sides</answer>
+    <explanation lang="en">An island is surrounded by water on all sides, like Cyprus, Crete or Greenland.</explanation>
+  </question>
+  <question id="bagrut_geography_021" level="1">
+    <prompt lang="en">What is a peninsula?</prompt>
+    <answer correct="false">Land with water on all sides</answer>
+    <answer correct="true">Land with water on three sides</answer>
+    <answer correct="false">A mountain rising out of the sea</answer>
+    <answer correct="false">Sea lying between two islands</answer>
+    <explanation lang="en">A peninsula has water on three sides and joins the mainland on one, like Sinai or Italy.</explanation>
+  </question>
+  <question id="bagrut_geography_022" level="1">
+    <prompt lang="en">Which direction is usually at the top of a map?</prompt>
+    <answer correct="true">North</answer>
+    <answer correct="false">South</answer>
+    <answer correct="false">East</answer>
+    <answer correct="false">West</answer>
+    <explanation lang="en">On most maps north is at the top, so east is on the right, west on the left and south at the bottom.</explanation>
+  </question>
+  <question id="bagrut_geography_023" level="1">
+    <prompt lang="en">In which direction does the Sun rise?</prompt>
+    <answer correct="false">West</answer>
+    <answer correct="false">North</answer>
+    <answer correct="true">East</answer>
+    <answer correct="false">South</answer>
+    <explanation lang="en">Earth spins from west to east, so the Sun appears to rise in the east and set in the west.</explanation>
+  </question>
+  <question id="bagrut_geography_024" level="1">
+    <prompt lang="en">What does a map's legend (key) show?</prompt>
+    <answer correct="true">What the map's symbols mean</answer>
+    <answer correct="false">The name of the person who drew it</answer>
+    <answer correct="false">The date the map was printed</answer>
+    <answer correct="false">How much the map costs</answer>
+    <explanation lang="en">The legend explains what each symbol, color or line stands for, such as a road, a stream or a city.</explanation>
+  </question>
+  <question id="bagrut_geography_025" level="1">
+    <prompt lang="en">What is the difference between weather and climate?</prompt>
+    <answer correct="false">There is no real difference at all</answer>
+    <answer correct="false">Climate describes only the summer</answer>
+    <answer correct="false">Weather describes only the winter</answer>
+    <answer correct="true">Climate is weather averaged over years</answer>
+    <explanation lang="en">Weather is the state of the air at a given time; climate is an area's average pattern over decades.</explanation>
+  </question>
+  <question id="bagrut_geography_026" level="1">
+    <prompt lang="en">Which country is the largest in the world by area?</prompt>
+    <answer correct="false">Canada</answer>
+    <answer correct="false">China</answer>
+    <answer correct="false">The United States</answer>
+    <answer correct="true">Russia</answer>
+    <explanation lang="en">Russia spans Europe and Asia and is much larger than Canada, the second largest country.</explanation>
+  </question>
+  <question id="bagrut_geography_027" level="1">
+    <prompt lang="en">Which country has had the world's largest population since 2023?</prompt>
+    <answer correct="false">China</answer>
+    <answer correct="false">The United States</answer>
+    <answer correct="false">Indonesia</answer>
+    <answer correct="true">India</answer>
+    <explanation lang="en">By UN estimates, India overtook China in 2023; each has well over a billion people.</explanation>
+  </question>
+  <question id="bagrut_geography_028" level="1">
+    <prompt lang="en">What causes day and night?</prompt>
+    <answer correct="false">Earth orbiting the Sun</answer>
+    <answer correct="true">Earth spinning on its axis</answer>
+    <answer correct="false">The Moon orbiting Earth</answer>
+    <answer correct="false">The tilt of Earth's axis</answer>
+    <explanation lang="en">Earth spins on its axis once a day, so each place faces the Sun by day and turns away from it at night.</explanation>
+  </question>
+  <question id="bagrut_geography_029" level="1">
+    <prompt lang="en">How long does one orbit of Earth around the Sun take?</prompt>
+    <answer correct="false">A day</answer>
+    <answer correct="false">A month</answer>
+    <answer correct="true">About a year</answer>
+    <answer correct="false">Ten years</answer>
+    <explanation lang="en">One orbit takes about 365 and a quarter days, which is why February gets an extra day every four years.</explanation>
+  </question>
+  <question id="bagrut_geography_030" level="1">
+    <prompt lang="en">What is a glacier?</prompt>
+    <answer correct="true">A large mass of slowly moving ice</answer>
+    <answer correct="false">A cloud made of ice crystals</answer>
+    <answer correct="false">A lake that freezes in winter</answer>
+    <answer correct="false">Snow that melts in spring</answer>
+    <explanation lang="en">A glacier forms from snow that piles up and turns to ice over years, then flows slowly downhill or across land.</explanation>
+  </question>
+  <question id="bagrut_geography_031" level="1">
+    <prompt lang="en">What is urbanization?</prompt>
+    <answer correct="false">Moving from towns to villages</answer>
+    <answer correct="false">Building roads between cities</answer>
+    <answer correct="true">A growing share living in cities</answer>
+    <answer correct="false">Building parks in a city</answer>
+    <explanation lang="en">Urbanization is a growing share of people living in cities; today most people live in urban areas.</explanation>
+  </question>
+  <question id="bagrut_geography_032" level="1">
+    <prompt lang="en">What is migration?</prompt>
+    <answer correct="false">Natural growth of a population</answer>
+    <answer correct="true">People moving to live somewhere else</answer>
+    <answer correct="false">A short trip abroad</answer>
+    <answer correct="false">Being born in a foreign country</answer>
+    <explanation lang="en">Migration is people moving from one home to another, within a country or between countries.</explanation>
+  </question>
+  <question id="bagrut_geography_033" level="1">
+    <prompt lang="en">Which line is marked as longitude 0°?</prompt>
+    <answer correct="false">The Equator</answer>
+    <answer correct="false">The Tropic of Cancer</answer>
+    <answer correct="true">The Prime Meridian (Greenwich)</answer>
+    <answer correct="false">The Arctic Circle</answer>
+    <explanation lang="en">The Prime Meridian runs through Greenwich in London; longitude is measured east and west from it.</explanation>
+  </question>
+  <question id="bagrut_geography_034" level="1">
+    <prompt lang="en">Which country borders Israel to the north?</prompt>
+    <answer correct="true">Lebanon</answer>
+    <answer correct="false">Jordan</answer>
+    <answer correct="false">Egypt</answer>
+    <answer correct="false">Cyprus</answer>
+    <explanation lang="en">Lebanon borders Israel to the north, Syria to the northeast, Jordan to the east and Egypt to the southwest.</explanation>
+  </question>
+  <question id="bagrut_geography_035" level="1">
+    <prompt lang="en">What is a wide, fairly flat area of high ground called?</prompt>
+    <answer correct="true">A plateau</answer>
+    <answer correct="false">A valley</answer>
+    <answer correct="false">A coastal plain</answer>
+    <answer correct="false">A canyon</answer>
+    <explanation lang="en">A plateau is a high, fairly flat area; in Israel, the Golan Heights is an example.</explanation>
+  </question>
+  <question id="bagrut_geography_036" level="1">
+    <prompt lang="en">What is a tsunami?</prompt>
+    <answer correct="false">A strong storm that forms over land</answer>
+    <answer correct="false">A hot, dry wind from the desert</answer>
+    <answer correct="false">The normal daily rise of the tide</answer>
+    <answer correct="true">A huge wave, often from an undersea quake</answer>
+    <explanation lang="en">An undersea earthquake shifts huge amounts of water, creating waves that can flood coasts.</explanation>
+  </question>
+  <question id="bagrut_geography_037" level="1">
+    <prompt lang="en">What is a river delta?</prompt>
+    <answer correct="false">The place high up where a river begins</answer>
+    <answer correct="true">Land built from sediment at the mouth</answer>
+    <answer correct="false">A high waterfall</answer>
+    <answer correct="false">A narrow, deep valley</answer>
+    <explanation lang="en">At its mouth a river slows and drops sediment, building land, often triangular, like the Nile Delta.</explanation>
+  </question>
+  <question id="bagrut_geography_038" level="1">
+    <prompt lang="en">What is an oasis?</prompt>
+    <answer correct="true">A desert spot with water and plants</answer>
+    <answer correct="false">A tall mountain in the middle of a desert</answer>
+    <answer correct="false">A sandstorm that lasts several days</answer>
+    <answer correct="false">An old camel caravan trail</answer>
+    <explanation lang="en">In an oasis, groundwater or a spring reaches the surface and supports plants and settlement, as at Ein Gedi.</explanation>
+  </question>
+  <question id="bagrut_geography_039" level="1">
+    <prompt lang="en">Which model shows Earth in its round shape?</prompt>
+    <answer correct="false">An atlas</answer>
+    <answer correct="true">A globe</answer>
+    <answer correct="false">A compass</answer>
+    <answer correct="false">A map</answer>
+    <explanation lang="en">A globe shows shapes, areas and distances correctly; a flat map always distorts some of them.</explanation>
+  </question>
+  <question id="bagrut_geography_040" level="1">
+    <prompt lang="en">In which season does most of Israel's rain fall?</prompt>
+    <answer correct="false">Summer</answer>
+    <answer correct="false">Spring</answer>
+    <answer correct="false">Autumn</answer>
+    <answer correct="true">Winter</answer>
+    <explanation lang="en">Most of Israel's rain falls from December to February, and there is almost no rain in summer.</explanation>
+  </question>
+  <question id="bagrut_geography_041" level="2">
+    <prompt lang="en">What does latitude measure?</prompt>
+    <answer correct="false">Distance east or west of Greenwich</answer>
+    <answer correct="true">Distance north or south of the Equator</answer>
+    <answer correct="false">Height above sea level</answer>
+    <answer correct="false">Distance from the nearest sea</answer>
+    <explanation lang="en">Lines of latitude (parallels) are measured in degrees, from 0° at the Equator to 90° at the poles.</explanation>
+  </question>
+  <question id="bagrut_geography_042" level="2">
+    <prompt lang="en">What does longitude measure?</prompt>
+    <answer correct="false">Distance north or south of the Equator</answer>
+    <answer correct="false">Height above sea level</answer>
+    <answer correct="false">Depth below sea level</answer>
+    <answer correct="true">Distance east or west of the Prime Meridian</answer>
+    <explanation lang="en">Lines of longitude (meridians) run pole to pole, measured from 0° at Greenwich to 180° east or west.</explanation>
+  </question>
+  <question id="bagrut_geography_043" level="2">
+    <prompt lang="en">On a 1:100,000 map, what does one centimeter represent?</prompt>
+    <answer correct="true">1 kilometer</answer>
+    <answer correct="false">100 meters</answer>
+    <answer correct="false">10 kilometers</answer>
+    <answer correct="false">1 meter</answer>
+    <explanation lang="en">100,000 centimeters equal 1,000 meters, so one centimeter on the map is one kilometer on the ground.</explanation>
+  </question>
+  <question id="bagrut_geography_044" level="2">
+    <prompt lang="en">What do contour lines on a topographic map join?</prompt>
+    <answer correct="false">Points with the same temperature</answer>
+    <answer correct="false">Points with the same rainfall</answer>
+    <answer correct="true">Points at the same height</answer>
+    <answer correct="false">Points with the same air pressure</answer>
+    <explanation lang="en">A contour line joins points at the same height above sea level, showing the shape of the land.</explanation>
+  </question>
+  <question id="bagrut_geography_045" level="2">
+    <prompt lang="en">What do contour lines packed very close together show?</prompt>
+    <answer correct="false">Flat land</answer>
+    <answer correct="true">A steep slope</answer>
+    <answer correct="false">A lake</answer>
+    <answer correct="false">A built-up area</answer>
+    <explanation lang="en">When contour lines are close together, height changes quickly over a short distance: the slope is steep.</explanation>
+  </question>
+  <question id="bagrut_geography_046" level="2">
+    <prompt lang="en">What is a tributary?</prompt>
+    <answer correct="false">Where a river meets the sea</answer>
+    <answer correct="false">A waterfall on a river</answer>
+    <answer correct="false">A lake within a river</answer>
+    <answer correct="true">A stream that joins a larger river</answer>
+    <explanation lang="en">A tributary is a stream or river that flows into a larger one, such as the Yarmouk into the Jordan.</explanation>
+  </question>
+  <question id="bagrut_geography_047" level="2">
+    <prompt lang="en">What is a river's mouth?</prompt>
+    <answer correct="true">Where a river flows into a sea or lake</answer>
+    <answer correct="false">Where a river begins</answer>
+    <answer correct="false">The area that drains into the river</answer>
+    <answer correct="false">The steepest stretch of the river</answer>
+    <explanation lang="en">The mouth is a river's end, where it flows into a sea, a lake or another river; its start is the source.</explanation>
+  </question>
+  <question id="bagrut_geography_048" level="2">
+    <prompt lang="en">What is an aquifer?</prompt>
+    <answer correct="false">A dam that holds back a river</answer>
+    <answer correct="false">An open water reservoir</answer>
+    <answer correct="true">An underground rock layer holding water</answer>
+    <answer correct="false">A seawater desalination plant</answer>
+    <explanation lang="en">An aquifer is a porous or cracked rock layer storing groundwater, which is pumped up through wells.</explanation>
+  </question>
+  <question id="bagrut_geography_049" level="2">
+    <prompt lang="en">What is the difference between weathering and erosion?</prompt>
+    <answer correct="false">They are exactly the same</answer>
+    <answer correct="false">Weathering happens only in deserts</answer>
+    <answer correct="false">Erosion happens only at sea</answer>
+    <answer correct="true">Weathering breaks rock; erosion moves it</answer>
+    <explanation lang="en">Weathering breaks rock down where it is; in erosion, water, wind or ice carry the material away.</explanation>
+  </question>
+  <question id="bagrut_geography_050" level="2">
+    <prompt lang="en">Which type of rock forms when magma or lava cools?</prompt>
+    <answer correct="true">Igneous rock</answer>
+    <answer correct="false">Sedimentary rock</answer>
+    <answer correct="false">Metamorphic rock</answer>
+    <answer correct="false">Limestone</answer>
+    <explanation lang="en">Igneous rocks, such as basalt and granite, form when molten rock cools and hardens.</explanation>
+  </question>
+  <question id="bagrut_geography_051" level="2">
+    <prompt lang="en">Which type of rock is limestone?</prompt>
+    <answer correct="false">Igneous</answer>
+    <answer correct="true">Sedimentary</answer>
+    <answer correct="false">Metamorphic</answer>
+    <answer correct="false">Volcanic</answer>
+    <explanation lang="en">Limestone forms from built-up shells and skeletons of sea creatures and is very common in Israel's hills.</explanation>
+  </question>
+  <question id="bagrut_geography_052" level="2">
+    <prompt lang="en">Where is the "Ring of Fire," home to many volcanoes and earthquakes?</prompt>
+    <answer correct="false">Around the Mediterranean</answer>
+    <answer correct="false">In central Africa</answer>
+    <answer correct="true">Around the Pacific Ocean</answer>
+    <answer correct="false">Along the Arctic Ocean</answer>
+    <explanation lang="en">Many plate boundaries ring the Pacific, so most of the world's active volcanoes are found there.</explanation>
+  </question>
+  <question id="bagrut_geography_053" level="2">
+    <prompt lang="en">What is the epicenter of an earthquake?</prompt>
+    <answer correct="true">The surface point right above the focus</answer>
+    <answer correct="false">The deepest point in the plate</answer>
+    <answer correct="false">Where the quake was measured</answer>
+    <answer correct="false">The city hit hardest</answer>
+    <explanation lang="en">The focus (hypocenter) lies deep underground; the epicenter is the point directly above it on the surface.</explanation>
+  </question>
+  <question id="bagrut_geography_054" level="2">
+    <prompt lang="en">Which condition usually defines an area as a desert?</prompt>
+    <answer correct="false">High temperatures all year round</answer>
+    <answer correct="false">Land covered entirely by sand dunes</answer>
+    <answer correct="false">A high altitude above sea level</answer>
+    <answer correct="true">Little rain, usually under 250 mm a year</answer>
+    <explanation lang="en">A desert is defined by low precipitation, not heat, which is why cold deserts also exist.</explanation>
+  </question>
+  <question id="bagrut_geography_055" level="2">
+    <prompt lang="en">What characterizes a Mediterranean climate?</prompt>
+    <answer correct="false">Heavy rain in every season</answer>
+    <answer correct="true">Hot, dry summers; mild, rainy winters</answer>
+    <answer correct="false">Bitter cold and snow most of the year</answer>
+    <answer correct="false">A rainy monsoon season in summer</answer>
+    <explanation lang="en">It is found around the Mediterranean and in California, central Chile, South Africa's Cape and southwest Australia.</explanation>
+  </question>
+  <question id="bagrut_geography_056" level="2">
+    <prompt lang="en">Where are most tropical rainforests found?</prompt>
+    <answer correct="false">Near the poles</answer>
+    <answer correct="false">In the middle of continents</answer>
+    <answer correct="true">Near the Equator</answer>
+    <answer correct="false">On high mountaintops</answer>
+    <explanation lang="en">Near the Equator it is hot and humid all year with almost daily rain, so rainforests grow, as in the Amazon and Congo.</explanation>
+  </question>
+  <question id="bagrut_geography_057" level="2">
+    <prompt lang="en">What is the main source of water for the Kinneret?</prompt>
+    <answer correct="true">The Jordan River</answer>
+    <answer correct="false">The Mediterranean Sea</answer>
+    <answer correct="false">The Yarkon River</answer>
+    <answer correct="false">Desalinated water only</answer>
+    <explanation lang="en">The upper Jordan, fed by streams from the north, supplies most of the water flowing into the Kinneret.</explanation>
+  </question>
+  <question id="bagrut_geography_058" level="2">
+    <prompt lang="en">Why is the Dead Sea so salty?</prompt>
+    <answer correct="false">It is connected to the Mediterranean</answer>
+    <answer correct="false">Salty rain falls on it</answer>
+    <answer correct="false">Fresh springs flow into it</answer>
+    <answer correct="true">No outlet, and its water evaporates</answer>
+    <explanation lang="en">Water flows in and leaves only by evaporation, so the salts stay behind and build up.</explanation>
+  </question>
+  <question id="bagrut_geography_059" level="2">
+    <prompt lang="en">In which part of Israel is the Galilee?</prompt>
+    <answer correct="false">In the south</answer>
+    <answer correct="true">In the north</answer>
+    <answer correct="false">In the center</answer>
+    <answer correct="false">In the east, by the Dead Sea</answer>
+    <explanation lang="en">The Galilee is a hilly region in northern Israel, divided into the Upper and Lower Galilee.</explanation>
+  </question>
+  <question id="bagrut_geography_060" level="2">
+    <prompt lang="en">Which city is built on and around Mount Carmel?</prompt>
+    <answer correct="false">Tel Aviv</answer>
+    <answer correct="false">Beersheba</answer>
+    <answer correct="true">Haifa</answer>
+    <answer correct="false">Tiberias</answer>
+    <explanation lang="en">Haifa is built on the slopes of Mount Carmel and along Haifa Bay, home to a major Israeli port.</explanation>
+  </question>
+  <question id="bagrut_geography_061" level="2">
+    <prompt lang="en">How does rainfall in Israel change from north to south?</prompt>
+    <answer correct="true">It decreases</answer>
+    <answer correct="false">It increases</answer>
+    <answer correct="false">It stays the same</answer>
+    <answer correct="false">It peaks only in the center</answer>
+    <explanation lang="en">The Galilee gets many hundreds of millimeters of rain a year, while Eilat gets only a few tens.</explanation>
+  </question>
+  <question id="bagrut_geography_062" level="2">
+    <prompt lang="en">Which of these is a pull factor in migration?</prompt>
+    <answer correct="false">War in the home country</answer>
+    <answer correct="false">High unemployment back in the home country</answer>
+    <answer correct="false">A long drought</answer>
+    <answer correct="true">Job opportunities at the destination</answer>
+    <explanation lang="en">Push factors drive people away, like war and poverty; pull factors draw them to a destination, like jobs and safety.</explanation>
+  </question>
+  <question id="bagrut_geography_063" level="2">
+    <prompt lang="en">Who is a refugee?</prompt>
+    <answer correct="false">Someone who moves city for a job</answer>
+    <answer correct="true">Someone who fled war or persecution</answer>
+    <answer correct="false">A tourist staying abroad a long time</answer>
+    <answer correct="false">A student studying abroad</answer>
+    <explanation lang="en">A refugee crosses an international border because war or persecution threatens their life or freedom.</explanation>
+  </question>
+  <question id="bagrut_geography_064" level="2">
+    <prompt lang="en">How is a population's natural increase calculated?</prompt>
+    <answer correct="false">Births plus migration</answer>
+    <answer correct="false">Deaths minus migration</answer>
+    <answer correct="true">Births minus deaths</answer>
+    <answer correct="false">Population divided by area</answer>
+    <explanation lang="en">Natural increase is the difference between births and deaths, not counting migration.</explanation>
+  </question>
+  <question id="bagrut_geography_065" level="2">
+    <prompt lang="en">By the common definition, what is a megacity?</prompt>
+    <answer correct="false">A city with a subway</answer>
+    <answer correct="false">The capital of a large country</answer>
+    <answer correct="false">A city with over a million people</answer>
+    <answer correct="true">An urban area with over 10 million people</answer>
+    <explanation lang="en">Megacities such as Tokyo, Delhi and Shanghai are urban areas with more than ten million people.</explanation>
+  </question>
+  <question id="bagrut_geography_066" level="2">
+    <prompt lang="en">What is globalization?</prompt>
+    <answer correct="true">Growing links between countries</answer>
+    <answer correct="false">Closing the borders between countries</answer>
+    <answer correct="false">People moving from cities to villages</answer>
+    <answer correct="false">Putting high tariffs on all trade</answer>
+    <explanation lang="en">In globalization, goods, money, information, people and culture move more easily between countries.</explanation>
+  </question>
+  <question id="bagrut_geography_067" level="2">
+    <prompt lang="en">What is a multinational corporation?</prompt>
+    <answer correct="false">A local state-owned company</answer>
+    <answer correct="true">A company operating in many countries</answer>
+    <answer correct="false">An international body of states</answer>
+    <answer correct="false">A charity that helps refugees</answer>
+    <explanation lang="en">Multinationals produce and sell in several countries, spreading stages of production by cost and market.</explanation>
+  </question>
+  <question id="bagrut_geography_068" level="2">
+    <prompt lang="en">Which activity belongs to the primary sector of the economy?</prompt>
+    <answer correct="false">Banking</answer>
+    <answer correct="false">Car manufacturing</answer>
+    <answer correct="true">Agriculture</answer>
+    <answer correct="false">Tourism</answer>
+    <explanation lang="en">The primary sector takes resources from nature: farming, fishing, mining and forestry.</explanation>
+  </question>
+  <question id="bagrut_geography_069" level="2">
+    <prompt lang="en">Which bodies of water does the Suez Canal connect?</prompt>
+    <answer correct="false">The Atlantic and the Pacific</answer>
+    <answer correct="false">The Black Sea and the Caspian Sea</answer>
+    <answer correct="false">The North Sea and the Baltic</answer>
+    <answer correct="true">The Mediterranean and the Red Sea</answer>
+    <explanation lang="en">Egypt's Suez Canal opened in 1869 and greatly shortened the sea route between Europe and Asia.</explanation>
+  </question>
+  <question id="bagrut_geography_070" level="2">
+    <prompt lang="en">Which oceans does the Panama Canal connect?</prompt>
+    <answer correct="false">The Indian and the Pacific</answer>
+    <answer correct="true">The Atlantic and the Pacific</answer>
+    <answer correct="false">The Atlantic and the Indian</answer>
+    <answer correct="false">The Arctic and the Atlantic</answer>
+    <explanation lang="en">The Panama Canal, opened in 1914, spares ships the long voyage around South America.</explanation>
+  </question>
+  <question id="bagrut_geography_071" level="2">
+    <prompt lang="en">In which ocean is the Mariana Trench, the deepest place in the sea?</prompt>
+    <answer correct="true">The Pacific Ocean</answer>
+    <answer correct="false">The Atlantic Ocean</answer>
+    <answer correct="false">The Indian Ocean</answer>
+    <answer correct="false">The Arctic Ocean</answer>
+    <explanation lang="en">In the Mariana Trench, east of the Philippines, the depth reaches about 11 kilometers below sea level.</explanation>
+  </question>
+  <question id="bagrut_geography_072" level="2">
+    <prompt lang="en">What is the highest mountain in Africa?</prompt>
+    <answer correct="false">Mount Kenya</answer>
+    <answer correct="false">The Atlas range</answer>
+    <answer correct="true">Kilimanjaro</answer>
+    <answer correct="false">Mount Ararat</answer>
+    <explanation lang="en">Kilimanjaro in Tanzania is a dormant volcano whose snowy summit rises to about 5,900 meters.</explanation>
+  </question>
+  <question id="bagrut_geography_073" level="2">
+    <prompt lang="en">What is the largest island in the world?</prompt>
+    <answer correct="false">Madagascar</answer>
+    <answer correct="true">Greenland</answer>
+    <answer correct="false">Borneo</answer>
+    <answer correct="false">Great Britain</answer>
+    <explanation lang="en">Ice-covered Greenland is the largest island; Australia counts as a continent, not an island.</explanation>
+  </question>
+  <question id="bagrut_geography_074" level="2">
+    <prompt lang="en">What is the main cause of the seasons?</prompt>
+    <answer correct="false">The change in distance from the Sun</answer>
+    <answer correct="false">Earth spinning on its axis</answer>
+    <answer correct="false">The Moon moving around Earth</answer>
+    <answer correct="true">The tilt of Earth's axis</answer>
+    <explanation lang="en">Because of the tilt, each hemisphere gets more direct sunlight for part of the year; northern summer is southern winter.</explanation>
+  </question>
+  <question id="bagrut_geography_075" level="2">
+    <prompt lang="en">What does GPS rely on to find a location?</prompt>
+    <answer correct="true">Signals from satellites</answer>
+    <answer correct="false">Cell towers only</answer>
+    <answer correct="false">A magnetic compass</answer>
+    <answer correct="false">Paper maps</answer>
+    <explanation lang="en">A GPS receiver works out its position from how long signals from several satellites take to reach it.</explanation>
+  </question>
+  <question id="bagrut_geography_076" level="2">
+    <prompt lang="en">What does a barometer measure?</prompt>
+    <answer correct="false">Wind speed</answer>
+    <answer correct="false">Rainfall</answer>
+    <answer correct="true">Air pressure</answer>
+    <answer correct="false">Humidity</answer>
+    <explanation lang="en">A barometer measures air pressure; a falling reading often signals clouds and rain.</explanation>
+  </question>
+  <question id="bagrut_geography_077" level="2">
+    <prompt lang="en">What is a wadi?</prompt>
+    <answer correct="false">A river that flows all year</answer>
+    <answer correct="false">A salt lake in the desert</answer>
+    <answer correct="true">A channel that flows only after rain</answer>
+    <answer correct="false">A hot spring that flows all year round</answer>
+    <explanation lang="en">Desert wadis are dry most of the year, but heavy rain can send a sudden, dangerous flash flood down them.</explanation>
+  </question>
+  <question id="bagrut_geography_078" level="2">
+    <prompt lang="en">Which gas released by burning fuels is the main cause of global warming?</prompt>
+    <answer correct="true">Carbon dioxide</answer>
+    <answer correct="false">Oxygen</answer>
+    <answer correct="false">Nitrogen</answer>
+    <answer correct="false">Helium</answer>
+    <explanation lang="en">Burning coal, oil and gas adds carbon dioxide to the air, which traps heat and strengthens the greenhouse effect.</explanation>
+  </question>
+  <question id="bagrut_geography_079" level="2">
+    <prompt lang="en">Which is the most populous city in Israel?</prompt>
+    <answer correct="false">Tel Aviv-Yafo</answer>
+    <answer correct="true">Jerusalem</answer>
+    <answer correct="false">Haifa</answer>
+    <answer correct="false">Rishon LeZion</answer>
+    <explanation lang="en">Jerusalem has more residents than any other Israeli city, though Gush Dan is the largest metropolitan area.</explanation>
+  </question>
+  <question id="bagrut_geography_080" level="2">
+    <prompt lang="en">Which river flows through Tel Aviv into the Mediterranean?</prompt>
+    <answer correct="false">The Kishon</answer>
+    <answer correct="false">Nahal Sorek</answer>
+    <answer correct="false">Nahal Alexander</answer>
+    <answer correct="true">The Yarkon</answer>
+    <explanation lang="en">The Yarkon rises at the Rosh HaAyin springs and flows west through Tel Aviv into the Mediterranean.</explanation>
+  </question>
+  <question id="bagrut_geography_081" level="3">
+    <prompt lang="en">Which streams are the main sources of the Jordan River?</prompt>
+    <answer correct="false">Yarkon, Kishon and Nahal Alexander</answer>
+    <answer correct="true">Dan, Hermon (Banias) and Snir</answer>
+    <answer correct="false">Arnon, Zered and Jabbok</answer>
+    <answer correct="false">Harod, Tavor and Keziv</answer>
+    <explanation lang="en">All three rise at the foot of Mount Hermon and join in the Hula Valley to form the upper Jordan.</explanation>
+  </question>
+  <question id="bagrut_geography_082" level="3">
+    <prompt lang="en">How much of Israel's area does the Negev cover?</prompt>
+    <answer correct="false">About a tenth</answer>
+    <answer correct="false">About a quarter</answer>
+    <answer correct="false">About a third</answer>
+    <answer correct="true">More than half</answer>
+    <explanation lang="en">The Negev runs from around Beersheba to Eilat and covers about 60% of the country, yet few Israelis live there.</explanation>
+  </question>
+  <question id="bagrut_geography_083" level="3">
+    <prompt lang="en">How was Makhtesh Ramon formed?</prompt>
+    <answer correct="true">By erosion of soft rock layers</answer>
+    <answer correct="false">By a meteorite impact</answer>
+    <answer correct="false">By an ancient volcanic eruption</answer>
+    <answer correct="false">By quarry digging</answer>
+    <explanation lang="en">A makhtesh forms when one stream drains the area and washes away soft layers beneath hard rock; Ramon is the largest.</explanation>
+  </question>
+  <question id="bagrut_geography_084" level="3">
+    <prompt lang="en">Which rock mainly makes up the Golan Heights?</prompt>
+    <answer correct="false">Limestone</answer>
+    <answer correct="false">Sandstone</answer>
+    <answer correct="true">Basalt</answer>
+    <answer correct="false">Granite</answer>
+    <explanation lang="en">The Golan was built by lava flows and is dotted with volcanic cones such as Mount Bental and Mount Avital.</explanation>
+  </question>
+  <question id="bagrut_geography_085" level="3">
+    <prompt lang="en">What is the highest mountain in the Upper Galilee?</prompt>
+    <answer correct="false">Mount Tabor</answer>
+    <answer correct="true">Mount Meron</answer>
+    <answer correct="false">Mount Carmel</answer>
+    <answer correct="false">Mount Gilboa</answer>
+    <explanation lang="en">Mount Meron rises to about 1,200 meters, the highest mountain within the Green Line.</explanation>
+  </question>
+  <question id="bagrut_geography_086" level="3">
+    <prompt lang="en">What is a sharav (khamsin)?</prompt>
+    <answer correct="true">Hot, dry weather with desert winds</answer>
+    <answer correct="false">A rainstorm coming in from the sea</answer>
+    <answer correct="false">A cold wind coming from Europe</answer>
+    <answer correct="false">Thick morning fog on the coast</answer>
+    <explanation lang="en">A sharav comes mainly in spring and autumn: temperatures rise, humidity drops and the air is often dusty.</explanation>
+  </question>
+  <question id="bagrut_geography_087" level="3">
+    <prompt lang="en">What was the original job of the National Water Carrier?</prompt>
+    <answer correct="false">Carrying seawater to the Dead Sea</answer>
+    <answer correct="false">Piping oil from Eilat to Ashkelon port</answer>
+    <answer correct="false">Draining the Hula swamps</answer>
+    <answer correct="true">Moving water from the Kinneret south</answer>
+    <explanation lang="en">The National Water Carrier, completed in 1964, carried water from the Kinneret to the center and the Negev, where water is scarce.</explanation>
+  </question>
+  <question id="bagrut_geography_088" level="3">
+    <prompt lang="en">What is now the main source of household water in Israel?</prompt>
+    <answer correct="false">Water from the Kinneret</answer>
+    <answer correct="false">Rainwater collected on roofs</answer>
+    <answer correct="true">Desalinated seawater</answer>
+    <answer correct="false">Jordan River water</answer>
+    <explanation lang="en">Large desalination plants along the Mediterranean coast now supply most of Israel's household water.</explanation>
+  </question>
+  <question id="bagrut_geography_089" level="3">
+    <prompt lang="en">A population pyramid with a very wide base usually shows:</prompt>
+    <answer correct="false">High life expectancy</answer>
+    <answer correct="true">A high birth rate</answer>
+    <answer correct="false">Heavy emigration</answer>
+    <answer correct="false">An aging population</answer>
+    <explanation lang="en">A wide base means many young children, common in developing countries with high birth rates.</explanation>
+  </question>
+  <question id="bagrut_geography_090" level="3">
+    <prompt lang="en">What is a city's CBD (central business district)?</prompt>
+    <answer correct="false">The heavy industry zone</answer>
+    <answer correct="false">The suburban housing area</answer>
+    <answer correct="false">The open farmland surrounding the city</answer>
+    <answer correct="true">The main office, shop and service area</answer>
+    <explanation lang="en">The CBD is usually central and very accessible; land there is costly, so buildings are tall.</explanation>
+  </question>
+  <question id="bagrut_geography_091" level="3">
+    <prompt lang="en">Which economic sector includes banking, education and tourism?</prompt>
+    <answer correct="true">The tertiary (services) sector</answer>
+    <answer correct="false">The primary sector</answer>
+    <answer correct="false">The secondary (industry) sector</answer>
+    <answer correct="false">The farming sector</answer>
+    <explanation lang="en">The tertiary sector provides services; in developed countries such as Israel, most workers are employed in it.</explanation>
+  </question>
+  <question id="bagrut_geography_092" level="3">
+    <prompt lang="en">Which areas does the UN Human Development Index combine?</prompt>
+    <answer correct="false">Army, area and population</answer>
+    <answer correct="false">Exports, imports and currency</answer>
+    <answer correct="true">Health, education and income</answer>
+    <answer correct="false">Climate, water and food</answer>
+    <explanation lang="en">The Human Development Index combines life expectancy, years of schooling and income per person.</explanation>
+  </question>
+  <question id="bagrut_geography_093" level="3">
+    <prompt lang="en">Which is the longest mountain range on land?</prompt>
+    <answer correct="false">The Himalayas</answer>
+    <answer correct="true">The Andes</answer>
+    <answer correct="false">The Rockies</answer>
+    <answer correct="false">The Alps</answer>
+    <explanation lang="en">The Andes stretch about 7,000 km along the western side of South America.</explanation>
+  </question>
+  <question id="bagrut_geography_094" level="3">
+    <prompt lang="en">How were the Himalayas formed?</prompt>
+    <answer correct="true">The Indian plate colliding with Eurasia</answer>
+    <answer correct="false">Many eruptions of active volcanoes</answer>
+    <answer correct="false">Huge glaciers eroding over time</answer>
+    <answer correct="false">Two plates slowly moving away from each other</answer>
+    <explanation lang="en">The Indian plate moved north into Asia; the collision folded the crust, and the Himalayas are still rising.</explanation>
+  </question>
+  <question id="bagrut_geography_095" level="3">
+    <prompt lang="en">Which mountains are the usual boundary between Europe and Asia?</prompt>
+    <answer correct="false">The Alps</answer>
+    <answer correct="false">The Pyrenees</answer>
+    <answer correct="false">The Carpathians</answer>
+    <answer correct="true">The Ural Mountains</answer>
+    <explanation lang="en">Russia's Ural Mountains, with the Ural River, form the usual boundary between Europe and Asia.</explanation>
+  </question>
+  <question id="bagrut_geography_096" level="3">
+    <prompt lang="en">What is the largest lake in the world by area?</prompt>
+    <answer correct="false">Lake Superior</answer>
+    <answer correct="false">Lake Victoria</answer>
+    <answer correct="true">The Caspian Sea</answer>
+    <answer correct="false">Lake Baikal</answer>
+    <explanation lang="en">The Caspian Sea, between Europe and Asia, is a salty lake and, despite its name, has no link to the ocean.</explanation>
+  </question>
+  <question id="bagrut_geography_097" level="3">
+    <prompt lang="en">What is the deepest lake in the world?</prompt>
+    <answer correct="true">Lake Baikal</answer>
+    <answer correct="false">The Caspian Sea</answer>
+    <answer correct="false">Lake Tanganyika</answer>
+    <answer correct="false">Lake Superior</answer>
+    <explanation lang="en">Siberia's Lake Baikal is over 1,600 meters deep and holds about a fifth of Earth's fresh lake water.</explanation>
+  </question>
+  <question id="bagrut_geography_098" level="3">
+    <prompt lang="en">Into which sea does the Danube flow?</prompt>
+    <answer correct="false">The North Sea</answer>
+    <answer correct="false">The Baltic Sea</answer>
+    <answer correct="false">The Mediterranean</answer>
+    <answer correct="true">The Black Sea</answer>
+    <explanation lang="en">The Danube flows east from Germany through central Europe and enters the Black Sea in a wide delta.</explanation>
+  </question>
+  <question id="bagrut_geography_099" level="3">
+    <prompt lang="en">Which river has the largest water discharge in the world?</prompt>
+    <answer correct="false">The Nile</answer>
+    <answer correct="true">The Amazon</answer>
+    <answer correct="false">The Yangtze</answer>
+    <answer correct="false">The Mississippi</answer>
+    <explanation lang="en">The Amazon pours more water into the ocean than any other river, more than the next several combined.</explanation>
+  </question>
+  <question id="bagrut_geography_100" level="3">
+    <prompt lang="en">What is a "rain shadow"?</prompt>
+    <answer correct="false">A very rainy area on a summit</answer>
+    <answer correct="false">A low rain cloud</answer>
+    <answer correct="true">A dry area on a mountain's sheltered side</answer>
+    <answer correct="false">The dark shadow cast on land by rain clouds</answer>
+    <explanation lang="en">Moist air drops its rain going up a mountain and descends dry on the far side; so the Judean Desert lies east of the hills.</explanation>
+  </question>
+  <question id="bagrut_geography_101" level="3">
+    <prompt lang="en">At roughly which latitude is the Tropic of Cancer?</prompt>
+    <answer correct="true">23.4° N</answer>
+    <answer correct="false">0°</answer>
+    <answer correct="false">66.6° N</answer>
+    <answer correct="false">23.4° S</answer>
+    <explanation lang="en">The Tropic of Cancer is the farthest north the Sun can be directly overhead at noon, on the June solstice.</explanation>
+  </question>
+  <question id="bagrut_geography_102" level="3">
+    <prompt lang="en">What characterizes an equinox?</prompt>
+    <answer correct="false">The longest day of the year in the north</answer>
+    <answer correct="true">Day and night about equal everywhere</answer>
+    <answer correct="false">The longest night of the year in the north</answer>
+    <answer correct="false">A total solar eclipse at the Equator</answer>
+    <explanation lang="en">On the equinoxes, around March 20 and September 22, the Sun is directly over the Equator.</explanation>
+  </question>
+  <question id="bagrut_geography_103" level="3">
+    <prompt lang="en">How many degrees of longitude equal one hour of solar time?</prompt>
+    <answer correct="false">1°</answer>
+    <answer correct="false">10°</answer>
+    <answer correct="true">15°</answer>
+    <answer correct="false">30°</answer>
+    <explanation lang="en">Earth turns 360° in 24 hours, or 15° per hour; this is the basis of time zones.</explanation>
+  </question>
+  <question id="bagrut_geography_104" level="3">
+    <prompt lang="en">Near which line of longitude does the International Date Line run?</prompt>
+    <answer correct="false">0°</answer>
+    <answer correct="false">90° E</answer>
+    <answer correct="false">90° W</answer>
+    <answer correct="true">180°</answer>
+    <explanation lang="en">The Date Line mostly follows 180° in the Pacific; crossing it westward adds a day to the calendar.</explanation>
+  </question>
+  <question id="bagrut_geography_105" level="3">
+    <prompt lang="en">On a 1:50,000 map, what real distance do 4 cm on the map show?</prompt>
+    <answer correct="true">2 km</answer>
+    <answer correct="false">200 m</answer>
+    <answer correct="false">20 km</answer>
+    <answer correct="false">500 m</answer>
+    <explanation lang="en">Each centimeter stands for 50,000 cm, or 500 meters; four centimeters are 2,000 meters.</explanation>
+  </question>
+  <question id="bagrut_geography_106" level="3">
+    <prompt lang="en">What is the bearing (degrees from north) of due east?</prompt>
+    <answer correct="false">0°</answer>
+    <answer correct="true">90°</answer>
+    <answer correct="false">180°</answer>
+    <answer correct="false">270°</answer>
+    <explanation lang="en">Bearings run clockwise from north: north 0°, east 90°, south 180° and west 270°.</explanation>
+  </question>
+  <question id="bagrut_geography_107" level="3">
+    <prompt lang="en">What weather usually comes with an area of low air pressure?</prompt>
+    <answer correct="false">Clear, stable skies</answer>
+    <answer correct="false">Dry, crisp cold</answer>
+    <answer correct="true">Clouds and precipitation</answer>
+    <answer correct="false">A hot, dry sharav</answer>
+    <explanation lang="en">In a low, air rises and cools, water vapor condenses, and clouds and rain form.</explanation>
+  </question>
+  <question id="bagrut_geography_108" level="3">
+    <prompt lang="en">In general, which way does the wind blow?</prompt>
+    <answer correct="false">From low pressure to high</answer>
+    <answer correct="false">Always from sea to land</answer>
+    <answer correct="false">Always from west to east</answer>
+    <answer correct="true">From high pressure to low</answer>
+    <explanation lang="en">Pressure differences push air from high to low pressure; the bigger the difference, the stronger the wind.</explanation>
+  </question>
+  <question id="bagrut_geography_109" level="3">
+    <prompt lang="en">What is the difference between a hurricane and a typhoon?</prompt>
+    <answer correct="true">Only the name, based on the region</answer>
+    <answer correct="false">Hurricanes always form over land</answer>
+    <answer correct="false">A typhoon is a kind of heavy snowstorm</answer>
+    <answer correct="false">Hurricanes are always weaker</answer>
+    <explanation lang="en">Both are tropical cyclones: in the Atlantic and NE Pacific they are hurricanes, in the NW Pacific typhoons.</explanation>
+  </question>
+  <question id="bagrut_geography_110" level="3">
+    <prompt lang="en">What happens in freeze-thaw weathering?</prompt>
+    <answer correct="false">Acid in rainwater slowly dissolves the rock</answer>
+    <answer correct="true">Water in cracks freezes and splits rock</answer>
+    <answer correct="false">Plant roots break up the soil</answer>
+    <answer correct="false">Wind blasts the rock with sand grains</answer>
+    <explanation lang="en">This is mechanical weathering: water expands about 9% as it freezes, widening the crack each cycle.</explanation>
+  </question>
+  <question id="bagrut_geography_111" level="3">
+    <prompt lang="en">What carves a U-shaped valley?</prompt>
+    <answer correct="false">A river</answer>
+    <answer correct="false">Wind</answer>
+    <answer correct="true">A glacier</answer>
+    <answer correct="false">Sea waves</answer>
+    <explanation lang="en">A heavy glacier scours the valley floor and sides into a wide U shape; a river usually cuts a V-shaped valley.</explanation>
+  </question>
+  <question id="bagrut_geography_112" level="3">
+    <prompt lang="en">What builds sand dunes?</prompt>
+    <answer correct="false">Strong ocean currents along a coast</answer>
+    <answer correct="false">Glaciers sliding down a valley</answer>
+    <answer correct="false">Volcanic eruptions</answer>
+    <answer correct="true">Wind dropping the sand it carries</answer>
+    <explanation lang="en">Wind carries sand grains and drops them as it weakens, piling up dunes, as in the Nitzana and coastal sands.</explanation>
+  </question>
+  <question id="bagrut_geography_113" level="3">
+    <prompt lang="en">Who first proposed continental drift and the supercontinent Pangaea?</prompt>
+    <answer correct="true">Alfred Wegener</answer>
+    <answer correct="false">Charles Darwin</answer>
+    <answer correct="false">Isaac Newton</answer>
+    <answer correct="false">Alexander von Humboldt</answer>
+    <explanation lang="en">In 1912 Wegener proposed the continents were once one landmass, Pangaea, and drifted apart; plate tectonics later explained how.</explanation>
+  </question>
+  <question id="bagrut_geography_114" level="3">
+    <prompt lang="en">How far south does the Syrian-African Rift extend?</prompt>
+    <answer correct="false">To the Arabian Peninsula</answer>
+    <answer correct="true">To East Africa</answer>
+    <answer correct="false">To Morocco</answer>
+    <answer correct="false">To the Mediterranean</answer>
+    <explanation lang="en">It runs from southern Turkey through the Jordan Valley, Dead Sea, Arava and Red Sea to East Africa's rift valleys.</explanation>
+  </question>
+  <question id="bagrut_geography_115" level="3">
+    <prompt lang="en">What is the main cause of the falling Dead Sea level?</prompt>
+    <answer correct="false">Frequent earthquakes</answer>
+    <answer correct="false">Climate warming alone</answer>
+    <answer correct="true">Jordan water diversion and mineral works</answer>
+    <answer correct="false">Its water draining underground to the Red Sea</answer>
+    <explanation lang="en">Most Jordan water is used before it reaches the sea, and mineral works evaporate water in their ponds.</explanation>
+  </question>
+  <question id="bagrut_geography_116" level="3">
+    <prompt lang="en">Between which regions does the Jezreel Valley lie?</prompt>
+    <answer correct="false">The Negev and the Arava</answer>
+    <answer correct="false">The Shfela and the Judean hills</answer>
+    <answer correct="false">The central coastal plain and Samaria</answer>
+    <answer correct="true">The Lower Galilee and Samaria-Gilboa</answer>
+    <explanation lang="en">The Jezreel Valley is a fertile plain separating the Lower Galilee in the north from Carmel, Samaria and Gilboa in the south.</explanation>
+  </question>
+  <question id="bagrut_geography_117" level="3">
+    <prompt lang="en">What is the Shfela?</prompt>
+    <answer correct="true">Low hills between coast and Judean hills</answer>
+    <answer correct="false">The lowest part of the Dead Sea Rift</answer>
+    <answer correct="false">A fertile valley in the heart of the Galilee</answer>
+    <answer correct="false">A wide sandy plain near Eilat</answer>
+    <explanation lang="en">The Shfela is a belt of low hills, with towns such as Beit Shemesh and Kiryat Gat.</explanation>
+  </question>
+  <question id="bagrut_geography_118" level="3">
+    <prompt lang="en">Why is Israel an important route for bird migration?</prompt>
+    <answer correct="false">Most of it is covered in thick, old forest</answer>
+    <answer correct="true">It is a land bridge from Africa to Eurasia</answer>
+    <answer correct="false">It is cut off by sea on every side</answer>
+    <answer correct="false">It has no predators at all</answer>
+    <explanation lang="en">Soaring birds avoid crossing open sea, so hundreds of millions fly over Israel each spring and autumn.</explanation>
+  </question>
+  <question id="bagrut_geography_119" level="3">
+    <prompt lang="en">What was a main goal of building development towns in the 1950s?</prompt>
+    <answer correct="false">Expanding Tel Aviv in every direction</answer>
+    <answer correct="false">Growing farming in the center</answer>
+    <answer correct="true">Spreading people to the periphery</answer>
+    <answer correct="false">Building new ports along the coast</answer>
+    <explanation lang="en">Towns such as Dimona, Yeruham and Kiryat Shmona were built to settle the periphery and absorb immigrants.</explanation>
+  </question>
+  <question id="bagrut_geography_120" level="3">
+    <prompt lang="en">Which was the first kibbutz, founded in 1910?</prompt>
+    <answer correct="false">Nahalal</answer>
+    <answer correct="false">Ein Harod</answer>
+    <answer correct="false">Merhavia</answer>
+    <answer correct="true">Degania</answer>
+    <explanation lang="en">Degania, founded in 1910 on the shore of the Kinneret, is known as the "mother of the kvutzot."</explanation>
+  </question>
+  <question id="bagrut_geography_121" level="4">
+    <prompt lang="en">What was done in the Hula Valley in the 1950s?</prompt>
+    <answer correct="true">Draining the lake and swamps for farming</answer>
+    <answer correct="false">Building a huge dam across the upper Jordan</answer>
+    <answer correct="false">Building a big city in the valley</answer>
+    <answer correct="false">Opening mineral mines</answer>
+    <explanation lang="en">The draining harmed the ecosystem, and in the 1990s part of the area was reflooded as Agmon HaHula.</explanation>
+  </question>
+  <question id="bagrut_geography_122" level="4">
+    <prompt lang="en">At roughly what elevation is the surface of the Kinneret?</prompt>
+    <answer correct="false">About 210 m above sea level</answer>
+    <answer correct="true">About 210 m below sea level</answer>
+    <answer correct="false">About 430 m below sea level</answer>
+    <answer correct="false">At sea level</answer>
+    <explanation lang="en">The Kinneret's surface is about 210 meters below sea level; the level varies with rainfall and pumping.</explanation>
+  </question>
+  <question id="bagrut_geography_123" level="4">
+    <prompt lang="en">What is most of Israel's treated wastewater used for?</prompt>
+    <answer correct="false">Drinking</answer>
+    <answer correct="false">Cooling power plants</answer>
+    <answer correct="true">Farm irrigation</answer>
+    <answer correct="false">Feeding the Dead Sea</answer>
+    <explanation lang="en">Israel treats and reuses most of its sewage, one of the highest rates in the world, mainly for farm irrigation.</explanation>
+  </question>
+  <question id="bagrut_geography_124" level="4">
+    <prompt lang="en">Between which plates does the Dead Sea Transform run?</prompt>
+    <answer correct="false">The Eurasian and Indian plates</answer>
+    <answer correct="false">The North American and the Pacific plates</answer>
+    <answer correct="false">The African and Antarctic plates</answer>
+    <answer correct="true">The African (Sinai) and Arabian plates</answer>
+    <explanation lang="en">The Dead Sea Transform is a transform boundary: the plates slide past each other, causing earthquakes along it.</explanation>
+  </question>
+  <question id="bagrut_geography_125" level="4">
+    <prompt lang="en">What causes sinkholes to form along the Dead Sea shore?</prompt>
+    <answer correct="false">Meteorite impacts</answer>
+    <answer correct="false">Volcanic activity</answer>
+    <answer correct="false">Deep pits that people dug over many years</answer>
+    <answer correct="true">Fresh water dissolving buried salt layers</answer>
+    <explanation lang="en">As the sea retreats, fresh groundwater reaches buried salt layers and dissolves them, and the ground above collapses.</explanation>
+  </question>
+  <question id="bagrut_geography_126" level="4">
+    <prompt lang="en">Between roughly which latitudes does Israel lie?</prompt>
+    <answer correct="false">Between 10° and 15° N</answer>
+    <answer correct="false">Between 40° and 45° N</answer>
+    <answer correct="true">Between 29.5° and 33.3° N</answer>
+    <answer correct="false">Between 29.5° and 33.3° S</answer>
+    <explanation lang="en">From Eilat to Metula, Israel spans about 4 degrees of latitude, where Mediterranean and desert climates meet.</explanation>
+  </question>
+  <question id="bagrut_geography_127" level="4">
+    <prompt lang="en">Which soil is typical of the northern Negev, around Beersheba?</prompt>
+    <answer correct="true">Loess</answer>
+    <answer correct="false">Terra rossa</answer>
+    <answer correct="false">Basalt soil</answer>
+    <answer correct="false">Swampy clay</answer>
+    <explanation lang="en">Loess is fine, wind-blown dust from the deserts; when wet it forms a crust that increases runoff and flash floods.</explanation>
+  </question>
+  <question id="bagrut_geography_128" level="4">
+    <prompt lang="en">Which aquifer is filled mainly by rain falling on the Judea and Samaria hills?</prompt>
+    <answer correct="false">The coastal aquifer</answer>
+    <answer correct="true">The mountain aquifer</answer>
+    <answer correct="false">The Arava aquifer</answer>
+    <answer correct="false">The western Galilee aquifer</answer>
+    <explanation lang="en">The mountain aquifer lies in cracked limestone and dolomite; rain soaks in along the ridge and the water flows west and east.</explanation>
+  </question>
+  <question id="bagrut_geography_129" level="4">
+    <prompt lang="en">Which was the first moshav, founded in 1921 in the Jezreel Valley?</prompt>
+    <answer correct="false">Degania</answer>
+    <answer correct="false">Ein Harod</answer>
+    <answer correct="false">Kinneret</answer>
+    <answer correct="true">Nahalal</answer>
+    <explanation lang="en">In circular Nahalal, each family farmed its own plot, while buying and selling were done jointly.</explanation>
+  </question>
+  <question id="bagrut_geography_130" level="4">
+    <prompt lang="en">From which region did the large immigration wave of the 1990s come?</prompt>
+    <answer correct="false">North Africa</answer>
+    <answer correct="true">The former Soviet Union</answer>
+    <answer correct="false">North America</answer>
+    <answer correct="false">Yemen</answer>
+    <explanation lang="en">In the 1990s about a million people came from the former Soviet Union, growing Israel's population by about a fifth.</explanation>
+  </question>
+  <question id="bagrut_geography_131" level="4">
+    <prompt lang="en">What characterizes stage two of the demographic transition model?</prompt>
+    <answer correct="true">Deaths fall while births stay high</answer>
+    <answer correct="false">Low births and low deaths</answer>
+    <answer correct="false">Births fall below deaths</answer>
+    <answer correct="false">High, steady births and deaths over time</answer>
+    <explanation lang="en">In stage two, better medicine, food and sanitation cut deaths while births stay high, so the population grows fast.</explanation>
+  </question>
+  <question id="bagrut_geography_132" level="4">
+    <prompt lang="en">Roughly what fertility rate keeps a population stable without migration?</prompt>
+    <answer correct="false">1.2 children per woman</answer>
+    <answer correct="false">1.6 children per woman</answer>
+    <answer correct="true">2.1 children per woman</answer>
+    <answer correct="false">3.5 children per woman</answer>
+    <explanation lang="en">About 2.1 replaces both parents, and the extra 0.1 makes up for children who do not reach adulthood.</explanation>
+  </question>
+  <question id="bagrut_geography_133" level="4">
+    <prompt lang="en">What was the "Green Revolution" of the 1960s?</prompt>
+    <answer correct="false">A shift to solar energy</answer>
+    <answer correct="false">A protest against logging</answer>
+    <answer correct="false">A move to organic farming</answer>
+    <answer correct="true">High-yield crops, fertilizer and irrigation</answer>
+    <explanation lang="en">New wheat and rice varieties, with fertilizers and irrigation, greatly raised yields, especially in India and Mexico.</explanation>
+  </question>
+  <question id="bagrut_geography_134" level="4">
+    <prompt lang="en">What is gentrification?</prompt>
+    <answer correct="false">Tearing down an old district for a highway</answer>
+    <answer correct="true">Better-off people moving into an old area</answer>
+    <answer correct="false">Building a new town in the desert</answer>
+    <answer correct="false">Spreading people to the periphery</answer>
+    <explanation lang="en">Gentrification improves an area, but prices rise and long-time residents may be pushed out.</explanation>
+  </question>
+  <question id="bagrut_geography_135" level="4">
+    <prompt lang="en">What is an "urban heat island"?</prompt>
+    <answer correct="true">A city warmer than its rural surroundings</answer>
+    <answer correct="false">A hot island in the tropics</answer>
+    <answer correct="false">An industrial zone built along the seashore</answer>
+    <answer correct="false">A patch of desert inside a city</answer>
+    <explanation lang="en">Asphalt, concrete, air conditioners and little greenery make a city store heat, especially at night.</explanation>
+  </question>
+  <question id="bagrut_geography_136" level="4">
+    <prompt lang="en">What is suburbanization?</prompt>
+    <answer correct="false">Families moving from the suburbs to downtown</answer>
+    <answer correct="false">Setting up farms inside the city</answer>
+    <answer correct="true">People moving from the center to the edges</answer>
+    <answer correct="false">Knocking down old houses in a district</answer>
+    <explanation lang="en">Cars and good transport let people live in quieter, roomier suburbs and still work in the city center.</explanation>
+  </question>
+  <question id="bagrut_geography_137" level="4">
+    <prompt lang="en">Why do many corporations move production to developing countries?</prompt>
+    <answer correct="false">To pay higher taxes</answer>
+    <answer correct="false">Because there are fewer buyers there</answer>
+    <answer correct="false">To move production away from raw materials</answer>
+    <answer correct="true">Because labor costs are lower</answer>
+    <explanation lang="en">Moving production abroad (outsourcing and offshoring) cuts labor costs and is a central part of globalization.</explanation>
+  </question>
+  <question id="bagrut_geography_138" level="4">
+    <prompt lang="en">Which activity belongs to the quaternary sector?</prompt>
+    <answer correct="false">Coal mining</answer>
+    <answer correct="true">Tech research and development</answer>
+    <answer correct="false">Making textiles in big factories</answer>
+    <answer correct="false">Deep-sea fishing</answer>
+    <explanation lang="en">The quaternary sector is based on knowledge and information, such as research, software and consulting, and is strong in Israel.</explanation>
+  </question>
+  <question id="bagrut_geography_139" level="4">
+    <prompt lang="en">What is the largest desert in the world, counting cold deserts too?</prompt>
+    <answer correct="true">Antarctica</answer>
+    <answer correct="false">The Sahara</answer>
+    <answer correct="false">The Gobi</answer>
+    <answer correct="false">The Arabian Desert</answer>
+    <explanation lang="en">Antarctica gets very little precipitation each year, which makes it a desert, the largest in the world.</explanation>
+  </question>
+  <question id="bagrut_geography_140" level="4">
+    <prompt lang="en">What is the driest non-polar desert in the world?</prompt>
+    <answer correct="false">The Sahara</answer>
+    <answer correct="false">The Negev</answer>
+    <answer correct="true">The Atacama</answer>
+    <answer correct="false">The Kalahari</answer>
+    <explanation lang="en">In Chile's Atacama, some weather stations have recorded almost no rain for years.</explanation>
+  </question>
+  <question id="bagrut_geography_141" level="4">
+    <prompt lang="en">What is rain called when moist wind is forced up a mountain?</prompt>
+    <answer correct="false">Convectional rain</answer>
+    <answer correct="false">Frontal rain</answer>
+    <answer correct="false">Artificial rain</answer>
+    <answer correct="true">Relief (orographic) rain</answer>
+    <explanation lang="en">Air cools as it rises, vapor condenses, and the windward slope gets heavy rain, as in the western Galilee and Carmel.</explanation>
+  </question>
+  <question id="bagrut_geography_142" level="4">
+    <prompt lang="en">Which type of rain is common in the afternoon in tropical regions?</prompt>
+    <answer correct="false">Relief rain</answer>
+    <answer correct="true">Convectional rain</answer>
+    <answer correct="false">Frontal rain</answer>
+    <answer correct="false">Freezing rain</answer>
+    <explanation lang="en">The Sun heats the ground in the morning, warm moist air rises fast, and by afternoon storm clouds and showers form.</explanation>
+  </question>
+  <question id="bagrut_geography_143" level="4">
+    <prompt lang="en">What happens north of the Arctic Circle on the June solstice?</prompt>
+    <answer correct="true">The Sun does not set all day</answer>
+    <answer correct="false">The Sun does not rise at all</answer>
+    <answer correct="false">Day and night are equal</answer>
+    <answer correct="false">The Sun is overhead at noon</answer>
+    <explanation lang="en">North of the Arctic Circle (about 66.6° N) there is a midnight sun in summer and days without sunrise in winter.</explanation>
+  </question>
+  <question id="bagrut_geography_144" level="4">
+    <prompt lang="en">When it is 12:00 noon (solar time) at Greenwich, what time is it at 30° E?</prompt>
+    <answer correct="false">10:00</answer>
+    <answer correct="false">12:30</answer>
+    <answer correct="true">14:00</answer>
+    <answer correct="false">18:00</answer>
+    <explanation lang="en">Each 15° east adds an hour, since the Sun gets there earlier; 30° is two hours, so 14:00.</explanation>
+  </question>
+  <question id="bagrut_geography_145" level="4">
+    <prompt lang="en">Roughly how many kilometers are in one degree of latitude?</prompt>
+    <answer correct="false">11 km</answer>
+    <answer correct="false">50 km</answer>
+    <answer correct="false">1,000 km</answer>
+    <answer correct="true">111 km</answer>
+    <explanation lang="en">Earth's circumference is about 40,000 km; divided by 360 degrees, that is about 111 km per degree.</explanation>
+  </question>
+  <question id="bagrut_geography_146" level="4">
+    <prompt lang="en">What does a large-scale map, such as 1:10,000, show?</prompt>
+    <answer correct="false">A very large area in little detail</answer>
+    <answer correct="true">A fairly small area in great detail</answer>
+    <answer correct="false">The whole Earth on one sheet</answer>
+    <answer correct="false">Only contour lines, no other symbols</answer>
+    <explanation lang="en">The smaller the denominator, the larger the scale: each cm stands for a short distance, so more detail shows.</explanation>
+  </question>
+  <question id="bagrut_geography_147" level="4">
+    <prompt lang="en">What does the Mercator projection distort most noticeably?</prompt>
+    <answer correct="true">The size of areas near the poles</answer>
+    <answer correct="false">The shape and length of the Equator</answer>
+    <answer correct="false">Compass directions</answer>
+    <answer correct="false">Mountain heights</answer>
+    <explanation lang="en">On a Mercator map Greenland looks almost as big as Africa, though Africa is about 14 times larger.</explanation>
+  </question>
+  <question id="bagrut_geography_148" level="4">
+    <prompt lang="en">What is a geographic information system (GIS)?</prompt>
+    <answer correct="false">A camera mounted on a satellite</answer>
+    <answer correct="true">A system to store and analyze map data</answer>
+    <answer correct="false">A handheld device that measures height</answer>
+    <answer correct="false">Software made only for car navigation</answer>
+    <explanation lang="en">A GIS stacks layers of data, such as roads, population and soils, and analyzes how they relate.</explanation>
+  </question>
+  <question id="bagrut_geography_149" level="4">
+    <prompt lang="en">Which way does the Coriolis effect deflect winds in the Northern Hemisphere?</prompt>
+    <answer correct="false">To the left</answer>
+    <answer correct="false">Upward</answer>
+    <answer correct="true">To the right</answer>
+    <answer correct="false">It does not deflect them</answer>
+    <explanation lang="en">Earth's rotation deflects moving air right in the Northern Hemisphere and left in the Southern, which makes storms spin.</explanation>
+  </question>
+  <question id="bagrut_geography_150" level="4">
+    <prompt lang="en">Roughly how many degrees Celsius does the temperature drop per 1,000 m climbed?</prompt>
+    <answer correct="false">About 1°</answer>
+    <answer correct="false">About 15°</answer>
+    <answer correct="false">About 30°</answer>
+    <answer correct="true">About 6.5°</answer>
+    <explanation lang="en">On average air cools about 6.5° per kilometer, which is why Jerusalem is cooler than Tel Aviv and snow falls on Hermon.</explanation>
+  </question>
+  <question id="bagrut_geography_151" level="4">
+    <prompt lang="en">Which process creates stalactite caves in limestone, such as the Soreq Cave?</prompt>
+    <answer correct="true">Slightly acidic water dissolving limestone</answer>
+    <answer correct="false">Water freezing and thawing in narrow cracks</answer>
+    <answer correct="false">Volcanic activity underground</answer>
+    <answer correct="false">Wind wearing the rock away</answer>
+    <explanation lang="en">Rain that absorbed carbon dioxide dissolves limestone, creating karst features: caves, stalactites and stalagmites.</explanation>
+  </question>
+  <question id="bagrut_geography_152" level="4">
+    <prompt lang="en">How does an oxbow lake form?</prompt>
+    <answer correct="false">A volcano collapses and its crater fills up</answer>
+    <answer correct="true">A winding river cuts off one of its loops</answer>
+    <answer correct="false">A big block of ice melts in a valley</answer>
+    <answer correct="false">Beavers build a dam across a stream</answer>
+    <explanation lang="en">At a bend the river erodes the outer bank and deposits on the inner one, until the neck breaks and the loop is cut off.</explanation>
+  </question>
+  <question id="bagrut_geography_153" level="4">
+    <prompt lang="en">What is a fjord, like those in Norway?</prompt>
+    <answer correct="false">A wide river delta</answer>
+    <answer correct="false">A shallow sandy bay</answer>
+    <answer correct="true">A deep glacial valley flooded by the sea</answer>
+    <answer correct="false">A coral reef</answer>
+    <explanation lang="en">Glaciers carved deep valleys; when the ice retreated and sea level rose, the sea flooded in.</explanation>
+  </question>
+  <question id="bagrut_geography_154" level="4">
+    <prompt lang="en">What kind of plate boundary is the Mid-Atlantic Ridge?</prompt>
+    <answer correct="false">A convergent boundary</answer>
+    <answer correct="false">A transform boundary</answer>
+    <answer correct="false">A subduction zone</answer>
+    <answer correct="true">A divergent boundary</answer>
+    <explanation lang="en">At the Mid-Atlantic Ridge plates move apart, magma rises and new seafloor forms, so the ocean slowly widens.</explanation>
+  </question>
+  <question id="bagrut_geography_155" level="4">
+    <prompt lang="en">What is a monsoon?</prompt>
+    <answer correct="true">Seasonal wind with summer rain for South Asia</answer>
+    <answer correct="false">One single tropical storm at sea</answer>
+    <answer correct="false">A cold wind that blows down from the pole</answer>
+    <answer correct="false">Thick fog that forms along a coast</answer>
+    <explanation lang="en">In summer the land heats up and wind blows in from the moist sea; in winter it reverses and the air is dry.</explanation>
+  </question>
+  <question id="bagrut_geography_156" level="4">
+    <prompt lang="en">What happens in a subduction zone?</prompt>
+    <answer correct="false">Two plates move apart</answer>
+    <answer correct="true">An ocean plate sinks beneath another plate</answer>
+    <answer correct="false">Plates slide past each other</answer>
+    <answer correct="false">One plate stops moving entirely and for good</answer>
+    <explanation lang="en">The heavier ocean plate sinks and partly melts, forming deep trenches and volcanoes, as along the Andes.</explanation>
+  </question>
+  <question id="bagrut_geography_157" level="4">
+    <prompt lang="en">How were the Hawaiian Islands formed?</prompt>
+    <answer correct="false">Two plates colliding</answer>
+    <answer correct="false">River sediment piling up</answer>
+    <answer correct="true">Over a hotspot inside a plate</answer>
+    <answer correct="false">Coral reefs alone</answer>
+    <explanation lang="en">The Pacific plate moves over a fixed mantle hotspot, building a chain of volcanic islands that get older farther away.</explanation>
+  </question>
+  <question id="bagrut_geography_158" level="4">
+    <prompt lang="en">What helps give western Europe relatively mild winters?</prompt>
+    <answer correct="false">The Alps</answer>
+    <answer correct="false">The Mediterranean</answer>
+    <answer correct="false">Winds from Siberia</answer>
+    <answer correct="true">The Gulf Stream</answer>
+    <explanation lang="en">The Gulf Stream and its extension, the North Atlantic Current, carry warm tropical water toward Europe's coasts.</explanation>
+  </question>
+  <question id="bagrut_geography_159" level="4">
+    <prompt lang="en">What is the main goal of the Paris Agreement (2015)?</prompt>
+    <answer correct="false">Ban all coal use by 2020</answer>
+    <answer correct="false">Double oil production</answer>
+    <answer correct="true">Keep warming well below 2 °C</answer>
+    <answer correct="false">Abolish all trade tariffs</answer>
+    <explanation lang="en">Countries aimed to hold warming well below 2 °C above pre-industrial levels, and to try for 1.5 °C.</explanation>
+  </question>
+  <question id="bagrut_geography_160" level="4">
+    <prompt lang="en">What is "brain drain"?</prompt>
+    <answer correct="true">Skilled, educated people moving abroad</answer>
+    <answer correct="false">Falling standards in schools</answer>
+    <answer correct="false">Families moving from city to village</answer>
+    <answer correct="false">An epidemic that mostly hits the young</answer>
+    <explanation lang="en">When doctors, engineers and scientists emigrate, the home country loses its investment in their education and their contribution.</explanation>
+  </question>
+  <question id="bagrut_geography_161" level="5">
+    <prompt lang="en">About how far have the two sides of the Dead Sea Transform shifted so far?</prompt>
+    <answer correct="false">About 5 km</answer>
+    <answer correct="true">About 105 km</answer>
+    <answer correct="false">About 1,000 km</answer>
+    <answer correct="false">About 3,000 km</answer>
+    <explanation lang="en">Matching rocks and formations on both sides of the rift lie about 105 km apart, evidence of long-term sideways motion.</explanation>
+  </question>
+  <question id="bagrut_geography_162" level="5">
+    <prompt lang="en">How did the Dead Sea basin form along the transform?</prompt>
+    <answer correct="false">As the collapsed crater of an ancient volcano</answer>
+    <answer correct="false">From a meteorite impact</answer>
+    <answer correct="true">As a pull-apart basin between offset faults</answer>
+    <answer correct="false">By glacier erosion</answer>
+    <explanation lang="en">Where fault segments are offset, the sideways motion stretches the crust, which sinks into a deep basin.</explanation>
+  </question>
+  <question id="bagrut_geography_163" level="5">
+    <prompt lang="en">At about what average rate has the Dead Sea level been falling in recent decades?</prompt>
+    <answer correct="false">About 1 cm a year</answer>
+    <answer correct="false">About 10 cm a year</answer>
+    <answer correct="false">About 10 m a year</answer>
+    <answer correct="true">About a meter a year</answer>
+    <explanation lang="en">The level falls about a meter a year, so the shore recedes, sinkholes form and the northern basin shrinks.</explanation>
+  </question>
+  <question id="bagrut_geography_164" level="5">
+    <prompt lang="en">Which reddish soil develops on hard limestone and dolomite in Mediterranean hills?</prompt>
+    <answer correct="true">Terra rossa</answer>
+    <answer correct="false">Loess</answer>
+    <answer correct="false">Rendzina</answer>
+    <answer correct="false">Hamra</answer>
+    <explanation lang="en">Terra rossa is the leftover of weathered hard limestone, red from iron oxides; on soft chalk, pale rendzina forms instead.</explanation>
+  </question>
+  <question id="bagrut_geography_165" level="5">
+    <prompt lang="en">What is a moraine?</prompt>
+    <answer correct="false">A small lake formed in a winding river bend</answer>
+    <answer correct="true">A ridge of rock debris left by a glacier</answer>
+    <answer correct="false">A hollow from dissolved salt</answer>
+    <answer correct="false">A dune of beach sand</answer>
+    <explanation lang="en">A glacier carries rocks and gravel and dumps them along its sides and front, leaving ridges of unsorted debris.</explanation>
+  </question>
+  <question id="bagrut_geography_166" level="5">
+    <prompt lang="en">What is an alluvial fan?</prompt>
+    <answer correct="false">A delta that forms in the open sea</answer>
+    <answer correct="false">A hill built up from layers of cooled lava</answer>
+    <answer correct="true">A sediment fan where a stream exits hills</answer>
+    <answer correct="false">A coral reef along a warm coast</answer>
+    <explanation lang="en">When a stream leaves a narrow channel onto a plain, it slows and drops gravel and sand in a fan, as along the Arava.</explanation>
+  </question>
+  <question id="bagrut_geography_167" level="5">
+    <prompt lang="en">What characterizes a shield volcano, as in Hawaii?</prompt>
+    <answer correct="false">Explosive ash eruptions</answer>
+    <answer correct="false">Very steep slopes</answer>
+    <answer correct="false">One narrow vent and no lava flows at all</answer>
+    <answer correct="true">Gentle slopes of runny basalt lava</answer>
+    <explanation lang="en">Runny basalt lava flows far and builds a broad, gentle cone; stratovolcanoes such as Fuji are steeper and more explosive.</explanation>
+  </question>
+  <question id="bagrut_geography_168" level="5">
+    <prompt lang="en">Roughly how many times more energy does a quake release per one-unit rise in magnitude?</prompt>
+    <answer correct="true">About 32 times</answer>
+    <answer correct="false">2 times</answer>
+    <answer correct="false">10 times</answer>
+    <answer correct="false">100 times</answer>
+    <explanation lang="en">Each magnitude step means 10 times the wave amplitude and about 32 times the energy released.</explanation>
+  </question>
+  <question id="bagrut_geography_169" level="5">
+    <prompt lang="en">What does the Mercalli scale measure?</prompt>
+    <answer correct="false">The amount of energy released at the focus</answer>
+    <answer correct="true">The shaking and damage felt at a place</answer>
+    <answer correct="false">The depth of the focus</answer>
+    <answer correct="false">The speed of plate motion</answer>
+    <explanation lang="en">The Mercalli scale rates what was felt and seen at each place, so one quake has different intensities in different places.</explanation>
+  </question>
+  <question id="bagrut_geography_170" level="5">
+    <prompt lang="en">Where does the point of the V that contour lines form across a stream valley aim?</prompt>
+    <answer correct="false">Downstream</answer>
+    <answer correct="false">Always toward the sea</answer>
+    <answer correct="true">Upstream</answer>
+    <answer correct="false">Always toward north</answer>
+    <explanation lang="en">Contours bend into the valley, forming a V whose point aims upstream, toward higher ground.</explanation>
+  </question>
+  <question id="bagrut_geography_171" level="5">
+    <prompt lang="en">With a 20 m contour interval, how many lines lie strictly between 100 m and 200 m?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">10</answer>
+    <answer correct="true">4</answer>
+    <explanation lang="en">The lines are at 120, 140, 160 and 180 meters, so four lines lie between the two given ones.</explanation>
+  </question>
+  <question id="bagrut_geography_172" level="5">
+    <prompt lang="en">By how many minutes does solar time advance per degree of longitude east?</prompt>
+    <answer correct="true">4 minutes</answer>
+    <answer correct="false">1 minute</answer>
+    <answer correct="false">15 minutes</answer>
+    <answer correct="false">60 minutes</answer>
+    <explanation lang="en">60 minutes over 15 degrees is 4 minutes per degree; Jerusalem's solar time runs about 2 minutes ahead of Tel Aviv's.</explanation>
+  </question>
+  <question id="bagrut_geography_173" level="5">
+    <prompt lang="en">What is true of every projection of Earth onto a flat map?</prompt>
+    <answer correct="false">Keeps area, shape, distance and direction</answer>
+    <answer correct="true">Distorts area, shape, distance or direction</answer>
+    <answer correct="false">Is accurate only around the poles</answer>
+    <answer correct="false">Is good only for sea navigation</answer>
+    <explanation lang="en">A sphere cannot be flattened without distortion, so every projection chooses what to keep and what to distort.</explanation>
+  </question>
+  <question id="bagrut_geography_174" level="5">
+    <prompt lang="en">Why was the Mercator projection used for sea navigation for generations?</prompt>
+    <answer correct="false">It keeps areas at true size</answer>
+    <answer correct="false">It shows the whole Earth round, like a globe</answer>
+    <answer correct="true">Steady compass courses are straight lines</answer>
+    <answer correct="false">It is very accurate at the poles</answer>
+    <explanation lang="en">Mercator preserves angles, so a navigator can draw a straight line between two ports and sail one steady course.</explanation>
+  </question>
+  <question id="bagrut_geography_175" level="5">
+    <prompt lang="en">What does a population's dependency ratio measure?</prompt>
+    <answer correct="false">Immigrants relative to veterans</answer>
+    <answer correct="false">Cities relative to villages</answer>
+    <answer correct="false">The state's income relative to its spending</answer>
+    <answer correct="true">Children and elderly per working-age person</answer>
+    <explanation lang="en">A high dependency ratio means each worker supports more dependents, as in countries with high births or aging populations.</explanation>
+  </question>
+  <question id="bagrut_geography_176" level="5">
+    <prompt lang="en">What did Thomas Malthus (1798) argue about population and food?</prompt>
+    <answer correct="true">Population grows faster than food</answer>
+    <answer correct="false">Food will always outgrow population</answer>
+    <answer correct="false">Population will soon stop growing by itself</answer>
+    <answer correct="false">Technology will solve any food shortage</answer>
+    <explanation lang="en">Malthus argued population grows geometrically and food arithmetically, so famine and disease would check it.</explanation>
+  </question>
+  <question id="bagrut_geography_177" level="5">
+    <prompt lang="en">What did Ester Boserup argue, in contrast to Malthus?</prompt>
+    <answer correct="false">Famine is unavoidable everywhere in the end</answer>
+    <answer correct="true">Population pressure drives farm innovation</answer>
+    <answer correct="false">Births must be limited by law</answer>
+    <answer correct="false">Cities always lower birth rates</answer>
+    <explanation lang="en">Boserup held that as population grows, people find ways to farm more intensively and raise yields.</explanation>
+  </question>
+  <question id="bagrut_geography_178" level="5">
+    <prompt lang="en">How did the Brundtland Report (1987) define "sustainable development"?</prompt>
+    <answer correct="false">Raising output at any cost</answer>
+    <answer correct="false">Halting all economic growth</answer>
+    <answer correct="true">Meeting today's needs, sparing the future</answer>
+    <answer correct="false">Relying only on heavy industry and mining</answer>
+    <explanation lang="en">It defined it as meeting present needs without compromising future generations' ability to meet their own.</explanation>
+  </question>
+  <question id="bagrut_geography_179" level="5">
+    <prompt lang="en">What is counter-urbanization?</prompt>
+    <answer correct="false">Moving from village to big city</answer>
+    <answer correct="false">High-rise building downtown</answer>
+    <answer correct="false">The state founding new towns in the periphery</answer>
+    <answer correct="true">Moving from big cities to rural places</answer>
+    <explanation lang="en">Counter-urbanization happens mainly in developed countries, as transport and remote work let people live far from cities.</explanation>
+  </question>
+  <question id="bagrut_geography_180" level="5">
+    <prompt lang="en">What is a "primate city"?</prompt>
+    <answer correct="true">A city many times bigger than the next one</answer>
+    <answer correct="false">The oldest city in the country</answer>
+    <answer correct="false">A city holding every single government office</answer>
+    <answer correct="false">The capital of an administrative district</answer>
+    <explanation lang="en">A primate city, like Paris or Bangkok, holds a large share of its country's population, economy and power.</explanation>
+  </question>
+  <question id="bagrut_geography_181" level="5">
+    <prompt lang="en">What does the Gini index measure?</prompt>
+    <answer correct="false">Population growth rate</answer>
+    <answer correct="true">Inequality in income distribution</answer>
+    <answer correct="false">Air pollution level</answer>
+    <answer correct="false">Life expectancy</answer>
+    <explanation lang="en">The Gini index runs from 0, perfect equality, to 1, one person holding all income; the higher it is, the bigger the gaps.</explanation>
+  </question>
+  <question id="bagrut_geography_182" level="5">
+    <prompt lang="en">Which shipping innovation has greatly cut the cost of world trade since the 1960s?</prompt>
+    <answer correct="false">Sailing ships</answer>
+    <answer correct="false">Steam trains</answer>
+    <answer correct="true">Standard shipping containers</answer>
+    <answer correct="false">Oil pipelines</answer>
+    <explanation lang="en">Standard-size containers move straight from ship to truck to train, cutting loading time and shipping costs.</explanation>
+  </question>
+  <question id="bagrut_geography_183" level="5">
+    <prompt lang="en">In Immanuel Wallerstein's world-systems theory, which zones make up the world?</prompt>
+    <answer correct="false">North and South only</answer>
+    <answer correct="false">Continents, oceans and great deserts</answer>
+    <answer correct="false">Cities and villages</answer>
+    <answer correct="true">Core, semi-periphery and periphery</answer>
+    <explanation lang="en">In Wallerstein's view, rich core states gain from unequal trade with the periphery, which supplies raw materials and cheap labor.</explanation>
+  </question>
+  <question id="bagrut_geography_184" level="5">
+    <prompt lang="en">What did Walt Rostow describe in his stages of economic growth?</prompt>
+    <answer correct="true">Traditional, take-off, mass consumption</answer>
+    <answer correct="false">A fixed cycle of recession and then growth</answer>
+    <answer correct="false">A shift from services back to farming</answer>
+    <answer correct="false">Regular swings in oil prices</answer>
+    <explanation lang="en">Rostow described five stages every country passes on the way to development; critics say it ignores dependency and differences.</explanation>
+  </question>
+  <question id="bagrut_geography_185" level="5">
+    <prompt lang="en">What happens during El Niño?</prompt>
+    <answer correct="false">Unusual cooling of the whole Indian Ocean</answer>
+    <answer correct="true">Warming of the eastern tropical Pacific</answer>
+    <answer correct="false">Rapid melting of Greenland's glaciers</answer>
+    <answer correct="false">An undersea volcanic eruption</answer>
+    <explanation lang="en">In El Niño the eastern Pacific warms and rain patterns shift: floods in Peru, drought in Australia and Indonesia.</explanation>
+  </question>
+  <question id="bagrut_geography_186" level="5">
+    <prompt lang="en">Why are many hot deserts found near latitudes 30° north and south?</prompt>
+    <answer correct="false">The ground there is naturally sandy and dry</answer>
+    <answer correct="false">There is no wind at all there</answer>
+    <answer correct="true">Dry air sinks there, creating high pressure</answer>
+    <answer correct="false">The Sun is especially weak there</answer>
+    <explanation lang="en">Air rising at the Equator loses its moisture as rain, moves poleward and sinks near 30°, warming and preventing clouds.</explanation>
+  </question>
+  <question id="bagrut_geography_187" level="5">
+    <prompt lang="en">What is the Köppen climate classification mainly based on?</prompt>
+    <answer correct="false">Mountain heights</answer>
+    <answer correct="false">Rock types</answer>
+    <answer correct="false">The population density of each world region</answer>
+    <answer correct="true">Temperature, precipitation and vegetation</answer>
+    <explanation lang="en">Köppen divided the world into climate zones by average temperature and precipitation, matched to natural vegetation belts.</explanation>
+  </question>
+  <question id="bagrut_geography_188" level="5">
+    <prompt lang="en">What especially helps make the Namib Desert on Africa's southwest coast so dry?</prompt>
+    <answer correct="true">A cold ocean current (Benguela)</answer>
+    <answer correct="false">A high mountain range to the east</answer>
+    <answer correct="false">Dense forests</answer>
+    <answer correct="false">A warm current along the coast</answer>
+    <explanation lang="en">A cold current chills and stabilizes the air above it, giving fog but almost no rain; the Atacama works the same way.</explanation>
+  </question>
+  <question id="bagrut_geography_189" level="5">
+    <prompt lang="en">What do isohyets on a map join?</prompt>
+    <answer correct="false">Points at the same height</answer>
+    <answer correct="true">Points with the same rainfall</answer>
+    <answer correct="false">Points with the same air pressure</answer>
+    <answer correct="false">Points with the same temperature</answer>
+    <explanation lang="en">On Israel's rainfall maps, isohyets show rain decreasing from north to south and from west to east.</explanation>
+  </question>
+  <question id="bagrut_geography_190" level="5">
+    <prompt lang="en">What is the "dew point"?</prompt>
+    <answer correct="false">The highest temperature of the day</answer>
+    <answer correct="false">The point where the wind changes direction</answer>
+    <answer correct="true">The temperature at which vapor condenses</answer>
+    <answer correct="false">The hour when the most dew falls</answer>
+    <explanation lang="en">When air cools to its dew point it is saturated, and vapor condenses into dew, fog or clouds.</explanation>
+  </question>
+  <question id="bagrut_geography_191" level="5">
+    <prompt lang="en">Which strait links the Red Sea and the Gulf of Aden?</prompt>
+    <answer correct="false">The Strait of Hormuz</answer>
+    <answer correct="false">The Strait of Gibraltar</answer>
+    <answer correct="false">The Bosporus</answer>
+    <answer correct="true">Bab el-Mandeb</answer>
+    <explanation lang="en">Bab el-Mandeb, between Yemen and Djibouti and Eritrea, is a vital route for ships between the Suez Canal and the Indian Ocean.</explanation>
+  </question>
+  <question id="bagrut_geography_192" level="5">
+    <prompt lang="en">Which river flows through or along more countries than any other?</prompt>
+    <answer correct="true">The Danube</answer>
+    <answer correct="false">The Nile</answer>
+    <answer correct="false">The Rhine</answer>
+    <answer correct="false">The Amazon</answer>
+    <explanation lang="en">The Danube passes 10 countries, from Germany to Romania and Ukraine, and four capitals: Vienna, Bratislava, Budapest and Belgrade.</explanation>
+  </question>
+  <question id="bagrut_geography_193" level="5">
+    <prompt lang="en">From which lake does the White Nile flow?</prompt>
+    <answer correct="false">Lake Tanganyika</answer>
+    <answer correct="true">Lake Victoria</answer>
+    <answer correct="false">Lake Chad</answer>
+    <answer correct="false">Lake Malawi</answer>
+    <explanation lang="en">The White Nile leaves Lake Victoria, Africa's largest lake, and joins the Blue Nile from Ethiopia at Khartoum.</explanation>
+  </question>
+  <question id="bagrut_geography_194" level="5">
+    <prompt lang="en">Which lake was created by building Egypt's Aswan High Dam?</prompt>
+    <answer correct="false">Lake Victoria</answer>
+    <answer correct="false">Lake Tana</answer>
+    <answer correct="true">Lake Nasser</answer>
+    <answer correct="false">Lake Qarun</answer>
+    <explanation lang="en">The dam, completed in 1970, stops floods and makes power, but traps the fertile silt that used to reach the delta.</explanation>
+  </question>
+  <question id="bagrut_geography_195" level="5">
+    <prompt lang="en">Roughly what share of all water on Earth is fresh water?</prompt>
+    <answer correct="false">About half</answer>
+    <answer correct="false">About a quarter</answer>
+    <answer correct="false">About a tenth</answer>
+    <answer correct="true">About 2.5%</answer>
+    <explanation lang="en">About 97% of Earth's water is salty ocean water, and only about 2.5% is fresh.</explanation>
+  </question>
+  <question id="bagrut_geography_196" level="5">
+    <prompt lang="en">Where is most of Earth's fresh water found?</prompt>
+    <answer correct="true">In ice caps and glaciers</answer>
+    <answer correct="false">In lakes and rivers</answer>
+    <answer correct="false">In the atmosphere</answer>
+    <answer correct="false">In living things</answer>
+    <explanation lang="en">About two-thirds of fresh water is frozen in ice, and most of the rest is groundwater; lakes and rivers hold only a little.</explanation>
+  </question>
+  <question id="bagrut_geography_197" level="5">
+    <prompt lang="en">What is an estuary?</prompt>
+    <answer correct="false">A high waterfall at a river's head</answer>
+    <answer correct="true">A river mouth where fresh and sea water mix</answer>
+    <answer correct="false">A salt lake in the middle of a desert</answer>
+    <answer correct="false">A freshwater spring rising from the seabed</answer>
+    <explanation lang="en">In an estuary, such as the Thames mouth, tides push seawater up the river, making the water brackish.</explanation>
+  </question>
+  <question id="bagrut_geography_198" level="5">
+    <prompt lang="en">Why does Iceland have so much volcanic activity?</prompt>
+    <answer correct="false">It sits on a subduction zone</answer>
+    <answer correct="false">Its cold climate keeps cracking the crust</answer>
+    <answer correct="true">It's on the Mid-Atlantic Ridge and a hotspot</answer>
+    <answer correct="false">Heavy glaciers press on its crust</answer>
+    <explanation lang="en">In Iceland the North American and Eurasian plates pull apart and a hotspot adds magma, giving volcanoes and geysers.</explanation>
+  </question>
+  <question id="bagrut_geography_199" level="5">
+    <prompt lang="en">In Israel, what divides streams flowing to the Mediterranean from those flowing to the Rift?</prompt>
+    <answer correct="false">The Jordan River</answer>
+    <answer correct="false">The Cross-Israel Highway</answer>
+    <answer correct="false">The whole length of the Mediterranean coast</answer>
+    <answer correct="true">The watershed along the mountain ridge</answer>
+    <explanation lang="en">The watershed runs along the hill ridge, through Jerusalem: rain west of it flows to the Mediterranean, east of it to the Dead Sea.</explanation>
+  </question>
+  <question id="bagrut_geography_200" level="5">
+    <prompt lang="en">What is the main source of the sand on Israel's Mediterranean beaches?</prompt>
+    <answer correct="true">Nile sediment carried north by currents</answer>
+    <answer correct="false">Weathered limestone from the Judean hills</answer>
+    <answer correct="false">Arabian desert sand blown in by wind</answer>
+    <answer correct="false">Coral fragments from the Red Sea</answer>
+    <explanation lang="en">A longshore current carries quartz sand from the Nile Delta along Sinai and Israel, so southern beaches are sandier than northern ones.</explanation>
+  </question>
+</question-bank>

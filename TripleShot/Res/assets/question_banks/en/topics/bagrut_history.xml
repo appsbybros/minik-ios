@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="GENERAL_KNOWLEDGE" language="en">
+  <question id="bagrut_history_001" level="1">
+    <prompt lang="en">Which holiday marks the Hasmonean victory and the rededication of the Temple?</prompt>
+    <answer correct="false">Sukkot</answer>
+    <answer correct="false">Purim</answer>
+    <answer correct="true">Hanukkah</answer>
+    <answer correct="false">Shavuot</answer>
+    <explanation lang="en">Hanukkah marks the cleansing and rededication of the Temple by Judah Maccabee and his men after they defeated the Seleucid army.</explanation>
+  </question>
+  <question id="bagrut_history_002" level="1">
+    <prompt lang="en">Which power destroyed the Second Temple in 70 CE?</prompt>
+    <answer correct="false">Egypt</answer>
+    <answer correct="false">Babylonia</answer>
+    <answer correct="false">Persia</answer>
+    <answer correct="true">Rome</answer>
+    <explanation lang="en">The Roman army under Titus took Jerusalem in 70 CE, during the Great Revolt, and burned the Temple.</explanation>
+  </question>
+  <question id="bagrut_history_003" level="1">
+    <prompt lang="en">Which family led the revolt against Seleucid rule in Judea?</prompt>
+    <answer correct="false">The House of Hillel</answer>
+    <answer correct="false">The Herodians</answer>
+    <answer correct="false">The House of David</answer>
+    <answer correct="true">The Hasmoneans</answer>
+    <explanation lang="en">Mattathias the priest and his sons, headed by Judah Maccabee, led the revolt that broke out in 167 BCE.</explanation>
+  </question>
+  <question id="bagrut_history_004" level="1">
+    <prompt lang="en">At which fortress near the Dead Sea did the last rebels of the Great Revolt hold out?</prompt>
+    <answer correct="true">Masada</answer>
+    <answer correct="false">Gamla</answer>
+    <answer correct="false">Jotapata</answer>
+    <answer correct="false">Herodium</answer>
+    <explanation lang="en">Masada fell to the Romans in 73 or 74 CE. According to Josephus, most defenders chose death over capture.</explanation>
+  </question>
+  <question id="bagrut_history_005" level="2">
+    <prompt lang="en">Which Persian king let the exiles in Babylon return to Judea and rebuild the Temple?</prompt>
+    <answer correct="false">Nebuchadnezzar</answer>
+    <answer correct="false">Darius</answer>
+    <answer correct="false">Xerxes</answer>
+    <answer correct="true">Cyrus</answer>
+    <explanation lang="en">The Cyrus Declaration (538 BCE) let the Jews return and rebuild the Temple, starting the Return to Zion.</explanation>
+  </question>
+  <question id="bagrut_history_006" level="2">
+    <prompt lang="en">Who conquered the Land of Israel from the Persians in 332 BCE?</prompt>
+    <answer correct="true">Alexander the Great</answer>
+    <answer correct="false">Antiochus IV</answer>
+    <answer correct="false">Ptolemy I</answer>
+    <answer correct="false">Pompey</answer>
+    <explanation lang="en">Alexander's conquests ended Persian rule and opened the Hellenistic period in the Land of Israel and the East.</explanation>
+  </question>
+  <question id="bagrut_history_007" level="2">
+    <prompt lang="en">What is Hellenism?</prompt>
+    <answer correct="false">An ancient religion of Persia</answer>
+    <answer correct="false">A Jewish sect active in Second Temple Judea</answer>
+    <answer correct="false">The legal system of Rome</answer>
+    <answer correct="true">A blend of Greek and Eastern cultures</answer>
+    <explanation lang="en">Hellenism is the culture that grew from the meeting of Greek culture with Eastern cultures after Alexander's conquests.</explanation>
+  </question>
+  <question id="bagrut_history_008" level="2">
+    <prompt lang="en">Which Seleucid king banned Jewish religious practice in 167 BCE?</prompt>
+    <answer correct="false">Seleucus I</answer>
+    <answer correct="false">Antiochus III</answer>
+    <answer correct="true">Antiochus IV</answer>
+    <answer correct="false">Ptolemy II</answer>
+    <explanation lang="en">Antiochus IV Epiphanes banned the Sabbath, circumcision and Torah study and brought foreign worship into the Temple.</explanation>
+  </question>
+  <question id="bagrut_history_009" level="1">
+    <prompt lang="en">Who started the Hasmonean revolt in the village of Modiin?</prompt>
+    <answer correct="false">Simon the Hasmonean</answer>
+    <answer correct="false">Judah Maccabee</answer>
+    <answer correct="true">Mattathias the priest</answer>
+    <answer correct="false">John Hyrcanus</answer>
+    <explanation lang="en">In Modiin, Mattathias killed a Jew who came to sacrifice to idols and the Seleucid official, then fled to the hills with his sons.</explanation>
+  </question>
+  <question id="bagrut_history_010" level="5">
+    <prompt lang="en">Which high priest built a gymnasium in Jerusalem and sought to enroll its people as Antiochenes?</prompt>
+    <answer correct="false">Simon the Just</answer>
+    <answer correct="false">Onias III</answer>
+    <answer correct="false">Alcimus</answer>
+    <answer correct="true">Jason</answer>
+    <explanation lang="en">Jason bought the high priesthood from Antiochus IV around 175 BCE and pushed to turn Jerusalem into a Greek city (polis).</explanation>
+  </question>
+  <question id="bagrut_history_011" level="4">
+    <prompt lang="en">Which son of Mattathias won political independence for Judea in 142 BCE?</prompt>
+    <answer correct="true">Simon</answer>
+    <answer correct="false">Jonathan</answer>
+    <answer correct="false">Eleazar</answer>
+    <answer correct="false">Johanan</answer>
+    <explanation lang="en">Under Simon the tribute to the Seleucids was lifted, and a great assembly in Jerusalem confirmed him as leader and high priest.</explanation>
+  </question>
+  <question id="bagrut_history_012" level="5">
+    <prompt lang="en">Which Hasmonean ruler conquered Idumea and forced its people to convert?</prompt>
+    <answer correct="false">Simon</answer>
+    <answer correct="false">Alexander Jannaeus</answer>
+    <answer correct="true">John Hyrcanus</answer>
+    <answer correct="false">Judah Maccabee</answer>
+    <explanation lang="en">John Hyrcanus, Simon's son, expanded the state, conquered Idumea and made the Idumeans convert to Judaism.</explanation>
+  </question>
+  <question id="bagrut_history_013" level="4">
+    <prompt lang="en">Which Hasmonean queen ruled from 76 to 67 BCE and favored the Pharisees?</prompt>
+    <answer correct="false">Queen Helena</answer>
+    <answer correct="false">Mariamne</answer>
+    <answer correct="false">Berenice</answer>
+    <answer correct="true">Salome Alexandra</answer>
+    <explanation lang="en">Salome Alexandra, widow of Alexander Jannaeus, ruled after him in a peaceful reign and gave the Pharisees great influence.</explanation>
+  </question>
+  <question id="bagrut_history_014" level="4">
+    <prompt lang="en">The civil war between which two brothers led to Roman intervention in 63 BCE?</prompt>
+    <answer correct="false">Judah and Eleazar</answer>
+    <answer correct="true">Hyrcanus II and Aristobulus II</answer>
+    <answer correct="false">Herod and Phasael</answer>
+    <answer correct="false">Simon and Jonathan</answer>
+    <explanation lang="en">Salome Alexandra's two sons fought for the throne and turned to Rome. Pompey took Jerusalem, ending Hasmonean independence.</explanation>
+  </question>
+  <question id="bagrut_history_015" level="3">
+    <prompt lang="en">Which Roman general captured Jerusalem in 63 BCE?</prompt>
+    <answer correct="false">Vespasian</answer>
+    <answer correct="false">Titus</answer>
+    <answer correct="true">Pompey</answer>
+    <answer correct="false">Julius Caesar</answer>
+    <explanation lang="en">Pompey took Jerusalem in 63 BCE. Judea became dependent on Rome, and the Hasmoneans lost their independence.</explanation>
+  </question>
+  <question id="bagrut_history_016" level="1">
+    <prompt lang="en">Which Rome-appointed king rebuilt and greatly enlarged the Second Temple?</prompt>
+    <answer correct="false">Agrippa II</answer>
+    <answer correct="true">Herod</answer>
+    <answer correct="false">Archelaus</answer>
+    <answer correct="false">Antipater</answer>
+    <explanation lang="en">Herod, king under Rome from 37 to 4 BCE, rebuilt the Temple and enlarged the Temple Mount. The Western Wall is part of his work.</explanation>
+  </question>
+  <question id="bagrut_history_017" level="2">
+    <prompt lang="en">Which large port city did Herod build on the Mediterranean coast?</prompt>
+    <answer correct="false">Acre</answer>
+    <answer correct="false">Jaffa</answer>
+    <answer correct="true">Caesarea</answer>
+    <answer correct="false">Ashkelon</answer>
+    <explanation lang="en">Herod built Caesarea and its harbor in honor of Emperor Augustus. It later became the seat of the Roman governors.</explanation>
+  </question>
+  <question id="bagrut_history_018" level="3">
+    <prompt lang="en">Which group rejected the Oral Law and was tied to the priestly elite?</prompt>
+    <answer correct="true">The Sadducees</answer>
+    <answer correct="false">The Pharisees</answer>
+    <answer correct="false">The Essenes</answer>
+    <answer correct="false">The Zealots</answer>
+    <explanation lang="en">The Sadducees, mostly priests and wealthy families, accepted only the Written Torah. The Pharisees also accepted the Oral Law.</explanation>
+  </question>
+  <question id="bagrut_history_019" level="3">
+    <prompt lang="en">Which sect is most often linked to the Qumran community and the Dead Sea Scrolls?</prompt>
+    <answer correct="false">The Pharisees</answer>
+    <answer correct="false">The Sadducees</answer>
+    <answer correct="true">The Essenes</answer>
+    <answer correct="false">The Samaritans</answer>
+    <explanation lang="en">Most scholars link the Qumran sect to the Essenes, a group that shared property, kept strict purity and withdrew from the Temple.</explanation>
+  </question>
+  <question id="bagrut_history_020" level="4">
+    <prompt lang="en">Where did the Sicarii get their name?</prompt>
+    <answer correct="false">The name of their first leader</answer>
+    <answer correct="false">The Galilean village where the group began</answer>
+    <answer correct="true">A short dagger hidden in their clothes</answer>
+    <answer correct="false">A Greek word meaning priest</answer>
+    <explanation lang="en">A sica is a short dagger in Latin. The Sicarii used it to kill opponents in crowds, and in the Great Revolt they held Masada.</explanation>
+  </question>
+  <question id="bagrut_history_021" level="2">
+    <prompt lang="en">In what year did the Great Revolt against Rome break out?</prompt>
+    <answer correct="false">37 BCE</answer>
+    <answer correct="false">70 CE</answer>
+    <answer correct="false">132 CE</answer>
+    <answer correct="true">66 CE</answer>
+    <explanation lang="en">The Great Revolt broke out in 66 CE and lasted until Masada fell in 73 or 74. Jerusalem and the Temple were destroyed in 70.</explanation>
+  </question>
+  <question id="bagrut_history_022" level="4">
+    <prompt lang="en">Which Roman general, later emperor, crushed the revolt in the Galilee in 67 CE?</prompt>
+    <answer correct="false">Hadrian</answer>
+    <answer correct="false">Titus</answer>
+    <answer correct="true">Vespasian</answer>
+    <answer correct="false">Pompey</answer>
+    <explanation lang="en">Vespasian conquered the Galilee in 67. When he became emperor in 69, he left the siege of Jerusalem to his son Titus.</explanation>
+  </question>
+  <question id="bagrut_history_023" level="3">
+    <prompt lang="en">Who commanded the defense of Jotapata and later wrote the history of the Great Revolt?</prompt>
+    <answer correct="true">Josephus</answer>
+    <answer correct="false">John of Gischala</answer>
+    <answer correct="false">Simon bar Giora</answer>
+    <answer correct="false">Elazar ben Yair</answer>
+    <explanation lang="en">Josephus surrendered to the Romans after Jotapata fell, and in Rome he wrote The Jewish War.</explanation>
+  </question>
+  <question id="bagrut_history_024" level="2">
+    <prompt lang="en">Who led the rebels at Masada?</prompt>
+    <answer correct="false">Simon bar Giora</answer>
+    <answer correct="true">Elazar ben Yair</answer>
+    <answer correct="false">John of Gischala</answer>
+    <answer correct="false">Simon bar Kosiba</answer>
+    <explanation lang="en">Elazar ben Yair led the Sicarii at Masada. Josephus says he spoke to them before they chose death over capture.</explanation>
+  </question>
+  <question id="bagrut_history_025" level="2">
+    <prompt lang="en">Which sage set up a center of Torah learning at Yavne during and after the Great Revolt?</prompt>
+    <answer correct="false">Rabbi Akiva</answer>
+    <answer correct="true">Rabban Yohanan ben Zakkai</answer>
+    <answer correct="false">Hillel the Elder</answer>
+    <answer correct="false">Rabbi Judah HaNasi</answer>
+    <explanation lang="en">By tradition, he left besieged Jerusalem and asked Vespasian for Yavne and its sages, where Jewish leadership carried on.</explanation>
+  </question>
+  <question id="bagrut_history_026" level="4">
+    <prompt lang="en">Which monument in Rome shows the Temple vessels, including the menorah, carried as spoils?</prompt>
+    <answer correct="false">The Colosseum</answer>
+    <answer correct="true">The Arch of Titus</answer>
+    <answer correct="false">Trajan's Column</answer>
+    <answer correct="false">The Pantheon</answer>
+    <explanation lang="en">The Arch of Titus honors his victory in Judea. Its relief shows the menorah carried in the triumphal procession in Rome.</explanation>
+  </question>
+  <question id="bagrut_history_027" level="1">
+    <prompt lang="en">On which day does Jewish tradition mourn the destruction of both Temples?</prompt>
+    <answer correct="false">10 Tevet</answer>
+    <answer correct="false">17 Tammuz</answer>
+    <answer correct="true">Tisha B'Av</answer>
+    <answer correct="false">Fast of Gedaliah</answer>
+    <explanation lang="en">Tradition holds that both Temples were destroyed on the Ninth of Av, so it is the main fast and day of mourning for them.</explanation>
+  </question>
+  <question id="bagrut_history_028" level="4">
+    <prompt lang="en">What did the Roman coins inscribed "Judaea Capta" celebrate?</prompt>
+    <answer correct="false">Founding Aelia Capitolina</answer>
+    <answer correct="false">Herod's coronation</answer>
+    <answer correct="false">Pompey's conquest</answer>
+    <answer correct="true">Crushing the Great Revolt</answer>
+    <explanation lang="en">Vespasian and Titus minted Judaea Capta coins to mark their victory over the Jewish rebels in 70 CE.</explanation>
+  </question>
+  <question id="bagrut_history_029" level="5">
+    <prompt lang="en">Which tax did Rome impose on Jews after 70 CE in place of the Temple half-shekel?</prompt>
+    <answer correct="false">The annona</answer>
+    <answer correct="false">The jizya</answer>
+    <answer correct="false">The tithe</answer>
+    <answer correct="true">The Fiscus Judaicus</answer>
+    <explanation lang="en">After the destruction, Vespasian made every Jew pay two drachmas a year to the temple of Jupiter in Rome instead of the half-shekel.</explanation>
+  </question>
+  <question id="bagrut_history_030" level="5">
+    <prompt lang="en">According to Josephus, who was the first Hasmonean ruler to take the title of king?</prompt>
+    <answer correct="false">Simon</answer>
+    <answer correct="true">Aristobulus I</answer>
+    <answer correct="false">John Hyrcanus</answer>
+    <answer correct="false">Judah Maccabee</answer>
+    <explanation lang="en">Josephus says Aristobulus I, son of John Hyrcanus, was the first to crown himself king, in 104 BCE.</explanation>
+  </question>
+  <question id="bagrut_history_031" level="5">
+    <prompt lang="en">In which battle was Eleazar the Hasmonean killed attacking a war elephant?</prompt>
+    <answer correct="false">Elasa</answer>
+    <answer correct="false">Beth Horon</answer>
+    <answer correct="false">Emmaus</answer>
+    <answer correct="true">Beth Zechariah</answer>
+    <explanation lang="en">At Beth Zechariah, Eleazar stabbed an elephant he thought carried the king, and it fell on him and killed him.</explanation>
+  </question>
+  <question id="bagrut_history_032" level="5">
+    <prompt lang="en">Which dynasty ruled the Land of Israel for most of the 3rd century BCE, before the Seleucids?</prompt>
+    <answer correct="true">The Ptolemies</answer>
+    <answer correct="false">The Antigonids</answer>
+    <answer correct="false">The Hasmoneans</answer>
+    <answer correct="false">The Achaemenids</answer>
+    <explanation lang="en">After Alexander's death, the Ptolemies of Egypt ruled the land. Around 200 BCE, after the Battle of Panium, it passed to the Seleucids.</explanation>
+  </question>
+  <question id="bagrut_history_033" level="1">
+    <prompt lang="en">What happened to the Jews of Spain in 1492?</prompt>
+    <answer correct="false">They founded a kingdom</answer>
+    <answer correct="false">They got equal rights</answer>
+    <answer correct="true">They were expelled</answer>
+    <answer correct="false">They all moved to England</answer>
+    <explanation lang="en">The edict of Ferdinand and Isabella forced Spain's Jews to convert or leave. Many went to Portugal and the Ottoman Empire.</explanation>
+  </question>
+  <question id="bagrut_history_034" level="1">
+    <prompt lang="en">Who wrote the most widely used commentary on the Torah and Talmud, in 11th-century France?</prompt>
+    <answer correct="true">Rashi</answer>
+    <answer correct="false">Maimonides</answer>
+    <answer correct="false">Nachmanides</answer>
+    <answer correct="false">Judah Halevi</answer>
+    <explanation lang="en">Rabbi Shlomo Yitzchaki (Rashi) lived in Troyes, France. His commentaries on the Bible and Talmud are still studied almost everywhere.</explanation>
+  </question>
+  <question id="bagrut_history_035" level="2">
+    <prompt lang="en">What is the name of Maimonides' great code of Jewish law?</prompt>
+    <answer correct="false">The Zohar</answer>
+    <answer correct="false">Shulchan Aruch</answer>
+    <answer correct="false">The Kuzari</answer>
+    <answer correct="true">Mishneh Torah</answer>
+    <explanation lang="en">Mishneh Torah arranges all of Jewish law in 14 books. Maimonides also wrote the philosophical Guide for the Perplexed.</explanation>
+  </question>
+  <question id="bagrut_history_036" level="3">
+    <prompt lang="en">Which poet and thinker from Spain wrote The Kuzari?</prompt>
+    <answer correct="false">Solomon ibn Gabirol</answer>
+    <answer correct="false">Maimonides</answer>
+    <answer correct="true">Judah Halevi</answer>
+    <answer correct="false">Moses ibn Ezra</answer>
+    <explanation lang="en">Judah Halevi, poet of the Songs of Zion, cast The Kuzari as a debate at the Khazar court. Late in life he set out for the Land of Israel.</explanation>
+  </question>
+  <question id="bagrut_history_037" level="2">
+    <prompt lang="en">During which event were Jewish communities in the Rhineland massacred in 1096?</prompt>
+    <answer correct="true">The First Crusade</answer>
+    <answer correct="false">The Hundred Years' War</answer>
+    <answer correct="false">The Black Death</answer>
+    <answer correct="false">The Reconquista</answer>
+    <explanation lang="en">Crusaders heading to Jerusalem attacked the Jews of Worms, Mainz and Speyer. Jewish tradition calls these the Edicts of 1096.</explanation>
+  </question>
+  <question id="bagrut_history_038" level="4">
+    <prompt lang="en">What was the poll tax paid by Jews and Christians in Muslim lands called?</prompt>
+    <answer correct="true">Jizya</answer>
+    <answer correct="false">Zakat</answer>
+    <answer correct="false">Tithe</answer>
+    <answer correct="false">Annona</answer>
+    <explanation lang="en">As protected peoples (dhimmis), Jews and Christians paid the jizya in return for protection, freedom of worship and no army service.</explanation>
+  </question>
+  <question id="bagrut_history_039" level="4">
+    <prompt lang="en">Which Church council ruled in 1215 that Jews must wear a distinguishing mark?</prompt>
+    <answer correct="false">The Second Vatican Council</answer>
+    <answer correct="false">The Council of Nicaea</answer>
+    <answer correct="false">The Council of Trent</answer>
+    <answer correct="true">The Fourth Lateran Council</answer>
+    <explanation lang="en">The Fourth Lateran Council required Jews and Muslims to dress differently. Many lands then imposed a badge or special hat.</explanation>
+  </question>
+  <question id="bagrut_history_040" level="3">
+    <prompt lang="en">Which kingdom expelled all of its Jews in 1290?</prompt>
+    <answer correct="false">France</answer>
+    <answer correct="true">England</answer>
+    <answer correct="false">Spain</answer>
+    <answer correct="false">Portugal</answer>
+    <explanation lang="en">King Edward I expelled England's Jews in 1290. They were allowed back only in the mid-17th century, under Cromwell.</explanation>
+  </question>
+  <question id="bagrut_history_041" level="1">
+    <prompt lang="en">What is a blood libel?</prompt>
+    <answer correct="false">A special tax on Jewish communities</answer>
+    <answer correct="false">A law barring Jews from practicing medicine</answer>
+    <answer correct="true">A false claim that Jews use Christian blood</answer>
+    <answer correct="false">A religious debate of rabbis and priests</answer>
+    <explanation lang="en">The blood libel claimed that Jews murdered Christian children for rituals. One of the first known cases was in Norwich, England, in 1144.</explanation>
+  </question>
+  <question id="bagrut_history_042" level="3">
+    <prompt lang="en">What were Jews falsely accused of during the Black Death (1348-1350)?</prompt>
+    <answer correct="true">Poisoning wells</answer>
+    <answer correct="false">Charging interest</answer>
+    <answer correct="false">Spying for Muslims</answer>
+    <answer correct="false">Burning churches</answer>
+    <explanation lang="en">Jews were falsely accused of poisoning wells to spread the plague, and many communities in Germany and Switzerland were massacred.</explanation>
+  </question>
+  <question id="bagrut_history_043" level="2">
+    <prompt lang="en">What were Spanish Jews called who converted, often under pressure, some keeping Judaism in secret?</prompt>
+    <answer correct="true">Conversos (Anusim)</answer>
+    <answer correct="false">Karaites</answer>
+    <answer correct="false">Geonim</answer>
+    <answer correct="false">Samaritans</answer>
+    <explanation lang="en">After the 1391 riots and the expulsion, many Spanish Jews converted. Some conversos secretly kept Jewish customs.</explanation>
+  </question>
+  <question id="bagrut_history_044" level="3">
+    <prompt lang="en">Which Church body investigated New Christians suspected of secretly keeping Judaism?</prompt>
+    <answer correct="false">The Teutonic Order</answer>
+    <answer correct="true">The Inquisition</answer>
+    <answer correct="false">The Knights Templar</answer>
+    <answer correct="false">The Council of Four Lands</answer>
+    <explanation lang="en">The Spanish Inquisition was set up in 1478. It tried conversos, and many were burned at the stake.</explanation>
+  </question>
+  <question id="bagrut_history_045" level="4">
+    <prompt lang="en">Who were the Geonim?</prompt>
+    <answer correct="false">Leaders of communities in Poland</answer>
+    <answer correct="false">Court poets in Muslim Spain</answer>
+    <answer correct="false">Sages of the Mishnah in the Land of Israel</answer>
+    <answer correct="true">Heads of the Sura and Pumbedita academies</answer>
+    <explanation lang="en">The Geonim headed the academies of Babylonia from about the 6th to the 11th century and answered legal questions from all over the world.</explanation>
+  </question>
+  <question id="bagrut_history_046" level="5">
+    <prompt lang="en">Which Ottoman sultan welcomed the Jews expelled from Spain?</prompt>
+    <answer correct="false">Mehmed II</answer>
+    <answer correct="false">Suleiman the Magnificent</answer>
+    <answer correct="true">Bayezid II</answer>
+    <answer correct="false">Selim I</answer>
+    <explanation lang="en">Bayezid II (ruled 1481-1512) took the exiles into his empire. Many settled in Istanbul and Salonica.</explanation>
+  </question>
+  <question id="bagrut_history_047" level="5">
+    <prompt lang="en">Which Jewish statesman and poet was vizier and army commander of Granada in the 11th century?</prompt>
+    <answer correct="false">Hasdai ibn Shaprut</answer>
+    <answer correct="true">Samuel ibn Naghrela</answer>
+    <answer correct="false">Isaac Abravanel</answer>
+    <answer correct="false">Joseph Nasi</answer>
+    <explanation lang="en">Samuel ha-Nagid (ibn Naghrela) served the king of Granada as vizier and led his army. He was also a major poet and scholar.</explanation>
+  </question>
+  <question id="bagrut_history_048" level="5">
+    <prompt lang="en">Which Muslim dynasty's persecution in the 12th century drove Maimonides' family from Córdoba?</prompt>
+    <answer correct="false">The Umayyads</answer>
+    <answer correct="true">The Almohads</answer>
+    <answer correct="false">The Fatimids</answer>
+    <answer correct="false">The Abbasids</answer>
+    <explanation lang="en">The Almohads took Córdoba in 1148 and forced Islam on Jews and Christians. Maimonides' family wandered and finally reached Egypt.</explanation>
+  </question>
+  <question id="bagrut_history_049" level="4">
+    <prompt lang="en">Which body represented and ran the Jewish communities of Poland from the 16th to the 18th century?</prompt>
+    <answer correct="true">The Council of Four Lands</answer>
+    <answer correct="false">The Great Sanhedrin</answer>
+    <answer correct="false">The Exilarch</answer>
+    <answer correct="false">The Bund</answer>
+    <explanation lang="en">The Council of Four Lands was a self-governing body of community delegates. It shared out taxes, settled disputes and was dissolved in 1764.</explanation>
+  </question>
+  <question id="bagrut_history_050" level="4">
+    <prompt lang="en">Who led the 1648 Cossack uprising in which many Jewish communities in Ukraine were massacred?</prompt>
+    <answer correct="false">Ivan the Terrible</answer>
+    <answer correct="false">Stenka Razin</answer>
+    <answer correct="true">Bohdan Khmelnytsky</answer>
+    <answer correct="false">Jan Sobieski</answer>
+    <explanation lang="en">Khmelnytsky's revolt against Polish rule brought massacres of Jewish communities, remembered as the Edicts of 1648-1649.</explanation>
+  </question>
+  <question id="bagrut_history_051" level="5">
+    <prompt lang="en">Which document, by tradition, set the restrictions on dhimmis in Muslim lands?</prompt>
+    <answer correct="true">The Pact of Umar</answer>
+    <answer correct="false">The Magna Carta</answer>
+    <answer correct="false">The Edict of Milan</answer>
+    <answer correct="false">The Treaty of Tordesillas</answer>
+    <explanation lang="en">The Pact of Umar, attributed to Caliph Umar, banned building new houses of worship and required distinctive dress, among other rules.</explanation>
+  </question>
+  <question id="bagrut_history_052" level="5">
+    <prompt lang="en">Who represented Judaism at the Disputation of Barcelona in 1263?</prompt>
+    <answer correct="false">Rashi</answer>
+    <answer correct="false">Maimonides</answer>
+    <answer correct="true">Nachmanides</answer>
+    <answer correct="false">Yehiel of Paris</answer>
+    <explanation lang="en">Nachmanides debated the convert Pablo Christiani before the king of Aragon. Afterwards he left Spain for the Land of Israel.</explanation>
+  </question>
+  <question id="bagrut_history_053" level="5">
+    <prompt lang="en">What is the Cairo Geniza?</prompt>
+    <answer correct="true">Old writings stored in a Fustat synagogue</answer>
+    <answer correct="false">The caliph's library in Baghdad</answer>
+    <answer correct="false">A cave with scrolls near the Dead Sea</answer>
+    <answer correct="false">The archive of a community in Spain</answer>
+    <explanation lang="en">The geniza of the Ben Ezra Synagogue in Fustat held hundreds of thousands of pages that reveal Jewish life in medieval Muslim lands.</explanation>
+  </question>
+  <question id="bagrut_history_054" level="2">
+    <prompt lang="en">In which occupation were many Jews in medieval Christian Europe concentrated?</prompt>
+    <answer correct="false">Farming</answer>
+    <answer correct="true">Moneylending</answer>
+    <answer correct="false">Military service</answer>
+    <answer correct="false">Shipbuilding</answer>
+    <explanation lang="en">The Church banned Christians from lending at interest, and Jews were pushed out of farming and guilds, so many turned to lending and trade.</explanation>
+  </question>
+  <question id="bagrut_history_055" level="2">
+    <prompt lang="en">What does "emancipation" mean for the Jews of modern Europe?</prompt>
+    <answer correct="false">Conversion to Christianity</answer>
+    <answer correct="false">Expulsion from the country</answer>
+    <answer correct="true">Gaining equal civil rights</answer>
+    <answer correct="false">Emigration to the Land of Israel</answer>
+    <explanation lang="en">Emancipation means liberation: granting Jews equal civil rights. It began in France in 1791 and spread across Europe in the 19th century.</explanation>
+  </question>
+  <question id="bagrut_history_056" level="2">
+    <prompt lang="en">Which country was the first in Europe to grant Jews full equal rights, in 1791?</prompt>
+    <answer correct="true">France</answer>
+    <answer correct="false">England</answer>
+    <answer correct="false">Prussia</answer>
+    <answer correct="false">Russia</answer>
+    <explanation lang="en">Revolutionary France's National Assembly granted full citizenship to all French Jews in 1791, in the spirit of the Rights of Man.</explanation>
+  </question>
+  <question id="bagrut_history_057" level="5">
+    <prompt lang="en">Who said in 1789: "To the Jews as a nation, nothing; to the Jews as individuals, everything"?</prompt>
+    <answer correct="false">Abbé Grégoire</answer>
+    <answer correct="false">Robespierre</answer>
+    <answer correct="true">Count Clermont-Tonnerre</answer>
+    <answer correct="false">Napoleon Bonaparte</answer>
+    <explanation lang="en">Clermont-Tonnerre backed Jewish rights in the National Assembly, on condition that Jews give up communal autonomy as a separate nation.</explanation>
+  </question>
+  <question id="bagrut_history_058" level="4">
+    <prompt lang="en">Which ruler convened a "Grand Sanhedrin" of rabbis and Jewish leaders in 1807?</prompt>
+    <answer correct="false">Joseph II</answer>
+    <answer correct="true">Napoleon</answer>
+    <answer correct="false">Alexander I</answer>
+    <answer correct="false">Frederick the Great</answer>
+    <explanation lang="en">Napoleon asked the Sanhedrin to confirm that Jewish law is compatible with loyalty to France and its laws.</explanation>
+  </question>
+  <question id="bagrut_history_059" level="2">
+    <prompt lang="en">Who is regarded as the father of the Jewish Enlightenment (Haskalah)?</prompt>
+    <answer correct="false">Theodor Herzl</answer>
+    <answer correct="true">Moses Mendelssohn</answer>
+    <answer correct="false">The Baal Shem Tov</answer>
+    <answer correct="false">The Vilna Gaon</answer>
+    <explanation lang="en">Moses Mendelssohn, an 18th-century Berlin philosopher, urged Jews to gain general education and German while keeping their faith.</explanation>
+  </question>
+  <question id="bagrut_history_060" level="2">
+    <prompt lang="en">What was the Pale of Settlement in the Russian Empire?</prompt>
+    <answer correct="false">A walled Jewish quarter in a city</answer>
+    <answer correct="false">A region set aside for Jewish farm colonies</answer>
+    <answer correct="true">The area where Jews were allowed to live</answer>
+    <answer correct="false">The empire's border with Poland</answer>
+    <explanation lang="en">The Pale, in the western empire, was the only area where most Jews could live. It was abolished only after the 1917 revolution.</explanation>
+  </question>
+  <question id="bagrut_history_061" level="5">
+    <prompt lang="en">Which Russian ruler set up the Pale of Settlement in 1791?</prompt>
+    <answer correct="false">Peter the Great</answer>
+    <answer correct="false">Nicholas I</answer>
+    <answer correct="true">Catherine the Great</answer>
+    <answer correct="false">Alexander II</answer>
+    <explanation lang="en">The partitions of Poland brought many Jews under Russian rule, and Catherine II limited where they could live to the western regions.</explanation>
+  </question>
+  <question id="bagrut_history_062" level="5">
+    <prompt lang="en">Who were the Cantonists under Tsar Nicholas I?</prompt>
+    <answer correct="false">Soldiers who guarded Jews from pogroms</answer>
+    <answer correct="false">Merchants given the right to live in cities</answer>
+    <answer correct="false">Teachers in government schools</answer>
+    <answer correct="true">Jewish boys drafted for long army service</answer>
+    <explanation lang="en">From 1827 communities had to hand over boys for military schools and then 25 years of service. Many were pressed to convert.</explanation>
+  </question>
+  <question id="bagrut_history_063" level="4">
+    <prompt lang="en">Which 1881 event set off the wave of pogroms against the Jews of southern Russia?</prompt>
+    <answer correct="false">The freeing of the serfs</answer>
+    <answer correct="false">The Crimean War</answer>
+    <answer correct="false">The October Revolution</answer>
+    <answer correct="true">The murder of Tsar Alexander II</answer>
+    <explanation lang="en">After the Tsar's assassination in March 1881, pogroms hit dozens of towns, driving many to America and paving the way for the First Aliyah.</explanation>
+  </question>
+  <question id="bagrut_history_064" level="3">
+    <prompt lang="en">Which 1903 pogrom shocked the world and inspired Bialik's poem "In the City of Slaughter"?</prompt>
+    <answer correct="false">Odessa</answer>
+    <answer correct="true">Kishinev</answer>
+    <answer correct="false">Kiev</answer>
+    <answer correct="false">Białystok</answer>
+    <explanation lang="en">In Kishinev, Bessarabia, nearly 50 Jews were killed. Bialik's poem described the brutality and the victims' helplessness.</explanation>
+  </question>
+  <question id="bagrut_history_065" level="1">
+    <prompt lang="en">Which Jewish officer in the French army was convicted in 1894 of treason he did not commit?</prompt>
+    <answer correct="false">Émile Zola</answer>
+    <answer correct="true">Alfred Dreyfus</answer>
+    <answer correct="false">Léon Blum</answer>
+    <answer correct="false">Adolphe Crémieux</answer>
+    <explanation lang="en">The Dreyfus affair exposed fierce antisemitism in France. Herzl covered it as a journalist in Paris, and Dreyfus was cleared only in 1906.</explanation>
+  </question>
+  <question id="bagrut_history_066" level="3">
+    <prompt lang="en">What was the title of Émile Zola's 1898 open letter defending Dreyfus?</prompt>
+    <answer correct="false">"The Jewish State"</answer>
+    <answer correct="true">"J'Accuse...!"</answer>
+    <answer correct="false">"Autoemancipation"</answer>
+    <answer correct="false">"Rome and Jerusalem"</answer>
+    <explanation lang="en">In J'Accuse, Zola charged army chiefs with covering up the truth. The letter turned the affair into a major public battle.</explanation>
+  </question>
+  <question id="bagrut_history_067" level="3">
+    <prompt lang="en">How did modern antisemitism differ from traditional religious hatred of Jews?</prompt>
+    <answer correct="false">It targeted only rich Jews</answer>
+    <answer correct="true">It saw Jews as a race, not a religion</answer>
+    <answer correct="false">It existed only in Russia</answer>
+    <answer correct="false">It demanded that Jews convert to Christianity</answer>
+    <explanation lang="en">Modern antisemitism saw Jews as an inferior race that cannot change, so in its eyes even conversion "solved" nothing.</explanation>
+  </question>
+  <question id="bagrut_history_068" level="5">
+    <prompt lang="en">Who popularized the term "antisemitism" in 1879 and founded the League of Antisemites?</prompt>
+    <answer correct="false">Heinrich von Treitschke</answer>
+    <answer correct="false">Houston S. Chamberlain</answer>
+    <answer correct="true">Wilhelm Marr</answer>
+    <answer correct="false">Richard Wagner</answer>
+    <explanation lang="en">German journalist Wilhelm Marr made the term the name of a political movement that presented Jew-hatred as racial and "scientific".</explanation>
+  </question>
+  <question id="bagrut_history_069" level="2">
+    <prompt lang="en">What are "The Protocols of the Elders of Zion"?</prompt>
+    <answer correct="true">A forged antisemitic text</answer>
+    <answer correct="false">The Zionist Congress program</answer>
+    <answer correct="false">A tractate of the Talmud</answer>
+    <answer correct="false">A peace treaty between states</answer>
+    <explanation lang="en">Forged in Russia in the early 20th century, the Protocols claim a Jewish plot to rule the world. They were spread worldwide.</explanation>
+  </question>
+  <question id="bagrut_history_070" level="2">
+    <prompt lang="en">Which religious movement did the Baal Shem Tov found in 18th-century Eastern Europe?</prompt>
+    <answer correct="false">Karaism</answer>
+    <answer correct="false">Reform Judaism</answer>
+    <answer correct="false">The Haskalah</answer>
+    <answer correct="true">Hasidism</answer>
+    <explanation lang="en">Hasidism stressed joy, fervent prayer and closeness to God, and gave the tzaddik a central role as community leader.</explanation>
+  </question>
+  <question id="bagrut_history_071" level="3">
+    <prompt lang="en">Who led the opponents (Mitnagdim) of the Hasidic movement?</prompt>
+    <answer correct="false">Samson Raphael Hirsch</answer>
+    <answer correct="false">Moses Mendelssohn</answer>
+    <answer correct="true">The Vilna Gaon</answer>
+    <answer correct="false">Rabbi Nachman of Breslov</answer>
+    <explanation lang="en">The Vilna Gaon, Rabbi Elijah, saw Hasidism as a threat to Torah study and community order and placed it under a ban.</explanation>
+  </question>
+  <question id="bagrut_history_072" level="1">
+    <prompt lang="en">What is nationalism?</prompt>
+    <answer correct="false">A movement calling for religious revival</answer>
+    <answer correct="false">Rule by a single king</answer>
+    <answer correct="false">An economic theory of free trade</answer>
+    <answer correct="true">A people's right to a state of its own</answer>
+    <explanation lang="en">Nationalism sees a people with a shared language, history and culture as entitled to self-determination and a state of its own.</explanation>
+  </question>
+  <question id="bagrut_history_073" level="3">
+    <prompt lang="en">What was the "Spring of Nations"?</prompt>
+    <answer correct="true">A wave of revolutions in Europe in 1848</answer>
+    <answer correct="false">A peace deal after the Napoleonic Wars</answer>
+    <answer correct="false">The unification of Germany in 1871</answer>
+    <answer correct="false">A national holiday in France</answer>
+    <explanation lang="en">In 1848 revolutions broke out in France, Germany, Austria and Italy, demanding constitutions, freedoms and national unity.</explanation>
+  </question>
+  <question id="bagrut_history_074" level="3">
+    <prompt lang="en">Which Jewish socialist party was founded in Vilna in 1897 and opposed Zionism?</prompt>
+    <answer correct="false">Hovevei Zion</answer>
+    <answer correct="false">Poale Zion</answer>
+    <answer correct="false">Mizrachi</answer>
+    <answer correct="true">The Bund</answer>
+    <explanation lang="en">The Bund sought cultural autonomy for Jews, in Yiddish, where they already lived, rather than a state in the Land of Israel.</explanation>
+  </question>
+  <question id="bagrut_history_075" level="2">
+    <prompt lang="en">Where did most Jews who left Eastern Europe between 1881 and 1914 go?</prompt>
+    <answer correct="false">The Land of Israel</answer>
+    <answer correct="true">The United States</answer>
+    <answer correct="false">Argentina</answer>
+    <answer correct="false">South Africa</answer>
+    <explanation lang="en">More than two million Jews moved west, most of them to the United States. Only a small minority went to the Land of Israel.</explanation>
+  </question>
+  <question id="bagrut_history_076" level="4">
+    <prompt lang="en">Which group, founded in Paris in 1860, set up Jewish schools in the Middle East and North Africa?</prompt>
+    <answer correct="true">Alliance Israélite Universelle</answer>
+    <answer correct="false">Hovevei Zion</answer>
+    <answer correct="false">The Joint</answer>
+    <answer correct="false">ICA</answer>
+    <explanation lang="en">The Alliance worked for Jewish rights and modern education and ran a network of schools from Morocco to Iran.</explanation>
+  </question>
+  <question id="bagrut_history_077" level="5">
+    <prompt lang="en">Which decree gave the Jews of Algeria French citizenship in 1870?</prompt>
+    <answer correct="false">The Edict of Nantes</answer>
+    <answer correct="true">The Crémieux Decree</answer>
+    <answer correct="false">The Napoleonic Code</answer>
+    <answer correct="false">The Sykes-Picot Agreement</answer>
+    <explanation lang="en">Named for the Jewish justice minister Adolphe Crémieux, the decree made most Algerian Jews French citizens.</explanation>
+  </question>
+  <question id="bagrut_history_078" level="1">
+    <prompt lang="en">Who is called "the visionary of the Jewish State"?</prompt>
+    <answer correct="false">David Ben-Gurion</answer>
+    <answer correct="true">Theodor Herzl</answer>
+    <answer correct="false">Chaim Weizmann</answer>
+    <answer correct="false">Ze'ev Jabotinsky</answer>
+    <explanation lang="en">In The Jewish State and at the First Zionist Congress, Herzl foresaw a Jewish state about 50 years before it was founded.</explanation>
+  </question>
+  <question id="bagrut_history_079" level="1">
+    <prompt lang="en">In which city did the First Zionist Congress meet in 1897?</prompt>
+    <answer correct="true">Basel</answer>
+    <answer correct="false">Vienna</answer>
+    <answer correct="false">Paris</answer>
+    <answer correct="false">London</answer>
+    <explanation lang="en">Herzl convened the congress in Basel, Switzerland. It founded the Zionist Organization and adopted the Basel Program.</explanation>
+  </question>
+  <question id="bagrut_history_080" level="1">
+    <prompt lang="en">What was the title of the book Herzl published in 1896?</prompt>
+    <answer correct="false">Altneuland</answer>
+    <answer correct="true">The Jewish State</answer>
+    <answer correct="false">Autoemancipation</answer>
+    <answer correct="false">Rome and Jerusalem</answer>
+    <explanation lang="en">In The Jewish State, Herzl argued that the answer to the Jewish question is a state of their own, founded with international consent.</explanation>
+  </question>
+  <question id="bagrut_history_081" level="3">
+    <prompt lang="en">Who wrote the 1882 pamphlet "Autoemancipation"?</prompt>
+    <answer correct="false">Moses Hess</answer>
+    <answer correct="false">Ahad Ha'am</answer>
+    <answer correct="true">Leon Pinsker</answer>
+    <answer correct="false">Max Nordau</answer>
+    <explanation lang="en">After the 1881 pogroms, the Odessa doctor Pinsker wrote that Jews must free themselves and build a homeland. He later led Hovevei Zion.</explanation>
+  </question>
+  <question id="bagrut_history_082" level="2">
+    <prompt lang="en">Which movement arose in Russia after the 1881 pogroms to promote settlement in the Land of Israel?</prompt>
+    <answer correct="false">Mizrachi</answer>
+    <answer correct="false">The Bund</answer>
+    <answer correct="false">The Haskalah</answer>
+    <answer correct="true">Hovevei Zion</answer>
+    <explanation lang="en">Hovevei Zion societies backed the First Aliyah settlers, and at the 1884 Kattowitz Conference they united under Pinsker.</explanation>
+  </question>
+  <question id="bagrut_history_083" level="4">
+    <prompt lang="en">Under the Basel Program, how was the Jewish home in the Land of Israel to be secured?</prompt>
+    <answer correct="true">Under public (international) law</answer>
+    <answer correct="false">By the settlers' military force</answer>
+    <answer correct="false">By a ruling of the rabbinic courts</answer>
+    <answer correct="false">By buying land alone</answer>
+    <explanation lang="en">The Basel Program said Zionism seeks a home for the Jewish people in the Land of Israel secured by public law.</explanation>
+  </question>
+  <question id="bagrut_history_084" level="2">
+    <prompt lang="en">What territory did Britain offer for Jewish settlement in 1903, in the "Uganda Scheme"?</prompt>
+    <answer correct="false">The Crimean peninsula</answer>
+    <answer correct="false">An area in Argentina</answer>
+    <answer correct="false">The island of Madagascar</answer>
+    <answer correct="true">An area in East Africa</answer>
+    <explanation lang="en">Britain offered land in East Africa (in today's Kenya). It caused a bitter dispute, and the Seventh Congress (1905) rejected it.</explanation>
+  </question>
+  <question id="bagrut_history_085" level="3">
+    <prompt lang="en">Who developed spiritual (cultural) Zionism, which saw the Land of Israel as a spiritual center?</prompt>
+    <answer correct="false">Theodor Herzl</answer>
+    <answer correct="true">Ahad Ha'am</answer>
+    <answer correct="false">Leon Pinsker</answer>
+    <answer correct="false">Max Nordau</answer>
+    <explanation lang="en">Ahad Ha'am (Asher Ginzberg) argued that Hebrew culture must be renewed first, building a spiritual center that would inspire the Diaspora.</explanation>
+  </question>
+  <question id="bagrut_history_086" level="3">
+    <prompt lang="en">Which religious Zionist movement was founded in 1902?</prompt>
+    <answer correct="false">Bnei Akiva</answer>
+    <answer correct="false">Agudat Yisrael</answer>
+    <answer correct="false">Hapoel Hatzair</answer>
+    <answer correct="true">Mizrachi</answer>
+    <explanation lang="en">Mizrachi, led by Rabbi Yitzchak Yaakov Reines, brought observant Jews into Zionism. Its name is a Hebrew acronym for "spiritual center".</explanation>
+  </question>
+  <question id="bagrut_history_087" level="3">
+    <prompt lang="en">Which fund was founded at the Fifth Zionist Congress (1901) to buy land in the Land of Israel?</prompt>
+    <answer correct="false">Keren Hayesod</answer>
+    <answer correct="true">The Jewish National Fund</answer>
+    <answer correct="false">The Jewish Colonial Trust</answer>
+    <answer correct="false">The Joint</answer>
+    <explanation lang="en">The JNF bought land as the property of the whole Jewish people and was known for the blue box that collected donations in homes.</explanation>
+  </question>
+  <question id="bagrut_history_088" level="2">
+    <prompt lang="en">Who was "the Well-Known Benefactor" who supported the First Aliyah settlements?</prompt>
+    <answer correct="false">Moses Montefiore</answer>
+    <answer correct="true">Baron Edmond de Rothschild</answer>
+    <answer correct="false">Baron Maurice de Hirsch</answer>
+    <answer correct="false">Theodor Herzl</answer>
+    <explanation lang="en">Baron Edmond de Rothschild funded settlements such as Rishon LeZion and Zikhron Ya'akov, and his officials ran their farming.</explanation>
+  </question>
+  <question id="bagrut_history_089" level="1">
+    <prompt lang="en">Who is known as the reviver of the Hebrew language?</prompt>
+    <answer correct="true">Eliezer Ben-Yehuda</answer>
+    <answer correct="false">Hayim Nahman Bialik</answer>
+    <answer correct="false">Ahad Ha'am</answer>
+    <answer correct="false">Shaul Tchernichovsky</answer>
+    <explanation lang="en">Eliezer Ben-Yehuda raised his son speaking only Hebrew, coined many words and compiled a great Hebrew dictionary.</explanation>
+  </question>
+  <question id="bagrut_history_090" level="2">
+    <prompt lang="en">In which years was the First Aliyah?</prompt>
+    <answer correct="true">1882-1903</answer>
+    <answer correct="false">1904-1914</answer>
+    <answer correct="false">1919-1923</answer>
+    <answer correct="false">1924-1929</answer>
+    <explanation lang="en">It began after the pogroms in Russia. Immigrants from Russia, Romania and Yemen founded farming settlements and new neighborhoods.</explanation>
+  </question>
+  <question id="bagrut_history_091" level="1">
+    <prompt lang="en">Which was the first kvutza (later kibbutz), founded in 1910 by the Sea of Galilee?</prompt>
+    <answer correct="false">Merhavia</answer>
+    <answer correct="false">Nahalal</answer>
+    <answer correct="false">Ein Harod</answer>
+    <answer correct="true">Degania</answer>
+    <explanation lang="en">Degania was founded by Second Aliyah pioneers as a collective group and is called the "mother of the kvutzot".</explanation>
+  </question>
+  <question id="bagrut_history_092" level="1">
+    <prompt lang="en">Which city was founded in 1909 under the name "Ahuzat Bayit"?</prompt>
+    <answer correct="true">Tel Aviv</answer>
+    <answer correct="false">Rishon LeZion</answer>
+    <answer correct="false">Petah Tikva</answer>
+    <answer correct="false">Hadera</answer>
+    <explanation lang="en">Ahuzat Bayit was founded near Jaffa as a modern Hebrew neighborhood. In 1910 it was renamed Tel Aviv, the Hebrew title of Altneuland.</explanation>
+  </question>
+  <question id="bagrut_history_093" level="4">
+    <prompt lang="en">Which settlement, founded in 1878, is called the "Mother of the Moshavot"?</prompt>
+    <answer correct="false">Rishon LeZion</answer>
+    <answer correct="true">Petah Tikva</answer>
+    <answer correct="false">Rosh Pinna</answer>
+    <answer correct="false">Zikhron Ya'akov</answer>
+    <explanation lang="en">Petah Tikva was founded by Jews from the Old Yishuv in Jerusalem, even before the First Aliyah.</explanation>
+  </question>
+  <question id="bagrut_history_094" level="3">
+    <prompt lang="en">Which guard organization did Second Aliyah members found in 1909?</prompt>
+    <answer correct="false">The Irgun</answer>
+    <answer correct="false">The Haganah</answer>
+    <answer correct="false">The Palmach</answer>
+    <answer correct="true">Hashomer</answer>
+    <explanation lang="en">Hashomer grew out of Bar Giora and aimed for Jews to guard the settlements themselves instead of hired Arab guards.</explanation>
+  </question>
+  <question id="bagrut_history_095" level="4">
+    <prompt lang="en">What did the Second Aliyah slogan "conquest of labor" mean?</prompt>
+    <answer correct="false">Seizing land from its owners by force of arms</answer>
+    <answer correct="true">That Jews do all kinds of work themselves</answer>
+    <answer correct="false">Taking over government factories</answer>
+    <answer correct="false">Limiting daily working hours</answer>
+    <explanation lang="en">Second Aliyah pioneers urged farmers to employ Jewish workers and saw Hebrew labor as essential to national revival.</explanation>
+  </question>
+  <question id="bagrut_history_096" level="4">
+    <prompt lang="en">Which Second Aliyah thinker preached the "religion of labor"?</prompt>
+    <answer correct="false">Yosef Haim Brenner</answer>
+    <answer correct="false">Berl Katznelson</answer>
+    <answer correct="false">Ber Borochov</answer>
+    <answer correct="true">A. D. Gordon</answer>
+    <explanation lang="en">A. D. Gordon came in middle age and worked as a laborer. He believed farm work would renew the Jewish people and their bond to nature.</explanation>
+  </question>
+  <question id="bagrut_history_097" level="2">
+    <prompt lang="en">Which labor federation was founded in 1920 and united most Jewish workers in the country?</prompt>
+    <answer correct="false">Mapai</answer>
+    <answer correct="false">Hapoel Hatzair</answer>
+    <answer correct="false">Gdud HaAvoda</answer>
+    <answer correct="true">The Histadrut</answer>
+    <explanation lang="en">The Histadrut ran a health fund, a construction company and many enterprises. David Ben-Gurion was its first secretary-general.</explanation>
+  </question>
+  <question id="bagrut_history_098" level="1">
+    <prompt lang="en">Who fell defending Tel Hai in 1920?</prompt>
+    <answer correct="false">Yitzhak Sadeh</answer>
+    <answer correct="false">Alexander Zaid</answer>
+    <answer correct="true">Joseph Trumpeldor</answer>
+    <answer correct="false">Orde Wingate</answer>
+    <explanation lang="en">Trumpeldor and seven comrades were killed at Tel Hai. Tradition says he died saying "It is good to die for our country".</explanation>
+  </question>
+  <question id="bagrut_history_099" level="4">
+    <prompt lang="en">From which country did most Fourth Aliyah immigrants (1924-1929), many middle-class, come?</prompt>
+    <answer correct="false">Yemen</answer>
+    <answer correct="false">Germany</answer>
+    <answer correct="true">Poland</answer>
+    <answer correct="false">Iraq</answer>
+    <explanation lang="en">Tax policies of Polish finance minister Grabski pushed merchants and craftspeople to leave, so it is also called the Grabski Aliyah.</explanation>
+  </question>
+  <question id="bagrut_history_100" level="5">
+    <prompt lang="en">Which 1933 agreement let German Jews move part of their assets to the Land of Israel?</prompt>
+    <answer correct="false">The Treaty of Rapallo</answer>
+    <answer correct="false">The Munich Agreement</answer>
+    <answer correct="true">The Haavara (Transfer) Agreement</answer>
+    <answer correct="false">The Treaty of Lausanne</answer>
+    <explanation lang="en">Emigrants paid money in Germany that bought German goods exported to the country and sold there. The deal was fiercely debated.</explanation>
+  </question>
+  <question id="bagrut_history_101" level="4">
+    <prompt lang="en">Which farming school did Charles Netter found near Jaffa in 1870?</prompt>
+    <answer correct="false">Nahalal</answer>
+    <answer correct="false">Kadoorie</answer>
+    <answer correct="false">Ben Shemen</answer>
+    <answer correct="true">Mikveh Israel</answer>
+    <explanation lang="en">Mikveh Israel, run by the Alliance Israélite Universelle, was the country's first agricultural school and trained generations of farmers.</explanation>
+  </question>
+  <question id="bagrut_history_102" level="5">
+    <prompt lang="en">The 1913 "Language War" between Hebrew and German broke out over which institution?</prompt>
+    <answer correct="false">The Hebrew University</answer>
+    <answer correct="true">The Technion in Haifa</answer>
+    <answer correct="false">Herzliya Gymnasium</answer>
+    <answer correct="false">The Bezalel School</answer>
+    <explanation lang="en">The German Ezra society wanted science taught in German at the Technion. Teachers and students went on strike, and Hebrew won.</explanation>
+  </question>
+  <question id="bagrut_history_103" level="4">
+    <prompt lang="en">What was the "tower and stockade" method of 1936-1939?</prompt>
+    <answer correct="false">Placing guard towers in the cities</answer>
+    <answer correct="false">Building a wall around Jerusalem</answer>
+    <answer correct="true">Setting up a settlement in a single day</answer>
+    <answer correct="false">Fortifying the Syrian border</answer>
+    <explanation lang="en">During the Arab Revolt, settlements went up in one day with a fence and a watchtower, widening the settlement map ahead of partition plans.</explanation>
+  </question>
+  <question id="bagrut_history_104" level="5">
+    <prompt lang="en">Which book did Moses Hess publish in 1862, calling for Jewish national revival?</prompt>
+    <answer correct="false">Seeking Zion</answer>
+    <answer correct="false">The Jewish State</answer>
+    <answer correct="false">Autoemancipation</answer>
+    <answer correct="true">Rome and Jerusalem</answer>
+    <explanation lang="en">Hess, a socialist who once worked with Marx, argued in Rome and Jerusalem that Jews are a nation and need a state in the Land of Israel.</explanation>
+  </question>
+  <question id="bagrut_history_105" level="4">
+    <prompt lang="en">What are Rabbis Yehuda Alkalai and Zvi Hirsch Kalischer called in the history of Zionism?</prompt>
+    <answer correct="false">Heads of Reform Judaism</answer>
+    <answer correct="false">Founders of Hasidism</answer>
+    <answer correct="false">Leaders of the Haskalah</answer>
+    <answer correct="true">Forerunners of Zionism</answer>
+    <explanation lang="en">In the mid-19th century both rabbis urged settling the Land of Israel as a first step to redemption, decades before Herzl.</explanation>
+  </question>
+  <question id="bagrut_history_106" level="1">
+    <prompt lang="en">Which empire ruled the Land of Israel until World War I?</prompt>
+    <answer correct="false">The British Empire</answer>
+    <answer correct="true">The Ottoman Empire</answer>
+    <answer correct="false">The Byzantine Empire</answer>
+    <answer correct="false">The Persian Empire</answer>
+    <explanation lang="en">The Ottoman Turks ruled the land from 1516 until the British conquered it in 1917-1918.</explanation>
+  </question>
+  <question id="bagrut_history_107" level="1">
+    <prompt lang="en">Which country issued the Balfour Declaration in 1917?</prompt>
+    <answer correct="false">Russia</answer>
+    <answer correct="false">France</answer>
+    <answer correct="false">The United States</answer>
+    <answer correct="true">Britain</answer>
+    <explanation lang="en">British Foreign Secretary Arthur Balfour stated that his government viewed with favor a national home for the Jewish people in Palestine.</explanation>
+  </question>
+  <question id="bagrut_history_108" level="4">
+    <prompt lang="en">To whom was the Balfour Declaration, a letter dated November 2, 1917, addressed?</prompt>
+    <answer correct="false">Nahum Sokolow</answer>
+    <answer correct="false">Chaim Weizmann</answer>
+    <answer correct="true">Lord Walter Rothschild</answer>
+    <answer correct="false">Herbert Samuel</answer>
+    <explanation lang="en">Balfour sent it to Lord Rothschild, a leader of British Jewry, asking him to pass it on to the Zionist Federation.</explanation>
+  </question>
+  <question id="bagrut_history_109" level="2">
+    <prompt lang="en">What was NILI?</prompt>
+    <answer correct="false">A Hebrew newspaper in Jaffa</answer>
+    <answer correct="false">A Jewish unit in the Ottoman army</answer>
+    <answer correct="true">A Jewish spy network that helped Britain</answer>
+    <answer correct="false">A farming collective in the Jezreel Valley</answer>
+    <explanation lang="en">NILI, a Hebrew acronym for "The Eternal One of Israel will not lie", passed intelligence on the Ottoman army to Britain in 1915-1917.</explanation>
+  </question>
+  <question id="bagrut_history_110" level="3">
+    <prompt lang="en">Which NILI leader was arrested in Zikhron Ya'akov in 1917 and took her own life after torture?</prompt>
+    <answer correct="false">Rachel Yanait</answer>
+    <answer correct="false">Hannah Szenes</answer>
+    <answer correct="false">Manya Shochat</answer>
+    <answer correct="true">Sarah Aaronsohn</answer>
+    <explanation lang="en">Sarah Aaronsohn ran NILI's base in Zikhron Ya'akov. After the network was exposed she was arrested and tortured but gave nothing away.</explanation>
+  </question>
+  <question id="bagrut_history_111" level="3">
+    <prompt lang="en">Which secret 1916 agreement divided the Middle East between Britain and France?</prompt>
+    <answer correct="false">The Balfour Declaration</answer>
+    <answer correct="true">The Sykes-Picot Agreement</answer>
+    <answer correct="false">The San Remo Conference</answer>
+    <answer correct="false">The Treaty of Versailles</answer>
+    <explanation lang="en">It gave France Syria and Lebanon and Britain Iraq, and placed most of Palestine under international administration.</explanation>
+  </question>
+  <question id="bagrut_history_112" level="2">
+    <prompt lang="en">Which British general entered Jerusalem in December 1917?</prompt>
+    <answer correct="true">Edmund Allenby</answer>
+    <answer correct="false">Bernard Montgomery</answer>
+    <answer correct="false">Herbert Kitchener</answer>
+    <answer correct="false">Orde Wingate</answer>
+    <explanation lang="en">Allenby led the forces that took the land from the Ottomans. He entered the Old City on foot as a sign of respect.</explanation>
+  </question>
+  <question id="bagrut_history_113" level="4">
+    <prompt lang="en">At which conference was it decided in 1920 to give Britain the Mandate for Palestine?</prompt>
+    <answer correct="true">San Remo</answer>
+    <answer correct="false">Versailles</answer>
+    <answer correct="false">Cairo</answer>
+    <answer correct="false">Évian</answer>
+    <explanation lang="en">At San Remo the Allies split up Ottoman lands. The Mandate, which included the Balfour Declaration, was approved in 1922.</explanation>
+  </question>
+  <question id="bagrut_history_114" level="5">
+    <prompt lang="en">Who was the first British High Commissioner for Palestine (1920)?</prompt>
+    <answer correct="false">Alan Cunningham</answer>
+    <answer correct="false">Arthur Wauchope</answer>
+    <answer correct="false">Harold MacMichael</answer>
+    <answer correct="true">Herbert Samuel</answer>
+    <explanation lang="en">Sir Herbert Samuel, a British Jewish politician, served from 1920 to 1925 and set up the Mandate's civil government.</explanation>
+  </question>
+  <question id="bagrut_history_115" level="5">
+    <prompt lang="en">What principle for Jewish immigration did the 1922 Churchill White Paper set?</prompt>
+    <answer correct="false">A total ban on immigration</answer>
+    <answer correct="false">A fixed quota of 1,000 a year</answer>
+    <answer correct="true">Economic absorptive capacity</answer>
+    <answer correct="false">Immigration from Europe only</answer>
+    <explanation lang="en">The 1922 White Paper said immigration should not exceed the country's economic capacity to absorb new arrivals.</explanation>
+  </question>
+  <question id="bagrut_history_116" level="2">
+    <prompt lang="en">In which city were 67 Jews murdered in the 1929 riots?</prompt>
+    <answer correct="false">Jaffa</answer>
+    <answer correct="false">Safed</answer>
+    <answer correct="true">Hebron</answer>
+    <answer correct="false">Tiberias</answer>
+    <explanation lang="en">In the 1929 riots, 67 Jews were killed in Hebron and the old community left the city. Some Jews were saved by Arab neighbors.</explanation>
+  </question>
+  <question id="bagrut_history_117" level="2">
+    <prompt lang="en">In which years did the Great Arab Revolt against British rule and Zionism take place?</prompt>
+    <answer correct="false">1929-1930</answer>
+    <answer correct="false">1920-1921</answer>
+    <answer correct="true">1936-1939</answer>
+    <answer correct="false">1947-1949</answer>
+    <explanation lang="en">Known in the Yishuv as "the Events", it began with a general strike in 1936 and went on in waves of violence until 1939.</explanation>
+  </question>
+  <question id="bagrut_history_118" level="3">
+    <prompt lang="en">Which commission first proposed, in 1937, to split the country into Jewish and Arab states?</prompt>
+    <answer correct="true">The Peel Commission</answer>
+    <answer correct="false">UNSCOP</answer>
+    <answer correct="false">The Shaw Commission</answer>
+    <answer correct="false">The Anglo-American Committee</answer>
+    <explanation lang="en">After the Arab Revolt, the Peel Commission found the Mandate unworkable and proposed a small Jewish state in the Galilee and coastal plain.</explanation>
+  </question>
+  <question id="bagrut_history_119" level="4">
+    <prompt lang="en">How many Jewish immigrants did the 1939 White Paper allow over five years?</prompt>
+    <answer correct="false">30,000</answer>
+    <answer correct="true">75,000</answer>
+    <answer correct="false">150,000</answer>
+    <answer correct="false">300,000</answer>
+    <explanation lang="en">The MacDonald White Paper capped immigration at 75,000 over five years, limited land purchases and promised independence within ten years.</explanation>
+  </question>
+  <question id="bagrut_history_120" level="1">
+    <prompt lang="en">Which underground group, founded in 1920, was the Yishuv's main defense force?</prompt>
+    <answer correct="false">Hashomer</answer>
+    <answer correct="true">The Haganah</answer>
+    <answer correct="false">Lehi</answer>
+    <answer correct="false">The Palmach</answer>
+    <explanation lang="en">The Haganah was set up after the 1920 riots and worked underground under the Yishuv leadership. In 1948 it became the core of the IDF.</explanation>
+  </question>
+  <question id="bagrut_history_121" level="2">
+    <prompt lang="en">Who founded the Revisionist Zionist movement in 1925?</prompt>
+    <answer correct="true">Ze'ev Jabotinsky</answer>
+    <answer correct="false">David Ben-Gurion</answer>
+    <answer correct="false">Menachem Begin</answer>
+    <answer correct="false">Avraham Stern</answer>
+    <explanation lang="en">Jabotinsky demanded a Jewish state on both banks of the Jordan and a Jewish military force. Betar was the movement's youth group.</explanation>
+  </question>
+  <question id="bagrut_history_122" level="1">
+    <prompt lang="en">What was the Haganah's elite force, set up in 1941, called?</prompt>
+    <answer correct="false">The Irgun</answer>
+    <answer correct="false">Lehi</answer>
+    <answer correct="true">The Palmach</answer>
+    <answer correct="false">The Notrim</answer>
+    <explanation lang="en">The Palmach was formed when a German invasion seemed possible. Its fighters trained and worked on kibbutzim and were central in 1948.</explanation>
+  </question>
+  <question id="bagrut_history_123" level="3">
+    <prompt lang="en">Who said: "Fight the war as if there's no White Paper, and the White Paper as if there's no war"?</prompt>
+    <answer correct="true">David Ben-Gurion</answer>
+    <answer correct="false">Chaim Weizmann</answer>
+    <answer correct="false">Ze'ev Jabotinsky</answer>
+    <answer correct="false">Menachem Begin</answer>
+    <explanation lang="en">This set the Yishuv's World War II policy: help Britain against the Nazis while fighting the White Paper's limits.</explanation>
+  </question>
+  <question id="bagrut_history_124" level="5">
+    <prompt lang="en">In which city was the 1942 Biltmore Program, calling for a Jewish commonwealth, adopted?</prompt>
+    <answer correct="false">London</answer>
+    <answer correct="true">New York</answer>
+    <answer correct="false">Basel</answer>
+    <answer correct="false">Jerusalem</answer>
+    <explanation lang="en">At a Zionist conference at the Biltmore Hotel in New York, Ben-Gurion and others called for open immigration and a Jewish commonwealth.</explanation>
+  </question>
+  <question id="bagrut_history_125" level="5">
+    <prompt lang="en">What was "the Saison" (hunting season) of 1944-1945?</prompt>
+    <answer correct="true">The Haganah's campaign against the Irgun</answer>
+    <answer correct="false">A British raid on the kibbutzim</answer>
+    <answer correct="false">A wave of illegal immigration</answer>
+    <answer correct="false">A British ban on Jewish land purchase</answer>
+    <explanation lang="en">The Haganah opposed Irgun attacks on the British during the war. Its members seized Irgun fighters and handed many to the British.</explanation>
+  </question>
+  <question id="bagrut_history_126" level="3">
+    <prompt lang="en">Which group bombed a wing of the King David Hotel, the British headquarters, in 1946?</prompt>
+    <answer correct="false">The Palmach</answer>
+    <answer correct="false">Lehi</answer>
+    <answer correct="true">The Irgun</answer>
+    <answer correct="false">The Haganah</answer>
+    <explanation lang="en">The July 1946 bombing killed 91 people. It was planned within the Hebrew Resistance Movement but carried out by the Irgun.</explanation>
+  </question>
+  <question id="bagrut_history_127" level="4">
+    <prompt lang="en">What was "Black Sabbath" (June 29, 1946)?</prompt>
+    <answer correct="false">Riots in Jerusalem's Old City</answer>
+    <answer correct="false">The Palmach's blowing up of bridges</answer>
+    <answer correct="true">Mass British arrests of Yishuv leaders</answer>
+    <answer correct="false">The sinking of a ship of Holocaust survivors</answer>
+    <explanation lang="en">In Operation Agatha the British arrested thousands, including Jewish Agency leaders, and searched kibbutzim for weapons.</explanation>
+  </question>
+  <question id="bagrut_history_128" level="3">
+    <prompt lang="en">Which immigrant ship with about 4,500 Holocaust survivors was sent back to Europe in 1947?</prompt>
+    <answer correct="false">Patria</answer>
+    <answer correct="false">Struma</answer>
+    <answer correct="false">Altalena</answer>
+    <answer correct="true">Exodus 1947</answer>
+    <explanation lang="en">The British seized the Exodus and returned its passengers to Germany. The affair drew wide sympathy around the world.</explanation>
+  </question>
+  <question id="bagrut_history_129" level="1">
+    <prompt lang="en">On what date did the UN General Assembly vote for the partition of Palestine?</prompt>
+    <answer correct="true">November 29, 1947</answer>
+    <answer correct="false">May 14, 1948</answer>
+    <answer correct="false">November 2, 1917</answer>
+    <answer correct="false">May 15, 1948</answer>
+    <explanation lang="en">On November 29, 1947 it adopted Resolution 181: a Jewish state, an Arab state and an international regime for Jerusalem.</explanation>
+  </question>
+  <question id="bagrut_history_130" level="5">
+    <prompt lang="en">How many states voted for the partition plan (Resolution 181) at the UN?</prompt>
+    <answer correct="true">33</answer>
+    <answer correct="false">25</answer>
+    <answer correct="false">45</answer>
+    <answer correct="false">51</answer>
+    <explanation lang="en">33 states voted for, 13 against and 10 abstained. A two-thirds majority of those voting yes or no was needed.</explanation>
+  </question>
+  <question id="bagrut_history_131" level="4">
+    <prompt lang="en">Who was the Mufti of Jerusalem who led the Arab national movement in Mandate Palestine?</prompt>
+    <answer correct="false">Izz ad-Din al-Qassam</answer>
+    <answer correct="false">Abd al-Qadir al-Husseini</answer>
+    <answer correct="false">Fawzi al-Qawuqji</answer>
+    <answer correct="true">Haj Amin al-Husseini</answer>
+    <explanation lang="en">Haj Amin al-Husseini became Mufti in 1921 and headed the Arab Higher Committee. In World War II he collaborated with Nazi Germany.</explanation>
+  </question>
+  <question id="bagrut_history_132" level="5">
+    <prompt lang="en">Which elected body of the Yishuv chose the National Council (Va'ad Leumi)?</prompt>
+    <answer correct="false">The Zionist Organization</answer>
+    <answer correct="false">The Jewish Agency</answer>
+    <answer correct="true">The Elected Assembly</answer>
+    <answer correct="false">The People's Council</answer>
+    <explanation lang="en">The Elected Assembly, chosen in Yishuv-wide elections from 1920, elected the National Council that ran the Yishuv's internal affairs.</explanation>
+  </question>
+  <question id="bagrut_history_133" level="2">
+    <prompt lang="en">What was "Aliyah Bet" during the Mandate?</prompt>
+    <answer correct="false">Immigration from Arab lands only</answer>
+    <answer correct="false">A second wave of pioneers from Russia</answer>
+    <answer correct="false">Immigration of the wealthy only</answer>
+    <answer correct="true">Immigration defying British limits</answer>
+    <explanation lang="en">Aliyah Bet (ha'apala) brought immigrants without permits, mostly by ship, against the quotas set by the British.</explanation>
+  </question>
+  <question id="bagrut_history_134" level="1">
+    <prompt lang="en">Who led Nazi Germany?</prompt>
+    <answer correct="false">Benito Mussolini</answer>
+    <answer correct="true">Adolf Hitler</answer>
+    <answer correct="false">Joseph Stalin</answer>
+    <answer correct="false">Otto von Bismarck</answer>
+    <explanation lang="en">Hitler led the Nazi Party, became chancellor in 1933 and ruled Germany as a dictator until his death in 1945.</explanation>
+  </question>
+  <question id="bagrut_history_135" level="1">
+    <prompt lang="en">In what year did World War II break out?</prompt>
+    <answer correct="false">1933</answer>
+    <answer correct="false">1914</answer>
+    <answer correct="true">1939</answer>
+    <answer correct="false">1941</answer>
+    <explanation lang="en">The war broke out on September 1, 1939, when Germany invaded Poland. Britain and France declared war two days later.</explanation>
+  </question>
+  <question id="bagrut_history_136" level="1">
+    <prompt lang="en">About how many Jews were murdered in the Holocaust?</prompt>
+    <answer correct="false">About 12 million</answer>
+    <answer correct="false">About one million</answer>
+    <answer correct="false">About 600,000</answer>
+    <answer correct="true">About six million</answer>
+    <explanation lang="en">The Nazis and their helpers murdered about six million Jews, about two-thirds of European Jewry, including some 1.5 million children.</explanation>
+  </question>
+  <question id="bagrut_history_137" level="1">
+    <prompt lang="en">What mark were Jews forced to wear on their clothes in many Nazi-ruled areas?</prompt>
+    <answer correct="false">A green armband</answer>
+    <answer correct="true">A yellow Star of David badge</answer>
+    <answer correct="false">A pointed black hat</answer>
+    <answer correct="false">A blue lapel pin</answer>
+    <explanation lang="en">The Nazis made Jews wear a yellow star, or in some areas a white armband with a blue star, to mark and isolate them.</explanation>
+  </question>
+  <question id="bagrut_history_138" level="1">
+    <prompt lang="en">What was the largest Nazi death camp?</prompt>
+    <answer correct="false">Dachau</answer>
+    <answer correct="true">Auschwitz-Birkenau</answer>
+    <answer correct="false">Theresienstadt</answer>
+    <answer correct="false">Bergen-Belsen</answer>
+    <explanation lang="en">About 1.1 million people were murdered at Auschwitz-Birkenau in Poland, the vast majority of them Jews.</explanation>
+  </question>
+  <question id="bagrut_history_139" level="2">
+    <prompt lang="en">When was Hitler appointed chancellor of Germany?</prompt>
+    <answer correct="true">January 1933</answer>
+    <answer correct="false">September 1939</answer>
+    <answer correct="false">November 1923</answer>
+    <answer correct="false">August 1934</answer>
+    <explanation lang="en">President Hindenburg appointed Hitler chancellor on January 30, 1933. Within months Germany became a dictatorship.</explanation>
+  </question>
+  <question id="bagrut_history_140" level="2">
+    <prompt lang="en">Which 1935 laws stripped German Jews of citizenship and banned marriage with Germans?</prompt>
+    <answer correct="false">The May Laws</answer>
+    <answer correct="false">The Enabling Act</answer>
+    <answer correct="true">The Nuremberg Laws</answer>
+    <answer correct="false">The Weimar Laws</answer>
+    <explanation lang="en">The Nuremberg Laws (September 1935) defined a Jew by descent, not religion, and made Jews subjects without rights.</explanation>
+  </question>
+  <question id="bagrut_history_141" level="1">
+    <prompt lang="en">What was Kristallnacht in November 1938?</prompt>
+    <answer correct="false">The start of the Warsaw Ghetto Uprising</answer>
+    <answer correct="false">An air raid on London</answer>
+    <answer correct="false">The burning of the Reichstag</answer>
+    <answer correct="true">A pogrom in Germany and Austria</answer>
+    <explanation lang="en">On November 9-10, 1938, hundreds of synagogues were burned, shops smashed, dozens of Jews killed and about 30,000 sent to camps.</explanation>
+  </question>
+  <question id="bagrut_history_142" level="3">
+    <prompt lang="en">What was a Judenrat?</prompt>
+    <answer correct="false">A Yishuv rescue committee</answer>
+    <answer correct="false">A Jewish underground in Warsaw</answer>
+    <answer correct="false">German police in occupied areas</answer>
+    <answer correct="true">A Nazi-appointed Jewish council</answer>
+    <explanation lang="en">The Nazis set up a Judenrat in each community to carry out their orders. It also ran food, work and health under impossible conditions.</explanation>
+  </question>
+  <question id="bagrut_history_143" level="1">
+    <prompt lang="en">Which Israeli institution grants the title "Righteous Among the Nations"?</prompt>
+    <answer correct="true">Yad Vashem</answer>
+    <answer correct="false">The Knesset</answer>
+    <answer correct="false">The Supreme Court</answer>
+    <answer correct="false">The Foreign Ministry</answer>
+    <explanation lang="en">Yad Vashem gives the title to non-Jews who risked their lives to save Jews in the Holocaust. Tens of thousands have been recognized.</explanation>
+  </question>
+  <question id="bagrut_history_144" level="2">
+    <prompt lang="en">Which was the largest ghetto in occupied Europe?</prompt>
+    <answer correct="false">The Lodz Ghetto</answer>
+    <answer correct="true">The Warsaw Ghetto</answer>
+    <answer correct="false">The Vilna Ghetto</answer>
+    <answer correct="false">The Krakow Ghetto</answer>
+    <explanation lang="en">More than 400,000 people were crammed into the Warsaw Ghetto. Many died of hunger and disease, and many were murdered at Treblinka in 1942.</explanation>
+  </question>
+  <question id="bagrut_history_145" level="2">
+    <prompt lang="en">Who commanded the Warsaw Ghetto Uprising?</prompt>
+    <answer correct="false">Abba Kovner</answer>
+    <answer correct="true">Mordechai Anielewicz</answer>
+    <answer correct="false">Yitzhak Zuckerman</answer>
+    <answer correct="false">Adam Czerniaków</answer>
+    <explanation lang="en">Mordechai Anielewicz commanded the Jewish Combat Organization (ZOB). He fell in the bunker at 18 Mila Street in May 1943.</explanation>
+  </question>
+  <question id="bagrut_history_146" level="3">
+    <prompt lang="en">When did the Warsaw Ghetto Uprising break out?</prompt>
+    <answer correct="true">April 1943</answer>
+    <answer correct="false">September 1939</answer>
+    <answer correct="false">January 1945</answer>
+    <answer correct="false">June 1941</answer>
+    <explanation lang="en">It broke out on April 19, 1943, the eve of Passover, as the Germans came to liquidate the ghetto. The fighters held out for almost a month.</explanation>
+  </question>
+  <question id="bagrut_history_147" level="3">
+    <prompt lang="en">At which 1942 conference did Nazi officials coordinate the "Final Solution"?</prompt>
+    <answer correct="true">The Wannsee Conference</answer>
+    <answer correct="false">The Munich Conference</answer>
+    <answer correct="false">The Évian Conference</answer>
+    <answer correct="false">The Yalta Conference</answer>
+    <explanation lang="en">At Wannsee near Berlin (January 20, 1942), senior Nazi officials coordinated the deportation and murder of Europe's Jews.</explanation>
+  </question>
+  <question id="bagrut_history_148" level="4">
+    <prompt lang="en">Who chaired the Wannsee Conference?</prompt>
+    <answer correct="true">Reinhard Heydrich</answer>
+    <answer correct="false">Heinrich Himmler</answer>
+    <answer correct="false">Adolf Eichmann</answer>
+    <answer correct="false">Hermann Göring</answer>
+    <explanation lang="en">Heydrich, head of the Reich Security Main Office, convened and ran it. Eichmann was in charge of its minutes.</explanation>
+  </question>
+  <question id="bagrut_history_149" level="3">
+    <prompt lang="en">What were the Einsatzgruppen?</prompt>
+    <answer correct="false">Labor camps in Germany</answer>
+    <answer correct="true">Mobile SS killing units</answer>
+    <answer correct="false">Ghettos in eastern Poland</answer>
+    <answer correct="false">Jewish partisan units</answer>
+    <explanation lang="en">After the 1941 invasion of the USSR they shot more than a million Jews, helped by police and local collaborators.</explanation>
+  </question>
+  <question id="bagrut_history_150" level="4">
+    <prompt lang="en">At which ravine near Kyiv were about 33,000 Jews murdered in two days in September 1941?</prompt>
+    <answer correct="true">Babi Yar</answer>
+    <answer correct="false">Ponary</answer>
+    <answer correct="false">Rumbula</answer>
+    <answer correct="false">Chełmno</answer>
+    <explanation lang="en">On September 29-30, 1941, German units and their helpers shot 33,771 Jews at Babi Yar, one of the largest massacres of the Holocaust.</explanation>
+  </question>
+  <question id="bagrut_history_151" level="1">
+    <prompt lang="en">What was the name of the book Hitler wrote in the mid-1920s setting out his ideas?</prompt>
+    <answer correct="false">The Protocols</answer>
+    <answer correct="false">Das Kapital</answer>
+    <answer correct="true">Mein Kampf</answer>
+    <answer correct="false">Foundations of the 19th Century</answer>
+    <explanation lang="en">Hitler began Mein Kampf ("My Struggle") in prison after his failed 1923 coup. It is full of Jew-hatred and racial theory.</explanation>
+  </question>
+  <question id="bagrut_history_152" level="4">
+    <prompt lang="en">Which March 1933 law let Hitler's government make laws without the Reichstag?</prompt>
+    <answer correct="true">The Enabling Act</answer>
+    <answer correct="false">The Nuremberg Laws</answer>
+    <answer correct="false">The Weimar Constitution</answer>
+    <answer correct="false">The Treaty of Versailles</answer>
+    <explanation lang="en">The Enabling Act (March 1933) gave lawmaking power to the cabinet and paved the way for Hitler's dictatorship.</explanation>
+  </question>
+  <question id="bagrut_history_153" level="4">
+    <prompt lang="en">What was the subject of the Évian Conference in July 1938?</prompt>
+    <answer correct="true">Jewish refugees from Germany and Austria</answer>
+    <answer correct="false">The partition of Czechoslovakia</answer>
+    <answer correct="false">The partition of Palestine</answer>
+    <answer correct="false">Limits on the rearmament of Nazi Germany</answer>
+    <explanation lang="en">32 countries took part. Almost all refused to take in more Jewish refugees, which the Nazis read as a sign of the world's indifference.</explanation>
+  </question>
+  <question id="bagrut_history_154" level="5">
+    <prompt lang="en">Which Warsaw Ghetto Judenrat head took his own life in July 1942 as deportations began?</prompt>
+    <answer correct="false">Moshe Merin</answer>
+    <answer correct="false">Chaim Rumkowski</answer>
+    <answer correct="false">Jacob Gens</answer>
+    <answer correct="true">Adam Czerniaków</answer>
+    <explanation lang="en">Unable to save the ghetto's children, Czerniaków took poison on July 23, 1942, a day after the great deportation to Treblinka began.</explanation>
+  </question>
+  <question id="bagrut_history_155" level="5">
+    <prompt lang="en">Who wrote in a Vilna Ghetto manifesto (1942): "Let us not go like sheep to the slaughter"?</prompt>
+    <answer correct="true">Abba Kovner</answer>
+    <answer correct="false">Mordechai Anielewicz</answer>
+    <answer correct="false">Yitzhak Wittenberg</answer>
+    <answer correct="false">Hannah Szenes</answer>
+    <explanation lang="en">In the manifesto read on January 1, 1942, Kovner said the deportations to Ponary were systematic murder and urged youth to resist.</explanation>
+  </question>
+  <question id="bagrut_history_156" level="3">
+    <prompt lang="en">Which Yishuv parachutist and poet was executed in Hungary in 1944?</prompt>
+    <answer correct="false">Sarah Aaronsohn</answer>
+    <answer correct="false">Rachel Bluwstein</answer>
+    <answer correct="true">Hannah Szenes</answer>
+    <answer correct="false">Zivia Lubetkin</answer>
+    <explanation lang="en">Hannah Szenes parachuted into Yugoslavia in 1944, was caught at the Hungarian border and executed in Budapest. She wrote "Eli, Eli".</explanation>
+  </question>
+  <question id="bagrut_history_157" level="5">
+    <prompt lang="en">At which camp did killing in gas vans begin as early as December 1941?</prompt>
+    <answer correct="false">Sobibor</answer>
+    <answer correct="false">Treblinka</answer>
+    <answer correct="false">Majdanek</answer>
+    <answer correct="true">Chełmno</answer>
+    <explanation lang="en">Chełmno, near Lodz, was the first extermination camp. Jews were killed in vans whose exhaust was piped into the cargo space.</explanation>
+  </question>
+  <question id="bagrut_history_158" level="5">
+    <prompt lang="en">Which death camps were part of Operation Reinhard?</prompt>
+    <answer correct="false">Dachau, Buchenwald and Sachsenhausen</answer>
+    <answer correct="true">Belzec, Sobibor and Treblinka</answer>
+    <answer correct="false">Theresienstadt, Ravensbrück, Mauthausen</answer>
+    <answer correct="false">Bergen-Belsen, Neuengamme and Stutthof</answer>
+    <explanation lang="en">Named after Heydrich, Operation Reinhard murdered about 1.7 million Jews, mostly from Poland, in these three camps in 1942-1943.</explanation>
+  </question>
+  <question id="bagrut_history_159" level="2">
+    <prompt lang="en">On which Hebrew date is Israel's Holocaust and Heroism Remembrance Day?</prompt>
+    <answer correct="false">5 Iyar</answer>
+    <answer correct="true">27 Nisan</answer>
+    <answer correct="false">9 Av</answer>
+    <answer correct="false">25 Kislev</answer>
+    <explanation lang="en">The Knesset chose 27 Nisan, close to the Warsaw Ghetto Uprising that began at Passover, and between Passover and Independence Day.</explanation>
+  </question>
+  <question id="bagrut_history_160" level="5">
+    <prompt lang="en">What name was given to the Holocaust survivors gathered in Europe after the war?</prompt>
+    <answer correct="true">She'erit HaPletah</answer>
+    <answer correct="false">The Desert Generation</answer>
+    <answer correct="false">Hovevei Zion</answer>
+    <answer correct="false">Shavei Zion</answer>
+    <explanation lang="en">She'erit HaPletah ("the surviving remnant"), a biblical phrase, named the survivors, many in DP camps in Germany, Austria and Italy.</explanation>
+  </question>
+  <question id="bagrut_history_161" level="4">
+    <prompt lang="en">What was the "Bricha" of 1944-1948?</prompt>
+    <answer correct="false">The prisoner escape from Sobibor</answer>
+    <answer correct="false">Nazis fleeing to South America</answer>
+    <answer correct="true">Survivors' organized flight westward</answer>
+    <answer correct="false">Moving children from Germany to Britain</answer>
+    <explanation lang="en">The Bricha moved about 250,000 survivors from Eastern Europe to DP camps and seaports, and many went on to the Land of Israel.</explanation>
+  </question>
+  <question id="bagrut_history_162" level="2">
+    <prompt lang="en">In which city were the top Nazi leaders tried in 1945-1946?</prompt>
+    <answer correct="true">Nuremberg</answer>
+    <answer correct="false">Berlin</answer>
+    <answer correct="false">The Hague</answer>
+    <answer correct="false">Munich</answer>
+    <explanation lang="en">The international tribunal at Nuremberg tried 22 senior Nazis for war crimes and crimes against humanity. 12 were sentenced to death.</explanation>
+  </question>
+  <question id="bagrut_history_163" level="2">
+    <prompt lang="en">In which city was Adolf Eichmann tried in 1961?</prompt>
+    <answer correct="false">Vienna</answer>
+    <answer correct="false">Nuremberg</answer>
+    <answer correct="false">Buenos Aires</answer>
+    <answer correct="true">Jerusalem</answer>
+    <explanation lang="en">The Mossad caught Eichmann in Argentina in 1960. His trial in Jerusalem brought the Holocaust to a wide public, and he was hanged in 1962.</explanation>
+  </question>
+  <question id="bagrut_history_164" level="5">
+    <prompt lang="en">How many Jews were deported from Hungary, mostly to Auschwitz, in spring and summer 1944?</prompt>
+    <answer correct="false">About 1,200,000</answer>
+    <answer correct="false">About 43,000</answer>
+    <answer correct="true">About 437,000</answer>
+    <answer correct="false">About 100,000</answer>
+    <explanation lang="en">After the German occupation in March 1944, the Nazis and Hungarian gendarmes deported about 437,000 Jews in under two months.</explanation>
+  </question>
+  <question id="bagrut_history_165" level="1">
+    <prompt lang="en">In which city did Anne Frank hide with her family and write her diary?</prompt>
+    <answer correct="false">Paris</answer>
+    <answer correct="false">Berlin</answer>
+    <answer correct="true">Amsterdam</answer>
+    <answer correct="false">Brussels</answer>
+    <explanation lang="en">The Franks hid in a secret annex in Amsterdam in 1942-1944. Anne died in Bergen-Belsen in 1945; her diary was published after the war.</explanation>
+  </question>
+  <question id="bagrut_history_166" level="5">
+    <prompt lang="en">Which brothers set up a partisan camp in the forests of Belarus that saved over 1,200 Jews?</prompt>
+    <answer correct="true">The Bielski brothers</answer>
+    <answer correct="false">The Aaronsohn brothers</answer>
+    <answer correct="false">The Scholl siblings</answer>
+    <answer correct="false">The Levinson brothers</answer>
+    <explanation lang="en">Tuvia, Asael and Zus Bielski ran a family camp in the Naliboki forest that took in every Jew who came, including the old and children.</explanation>
+  </question>
+  <question id="bagrut_history_167" level="3">
+    <prompt lang="en">Which educator and doctor went with his orphans when they were deported to Treblinka in 1942?</prompt>
+    <answer correct="false">Yitzhak Katzenelson</answer>
+    <answer correct="false">Emanuel Ringelblum</answer>
+    <answer correct="false">Adam Czerniaków</answer>
+    <answer correct="true">Janusz Korczak</answer>
+    <explanation lang="en">Korczak turned down offers to save himself, and in August 1942 he walked with about 200 children and staff to the train to Treblinka.</explanation>
+  </question>
+  <question id="bagrut_history_168" level="1">
+    <prompt lang="en">In what year was the State of Israel declared?</prompt>
+    <answer correct="false">1917</answer>
+    <answer correct="false">1947</answer>
+    <answer correct="false">1949</answer>
+    <answer correct="true">1948</answer>
+    <explanation lang="en">The state was declared on May 14, 1948, the day before the British Mandate ended.</explanation>
+  </question>
+  <question id="bagrut_history_169" level="1">
+    <prompt lang="en">Who read out the Declaration of Independence at the founding ceremony?</prompt>
+    <answer correct="true">David Ben-Gurion</answer>
+    <answer correct="false">Chaim Weizmann</answer>
+    <answer correct="false">Moshe Sharett</answer>
+    <answer correct="false">Menachem Begin</answer>
+    <explanation lang="en">Ben-Gurion, head of the People's Administration, read the declaration, and members of the People's Council signed it.</explanation>
+  </question>
+  <question id="bagrut_history_170" level="1">
+    <prompt lang="en">In which city was the State of Israel declared?</prompt>
+    <answer correct="true">Tel Aviv</answer>
+    <answer correct="false">Jerusalem</answer>
+    <answer correct="false">Haifa</answer>
+    <answer correct="false">Rehovot</answer>
+    <explanation lang="en">The ceremony was held at the Tel Aviv Museum (Dizengoff House) on Rothschild Boulevard, as Jerusalem was under siege.</explanation>
+  </question>
+  <question id="bagrut_history_171" level="1">
+    <prompt lang="en">Who was the first President of Israel?</prompt>
+    <answer correct="false">Zalman Shazar</answer>
+    <answer correct="false">David Ben-Gurion</answer>
+    <answer correct="false">Yitzhak Ben-Zvi</answer>
+    <answer correct="true">Chaim Weizmann</answer>
+    <explanation lang="en">Chaim Weizmann, scientist and veteran Zionist leader, was elected president in 1949. Yitzhak Ben-Zvi was elected after his death in 1952.</explanation>
+  </question>
+  <question id="bagrut_history_172" level="2">
+    <prompt lang="en">On which Hebrew date was the State of Israel declared?</prompt>
+    <answer correct="false">27 Nisan 5708</answer>
+    <answer correct="false">29 Kislev 5708</answer>
+    <answer correct="true">5 Iyar 5708</answer>
+    <answer correct="false">15 Shevat 5709</answer>
+    <explanation lang="en">5 Iyar 5708 was May 14, 1948. Independence Day falls on 5 Iyar, sometimes moved a day or two to avoid the Sabbath.</explanation>
+  </question>
+  <question id="bagrut_history_173" level="2">
+    <prompt lang="en">Which country's army invaded Israel from the south in May 1948?</prompt>
+    <answer correct="false">Syria</answer>
+    <answer correct="false">Iraq</answer>
+    <answer correct="true">Egypt</answer>
+    <answer correct="false">Lebanon</answer>
+    <explanation lang="en">On May 15, 1948, Egypt, Transjordan, Syria, Iraq and Lebanon invaded. Egypt's army advanced from the south, along the coast and the Negev.</explanation>
+  </question>
+  <question id="bagrut_history_174" level="3">
+    <prompt lang="en">What was the goal of Operation Nachshon in April 1948?</prompt>
+    <answer correct="false">Capturing Beersheba</answer>
+    <answer correct="false">Capturing Eilat</answer>
+    <answer correct="false">Taking the Galilee</answer>
+    <answer correct="true">Opening the road to Jerusalem</answer>
+    <explanation lang="en">Nachshon was the Haganah's first large operation. It briefly opened the road to besieged Jerusalem and let convoys through.</explanation>
+  </question>
+  <question id="bagrut_history_175" level="3">
+    <prompt lang="en">What was the "Burma Road" in the War of Independence?</prompt>
+    <answer correct="false">The coastal road to Haifa</answer>
+    <answer correct="false">The supply road to the Negev</answer>
+    <answer correct="true">A bypass road to besieged Jerusalem</answer>
+    <answer correct="false">A smugglers' route from Lebanon</answer>
+    <explanation lang="en">In June 1948 a dirt road was cut through the Jerusalem hills to bypass Latrun, bringing food and arms to the besieged city.</explanation>
+  </question>
+  <question id="bagrut_history_176" level="4">
+    <prompt lang="en">Which bloc of settlements fell to the Arab Legion on May 13, 1948, a day before independence?</prompt>
+    <answer correct="false">Gush Katif</answer>
+    <answer correct="true">Gush Etzion</answer>
+    <answer correct="false">Gush Segev</answer>
+    <answer correct="false">Gush Halutza</answer>
+    <explanation lang="en">After a long siege Gush Etzion fell. Most defenders of Kfar Etzion were killed, and the other settlements surrendered the next day.</explanation>
+  </question>
+  <question id="bagrut_history_177" level="3">
+    <prompt lang="en">What was the Altalena?</prompt>
+    <answer correct="false">An immigrant ship that sank in 1942</answer>
+    <answer correct="true">An Irgun arms ship shelled in 1948</answer>
+    <answer correct="false">An operation to capture Eilat</answer>
+    <answer correct="false">A fortress on the road to Jerusalem</answer>
+    <explanation lang="en">During the June 1948 truce, Ben-Gurion ordered the ship stopped. Fighting at Kfar Vitkin and Tel Aviv killed 16 Irgun men and 3 soldiers.</explanation>
+  </question>
+  <question id="bagrut_history_178" level="4">
+    <prompt lang="en">In which operation did the IDF reach Umm Rashrash (Eilat) in March 1949?</prompt>
+    <answer correct="false">Operation Horev</answer>
+    <answer correct="false">Operation Yoav</answer>
+    <answer correct="true">Operation Uvda</answer>
+    <answer correct="false">Operation Hiram</answer>
+    <explanation lang="en">In Operation Uvda, IDF troops reached the Red Sea shore and raised the "Ink Flag", an improvised flag drawn in ink.</explanation>
+  </question>
+  <question id="bagrut_history_179" level="4">
+    <prompt lang="en">Which UN mediator was assassinated in Jerusalem in September 1948?</prompt>
+    <answer correct="false">Dag Hammarskjöld</answer>
+    <answer correct="false">Ralph Bunche</answer>
+    <answer correct="true">Folke Bernadotte</answer>
+    <answer correct="false">U Thant</answer>
+    <explanation lang="en">The Swedish count was killed by Lehi members, who opposed his plan to take Jerusalem and the Negev out of the Jewish state.</explanation>
+  </question>
+  <question id="bagrut_history_180" level="5">
+    <prompt lang="en">On which island were Israel's 1949 armistice agreements with Egypt and Jordan signed?</prompt>
+    <answer correct="false">Malta</answer>
+    <answer correct="false">Cyprus</answer>
+    <answer correct="false">Crete</answer>
+    <answer correct="true">Rhodes</answer>
+    <explanation lang="en">UN mediator Ralph Bunche led the talks in Rhodes. The agreement with Egypt, signed in February 1949, was the first.</explanation>
+  </question>
+  <question id="bagrut_history_181" level="3">
+    <prompt lang="en">What is the "Green Line"?</prompt>
+    <answer correct="false">The 1906 border with Egypt</answer>
+    <answer correct="false">The 1947 partition plan border</answer>
+    <answer correct="true">The 1949 armistice lines</answer>
+    <answer correct="false">The 1967 ceasefire line</answer>
+    <explanation lang="en">It was named for the green ink used on the armistice maps and served as Israel's de facto border until 1967.</explanation>
+  </question>
+  <question id="bagrut_history_182" level="5">
+    <prompt lang="en">On which front was Operation Yoav fought in October 1948?</prompt>
+    <answer correct="false">The Jordan Valley, against Syria</answer>
+    <answer correct="false">The Galilee, against Arab volunteers</answer>
+    <answer correct="false">Jerusalem, against the Arab Legion</answer>
+    <answer correct="true">The Negev, against Egypt</answer>
+    <explanation lang="en">Operation Yoav broke Egypt's blockade of the Negev settlements and led to the capture of Beersheba on October 21, 1948.</explanation>
+  </question>
+  <question id="bagrut_history_183" level="5">
+    <prompt lang="en">Which March 1948 Haganah plan aimed to secure the Jewish state's territory and roads?</prompt>
+    <answer correct="false">The Biltmore Program</answer>
+    <answer correct="true">Plan Dalet (Plan D)</answer>
+    <answer correct="false">The Allon Plan</answer>
+    <answer correct="false">The Marshall Plan</answer>
+    <explanation lang="en">Plan D called for taking positions, villages and roads to secure the state's area ahead of the expected Arab invasion.</explanation>
+  </question>
+  <question id="bagrut_history_184" level="3">
+    <prompt lang="en">What do Palestinians call the 1948 war and their displacement?</prompt>
+    <answer correct="true">The Nakba</answer>
+    <answer correct="false">The Intifada</answer>
+    <answer correct="false">The Naksa</answer>
+    <answer correct="false">Land Day</answer>
+    <explanation lang="en">Nakba means catastrophe. During the war about 700,000 Palestinian Arabs fled or were expelled from their homes and became refugees.</explanation>
+  </question>
+  <question id="bagrut_history_185" level="1">
+    <prompt lang="en">Which 1950 law gives every Jew the right to immigrate to Israel?</prompt>
+    <answer correct="false">The Nationality Law</answer>
+    <answer correct="true">The Law of Return</answer>
+    <answer correct="false">Basic Law: The Knesset</answer>
+    <answer correct="false">The State Education Law</answer>
+    <explanation lang="en">The Law of Return says every Jew has the right to come to Israel. In 1970 it was extended to children, grandchildren and spouses of Jews.</explanation>
+  </question>
+  <question id="bagrut_history_186" level="1">
+    <prompt lang="en">What were the ma'abarot of the early 1950s?</prompt>
+    <answer correct="false">Departure ports in Europe</answer>
+    <answer correct="false">Army bases near the border</answer>
+    <answer correct="false">New kibbutzim in the Negev</answer>
+    <answer correct="true">Temporary camps for new immigrants</answer>
+    <explanation lang="en">Immigrants lived in tents and tin huts, sometimes for years, until permanent homes were built. At the peak over 200,000 people lived there.</explanation>
+  </question>
+  <question id="bagrut_history_187" level="5">
+    <prompt lang="en">Which minister ran the austerity (tzena) regime in Israel's early years?</prompt>
+    <answer correct="false">Levi Eshkol</answer>
+    <answer correct="true">Dov Yosef</answer>
+    <answer correct="false">Pinhas Sapir</answer>
+    <answer correct="false">Moshe Sharett</answer>
+    <explanation lang="en">In the early 1950s, austerity rationed food and goods with coupons. Minister Dov Yosef ran it, and a black market grew alongside it.</explanation>
+  </question>
+  <question id="bagrut_history_188" level="2">
+    <prompt lang="en">The Jews of which country were flown to Israel in Operation On Wings of Eagles (Magic Carpet)?</prompt>
+    <answer correct="false">Iraq</answer>
+    <answer correct="true">Yemen</answer>
+    <answer correct="false">Morocco</answer>
+    <answer correct="false">Ethiopia</answer>
+    <explanation lang="en">In 1949-1950 about 49,000 Jews from Yemen and Aden were flown to Israel, echoing the verse "I bore you on eagles' wings".</explanation>
+  </question>
+  <question id="bagrut_history_189" level="4">
+    <prompt lang="en">The Jews of which country came to Israel in Operation Ezra and Nehemiah in 1950-1951?</prompt>
+    <answer correct="false">Yemen</answer>
+    <answer correct="true">Iraq</answer>
+    <answer correct="false">Syria</answer>
+    <answer correct="false">Iran</answer>
+    <explanation lang="en">After a law let them give up their citizenship, about 120,000 Iraqi Jews, nearly the whole ancient community, came within about a year.</explanation>
+  </question>
+  <question id="bagrut_history_190" level="3">
+    <prompt lang="en">With which country did Israel sign the Reparations Agreement in 1952?</prompt>
+    <answer correct="false">Poland</answer>
+    <answer correct="false">East Germany</answer>
+    <answer correct="false">Austria</answer>
+    <answer correct="true">West Germany</answer>
+    <explanation lang="en">In the Luxembourg Agreement, West Germany agreed to pay Israel 3 billion marks, mostly in goods and services.</explanation>
+  </question>
+  <question id="bagrut_history_191" level="3">
+    <prompt lang="en">What happened to Israel's Jewish population between 1948 and 1951?</prompt>
+    <answer correct="false">It grew about fivefold</answer>
+    <answer correct="false">It grew by only about 10%</answer>
+    <answer correct="false">It shrank due to emigration</answer>
+    <answer correct="true">It roughly doubled</answer>
+    <explanation lang="en">Mass immigration brought about 690,000 people, Holocaust survivors and Jews from Muslim lands, and the Jewish population about doubled.</explanation>
+  </question>
+  <question id="bagrut_history_192" level="5">
+    <prompt lang="en">What did the Knesset's 1950 Harari Decision establish?</prompt>
+    <answer correct="false">Jerusalem as Israel's capital</answer>
+    <answer correct="true">A constitution built chapter by chapter</answer>
+    <answer correct="false">Hebrew as the official language</answer>
+    <answer correct="false">That the Law of Return applies to every Jew</answer>
+    <explanation lang="en">Instead of one constitution, the Knesset decided it would be written in chapters, each a Basic Law, to be combined later.</explanation>
+  </question>
+  <question id="bagrut_history_193" level="3">
+    <prompt lang="en">What was the "melting pot" idea in Israel's early years?</prompt>
+    <answer correct="false">Building a metal industry</answer>
+    <answer correct="false">Separating immigrants by country of origin</answer>
+    <answer correct="true">Merging immigrants into one identity</answer>
+    <answer correct="false">Founding towns only in the Negev</answer>
+    <explanation lang="en">The policy sought to shape a "new Israeli" at the expense of the traditions immigrants brought, so it also drew criticism.</explanation>
+  </question>
+  <question id="bagrut_history_194" level="4">
+    <prompt lang="en">Which leader is identified with "mamlachtiyut" (statism), such as disbanding the Palmach?</prompt>
+    <answer correct="false">Levi Eshkol</answer>
+    <answer correct="false">Menachem Begin</answer>
+    <answer correct="false">Moshe Sharett</answer>
+    <answer correct="true">David Ben-Gurion</answer>
+    <explanation lang="en">Ben-Gurion insisted that bodies run by parties and movements, such as fighting units and school streams, come under the state.</explanation>
+  </question>
+  <question id="bagrut_history_195" level="5">
+    <prompt lang="en">Which 1953 law abolished the party-run "streams" in education?</prompt>
+    <answer correct="true">The State Education Law</answer>
+    <answer correct="false">The Compulsory Education Law</answer>
+    <answer correct="false">The Law of Return</answer>
+    <answer correct="false">The Hours of Work and Rest Law</answer>
+    <explanation lang="en">It replaced the party-linked school streams (Labor, General and Mizrachi) with state and state-religious education.</explanation>
+  </question>
+  <question id="bagrut_history_196" level="4">
+    <prompt lang="en">Who led the stormy protest against the reparations deal with Germany in 1952?</prompt>
+    <answer correct="false">David Ben-Gurion</answer>
+    <answer correct="true">Menachem Begin</answer>
+    <answer correct="false">Levi Eshkol</answer>
+    <answer correct="false">Yitzhak Ben-Zvi</answer>
+    <explanation lang="en">Begin spoke at a Jerusalem rally against taking "blood money", and protesters clashed with police near the Knesset.</explanation>
+  </question>
+  <question id="bagrut_history_197" level="1">
+    <prompt lang="en">Who was Israel's first Prime Minister?</prompt>
+    <answer correct="true">David Ben-Gurion</answer>
+    <answer correct="false">Golda Meir</answer>
+    <answer correct="false">Moshe Sharett</answer>
+    <answer correct="false">Levi Eshkol</answer>
+    <explanation lang="en">Ben-Gurion led the government in 1948-1953 and again in 1955-1963, with Moshe Sharett in between.</explanation>
+  </question>
+  <question id="bagrut_history_198" level="3">
+    <prompt lang="en">What were the "development towns" of the 1950s?</prompt>
+    <answer correct="true">New towns for immigrants in the periphery</answer>
+    <answer correct="false">Wealthy neighborhoods in Tel Aviv</answer>
+    <answer correct="false">First Aliyah moshavot</answer>
+    <answer correct="false">IDF training bases</answer>
+    <explanation lang="en">Towns such as Dimona, Yeruham and Kiryat Shmona were settled with new immigrants to spread out the population and strengthen border areas.</explanation>
+  </question>
+  <question id="bagrut_history_199" level="5">
+    <prompt lang="en">In which city did the 1959 Wadi Salib riots, a protest by North African immigrants, break out?</prompt>
+    <answer correct="true">Haifa</answer>
+    <answer correct="false">Beersheba</answer>
+    <answer correct="false">Jerusalem</answer>
+    <answer correct="false">Ashdod</answer>
+    <explanation lang="en">Riots broke out in Haifa's Wadi Salib quarter after a policeman shot a resident, exposing Moroccan immigrants' sense of discrimination.</explanation>
+  </question>
+  <question id="bagrut_history_200" level="4">
+    <prompt lang="en">When were the elections for the assembly that became the First Knesset held?</prompt>
+    <answer correct="false">May 1948</answer>
+    <answer correct="true">January 1949</answer>
+    <answer correct="false">November 1947</answer>
+    <answer correct="false">July 1951</answer>
+    <explanation lang="en">The elections were held on January 25, 1949. Mapai, led by Ben-Gurion, won the most seats.</explanation>
+  </question>
+</question-bank>

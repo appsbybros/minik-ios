@@ -1,12 +1,16 @@
 import Foundation
 
-// Port of model/TripleShotCharacters.kt (TripleShotGame 6c38131). Spec 01 section 7.3.
+// Port of model/TripleShotCharacters.kt (TripleShotGame 111205e: character 32 is "Dunkicorn" since 69f01a4; real
+// heights in metres, the jumping rating, the owner's 2026-12-03 ratings and Kyra apart from Gaya since d01feaf; the
+// "nova" character is just "Mia" since cf1fc93). Spec 01 section 7.3.
 
 /**
  * Basketball ability ratings shared by human-controlled characters and character bots.
  *
- * All values are 0..100 game ratings, not literal real-world measurements. `height` is a
- * gameplay height/reach rating so very different character designs can use the same model.
+ * All values except [heightM] are 0..100 game ratings. [heightM] is the character's real height in metres (owner,
+ * 2026-12-03: "it's not really a 0 to 100 quality"); it replaced the old 0..100 `height` rating. Height and
+ * [jumping] decide reach for rebounds, blocks and dunks (game/PlayerBody, game/BlockRules) and the size the
+ * character is drawn at (game/PlayerSize). Ratings are never saved: they are read from the roster below.
  */
 struct BasketballRatings: Hashable {
     var inside: Int
@@ -14,7 +18,8 @@ struct BasketballRatings: Hashable {
     var threePoint: Int
     var speed: Int
     var strength: Int
-    var height: Int
+    /** Real height in metres, to the top of the head. */
+    var heightM: Float
     var blocking: Int
     var stealing: Int
     var ballHandling: Int
@@ -37,7 +42,7 @@ struct BasketballRatings: Hashable {
         threePoint: Int,
         speed: Int,
         strength: Int,
-        height: Int,
+        heightM: Float = BasketballRatings.REFERENCE_HEIGHT_M,
         blocking: Int,
         stealing: Int,
         ballHandling: Int,
@@ -53,7 +58,7 @@ struct BasketballRatings: Hashable {
         self.threePoint = threePoint
         self.speed = speed
         self.strength = strength
-        self.height = height
+        self.heightM = heightM
         self.blocking = blocking
         self.stealing = stealing
         self.ballHandling = ballHandling
@@ -63,13 +68,16 @@ struct BasketballRatings: Hashable {
         self.offense = offense
         self.weight = weight
         self.jumping = jumping
+        precondition(
+            heightM >= BasketballRatings.MIN_HEIGHT_M && heightM <= BasketballRatings.MAX_HEIGHT_M,
+            "Character height must be in \(BasketballRatings.MIN_HEIGHT_M)..\(BasketballRatings.MAX_HEIGHT_M) m."
+        )
         for value in [
             inside,
             midRange,
             threePoint,
             speed,
             strength,
-            height,
             blocking,
             stealing,
             ballHandling,
@@ -95,6 +103,27 @@ struct BasketballRatings: Hashable {
     /// Positional form (Kotlin `shootingFor(zone)`).
     func shootingFor(_ zone: ShotZone) -> Int {
         return shootingFor(zone: zone)
+    }
+
+    /**
+     * Height as a 0..100 size score for the computer's role and matchup choices, which weigh it against other
+     * 0..100 ratings: [SIZE_ZERO_M] scores 0 and [SIZE_HUNDRED_M] scores 100 (Buddy 1.28 m = 10, Flare 1.90 m = 87).
+     * Reach itself always uses the real [heightM].
+     */
+    var sizeRating: Int {
+        return BasketballRatings.sizeRatingFor(heightM)
+    }
+
+    // Kotlin companion object.
+    /** The height every player was treated as before real heights (the old roster's middle), metres. */
+    static let REFERENCE_HEIGHT_M: Float = 1.73
+    static let MIN_HEIGHT_M: Float = 0.8
+    static let MAX_HEIGHT_M: Float = 2.6
+    static let SIZE_ZERO_M: Float = 1.20
+    static let SIZE_HUNDRED_M: Float = 2.00
+
+    static func sizeRatingFor(_ heightM: Float) -> Int {
+        return ((heightM - SIZE_ZERO_M) / (SIZE_HUNDRED_M - SIZE_ZERO_M) * 100).roundToInt().coerceIn(0, 100)
     }
 }
 
@@ -240,6 +269,8 @@ enum TripleShotCharacterRoster {
     static let ID_UNICORN_32 = "unicorn_32"
     static let ID_COACH_67 = "coach_67"
     static let ID_KYRA = "kyra"
+    /** Kyra's own id ([ID_KYRA] is Gaya's legacy id). */
+    static let ID_KYRA_ORIGINAL = "kyra_original"
     static let ID_ZEPHYR = "zephyr"
     static let ID_FLARE = "flare"
     static let ID_ACE_23 = "ace_23"
@@ -255,7 +286,7 @@ enum TripleShotCharacterRoster {
             threePoint: 60,
             speed: 68,
             strength: 55,
-            height: 55,
+            heightM: 1.56,
             blocking: 52,
             stealing: 58,
             ballHandling: 64,
@@ -295,20 +326,20 @@ enum TripleShotCharacterRoster {
         gender: .FEMALE,
         ratings: BasketballRatings(
             inside: 78,
-            midRange: 83,
+            midRange: 85,
             threePoint: 86,
             speed: 84,
             strength: 62,
-            height: 70,
+            heightM: 1.74,
             blocking: 48,
             stealing: 74,
-            ballHandling: 88,
+            ballHandling: 92,
             dunking: 72,
             defense: 66,
             agility: 87,
             offense: 88,
             weight: 60,
-            jumping: 78
+            jumping: 85
         ),
         archetype: .SHARPSHOOTER,
         tendencies: BotTendencies(
@@ -337,7 +368,7 @@ enum TripleShotCharacterRoster {
             threePoint: 79,
             speed: 95,
             strength: 58,
-            height: 60,
+            heightM: 1.34,
             blocking: 43,
             stealing: 88,
             ballHandling: 94,
@@ -346,7 +377,7 @@ enum TripleShotCharacterRoster {
             agility: 97,
             offense: 91,
             weight: 52,
-            jumping: 96
+            jumping: 95
         ),
         archetype: .SLASHER,
         tendencies: BotTendencies(
@@ -368,16 +399,16 @@ enum TripleShotCharacterRoster {
     static let nova = TripleShotCharacterProfile(
         id: ID_NOVA,
         // Keep the stable internal id "nova" for saved configs/Firebase compatibility.
-        // The actual roster character using that slot is Mia Essence Skies.
-        displayName: "Mia Essence Skies",
+        // The actual roster character using that slot is Mia (owner, 2026-12-04: "Call her just Mia").
+        displayName: "Mia",
         gender: .FEMALE,
         ratings: BasketballRatings(
             inside: 86,
-            midRange: 88,
-            threePoint: 84,
+            midRange: 93,
+            threePoint: 88,
             speed: 91,
             strength: 82,
-            height: 88,
+            heightM: 1.78,
             blocking: 79,
             stealing: 82,
             ballHandling: 88,
@@ -386,7 +417,7 @@ enum TripleShotCharacterRoster {
             agility: 91,
             offense: 89,
             weight: 82,
-            jumping: 92
+            jumping: 80
         ),
         archetype: .BALANCED,
         tendencies: BotTendencies(
@@ -407,7 +438,7 @@ enum TripleShotCharacterRoster {
 
     static let unicorn32 = TripleShotCharacterProfile(
         id: ID_UNICORN_32,
-        displayName: "Sonic",
+        displayName: "Dunkicorn",
         gender: .MALE,
         ratings: BasketballRatings(
             inside: 92,
@@ -415,7 +446,7 @@ enum TripleShotCharacterRoster {
             threePoint: 58,
             speed: 62,
             strength: 94,
-            height: 89,
+            heightM: 1.66,
             blocking: 92,
             stealing: 45,
             ballHandling: 58,
@@ -424,7 +455,7 @@ enum TripleShotCharacterRoster {
             agility: 57,
             offense: 74,
             weight: 96,
-            jumping: 78
+            jumping: 65
         ),
         archetype: .BIG,
         tendencies: BotTendencies(
@@ -453,7 +484,7 @@ enum TripleShotCharacterRoster {
             threePoint: 64,
             speed: 55,
             strength: 97,
-            height: 85,
+            heightM: 1.82,
             blocking: 86,
             stealing: 52,
             ballHandling: 64,
@@ -462,7 +493,7 @@ enum TripleShotCharacterRoster {
             agility: 50,
             offense: 72,
             weight: 98,
-            jumping: 72
+            jumping: 75
         ),
         archetype: .BIG,
         tendencies: BotTendencies(
@@ -493,11 +524,11 @@ enum TripleShotCharacterRoster {
         gender: .MALE,
         ratings: BasketballRatings(
             inside: 84,
-            midRange: 81,
-            threePoint: 78,
-            speed: 89,
+            midRange: 86,
+            threePoint: 85,
+            speed: 92,
             strength: 76,
-            height: 75,
+            heightM: 1.84,
             blocking: 76,
             stealing: 86,
             ballHandling: 85,
@@ -506,7 +537,7 @@ enum TripleShotCharacterRoster {
             agility: 90,
             offense: 84,
             weight: 72,
-            jumping: 96
+            jumping: 95
         ),
         archetype: .SLASHER,
         tendencies: BotTendencies(
@@ -536,13 +567,13 @@ enum TripleShotCharacterRoster {
         displayName: "Gaya",
         gender: .FEMALE,
         ratings: BasketballRatings(
-            inside: 84,
-            midRange: 81,
+            inside: 86,
+            midRange: 86,
             threePoint: 78,
             speed: 89,
-            strength: 76,
-            height: 75,
-            blocking: 76,
+            strength: 84,
+            heightM: 1.77,
+            blocking: 85,
             stealing: 86,
             ballHandling: 85,
             dunking: 91,
@@ -550,7 +581,7 @@ enum TripleShotCharacterRoster {
             agility: 90,
             offense: 84,
             weight: 72,
-            jumping: 96
+            jumping: 95
         ),
         archetype: .SLASHER,
         tendencies: BotTendencies(
@@ -579,16 +610,16 @@ enum TripleShotCharacterRoster {
             threePoint: 80,
             speed: 87,
             strength: 91,
-            height: 82,
-            blocking: 74,
+            heightM: 1.90,
+            blocking: 88,
             stealing: 75,
-            ballHandling: 86,
+            ballHandling: 82,
             dunking: 94,
             defense: 79,
             agility: 84,
             offense: 90,
             weight: 88,
-            jumping: 93
+            jumping: 90
         ),
         archetype: .SLASHER,
         tendencies: BotTendencies(
@@ -612,12 +643,12 @@ enum TripleShotCharacterRoster {
         displayName: "Ace 23",
         gender: .MALE,
         ratings: BasketballRatings(
-            inside: 82,
+            inside: 85,
             midRange: 86,
             threePoint: 88,
             speed: 90,
             strength: 66,
-            height: 72,
+            heightM: 1.72,
             blocking: 50,
             stealing: 82,
             ballHandling: 92,
@@ -626,7 +657,7 @@ enum TripleShotCharacterRoster {
             agility: 93,
             offense: 93,
             weight: 64,
-            jumping: 90
+            jumping: 95
         ),
         archetype: .SHARPSHOOTER,
         tendencies: BotTendencies(
@@ -655,7 +686,7 @@ enum TripleShotCharacterRoster {
             threePoint: 74,
             speed: 96,
             strength: 48,
-            height: 38,
+            heightM: 1.28,
             blocking: 35,
             stealing: 92,
             ballHandling: 94,
@@ -664,7 +695,7 @@ enum TripleShotCharacterRoster {
             agility: 99,
             offense: 89,
             weight: 38,
-            jumping: 98
+            jumping: 70
         ),
         archetype: .SLASHER,
         tendencies: BotTendencies(
@@ -683,9 +714,43 @@ enum TripleShotCharacterRoster {
         selectableAsBot: true
     )
 
-    // Keep legacy IDs for saved squads; the original Kyra gets a separate stable identity.
-
-    static let originalKyra = kyra.copy(id: "kyra_original", displayName: "Kyra")
+    /**
+     * Kyra keeps her own stable id "kyra_original" (the legacy id "kyra" is Gaya's). She used to be a copy of Gaya;
+     * owner (2026-12-03): "Kyra is a bit faster ... more of a point guard", so she has her own ratings.
+     */
+    static let originalKyra = TripleShotCharacterProfile(
+        id: ID_KYRA_ORIGINAL,
+        displayName: "Kyra",
+        gender: .FEMALE,
+        ratings: BasketballRatings(
+            inside: 82,
+            midRange: 85,
+            threePoint: 83,
+            speed: 92,
+            strength: 76,
+            heightM: 1.68,
+            blocking: 76,
+            stealing: 88,
+            ballHandling: 88,
+            dunking: 91,
+            defense: 85,
+            agility: 90,
+            offense: 84,
+            weight: 72,
+            jumping: 90
+        ),
+        archetype: .SLASHER,
+        tendencies: BotTendencies(
+            preferredZone: .INSIDE,
+            attackAggression: 82,
+            stealAggression: 82,
+            blockAggression: 69,
+            riskTaking: 68
+        ),
+        quiz: BotQuizProfile(knowledge: 70, responseSpeed: 86, guessiness: 18),
+        selectableByHuman: true,
+        selectableAsBot: true
+    )
 
     static let all: [TripleShotCharacterProfile] =
         [

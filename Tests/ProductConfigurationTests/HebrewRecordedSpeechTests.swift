@@ -7,10 +7,18 @@ final class HebrewRecordedSpeechTests: XCTestCase {
     func testKeyDropsPointsPunctuationAndExtraSpaces() {
         XCTAssertEqual(HebrewRecordedSpeech.key("בְּרֶצֶף"), "ברצף")
         XCTAssertEqual(HebrewRecordedSpeech.key("גול!!"), "גול")
-        XCTAssertEqual(HebrewRecordedSpeech.key("  3   תשובות\nנכונות ברצף "), "3תשובות נכונות ברצף")
+        XCTAssertEqual(HebrewRecordedSpeech.key("  3   תשובות\nנכונות ברצף "), "3 תשובות נכונות ברצף")
         XCTAssertEqual(HebrewRecordedSpeech.key("איקס או עיגול, בשביל הכיף"), "איקס או עיגול בשביל הכיף")
         XCTAssertEqual(HebrewRecordedSpeech.key("אות נכונה + גול = נקודה אחת לכם!"), "אות נכונה + גול = נקודה אחת לכם")
         XCTAssertEqual(HebrewRecordedSpeech.key("Kiwi"), "kiwi")
+    }
+
+    /// String(localized:) puts the isolates U+2068 and U+2069 around every word it fills in, in Hebrew:
+    /// "צריך \(phrase)." must still find the clip of "צריך שלוש מכוניות".
+    func testKeyDropsDirectionMarks() {
+        XCTAssertEqual(HebrewRecordedSpeech.key("צריך \u{2068}שלוש מכוניות\u{2069}."), "צריך שלוש מכוניות")
+        XCTAssertEqual(HebrewRecordedSpeech.key("\u{200F}החבילה עולה \u{2068}שבע\u{2069}"), "החבילה עולה שבע")
+        XCTAssertEqual(HebrewRecordedSpeech.key("\u{2067}3\u{2069} תשובות"), "3 תשובות")
     }
 
     func testKeyKeepsTheGeresh() {

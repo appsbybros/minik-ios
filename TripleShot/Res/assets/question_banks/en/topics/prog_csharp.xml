@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_csharp_001" level="1">
+    <prompt lang="en">Which method is the entry point of a C# program?</prompt>
+    <answer correct="false">Start</answer>
+    <answer correct="true">Main</answer>
+    <answer correct="false">Run</answer>
+    <answer correct="false">Init</answer>
+    <explanation lang="en">Execution begins in the static Main method. With top-level statements, the compiler generates Main for you.</explanation>
+  </question>
+  <question id="prog_csharp_002" level="1">
+    <prompt lang="en">What does Console.WriteLine("Hi"); do?</prompt>
+    <answer correct="false">Prints Hi with no line break</answer>
+    <answer correct="true">Prints Hi and then a line break</answer>
+    <answer correct="false">Reads a line typed on the keyboard</answer>
+    <answer correct="false">Writes Hi to a file named Hi</answer>
+    <explanation lang="en">WriteLine writes the text followed by a line break. Console.Write writes it without the line break.</explanation>
+  </question>
+  <question id="prog_csharp_003" level="1">
+    <prompt lang="en">Which file extension do C# source files use?</prompt>
+    <answer correct="false">.c</answer>
+    <answer correct="false">.csproj</answer>
+    <answer correct="true">.cs</answer>
+    <answer correct="false">.sharp</answer>
+    <explanation lang="en">Code goes in .cs files. A .csproj file is the project file that holds settings and packages.</explanation>
+  </question>
+  <question id="prog_csharp_004" level="1">
+    <prompt lang="en">How does a single-line comment start in C#?</prompt>
+    <answer correct="false">#</answer>
+    <answer correct="true">//</answer>
+    <answer correct="false">--</answer>
+    <answer correct="false">'</answer>
+    <explanation lang="en">Everything after // up to the end of the line is a comment. A multi-line comment goes between /* and */.</explanation>
+  </question>
+  <question id="prog_csharp_005" level="1">
+    <prompt lang="en">Which command creates a new console app?</prompt>
+    <answer correct="true">dotnet new console</answer>
+    <answer correct="false">dotnet create app</answer>
+    <answer correct="false">dotnet init console</answer>
+    <answer correct="false">dotnet make console</answer>
+    <explanation lang="en">dotnet new creates a project from a template, and console is the template for a command-line app.</explanation>
+  </question>
+  <question id="prog_csharp_006" level="1">
+    <prompt lang="en">Which command builds and runs the project in the current folder?</prompt>
+    <answer correct="false">dotnet start</answer>
+    <answer correct="false">dotnet launch</answer>
+    <answer correct="true">dotnet run</answer>
+    <answer correct="false">dotnet go</answer>
+    <explanation lang="en">dotnet run compiles the project if needed and then runs it. dotnet build only builds it.</explanation>
+  </question>
+  <question id="prog_csharp_007" level="1">
+    <prompt lang="en">Which C# type holds only true or false?</prompt>
+    <answer correct="false">boolean</answer>
+    <answer correct="false">bit</answer>
+    <answer correct="false">flag</answer>
+    <answer correct="true">bool</answer>
+    <explanation lang="en">bool is an alias for System.Boolean. Unlike Java, C# has no boolean keyword.</explanation>
+  </question>
+  <question id="prog_csharp_008" level="1">
+    <prompt lang="en">int a = 9, b = 4; What is the value of a / b?</prompt>
+    <answer correct="true">2</answer>
+    <answer correct="false">2.25</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">2.0</answer>
+    <explanation lang="en">Dividing two ints gives an int: the fraction is cut off, so 9 / 4 is 2.</explanation>
+  </question>
+  <question id="prog_csharp_009" level="1">
+    <prompt lang="en">What is the value of 9 / 4.0?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="true">2.25</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">When one operand is a double, the division is done in floating point, so the result is 2.25.</explanation>
+  </question>
+  <question id="prog_csharp_010" level="1">
+    <prompt lang="en">What is the value of 10 % 3?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">0</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">3.33</answer>
+    <explanation lang="en">% gives the remainder of a division: 10 = 3 * 3 + 1, so the result is 1.</explanation>
+  </question>
+  <question id="prog_csharp_011" level="1">
+    <prompt lang="en">Which of these is a valid char literal in C#?</prompt>
+    <answer correct="false">"A"</answer>
+    <answer correct="false">`A`</answer>
+    <answer correct="true">'A'</answer>
+    <answer correct="false">@A</answer>
+    <explanation lang="en">A char is written in single quotes, like 'A'. Double quotes create a string.</explanation>
+  </question>
+  <question id="prog_csharp_012" level="1">
+    <prompt lang="en">int[] nums = { 10, 20, 30 }; What is nums[2]?</prompt>
+    <answer correct="false">10</answer>
+    <answer correct="false">20</answer>
+    <answer correct="false">An error</answer>
+    <answer correct="true">30</answer>
+    <explanation lang="en">Indexes start at 0: nums[0] is 10, nums[1] is 20 and nums[2] is 30.</explanation>
+  </question>
+  <question id="prog_csharp_013" level="1">
+    <prompt lang="en">int[] arr = new int[5]; Which expression gives 5?</prompt>
+    <answer correct="false">arr.Count</answer>
+    <answer correct="true">arr.Length</answer>
+    <answer correct="false">arr.Size()</answer>
+    <answer correct="false">arr.length</answer>
+    <explanation lang="en">Arrays have a Length property, with a capital L. Lists use Count instead.</explanation>
+  </question>
+  <question id="prog_csharp_014" level="1">
+    <prompt lang="en">What is the main advantage of List&lt;int&gt; over int[]?</prompt>
+    <answer correct="false">It is always faster</answer>
+    <answer correct="false">It uses no memory</answer>
+    <answer correct="false">It can hold mixed types</answer>
+    <answer correct="true">It can grow and shrink</answer>
+    <explanation lang="en">An array has a fixed length once created. A List&lt;T&gt; grows by itself as items are added, and Count gives its size.</explanation>
+  </question>
+  <question id="prog_csharp_015" level="1">
+    <prompt lang="en">var x = 5; Which type does the compiler give x?</prompt>
+    <answer correct="false">object</answer>
+    <answer correct="true">int</answer>
+    <answer correct="false">dynamic</answer>
+    <answer correct="false">long</answer>
+    <explanation lang="en">var takes the type from the right-hand side, here int. x is still statically typed, just like int x = 5.</explanation>
+  </question>
+  <question id="prog_csharp_016" level="1">
+    <prompt lang="en">string name = "Dana"; Which expression gives Hi Dana?</prompt>
+    <answer correct="false">"Hi {name}"</answer>
+    <answer correct="false">@"Hi {name}"</answer>
+    <answer correct="true">$"Hi {name}"</answer>
+    <answer correct="false">#"Hi {name}"</answer>
+    <explanation lang="en">A $ before the string turns on interpolation: what is inside {} is replaced by its value. Without it, {name} stays as text.</explanation>
+  </question>
+  <question id="prog_csharp_017" level="1">
+    <prompt lang="en">int x = 5; x += 3; What is x now?</prompt>
+    <answer correct="true">8</answer>
+    <answer correct="false">5</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">53</answer>
+    <explanation lang="en">x += 3 is short for x = x + 3, so x goes from 5 to 8.</explanation>
+  </question>
+  <question id="prog_csharp_018" level="1">
+    <prompt lang="en">What is "5" + 3 in C#?</prompt>
+    <answer correct="false">8</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">"53"</answer>
+    <answer correct="false">"8"</answer>
+    <explanation lang="en">When one operand is a string, + joins text: 3 becomes "3" and the result is "53".</explanation>
+  </question>
+  <question id="prog_csharp_019" level="1">
+    <prompt lang="en">Which operator checks whether two values are equal?</prompt>
+    <answer correct="false">=</answer>
+    <answer correct="true">==</answer>
+    <answer correct="false">===</answer>
+    <answer correct="false">!=</answer>
+    <explanation lang="en">== compares values, while = assigns. C# has no === operator.</explanation>
+  </question>
+  <question id="prog_csharp_020" level="1">
+    <prompt lang="en">What is the value of 10 &gt; 3 &amp;&amp; 2 &gt; 5?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="true">false</answer>
+    <answer correct="false">An error</answer>
+    <answer correct="false">null</answer>
+    <explanation lang="en">&amp;&amp; is true only when both sides are true. Here 2 &gt; 5 is false, so the whole expression is false.</explanation>
+  </question>
+  <question id="prog_csharp_021" level="1">
+    <prompt lang="en">Which keyword creates a new object from a class?</prompt>
+    <answer correct="true">new</answer>
+    <answer correct="false">create</answer>
+    <answer correct="false">make</answer>
+    <answer correct="false">alloc</answer>
+    <explanation lang="en">new allocates the object and runs its constructor, for example var p = new Person();.</explanation>
+  </question>
+  <question id="prog_csharp_022" level="1">
+    <prompt lang="en">Which return type means a method returns nothing?</prompt>
+    <answer correct="false">null</answer>
+    <answer correct="false">empty</answer>
+    <answer correct="true">void</answer>
+    <answer correct="false">none</answer>
+    <explanation lang="en">A void method does its work and returns no value, for example static void Greet() { ... }.</explanation>
+  </question>
+  <question id="prog_csharp_023" level="1">
+    <prompt lang="en">How many times does the body of for (int i = 0; i &lt; 4; i++) run?</prompt>
+    <answer correct="true">4</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">5</answer>
+    <answer correct="false">Forever</answer>
+    <explanation lang="en">i takes the values 0, 1, 2 and 3. When i reaches 4, the condition i &lt; 4 fails and the loop stops.</explanation>
+  </question>
+  <question id="prog_csharp_024" level="1">
+    <prompt lang="en">What does continue do inside a loop?</prompt>
+    <answer correct="false">Exits the loop</answer>
+    <answer correct="false">Restarts the program</answer>
+    <answer correct="false">Pauses the loop for a second</answer>
+    <answer correct="true">Skips to the next iteration</answer>
+    <explanation lang="en">continue skips the rest of the body and moves on to the next iteration. break leaves the loop entirely.</explanation>
+  </question>
+  <question id="prog_csharp_025" level="1">
+    <prompt lang="en">string s = "hello"; What is s.Length?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">An error</answer>
+    <answer correct="true">5</answer>
+    <explanation lang="en">Length gives the number of characters in the string. hello has 5 characters.</explanation>
+  </question>
+  <question id="prog_csharp_026" level="1">
+    <prompt lang="en">Which company created C# and leads its design?</prompt>
+    <answer correct="false">Oracle</answer>
+    <answer correct="false">Google</answer>
+    <answer correct="false">Apple</answer>
+    <answer correct="true">Microsoft</answer>
+    <explanation lang="en">Microsoft introduced C# with .NET around 2000. Today the language is developed in the open on GitHub.</explanation>
+  </question>
+  <question id="prog_csharp_027" level="1">
+    <prompt lang="en">Are Total and total the same variable name in C#?</prompt>
+    <answer correct="true">No, C# is case-sensitive</answer>
+    <answer correct="false">Yes, case is ignored</answer>
+    <answer correct="false">Only for local variables</answer>
+    <answer correct="false">Only inside classes</answer>
+    <explanation lang="en">C# is case-sensitive, so Total and total are two different variables. Main and main are different names too.</explanation>
+  </question>
+  <question id="prog_csharp_028" level="1">
+    <prompt lang="en">Which type is the usual choice for a number like 3.14?</prompt>
+    <answer correct="false">int</answer>
+    <answer correct="false">char</answer>
+    <answer correct="false">bool</answer>
+    <answer correct="true">double</answer>
+    <explanation lang="en">double stores numbers with a fractional part in 64 bits. A literal like 3.14 is a double by default.</explanation>
+  </question>
+  <question id="prog_csharp_029" level="1">
+    <prompt lang="en">Which call converts the string "42" to an int?</prompt>
+    <answer correct="false">(int)"42"</answer>
+    <answer correct="true">int.Parse("42")</answer>
+    <answer correct="false">"42".ToInt()</answer>
+    <answer correct="false">int.From("42")</answer>
+    <explanation lang="en">int.Parse turns text into an int and throws if it is not a number. A cast from string to int does not compile.</explanation>
+  </question>
+  <question id="prog_csharp_030" level="1">
+    <prompt lang="en">What does Console.ReadLine() return?</prompt>
+    <answer correct="true">The typed line, as a string</answer>
+    <answer correct="false">The next key, as a char</answer>
+    <answer correct="false">The typed number, as an int</answer>
+    <answer correct="false">Nothing; it only waits</answer>
+    <explanation lang="en">ReadLine reads a whole line of text up to Enter and returns it as a string. Numbers must be converted, e.g. with int.Parse.</explanation>
+  </question>
+  <question id="prog_csharp_031" level="1">
+    <prompt lang="en">const int Max = 10; What happens on the line Max = 20;?</prompt>
+    <answer correct="false">Max becomes 20</answer>
+    <answer correct="false">A runtime exception</answer>
+    <answer correct="true">A compile error</answer>
+    <answer correct="false">Max quietly stays 10</answer>
+    <explanation lang="en">A const is fixed at compile time. Any attempt to change it is rejected by the compiler.</explanation>
+  </question>
+  <question id="prog_csharp_032" level="1">
+    <prompt lang="en">Which keyword declares a new class?</prompt>
+    <answer correct="true">class</answer>
+    <answer correct="false">type</answer>
+    <answer correct="false">object</answer>
+    <answer correct="false">def</answer>
+    <explanation lang="en">class Person { ... } defines a class named Person. Objects are then created from it with new.</explanation>
+  </question>
+  <question id="prog_csharp_033" level="1">
+    <prompt lang="en">What does null mean for a string variable?</prompt>
+    <answer correct="false">It holds an empty string</answer>
+    <answer correct="false">It holds the text null</answer>
+    <answer correct="false">It holds a zero</answer>
+    <answer correct="true">It refers to no object</answer>
+    <explanation lang="en">null means there is no object at all. An empty string "" is a real object with length 0.</explanation>
+  </question>
+  <question id="prog_csharp_034" level="1">
+    <prompt lang="en">int n = 7; What does if (n &gt; 10) Console.Write("A"); else Console.Write("B"); print?</prompt>
+    <answer correct="true">B</answer>
+    <answer correct="false">A</answer>
+    <answer correct="false">AB</answer>
+    <answer correct="false">Nothing</answer>
+    <explanation lang="en">7 is not greater than 10, so the condition is false and the else branch prints B.</explanation>
+  </question>
+  <question id="prog_csharp_035" level="1">
+    <prompt lang="en">int i = 0; while (i &lt; 3) i++; What is i after the loop?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="en">The loop increases i until the condition i &lt; 3 fails, which happens when i equals 3.</explanation>
+  </question>
+  <question id="prog_csharp_036" level="1">
+    <prompt lang="en">Which access modifier lets any code use a member?</prompt>
+    <answer correct="false">private</answer>
+    <answer correct="false">protected</answer>
+    <answer correct="true">public</answer>
+    <answer correct="false">internal</answer>
+    <explanation lang="en">public is open to everyone. private limits access to the class itself, and internal to the same assembly.</explanation>
+  </question>
+  <question id="prog_csharp_037" level="1">
+    <prompt lang="en">int x = 3; What is the value of x &gt; 5 ? "big" : "small"?</prompt>
+    <answer correct="true">"small"</answer>
+    <answer correct="false">"big"</answer>
+    <answer correct="false">true</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">?: gives the first value if the condition is true and the second otherwise. 3 &gt; 5 is false, so the result is "small".</explanation>
+  </question>
+  <question id="prog_csharp_038" level="1">
+    <prompt lang="en">What does using System; at the top of a file let you do?</prompt>
+    <answer correct="false">Run the program faster</answer>
+    <answer correct="false">Load a NuGet package</answer>
+    <answer correct="false">Run commands of the operating system shell</answer>
+    <answer correct="true">Write Console instead of System.Console</answer>
+    <explanation lang="en">using imports a namespace so short names work. It loads no code and does not affect speed.</explanation>
+  </question>
+  <question id="prog_csharp_039" level="1">
+    <prompt lang="en">What does "cat".ToUpper() return?</prompt>
+    <answer correct="false">"Cat"</answer>
+    <answer correct="false">"cAT"</answer>
+    <answer correct="false">"cat"</answer>
+    <answer correct="true">"CAT"</answer>
+    <explanation lang="en">ToUpper returns a new string with every letter in upper case. The original string is not changed.</explanation>
+  </question>
+  <question id="prog_csharp_040" level="1">
+    <prompt lang="en">Which keyword groups related classes under one name, like MyApp.Models?</prompt>
+    <answer correct="false">package</answer>
+    <answer correct="false">module</answer>
+    <answer correct="true">namespace</answer>
+    <answer correct="false">group</answer>
+    <explanation lang="en">namespace organizes types and prevents name clashes. Java uses package for the same purpose.</explanation>
+  </question>
+  <question id="prog_csharp_041" level="2">
+    <prompt lang="en">In how many files of a project can top-level statements appear?</prompt>
+    <answer correct="true">Only one</answer>
+    <answer correct="false">Any number</answer>
+    <answer correct="false">Exactly two</answer>
+    <answer correct="false">One per namespace</answer>
+    <explanation lang="en">Top-level code becomes the program's Main, so only one file may have it. The other files declare types.</explanation>
+  </question>
+  <question id="prog_csharp_042" level="2">
+    <prompt lang="en">In a program with top-level statements, how are command-line arguments reached?</prompt>
+    <answer correct="false">Only via Environment.Args</answer>
+    <answer correct="false">They cannot be reached</answer>
+    <answer correct="true">Through the variable args</answer>
+    <answer correct="false">Through Main.args</answer>
+    <explanation lang="en">The compiler provides a variable named args of type string[], just like the parameter of a normal Main.</explanation>
+  </question>
+  <question id="prog_csharp_043" level="2">
+    <prompt lang="en">Which of these types is a value type?</prompt>
+    <answer correct="false">string</answer>
+    <answer correct="false">List&lt;int&gt;</answer>
+    <answer correct="false">object</answer>
+    <answer correct="true">DateTime</answer>
+    <explanation lang="en">DateTime is a struct, so it is a value type. string, List&lt;int&gt; and object are reference types.</explanation>
+  </question>
+  <question id="prog_csharp_044" level="2">
+    <prompt lang="en">struct P { public int X; } P a = new P(); P b = a; b.X = 5; What is a.X?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">Assigning a struct copies the whole value. b is a separate copy, so changing it leaves a untouched.</explanation>
+  </question>
+  <question id="prog_csharp_045" level="2">
+    <prompt lang="en">class P { public int X; } var a = new P(); var b = a; b.X = 5; What is a.X?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">5</answer>
+    <explanation lang="en">A class is a reference type: a and b point to the same object, so the change made through b shows through a.</explanation>
+  </question>
+  <question id="prog_csharp_046" level="2">
+    <prompt lang="en">What value does a string field of a class hold if nothing is assigned?</prompt>
+    <answer correct="false">""</answer>
+    <answer correct="false">"null"</answer>
+    <answer correct="true">null</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">Fields get default values: null for reference types like string, 0 for numbers and false for bool.</explanation>
+  </question>
+  <question id="prog_csharp_047" level="2">
+    <prompt lang="en">Which declaration lets an int variable hold null?</prompt>
+    <answer correct="false">int x = null;</answer>
+    <answer correct="false">Nullable x = null;</answer>
+    <answer correct="false">int! x = null;</answer>
+    <answer correct="true">int? x = null;</answer>
+    <explanation lang="en">int? is short for Nullable&lt;int&gt;: an int plus a no-value state. A plain int can never be null.</explanation>
+  </question>
+  <question id="prog_csharp_048" level="2">
+    <prompt lang="en">string? s = null; What is s ?? "none"?</prompt>
+    <answer correct="true">"none"</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">""</answer>
+    <answer correct="false">An exception</answer>
+    <explanation lang="en">?? returns the left side if it is not null, otherwise the right side. s is null here, so the result is "none".</explanation>
+  </question>
+  <question id="prog_csharp_049" level="2">
+    <prompt lang="en">Person? p = null; What is the value of p?.Name?</prompt>
+    <answer correct="false">""</answer>
+    <answer correct="false">An exception</answer>
+    <answer correct="false">"null"</answer>
+    <answer correct="true">null</answer>
+    <explanation lang="en">?. stops and returns null when the left side is null, instead of throwing a NullReferenceException.</explanation>
+  </question>
+  <question id="prog_csharp_050" level="2">
+    <prompt lang="en">string s = "hat"; s.Replace("h", "c"); What is s now?</prompt>
+    <answer correct="false">"cat"</answer>
+    <answer correct="true">"hat"</answer>
+    <answer correct="false">"chat"</answer>
+    <answer correct="false">null</answer>
+    <explanation lang="en">Strings are immutable. Replace returns a new string, and here the result is thrown away. Use s = s.Replace(...).</explanation>
+  </question>
+  <question id="prog_csharp_051" level="2">
+    <prompt lang="en">What does the @ do in @"C:\temp\new"?</prompt>
+    <answer correct="false">Makes it interpolated</answer>
+    <answer correct="false">Makes it a char array</answer>
+    <answer correct="true">Makes \ an ordinary character</answer>
+    <answer correct="false">Makes the string a constant</answer>
+    <explanation lang="en">In a verbatim string, \ is just a character, so \t and \n are not escapes. A quote is written as two quotes.</explanation>
+  </question>
+  <question id="prog_csharp_052" level="2">
+    <prompt lang="en">Why use StringBuilder to join many pieces of text in a loop?</prompt>
+    <answer correct="false">It sorts the pieces</answer>
+    <answer correct="false">It is required for Unicode</answer>
+    <answer correct="false">It makes every string mutable</answer>
+    <answer correct="true">It avoids a new string on each step</answer>
+    <explanation lang="en">Each + on a string creates a new string and copies the old one. StringBuilder appends to one buffer, and ToString builds the result.</explanation>
+  </question>
+  <question id="prog_csharp_053" level="2">
+    <prompt lang="en">Which call adds 7 to the end of List&lt;int&gt; nums?</prompt>
+    <answer correct="true">nums.Add(7)</answer>
+    <answer correct="false">nums.Push(7)</answer>
+    <answer correct="false">nums.Append(7)</answer>
+    <answer correct="false">nums.Insert(7)</answer>
+    <explanation lang="en">Add appends to the list itself. LINQ's Append returns a new sequence and leaves nums unchanged.</explanation>
+  </question>
+  <question id="prog_csharp_054" level="2">
+    <prompt lang="en">var d = new Dictionary&lt;string, int&gt;(); What does reading d["x"] do when "x" is missing?</prompt>
+    <answer correct="false">Returns 0, the default for int</answer>
+    <answer correct="false">Returns null</answer>
+    <answer correct="false">Adds "x" with 0</answer>
+    <answer correct="true">Throws KeyNotFoundException</answer>
+    <explanation lang="en">Reading a missing key through the indexer throws. TryGetValue or ContainsKey check first, without an exception.</explanation>
+  </question>
+  <question id="prog_csharp_055" level="2">
+    <prompt lang="en">var s = new HashSet&lt;int&gt; { 1, 2, 2, 3 }; What is s.Count?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">An exception</answer>
+    <answer correct="true">3</answer>
+    <explanation lang="en">A HashSet keeps each value only once. The second 2 is not added, leaving 1, 2 and 3.</explanation>
+  </question>
+  <question id="prog_csharp_056" level="2">
+    <prompt lang="en">What does dict.TryGetValue(key, out var v) return?</prompt>
+    <answer correct="false">The value, or null</answer>
+    <answer correct="true">true if the key was found</answer>
+    <answer correct="false">The number of matches</answer>
+    <answer correct="false">The key's position</answer>
+    <explanation lang="en">It returns a bool and puts the value in v, so a missing key causes no exception and needs no second lookup.</explanation>
+  </question>
+  <question id="prog_csharp_057" level="2">
+    <prompt lang="en">In x switch { 1 =&gt; "one", _ =&gt; "other" }, what does _ mean?</prompt>
+    <answer correct="false">Only the value 0</answer>
+    <answer correct="true">Any other value</answer>
+    <answer correct="false">Only the value null</answer>
+    <answer correct="false">A syntax error</answer>
+    <explanation lang="en">_ is the discard pattern and matches any value. Here it catches everything that is not 1, like default.</explanation>
+  </question>
+  <question id="prog_csharp_058" level="2">
+    <prompt lang="en">What does if (obj is string s) do?</prompt>
+    <answer correct="false">Converts any obj into a string</answer>
+    <answer correct="true">Tests the type and, if so, puts it in s</answer>
+    <answer correct="false">Compares obj with the text in s</answer>
+    <answer correct="false">Casts obj to string and throws if it fails</answer>
+    <explanation lang="en">This is a type pattern: if obj is a string, the condition is true and s holds it as a string. Otherwise it is false.</explanation>
+  </question>
+  <question id="prog_csharp_059" level="2">
+    <prompt lang="en">obj is an object holding an int. What does obj as string return?</prompt>
+    <answer correct="true">null</answer>
+    <answer correct="false">An exception</answer>
+    <answer correct="false">The number as text</answer>
+    <answer correct="false">An empty string</answer>
+    <explanation lang="en">as tries the conversion and returns null when it fails, instead of throwing like a normal cast.</explanation>
+  </question>
+  <question id="prog_csharp_060" level="2">
+    <prompt lang="en">What does public int Age { get; set; } declare?</prompt>
+    <answer correct="true">An auto-implemented property</answer>
+    <answer correct="false">A public field named Age</answer>
+    <answer correct="false">A method named Age with no body</answer>
+    <answer correct="false">A compile-time constant named Age</answer>
+    <explanation lang="en">The compiler creates a hidden backing field plus its get and set. It looks like a field from outside but is a property.</explanation>
+  </question>
+  <question id="prog_csharp_061" level="2">
+    <prompt lang="en">What is the name of a class's constructor in C#?</prompt>
+    <answer correct="false">init</answer>
+    <answer correct="false">constructor</answer>
+    <answer correct="false">new</answer>
+    <answer correct="true">The class's own name</answer>
+    <explanation lang="en">A constructor looks like a method with no return type, named after the class: public Person(string name) { ... }.</explanation>
+  </question>
+  <question id="prog_csharp_062" level="2">
+    <prompt lang="en">What does static mean on a class member?</prompt>
+    <answer correct="false">Its value cannot change after it is set</answer>
+    <answer correct="false">It is private</answer>
+    <answer correct="true">It belongs to the type, not an instance</answer>
+    <answer correct="false">It runs on another thread</answer>
+    <explanation lang="en">A static member has one copy for the whole type and is used through the class name, like Math.Max, with no instance.</explanation>
+  </question>
+  <question id="prog_csharp_063" level="2">
+    <prompt lang="en">Given void Greet(string name = "you"), what is name in the call Greet()?</prompt>
+    <answer correct="false">null</answer>
+    <answer correct="false">An empty string</answer>
+    <answer correct="true">"you"</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">An optional parameter has a default value, which it gets when no argument is passed.</explanation>
+  </question>
+  <question id="prog_csharp_064" level="2">
+    <prompt lang="en">Which call uses a named argument?</prompt>
+    <answer correct="false">Greet("Dana")</answer>
+    <answer correct="true">Greet(name: "Dana")</answer>
+    <answer correct="false">Greet(name =&gt; "Dana")</answer>
+    <answer correct="false">Greet(@name "Dana")</answer>
+    <explanation lang="en">The parameter name and a colon say which parameter gets the value, so the order can change and optional ones can be skipped.</explanation>
+  </question>
+  <question id="prog_csharp_065" level="2">
+    <prompt lang="en">How is Dog declared as a subclass of Animal?</prompt>
+    <answer correct="true">class Dog : Animal</answer>
+    <answer correct="false">class Dog extends Animal</answer>
+    <answer correct="false">class Dog inherits Animal</answer>
+    <answer correct="false">class Dog &lt; Animal</answer>
+    <explanation lang="en">In C#, a colon marks inheritance. The same syntax implements interfaces: class Dog : Animal, IComparable.</explanation>
+  </question>
+  <question id="prog_csharp_066" level="2">
+    <prompt lang="en">How many base classes can a C# class inherit from directly?</prompt>
+    <answer correct="false">None</answer>
+    <answer correct="true">One</answer>
+    <answer correct="false">Two</answer>
+    <answer correct="false">Any number</answer>
+    <explanation lang="en">A class has exactly one base class, but it can implement as many interfaces as needed.</explanation>
+  </question>
+  <question id="prog_csharp_067" level="2">
+    <prompt lang="en">When does a finally block run?</prompt>
+    <answer correct="true">Whether or not an exception was thrown</answer>
+    <answer correct="false">Only after an exception</answer>
+    <answer correct="false">Only when the try ends with no exception</answer>
+    <answer correct="false">Only if catch rethrows</answer>
+    <explanation lang="en">finally always runs when the try is left, even after return or an exception, so it is the place to release resources.</explanation>
+  </question>
+  <question id="prog_csharp_068" level="2">
+    <prompt lang="en">Func&lt;int, int&gt; f = x =&gt; x * 2; What does f(5) return?</prompt>
+    <answer correct="true">10</answer>
+    <answer correct="false">25</answer>
+    <answer correct="false">7</answer>
+    <answer correct="false">5</answer>
+    <explanation lang="en">The lambda takes x and returns x * 2. Func&lt;int, int&gt; takes an int and returns an int, so f(5) is 10.</explanation>
+  </question>
+  <question id="prog_csharp_069" level="2">
+    <prompt lang="en">nums is { 1, 2, 3, 4 }. What does nums.Where(n =&gt; n &gt; 2) yield?</prompt>
+    <answer correct="false">The number 3</answer>
+    <answer correct="true">3 and 4</answer>
+    <answer correct="false">It deletes 1 and 2 from nums</answer>
+    <answer correct="false">The value true</answer>
+    <explanation lang="en">Where returns only the items that pass the condition and does not change the original collection.</explanation>
+  </question>
+  <question id="prog_csharp_070" level="2">
+    <prompt lang="en">Which values does new[] { 1, 2, 3 }.Select(n =&gt; n * n) produce?</prompt>
+    <answer correct="true">1, 4, 9</answer>
+    <answer correct="false">1, 2, 3</answer>
+    <answer correct="false">2, 4, 6</answer>
+    <answer correct="false">14</answer>
+    <explanation lang="en">Select maps each item to a new value. Here each number is multiplied by itself.</explanation>
+  </question>
+  <question id="prog_csharp_071" level="2">
+    <prompt lang="en">What is the access level of a class member declared with no modifier?</prompt>
+    <answer correct="false">public</answer>
+    <answer correct="false">internal</answer>
+    <answer correct="true">private</answer>
+    <answer correct="false">protected</answer>
+    <explanation lang="en">Class members are private by default. A top-level class itself, with no modifier, is internal.</explanation>
+  </question>
+  <question id="prog_csharp_072" level="2">
+    <prompt lang="en">What is the value of (int)3.9?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">3.9</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">3</answer>
+    <explanation lang="en">An explicit cast from double to int cuts off the fraction, toward zero. It does not round.</explanation>
+  </question>
+  <question id="prog_csharp_073" level="2">
+    <prompt lang="en">Which assignment compiles without a cast?</prompt>
+    <answer correct="false">int i = 5L;</answer>
+    <answer correct="false">float f = 1.5;</answer>
+    <answer correct="true">long l = 5;</answer>
+    <answer correct="false">byte b = 300;</answer>
+    <explanation lang="en">int to long never loses data, so it is implicit. The others could lose data, so the compiler rejects them.</explanation>
+  </question>
+  <question id="prog_csharp_074" level="2">
+    <prompt lang="en">What does int.TryParse("abc", out int n) return?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">An exception</answer>
+    <answer correct="false">null</answer>
+    <answer correct="true">false</answer>
+    <explanation lang="en">TryParse returns false for bad input instead of throwing, and sets n to 0.</explanation>
+  </question>
+  <question id="prog_csharp_075" level="2">
+    <prompt lang="en">In C#, what does == compare for two string variables?</prompt>
+    <answer correct="false">Their memory addresses</answer>
+    <answer correct="false">Only their lengths</answer>
+    <answer correct="true">Their text contents</answer>
+    <answer correct="false">Their hash codes</answer>
+    <explanation lang="en">string overloads == to compare characters, so identical text gives true even for two different objects.</explanation>
+  </question>
+  <question id="prog_csharp_076" level="2">
+    <prompt lang="en">What does new int[3] contain?</prompt>
+    <answer correct="false">Three nulls</answer>
+    <answer correct="false">Nothing; it is empty</answer>
+    <answer correct="true">0, 0, 0</answer>
+    <answer correct="false">Random values</answer>
+    <explanation lang="en">A new array is filled with default values. For int that is 0, so it holds three zeros.</explanation>
+  </question>
+  <question id="prog_csharp_077" level="2">
+    <prompt lang="en">In Unity, which class do most C# game scripts derive from?</prompt>
+    <answer correct="false">GameObject</answer>
+    <answer correct="false">UnityEngine.Script</answer>
+    <answer correct="true">MonoBehaviour</answer>
+    <answer correct="false">Scene</answer>
+    <explanation lang="en">A script deriving from MonoBehaviour is attached to a GameObject, and Unity calls its methods such as Start and Update.</explanation>
+  </question>
+  <question id="prog_csharp_078" level="2">
+    <prompt lang="en">Which command adds the NuGet package Newtonsoft.Json to a project?</prompt>
+    <answer correct="false">dotnet install Newtonsoft.Json</answer>
+    <answer correct="true">dotnet add package Newtonsoft.Json</answer>
+    <answer correct="false">nuget get Newtonsoft.Json</answer>
+    <answer correct="false">dotnet new Newtonsoft.Json</answer>
+    <explanation lang="en">The command downloads the package from NuGet and adds a PackageReference to the .csproj file.</explanation>
+  </question>
+  <question id="prog_csharp_079" level="2">
+    <prompt lang="en">int x = 0; What does 10 / x do?</prompt>
+    <answer correct="false">Returns 0</answer>
+    <answer correct="true">Throws DivideByZeroException</answer>
+    <answer correct="false">Returns double.PositiveInfinity</answer>
+    <answer correct="false">Returns null</answer>
+    <explanation lang="en">Integer division by zero throws DivideByZeroException. With doubles, 10.0 / 0 gives Infinity instead.</explanation>
+  </question>
+  <question id="prog_csharp_080" level="2">
+    <prompt lang="en">record Point(int X, int Y); What is new Point(1, 2) == new Point(1, 2)?</prompt>
+    <answer correct="true">true</answer>
+    <answer correct="false">false</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">It depends on memory</answer>
+    <explanation lang="en">Records compare by value: the compiler generates == and Equals that compare every property.</explanation>
+  </question>
+  <question id="prog_csharp_081" level="3">
+    <prompt lang="en">What must a method do with an out parameter before it returns?</prompt>
+    <answer correct="false">Read it first</answer>
+    <answer correct="false">Leave it unchanged</answer>
+    <answer correct="true">Assign it a value</answer>
+    <answer correct="false">Make it read-only</answer>
+    <explanation lang="en">out passes a variable by reference for output, and the compiler requires an assignment. With ref, it must be set before the call.</explanation>
+  </question>
+  <question id="prog_csharp_082" level="3">
+    <prompt lang="en">What does the in modifier on a parameter mean?</prompt>
+    <answer correct="false">It must be assigned</answer>
+    <answer correct="false">It is optional</answer>
+    <answer correct="true">Passed by reference, read-only</answer>
+    <answer correct="false">Passed as a copy that can change</answer>
+    <explanation lang="en">in passes the argument by reference without a copy, and the method cannot modify it. Useful for large structs.</explanation>
+  </question>
+  <question id="prog_csharp_083" level="3">
+    <prompt lang="en">p1 is a record. What does var p2 = p1 with { Age = 31 }; do to p1?</prompt>
+    <answer correct="false">Sets its Age to 31</answer>
+    <answer correct="false">Makes it null</answer>
+    <answer correct="false">Makes it the same object as p2</answer>
+    <answer correct="true">Nothing; p2 is a modified copy</answer>
+    <explanation lang="en">with creates a new copy of the record with the listed properties changed, and the original stays as it was.</explanation>
+  </question>
+  <question id="prog_csharp_084" level="3">
+    <prompt lang="en">What kind of type does record struct Point(int X, int Y); declare?</prompt>
+    <answer correct="false">A reference type</answer>
+    <answer correct="false">An interface</answer>
+    <answer correct="true">A value type</answer>
+    <answer correct="false">A static class</answer>
+    <explanation lang="en">A record struct is a struct, so a value type, with compiler-made value equality and ToString. A plain record is a class.</explanation>
+  </question>
+  <question id="prog_csharp_085" level="3">
+    <prompt lang="en">Given public string Name { get; init; }, when can Name be assigned?</prompt>
+    <answer correct="true">Only while the object is created</answer>
+    <answer correct="false">At any time</answer>
+    <answer correct="false">Never; it is read-only</answer>
+    <answer correct="false">Only from static code</answer>
+    <explanation lang="en">init allows assignment in a constructor or object initializer, like new P { Name = "A" }. Later assignments do not compile.</explanation>
+  </question>
+  <question id="prog_csharp_086" level="3">
+    <prompt lang="en">Person has public required string Name { get; set; }. What does new Person() without Name cause?</prompt>
+    <answer correct="false">Name is set to null</answer>
+    <answer correct="false">A runtime exception</answer>
+    <answer correct="false">Only a warning</answer>
+    <answer correct="true">A compile error</answer>
+    <explanation lang="en">A required member must be set in the object initializer, like new Person { Name = "Ada" }, or the code does not compile.</explanation>
+  </question>
+  <question id="prog_csharp_087" level="3">
+    <prompt lang="en">What does class Greeter(string name) { ... } declare in C# 12?</prompt>
+    <answer correct="false">A record with a property called name</answer>
+    <answer correct="true">A class with a primary constructor</answer>
+    <answer correct="false">A generic class</answer>
+    <answer correct="false">A method named Greeter</answer>
+    <explanation lang="en">Primary constructors (C# 12) put parameters on the class itself, and name can be used anywhere in the class body.</explanation>
+  </question>
+  <question id="prog_csharp_088" level="3">
+    <prompt lang="en">Which statement about const and readonly fields is true?</prompt>
+    <answer correct="false">A const can be set in a constructor</answer>
+    <answer correct="false">A readonly must be a literal</answer>
+    <answer correct="false">Only const works with int</answer>
+    <answer correct="true">A readonly can be set in a constructor</answer>
+    <explanation lang="en">A const is a compile-time constant. A readonly field is set at its declaration or in a constructor, even from runtime data.</explanation>
+  </question>
+  <question id="prog_csharp_089" level="3">
+    <prompt lang="en">B : A overrides virtual M() to return "B" instead of "A". A x = new B(); What does x.M() return?</prompt>
+    <answer correct="false">"A"</answer>
+    <answer correct="true">"B"</answer>
+    <answer correct="false">"AB"</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">override replaces the virtual method, so the call follows the runtime type B, not the variable's type A.</explanation>
+  </question>
+  <question id="prog_csharp_090" level="3">
+    <prompt lang="en">A.M() returns "A". B hides it with public new string M() =&gt; "B". What does ((A)new B()).M() return?</prompt>
+    <answer correct="false">"B"</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">"A"</answer>
+    <answer correct="false">"A" then "B"</answer>
+    <explanation lang="en">new hides the method instead of overriding it. A call through a reference of type A reaches A's M().</explanation>
+  </question>
+  <question id="prog_csharp_091" level="3">
+    <prompt lang="en">Shape is an abstract class. What happens on new Shape()?</prompt>
+    <answer correct="true">A compile error</answer>
+    <answer correct="false">A runtime exception</answer>
+    <answer correct="false">An empty Shape is created</answer>
+    <answer correct="false">It returns null</answer>
+    <explanation lang="en">An abstract class cannot be instantiated. Create an instance of a derived class that implements its abstract members.</explanation>
+  </question>
+  <question id="prog_csharp_092" level="3">
+    <prompt lang="en">What does the line namespace MyApp.Data; (with a semicolon) do?</prompt>
+    <answer correct="false">Imports MyApp.Data</answer>
+    <answer correct="false">Creates an alias named Data</answer>
+    <answer correct="true">Puts the whole file in that namespace</answer>
+    <answer correct="false">It is a syntax error</answer>
+    <explanation lang="en">A file-scoped namespace (C# 10) applies to every type in the file and saves one pair of braces and an indent level.</explanation>
+  </question>
+  <question id="prog_csharp_093" level="3">
+    <prompt lang="en">Given int Sum(params int[] n), what is n in the call Sum() with no arguments?</prompt>
+    <answer correct="false">null</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">An array holding one 0</answer>
+    <answer correct="true">An empty array</answer>
+    <explanation lang="en">params gathers the arguments into an array. With none, n is an empty array, not null.</explanation>
+  </question>
+  <question id="prog_csharp_094" level="3">
+    <prompt lang="en">Since C# 8, what can an interface method have that it could not before?</prompt>
+    <answer correct="true">A body (a default implementation)</answer>
+    <answer correct="false">Instance fields that hold state</answer>
+    <answer correct="false">A constructor for implementing classes</answer>
+    <answer correct="false">A finalizer</answer>
+    <explanation lang="en">Default interface methods let a library add a method with a body to an existing interface without breaking its implementers.</explanation>
+  </question>
+  <question id="prog_csharp_095" level="3">
+    <prompt lang="en">What does where T : new() require of T?</prompt>
+    <answer correct="true">A public parameterless constructor</answer>
+    <answer correct="false">That T is a struct</answer>
+    <answer correct="false">That T is a new class</answer>
+    <answer correct="false">That T is not null</answer>
+    <explanation lang="en">The constraint allows new T() inside generic code, so T must have a public parameterless constructor.</explanation>
+  </question>
+  <question id="prog_csharp_096" level="3">
+    <prompt lang="en">In Func&lt;string, int, bool&gt;, which type is the return type?</prompt>
+    <answer correct="false">string</answer>
+    <answer correct="false">int</answer>
+    <answer correct="false">None; Func returns void</answer>
+    <answer correct="true">bool</answer>
+    <explanation lang="en">In Func, the last type argument is the return type. A delegate that returns nothing is an Action, such as Action&lt;string&gt;.</explanation>
+  </question>
+  <question id="prog_csharp_097" level="3">
+    <prompt lang="en">What does sealed on a class do?</prompt>
+    <answer correct="false">Makes all members private</answer>
+    <answer correct="false">Makes it immutable</answer>
+    <answer correct="true">Stops other classes inheriting from it</answer>
+    <answer correct="false">Prevents creating instances</answer>
+    <explanation lang="en">A sealed class, like string, cannot be inherited. On a method, sealed override stops further overriding in subclasses.</explanation>
+  </question>
+  <question id="prog_csharp_098" level="3">
+    <prompt lang="en">What does the event keyword add to a delegate field?</prompt>
+    <answer correct="false">It runs asynchronously</answer>
+    <answer correct="true">Outside code can only += and -=</answer>
+    <answer correct="false">It holds only one handler</answer>
+    <answer correct="false">It becomes static</answer>
+    <explanation lang="en">Only the declaring class can invoke or reset an event. Other code can only subscribe (+=) and unsubscribe (-=).</explanation>
+  </question>
+  <question id="prog_csharp_099" level="3">
+    <prompt lang="en">var list = new List&lt;int&gt; { 1, 2 }; var q = list.Where(n =&gt; n &gt; 0); list.Add(3); What is q.Count()?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">0</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">An exception</answer>
+    <explanation lang="en">Where runs lazily: q is evaluated only when Count() walks it, after 3 was added. ToList() would have fixed the result.</explanation>
+  </question>
+  <question id="prog_csharp_100" level="3">
+    <prompt lang="en">What does the C# compiler turn source code into?</prompt>
+    <answer correct="true">Intermediate Language (IL)</answer>
+    <answer correct="false">Native machine code for one CPU</answer>
+    <answer correct="false">JavaScript</answer>
+    <answer correct="false">Java bytecode</answer>
+    <explanation lang="en">The compiler emits IL plus metadata in a .dll. At run time, the CLR's JIT compiles the IL to native machine code.</explanation>
+  </question>
+  <question id="prog_csharp_101" level="3">
+    <prompt lang="en">What does new[] { 1, 2, 3, 4, 5 }.GroupBy(n =&gt; n % 2).Count() return?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="en">GroupBy makes one group per distinct key. n % 2 is only 0 or 1, so there are two groups: odd and even.</explanation>
+  </question>
+  <question id="prog_csharp_102" level="3">
+    <prompt lang="en">On an empty List&lt;int&gt;, what does FirstOrDefault() return?</prompt>
+    <answer correct="false">null</answer>
+    <answer correct="false">InvalidOperationException</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">0</answer>
+    <explanation lang="en">FirstOrDefault returns default(int), which is 0. First() would throw an InvalidOperationException on an empty list.</explanation>
+  </question>
+  <question id="prog_csharp_103" level="3">
+    <prompt lang="en">Which is valid LINQ query syntax?</prompt>
+    <answer correct="true">from n in nums where n &gt; 2 select n</answer>
+    <answer correct="false">select n from nums where n &gt; 2</answer>
+    <answer correct="false">nums select n where n &gt; 2</answer>
+    <answer correct="false">for n in nums where n &gt; 2 select n</answer>
+    <explanation lang="en">A query starts with from and ends with select or group. The compiler translates it into Where and Select calls.</explanation>
+  </question>
+  <question id="prog_csharp_104" level="3">
+    <prompt lang="en">Inside catch (Exception ex), why is throw; usually better than throw ex;?</prompt>
+    <answer correct="false">It is shorter to type</answer>
+    <answer correct="true">It keeps the original stack trace</answer>
+    <answer correct="false">It swallows the exception</answer>
+    <answer correct="false">It creates a new exception</answer>
+    <explanation lang="en">throw ex; resets the stack trace to the current line, losing where the error began. throw; rethrows the same exception as is.</explanation>
+  </question>
+  <question id="prog_csharp_105" level="3">
+    <prompt lang="en">What does catch (IOException e) when (e.Message.Contains("disk")) do?</prompt>
+    <answer correct="false">Catches every IOException</answer>
+    <answer correct="true">Catches it only if the condition is true</answer>
+    <answer correct="false">Checks the condition after the catch</answer>
+    <answer correct="false">It does not compile</answer>
+    <explanation lang="en">This is an exception filter: the catch runs only when the type matches and the condition is true. Otherwise the exception moves on.</explanation>
+  </question>
+  <question id="prog_csharp_106" level="3">
+    <prompt lang="en">What does using (var f = File.OpenRead(path)) { ... } guarantee?</prompt>
+    <answer correct="false">The whole file is read</answer>
+    <answer correct="true">f.Dispose() runs when the block ends</answer>
+    <answer correct="false">The file is deleted when the block ends</answer>
+    <answer correct="false">The file is cached in memory</answer>
+    <explanation lang="en">using calls Dispose in a hidden finally, even when an exception is thrown, so the file handle is always released.</explanation>
+  </question>
+  <question id="prog_csharp_107" level="3">
+    <prompt lang="en">When is f disposed after using var f = File.OpenRead(path); inside a method?</prompt>
+    <answer correct="false">Right after that line</answer>
+    <answer correct="false">When the GC runs</answer>
+    <answer correct="false">Never automatically</answer>
+    <answer correct="true">At the end of the enclosing block</answer>
+    <explanation lang="en">A using declaration (C# 8) calls Dispose when the variable leaves scope, at the end of the enclosing block, with no extra braces.</explanation>
+  </question>
+  <question id="prog_csharp_108" level="3">
+    <prompt lang="en">What does await do inside an async method?</prompt>
+    <answer correct="false">Blocks the thread until done</answer>
+    <answer correct="true">Pauses the method, leaving the thread free</answer>
+    <answer correct="false">Moves the rest of the method to a new thread</answer>
+    <answer correct="false">Cancels the task</answer>
+    <explanation lang="en">await frees the thread while the task runs and resumes the method from that point when the task completes.</explanation>
+  </question>
+  <question id="prog_csharp_109" level="3">
+    <prompt lang="en">Why avoid async void except for event handlers?</prompt>
+    <answer correct="true">Callers cannot await it or catch its errors</answer>
+    <answer correct="false">It always runs slower than async Task</answer>
+    <answer correct="false">It cannot use await</answer>
+    <answer correct="false">It returns null instead of a completed Task</answer>
+    <explanation lang="en">There is no Task to return, so the caller cannot tell when it ends, and an exception in it can crash the process. Prefer async Task.</explanation>
+  </question>
+  <question id="prog_csharp_110" level="3">
+    <prompt lang="en">Inside a static class, which declares an extension method on string?</prompt>
+    <answer correct="true">static int Words(this string s)</answer>
+    <answer correct="false">int Words(extends string s)</answer>
+    <answer correct="false">static int string.Words()</answer>
+    <answer correct="false">int Words(ref string s)</answer>
+    <explanation lang="en">this before the first parameter turns a static method into an extension method, so you can write "a b".Words().</explanation>
+  </question>
+  <question id="prog_csharp_111" level="3">
+    <prompt lang="en">What does p is { Age: &gt;= 18 } test?</prompt>
+    <answer correct="false">That p is a number of 18 or more</answer>
+    <answer correct="false">That p.Age is exactly 18</answer>
+    <answer correct="true">p is not null and p.Age is at least 18</answer>
+    <answer correct="false">That p has a property named Age</answer>
+    <explanation lang="en">This property pattern fails on null and checks Age with a relational pattern.</explanation>
+  </question>
+  <question id="prog_csharp_112" level="3">
+    <prompt lang="en">What does n switch { &lt; 0 =&gt; "neg", 0 =&gt; "zero", _ =&gt; "pos" } give for n = 0?</prompt>
+    <answer correct="true">"zero"</answer>
+    <answer correct="false">"neg"</answer>
+    <answer correct="false">"pos"</answer>
+    <answer correct="false">An exception</answer>
+    <explanation lang="en">Patterns are tried in order. 0 fails &lt; 0 but matches the constant pattern 0, so the result is "zero".</explanation>
+  </question>
+  <question id="prog_csharp_113" level="3">
+    <prompt lang="en">Which array matches the list pattern [1, ..]?</prompt>
+    <answer correct="false">[0, 1]</answer>
+    <answer correct="false">[]</answer>
+    <answer correct="true">[1, 5, 9]</answer>
+    <answer correct="false">[2, 1]</answer>
+    <explanation lang="en">[1, ..] matches a sequence whose first element is 1, followed by any number of elements (the .. slice).</explanation>
+  </question>
+  <question id="prog_csharp_114" level="3">
+    <prompt lang="en">int[] a = [1, 2]; int[] b = [..a, 3]; What does b hold?</prompt>
+    <answer correct="false">[[1, 2], 3]</answer>
+    <answer correct="false">[3, 1, 2]</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">[1, 2, 3]</answer>
+    <explanation lang="en">The .. spread element inlines the items of a into the collection expression, followed by 3.</explanation>
+  </question>
+  <question id="prog_csharp_115" level="3">
+    <prompt lang="en">string? s = null; s ??= "x"; s ??= "y"; What is s?</prompt>
+    <answer correct="false">"y"</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">"xy"</answer>
+    <answer correct="true">"x"</answer>
+    <explanation lang="en">??= assigns only when the variable is null. The first sets "x"; the second does nothing because s is no longer null.</explanation>
+  </question>
+  <question id="prog_csharp_116" level="3">
+    <prompt lang="en">What does the ! in name!.Length do at run time?</prompt>
+    <answer correct="true">Nothing; it only silences a warning</answer>
+    <answer correct="false">Inserts a null check that throws</answer>
+    <answer correct="false">Returns 0 when name is null</answer>
+    <answer correct="false">Negates name logically</answer>
+    <explanation lang="en">! is the null-forgiving operator: it tells the compiler name is not null and emits no code. A null still throws NullReferenceException.</explanation>
+  </question>
+  <question id="prog_csharp_117" level="3">
+    <prompt lang="en">int x = int.MaxValue; x++; What is x with default settings?</prompt>
+    <answer correct="false">int.MaxValue</answer>
+    <answer correct="false">An OverflowException</answer>
+    <answer correct="true">int.MinValue</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="en">By default integer math is unchecked, so the value wraps around to int.MinValue, which is -2147483648.</explanation>
+  </question>
+  <question id="prog_csharp_118" level="3">
+    <prompt lang="en">x is int.MaxValue. What does checked(x + 1) do?</prompt>
+    <answer correct="false">Returns int.MinValue, wrapping around</answer>
+    <answer correct="true">Throws OverflowException</answer>
+    <answer correct="false">Returns int.MaxValue</answer>
+    <answer correct="false">Returns 0</answer>
+    <explanation lang="en">In a checked context, integer overflow throws an OverflowException instead of silently wrapping around.</explanation>
+  </question>
+  <question id="prog_csharp_119" level="3">
+    <prompt lang="en">Which line causes boxing?</prompt>
+    <answer correct="false">int a = 5;</answer>
+    <answer correct="true">object o = 5;</answer>
+    <answer correct="false">long l = 5;</answer>
+    <answer correct="false">var s = "5";</answer>
+    <explanation lang="en">Boxing wraps a value-type value in an object on the heap when it is assigned to object or an interface type.</explanation>
+  </question>
+  <question id="prog_csharp_120" level="3">
+    <prompt lang="en">What is the main benefit of a raw string literal like """...""" (C# 11)?</prompt>
+    <answer correct="false">It is stored as bytes</answer>
+    <answer correct="false">It is faster at run time</answer>
+    <answer correct="false">It is always interpolated</answer>
+    <answer correct="true">Quotes and \ need no escaping</answer>
+    <explanation lang="en">A raw string can hold JSON, regexes or paths as they are. It starts and ends with at least three quotes.</explanation>
+  </question>
+  <question id="prog_csharp_121" level="4">
+    <prompt lang="en">In ASP.NET Core, how often is a service registered with AddScoped created?</prompt>
+    <answer correct="false">Once for the whole app</answer>
+    <answer correct="false">Every time it is requested</answer>
+    <answer correct="true">Once per HTTP request</answer>
+    <answer correct="false">Once per thread</answer>
+    <explanation lang="en">Scoped means once per scope, which in a web app is one request. Singleton is created once; Transient every time it is resolved.</explanation>
+  </question>
+  <question id="prog_csharp_122" level="4">
+    <prompt lang="en">In an ASP.NET Core minimal API, which line answers GET / with Hello?</prompt>
+    <answer correct="false">app.Get("/", "Hello");</answer>
+    <answer correct="true">app.MapGet("/", () =&gt; "Hello");</answer>
+    <answer correct="false">app.Route("GET /", "Hello");</answer>
+    <answer correct="false">app.UseGet(() =&gt; "Hello");</answer>
+    <explanation lang="en">MapGet maps a route and HTTP verb to a delegate. The lambda's return value is sent as the response body.</explanation>
+  </question>
+  <question id="prog_csharp_123" level="4">
+    <prompt lang="en">In EF Core, what does a DbSet&lt;Product&gt; property on a DbContext represent?</prompt>
+    <answer correct="true">A products table to query and save</answer>
+    <answer correct="false">A single product row</answer>
+    <answer correct="false">A database connection string</answer>
+    <answer correct="false">A migration script</answer>
+    <explanation lang="en">DbSet&lt;T&gt; stands for the set of entities, usually a table. LINQ queries on it are translated to SQL.</explanation>
+  </question>
+  <question id="prog_csharp_124" level="4">
+    <prompt lang="en">In EF Core, when are added or changed entities written to the database?</prompt>
+    <answer correct="false">Right when Add() is called</answer>
+    <answer correct="false">When the DbContext is created</answer>
+    <answer correct="false">When the GC runs</answer>
+    <answer correct="true">When SaveChanges() is called</answer>
+    <explanation lang="en">The DbContext tracks changes in memory. SaveChanges sends them all to the database, normally in one transaction.</explanation>
+  </question>
+  <question id="prog_csharp_125" level="4">
+    <prompt lang="en">string a = "hi"; string b = "hi"; What does object.ReferenceEquals(a, b) return?</prompt>
+    <answer correct="true">true</answer>
+    <answer correct="false">false</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">It varies between runs</answer>
+    <explanation lang="en">Identical string literals in one assembly are interned, so both variables refer to the same string instance.</explanation>
+  </question>
+  <question id="prog_csharp_126" level="4">
+    <prompt lang="en">for (int i = 0; i &lt; 3; i++) acts.Add(() =&gt; Console.Write(i)); Then all acts run. Output?</prompt>
+    <answer correct="false">012</answer>
+    <answer correct="false">000</answer>
+    <answer correct="true">333</answer>
+    <answer correct="false">222</answer>
+    <explanation lang="en">All lambdas capture the same variable i, which is 3 when they run. foreach gives each iteration a new variable, printing 012.</explanation>
+  </question>
+  <question id="prog_csharp_127" level="4">
+    <prompt lang="en">int i = 5; object o = i; i = 6; What does Console.WriteLine(o) print?</prompt>
+    <answer correct="true">5</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">Boxing copies the value into a new object. Changing i afterward does not touch the copy inside o.</explanation>
+  </question>
+  <question id="prog_csharp_128" level="4">
+    <prompt lang="en">object o = 5; What does long l = (long)o; do?</prompt>
+    <answer correct="true">Throws InvalidCastException</answer>
+    <answer correct="false">Converts the value and sets l to 5</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">Sets l to 0</answer>
+    <explanation lang="en">A boxed value can be unboxed only to its exact type. (long)(int)o works: unbox to int first, then convert to long.</explanation>
+  </question>
+  <question id="prog_csharp_129" level="4">
+    <prompt lang="en">object a = 5, b = 5; What is the value of a == b?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">An exception</answer>
+    <answer correct="true">false</answer>
+    <explanation lang="en">== on object compares references, and each 5 was boxed into its own object. a.Equals(b) would return true.</explanation>
+  </question>
+  <question id="prog_csharp_130" level="4">
+    <prompt lang="en">record Person(string Name, int Age); What does new Person("Ann", 30).ToString() return?</prompt>
+    <answer correct="false">Person</answer>
+    <answer correct="true">Person { Name = Ann, Age = 30 }</answer>
+    <answer correct="false">Person(Ann, 30)</answer>
+    <answer correct="false">{ "Name": "Ann", "Age": 30 }</answer>
+    <explanation lang="en">The compiler gives a record a ToString that shows the type name and every public property with its value.</explanation>
+  </question>
+  <question id="prog_csharp_131" level="4">
+    <prompt lang="en">record R(int[] Data); What is new R([1]) == new R([1])?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">An exception</answer>
+    <answer correct="true">false</answer>
+    <explanation lang="en">Record equality compares each member with Equals, and arrays compare by reference, so two separate arrays are not equal.</explanation>
+  </question>
+  <question id="prog_csharp_132" level="4">
+    <prompt lang="en">For record R(List&lt;int&gt; Items): var b = a with { }; b.Items.Add(1); What happens to a.Items?</prompt>
+    <answer correct="false">Nothing; with makes a deep copy</answer>
+    <answer correct="false">A compile error; Items is init-only</answer>
+    <answer correct="true">It also contains the new 1</answer>
+    <answer correct="false">It is cleared</answer>
+    <explanation lang="en">with makes a shallow copy: the list reference is copied, so a and b share the same List.</explanation>
+  </question>
+  <question id="prog_csharp_133" level="4">
+    <prompt lang="en">For record struct P(int X, int Y), does p.X = 5; compile?</prompt>
+    <answer correct="false">No; record structs are immutable</answer>
+    <answer correct="true">Yes; its properties have set</answer>
+    <answer correct="false">Only with the with keyword</answer>
+    <answer correct="false">Only inside the struct</answer>
+    <explanation lang="en">Positional record struct properties are get; set;. Write readonly record struct to get init-only ones.</explanation>
+  </question>
+  <question id="prog_csharp_134" level="4">
+    <prompt lang="en">class Person(string name) { } var p = new Person("Ann"); Does p.name compile?</prompt>
+    <answer correct="false">Yes; name becomes a public property</answer>
+    <answer correct="true">No; name is only a parameter in scope</answer>
+    <answer correct="false">Yes, as a read-only field</answer>
+    <answer correct="false">Only with the init keyword</answer>
+    <explanation lang="en">Unlike in records, a class's primary constructor parameters create no public members. They are captured only if the body uses them.</explanation>
+  </question>
+  <question id="prog_csharp_135" level="4">
+    <prompt lang="en">In C# 12, what happens with var nums = [1, 2, 3];?</prompt>
+    <answer correct="false">nums is an int[]</answer>
+    <answer correct="false">nums is a List&lt;int&gt;, the default target</answer>
+    <answer correct="false">nums is a Span&lt;int&gt;</answer>
+    <answer correct="true">A compile error: no target type</answer>
+    <explanation lang="en">A collection expression has no natural type and needs a target, as in int[] nums = [1, 2, 3];. With var there is none.</explanation>
+  </question>
+  <question id="prog_csharp_136" level="4">
+    <prompt lang="en">List&lt;Point&gt; pts holds a mutable struct Point. What does pts[0].X = 5; do?</prompt>
+    <answer correct="true">A compile error</answer>
+    <answer correct="false">Changes the first point</answer>
+    <answer correct="false">Quietly changes a copy</answer>
+    <answer correct="false">Throws an exception</answer>
+    <explanation lang="en">The indexer returns a copy of the struct, so the compiler forbids changing it (CS1612). On an array element, arr[0].X = 5 works.</explanation>
+  </question>
+  <question id="prog_csharp_137" level="4">
+    <prompt lang="en">What happens when list.Add() is called inside foreach (var x in list)?</prompt>
+    <answer correct="false">The new item is skipped</answer>
+    <answer correct="true">InvalidOperationException</answer>
+    <answer correct="false">The loop never ends</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">List&lt;T&gt; notices the change on the loop's next step and throws InvalidOperationException: Collection was modified.</explanation>
+  </question>
+  <question id="prog_csharp_138" level="4">
+    <prompt lang="en">Besides the class itself, who can access a private protected member?</prompt>
+    <answer correct="false">Any class in the same assembly</answer>
+    <answer correct="false">Derived classes in any assembly</answer>
+    <answer correct="true">Derived classes in the same assembly</answer>
+    <answer correct="false">No other class</answer>
+    <explanation lang="en">private protected needs both: a derived class and the same assembly. protected internal accepts either one.</explanation>
+  </question>
+  <question id="prog_csharp_139" level="4">
+    <prompt lang="en">What does the file modifier on a type mean (C# 11)?</prompt>
+    <answer correct="false">The type is saved to disk</answer>
+    <answer correct="false">The type reads from a file</answer>
+    <answer correct="true">It is visible only in its source file</answer>
+    <answer correct="false">It is visible only in its folder</answer>
+    <explanation lang="en">A file-local type is visible only in the file that declares it, so source generators can add helpers without name clashes.</explanation>
+  </question>
+  <question id="prog_csharp_140" level="4">
+    <prompt lang="en">Interface I has a default method Hi(). Class C : I does not define Hi. Does new C().Hi() compile?</prompt>
+    <answer correct="false">Yes; C inherits Hi</answer>
+    <answer correct="false">Yes, but it throws at run time</answer>
+    <answer correct="true">No; call it via I, like ((I)c).Hi()</answer>
+    <answer correct="false">No; C must implement Hi</answer>
+    <explanation lang="en">Default interface members are not inherited by the class. They can be reached only through the interface type.</explanation>
+  </question>
+  <question id="prog_csharp_141" level="4">
+    <prompt lang="en">A new .NET 8 console app uses Console without using System;. Why does it compile?</prompt>
+    <answer correct="false">C# always imports System</answer>
+    <answer correct="true">The SDK adds implicit global usings</answer>
+    <answer correct="false">Console is a keyword</answer>
+    <answer correct="false">Top-level statements import everything</answer>
+    <explanation lang="en">With &lt;ImplicitUsings&gt;enable&lt;/ImplicitUsings&gt;, the SDK generates global using directives for System and other common namespaces.</explanation>
+  </question>
+  <question id="prog_csharp_142" level="4">
+    <prompt lang="en">Why can't a Span&lt;int&gt; be a field of a class?</prompt>
+    <answer correct="true">It is a ref struct, stack-only</answer>
+    <answer correct="false">It is too large for a class field</answer>
+    <answer correct="false">It is immutable</answer>
+    <answer correct="false">It cannot hold ints</answer>
+    <explanation lang="en">Span&lt;T&gt; is a view over memory that slices without copying. As a ref struct it must never reach the heap, so no class fields.</explanation>
+  </question>
+  <question id="prog_csharp_143" level="4">
+    <prompt lang="en">What is a local function?</prompt>
+    <answer correct="true">A method declared inside another method</answer>
+    <answer correct="false">A method in the same file</answer>
+    <answer correct="false">A private static method</answer>
+    <answer correct="false">A lambda stored in a private static field</answer>
+    <explanation lang="en">A local function is declared inside a method, is visible only there and can use its locals. Handy for small helpers and recursion.</explanation>
+  </question>
+  <question id="prog_csharp_144" level="4">
+    <prompt lang="en">Which of these is an expression-bodied member?</prompt>
+    <answer correct="false">int Sq(int x) { x * x }</answer>
+    <answer correct="true">int Sq(int x) =&gt; x * x;</answer>
+    <answer correct="false">int Sq(int x) -&gt; x * x;</answer>
+    <answer correct="false">int Sq(int x) = x * x;</answer>
+    <explanation lang="en">=&gt; followed by a single expression replaces a body with return. It works for properties too, like public int Area =&gt; W * H;.</explanation>
+  </question>
+  <question id="prog_csharp_145" level="4">
+    <prompt lang="en">Which generic assignment compiles?</prompt>
+    <answer correct="false">List&lt;object&gt; a = new List&lt;string&gt;();</answer>
+    <answer correct="false">List&lt;string&gt; b = new List&lt;object&gt;();</answer>
+    <answer correct="true">IEnumerable&lt;object&gt; c = new List&lt;string&gt;();</answer>
+    <answer correct="false">IList&lt;object&gt; d = new List&lt;string&gt;();</answer>
+    <explanation lang="en">IEnumerable&lt;out T&gt; is covariant, so a sequence of strings is a sequence of objects. List&lt;T&gt; and IList&lt;T&gt; are invariant.</explanation>
+  </question>
+  <question id="prog_csharp_146" level="4">
+    <prompt lang="en">What happens if catch (Exception) comes before catch (IOException) in one try?</prompt>
+    <answer correct="false">IOException is still caught first</answer>
+    <answer correct="true">A compile error</answer>
+    <answer correct="false">The IOException block silently never runs</answer>
+    <answer correct="false">Both blocks run</answer>
+    <explanation lang="en">The second catch could never run, so the compiler reports an error (CS0160). Order catches from most specific to most general.</explanation>
+  </question>
+  <question id="prog_csharp_147" level="4">
+    <prompt lang="en">Can a finally block contain a return statement in C#?</prompt>
+    <answer correct="false">Yes, and it overrides the try's return</answer>
+    <answer correct="false">Yes, but only return null</answer>
+    <answer correct="true">No; it is a compile error</answer>
+    <answer correct="false">Only in async methods</answer>
+    <explanation lang="en">Control cannot leave a finally block (CS0157), so return is not allowed there, nor break or goto out of it.</explanation>
+  </question>
+  <question id="prog_csharp_148" level="4">
+    <prompt lang="en">What does int F() { try { return 1; } finally { Console.Write("F"); } } do?</prompt>
+    <answer correct="false">Returns 1 without printing</answer>
+    <answer correct="false">Prints F and returns nothing</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">Prints F and returns 1</answer>
+    <explanation lang="en">The value 1 is saved, finally runs and prints F, and only then does the method return 1.</explanation>
+  </question>
+  <question id="prog_csharp_149" level="4">
+    <prompt lang="en">What does Math.Round(2.5) return in .NET?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">2.5</answer>
+    <answer correct="false">An exception</answer>
+    <answer correct="true">2</answer>
+    <explanation lang="en">By default Math.Round rounds to the nearest even number (MidpointRounding.ToEven), so 2.5 becomes 2 and 3.5 becomes 4.</explanation>
+  </question>
+  <question id="prog_csharp_150" level="4">
+    <prompt lang="en">Which comparison is true in C#?</prompt>
+    <answer correct="true">0.1m + 0.2m == 0.3m</answer>
+    <answer correct="false">0.1 + 0.2 == 0.3</answer>
+    <answer correct="false">1.1 + 2.2 == 3.3</answer>
+    <answer correct="false">(0.1 + 0.2).Equals(0.3)</answer>
+    <explanation lang="en">decimal stores base-10 digits exactly, so 0.1m + 0.2m is exactly 0.3m. double uses binary fractions and is slightly off.</explanation>
+  </question>
+  <question id="prog_csharp_151" level="4">
+    <prompt lang="en">What is a key rule when consuming a ValueTask?</prompt>
+    <answer correct="false">Always read .Result first</answer>
+    <answer correct="false">Store it and await it many times</answer>
+    <answer correct="false">Never use it with async</answer>
+    <answer correct="true">Await it only once</answer>
+    <explanation lang="en">A ValueTask may wrap a reused object, so awaiting it twice is not allowed. Call AsTask() when more is needed.</explanation>
+  </question>
+  <question id="prog_csharp_152" level="4">
+    <prompt lang="en">What does await task.ConfigureAwait(false) mean?</prompt>
+    <answer correct="true">Continue without the captured context</answer>
+    <answer correct="false">Do not wait for the task</answer>
+    <answer correct="false">Run the task on a new thread</answer>
+    <answer correct="false">Ignore the task's exceptions</answer>
+    <explanation lang="en">The continuation does not return to the original SynchronizationContext, such as the UI thread. Common in library code.</explanation>
+  </question>
+  <question id="prog_csharp_153" level="4">
+    <prompt lang="en">In a WPF button handler, why can GetDataAsync().Result freeze the app?</prompt>
+    <answer correct="false">Result is slow by design</answer>
+    <answer correct="false">Result cancels the task</answer>
+    <answer correct="true">The task needs the blocked UI thread</answer>
+    <answer correct="false">Tasks cannot run in WPF</answer>
+    <explanation lang="en">Result blocks the UI thread, and the code after the await waits to resume on that same thread, so each waits for the other.</explanation>
+  </question>
+  <question id="prog_csharp_154" level="4">
+    <prompt lang="en">A() and B() are async I/O calls of 1 second each. How long does await Task.WhenAll(A(), B()) take?</prompt>
+    <answer correct="false">About 2 seconds</answer>
+    <answer correct="false">Almost no time</answer>
+    <answer correct="false">It deadlocks</answer>
+    <answer correct="true">About 1 second</answer>
+    <explanation lang="en">Both calls start before the await and run at the same time. Awaiting them one after the other would take about 2 seconds.</explanation>
+  </question>
+  <question id="prog_csharp_155" level="4">
+    <prompt lang="en">What does generation 0 of the .NET garbage collector hold?</prompt>
+    <answer correct="false">Objects that are never collected</answer>
+    <answer correct="false">Only static fields</answer>
+    <answer correct="true">Newly allocated objects</answer>
+    <answer correct="false">Large arrays</answer>
+    <explanation lang="en">New objects start in generation 0, which is collected often. Objects that survive move up to generation 1, then 2.</explanation>
+  </question>
+  <question id="prog_csharp_156" level="4">
+    <prompt lang="en">Why does a Dispose() method often call GC.SuppressFinalize(this)?</prompt>
+    <answer correct="false">To free memory right away</answer>
+    <answer correct="true">Cleanup is done; skip the finalizer</answer>
+    <answer correct="false">To stop the GC collecting the object</answer>
+    <answer correct="false">It is required to compile</answer>
+    <explanation lang="en">After Dispose the resources are already released, so this skips the finalizer and the extra GC cycle it costs.</explanation>
+  </question>
+  <question id="prog_csharp_157" level="4">
+    <prompt lang="en">In Unity, what return type does a coroutine method with yield return use?</prompt>
+    <answer correct="false">Task</answer>
+    <answer correct="true">IEnumerator</answer>
+    <answer correct="false">void</answer>
+    <answer correct="false">Coroutine</answer>
+    <explanation lang="en">A Unity coroutine is an iterator returning IEnumerator, started with StartCoroutine. yield return null waits one frame.</explanation>
+  </question>
+  <question id="prog_csharp_158" level="4">
+    <prompt lang="en">A type has an instance Show() and an extension Show(). Which one does x.Show() call?</prompt>
+    <answer correct="true">The instance method</answer>
+    <answer correct="false">The extension method</answer>
+    <answer correct="false">Both, the instance one first</answer>
+    <answer correct="false">A compile error: ambiguous</answer>
+    <explanation lang="en">The compiler looks for a matching instance method first and considers extension methods only if none applies.</explanation>
+  </question>
+  <question id="prog_csharp_159" level="4">
+    <prompt lang="en">What does [Obsolete("Use B", true)] do to code that calls the method?</prompt>
+    <answer correct="false">Nothing at run time or compile time</answer>
+    <answer correct="false">Logs a warning at run time</answer>
+    <answer correct="false">Deletes the method</answer>
+    <answer correct="true">Makes the call a compile error</answer>
+    <explanation lang="en">Attributes are metadata the compiler can read. The true argument turns Obsolete's usual warning into an error.</explanation>
+  </question>
+  <question id="prog_csharp_160" level="4">
+    <prompt lang="en">Who can use a class declared internal?</prompt>
+    <answer correct="false">Only code in the same namespace</answer>
+    <answer correct="false">Only derived classes</answer>
+    <answer correct="false">Only code in the same file</answer>
+    <answer correct="true">Any code in the same assembly</answer>
+    <explanation lang="en">internal limits access to the assembly, the project compiled into one .dll. InternalsVisibleTo can open it to a test project.</explanation>
+  </question>
+  <question id="prog_csharp_161" level="5">
+    <prompt lang="en">A() calls virtual Show(). B : A has int x = 5; and its Show() prints x. What does new B() print?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="true">5</answer>
+    <answer correct="false">Nothing</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">In C#, B's field initializers run before A's constructor, so x is already 5. A value set in B's constructor body would still be 0.</explanation>
+  </question>
+  <question id="prog_csharp_162" level="5">
+    <prompt lang="en">struct S { public int X; public S() { X = 1; } } What is default(S).X?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">null</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">default(S) zeroes every field and never runs the parameterless constructor. new S() does run it and gives 1.</explanation>
+  </question>
+  <question id="prog_csharp_163" level="5">
+    <prompt lang="en">object[] arr = new string[2]; arr[0] = 42; What happens?</prompt>
+    <answer correct="true">ArrayTypeMismatchException</answer>
+    <answer correct="false">42 is stored</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">42 is converted and stored as "42"</answer>
+    <explanation lang="en">C# arrays are covariant, but the real array is a string[]. The runtime checks every write and throws.</explanation>
+  </question>
+  <question id="prog_csharp_164" level="5">
+    <prompt lang="en">What happens with static bool Same&lt;T&gt;(T a, T b) =&gt; a == b;?</prompt>
+    <answer correct="false">It compares values</answer>
+    <answer correct="false">It compares references</answer>
+    <answer correct="true">A compile error</answer>
+    <answer correct="false">It calls Equals</answer>
+    <explanation lang="en">The compiler cannot know that T has an == operator. Use EqualityComparer&lt;T&gt;.Default.Equals(a, b) instead.</explanation>
+  </question>
+  <question id="prog_csharp_165" level="5">
+    <prompt lang="en">class C&lt;T&gt; { public static int N; } After C&lt;int&gt;.N = 1; what is C&lt;string&gt;.N?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">0</answer>
+    <explanation lang="en">Each closed generic type, such as C&lt;int&gt; and C&lt;string&gt;, is a separate type with its own static fields.</explanation>
+  </question>
+  <question id="prog_csharp_166" level="5">
+    <prompt lang="en">Overloads M(object o) and M(string s) exist. Which runs for M(null)?</prompt>
+    <answer correct="false">M(object)</answer>
+    <answer correct="false">A compile error: ambiguous</answer>
+    <answer correct="true">M(string)</answer>
+    <answer correct="false">Neither; it throws</answer>
+    <explanation lang="en">string converts to object, so M(string) is more specific and wins. Adding M(int[]) would make the call ambiguous.</explanation>
+  </question>
+  <question id="prog_csharp_167" level="5">
+    <prompt lang="en">App uses const Max = 10 from library L. L changes it to 20; App isn't rebuilt. What does App see?</prompt>
+    <answer correct="true">10</answer>
+    <answer correct="false">20</answer>
+    <answer correct="false">A load error</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="en">const values are copied into the calling code at compile time. Use static readonly for values that may change between versions.</explanation>
+  </question>
+  <question id="prog_csharp_168" level="5">
+    <prompt lang="en">What are double.NaN == double.NaN and double.NaN.Equals(double.NaN)?</prompt>
+    <answer correct="false">true and true</answer>
+    <answer correct="false">false and false</answer>
+    <answer correct="true">false and true</answer>
+    <answer correct="false">true and false</answer>
+    <explanation lang="en">== follows IEEE 754, where NaN equals nothing. Equals treats NaN as equal to itself so it works as a dictionary key.</explanation>
+  </question>
+  <question id="prog_csharp_169" level="5">
+    <prompt lang="en">What does Math.Abs(int.MinValue) do?</prompt>
+    <answer correct="false">Returns int.MaxValue, the closest fit</answer>
+    <answer correct="false">Returns int.MinValue</answer>
+    <answer correct="true">Throws OverflowException</answer>
+    <answer correct="false">Returns 0</answer>
+    <explanation lang="en">The absolute value of int.MinValue does not fit in an int, since int.MaxValue is 1 smaller, so Math.Abs throws.</explanation>
+  </question>
+  <question id="prog_csharp_170" level="5">
+    <prompt lang="en">What does int x = int.MaxValue + 1; do?</prompt>
+    <answer correct="false">Sets x to int.MinValue</answer>
+    <answer correct="false">Throws OverflowException</answer>
+    <answer correct="true">A compile error</answer>
+    <answer correct="false">Sets x to 0</answer>
+    <explanation lang="en">Constant expressions are checked for overflow at compile time (CS0220). The same sum with a variable wraps silently at run time.</explanation>
+  </question>
+  <question id="prog_csharp_171" level="5">
+    <prompt lang="en">What is true of the condition in catch (Exception e) when (...)?</prompt>
+    <answer correct="false">It runs after inner finally blocks</answer>
+    <answer correct="false">It may only check e's type</answer>
+    <answer correct="false">It must be a constant</answer>
+    <answer correct="true">It runs before the stack unwinds</answer>
+    <explanation lang="en">Filters run in the first pass, before unwinding. A false filter leaves the stack intact, which also makes them good for logging.</explanation>
+  </question>
+  <question id="prog_csharp_172" level="5">
+    <prompt lang="en">Both tasks in await Task.WhenAll(t1, t2) fail. What does the await throw?</prompt>
+    <answer correct="false">An AggregateException with both</answer>
+    <answer correct="false">Nothing; errors are swallowed</answer>
+    <answer correct="false">The last exception</answer>
+    <answer correct="true">Only the first exception</answer>
+    <explanation lang="en">await rethrows only the first inner exception. The Exception property of the task WhenAll returned still holds both.</explanation>
+  </question>
+  <question id="prog_csharp_173" level="5">
+    <prompt lang="en">A task fails with InvalidOperationException. What does task.Wait() throw?</prompt>
+    <answer correct="true">AggregateException</answer>
+    <answer correct="false">InvalidOperationException</answer>
+    <answer correct="false">TaskCanceledException</answer>
+    <answer correct="false">Nothing</answer>
+    <explanation lang="en">Wait() and Result wrap failures in AggregateException. await and GetAwaiter().GetResult() throw the original exception.</explanation>
+  </question>
+  <question id="prog_csharp_174" level="5">
+    <prompt lang="en">What happens when await is written inside a lock block?</prompt>
+    <answer correct="false">It works normally</answer>
+    <answer correct="false">The lock is released at the await</answer>
+    <answer correct="false">Always a deadlock at run time</answer>
+    <answer correct="true">A compile error</answer>
+    <explanation lang="en">A lock belongs to a thread, and code after await may resume on another one, so the compiler rejects it (CS1996). Use SemaphoreSlim.</explanation>
+  </question>
+  <question id="prog_csharp_175" level="5">
+    <prompt lang="en">In C# 13 on .NET 9, what changes when lock targets a System.Threading.Lock object?</prompt>
+    <answer correct="false">It becomes asynchronous</answer>
+    <answer correct="true">It uses Lock.EnterScope(), not Monitor</answer>
+    <answer correct="false">It locks across processes</answer>
+    <answer correct="false">It can be awaited</answer>
+    <explanation lang="en">The compiler recognizes the new Lock type and uses its dedicated API instead of Monitor. Only the lock object's type has to change.</explanation>
+  </question>
+  <question id="prog_csharp_176" level="5">
+    <prompt lang="en">In C# 13, what can follow the params keyword?</prompt>
+    <answer correct="false">Only T[]</answer>
+    <answer correct="false">Only IEnumerable&lt;T&gt;</answer>
+    <answer correct="true">ReadOnlySpan&lt;T&gt; and other collections</answer>
+    <answer correct="false">Only object[], which boxes every argument</answer>
+    <explanation lang="en">Since C# 13, params works with Span&lt;T&gt;, ReadOnlySpan&lt;T&gt;, List&lt;T&gt; and collection interfaces, not just arrays. Spans avoid allocation.</explanation>
+  </question>
+  <question id="prog_csharp_177" level="5">
+    <prompt lang="en">What does where T : allows ref struct (C# 13) permit?</prompt>
+    <answer correct="false">T must be a ref struct</answer>
+    <answer correct="true">T may be a ref struct like Span&lt;int&gt;</answer>
+    <answer correct="false">T must be a struct</answer>
+    <answer correct="false">T cannot be a struct</answer>
+    <explanation lang="en">It is an anti-constraint: it widens the allowed types to include ref structs, and the compiler applies ref safety rules to T.</explanation>
+  </question>
+  <question id="prog_csharp_178" level="5">
+    <prompt lang="en">With nullable reference types on, what does string? change at run time compared to string?</prompt>
+    <answer correct="false">It adds a null check on every assignment</answer>
+    <answer correct="false">It boxes the string</answer>
+    <answer correct="false">It uses Nullable&lt;string&gt;</answer>
+    <answer correct="true">Nothing; it only drives warnings</answer>
+    <explanation lang="en">string? and string are the same runtime type. The annotations feed the compiler's flow analysis and add only attributes.</explanation>
+  </question>
+  <question id="prog_csharp_179" level="5">
+    <prompt lang="en">In .NET 8, what does Dynamic PGO, on by default, do?</prompt>
+    <answer correct="false">Compiles all code ahead of time</answer>
+    <answer correct="false">Turns off the JIT</answer>
+    <answer correct="true">Recompiles hot code using runtime profiles</answer>
+    <answer correct="false">Collects garbage in parallel</answer>
+    <explanation lang="en">With tiered compilation, code is first compiled quickly with instrumentation. Hot methods are then recompiled using that profile.</explanation>
+  </question>
+  <question id="prog_csharp_180" level="5">
+    <prompt lang="en">Why can heavy reflection be a problem with Native AOT publishing?</prompt>
+    <answer correct="true">Trimming may remove what it looks up</answer>
+    <answer correct="false">It is slower only in JIT mode</answer>
+    <answer correct="false">AOT apps cannot use attributes</answer>
+    <answer correct="false">AOT apps run only on Linux</answer>
+    <explanation lang="en">Native AOT compiles ahead of time and trims unused code, so types reached only by reflection may vanish. Source generators avoid this.</explanation>
+  </question>
+  <question id="prog_csharp_181" level="5">
+    <prompt lang="en">In ASP.NET Core Development mode, a singleton takes a scoped service in its constructor. Result?</prompt>
+    <answer correct="false">It works; the scoped acts as singleton</answer>
+    <answer correct="true">Scope validation throws an exception</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">A new scoped instance per call</answer>
+    <explanation lang="en">Scope validation, on in Development, rejects a scoped service captured by a singleton, where it would live forever.</explanation>
+  </question>
+  <question id="prog_csharp_182" level="5">
+    <prompt lang="en">Two threads run queries on one EF Core DbContext at the same time. What is true?</prompt>
+    <answer correct="true">Not supported; it may throw</answer>
+    <answer correct="false">It works; DbContext is thread-safe</answer>
+    <answer correct="false">Queries are queued automatically</answer>
+    <answer correct="false">Each thread gets its own copy</answer>
+    <explanation lang="en">DbContext is not thread-safe. EF Core detects most concurrent use and throws InvalidOperationException. Use one context per unit of work.</explanation>
+  </question>
+  <question id="prog_csharp_183" level="5">
+    <prompt lang="en">In db.Users.AsEnumerable().Where(u =&gt; u.Age &gt; 30), where does the filter run?</prompt>
+    <answer correct="false">In the SQL WHERE clause sent to the server</answer>
+    <answer correct="false">In a stored procedure</answer>
+    <answer correct="false">It is not allowed</answer>
+    <answer correct="true">In memory, after loading all users</answer>
+    <explanation lang="en">After AsEnumerable, LINQ to Objects runs Where in C#. On IQueryable, EF Core would translate it to SQL.</explanation>
+  </question>
+  <question id="prog_csharp_184" level="5">
+    <prompt lang="en">Why add AsNoTracking() to an EF Core query?</prompt>
+    <answer correct="false">To lock the rows</answer>
+    <answer correct="false">To load related data</answer>
+    <answer correct="true">To skip change tracking for read-only data</answer>
+    <answer correct="false">To turn off SQL logging</answer>
+    <explanation lang="en">Without tracking, EF Core keeps no snapshot of each entity, so read-only queries run faster and use less memory.</explanation>
+  </question>
+  <question id="prog_csharp_185" level="5">
+    <prompt lang="en">In EF Core, what does .Include(b =&gt; b.Posts) do?</prompt>
+    <answer correct="false">Adds a column named Posts</answer>
+    <answer correct="true">Eager-loads each blog's posts</answer>
+    <answer correct="false">Filters blogs that have posts</answer>
+    <answer correct="false">Adds Posts to migrations</answer>
+    <explanation lang="en">Include eager-loads related entities with the main query, avoiding the N+1 problem of one extra query per blog.</explanation>
+  </question>
+  <question id="prog_csharp_186" level="5">
+    <prompt lang="en">Which sort keeps the original order of elements with equal keys?</prompt>
+    <answer correct="true">Enumerable.OrderBy</answer>
+    <answer correct="false">List&lt;T&gt;.Sort</answer>
+    <answer correct="false">Array.Sort</answer>
+    <answer correct="false">List&lt;T&gt;.Sort with a Comparison</answer>
+    <explanation lang="en">LINQ's OrderBy is a stable sort. List&lt;T&gt;.Sort and Array.Sort use introsort, which is not stable.</explanation>
+  </question>
+  <question id="prog_csharp_187" level="5">
+    <prompt lang="en">new List&lt;int&gt;().Sum() returns 0. What does new List&lt;int&gt;().Max() do?</prompt>
+    <answer correct="true">Throws InvalidOperationException</answer>
+    <answer correct="false">Returns 0</answer>
+    <answer correct="false">Returns int.MinValue as a sentinel</answer>
+    <answer correct="false">Returns null</answer>
+    <explanation lang="en">An empty sequence of a non-nullable type has no maximum, so Max throws. For a List&lt;int?&gt; it returns null.</explanation>
+  </question>
+  <question id="prog_csharp_188" level="5">
+    <prompt lang="en">What does new[] { 1, 2, 3 }.Single(n =&gt; n &gt; 1) do?</prompt>
+    <answer correct="false">Returns 2</answer>
+    <answer correct="false">Returns 3</answer>
+    <answer correct="false">Returns both matches, 2 and then 3</answer>
+    <answer correct="true">Throws InvalidOperationException</answer>
+    <explanation lang="en">Single requires exactly one matching element. Both 2 and 3 match, so it throws. First would return 2.</explanation>
+  </question>
+  <question id="prog_csharp_189" level="5">
+    <prompt lang="en">Iterator Get() prints "run" first. var q = Get(); q.Count(); q.Sum(); How many times is run printed?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">It depends on the size</answer>
+    <explanation lang="en">Each enumeration restarts the iterator from the top. Calling ToList() once and reusing the list avoids the second run.</explanation>
+  </question>
+  <question id="prog_csharp_190" level="5">
+    <prompt lang="en">An iterator method throws ArgumentNullException when its argument is null. When is it thrown?</prompt>
+    <answer correct="false">When the method is called</answer>
+    <answer correct="false">At compile time</answer>
+    <answer correct="true">When enumeration starts</answer>
+    <answer correct="false">Never</answer>
+    <explanation lang="en">An iterator's body, checks included, runs only on the first MoveNext. Wrap it in a normal method to validate at call time.</explanation>
+  </question>
+  <question id="prog_csharp_191" level="5">
+    <prompt lang="en">With ConcurrentDictionary.GetOrAdd(key, factory), what can happen under contention?</prompt>
+    <answer correct="true">factory may run more than once</answer>
+    <answer correct="false">factory always runs exactly once</answer>
+    <answer correct="false">It deadlocks</answer>
+    <answer correct="false">It throws when keys collide</answer>
+    <explanation lang="en">The factory runs outside the lock, so two threads may both call it, though only one value is stored. Wrap in Lazy&lt;T&gt; if it matters.</explanation>
+  </question>
+  <question id="prog_csharp_192" level="5">
+    <prompt lang="en">Many threads run count++ on a shared int. What is a correct fix?</prompt>
+    <answer correct="false">Mark count as volatile</answer>
+    <answer correct="false">Write count += 1 instead</answer>
+    <answer correct="false">Make count a long</answer>
+    <answer correct="true">Interlocked.Increment(ref count)</answer>
+    <explanation lang="en">count++ is a read, an add and a write, so threads overwrite each other. Interlocked.Increment does it atomically.</explanation>
+  </question>
+  <question id="prog_csharp_193" level="5">
+    <prompt lang="en">In .NET Core and later, what is true of "abc".GetHashCode()?</prompt>
+    <answer correct="true">It can differ between program runs</answer>
+    <answer correct="false">It is the same on every machine forever</answer>
+    <answer correct="false">It equals the string's length</answer>
+    <answer correct="false">It is always 0 for literals</answer>
+    <explanation lang="en">String hashing is randomized per process to resist hash flooding attacks, so never store or send string hash codes.</explanation>
+  </question>
+  <question id="prog_csharp_194" level="5">
+    <prompt lang="en">c is a readonly field of a mutable struct, Count 0. In a method: c.Inc(); c.Inc(); What is c.Count?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">Calling a method on a readonly field of a non-readonly struct works on a hidden defensive copy, so the field never changes.</explanation>
+  </question>
+  <question id="prog_csharp_195" level="5">
+    <prompt lang="en">var a = new { X = 1 }; var b = new { X = 1 }; What are a.Equals(b) and a == b?</prompt>
+    <answer correct="false">false and false</answer>
+    <answer correct="false">true and true</answer>
+    <answer correct="false">false and true</answer>
+    <answer correct="true">true and false</answer>
+    <explanation lang="en">Anonymous types override Equals to compare properties but do not define ==, so == compares references.</explanation>
+  </question>
+  <question id="prog_csharp_196" level="5">
+    <prompt lang="en">Func&lt;int&gt; f = () =&gt; 1; f += () =&gt; 2; What does f() return?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">An array of 1 and 2</answer>
+    <explanation lang="en">A multicast delegate runs every method in order but returns only the last one's value.</explanation>
+  </question>
+  <question id="prog_csharp_197" level="5">
+    <prompt lang="en">btn.Click += (s, e) =&gt; Log(); later btn.Click -= (s, e) =&gt; Log();. Is the handler removed?</prompt>
+    <answer correct="false">Yes; the code is identical</answer>
+    <answer correct="true">No; it is a different delegate</answer>
+    <answer correct="false">Yes, but only after a GC</answer>
+    <answer correct="false">It throws an exception</answer>
+    <explanation lang="en">Each lambda compiles to its own method, so -= finds no matching delegate. Keep the handler in a variable to unsubscribe.</explanation>
+  </question>
+  <question id="prog_csharp_198" level="5">
+    <prompt lang="en">What does the static modifier on a lambda, as in static x =&gt; x * 2, do?</prompt>
+    <answer correct="false">Runs it only once</answer>
+    <answer correct="true">Forbids capturing locals or this</answer>
+    <answer correct="false">Stores it in a static field</answer>
+    <answer correct="false">Makes it thread-safe</answer>
+    <explanation lang="en">A static lambda (C# 9) cannot capture variables or this, so it never creates a closure allocation by accident.</explanation>
+  </question>
+  <question id="prog_csharp_199" level="5">
+    <prompt lang="en">What is true about a C# finalizer (~MyClass())?</prompt>
+    <answer correct="false">It runs when the variable leaves scope</answer>
+    <answer correct="false">It replaces calls to Dispose()</answer>
+    <answer correct="false">It runs before the constructor</answer>
+    <answer correct="true">It runs later, when the GC decides</answer>
+    <explanation lang="en">A finalizer runs on a dedicated thread after the GC finds the object unreachable, and it delays collection. Prefer IDisposable.</explanation>
+  </question>
+  <question id="prog_csharp_200" level="5">
+    <prompt lang="en">By default in .NET, objects of what size go straight to the Large Object Heap?</prompt>
+    <answer correct="true">85,000 bytes or more</answer>
+    <answer correct="false">1 KB or more</answer>
+    <answer correct="false">1 MB or more</answer>
+    <answer correct="false">Any array</answer>
+    <explanation lang="en">Objects of 85,000 bytes or more go to the LOH, which is collected only with generation 2 and is not compacted by default.</explanation>
+  </question>
+</question-bank>

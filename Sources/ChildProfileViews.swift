@@ -53,6 +53,8 @@ struct ChildProfileSection: View {
     let onAdd: () -> Void
     let onEdit: (ChildProfile) -> Void
     let onDelete: (ChildProfile) -> Void
+    /// Minik Plus: the learning language switch, under the child's name (Android a9a3f88).
+    let belowSelector: AnyView?
     @Environment(\.interfaceLocaleID) private var interfaceLocaleID
 
     init(
@@ -61,7 +63,8 @@ struct ChildProfileSection: View {
         onSelect: @escaping (UUID) -> Void,
         onAdd: @escaping () -> Void,
         onEdit: @escaping (ChildProfile) -> Void,
-        onDelete: @escaping (ChildProfile) -> Void
+        onDelete: @escaping (ChildProfile) -> Void,
+        belowSelector: AnyView? = nil
     ) {
         self.store = store
         self.metrics = metrics
@@ -69,6 +72,7 @@ struct ChildProfileSection: View {
         self.onAdd = onAdd
         self.onEdit = onEdit
         self.onDelete = onDelete
+        self.belowSelector = belowSelector
     }
 
     var body: some View {
@@ -84,6 +88,10 @@ struct ChildProfileSection: View {
                 .accessibilityHidden(true)
             selector
                 .padding(.top, metrics.labelToField)
+            if let belowSelector {
+                belowSelector
+                    .padding(.top, 8)
+            }
             actions
                 .padding(.top, metrics.fieldToButtons)
         }

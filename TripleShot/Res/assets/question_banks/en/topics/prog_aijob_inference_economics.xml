@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_aijob_inference_economics_001" level="1">
+    <prompt lang="en">In language models, what is a token?</prompt>
+    <answer correct="true">A small piece of text, often part of a word</answer>
+    <answer correct="false">A whole sentence that the model writes</answer>
+    <answer correct="false">A coin used to pay for every answer</answer>
+    <answer correct="false">One full page of the model's answer</answer>
+    <explanation lang="en">Models read and write text as tokens: words or parts of words. Usage, limits and prices are all counted in tokens.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_002" level="1">
+    <prompt lang="en">How are most AI model APIs priced?</prompt>
+    <answer correct="true">By the number of tokens in and out</answer>
+    <answer correct="false">By the number of people in the company</answer>
+    <answer correct="false">By the size of the screen used</answer>
+    <answer correct="false">One fixed price for unlimited use</answer>
+    <explanation lang="en">Providers usually charge per million tokens, with separate prices for input tokens and for output tokens.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_003" level="1">
+    <prompt lang="en">What does inference mean for an AI model?</prompt>
+    <answer correct="true">Running a trained model to get an answer</answer>
+    <answer correct="false">Collecting data to train a new model</answer>
+    <answer correct="false">Deleting an old model from the server</answer>
+    <answer correct="false">Drawing a diagram of the model's layers</answer>
+    <explanation lang="en">Training builds the model once. Inference is every use of it after that: each question, each answer and each agent step.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_004" level="1">
+    <prompt lang="en">What is latency?</prompt>
+    <answer correct="false">The price of one request</answer>
+    <answer correct="false">The amount of memory a model uses</answer>
+    <answer correct="false">The number of users online at once</answer>
+    <answer correct="true">The delay before a response arrives</answer>
+    <explanation lang="en">Latency is the waiting time between sending a request and getting the answer. Users feel it directly.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_005" level="1">
+    <prompt lang="en">What does on-prem (on-premises) mean?</prompt>
+    <answer correct="true">Servers at the organization's own site</answer>
+    <answer correct="false">A free trial of a cloud service</answer>
+    <answer correct="false">A model that runs only on phones</answer>
+    <answer correct="false">Software paid for every month</answer>
+    <explanation lang="en">On-prem systems run on hardware the organization owns and operates in its own facilities, not in a public cloud.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_006" level="1">
+    <prompt lang="en">What is FinOps?</prompt>
+    <answer correct="false">A programming language for banks</answer>
+    <answer correct="true">Managing cloud spending as a team practice</answer>
+    <answer correct="false">A law about online payments</answer>
+    <answer correct="false">A type of AI chip</answer>
+    <explanation lang="en">FinOps brings engineering, finance and business together to track, understand and control cloud and AI costs.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_007" level="1">
+    <prompt lang="en">What does an AI inference and token economics engineer mainly balance?</prompt>
+    <answer correct="false">Office seats and parking spots</answer>
+    <answer correct="true">AI quality, speed and cost</answer>
+    <answer correct="false">Code style and variable names</answer>
+    <answer correct="false">Ad spending on social networks</answer>
+    <explanation lang="en">The role, also called AI FinOps, picks models, setups and limits so AI stays good and fast at a cost the business can carry.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_008" level="1">
+    <prompt lang="en">What does 'hybrid compute' mean for AI workloads?</prompt>
+    <answer correct="false">Using only CPUs and never GPUs</answer>
+    <answer correct="false">Running one model on two screens</answer>
+    <answer correct="false">Paying half by card, half in cash</answer>
+    <answer correct="true">Mixing cloud, on-prem and edge</answer>
+    <explanation lang="en">Hybrid compute puts each AI workload where it fits best: a public cloud, the company's own data center or users' devices.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_009" level="1">
+    <prompt lang="en">In a call to a language model API, what are output tokens?</prompt>
+    <answer correct="false">The tokens in the user's question</answer>
+    <answer correct="true">The tokens the model writes back</answer>
+    <answer correct="false">Tokens kept in the server logs</answer>
+    <answer correct="false">Tokens removed by a safety filter</answer>
+    <explanation lang="en">Input tokens are what you send: instructions, history and documents. Output tokens are what the model generates. Both are billed.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_010" level="1">
+    <prompt lang="en">On most LLM APIs, which tokens have the higher price per token?</prompt>
+    <answer correct="false">Input tokens that are sent in</answer>
+    <answer correct="true">Output tokens the model writes</answer>
+    <answer correct="false">Both always cost exactly the same</answer>
+    <answer correct="false">Only tokens in the system prompt</answer>
+    <explanation lang="en">Each output token needs its own model step, while input is processed in parallel, so output is usually priced several times higher.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_011" level="1">
+    <prompt lang="en">What does running AI 'at the edge' mean?</prompt>
+    <answer correct="false">Only at the very end of a project</answer>
+    <answer correct="true">On or near the user's device</answer>
+    <answer correct="false">On the strongest GPUs in the cloud</answer>
+    <answer correct="false">With the model's safety limits off</answer>
+    <explanation lang="en">Edge AI runs on phones, cars, cameras or local gateways, close to where data is made, instead of in a distant data center.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_012" level="1">
+    <prompt lang="en">Why are GPUs used to run large AI models?</prompt>
+    <answer correct="true">They do many calculations at once</answer>
+    <answer correct="false">They store more files than disks</answer>
+    <answer correct="false">They speed up the internet link</answer>
+    <answer correct="false">They are the only chips with Python</answer>
+    <explanation lang="en">Models are mostly huge matrix multiplications. GPUs run thousands of these operations in parallel and have very fast memory.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_013" level="1">
+    <prompt lang="en">What is the main idea of caching in AI applications?</prompt>
+    <answer correct="true">Reuse earlier work, don't redo it</answer>
+    <answer correct="false">Delete old answers every night</answer>
+    <answer correct="false">Pay for tokens a year in advance</answer>
+    <answer correct="false">Send each request to two models</answer>
+    <explanation lang="en">A cache keeps results already computed, such as a processed prompt prefix or a final answer, so repeats cost less and run faster.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_014" level="1">
+    <prompt lang="en">For a simple task like sorting emails into folders, which model choice usually makes sense?</prompt>
+    <answer correct="true">A small model that does the job well</answer>
+    <answer correct="false">Always the largest model available</answer>
+    <answer correct="false">No model; AI cannot sort email at all</answer>
+    <answer correct="false">A new model trained from scratch</answer>
+    <explanation lang="en">Simple, high-volume tasks rarely need a frontier model. A smaller model that passes the team's tests costs far less and answers faster.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_015" level="1">
+    <prompt lang="en">What is a budget alert in cloud or AI spending?</prompt>
+    <answer correct="false">A discount for paying early</answer>
+    <answer correct="true">A warning when spend nears a limit</answer>
+    <answer correct="false">A bill sent at the end of the year</answer>
+    <answer correct="false">A cap on how many users can log in</answer>
+    <explanation lang="en">A budget alert tells owners when actual or forecast spend crosses a threshold, such as 80% of the monthly budget, so they can act early.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_016" level="1">
+    <prompt lang="en">Why does sending a whole long document in every request cost more?</prompt>
+    <answer correct="false">Long documents need a special license</answer>
+    <answer correct="true">Every input token is billed on each call</answer>
+    <answer correct="false">The model charges per page image</answer>
+    <answer correct="false">Providers block files over one page</answer>
+    <explanation lang="en">Input tokens are billed on every request. Sending only the needed parts, or caching a fixed document, cuts that repeated cost.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_017" level="1">
+    <prompt lang="en">What does streaming a model's answer do?</prompt>
+    <answer correct="true">Shows the text as it is written</answer>
+    <answer correct="false">Saves the answer as a video file</answer>
+    <answer correct="false">Makes the answer cost nothing</answer>
+    <answer correct="false">Sends one answer to many users</answer>
+    <explanation lang="en">With streaming, each token is sent as soon as it is generated, so users start reading early. Total work and cost stay the same.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_018" level="1">
+    <prompt lang="en">What is an API rate limit?</prompt>
+    <answer correct="false">The price per million tokens</answer>
+    <answer correct="false">The highest quality answer the model gives</answer>
+    <answer correct="false">A rule on how fast users may type</answer>
+    <answer correct="true">A cap on requests or tokens per minute</answer>
+    <explanation lang="en">Providers cap requests and tokens per minute to protect capacity. Going over returns errors, usually HTTP 429, until capacity refills.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_019" level="1">
+    <prompt lang="en">A team must classify a million old documents, with no rush. Which option fits best?</prompt>
+    <answer correct="false">A live chat with a person per file</answer>
+    <answer correct="false">The fastest premium tier per call</answer>
+    <answer correct="true">A discounted batch job over hours</answer>
+    <answer correct="false">Printing the files and reading them</answer>
+    <explanation lang="en">Batch APIs process large sets asynchronously, often within hours, at a lower price. They suit work where nobody waits for each answer.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_020" level="1">
+    <prompt lang="en">Why track 'cost per task' and not only the total monthly AI bill?</prompt>
+    <answer correct="false">Monthly bills are usually wrong</answer>
+    <answer correct="false">Providers hide the monthly totals</answer>
+    <answer correct="false">It lowers the bill by itself</answer>
+    <answer correct="true">It ties spend to the work done</answer>
+    <explanation lang="en">A unit cost such as cost per answer or per ticket shows whether growth is healthy and which features or models are worth their cost.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_021" level="1">
+    <prompt lang="en">Why does an AI agent often use far more tokens than a single chat answer?</prompt>
+    <answer correct="false">Agents use a larger alphabet</answer>
+    <answer correct="false">Agents must answer in two languages</answer>
+    <answer correct="false">Providers count agent tokens twice</answer>
+    <answer correct="true">It makes many model calls in a loop</answer>
+    <explanation lang="en">An agent plans, calls tools, reads results and calls the model again, often resending a growing context at every step.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_022" level="1">
+    <prompt lang="en">What does data residency mean?</prompt>
+    <answer correct="false">Where the data scientists live</answer>
+    <answer correct="true">Keeping data in a set country or region</answer>
+    <answer correct="false">How long data stays in RAM</answer>
+    <answer correct="false">Moving all data onto one laptop</answer>
+    <explanation lang="en">Residency rules, from laws or contracts, require data to be stored and often processed in a given place, such as inside the EU.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_023" level="1">
+    <prompt lang="en">Why do teams tag cloud and AI resources with labels like team and project?</prompt>
+    <answer correct="false">To make the resources run faster</answer>
+    <answer correct="false">To hide them from security scans</answer>
+    <answer correct="true">To see who spends what, and why</answer>
+    <answer correct="false">To get the resources for free</answer>
+    <explanation lang="en">Tags let cost reports group spend by team, product or environment. Without them, much of the bill cannot be traced to an owner.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_024" level="1">
+    <prompt lang="en">What is 'on-demand' pricing in the cloud?</prompt>
+    <answer correct="false">Pay only when users complain</answer>
+    <answer correct="false">A fixed yearly fee, used or not</answer>
+    <answer correct="false">Free use during working hours</answer>
+    <answer correct="true">Pay per use, with no commitment</answer>
+    <explanation lang="en">On-demand is the most flexible option: no contract, billed for what runs. Commitments trade that flexibility for lower rates.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_025" level="1">
+    <prompt lang="en">Training happens once per model version. Which cost grows with every user request?</prompt>
+    <answer correct="false">Training cost</answer>
+    <answer correct="false">Data labeling cost</answer>
+    <answer correct="true">Inference cost</answer>
+    <answer correct="false">Model design cost</answer>
+    <explanation lang="en">Every question, answer and agent step runs the model again. For a popular product, inference often becomes the largest AI cost.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_026" level="1">
+    <prompt lang="en">What does setting max_tokens on a model request do?</prompt>
+    <answer correct="false">Caps how many users can call the API</answer>
+    <answer correct="true">Caps how long the reply can be</answer>
+    <answer correct="false">Sets the size of the input file</answer>
+    <answer correct="false">Makes the model think harder</answer>
+    <explanation lang="en">max_tokens is a hard ceiling on generated tokens. It bounds the cost and time of one reply, but a value too low cuts answers short.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_027" level="1">
+    <prompt lang="en">In simple terms, what does quantizing a model do?</prompt>
+    <answer correct="false">Adds more layers to the model</answer>
+    <answer correct="true">Stores its numbers with fewer bits</answer>
+    <answer correct="false">Translates it to another language</answer>
+    <answer correct="false">Splits it into many small apps</answer>
+    <explanation lang="en">Quantization stores weights, and sometimes activations, in 8 or 4 bits instead of 16, so the model needs less memory and often runs faster.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_028" level="1">
+    <prompt lang="en">Why can the same message cost more tokens in one language than in another?</prompt>
+    <answer correct="true">Tokenizers split some languages finer</answer>
+    <answer correct="false">Some languages carry a legal surcharge</answer>
+    <answer correct="false">Models refuse very short languages</answer>
+    <answer correct="false">Tokens are always counted per letter</answer>
+    <explanation lang="en">Tokenizers are built mostly from common text, often English. Other languages, Hebrew included, may need more tokens for the same meaning.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_029" level="1">
+    <prompt lang="en">What does 'value per dollar' mean for an AI feature?</prompt>
+    <answer correct="false">The model's list price per token</answer>
+    <answer correct="false">What one GPU costs to buy outright</answer>
+    <answer correct="false">The company's share price today</answer>
+    <answer correct="true">Benefit gained per dollar spent</answer>
+    <explanation lang="en">Cost alone says little. Value per dollar compares the outcome, such as time saved or sales won, with what was spent on AI.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_030" level="1">
+    <prompt lang="en">Why might a company run a model on its own servers instead of a cloud API?</prompt>
+    <answer correct="false">Because on-prem GPUs are free</answer>
+    <answer correct="false">Because cloud APIs cannot run AI</answer>
+    <answer correct="true">To keep sensitive data in-house</answer>
+    <answer correct="false">So the model forgets all its data</answer>
+    <explanation lang="en">Self-hosting keeps data under the company's control, which can matter for regulation or secrets. It also means owning the hardware costs.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_031" level="2">
+    <prompt lang="en">What does TTFT (time to first token) measure?</prompt>
+    <answer correct="false">Time to train the first model</answer>
+    <answer correct="false">Time until the whole reply has ended</answer>
+    <answer correct="true">Wait until the first output token</answer>
+    <answer correct="false">Time between two API calls</answer>
+    <explanation lang="en">TTFT covers queueing, network and prefill of the prompt. In chat and voice users feel it most, since nothing appears before it.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_032" level="2">
+    <prompt lang="en">A chatbot resends the whole chat history each turn. What happens to input tokens over time?</prompt>
+    <answer correct="false">They stay fixed after the first turn</answer>
+    <answer correct="false">They drop, since the model remembers</answer>
+    <answer correct="false">They reset every ten turns</answer>
+    <answer correct="true">They grow with every turn</answer>
+    <explanation lang="en">Models are stateless between calls, so the history is sent again each time. Long chats cost more per turn unless trimmed or cached.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_033" level="2">
+    <prompt lang="en">What does 'output tokens per second' describe for a model endpoint?</prompt>
+    <answer correct="false">How many users connect each second</answer>
+    <answer correct="true">How fast text is generated once it starts</answer>
+    <answer correct="false">How fast the prompt is uploaded</answer>
+    <answer correct="false">How many tokens are cached per day</answer>
+    <explanation lang="en">Output speed, the inverse of time per output token, sets how long a long answer takes after the first token arrives.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_034" level="2">
+    <prompt lang="en">What is the difference between throughput and latency?</prompt>
+    <answer correct="true">Throughput: total work; latency: one wait</answer>
+    <answer correct="false">They are two names for one metric</answer>
+    <answer correct="false">Throughput is cost; latency is quality</answer>
+    <answer correct="false">Latency counts users; throughput counts GPUs</answer>
+    <explanation lang="en">Throughput is how much work a system finishes per second across all users. Latency is how long a single request waits for its answer.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_035" level="2">
+    <prompt lang="en">Why do inference servers batch many requests together on one GPU?</prompt>
+    <answer correct="false">To make each answer more accurate</answer>
+    <answer correct="false">To hide requests from monitoring</answer>
+    <answer correct="true">To use the GPU better and serve more</answer>
+    <answer correct="false">To lower the purchase price of the GPU</answer>
+    <explanation lang="en">One decoding step reads all model weights from memory. Serving many requests in that same step shares the cost and raises tokens per second.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_036" level="2">
+    <prompt lang="en">To get prompt cache hits, where should fixed instructions and documents go?</prompt>
+    <answer correct="false">At the end, after the user's latest question</answer>
+    <answer correct="true">At the start, before the changing parts</answer>
+    <answer correct="false">Spread across the prompt at random</answer>
+    <answer correct="false">In a separate request each time</answer>
+    <explanation lang="en">Prompt caches match an identical prefix. Static content first and per-request content last lets every call reuse the same prefix.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_037" level="2">
+    <prompt lang="en">What does an exact-match response cache store?</prompt>
+    <answer correct="false">Model weights for faster loading</answer>
+    <answer correct="false">The users' passwords and keys</answer>
+    <answer correct="true">Answers to repeated identical requests</answer>
+    <answer correct="false">Only the error messages the API returned</answer>
+    <explanation lang="en">If the exact same request arrives again, the stored answer is returned with no model call. It suits FAQs and repeated lookups.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_038" level="2">
+    <prompt lang="en">What is a main risk of a semantic cache that reuses answers to 'similar' questions?</prompt>
+    <answer correct="false">It can never save any money</answer>
+    <answer correct="true">Reusing an answer that does not fit</answer>
+    <answer correct="false">It makes every answer much longer</answer>
+    <answer correct="false">It needs a separate GPU for every user</answer>
+    <explanation lang="en">Embeddings may rate 'cancel my order' and 'cancel order 123' as close. A loose threshold returns a wrong answer, even another user's.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_039" level="2">
+    <prompt lang="en">What is model routing in an AI application?</prompt>
+    <answer correct="false">Sending traffic over a faster network</answer>
+    <answer correct="false">Choosing a data center by local weather</answer>
+    <answer correct="true">Sending each request to a fitting model</answer>
+    <answer correct="false">Giving each team its own model name</answer>
+    <explanation lang="en">A router looks at each request, by rules or with a classifier, and sends it to the cheapest model that can handle it well.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_040" level="2">
+    <prompt lang="en">In a model cascade, what happens first?</prompt>
+    <answer correct="false">The largest model answers every request</answer>
+    <answer correct="true">A small model tries; hard cases go up</answer>
+    <answer correct="false">Two models vote on each answer</answer>
+    <answer correct="false">Users pick a model for each question</answer>
+    <explanation lang="en">A cascade starts cheap and escalates only when a check fails or confidence is low, so most traffic never reaches the expensive model.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_041" level="2">
+    <prompt lang="en">What is knowledge distillation?</prompt>
+    <answer correct="false">Removing duplicate rows from training data</answer>
+    <answer correct="false">Compressing a model file with zip</answer>
+    <answer correct="false">Merging two large models into one</answer>
+    <answer correct="true">Training a small model to mimic a big one</answer>
+    <explanation lang="en">A large 'teacher' model produces outputs or probabilities, and a smaller 'student' learns to match them, keeping much quality at lower cost.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_042" level="2">
+    <prompt lang="en">What does pruning a neural network mean?</prompt>
+    <answer correct="false">Deleting old training data</answer>
+    <answer correct="true">Removing weights that matter little</answer>
+    <answer correct="false">Cutting the context window in half</answer>
+    <answer correct="false">Blocking users who send long prompts</answer>
+    <explanation lang="en">Pruning drops low-importance weights, neurons, heads or layers. The smaller model is usually fine-tuned afterward to recover quality.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_043" level="2">
+    <prompt lang="en">What is the usual trade-off of quantizing a model to 4-bit?</prompt>
+    <answer correct="false">Higher quality but much more memory</answer>
+    <answer correct="false">No change in quality, speed or memory</answer>
+    <answer correct="true">Less memory, maybe some quality loss</answer>
+    <answer correct="false">Faster training but slower inference</answer>
+    <explanation lang="en">Fewer bits shrink the model and speed up memory-bound decoding. Accuracy can drop, especially at 4 bits, so it must be measured.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_044" level="2">
+    <prompt lang="en">What is the KV cache in LLM inference?</prompt>
+    <answer correct="false">A cache of users' passwords and keys</answer>
+    <answer correct="false">A database of past cloud invoices</answer>
+    <answer correct="false">Copies of the model weights on disk</answer>
+    <answer correct="true">Saved attention data of past tokens</answer>
+    <explanation lang="en">Each new token attends to all earlier ones. Keeping their keys and values in GPU memory avoids recomputing them at every step.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_045" level="2">
+    <prompt lang="en">What mainly limits how large a model one GPU can serve?</prompt>
+    <answer correct="false">The speed of the GPU's fans</answer>
+    <answer correct="false">The size of the server's hard disk</answer>
+    <answer correct="true">The GPU's memory (VRAM) capacity</answer>
+    <answer correct="false">The speed of the office internet</answer>
+    <explanation lang="en">Weights plus the KV cache must fit in GPU memory. A model that does not fit must be quantized, split across GPUs or replaced.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_046" level="2">
+    <prompt lang="en">Which pair are open-source engines for serving LLMs?</prompt>
+    <answer correct="false">Kafka and RabbitMQ</answer>
+    <answer correct="false">Terraform and Helm</answer>
+    <answer correct="false">PyTest and JUnit</answer>
+    <answer correct="true">vLLM and SGLang</answer>
+    <explanation lang="en">vLLM and SGLang run open-weights models efficiently on GPUs, with batching and KV cache reuse, behind an OpenAI-compatible API.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_047" level="2">
+    <prompt lang="en">An AI API returns HTTP 429. What does that usually mean?</prompt>
+    <answer correct="false">The model name was not found</answer>
+    <answer correct="true">Too many requests; slow down</answer>
+    <answer correct="false">The request body is malformed</answer>
+    <answer correct="false">The server's disk is full</answer>
+    <explanation lang="en">429 means a rate limit was exceeded. Many APIs add a retry-after header that says how long to wait before sending again.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_048" level="2">
+    <prompt lang="en">What is the right way to retry after rate-limit errors?</prompt>
+    <answer correct="false">Retry at once in a tight loop</answer>
+    <answer correct="false">Open more accounts to dodge the limit</answer>
+    <answer correct="true">Back off exponentially, with jitter</answer>
+    <answer correct="false">Never retry; fail the user right away</answer>
+    <explanation lang="en">Waiting longer after each failure, with random jitter, spreads retries out. Tight loops make the overload worse and waste quota.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_049" level="2">
+    <prompt lang="en">In FinOps, what is showback?</prompt>
+    <answer correct="true">Showing teams costs without billing them</answer>
+    <answer correct="false">Billing each team's budget for its usage</answer>
+    <answer correct="false">Refunding customers for bad AI answers</answer>
+    <answer correct="false">Showing users the model's reasoning</answer>
+    <explanation lang="en">Showback reports each team's spend so owners can manage it, while the bill stays central. Chargeback goes further and moves the cost.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_050" level="2">
+    <prompt lang="en">In FinOps, what is chargeback?</prompt>
+    <answer correct="true">Billing each team's budget for its usage</answer>
+    <answer correct="false">Showing teams costs with no billing</answer>
+    <answer correct="false">Getting a refund from the cloud provider</answer>
+    <answer correct="false">Moving this year's costs to next year</answer>
+    <explanation lang="en">With chargeback, each team's budget actually pays for what it used. It needs trusted allocation data, or teams will dispute the numbers.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_051" level="2">
+    <prompt lang="en">What is the main trade-off of a one-year compute commitment versus on-demand?</prompt>
+    <answer correct="false">Higher rates, but with free support</answer>
+    <answer correct="true">Lower rates, but you pay even if unused</answer>
+    <answer correct="false">No discount, and no obligation of any kind</answer>
+    <answer correct="false">Free GPUs, but only at night</answer>
+    <explanation lang="en">Commitments such as reserved capacity or savings plans cut the rate, but the committed amount is owed whether or not it is used.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_052" level="2">
+    <prompt lang="en">Why are spot (preemptible) GPUs cheaper than on-demand ones?</prompt>
+    <answer correct="false">They are older GPUs with much less memory</answer>
+    <answer correct="false">They are available only on weekends</answer>
+    <answer correct="false">They cannot run large AI models</answer>
+    <answer correct="true">The cloud may reclaim them at short notice</answer>
+    <explanation lang="en">Spot is spare capacity sold at a discount. AWS warns two minutes before reclaiming it, and Google Cloud up to 30 seconds by default.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_053" level="2">
+    <prompt lang="en">Which data per request is most useful for AI cost observability?</prompt>
+    <answer correct="true">Model, token counts, feature and team</answer>
+    <answer correct="false">The user's screen size and color theme</answer>
+    <answer correct="false">Only the monthly invoice total</answer>
+    <answer correct="false">The model's release date</answer>
+    <explanation lang="en">Logging the model and input, output and cached tokens, tagged by feature and team, gives cost per request and shows what drives it.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_054" level="2">
+    <prompt lang="en">Which simple guard stops a runaway agent from burning tokens?</prompt>
+    <answer correct="false">Raising the model's temperature setting</answer>
+    <answer correct="false">Giving the agent many more tools</answer>
+    <answer correct="false">Turning off all logging</answer>
+    <answer correct="true">A step cap and a token budget</answer>
+    <explanation lang="en">Hard caps on steps, tokens or spend per task end loops that never converge. The agent then stops or hands off to a person.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_055" level="2">
+    <prompt lang="en">A model supports a 1M-token context. Should every request fill it?</prompt>
+    <answer correct="true">No: it costs more and can hurt focus</answer>
+    <answer correct="false">Yes, unused context is billed anyway</answer>
+    <answer correct="false">Yes, the model needs it full to work</answer>
+    <answer correct="false">Yes, larger inputs are always cheaper</answer>
+    <explanation lang="en">Input is billed per token sent, not per window size. Extra text raises cost and latency, and models use very long contexts less reliably.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_056" level="2">
+    <prompt lang="en">Why does retrieval (RAG) often cost less than pasting a whole knowledge base into each prompt?</prompt>
+    <answer correct="false">Retrieved tokens are never billed</answer>
+    <answer correct="false">It uses a free model for answers</answer>
+    <answer correct="true">It sends only the relevant passages</answer>
+    <answer correct="false">It stores all answers on users' phones</answer>
+    <explanation lang="en">RAG searches the knowledge base and adds only the best passages to the prompt, so each call carries hundreds of tokens, not millions.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_057" level="2">
+    <prompt lang="en">A reasoning model 'thinks' before answering. How are its thinking tokens usually billed?</prompt>
+    <answer correct="false">They are always free of charge</answer>
+    <answer correct="false">As input tokens, at a deep discount</answer>
+    <answer correct="true">As output tokens, even if hidden</answer>
+    <answer correct="false">Only if the user opens them</answer>
+    <explanation lang="en">Providers such as Anthropic and OpenAI bill reasoning tokens as output tokens, even when the full thinking is not returned.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_058" level="2">
+    <prompt lang="en">What is a main benefit of running a small model on the user's phone?</prompt>
+    <answer correct="false">Any model size fits on a phone</answer>
+    <answer correct="true">No network trip, and data stays local</answer>
+    <answer correct="false">Free use of cloud GPUs at night</answer>
+    <answer correct="false">Battery life gets longer in every case</answer>
+    <explanation lang="en">On-device inference avoids network latency, works offline and keeps personal data on the device. The cost moves to the user's hardware.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_059" level="2">
+    <prompt lang="en">What is a main limit of on-device (edge) AI?</prompt>
+    <answer correct="false">It cannot work without internet</answer>
+    <answer correct="true">Limited memory, power and model size</answer>
+    <answer correct="false">It always sends data to the cloud</answer>
+    <answer correct="false">It needs a data center in the same city</answer>
+    <explanation lang="en">Phones and embedded boards have little memory and tight battery and heat budgets, so only small or heavily quantized models fit.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_060" level="2">
+    <prompt lang="en">An AI feature costs $0.05 per use and runs 2 million times a month. What is the monthly cost?</prompt>
+    <answer correct="true">$100,000</answer>
+    <answer correct="false">$10,000</answer>
+    <answer correct="false">$1,000,000</answer>
+    <answer correct="false">$40,000</answer>
+    <explanation lang="en">0.05 × 2,000,000 = $100,000. Unit cost times volume is the base of every AI budget and forecast.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_061" level="2">
+    <prompt lang="en">A call uses 1,000 input tokens at $3 per million and 200 output tokens at $15 per million. Cost?</prompt>
+    <answer correct="true">$0.006</answer>
+    <answer correct="false">$0.018</answer>
+    <answer correct="false">$0.0036</answer>
+    <answer correct="false">$0.06</answer>
+    <explanation lang="en">Input: 1,000 × $3/1M = $0.003. Output: 200 × $15/1M = $0.003. Total $0.006, half of it from just 200 output tokens.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_062" level="2">
+    <prompt lang="en">By OpenAI's rule of thumb for English, about how many words are in 1,000 tokens?</prompt>
+    <answer correct="false">About 100 words</answer>
+    <answer correct="true">About 750 words</answer>
+    <answer correct="false">About 4,000 words</answer>
+    <answer correct="false">Exactly 1,000 words</answer>
+    <explanation lang="en">OpenAI's guide says one token is about 4 characters of English, so 100 tokens are about 75 words. Other languages differ.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_063" level="2">
+    <prompt lang="en">Two models charge the same price per million tokens. Can the same prompt cost differently on them?</prompt>
+    <answer correct="true">Yes, their tokenizers can count differently</answer>
+    <answer correct="false">No, a token is one fixed, global unit of text</answer>
+    <answer correct="false">Only if one of the models is open-source</answer>
+    <answer correct="false">No, both bill per word in the end</answer>
+    <explanation lang="en">Each model family has its own tokenizer, so the same text can become a different number of tokens. Count with each model before comparing.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_064" level="2">
+    <prompt lang="en">How do training and inference costs usually differ in shape?</prompt>
+    <answer correct="false">Training grows with users; inference is fixed</answer>
+    <answer correct="false">Both are paid once per model version</answer>
+    <answer correct="false">Inference is free once a model is trained</answer>
+    <answer correct="true">Training is upfront; inference grows with use</answer>
+    <explanation lang="en">Training is a large one-time cost per model version. Inference is paid on every request, so it scales with adoption.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_065" level="2">
+    <prompt lang="en">What are the three phases of the FinOps Foundation's FinOps Framework?</prompt>
+    <answer correct="false">Plan, Build, Ship</answer>
+    <answer correct="false">Collect, Allocate, Charge back</answer>
+    <answer correct="true">Inform, Optimize, Operate</answer>
+    <answer correct="false">Train, Deploy, Retire</answer>
+    <explanation lang="en">Inform builds visibility and cost allocation, Optimize finds savings in rates and usage, and Operate turns them into ongoing practice.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_066" level="2">
+    <prompt lang="en">How should a team choose a model size for a new feature?</prompt>
+    <answer correct="false">Always the biggest model on the market</answer>
+    <answer correct="false">The model with the most parameters</answer>
+    <answer correct="false">Whichever model was released last</answer>
+    <answer correct="true">The cheapest one that passes its evals</answer>
+    <explanation lang="en">Build an eval set for the task, test several models, and pick the cheapest one that meets the quality and latency bar.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_067" level="2">
+    <prompt lang="en">Which change most directly cuts input token cost on every call?</prompt>
+    <answer correct="true">Trimming a long, fixed system prompt</answer>
+    <answer correct="false">Raising max_tokens on every single request</answer>
+    <answer correct="false">Moving to a larger model</answer>
+    <answer correct="false">Adding more few-shot examples</answer>
+    <explanation lang="en">A system prompt is sent with every call. Cutting unused rules and examples saves tokens on all traffic; caching it saves more.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_068" level="2">
+    <prompt lang="en">A summarizer writes 800 words when 150 would do. What is the most direct fix?</prompt>
+    <answer correct="false">Raise the temperature</answer>
+    <answer correct="false">Send the text twice</answer>
+    <answer correct="true">Ask for a length limit in the prompt</answer>
+    <answer correct="false">Switch to a model with a larger context</answer>
+    <explanation lang="en">Output tokens are the priciest and slowest part. Ask for the length you need, and keep max_tokens as a hard backstop.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_069" level="2">
+    <prompt lang="en">What does 'self-hosting' an open-weights model mean?</prompt>
+    <answer correct="false">Calling a provider's hosted API</answer>
+    <answer correct="false">Training a new model from scratch</answer>
+    <answer correct="false">Sharing one API key with friends</answer>
+    <answer correct="true">Running it on GPUs you control</answer>
+    <explanation lang="en">With open weights, a team can run the model on its own or rented GPUs. It controls data and setup, but also pays for idle capacity.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_070" level="2">
+    <prompt lang="en">Public questions go to a cloud API; patient records go to an in-house model. What is this?</prompt>
+    <answer correct="true">Routing by data sensitivity</answer>
+    <answer correct="false">Load balancing by time of day</answer>
+    <answer correct="false">A small-to-large model cascade</answer>
+    <answer correct="false">Caching answers per user</answer>
+    <explanation lang="en">Hybrid setups often route by data class: sensitive data stays on infrastructure the company controls, the rest uses cheaper cloud capacity.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_071" level="2">
+    <prompt lang="en">Why does GPU utilization matter so much for self-hosted inference cost?</prompt>
+    <answer correct="false">Busy GPUs earn a price discount</answer>
+    <answer correct="true">Idle GPUs still cost money every hour</answer>
+    <answer correct="false">Utilization directly changes model accuracy</answer>
+    <answer correct="false">Idle GPUs are billed at double rate</answer>
+    <explanation lang="en">Owned or reserved GPUs cost the same whether busy or idle, so the cost per token falls as utilization rises.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_072" level="2">
+    <prompt lang="en">Anthropic's and OpenAI's batch APIs cost about what share of the standard price?</prompt>
+    <answer correct="true">About half</answer>
+    <answer correct="false">About 90%</answer>
+    <answer correct="false">About a tenth</answer>
+    <answer correct="false">About double</answer>
+    <explanation lang="en">Both give about 50% off for asynchronous batch jobs that finish within 24 hours (Anthropic says most batches end within an hour).</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_073" level="2">
+    <prompt lang="en">How do images in a prompt affect the cost of a multimodal model call?</prompt>
+    <answer correct="false">Images are always free to send</answer>
+    <answer correct="true">They are turned into tokens and billed</answer>
+    <answer correct="false">They cost only if the model describes them</answer>
+    <answer correct="false">Only color images are billed</answer>
+    <explanation lang="en">Images are converted to input tokens, and larger images use more of them. Resizing images to what the task needs saves money.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_074" level="2">
+    <prompt lang="en">Why set spend limits per workspace or project in an AI provider's console?</prompt>
+    <answer correct="false">To raise the org's rate limits</answer>
+    <answer correct="false">To unlock volume discounts</answer>
+    <answer correct="false">To make the models respond faster</answer>
+    <answer correct="true">So one team can't drain it all</answer>
+    <explanation lang="en">Per-workspace or per-project limits keep a runaway script or agent inside its own budget instead of stopping every team.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_075" level="2">
+    <prompt lang="en">In prompt caching, what is a cache hit?</prompt>
+    <answer correct="false">The cache is full and stops working</answer>
+    <answer correct="false">A request that changes the system prompt</answer>
+    <answer correct="true">Reusing a prefix that is already stored</answer>
+    <answer correct="false">The first request that writes the cache</answer>
+    <explanation lang="en">On a hit, the stored prefix is not processed again, so those tokens cost much less and the reply starts sooner.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_076" level="3">
+    <prompt lang="en">Why do long outputs add more response time than equally long inputs?</prompt>
+    <answer correct="true">Output is made one token at a time</answer>
+    <answer correct="false">Input tokens are skipped by the model</answer>
+    <answer correct="false">Output tokens use a slower network</answer>
+    <answer correct="false">Long inputs are always cached for free</answer>
+    <explanation lang="en">Prefill processes the whole prompt in parallel, while decoding produces tokens one after another, so each output token adds time.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_077" level="3">
+    <prompt lang="en">In LLM inference, what is the prefill phase?</prompt>
+    <answer correct="false">Loading the model from disk</answer>
+    <answer correct="false">Filling GPU memory with sample data first</answer>
+    <answer correct="false">Writing the final answer to logs</answer>
+    <answer correct="true">Processing the prompt before decoding</answer>
+    <explanation lang="en">Prefill runs the whole prompt through the model at once and builds its KV cache. Then decoding generates output tokens one by one.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_078" level="3">
+    <prompt lang="en">A chatbot sends a fixed 20,000-token manual with each question. What most directly lowers TTFT?</prompt>
+    <answer correct="true">Caching the fixed manual prefix</answer>
+    <answer correct="false">Raising max_tokens</answer>
+    <answer correct="false">Streaming the reply more slowly</answer>
+    <answer correct="false">Adding more output examples</answer>
+    <explanation lang="en">TTFT includes prefill of the whole prompt. A cache hit skips reprocessing the stored prefix, so the first token comes sooner and cheaper.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_079" level="3">
+    <prompt lang="en">What does continuous (in-flight) batching improve over static batching?</prompt>
+    <answer correct="true">New requests join as others finish</answer>
+    <answer correct="false">Each request gets its own GPU</answer>
+    <answer correct="false">Requests wait until a full batch forms</answer>
+    <answer correct="false">Batches run in the cloud at night</answer>
+    <explanation lang="en">Scheduling happens every decoding step, so finished requests leave and new ones join at once. GPUs stay busy and short replies don't wait.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_080" level="3">
+    <prompt lang="en">Raising the batch size on an inference server usually does what?</prompt>
+    <answer correct="false">Lowers both throughput and latency</answer>
+    <answer correct="false">Leaves throughput unchanged</answer>
+    <answer correct="true">More throughput, slower requests</answer>
+    <answer correct="false">Makes each answer more accurate</answer>
+    <explanation lang="en">Bigger batches use the GPU better, so total tokens per second rise, but each step takes longer, so every request sees more latency.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_081" level="3">
+    <prompt lang="en">What problem does vLLM's PagedAttention address?</prompt>
+    <answer correct="false">Slow loading of web pages</answer>
+    <answer correct="false">Too many words in the tokenizer</answer>
+    <answer correct="false">Missing GPU drivers on most Linux servers</answer>
+    <answer correct="true">Wasted, fragmented KV cache memory</answer>
+    <explanation lang="en">PagedAttention stores the KV cache in small fixed blocks, like OS memory pages, cutting fragmentation so more requests fit in a batch.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_082" level="3">
+    <prompt lang="en">What does automatic prefix caching in a server like vLLM reuse?</prompt>
+    <answer correct="false">Final answers to identical prompts</answer>
+    <answer correct="false">Model weights across GPUs</answer>
+    <answer correct="true">KV cache blocks of shared prompt prefixes</answer>
+    <answer correct="false">The tokenizer's vocabulary</answer>
+    <explanation lang="en">If a new request starts with the same tokens as an earlier one, the server reuses their stored KV blocks and skips that part of prefill.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_083" level="3">
+    <prompt lang="en">About how much memory do the weights of a 7B-parameter model need in FP16?</prompt>
+    <answer correct="true">About 14 GB</answer>
+    <answer correct="false">About 7 GB</answer>
+    <answer correct="false">About 28 GB</answer>
+    <answer correct="false">About 3.5 GB</answer>
+    <explanation lang="en">FP16 uses 2 bytes per parameter: 7 billion × 2 bytes ≈ 14 GB, before the KV cache and runtime overhead.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_084" level="3">
+    <prompt lang="en">A 70B model needs about 140 GB for FP16 weights. About how much at 4-bit?</prompt>
+    <answer correct="false">About 70 GB</answer>
+    <answer correct="false">About 140 GB</answer>
+    <answer correct="false">About 17 GB</answer>
+    <answer correct="true">About 35 GB</answer>
+    <explanation lang="en">4 bits is a quarter of 16 bits, so about 35 GB, plus a little overhead for scales. The KV cache still needs memory on top.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_085" level="3">
+    <prompt lang="en">How does speculative decoding speed up text generation?</prompt>
+    <answer correct="false">It skips every other output token</answer>
+    <answer correct="true">A small model drafts; the big one verifies</answer>
+    <answer correct="false">It guesses the user's next question</answer>
+    <answer correct="false">It lowers precision while decoding</answer>
+    <explanation lang="en">A cheap draft model proposes several tokens; the large model checks them in one parallel pass and keeps the ones it agrees with.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_086" level="3">
+    <prompt lang="en">When is distilling a big model into a small one most worthwhile?</prompt>
+    <answer correct="false">For a task run five times a year</answer>
+    <answer correct="false">For tasks that change every week</answer>
+    <answer correct="true">For a narrow task at high volume</answer>
+    <answer correct="false">When no evaluation data exists</answer>
+    <explanation lang="en">Distillation has an upfront cost in data, training and evals. It pays back when a stable, narrow task runs millions of times.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_087" level="3">
+    <prompt lang="en">After quantizing a model, what should a team do before shipping it?</prompt>
+    <answer correct="false">Nothing; quantization is always lossless</answer>
+    <answer correct="false">Retrain the whole model from scratch</answer>
+    <answer correct="false">Double the batch size to compensate</answer>
+    <answer correct="true">Rerun the task evals to check quality</answer>
+    <explanation lang="en">Quality loss depends on the method, bit width and task. Running the same evals before and after shows whether the savings are safe.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_088" level="3">
+    <prompt lang="en">With Anthropic prompt caching, how are cache reads priced compared with normal input?</prompt>
+    <answer correct="false">Twice the base input price</answer>
+    <answer correct="true">About 10% of the base input price</answer>
+    <answer correct="false">The same as normal input</answer>
+    <answer correct="false">Completely free of charge</answer>
+    <explanation lang="en">Anthropic bills cache reads at 0.1x the base input price, while writing to the default 5-minute cache costs 1.25x.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_089" level="3">
+    <prompt lang="en">Why can a timestamp at the very top of a system prompt ruin prompt caching?</prompt>
+    <answer correct="true">It changes the prefix, so every call misses</answer>
+    <answer correct="false">Timestamps are billed at 10x</answer>
+    <answer correct="false">Models reject dates in system prompts</answer>
+    <answer correct="false">It makes the cache last a whole week</answer>
+    <explanation lang="en">Caches match an exact prefix. Anything that changes per request belongs after the cached part, or no request will ever hit.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_090" level="3">
+    <prompt lang="en">Anthropic's default prompt cache lives 5 minutes. What happens when the cached prefix is used again?</prompt>
+    <answer correct="false">The cache entry is deleted after use</answer>
+    <answer correct="false">Each read doubles the cache price</answer>
+    <answer correct="true">Its lifetime is refreshed at no cost</answer>
+    <answer correct="false">It moves to the 1-hour cache tier</answer>
+    <explanation lang="en">Each hit resets the 5-minute timer for free, so steady traffic keeps a prefix warm. A 1-hour TTL exists at a higher write price.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_091" level="3">
+    <prompt lang="en">A router sends 'easy' questions to a small model. What is the key risk to watch?</prompt>
+    <answer correct="false">The small model costs more per token</answer>
+    <answer correct="false">The router doubles every latency</answer>
+    <answer correct="false">Easy questions use more tokens</answer>
+    <answer correct="true">Hard questions misrouted, hurting quality</answer>
+    <explanation lang="en">Savings are real only if quality holds. Track quality on routed traffic and sample small-model answers to catch misroutes.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_092" level="3">
+    <prompt lang="en">In a model cascade, what should decide whether to escalate to the bigger model?</prompt>
+    <answer correct="false">The time of day in the user's region</answer>
+    <answer correct="true">A check: validator, confidence or rules</answer>
+    <answer correct="false">A random draw for a fair split</answer>
+    <answer correct="false">How long the user's name is</answer>
+    <explanation lang="en">Escalate when a schema check, a test, a verifier model or a confidence score says the cheap answer is not good enough.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_093" level="3">
+    <prompt lang="en">Anthropic's rate limits use RPM, ITPM and OTPM. What does ITPM count?</prompt>
+    <answer correct="true">Input tokens per minute</answer>
+    <answer correct="false">Inference tasks per month</answer>
+    <answer correct="false">Image tokens per message</answer>
+    <answer correct="false">Idle time per minute</answer>
+    <explanation lang="en">Limits apply to requests, input tokens and output tokens per minute, per model class. Going over any of them returns a 429 error.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_094" level="3">
+    <prompt lang="en">A service gets 20 requests/s and each takes 3 s. About how many are in flight at once?</prompt>
+    <answer correct="false">About 7</answer>
+    <answer correct="false">About 23</answer>
+    <answer correct="true">About 60</answer>
+    <answer correct="false">About 17</answer>
+    <explanation lang="en">Little's law: concurrency = arrival rate × time in system = 20 × 3 = 60. Capacity and concurrency limits must cover that.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_095" level="3">
+    <prompt lang="en">Peak load is 300 requests/min, each using about 3,000 tokens. What token rate must limits allow?</prompt>
+    <answer correct="false">About 3,000 tokens per minute</answer>
+    <answer correct="false">About 300,000 tokens per minute</answer>
+    <answer correct="false">About 9 million tokens per minute</answer>
+    <answer correct="true">About 900,000 tokens per minute</answer>
+    <explanation lang="en">300 × 3,000 = 900,000 tokens per minute at peak, split into input and output, which providers often limit separately.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_096" level="3">
+    <prompt lang="en">Why plan AI capacity and rate limits for peak traffic, not the daily average?</prompt>
+    <answer correct="false">The average cannot be measured</answer>
+    <answer correct="true">Bursts must be absorbed without errors</answer>
+    <answer correct="false">Providers bill only for the peaks</answer>
+    <answer correct="false">Peaks never happen in AI apps</answer>
+    <explanation lang="en">Traffic clusters at certain hours. Sizing for the average means 429s or long queues at the busiest, most visible times.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_097" level="3">
+    <prompt lang="en">The same open model runs in the cloud and on-prem, but answers differ. What is a likely cause?</prompt>
+    <answer correct="false">The model learns from each site</answer>
+    <answer correct="false">Cloud GPUs use another language</answer>
+    <answer correct="true">Different quantization or settings</answer>
+    <answer correct="false">Tokens expire faster on-prem</answer>
+    <explanation lang="en">Precision, quantization, sampling settings, chat templates and engine versions all change outputs. Pin them and compare with evals.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_098" level="3">
+    <prompt lang="en">EU customer data must stay in the EU. What must be checked about an AI API before use?</prompt>
+    <answer correct="true">Where requests are processed and stored</answer>
+    <answer correct="false">Only its price per million tokens</answer>
+    <answer correct="false">The model's public release date</answer>
+    <answer correct="false">How many languages it supports</answer>
+    <explanation lang="en">Residency covers processing, logs, caches and backups, not only the main database. Many providers offer regional endpoints for this.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_099" level="3">
+    <prompt lang="en">Which cost is often forgotten when comparing on-prem GPUs with cloud GPUs?</prompt>
+    <answer correct="false">The purchase price of the GPUs</answer>
+    <answer correct="false">The model's license fee</answer>
+    <answer correct="false">The cloud's price per GPU-hour</answer>
+    <answer correct="true">Power, cooling and operations staff</answer>
+    <explanation lang="en">Total cost of ownership adds power, cooling, space, networking, spares and the people who run the cluster, on top of the hardware.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_100" level="3">
+    <prompt lang="en">When does buying GPUs tend to beat renting cloud GPUs?</prompt>
+    <answer correct="false">Spiky use for a few weeks</answer>
+    <answer correct="true">Steady, high use over several years</answer>
+    <answer correct="false">Unknown demand right after launch</answer>
+    <answer correct="false">A one-time research experiment</answer>
+    <explanation lang="en">Owned hardware pays off only when it stays busy for most of its 3 to 5 year life. Uncertain or bursty demand favors renting.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_101" level="3">
+    <prompt lang="en">Which AI workload suits spot GPUs best?</prompt>
+    <answer correct="false">A live voice assistant with strict SLAs</answer>
+    <answer correct="false">A real-time payment fraud check</answer>
+    <answer correct="true">Batch jobs that checkpoint and resume</answer>
+    <answer correct="false">One long job that cannot checkpoint</answer>
+    <explanation lang="en">Spot capacity can vanish with little notice. Work that saves progress and can retry, like batch scoring or training, fits it well.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_102" level="3">
+    <prompt lang="en">A large share of AI spend shows up as 'untagged'. What helps most?</prompt>
+    <answer correct="false">Delete untagged resources weekly</answer>
+    <answer correct="false">Ask finance to guess the owners</answer>
+    <answer correct="true">Enforce tags at creation with policy</answer>
+    <answer correct="false">Stop using tags in reports</answer>
+    <explanation lang="en">Policies that block or flag resources and API keys without owner tags fix the problem at the source, so allocation stays complete.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_103" level="3">
+    <prompt lang="en">With one AI provider, how can API spend be split by team?</prompt>
+    <answer correct="true">Separate API keys or workspaces per team</answer>
+    <answer correct="false">One shared key for the whole company</answer>
+    <answer correct="false">Split the bill evenly every month</answer>
+    <answer correct="false">Ask the model which team called it</answer>
+    <explanation lang="en">Usage reports can be grouped by API key, workspace or project. Giving each team its own keeps attribution exact.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_104" level="3">
+    <prompt lang="en">Why do many companies start with showback before moving to chargeback?</prompt>
+    <answer correct="false">Chargeback is illegal in most countries</answer>
+    <answer correct="false">Showback brings in more revenue</answer>
+    <answer correct="false">Chargeback needs no cost data at all</answer>
+    <answer correct="true">To build trust in the cost data first</answer>
+    <explanation lang="en">Teams accept being billed only when allocation is accurate and understood. Showback exposes gaps and disputes before money moves.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_105" level="3">
+    <prompt lang="en">Which unit cost metric best fits an AI customer-support bot?</prompt>
+    <answer correct="false">Cost per GPU per hour</answer>
+    <answer correct="true">Cost per resolved ticket</answer>
+    <answer correct="false">Total tokens per month</answer>
+    <answer correct="false">Cost per API key</answer>
+    <explanation lang="en">Resolved tickets are the business outcome. Cost per resolution can be compared with the cost of a human agent handling the same ticket.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_106" level="3">
+    <prompt lang="en">An extraction call succeeds 80% of the time, and failures are retried. Expected calls per success?</prompt>
+    <answer correct="false">1.8</answer>
+    <answer correct="false">1.2</answer>
+    <answer correct="false">2</answer>
+    <answer correct="true">1.25</answer>
+    <explanation lang="en">With independent tries, expected attempts are 1 / 0.8 = 1.25, so the true cost per success is 25% above the cost per call.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_107" level="3">
+    <prompt lang="en">Without caching, how does total billed input grow as an agent loop runs more steps?</prompt>
+    <answer correct="false">Linearly, exactly like the output</answer>
+    <answer correct="false">It stays flat after the first step</answer>
+    <answer correct="true">Faster than linearly, as history is resent</answer>
+    <answer correct="false">It shrinks as the agent learns</answer>
+    <explanation lang="en">Each step resends the growing history, so step k carries about k chunks. Summed over n steps, that grows roughly with n squared.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_108" level="3">
+    <prompt lang="en">What does context compaction do in a long agent run?</prompt>
+    <answer correct="false">Zips the project files on disk</answer>
+    <answer correct="false">Deletes the system prompt</answer>
+    <answer correct="false">Doubles the model's context window</answer>
+    <answer correct="true">Summarizes old turns to free context</answer>
+    <explanation lang="en">Older turns and tool results are replaced by a short summary, so later steps carry fewer tokens while key facts and decisions remain.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_109" level="3">
+    <prompt lang="en">How can sub-agents with separate contexts help control token use in a long task?</prompt>
+    <answer correct="true">They return short results, not full histories</answer>
+    <answer correct="false">Their tokens are never billed</answer>
+    <answer correct="false">They all share one huge context</answer>
+    <answer correct="false">They always use the largest model</answer>
+    <explanation lang="en">Each explores in its own context and returns a compact result, so the main context stays small. Total tokens can still rise.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_110" level="3">
+    <prompt lang="en">A tool returns 30,000 tokens of raw JSON on every call. What is the best fix?</prompt>
+    <answer correct="false">Raise the model's context window</answer>
+    <answer correct="false">Call the tool twice to be safe</answer>
+    <answer correct="true">Return only the fields the agent needs</answer>
+    <answer correct="false">Switch to a bigger model</answer>
+    <explanation lang="en">Tool results become input tokens on every later step. Filtering, paging or summarizing them at the source saves tokens across the run.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_111" level="3">
+    <prompt lang="en">Model A scores 92% at $10 per 1,000 tasks; model B 90% at $2. When is B the better pick?</prompt>
+    <answer correct="false">Never; always pick the most accurate</answer>
+    <answer correct="true">When 90% meets the quality bar</answer>
+    <answer correct="false">Only if B is open-source</answer>
+    <answer correct="false">When accuracy is not measured</answer>
+    <explanation lang="en">If 90% is good enough for the task, B delivers it at a fifth of the cost. Pay for A only if 2 more points are worth $8 per 1,000 tasks.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_112" level="3">
+    <prompt lang="en">Token prices fell sharply, yet a company's AI bill went up. What often explains this?</prompt>
+    <answer correct="false">Providers secretly raised prices</answer>
+    <answer correct="false">Token counts are rounded up</answer>
+    <answer correct="false">Old models cost more to keep</answer>
+    <answer correct="true">Cheaper tokens led to far more use</answer>
+    <explanation lang="en">This is the Jevons paradox: when a resource gets cheaper, total use can grow faster than the price falls, with more features and agents.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_113" level="3">
+    <prompt lang="en">Epoch AI (March 2025) measured LLM prices for a fixed level of performance. What did it find?</prompt>
+    <answer correct="false">Prices rose about 2x per year</answer>
+    <answer correct="false">Prices stayed flat since 2020</answer>
+    <answer correct="true">Falls of about 9x to 900x per year</answer>
+    <answer correct="false">Falls of about 10% per year</answer>
+    <explanation lang="en">Depending on benchmark and threshold, the price of a given capability fell 9x to 900x per year. Budgets on old prices age fast.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_114" level="3">
+    <prompt lang="en">Anthropic (June 2025): its multi-agent research system used about how many times a chat's tokens?</prompt>
+    <answer correct="true">About 15 times</answer>
+    <answer correct="false">About 1.5 times</answer>
+    <answer correct="false">About 150 times</answer>
+    <answer correct="false">About the same</answer>
+    <explanation lang="en">Anthropic reported agents use about 4x the tokens of chats and multi-agent systems about 15x, so they fit only high-value tasks.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_115" level="3">
+    <prompt lang="en">A prompt carries 20 long examples on every call. What can cut this recurring cost?</prompt>
+    <answer correct="false">Add 20 more examples</answer>
+    <answer correct="false">Move the examples after the question</answer>
+    <answer correct="false">Call the model twice per request</answer>
+    <answer correct="true">Cache the fixed examples, or fine-tune</answer>
+    <explanation lang="en">A stable block of examples is ideal for prompt caching. At high volume, fine-tuning can teach the pattern and drop the examples entirely.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_116" level="3">
+    <prompt lang="en">Lowering a model's 'effort' or reasoning level usually does what?</prompt>
+    <answer correct="false">Raises cost but makes replies faster</answer>
+    <answer correct="true">Uses fewer tokens, with some quality risk</answer>
+    <answer correct="false">Changes the price per token</answer>
+    <answer correct="false">Turns off streaming</answer>
+    <explanation lang="en">Lower effort means less thinking, fewer tool calls and terser text, so cost and latency drop. Check with evals that quality still holds.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_117" level="3">
+    <prompt lang="en">What is a mixture-of-experts (MoE) language model?</prompt>
+    <answer correct="false">A team of people who review answers</answer>
+    <answer correct="false">Several full models that vote</answer>
+    <answer correct="true">One model that routes tokens to a few experts</answer>
+    <answer correct="false">A model trained only on experts' data</answer>
+    <explanation lang="en">MoE layers hold many expert subnetworks, and a router activates only a few per token, so compute per token is far below the total size.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_118" level="3">
+    <prompt lang="en">What is TensorRT-LLM?</prompt>
+    <answer correct="false">NVIDIA's cloud billing dashboard</answer>
+    <answer correct="false">A language model trained by NVIDIA</answer>
+    <answer correct="true">NVIDIA's library for fast LLM inference</answer>
+    <answer correct="false">A tokenizer for Asian languages</answer>
+    <explanation lang="en">NVIDIA's open-source library for optimized LLM inference on its GPUs, with in-flight batching, paged KV cache and quantization.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_119" level="3">
+    <prompt lang="en">What is llama.cpp commonly used for?</prompt>
+    <answer correct="true">Running quantized models on local machines</answer>
+    <answer correct="false">Training models on large GPU clusters</answer>
+    <answer correct="false">Billing tokens across clouds</answer>
+    <answer correct="false">Hosting Llama models only in the cloud</answer>
+    <explanation lang="en">llama.cpp is a C/C++ engine that runs GGUF-quantized models on laptops, Apple Silicon, CPUs and small GPUs, suiting edge and offline use.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_120" level="3">
+    <prompt lang="en">Why keep a second model provider ready behind an AI gateway?</prompt>
+    <answer correct="false">To send every request twice</answer>
+    <answer correct="false">To receive two separate invoices</answer>
+    <answer correct="false">To avoid logging any requests</answer>
+    <answer correct="true">To fail over during outages or limits</answer>
+    <explanation lang="en">Outages and rate limits happen. A fallback model keeps the feature alive, but its quality and cost must be checked in advance.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_121" level="3">
+    <prompt lang="en">What can an AI gateway such as LiteLLM's proxy add for cost control?</prompt>
+    <answer correct="false">Free tokens from every provider</answer>
+    <answer correct="true">Per-key budgets, usage logs and routing</answer>
+    <answer correct="false">Automatic model training</answer>
+    <answer correct="false">Control of GPU cooling fans</answer>
+    <explanation lang="en">A gateway sits between apps and providers, so it can track spend per key or team, enforce budgets, cache, retry and route models.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_122" level="3">
+    <prompt lang="en">Why can cloud data egress fees matter in a hybrid AI setup?</prompt>
+    <answer correct="false">Data coming into the cloud is billed</answer>
+    <answer correct="false">Egress fees apply only to GPUs</answer>
+    <answer correct="true">Moving data out of a cloud is billed</answer>
+    <answer correct="false">They are charged per model parameter</answer>
+    <explanation lang="en">Clouds usually charge to move data out. Shipping large datasets or embeddings between clouds and on-prem can cost more than inference.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_123" level="3">
+    <prompt lang="en">An AI app charges $20 per user a month; inference costs $14 per user. Gross margin on inference?</prompt>
+    <answer correct="true">30%</answer>
+    <answer correct="false">70%</answer>
+    <answer correct="false">14%</answer>
+    <answer correct="false">43%</answer>
+    <explanation lang="en">(20 − 14) / 20 = 30%. Software usually runs far higher margins, so heavy inference costs push teams to optimize or reprice.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_124" level="3">
+    <prompt lang="en">Model X is half Y's price per token but uses 3x the tokens per task. Which costs less per task?</prompt>
+    <answer correct="false">Model X, since its tokens are cheaper</answer>
+    <answer correct="true">Model Y; X costs 1.5x as much per task</answer>
+    <answer correct="false">Both cost the same per task</answer>
+    <answer correct="false">It cannot be known from this</answer>
+    <explanation lang="en">Per task, X costs 0.5 × 3 = 1.5 times Y. Verbose or reasoning-heavy models can lose on cost even with a lower list price.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_125" level="3">
+    <prompt lang="en">What does a zero data retention (ZDR) arrangement with an AI provider mean?</prompt>
+    <answer correct="false">Prompts are kept forever for audits</answer>
+    <answer correct="false">The provider trains on all prompts</answer>
+    <answer correct="true">Prompts and outputs are not stored after use</answer>
+    <answer correct="false">Data is stored only on the user's laptop</answer>
+    <explanation lang="en">Under ZDR, the provider does not store prompts and outputs after the response, with narrow exceptions. Some features are not eligible.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_126" level="4">
+    <prompt lang="en">Cache writes cost 1.25x base input, reads 0.1x. After how many reuses does caching pay off?</prompt>
+    <answer correct="false">After about 10 reuses</answer>
+    <answer correct="false">After 4 reuses</answer>
+    <answer correct="false">Never; writes cost more</answer>
+    <answer correct="true">After the first reuse</answer>
+    <explanation lang="en">Two uncached calls cost 2x. Cached: 1.25x to write plus 0.1x to read = 1.35x. One reuse already wins, and each later read saves 90%.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_127" level="4">
+    <prompt lang="en">A 10,000-token prefix is used 100 times within the cache TTL. Write 1.25x, read 0.1x. Saving on it?</prompt>
+    <answer correct="true">About 89%</answer>
+    <answer correct="false">About 10%</answer>
+    <answer correct="false">About 50%</answer>
+    <answer correct="false">About 99%</answer>
+    <explanation lang="en">Uncached: 100 × 10,000 = 1,000,000 units. Cached: 12,500 + 99 × 1,000 = 111,500, about 11% of the cost, so the saving is about 89%.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_128" level="4">
+    <prompt lang="en">Can Anthropic's batch discount and prompt caching discounts be combined?</prompt>
+    <answer correct="false">No; a request gets one or the other</answer>
+    <answer correct="false">Yes, and cache hits are guaranteed</answer>
+    <answer correct="false">No; batches cannot include system prompts</answer>
+    <answer correct="true">Yes, though batch cache hits are best effort</answer>
+    <explanation lang="en">The discounts stack, but batch requests run asynchronously and in any order, so cache hits are not guaranteed. A 1-hour TTL can help.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_129" level="4">
+    <prompt lang="en">Which statement about LLM inference phases is usually true?</prompt>
+    <answer correct="false">Prefill is memory-bound; decode compute-bound</answer>
+    <answer correct="true">Prefill is compute-bound; decode memory-bound</answer>
+    <answer correct="false">Both phases are bound by disk speed</answer>
+    <answer correct="false">Both phases are bound by network speed</answer>
+    <explanation lang="en">Prefill does big matrix math on many tokens at once. Decode at small batch sizes reads all weights and the KV cache for each new token.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_130" level="4">
+    <prompt lang="en">A 140 GB model on GPUs with 3.5 TB/s total memory bandwidth. Rough top decode speed for one stream?</prompt>
+    <answer correct="false">About 2.5 tokens per second</answer>
+    <answer correct="false">About 250 tokens per second</answer>
+    <answer correct="true">About 25 tokens per second</answer>
+    <answer correct="false">About 2,500 tokens per second</answer>
+    <explanation lang="en">At batch size 1, each token reads all weights: 3,500 GB/s ÷ 140 GB ≈ 25 tokens/s, an upper bound. Batching shares those reads among users.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_131" level="4">
+    <prompt lang="en">32 layers, 32 KV heads of size 128, FP16 KV cache. About how much KV cache does each token need?</prompt>
+    <answer correct="false">About 8 KB</answer>
+    <answer correct="false">About 16 MB</answer>
+    <answer correct="false">About 64 KB</answer>
+    <answer correct="true">About 0.5 MB</answer>
+    <explanation lang="en">2 (K and V) × 32 layers × 32 heads × 128 × 2 bytes = 524,288 bytes, about 0.5 MB. A 4,000-token context then needs about 2 GB.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_132" level="4">
+    <prompt lang="en">Why does serving many long-context users at once run out of GPU memory?</prompt>
+    <answer correct="false">Model weights are copied for every user</answer>
+    <answer correct="true">Each user's KV cache grows with context</answer>
+    <answer correct="false">The tokenizer keeps every past prompt</answer>
+    <answer correct="false">Output tokens are written to the GPU disk</answer>
+    <explanation lang="en">Weights are shared, but every active sequence needs its own KV cache, which grows with its length. Context × users drives memory.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_133" level="4">
+    <prompt lang="en">In vLLM, what happens when the KV cache runs out of space during generation?</prompt>
+    <answer correct="false">The server deletes the model weights</answer>
+    <answer correct="false">Every running request fails at once</answer>
+    <answer correct="false">New tokens overwrite the start of the prompt</answer>
+    <answer correct="true">Some requests are preempted and recomputed</answer>
+    <explanation lang="en">vLLM pauses some sequences, frees their KV blocks and recomputes them later. Frequent preemption hurts latency and signals low memory.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_134" level="4">
+    <prompt lang="en">A model fits on one GPU and traffic doubles. What is usually the simplest way to scale?</prompt>
+    <answer correct="true">Add more replicas of the model</answer>
+    <answer correct="false">Split it across GPUs with tensor parallelism</answer>
+    <answer correct="false">Switch to a larger model</answer>
+    <answer correct="false">Raise max_tokens on each request</answer>
+    <explanation lang="en">Replicas scale throughput almost linearly with no cross-GPU traffic. Tensor parallelism is for models too big or slow for one GPU.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_135" level="4">
+    <prompt lang="en">DeepSeek-V3 has 671B parameters but about 37B active per token. What does that mainly cut?</prompt>
+    <answer correct="false">The memory needed to hold the weights</answer>
+    <answer correct="false">The number of tokens per word</answer>
+    <answer correct="true">Compute per token, not weight memory</answer>
+    <answer correct="false">The size of its training dataset</answer>
+    <explanation lang="en">As a mixture-of-experts model, it runs only some experts per token, but all 671B weights must still be loaded somewhere to serve it.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_136" level="4">
+    <prompt lang="en">Does standard speculative sampling change the large model's output distribution?</prompt>
+    <answer correct="false">Yes, it copies the draft model's style</answer>
+    <answer correct="true">No; verification keeps it the same</answer>
+    <answer correct="false">Yes, it always lowers quality a bit</answer>
+    <answer correct="false">Only when the temperature is zero</answer>
+    <explanation lang="en">The accept-or-resample rule (Leviathan et al.; Chen et al., 2023) provably keeps the target's distribution. It saves time, not quality.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_137" level="4">
+    <prompt lang="en">What are GPTQ and AWQ?</prompt>
+    <answer correct="false">High-speed GPU interconnect standards</answer>
+    <answer correct="false">Billing data formats for cloud costs</answer>
+    <answer correct="false">Speculative decoding methods</answer>
+    <answer correct="true">Post-training quantization methods</answer>
+    <explanation lang="en">Both compress trained weights to about 4 bits without retraining. AWQ protects the weights that matter most for activations.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_138" level="4">
+    <prompt lang="en">Before training a model on a commercial API's outputs, what must a team check first?</prompt>
+    <answer correct="false">The GPU driver version</answer>
+    <answer correct="false">The teacher's context window size</answer>
+    <answer correct="true">The provider's terms of use</answer>
+    <answer correct="false">The size of the student's vocabulary</answer>
+    <explanation lang="en">Some providers' terms limit using outputs to build competing models. Legal review comes before any distillation dataset is built.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_139" level="4">
+    <prompt lang="en">Small model: $0.002/task, solves 70%. The rest escalate to a $0.02 model. Average cost per task?</prompt>
+    <answer correct="true">$0.008</answer>
+    <answer correct="false">$0.0074</answer>
+    <answer correct="false">$0.014</answer>
+    <answer correct="false">$0.022</answer>
+    <explanation lang="en">Every task pays the small model ($0.002) and 30% also pay the big one: 0.002 + 0.3 × 0.02 = $0.008, versus $0.02 for big-only.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_140" level="4">
+    <prompt lang="en">TTFT is 1 second and each later token takes 20 ms. About how long does a 500-token reply take?</prompt>
+    <answer correct="false">About 1.5 seconds</answer>
+    <answer correct="false">About 21 seconds</answer>
+    <answer correct="false">About 6 seconds</answer>
+    <answer correct="true">About 11 seconds</answer>
+    <explanation lang="en">End-to-end ≈ TTFT + (tokens − 1) × time per token = 1 + 499 × 0.02 ≈ 11 s. Shorter outputs are the biggest latency lever.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_141" level="4">
+    <prompt lang="en">Anthropic's API enforces rate limits with a token bucket. What does that mean in practice?</prompt>
+    <answer correct="false">Limits reset once a day at midnight</answer>
+    <answer correct="true">Capacity refills steadily, up to a cap</answer>
+    <answer correct="false">Tokens can be bought in buckets of 1M</answer>
+    <answer correct="false">Each request gets a bucket of its own</answer>
+    <explanation lang="en">Capacity is replenished continuously rather than reset at fixed times, and a per-minute limit may be enforced over shorter intervals.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_142" level="4">
+    <prompt lang="en">When does provisioned throughput (reserved model capacity) usually make sense?</prompt>
+    <answer correct="false">Rare experiments with unpredictable load</answer>
+    <answer correct="false">For a one-day hackathon</answer>
+    <answer correct="true">Steady load that needs steady latency</answer>
+    <answer correct="false">When traffic is close to zero</answer>
+    <explanation lang="en">Reserved units cost money whether used or not. They pay off when load is high and steady, and guaranteed capacity and latency matter.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_143" level="4">
+    <prompt lang="en">Which OpenTelemetry GenAI attribute records the number of prompt tokens?</prompt>
+    <answer correct="true">gen_ai.usage.input_tokens</answer>
+    <answer correct="false">gen_ai.request.max_tokens</answer>
+    <answer correct="false">http.request.body.size</answer>
+    <answer correct="false">gen_ai.response.finish_reasons</answer>
+    <explanation lang="en">The GenAI semantic conventions define gen_ai.usage.input_tokens and gen_ai.usage.output_tokens, so cost data looks the same across tools.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_144" level="4">
+    <prompt lang="en">What is FOCUS from the FinOps Foundation?</prompt>
+    <answer correct="false">A benchmark suite for GPUs</answer>
+    <answer correct="true">An open spec for billing and usage data</answer>
+    <answer correct="false">A standard for prompt caching</answer>
+    <answer correct="false">A tax rule for data center carbon emissions</answer>
+    <explanation lang="en">The FinOps Open Cost and Usage Specification gives cost data from clouds and other vendors one schema, so it can be joined and compared.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_145" level="4">
+    <prompt lang="en">A 1-year GPU commitment was paid upfront. How should it appear in monthly unit costs?</prompt>
+    <answer correct="false">All of it in the month it was paid</answer>
+    <answer correct="false">Left out as a one-time cost</answer>
+    <answer correct="false">Only in the very last month of the term</answer>
+    <answer correct="true">Spread evenly over the months it covers</answer>
+    <explanation lang="en">Amortizing spreads the upfront payment across the term, so each month's cost per token reflects what the capacity really cost.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_146" level="4">
+    <prompt lang="en">How much of an AI workload should a long-term compute commitment usually cover?</prompt>
+    <answer correct="true">The steady baseline, not the peaks</answer>
+    <answer correct="false">The highest peak ever recorded</answer>
+    <answer correct="false">The average plus 50% headroom</answer>
+    <answer correct="false">None; commitments always waste money</answer>
+    <explanation lang="en">Commit to the load that is always there and serve peaks with on-demand or spot capacity, so committed capacity is rarely idle.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_147" level="4">
+    <prompt lang="en">Apple's Private Cloud Compute extends on-device AI to servers. What is its key promise?</prompt>
+    <answer correct="false">Unlimited free cloud tokens for users</answer>
+    <answer correct="false">Faster training of Apple's models</answer>
+    <answer correct="true">Data is used only for the request</answer>
+    <answer correct="false">Every request runs on the iPhone</answer>
+    <explanation lang="en">PCC handles requests too big for the device, uses personal data only for that request, does not keep it, and lets researchers verify this.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_148" level="4">
+    <prompt lang="en">What did the 'Lost in the Middle' study (Liu et al., 2023) find about long contexts?</prompt>
+    <answer correct="false">Models read the middle most carefully</answer>
+    <answer correct="true">Mid-context facts are used less well</answer>
+    <answer correct="false">Longer contexts always raise accuracy</answer>
+    <answer correct="false">Context length has no effect at all</answer>
+    <explanation lang="en">Accuracy was highest when the key fact sat near the start or end. Stuffing in more context is not free quality, on top of its cost.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_149" level="4">
+    <prompt lang="en">After setting maximum reasoning effort on every call, the bill tripled. What is the best fix?</prompt>
+    <answer correct="false">Turn reasoning off for every call</answer>
+    <answer correct="false">Move all traffic to an even bigger model</answer>
+    <answer correct="false">Cut max_tokens to 100 everywhere</answer>
+    <answer correct="true">Raise effort only where evals show gains</answer>
+    <explanation lang="en">Effort is a per-workload dial. Sweep it on evals, keep high effort for hard tasks and use low or medium for routine traffic.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_150" level="4">
+    <prompt lang="en">An agent connects 40 MCP servers with hundreds of tools. Why can that be costly before any work?</prompt>
+    <answer correct="true">Tool definitions fill context on every call</answer>
+    <answer correct="false">MCP servers bill per connection</answer>
+    <answer correct="false">Each tool needs its own GPU</answer>
+    <answer correct="false">MCP disables prompt caching for the whole run</answer>
+    <explanation lang="en">Names, descriptions and schemas of every loaded tool are input tokens on each request. Load tools on demand or trim the toolset.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_151" level="4">
+    <prompt lang="en">On a flat-price AI plan, 5% of users drive 60% of token cost. What is a common fix?</prompt>
+    <answer correct="false">Raise the price for every user</answer>
+    <answer correct="false">Remove the AI feature for everyone</answer>
+    <answer correct="true">Usage caps or tiers for heavy use</answer>
+    <answer correct="false">Ignore it; averages will even out</answer>
+    <explanation lang="en">Flat pricing hides a long tail of heavy users. Fair-use caps, usage tiers or credits align revenue with the inference cost they cause.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_152" level="4">
+    <prompt lang="en">An AI draft costs $0.30 and saves 10 minutes of a $60/hour agent. Time value saved per $1 of AI?</prompt>
+    <answer correct="false">About $3</answer>
+    <answer correct="true">About $33</answer>
+    <answer correct="false">About $0.33</answer>
+    <answer correct="false">About $330</answer>
+    <explanation lang="en">10 minutes at $60/hour is $10 of time for $0.30 of AI, about $33 per dollar, before counting review time and error costs.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_153" level="4">
+    <prompt lang="en">What is the most reliable way to measure an AI feature's business value?</prompt>
+    <answer correct="false">Ask the model to rate its own business value</answer>
+    <answer correct="false">Count total tokens used per month</answer>
+    <answer correct="false">Compare it with a competitor's demo</answer>
+    <answer correct="true">A controlled A/B test on business KPIs</answer>
+    <explanation lang="en">Randomly split users with and without the feature and compare outcomes like conversion or handle time. That isolates its real effect.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_154" level="4">
+    <prompt lang="en">Why is prompt caching especially valuable inside agent loops?</prompt>
+    <answer correct="false">Agents never repeat any content</answer>
+    <answer correct="false">Caching makes tools run faster</answer>
+    <answer correct="true">Each step resends a mostly same prefix</answer>
+    <answer correct="false">Agent outputs are always cached at no charge</answer>
+    <explanation lang="en">System prompt, tools and earlier turns repeat on every step. Cache reads make that repeated prefix cheap and speed up each step.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_155" level="4">
+    <prompt lang="en">Why quantize the KV cache (for example to FP8) in long-context serving?</prompt>
+    <answer correct="true">To fit more tokens or users in GPU memory</answer>
+    <answer correct="false">To shrink the model's weight files on disk</answer>
+    <answer correct="false">To make the tokenizer faster</answer>
+    <answer correct="false">To avoid paying for output tokens</answer>
+    <explanation lang="en">At long contexts the KV cache can outgrow the weights. Halving its bytes roughly doubles the tokens that fit, with a small accuracy risk.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_156" level="4">
+    <prompt lang="en">A team serves 100 fine-tuned variants of one base model. What is usually cheapest?</prompt>
+    <answer correct="false">One full model copy for each variant</answer>
+    <answer correct="true">Shared base model plus LoRA adapters</answer>
+    <answer correct="false">Retraining a new model each week</answer>
+    <answer correct="false">One GPU per customer, always on</answer>
+    <explanation lang="en">LoRA adapters are tiny. Engines like vLLM can load many of them on one shared base model and pick the right adapter per request.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_157" level="4">
+    <prompt lang="en">Why does latency spike sharply as an inference cluster nears 100% utilization?</prompt>
+    <answer correct="false">GPUs slow their clocks when busy</answer>
+    <answer correct="false">Tokens get much longer under heavy load</answer>
+    <answer correct="true">Queues grow very fast near capacity</answer>
+    <answer correct="false">Providers add delay on purpose</answer>
+    <explanation lang="en">Queueing theory: as utilization nears 100%, waiting time grows sharply. Running at 70–80% leaves room for bursts and meets latency SLOs.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_158" level="4">
+    <prompt lang="en">Why is scaling self-hosted LLM inference up from zero replicas slow?</prompt>
+    <answer correct="true">Loading tens of GB of weights takes time</answer>
+    <answer correct="false">Tokenizers must be retrained on start</answer>
+    <answer correct="false">Cloud APIs block new GPUs for an hour</answer>
+    <answer correct="false">The KV cache must be prefilled with data</answer>
+    <explanation lang="en">A new replica must get a GPU, pull the container and load the weights before serving. A warm pool trades idle cost for speed.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_159" level="4">
+    <prompt lang="en">Running an LLM judge on every production reply doubled AI spend. What is a common fix?</prompt>
+    <answer correct="false">Stop evaluating production traffic at all</answer>
+    <answer correct="false">Judge each reply twice for accuracy</answer>
+    <answer correct="false">Use the largest model as the judge</answer>
+    <answer correct="true">Judge a sample, using a cheaper model</answer>
+    <explanation lang="en">Quality monitoring needs a representative sample, not every reply. A smaller judge, checked against human labels, keeps the cost low.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_160" level="4">
+    <prompt lang="en">Which set lists on-device inference runtimes?</prompt>
+    <answer correct="false">Kafka, Spark and Apache Flink</answer>
+    <answer correct="true">llama.cpp, Core ML and LiteRT</answer>
+    <answer correct="false">Terraform, Ansible and Chef</answer>
+    <answer correct="false">Prometheus, Grafana and Loki</answer>
+    <explanation lang="en">llama.cpp runs GGUF models locally, Core ML runs models on Apple devices, and LiteRT (formerly TensorFlow Lite) targets Android and edge.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_161" level="4">
+    <prompt lang="en">Hugging Face's TGI docs (as of 2026) put TGI in maintenance mode. Which engines do they recommend?</prompt>
+    <answer correct="false">TensorFlow Serving and TorchServe</answer>
+    <answer correct="false">Only llama.cpp</answer>
+    <answer correct="true">vLLM and SGLang</answer>
+    <answer correct="false">Triton with ONNX only</answer>
+    <explanation lang="en">Hugging Face says TGI now takes only minor fixes and recommends vLLM or SGLang for new deployments. Existing TGI setups keep running.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_162" level="4">
+    <prompt lang="en">Anthropic caches in the order tools, system, messages. What does editing one tool definition do?</prompt>
+    <answer correct="true">Invalidates the whole cached prefix</answer>
+    <answer correct="false">Invalidates only the messages part</answer>
+    <answer correct="false">Nothing, since tools are never cached</answer>
+    <answer correct="false">Refreshes the cache lifetime for free</answer>
+    <explanation lang="en">A change at one level invalidates that level and everything after it. Tools come first, so a tool edit forces a full cache miss.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_163" level="4">
+    <prompt lang="en">What does confidential computing on GPUs such as NVIDIA's H100 add for AI workloads?</prompt>
+    <answer correct="false">Faster training through weight compression</answer>
+    <answer correct="false">Free GPU hours for research</answer>
+    <answer correct="false">Automatic model distillation</answer>
+    <answer correct="true">Protected, attested data and model use</answer>
+    <explanation lang="en">A hardware trusted execution environment keeps data and weights encrypted in use, and attestation proves the setup before secrets load.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_164" level="4">
+    <prompt lang="en">A defense client needs AI with no internet connection at all. Which deployment fits?</prompt>
+    <answer correct="false">A public cloud API reached over a VPN</answer>
+    <answer correct="true">Air-gapped on-prem with open weights</answer>
+    <answer correct="false">A SaaS chatbot with SSO</answer>
+    <answer correct="false">Phones that sync with the cloud</answer>
+    <explanation lang="en">Air-gapped sites cannot call external APIs, so the model, its weights and the serving stack must run entirely inside the closed network.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_165" level="4">
+    <prompt lang="en">Why pin a dated model snapshot instead of a 'latest' alias in production?</prompt>
+    <answer correct="false">Aliases cost double per token</answer>
+    <answer correct="false">Snapshots are guaranteed to have no bugs</answer>
+    <answer correct="true">Behavior and cost stay stable until tested</answer>
+    <answer correct="false">Aliases cannot be cached at all</answer>
+    <explanation lang="en">An alias can move to a new model with different quality, verbosity or tokenizer. Pinning lets the team run evals and cost checks first.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_166" level="4">
+    <prompt lang="en">How can structured outputs (a JSON schema the model must follow) lower cost?</prompt>
+    <answer correct="false">Schema tokens are always free</answer>
+    <answer correct="false">They shorten the model's thinking</answer>
+    <answer correct="false">They make the model smaller</answer>
+    <answer correct="true">Fewer parse failures and retries</answer>
+    <explanation lang="en">When output is guaranteed to match the schema, the app stops paying for failed parses, retry calls and repair prompts.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_167" level="4">
+    <prompt lang="en">Is running a model on-prem automatically more secure than using a cloud AI API?</prompt>
+    <answer correct="true">No; controls matter, not location</answer>
+    <answer correct="false">Yes, on-prem can never be breached</answer>
+    <answer correct="false">Yes, since cloud APIs keep all prompts</answer>
+    <answer correct="false">No, on-prem is always less secure</answer>
+    <explanation lang="en">On-prem gives control, but patching, access control, monitoring and staff skills decide real security. A well-run cloud can be safer.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_168" level="4">
+    <prompt lang="en">Which alert catches a runaway agent loop soonest?</prompt>
+    <answer correct="false">A monthly budget alert at 100%</answer>
+    <answer correct="true">An hourly spend anomaly alert per key</answer>
+    <answer correct="false">A quarterly cost review with finance teams</answer>
+    <answer correct="false">The provider's invoice email</answer>
+    <explanation lang="en">A loop can burn a month's budget overnight. Per-key or per-feature anomaly alerts on short windows surface it within hours.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_169" level="4">
+    <prompt lang="en">Chinchilla (2022) found compute-optimal training uses about how many tokens per parameter?</prompt>
+    <answer correct="false">About 2</answer>
+    <answer correct="false">About 200</answer>
+    <answer correct="true">About 20</answer>
+    <answer correct="false">About 2,000</answer>
+    <explanation lang="en">Hoffmann et al. found model size and data should grow together, about 20 tokens per parameter for the lowest training compute.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_170" level="4">
+    <prompt lang="en">Cost per request for one feature doubled while traffic stayed flat. What should be checked first?</prompt>
+    <answer correct="false">The GPU vendor's stock price</answer>
+    <answer correct="false">How many new users signed up this month</answer>
+    <answer correct="false">The office's internet bill</answer>
+    <answer correct="true">A change in prompt, model or settings</answer>
+    <explanation lang="en">Unit cost jumps usually come from a longer prompt, a pricier model, higher effort or lost cache hits. Compare token logs before and after.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_171" level="5">
+    <prompt lang="en">Rule of thumb: training a dense transformer with N params on D tokens takes about how many FLOPs?</prompt>
+    <answer correct="false">2 × N × D</answer>
+    <answer correct="true">6 × N × D</answer>
+    <answer correct="false">N × D²</answer>
+    <answer correct="false">6 × N² × D</answer>
+    <explanation lang="en">About 2ND for the forward pass and 4ND for the backward pass. Inference costs about 2N FLOPs per token, with no backward pass.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_172" level="5">
+    <prompt lang="en">Why do labs often train smaller models on far more tokens than 'Chinchilla-optimal'?</prompt>
+    <answer correct="true">Cheaper inference over the model's life</answer>
+    <answer correct="false">Training compute becomes free that way</answer>
+    <answer correct="false">Small models cannot overfit at all</answer>
+    <answer correct="false">Regulators require it for open models</answer>
+    <explanation lang="en">Extra training is paid once, but a smaller model is cheaper on every request. At high usage, lifetime inference savings outweigh it.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_173" level="5">
+    <prompt lang="en">1-hour cache: write 2x base input, read 0.1x. Fewest total uses of a prefix for caching to pay?</prompt>
+    <answer correct="false">2 uses</answer>
+    <answer correct="false">20 uses</answer>
+    <answer correct="true">3 uses</answer>
+    <answer correct="false">5 uses</answer>
+    <explanation lang="en">2 uses: 2 + 0.1 = 2.1x vs 2x uncached, a loss. 3 uses: 2 + 0.2 = 2.2x vs 3x, a win. The longer TTL needs one more reuse to pay.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_174" level="5">
+    <prompt lang="en">At temperature 0 an LLM API can still vary its output. A key cause (Thinking Machines, 2025)?</prompt>
+    <answer correct="false">Random seeds are always ignored</answer>
+    <answer correct="false">Tokenizers change every day</answer>
+    <answer correct="false">GPUs randomly flip bits in memory</answer>
+    <answer correct="true">Kernels aren't batch-invariant</answer>
+    <explanation lang="en">Server load changes the batch a request lands in, and many kernels reduce in a batch-size-dependent order, so floating-point results shift.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_175" level="5">
+    <prompt lang="en">64 query heads share 8 KV heads (GQA). Compared with full multi-head attention, the KV cache is?</prompt>
+    <answer correct="true">8x smaller</answer>
+    <answer correct="false">8x larger</answer>
+    <answer correct="false">64x smaller</answer>
+    <answer correct="false">The same size</answer>
+    <explanation lang="en">The KV cache stores keys and values per KV head. Going from 64 to 8 KV heads cuts it 8x, so many more tokens or users fit.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_176" level="5">
+    <prompt lang="en">What does DeepSeek's multi-head latent attention (MLA) mainly reduce?</prompt>
+    <answer correct="false">The number of training tokens</answer>
+    <answer correct="false">The size of the tokenizer</answer>
+    <answer correct="true">KV cache size, via compression</answer>
+    <answer correct="false">The number of experts per token</answer>
+    <explanation lang="en">MLA stores a compressed latent vector instead of full per-head keys and values, shrinking the KV cache and allowing bigger batches.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_177" level="5">
+    <prompt lang="en">Why is tensor parallelism usually kept within a single server node?</prompt>
+    <answer correct="false">Licenses forbid running it across servers</answer>
+    <answer correct="true">It needs very fast links like NVLink</answer>
+    <answer correct="false">It only works on CPUs</answer>
+    <answer correct="false">It needs one tokenizer per GPU</answer>
+    <explanation lang="en">Tensor parallelism exchanges activations inside every layer. That suits NVLink within a node; across nodes, pipeline parallelism is common.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_178" level="5">
+    <prompt lang="en">What is the main inefficiency of pipeline parallelism across GPUs?</prompt>
+    <answer correct="false">It copies all weights to every GPU</answer>
+    <answer correct="false">It cannot use any batching</answer>
+    <answer correct="false">It needs a separate tokenizer per stage</answer>
+    <answer correct="true">Idle 'bubbles' while stages wait</answer>
+    <explanation lang="en">Each GPU holds some layers and waits for the previous stage. Micro-batching keeps stages busier but cannot remove the bubbles fully.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_179" level="5">
+    <prompt lang="en">In LLM serving, what is goodput?</prompt>
+    <answer correct="true">Rate of requests that meet the latency SLOs</answer>
+    <answer correct="false">All tokens made, including failed requests</answer>
+    <answer correct="false">Revenue earned per GPU per hour</answer>
+    <answer correct="false">The share of answers rated good by users</answer>
+    <explanation lang="en">Raw throughput can look great while many requests miss TTFT or TPOT targets. Goodput counts only requests served within the SLOs.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_180" level="5">
+    <prompt lang="en">What problem does chunked prefill solve in a busy inference server?</prompt>
+    <answer correct="false">Slow tokenizer downloads on startup</answer>
+    <answer correct="false">Missing cache hits for very short prompts</answer>
+    <answer correct="true">Long prompts stalling others' decoding</answer>
+    <answer correct="false">Bad answers on long prompts</answer>
+    <explanation lang="en">A huge prefill can block decode steps for everyone. Splitting it into chunks mixed with decode steps keeps time per token steady.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_181" level="5">
+    <prompt lang="en">Why do systems such as NVIDIA Dynamo run prefill and decode on separate GPUs?</prompt>
+    <answer correct="false">To avoid paying for decode</answer>
+    <answer correct="true">The two phases need different resources</answer>
+    <answer correct="false">Decode needs no GPU at all</answer>
+    <answer correct="false">So each user can pick a GPU type to use</answer>
+    <explanation lang="en">Prefill is compute-heavy; decode is memory-bandwidth-bound. Separate pools are sized and tuned for each, with the KV cache sent across.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_182" level="5">
+    <prompt lang="en">When does speculative decoding usually help most?</prompt>
+    <answer correct="false">With very large batches on busy GPUs</answer>
+    <answer correct="false">When the draft model is as big as the target</answer>
+    <answer correct="false">When replies are a single token long</answer>
+    <answer correct="true">At small batches, when decode is memory-bound</answer>
+    <explanation lang="en">Idle compute at small batches can verify drafted tokens almost for free. At large batches the GPU is already busy, so gains shrink.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_183" level="5">
+    <prompt lang="en">What does NVIDIA's 2:4 structured sparsity (since Ampere GPUs) require of the weights?</prompt>
+    <answer correct="true">At least 2 of every 4 weights are zero</answer>
+    <answer correct="false">Half of all layers are removed</answer>
+    <answer correct="false">Two GPUs for every four users</answer>
+    <answer correct="false">Weights in 4 bits and activations in 2 bits</answer>
+    <explanation lang="en">Sparse Tensor Cores skip zeros when each group of 4 weights has at most 2 nonzero, giving real speedups that random sparsity can't.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_184" level="5">
+    <prompt lang="en">Why is nvidia-smi's 'GPU utilization' a weak measure of inference efficiency?</prompt>
+    <answer correct="false">It is sampled only once a day by default</answer>
+    <answer correct="false">It counts memory, not compute</answer>
+    <answer correct="true">Shows a kernel ran, not how much compute</answer>
+    <answer correct="false">It ignores the KV cache size</answer>
+    <explanation lang="en">The metric is the share of time any kernel was running. A GPU can show 100% while using a small part of its compute; MFU tells more.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_185" level="5">
+    <prompt lang="en">A GPU costs $4/hour and serves 2,000 tokens/s at full load. Cost per million tokens at full load?</prompt>
+    <answer correct="false">About $2.00</answer>
+    <answer correct="true">About $0.56</answer>
+    <answer correct="false">About $0.07</answer>
+    <answer correct="false">About $5.60</answer>
+    <explanation lang="en">2,000 × 3,600 = 7.2M tokens per hour; $4 ÷ 7.2 ≈ $0.56 per million. At 50% utilization it doubles to about $1.11.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_186" level="5">
+    <prompt lang="en">A: $0.01/try, 25% success. B: $0.03/try, 90%. Failures retry. Which is cheaper per success?</prompt>
+    <answer correct="false">A, at about $0.01 per success</answer>
+    <answer correct="false">A, at about $0.025 per success</answer>
+    <answer correct="false">They cost the same per success</answer>
+    <answer correct="true">B, at about $0.033 per success</answer>
+    <explanation lang="en">Cost per success = price ÷ success rate: A = 0.01 ÷ 0.25 = $0.04, B = 0.03 ÷ 0.9 ≈ $0.033. The pricier model wins per task.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_187" level="5">
+    <prompt lang="en">Agent step 1 sends 5,000 input tokens, each later step 2,000 more. Total over 10 steps, no cache?</prompt>
+    <answer correct="false">23,000 tokens</answer>
+    <answer correct="false">70,000 tokens</answer>
+    <answer correct="true">140,000 tokens</answer>
+    <answer correct="false">250,000 tokens</answer>
+    <explanation lang="en">Steps send 5k, 7k and so on up to 23k: 10 steps averaging 14k, so 140k in total, about six times the final context.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_188" level="5">
+    <prompt lang="en">Anthropic's ITPM skips cache reads. At 2M ITPM with 80% of input cached, max input per minute?</prompt>
+    <answer correct="true">About 10M tokens</answer>
+    <answer correct="false">About 2M tokens</answer>
+    <answer correct="false">About 2.5M tokens</answer>
+    <answer correct="false">About 1.6M tokens</answer>
+    <explanation lang="en">Only 20% of input counts, so 2M ÷ 0.2 = 10M tokens per minute. Caching raises effective throughput as well as cutting cost.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_189" level="5">
+    <prompt lang="en">With many replicas and prefix caching, why route requests that share a prefix to the same replica?</prompt>
+    <answer correct="false">To spread the load as randomly as possible</answer>
+    <answer correct="false">To keep every replica's KV cache empty</answer>
+    <answer correct="false">Replicas can't serve different users</answer>
+    <answer correct="true">That replica already holds the prefix KV</answer>
+    <explanation lang="en">Prefix caches are local to each replica. Cache-aware routing, as in llm-d or NVIDIA Dynamo, sends matching prefixes where KV already sits.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_190" level="5">
+    <prompt lang="en">A compute commitment is 40% off on-demand. Below what utilization does it cost more?</prompt>
+    <answer correct="false">40%</answer>
+    <answer correct="true">60%</answer>
+    <answer correct="false">80%</answer>
+    <answer correct="false">100%</answer>
+    <explanation lang="en">Paying 60% of list for capacity used only U of the time breaks even at U = 60%. Below that, on-demand would have been cheaper.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_191" level="5">
+    <prompt lang="en">Anthropic (Nov 2025) cut an agent workflow from about 150,000 to 2,000 tokens. The main idea?</prompt>
+    <answer correct="false">A much bigger context window for the agent</answer>
+    <answer correct="false">Calling every tool twice</answer>
+    <answer correct="true">Tools called from code, loaded on demand</answer>
+    <answer correct="false">Switching to a smaller model</answer>
+    <explanation lang="en">Instead of loading every tool definition and passing big results through the model, the agent writes code that loads tools as needed.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_192" level="5">
+    <prompt lang="en">Why does time per output token rise as a conversation's context grows?</prompt>
+    <answer correct="true">Each step reads a larger KV cache</answer>
+    <answer correct="false">The tokenizer slows on long text</answer>
+    <answer correct="false">Output tokens get physically longer</answer>
+    <answer correct="false">Providers throttle long chats on purpose</answer>
+    <explanation lang="en">Every new token attends to all previous tokens, so each decode step reads more KV cache from memory as the context grows.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_193" level="5">
+    <prompt lang="en">Why does the attention cost of prefill grow faster than linearly with prompt length?</prompt>
+    <answer correct="false">Long prompts are tokenized twice</answer>
+    <answer correct="false">Model weights are reloaded for every token</answer>
+    <answer correct="false">Providers add a fee for long prompts</answer>
+    <answer correct="true">Each token attends to every earlier token</answer>
+    <explanation lang="en">Full attention compares each token with all earlier ones, about n²/2 pairs for n tokens, so doubling a long prompt roughly quadruples it.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_194" level="5">
+    <prompt lang="en">How does FlashAttention speed up attention?</prompt>
+    <answer correct="false">It approximates attention, losing accuracy</answer>
+    <answer correct="false">It skips half of the tokens</answer>
+    <answer correct="true">Tiling that cuts memory reads, still exact</answer>
+    <answer correct="false">It moves attention onto the CPU</answer>
+    <explanation lang="en">FlashAttention computes exact attention in tiles kept in fast on-chip memory, never writing the full attention matrix to GPU memory.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_195" level="5">
+    <prompt lang="en">How can spot GPUs be used safely for live, latency-sensitive inference?</prompt>
+    <answer correct="false">Run all traffic on spot with no fallback</answer>
+    <answer correct="true">Mix with on-demand and drain on notice</answer>
+    <answer correct="false">Use spot only at peak hours</answer>
+    <answer correct="false">Turn off health checks on spot nodes</answer>
+    <explanation lang="en">Keep a baseline on on-demand or reserved capacity, add spot for extra replicas, and stop routing to a node as soon as its notice arrives.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_196" level="5">
+    <prompt lang="en">A service must keep time per output token under 50 ms. How should batch size be set?</prompt>
+    <answer correct="true">The largest batch that still meets 50 ms</answer>
+    <answer correct="false">Batch size 1 for every request</answer>
+    <answer correct="false">As large as GPU memory can possibly hold</answer>
+    <answer correct="false">Random per request to spread load</answer>
+    <explanation lang="en">Bigger batches raise throughput but slow each step. Measure TPOT versus batch size and run at the largest batch inside the SLO.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_197" level="5">
+    <prompt lang="en">How do Medusa and EAGLE differ from classic speculative decoding?</prompt>
+    <answer correct="false">They need a draft model ten times larger</answer>
+    <answer correct="false">They run the draft on a separate server</answer>
+    <answer correct="false">They only work on CPUs</answer>
+    <answer correct="true">Drafts come from added heads, not a model</answer>
+    <explanation lang="en">Medusa adds extra decoding heads and EAGLE a light draft head on the target's own features, so no separate draft model must be served.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_198" level="5">
+    <prompt lang="en">Prompt lookup (n-gram) decoding drafts tokens by copying from the prompt. Which task gains most?</prompt>
+    <answer correct="false">Writing a long poem from a one-line prompt</answer>
+    <answer correct="false">Answering short yes-or-no questions</answer>
+    <answer correct="true">Editing a long file, keeping most of it</answer>
+    <answer correct="false">Translating text into a new language</answer>
+    <explanation lang="en">When output repeats long spans of the input, as in code edits or rewrites, drafts copied from the prompt are often accepted, at little cost.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_199" level="5">
+    <prompt lang="en">Traffic jumps 10x in a minute and gets 429s while under RPM and token limits. Likely cause?</prompt>
+    <answer correct="true">Limits on how fast usage may grow</answer>
+    <answer correct="false">The API key expired at that moment</answer>
+    <answer correct="false">The model was renamed by the provider</answer>
+    <answer correct="false">Cache reads count double in bursts</answer>
+    <explanation lang="en">Some providers, Anthropic among them, cap how fast usage can ramp up. Start bulk jobs slowly and raise traffic step by step.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_200" level="5">
+    <prompt lang="en">A self-hosted GPU cluster runs at 50% utilization. What is the marginal cost of one more request?</prompt>
+    <answer correct="false">The same as the average cost per request</answer>
+    <answer correct="true">Near zero, until capacity runs out</answer>
+    <answer correct="false">Twice the average cost per request</answer>
+    <answer correct="false">The full monthly cost of one GPU</answer>
+    <explanation lang="en">Owned or reserved GPUs are a fixed cost. Spare capacity makes extra requests almost free, while API pricing is marginal per token.</explanation>
+  </question>
+</question-bank>

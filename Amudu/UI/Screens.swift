@@ -170,10 +170,43 @@ struct SetupScreen: View {
             if let line = model.spudPaintLine(model.spudBall) {
                 AmuduParagraph(line, size: 16, color: 0xffffdf70)
             }
-            GroupToggle(title: RuleText["environment"], expanded: model.environmentOpen, first: true) { model.environmentOpen.toggle() }
+            // Android 3ef1ec6: how you throw is on the page itself, not inside Advanced rules (owner, 2026-12-18: players
+            // who skip the practice never found the throw modes); a green pointer shows it in the first games.
+            let hints = model.setupHintsShown
+            if hints {
+                SetupHint(text: model.tr("Choose how you throw", "כאן בוחרים איך לזרוק"), color: SetupHint.GREEN)
+                    .padding(.top, 20)
+            }
+            ChoiceMenu(title: model.tr("Throw mode", "מצב זריקה"), items: ThrowMode.allCases.map { model.tr($0.en, $0.he) },
+                       selected: ThrowMode.allCases.firstIndex(of: model.throwMode) ?? 0) { i in
+                model.throwMode = ThrowMode.allCases[i]
+                model.persist()
+            }
+            // Pointers in a player's first games (owner, 2026-12-18): where the more interesting options are.
+            if hints {
+                Text(model.tr("Explore more interesting options!", "בדקו עוד אפשרויות מעניינות!"))
+                    .font(.system(size: 18, weight: .bold))
+                    .foregroundColor(Color(argb: 0xffffe49a))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 7)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.top, 26)
+                SetupHint(text: model.tr("Day, night and wind", "יום, לילה ורוח"), color: SetupHint.BLUE)
+                    .padding(.top, 8)
+            }
+            GroupToggle(title: RuleText["environment"], expanded: model.environmentOpen, first: true, top: hints ? 4 : nil) {
+                model.environmentOpen.toggle()
+            }
             if model.environmentOpen {
                 environment
                     .padding(.bottom, 12)
+            }
+            if hints {
+                SetupHint(text: model.rules == .nicknames ? model.tr("Nicknames: show them or guess them", "כינויים: להציג או לנחש")
+                                                          : model.tr("Timer, steps and more", "זמן, צעדים ועוד"),
+                          color: SetupHint.BLUE)
+                    .padding(.top, 14)
             }
             GroupToggle(title: RuleText["advanced"], expanded: model.advancedOpen, first: false) { model.advancedOpen.toggle() }
             if model.advancedOpen {
@@ -192,7 +225,8 @@ struct SetupScreen: View {
                 }
                 .padding(.top, 24)
             } else {
-                AmuduButton(model.tr("Start", "התחלה")) { model.startFromSetup() }
+                // Android 3ef1ec6: starts a game with house players only; friends join through a private room.
+                AmuduButton(model.tr("Start with house players only", "התחילו רק עם שחקני בית")) { model.startFromSetup() }
                     .padding(.top, 24)
                 AmuduButton(model.tr("Open private room", "פתיחת חדר פרטי"), color: 0xffb7dcff) { model.openPrivateRoom() }
             }
@@ -240,11 +274,6 @@ struct SetupScreen: View {
                 model.persist()
             }
             AmuduParagraph(model.tr(SpudIOSText.stepsExplained, SpudIOSText.he(SpudIOSText.stepsExplained)), size: 14, color: 0xffd0e4ee)
-            ChoiceMenu(title: model.tr("Throw mode", "מצב זריקה"), items: ThrowMode.allCases.map { model.tr($0.en, $0.he) },
-                       selected: ThrowMode.allCases.firstIndex(of: model.throwMode) ?? 0) { i in
-                model.throwMode = ThrowMode.allCases[i]
-                model.persist()
-            }
             ChoiceMenu(title: model.tr("Ground contact before a hit", "נגיעה בקרקע לפני פגיעה"),
                        items: [EnvironmentCopy.get("Not allowed"), EnvironmentCopy.get("Allowed")], selected: model.allowGroundHit ? 1 : 0) { i in
                 model.allowGroundHit = i == 1
@@ -736,8 +765,8 @@ struct ConnectingScreen: View {
     }
 }
 
-/// Android `lobby()` (2026-11): each player with a portrait and either quality stars (house players) or shared points
-/// and readiness (humans); Ready for guests, Start for the host, and how many places are free.
+/// Android `lobby()` (5925fa6): each player with a portrait and either quality stars (house players) or shared points
+/// (humans); Start for the host, a line for guests (everyone taps Ready in the game itself), and how many places are free.
 struct LobbyScreen: View {
     @ObservedObject var model: AppModel
 
@@ -752,15 +781,13 @@ struct LobbyScreen: View {
                 ForEach(state.players) { player in
                     row(player)
                 }
-                if !state.host && !state.ready {
-                    AmuduButton(model.tr("Ready", "מוכנים"), enabled: !model.lobbyReadyPressed) { model.lobbyReady() }
-                }
-                if !state.host && state.ready {
-                    AmuduLabel(model.tr("Ready ✓", "מוכנים ✓"), size: 18, color: 0xffa8f7df)
-                }
                 if state.host {
                     AmuduButton(model.tr("Start", "התחלה"), enabled: state.canStart) { model.lobbyStart() }
                         .padding(.top, 12)
+                } else {
+                    AmuduParagraph(model.tr("The host will start when everyone has joined.", "המארח יתחיל את המשחק כשכולם יצטרפו."),
+                                   size: 17, color: 0xffa8f7df)
+                        .padding(.top, 16)
                 }
                 AmuduParagraph(state.capacityNote, size: 16)
             }
@@ -780,9 +807,6 @@ struct LobbyScreen: View {
                         .frame(width: 175, height: 30)
                 } else {
                     AmuduParagraph(p.progress, size: 16, color: 0xffc9eaff)
-                    if !p.readiness.isEmpty {
-                        AmuduParagraph(p.readiness, size: 15)
-                    }
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

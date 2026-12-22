@@ -80,6 +80,12 @@ final class ArenaView: UIView {
     /// Android `networkWaiting`: the room's connection is lost (or a guest's snapshots stopped); input is blocked, but a
     /// guest keeps playing back the known ball path.
     var networkWaiting = false
+    /// Android `readyWaiting` (5925fa6): the Ready screen is up, so the waiting time is not play time. Android uses it to
+    /// leave the wait out of the ads' active time; iOS has no ads (its own payment model), so nothing reads it yet.
+    var readyWaiting = false
+    /// Android `STATUS_AFTER` (3ef1ec6): seconds into a scoring pause before Players & Points opens (owner, 2026-12-18:
+    /// it closed too soon to read).
+    static let STATUS_AFTER = 1.0
     /// Android `speechAvailable`: the "…" phrase button shows only while the speech engine works.
     var speechAvailable = false
 
@@ -285,7 +291,7 @@ final class ArenaView: UIView {
             shownReturn = engine.returnSerial
             onReturnVote?()
         }
-        if engine.phase == .resolve && engine.statusSerial > 0 && engine.time - engine.phaseAt >= 2.0 && shownStatus != engine.statusSerial {
+        if engine.phase == .resolve && engine.statusSerial > 0 && engine.time - engine.phaseAt >= ArenaView.STATUS_AFTER && shownStatus != engine.statusSerial {
             shownStatus = engine.statusSerial
             onStatus?()
         }
@@ -363,9 +369,14 @@ final class ArenaView: UIView {
         return AirborneFraming.fit(base, points, w, h, Double(fieldLeft()) + 16, w - 24, Double(fieldTop()) + 20, Double(fieldBottom()) - 12)
     }
 
+    /// Android `incomingFocus`: in landscape the called player's own zoom starts earlier (`SpudReceptionZoom.EARLY_LEAD`).
+    private func incomingFocus() -> SpudReceptionZoom.Focus? {
+        return receptionZoom.incoming(engine, ownId, receptionZoomEnabled, followHumanZoomEnabled, early: bounds.width > bounds.height)
+    }
+
     /// Android `receptionCamera`: eases toward a close view of a human receiver and the incoming ball.
     private func receptionCamera(_ base: ArenaCamera, _ dt: Double) -> ArenaCamera {
-        guard let focus = receptionZoom.step(receptionZoom.incoming(engine, ownId, receptionZoomEnabled, followHumanZoomEnabled), dt) else {
+        guard let focus = receptionZoom.step(incomingFocus(), dt) else {
             return base
         }
         let w = Double(bounds.width)
@@ -383,8 +394,9 @@ final class ArenaView: UIView {
                               centerY: (top + (bottom - top) * 0.58) / h, tilt: 0.68)
         // Fit the receiver's whole body and the actual airborne ball, including tall catches.
         for _ in 0..<110 {
-            let points = [close.project(receiver.x, receiver.y, 0.0, w, h), close.project(receiver.x, receiver.y, 4.0, w, h),
+            var points = [close.project(receiver.x, receiver.y, 0.0, w, h), close.project(receiver.x, receiver.y, 4.0, w, h),
                           close.project(nearBall.x, nearBall.y, ball.height * 2, w, h)]
+            if let landing = focus.landing { points.append(close.project(landing.x, landing.y, 0.0, w, h)) }
             if points.contains(where: { $0.x < left || $0.x > right || $0.y < top || $0.y > bottom }) {
                 close = close.copy(distance: close.distance + 0.35)
             }
@@ -772,7 +784,7 @@ final class ArenaView: UIView {
         // During reception zoom, show a translucent locator at the actual ball position
         // if a nearer avatar hides it. This is presentation only: no catch radius or physics change.
         receptionBallLocatorVisible = false
-        if loose && receptionZoom.amount > 0.1 && receptionZoom.incoming(engine, ownId, receptionZoomEnabled, followHumanZoomEnabled) != nil {
+        if loose && receptionZoom.amount > 0.1 && incomingFocus() != nil {
             let ball = engine.ball
             let point = ballPoint(ball.position, ball.height)
             let size = ballSize(ball.position, ball.height)
@@ -982,14 +994,15 @@ final class ArenaView: UIView {
         // The result of a throw is shown once: when the instruction box already says it (the throw is being resolved,
         // or this player is out), the boxes under it keep their own text (Android AmuduView, 2026-11-29: the store
         // picture showed "You caught the ball! The thrower gets a penalty." twice).
-        let resultAbove = instructionText == feedbackText()
+        let feedback = feedbackText()
+        let resultAbove = !feedback.isEmpty && instructionText.contains(feedback)
         let seconds = engine.countdownSeconds()
         if seconds >= 0 && seconds <= 5 {
             instructionText += "\n" + (engine.actor(engine.actionActor).map { RuleText.name($0, ownId) } ?? "") + " · " + String(seconds)
         }
         if engine.phase == .aim && engine.thrower == ownId && cfg.stepsAfterCall > 0 {
             let steps = engine.stepRemaining / (min(cfg.width, cfg.depth) * cfg.stepLengthFraction)
-            instructionText += "\n" + RuleText.format(RuleText["stepsLeft"], steps)
+            instructionText += "\n" + stepsLeftText(steps)
         }
         // Bug report 2026-11-22: landscape boxes are as tall as their text plus a little (5.2: "You are watching" had
         // 13 points above and below its one line); the portrait box may grow to the top of the field for a long text.
@@ -1082,14 +1095,15 @@ final class ArenaView: UIView {
         catchRect = .zero
         duckRect = .zero
         let actionPhases: [Phase] = [.retrieve, .shout, .aim, .flight]
-        if engine.practice == nil, let mine, mine.active, engine.ball.holder != ownId,
-           actionPhases.contains(engine.phase) || (engine.phase == .air && engine.called == ownId) {
+        // Only buttons that can help now (owner, 2026-12-18): the called player gets one Catch or Pick up button; the
+        // thrower has nothing to catch once the ball is away; nobody else can pick up the called player's ball.
+        let callerAction = (engine.phase == .air || engine.phase == .retrieve) && engine.called == ownId
+        let defending = engine.phase == .shout || engine.phase == .aim || (engine.phase == .flight && engine.thrower != ownId)
+        if engine.practice == nil, let mine, mine.active, engine.ball.holder != ownId, callerAction || defending {
             let bar = wide ? CGRect(x: sideWidth + 12, y: height - 60, width: width - 12 - (sideWidth + 12), height: 48)
                 : CGRect(x: 12, y: height * 0.795, width: width - 24, height: height * 0.855 - height * 0.795)
             let actionEnabled = (engine.phase == .air || actionPhases.contains(engine.phase)) && engine.ball.holder != ownId
-            let groundPickup = engine.phase == .retrieve && engine.ball.height < 0.35 && abs(engine.ball.vz) < 0.7
-            let eligible = engine.called == ownId
-            let callCatch = engine.phase == .air
+            let callCatch = callerAction
             let count = callCatch ? 1 : 3
             let cell = (bar.width - 6 * CGFloat(count - 1)) / CGFloat(count)
             var cells: [CGRect] = []
@@ -1102,7 +1116,7 @@ final class ArenaView: UIView {
                 duckRect = cells[2]
             }
             for r in cells { panel(ctx, r, actionEnabled ? 0xffffdf70 : 0xff93a0a8) }
-            paragraph(groundPickup && eligible ? tr("Pick up", "איסוף") : tr("Catch", "תפיסה"), catchRect, 16, 0xff173047)
+            paragraph(engine.phase == .retrieve ? tr("Pick up", "איסוף") : tr("Catch", "תפיסה"), catchRect, 16, 0xff173047)
             if !callCatch {
                 paragraph(tr("Jump ↑", "קפיצה ↑"), jumpRect, 16, 0xff173047)
                 paragraph(tr("Duck", "כיפוף"), duckRect, 16, 0xff173047)
@@ -1227,7 +1241,7 @@ final class ArenaView: UIView {
         case .circle:
             if engine.thrower == ownId {
                 if Kotlin.isBlank(engine.selected) {
-                    return tr("Choose a player.\nThen swipe your ball upward!", "בחרו שחקן.\nואז החליקו את הכדור שלכם כלפי מעלה!")
+                    return tr("Tap a player to choose them.\nThen swipe your ball upward!", "בחרו שחקן על ידי לחיצה עליו.\nואז החליקו את הכדור שלכם כלפי מעלה!")
                 }
                 return tr("Swipe up from your ball.\nFaster swipe → higher throw!", "החליקו מעלה מהכדור שלכם.\nהחלקה מהירה → זריקה גבוהה!")
             }
@@ -1235,12 +1249,13 @@ final class ArenaView: UIView {
             return tr("\(name) is choosing who to call.", "הגיע התור של \(name) לבחור למי לקרוא.")
         case .air:
             if engine.called == ownId {
-                return tr("Your ball! Run to the landing ring.\nTap or hold briefly as it comes down.", "הכדור שלכם! רוצו לטבעת הנחיתה.\nגעו או לחצו קצרות כשהכדור יורד.")
+                return tr("Your ball! Run to the landing ring.\nTo catch it, tap your player or Catch just before it arrives.",
+                          "הכדור שלכם! רוצו לטבעת הנחיתה.\nלתפיסה, לחצו על השחקן שלכם או על \"תפיסה\" רגע לפני שהכדור מגיע.")
             }
             let name = visibleName(target)
             return tr("Run! \(name) is trying to catch.", "רוצו! עכשיו התור של \(name) לתפוס.")
         case .retrieve:
-            if engine.called == ownId { return tr("Pick up the ball: get close and tap.", "אספו את הכדור: התקרבו וגעו.") }
+            if engine.called == ownId { return (missReason().map { $0 + "\n" } ?? "") + pickupPrompt() }
             return tr("Keep running until SPUD!", "המשיכו לרוץ עד עמודו!")
         case .shout:
             if engine.called == ownId {
@@ -1252,6 +1267,7 @@ final class ArenaView: UIView {
             if engine.thrower == ownId { return attackInstruction() }
             return tr("SPUD! Stay still.\nTap to catch · Double-tap to duck", "עמודו! עמדו במקום.\nנגיעה לתפיסה · נגיעה כפולה להתכופפות")
         case .flight:
+            if engine.thrower == ownId { return tr("Watch your throw!", "עקבו אחרי הזריקה שלכם!") }
             return tr("Catch, jump or duck!", "תפסו, קפצו או התכופפו!")
         case .resolve:
             return feedbackText()
@@ -1519,6 +1535,35 @@ final class ArenaView: UIView {
     /// Android `outcomeExplanation()`: the explanation the result/score pages repeat.
     func outcomeExplanation() -> String { return feedbackText() }
 
+    /// Android `pickupPrompt()` (3ef1ec6): names the button.
+    private func pickupPrompt() -> String {
+        return tr("Pick up the ball: get close to it and tap Pick up.", "אספו את הכדור: התקרבו אליו ולחצו על \"איסוף\".")
+    }
+
+    /// Android `missReason()` (3ef1ec6): why this player's name-call catch just failed (`AmuduEngine.missReason`), while
+    /// the message lasts.
+    private func missReason() -> String? {
+        if engine.infoActor != ownId || engine.time >= engine.infoUntil { return nil }
+        switch engine.infoCode {
+        case "pickup_early": return tr("Missed: you tapped too early.", "לא תפסתם: לחצתם מוקדם מדי.")
+        case "pickup_late": return tr("Missed: you tapped too late.", "לא תפסתם: לחצתם מאוחר מדי.")
+        case "pickup_far": return tr("Missed: the ball was too far from you.", "לא תפסתם: הכדור היה רחוק מדי מכם.")
+        case "pickup_slipped": return tr("Missed: the ball slipped out of your hands.", "לא תפסתם: הכדור חמק לכם מהידיים.")
+        default: return nil
+        }
+    }
+
+    /// Android `stepsLeftText` (3ef1ec6): "You can take 4 more steps": whole numbers without ".0" (owner, 2026-12-18),
+    /// one step in the singular.
+    func stepsLeftText(_ steps: Double) -> String {
+        let shown = StepCount.shown(steps)
+        switch shown {
+        case "0": return tr("You can't take any more steps", "לא ניתן ללכת יותר")
+        case "1": return tr("You can take 1 more step", "ניתן ללכת עוד צעד אחד")
+        default: return tr("You can take {0} more steps", "ניתן ללכת עוד {0} צעדים").replacingOccurrences(of: "{0}", with: shown)
+        }
+    }
+
     /// Android `feedbackText()`: names the actor ("You" only for the local player, nicknames as they are now).
     func feedbackText() -> String {
         let actor = engine.actor(engine.infoActor)
@@ -1536,11 +1581,17 @@ final class ArenaView: UIView {
         case "tagged":
             return you ? tr("The ball hit you. One penalty.", "הכדור פגע בכם. נקודת חובה אחת.")
                 : tr("The ball hit \(name). One penalty.", "הכדור פגע ב\(name). נקודת חובה אחת.")
-        case "air_hit":
-            return you ? tr("The ball touched you. Get close and tap to pick it up.", "הכדור נגע בכם. התקרבו וגעו כדי לאסוף אותו.")
-                : tr("The ball touched \(name). They need to pick it up.", "הכדור נגע ב\(name). עכשיו על \(name) לאסוף אותו.")
-        case "pickup":
-            return you ? tr("Get close and tap to pick up the ball.", "התקרבו וגעו כדי לאסוף את הכדור.")
+        // Who must pick the ball up, not whether it touched them (owner, 2026-12-18).
+        case "air_hit", "pickup":
+            return you ? pickupPrompt() : tr("\(name) needs to pick up the ball.", "על \(name) לאסוף את הכדור.")
+        case "pickup_early", "pickup_late":
+            return you ? tr("Next time, tap just before the ball reaches you.", "בפעם הבאה לחצו רגע לפני שהכדור מגיע אליכם.")
+                : tr("\(name) needs to pick up the ball.", "על \(name) לאסוף את הכדור.")
+        case "pickup_far":
+            return you ? tr("Next time, stand inside the landing ring.", "בפעם הבאה עמדו בתוך טבעת הנחיתה.")
+                : tr("\(name) needs to pick up the ball.", "על \(name) לאסוף את הכדור.")
+        case "pickup_slipped":
+            return you ? tr("Standing still and facing the ball makes catching easier.", "קל יותר לתפוס כשעומדים במקום ומסתכלים אל הכדור.")
                 : tr("\(name) needs to pick up the ball.", "על \(name) לאסוף את הכדור.")
         case "miss":
             return you ? tr("Your throw missed. One penalty.", "הזריקה שלכם החטיאה. נקודת חובה אחת.")

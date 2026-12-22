@@ -116,7 +116,7 @@ jobs:
               if (( test_status != 0 )); then
                 echo "::error::Compile failed for $TESTS"
                 status=$test_status
-              elif [ "$SCHEME" = "MinikMath" ] || [ "$SCHEME" = "MinikAmudu" ] || [ "$SCHEME" = "MinikSquash" ] || [ "$SCHEME" = "MinikTripleShot" ]; then
+              elif [ "$SCHEME" = "MinikMath" ] || [ "$SCHEME" = "MinikAmudu" ] || [ "$SCHEME" = "MinikSquash" ] || [ "$SCHEME" = "MinikTripleShot" ] || [ "$SCHEME" = "MinikMultiPingPong" ]; then
                 if [ -n "$SIMULATOR_UDID" ]; then
                   echo "Running $TESTS"
                   xcodebuild test-without-building -project Minik.xcodeproj -scheme "$SCHEME" -configuration Debug \

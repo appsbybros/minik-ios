@@ -111,6 +111,11 @@ targets:
       - path: Resources/HebrewSpeech
         type: folder
         buildPhase: resources
+      # Minik's Cinema: one folder per film (film.json, video, poster, story pictures) and the shared
+      # feeling pictures, as Android's assets/cinema (Sources/Cinema/CinemaFilm.swift, CinemaLibrary).
+      - path: Resources/Cinema
+        type: folder
+        buildPhase: resources
       - path: Resources/LanguageImages.xcassets
         buildPhase: resources
       - path: Resources/LanguageMedia
@@ -213,6 +218,10 @@ targets:
     templates: [MinikApplication]
     sources:
       - path: Resources/GameAudio
+        buildPhase: resources
+      # Minik's Cinema (Sources/Cinema): the films in English.
+      - path: Resources/Cinema
+        type: folder
         buildPhase: resources
       - path: Resources/LanguageImages.xcassets
         buildPhase: resources
@@ -927,8 +936,9 @@ targets:
     info:
       path: GeneratedInfoPlists/MinikTripleShot-Info.plist
       properties:
-        # Android android:label="Triple Shot", the same in every language (R.string.app_name is unused).
-        CFBundleDisplayName: Triple Shot
+        # Android android:label="@string/app_name" (Android 69f01a4): the name of the default resources (res/values,
+        # Hebrew) here, and each language's name in TripleShot/he.lproj and TripleShot/en.lproj InfoPlist.strings.
+        CFBundleDisplayName: קולעים ולומדים
         # Android's default resources (res/values) are Hebrew; res/values-en is English.
         CFBundleDevelopmentRegion: he
         # This app's family catalogue key: the "More Minik apps & games" card never promotes the app itself.

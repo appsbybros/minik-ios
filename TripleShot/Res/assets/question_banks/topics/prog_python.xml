@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_python_001" level="1">
+    <prompt lang="he">מה עושה print("Hello")?</prompt>
+    <answer correct="false">שומרת את Hello בקובץ</answer>
+    <answer correct="false">יוצרת משתנה בשם Hello</answer>
+    <answer correct="true">מציגה את Hello בפלט</answer>
+    <answer correct="false">מחזירה את Hello בלי להציג אותו</answer>
+    <explanation lang="he">print כותבת את הארגומנטים שלה כטקסט לפלט הסטנדרטי ומסיימת בירידת שורה.</explanation>
+  </question>
+  <question id="prog_python_002" level="1">
+    <prompt lang="he">באיזה תו מתחילה הערה ב-Python?</prompt>
+    <answer correct="true">#</answer>
+    <answer correct="false">//</answer>
+    <answer correct="false">--</answer>
+    <answer correct="false">/*</answer>
+    <explanation lang="he">כל מה שמופיע מ-# ועד סוף השורה הוא הערה, ו-Python מתעלמת ממנו.</explanation>
+  </question>
+  <question id="prog_python_003" level="1">
+    <prompt lang="he">איך Python מסמנת אילו שורות שייכות לבלוק, למשל לגוף של if?</prompt>
+    <answer correct="false">סוגריים מסולסלים { }</answer>
+    <answer correct="false">מילת המפתח end</answer>
+    <answer correct="false">נקודה-פסיק בסוף כל שורה</answer>
+    <answer correct="true">הזחה</answer>
+    <explanation lang="he">ב-Python ההזחה היא חלק מהתחביר: שורות הבלוק מוזחות באותה מידה מתחת לשורה שפותחת אותו.</explanation>
+  </question>
+  <question id="prog_python_004" level="1">
+    <prompt lang="he">מה מחזירה type(3.0)?</prompt>
+    <answer correct="false">&lt;class 'int'&gt;</answer>
+    <answer correct="true">&lt;class 'float'&gt;</answer>
+    <answer correct="false">&lt;class 'double'&gt;</answer>
+    <answer correct="false">&lt;class 'decimal'&gt;</answer>
+    <explanation lang="he">מספר שנכתב עם נקודה עשרונית הוא float, גם כשהחלק העשרוני שלו הוא אפס.</explanation>
+  </question>
+  <question id="prog_python_005" level="1">
+    <prompt lang="he">מה הערך של 7 // 2?</prompt>
+    <answer correct="false">3.5</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">1</answer>
+    <explanation lang="he">// הוא חילוק שלם: הוא מחלק ומעגל כלפי מטה למספר שלם, ולכן 7 // 2 הוא 3.</explanation>
+  </question>
+  <question id="prog_python_006" level="1">
+    <prompt lang="he">מה הערך של 7 % 3?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">0.7</answer>
+    <answer correct="false">21</answer>
+    <answer correct="true">1</answer>
+    <explanation lang="he">% מחזיר את השארית של החילוק: 7 = 2 * 3 + 1, ולכן השארית היא 1.</explanation>
+  </question>
+  <question id="prog_python_007" level="1">
+    <prompt lang="he">מה הערך של 2 ** 3?</prompt>
+    <answer correct="true">8</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">9</answer>
+    <answer correct="false">23</answer>
+    <explanation lang="he">** הוא אופרטור החזקה: 2 ** 3 פירושו 2 * 2 * 2, כלומר 8.</explanation>
+  </question>
+  <question id="prog_python_008" level="1">
+    <prompt lang="he">מה הערך של 10 / 2?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">2</answer>
+    <answer correct="true">5.0</answer>
+    <answer correct="false">"5"</answer>
+    <explanation lang="he">ב-Python 3 האופרטור / תמיד מחזיר float, גם כשהחילוק מדויק. לתוצאה שלמה משתמשים ב-//.</explanation>
+  </question>
+  <question id="prog_python_009" level="1">
+    <prompt lang="he">באיזה ערך Python משתמשת כדי לציין "אין ערך"?</prompt>
+    <answer correct="true">None</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">nil</answer>
+    <explanation lang="he">None הוא האובייקט של Python שמציין "אין ערך". המילים null, undefined ו-nil שייכות לשפות אחרות.</explanation>
+  </question>
+  <question id="prog_python_010" level="1">
+    <prompt lang="he">איזה מאלה הוא ערך בוליאני תקין ב-Python?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="true">True</answer>
+    <answer correct="false">TRUE</answer>
+    <answer correct="false">yes</answer>
+    <explanation lang="he">הערכים הבוליאניים הם True ו-False, באות ראשונה גדולה. Python רגישה לגודל אותיות, ולכן true הוא שם לא מוגדר.</explanation>
+  </question>
+  <question id="prog_python_011" level="1">
+    <prompt lang="he">מה מחזירה len("hello")?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">"hello"</answer>
+    <answer correct="true">5</answer>
+    <explanation lang="he">len סופרת את התווים במחרוזת: h, e, l, l ו-o.</explanation>
+  </question>
+  <question id="prog_python_012" level="1">
+    <prompt lang="he">מה האינדקס של הפריט הראשון ברשימה?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">תלוי ברשימה</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">None</answer>
+    <explanation lang="he">הספירה ברשימות מתחילה מאפס: הפריט הראשון באינדקס 0, השני באינדקס 1 וכן הלאה.</explanation>
+  </question>
+  <question id="prog_python_013" level="1">
+    <prompt lang="he">מה הערך של "ab" * 3?</prompt>
+    <answer correct="false">"ab3"</answer>
+    <answer correct="false">שגיאה</answer>
+    <answer correct="true">"ababab"</answer>
+    <answer correct="false">"aaabbb"</answer>
+    <explanation lang="he">כשמכפילים מחרוזת במספר שלם, היא חוזרת על עצמה מספר פעמים כזה.</explanation>
+  </question>
+  <question id="prog_python_014" level="1">
+    <prompt lang="he">איזו שורה יוצרת רשימה עם המספרים 1, 2 ו-3?</prompt>
+    <answer correct="true">nums = [1, 2, 3]</answer>
+    <answer correct="false">nums = (1, 2, 3)</answer>
+    <answer correct="false">nums = {1, 2, 3}</answer>
+    <answer correct="false">nums = &lt;1, 2, 3&gt;</answer>
+    <explanation lang="he">סוגריים מרובעים יוצרים רשימה (list). סוגריים עגולים יוצרים tuple, וסוגריים מסולסלים יוצרים set.</explanation>
+  </question>
+  <question id="prog_python_015" level="1">
+    <prompt lang="he">איזו מתודה מוסיפה פריט לסוף רשימה?</prompt>
+    <answer correct="false">push()</answer>
+    <answer correct="false">add()</answer>
+    <answer correct="false">insert_end()</answer>
+    <answer correct="true">append()</answer>
+    <explanation lang="he">list.append(x) מוסיפה את x לסוף הרשימה. push שייכת לשפות אחרות, ו-add היא מתודה של set.</explanation>
+  </question>
+  <question id="prog_python_016" level="1">
+    <prompt lang="he">איזה סוג ערך מחזירה input()?</prompt>
+    <answer correct="false">int</answer>
+    <answer correct="true">str</answer>
+    <answer correct="false">תלוי במה שהוקלד</answer>
+    <answer correct="false">bool</answer>
+    <explanation lang="he">input תמיד מחזירה את הטקסט שהוקלד כ-str. כדי לקבל מספר ממירים אותו, למשל int(input()).</explanation>
+  </question>
+  <question id="prog_python_017" level="1">
+    <prompt lang="he">איזו מילת מפתח מגדירה פונקציה?</prompt>
+    <answer correct="true">def</answer>
+    <answer correct="false">function</answer>
+    <answer correct="false">func</answer>
+    <answer correct="false">define</answer>
+    <explanation lang="he">פונקציה מתחילה ב-def, ואחריה השם, סוגריים ונקודתיים, למשל def greet():.</explanation>
+  </question>
+  <question id="prog_python_018" level="1">
+    <prompt lang="he">איזה תו מסיים את השורה if x &gt; 5 לפני הבלוק המוזח שלה?</prompt>
+    <answer correct="false">נקודה-פסיק ;</answer>
+    <answer correct="false">סוגר מסולסל {</answer>
+    <answer correct="true">נקודתיים :</answer>
+    <answer correct="false">נקודה .</answer>
+    <explanation lang="he">שורות שפותחות בלוק, כמו if, for, while, def ו-class, מסתיימות בנקודתיים, והבלוק שמתחתן מוזח.</explanation>
+  </question>
+  <question id="prog_python_019" level="1">
+    <prompt lang="he">אילו מספרים מייצר range(3)?</prompt>
+    <answer correct="false">1, 2, 3</answer>
+    <answer correct="false">0, 1, 2, 3</answer>
+    <answer correct="false">3</answer>
+    <answer correct="true">0, 1, 2</answer>
+    <explanation lang="he">range(n) מתחיל ב-0 ונעצר לפני n, ולכן range(3) נותן 0, 1 ו-2.</explanation>
+  </question>
+  <question id="prog_python_020" level="1">
+    <prompt lang="he">מה הערך של "Hello"[1]?</prompt>
+    <answer correct="false">"H"</answer>
+    <answer correct="true">"e"</answer>
+    <answer correct="false">"He"</answer>
+    <answer correct="false">"l"</answer>
+    <explanation lang="he">האינדקסים מתחילים ב-0, ולכן אינדקס 1 הוא התו השני, "e".</explanation>
+  </question>
+  <question id="prog_python_021" level="1">
+    <prompt lang="he">איזה אופרטור בודק אם שני ערכים שווים?</prompt>
+    <answer correct="true">==</answer>
+    <answer correct="false">=</answer>
+    <answer correct="false">===</answer>
+    <answer correct="false">:=</answer>
+    <explanation lang="he">== משווה בין שני ערכים. = יחיד מציב ערך במשתנה, ו-=== לא קיים ב-Python.</explanation>
+  </question>
+  <question id="prog_python_022" level="1">
+    <prompt lang="he">איזו שורה יוצרת מילון (dict)?</prompt>
+    <answer correct="false">d = ["a": 1]</answer>
+    <answer correct="false">d = ("a" = 1)</answer>
+    <answer correct="false">d = &lt;"a", 1&gt;</answer>
+    <answer correct="true">d = {"a": 1}</answer>
+    <explanation lang="he">dict נכתב בסוגריים מסולסלים כזוגות של מפתח: ערך, מופרדים בפסיקים.</explanation>
+  </question>
+  <question id="prog_python_023" level="1">
+    <prompt lang="he">איזה מאלה הוא שם משתנה תקין?</prompt>
+    <answer correct="false">2nd_place</answer>
+    <answer correct="false">my-score</answer>
+    <answer correct="true">my_score</answer>
+    <answer correct="false">class</answer>
+    <explanation lang="he">שם יכול לכלול אותיות, ספרות ו-_, אבל אסור לו להתחיל בספרה או להיות מילת מפתח כמו class.</explanation>
+  </question>
+  <question id="prog_python_024" level="1">
+    <prompt lang="he">מה עושה elif בתוך משפט if?</prompt>
+    <answer correct="false">מסיימת את בלוק ה-if</answer>
+    <answer correct="true">בודקת תנאי נוסף, כמו else if</answer>
+    <answer correct="false">חוזרת על ה-if</answer>
+    <answer correct="false">מטפלת בשגיאות</answer>
+    <explanation lang="he">elif בודקת את התנאי שלה רק אם כל התנאים שמעליה היו false.</explanation>
+  </question>
+  <question id="prog_python_025" level="1">
+    <prompt lang="he">איזו מילת מפתח היא AND לוגי ב-Python?</prompt>
+    <answer correct="true">and</answer>
+    <answer correct="false">&amp;&amp;</answer>
+    <answer correct="false">AND</answer>
+    <answer correct="false">with</answer>
+    <explanation lang="he">Python משתמשת במילים and, or ו-not. הסימנים &amp;&amp; ו-|| אינם תקינים ב-Python, ו-AND הוא שם לא מוגדר.</explanation>
+  </question>
+  <question id="prog_python_026" level="1">
+    <prompt lang="he">מה הערך של str(5) + "5"?</prompt>
+    <answer correct="false">10</answer>
+    <answer correct="true">"55"</answer>
+    <answer correct="false">"10"</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">str(5) הופך את המספר לטקסט "5", ו-+ מחבר שתי מחרוזות זו לזו.</explanation>
+  </question>
+  <question id="prog_python_027" level="1">
+    <prompt lang="he">מה קורה כש-Python מריצה "5" + 5?</prompt>
+    <answer correct="false">מתקבל 10</answer>
+    <answer correct="false">מתקבל "55"</answer>
+    <answer correct="false">מתקבל 55</answer>
+    <answer correct="true">מתקבלת שגיאת TypeError</answer>
+    <explanation lang="he">Python לא ממירה סוגים בשקט במקרה הזה: חיבור של str ו-int מעלה TypeError.</explanation>
+  </question>
+  <question id="prog_python_028" level="1">
+    <prompt lang="he">מה הערך של "abc"[-1]?</prompt>
+    <answer correct="true">"c"</answer>
+    <answer correct="false">"a"</answer>
+    <answer correct="false">"b"</answer>
+    <answer correct="false">שגיאת IndexError</answer>
+    <explanation lang="he">אינדקסים שליליים סופרים מהסוף, ולכן אינדקס מינוס 1 הוא התו האחרון.</explanation>
+  </question>
+  <question id="prog_python_029" level="1">
+    <prompt lang="he">מה מחזיר "a" in "cat"?</prompt>
+    <answer correct="false">False</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">True</answer>
+    <answer correct="false">"a"</answer>
+    <explanation lang="he">in בודק אם הטקסט מופיע בתוך המחרוזת. "cat" מכילה את "a", ולכן התוצאה True.</explanation>
+  </question>
+  <question id="prog_python_030" level="1">
+    <prompt lang="he">מה מחזירה bool(0)?</prompt>
+    <answer correct="false">True</answer>
+    <answer correct="false">None</answer>
+    <answer correct="true">False</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="he">המספר 0 הוא falsy. כל מספר אחר, חיובי או שלילי, הוא truthy.</explanation>
+  </question>
+  <question id="prog_python_031" level="1">
+    <prompt lang="he">מה מציגה print(1, 2, 3)?</prompt>
+    <answer correct="false">123</answer>
+    <answer correct="true">1 2 3</answer>
+    <answer correct="false">1, 2, 3</answer>
+    <answer correct="false">(1, 2, 3)</answer>
+    <explanation lang="he">print מפרידה בין הארגומנטים ברווח אחד כברירת מחדל. הפרמטר sep משנה את המפריד.</explanation>
+  </question>
+  <question id="prog_python_032" level="1">
+    <prompt lang="he">מה מחזירה "hello".upper()?</prompt>
+    <answer correct="true">"HELLO"</answer>
+    <answer correct="false">"Hello"</answer>
+    <answer correct="false">"hELLO"</answer>
+    <answer correct="false">None, כי היא משנה את המחרוזת</answer>
+    <explanation lang="he">upper מחזירה מחרוזת חדשה באותיות גדולות. מחרוזות אף פעם לא משתנות במקום.</explanation>
+  </question>
+  <question id="prog_python_033" level="1">
+    <prompt lang="he">מה מחזירה max([3, 7, 2])?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">12</answer>
+    <answer correct="true">7</answer>
+    <explanation lang="he">max מחזירה את הפריט הגדול ביותר. min מחזירה את הקטן ביותר, ו-sum מחברת את כולם.</explanation>
+  </question>
+  <question id="prog_python_034" level="1">
+    <prompt lang="he">מה עושה break בתוך לולאה?</prompt>
+    <answer correct="false">מדלגת לסיבוב הבא</answer>
+    <answer correct="true">יוצאת מהלולאה מיד</answer>
+    <answer correct="false">משהה את התוכנית</answer>
+    <answer correct="false">מתחילה את הלולאה מחדש</answer>
+    <explanation lang="he">break מסיימת מיד את הלולאה הקרובה. continue מדלגת רק על המשך הסיבוב הנוכחי.</explanation>
+  </question>
+  <question id="prog_python_035" level="1">
+    <prompt lang="he">מה עושה x += 1?</prompt>
+    <answer correct="false">בודקת אם x שווה ל-1</answer>
+    <answer correct="false">מציבה ב-x את 1</answer>
+    <answer correct="true">מוסיפה 1 ל-x</answer>
+    <answer correct="false">הופכת את x לחיובי</answer>
+    <explanation lang="he">x += 1 הוא קיצור של x = x + 1. אותה צורה עובדת גם עם האופרטורים האחרים, כמו *= ו-/=.</explanation>
+  </question>
+  <question id="prog_python_036" level="1">
+    <prompt lang="he">מה עושה לולאת while?</prompt>
+    <answer correct="true">מריצה את הבלוק כל עוד התנאי מתקיים</answer>
+    <answer correct="false">מריצה את הבלוק פעם אחת בדיוק</answer>
+    <answer correct="false">רצה פעם אחת לכל פריט ברשימה</answer>
+    <answer correct="false">ממתינה פרק זמן קבוע</answer>
+    <explanation lang="he">while בודקת את התנאי לפני כל סיבוב ונעצרת ברגע שהוא false.</explanation>
+  </question>
+  <question id="prog_python_037" level="1">
+    <prompt lang="he">מה עושה return בתוך פונקציה?</prompt>
+    <answer correct="false">מדפיסה ערך</answer>
+    <answer correct="false">מתחילה את הפונקציה מחדש</answer>
+    <answer correct="false">שומרת ערך בקובץ</answer>
+    <answer correct="true">מסיימת את הפונקציה ומחזירה ערך</answer>
+    <explanation lang="he">return עוצרת את הפונקציה ומעבירה את הערך לקוד שקרא לה.</explanation>
+  </question>
+  <question id="prog_python_038" level="1">
+    <prompt lang="he">מה מחזירה int("42")?</prompt>
+    <answer correct="false">"42"</answer>
+    <answer correct="false">42.0</answer>
+    <answer correct="false">שגיאה</answer>
+    <answer correct="true">42</answer>
+    <explanation lang="he">int ממירה את הטקסט "42" למספר השלם 42.</explanation>
+  </question>
+  <question id="prog_python_039" level="1">
+    <prompt lang="he">איזו שורה מדפיסה כל פריט ברשימה fruits?</prompt>
+    <answer correct="false">foreach f in fruits: print(f)</answer>
+    <answer correct="true">for f in fruits: print(f)</answer>
+    <answer correct="false">for (f : fruits) print(f)</answer>
+    <answer correct="false">loop fruits as f: print(f)</answer>
+    <explanation lang="he">for item in collection: מריצה את הבלוק פעם אחת לכל פריט, לפי הסדר.</explanation>
+  </question>
+  <question id="prog_python_040" level="1">
+    <prompt lang="he">מה ההבדל בין 'hi' ל-"hi" ב-Python?</prompt>
+    <answer correct="false">'hi' הוא תו, "hi" הוא מחרוזת</answer>
+    <answer correct="false">רק "hi" תקין</answer>
+    <answer correct="true">אין הבדל, שתיהן אותה מחרוזת</answer>
+    <answer correct="false">'hi' הוא הערה</answer>
+    <explanation lang="he">מירכאות בודדות וכפולות יוצרות אותו str. בחירה באחת מאפשרת לכתוב את השנייה בפנים, כמו "It's".</explanation>
+  </question>
+  <question id="prog_python_041" level="2">
+    <prompt lang="he">כאשר x = 3, מה הערך של f"{x * 2}"?</prompt>
+    <answer correct="true">"6"</answer>
+    <answer correct="false">"x * 2"</answer>
+    <answer correct="false">"{6}"</answer>
+    <answer correct="false">"33"</answer>
+    <explanation lang="he">f-string מחשבת את הביטוי שבתוך הסוגריים המסולסלים ומכניסה את התוצאה לטקסט.</explanation>
+  </question>
+  <question id="prog_python_042" level="2">
+    <prompt lang="he">מה הערך של f"{3.14159:.2f}"?</prompt>
+    <answer correct="false">"3.1"</answer>
+    <answer correct="false">"3.14159"</answer>
+    <answer correct="true">"3.14"</answer>
+    <answer correct="false">"3.142"</answer>
+    <explanation lang="he">החלק שאחרי הנקודתיים קובע את התצוגה: float עם 2 ספרות אחרי הנקודה העשרונית.</explanation>
+  </question>
+  <question id="prog_python_043" level="2">
+    <prompt lang="he">מה הערך של "Python"[1:4]?</prompt>
+    <answer correct="false">"Pyth"</answer>
+    <answer correct="true">"yth"</answer>
+    <answer correct="false">"ytho"</answer>
+    <answer correct="false">"Pyt"</answer>
+    <explanation lang="he">חיתוך [start:stop] מתחיל ב-start ונעצר לפני stop, ולכן הוא לוקח את האינדקסים 1, 2 ו-3.</explanation>
+  </question>
+  <question id="prog_python_044" level="2">
+    <prompt lang="he">מה הערך של [1, 2, 3, 4, 5][::2]?</prompt>
+    <answer correct="false">[2, 4]</answer>
+    <answer correct="false">[1, 2]</answer>
+    <answer correct="false">[3, 4, 5]</answer>
+    <answer correct="true">[1, 3, 5]</answer>
+    <explanation lang="he">המספר השלישי בחיתוך הוא הצעד: מתחילים מההתחלה ולוקחים כל פריט שני.</explanation>
+  </question>
+  <question id="prog_python_045" level="2">
+    <prompt lang="he">איזה ביטוי מחזיר את המחרוזת s הפוכה?</prompt>
+    <answer correct="true">s[::-1]</answer>
+    <answer correct="false">s.reverse()</answer>
+    <answer correct="false">reverse(s)</answer>
+    <answer correct="false">s[-1:]</answer>
+    <explanation lang="he">חיתוך עם צעד מינוס 1 עובר מהסוף להתחלה. ל-str אין מתודה reverse, ו-s[-1:] הוא רק התו האחרון.</explanation>
+  </question>
+  <question id="prog_python_046" level="2">
+    <prompt lang="he">אחרי a = [1, 2]; a.append([3, 4]), מה הערך של len(a)?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">append מוסיפה את הארגומנט כפריט אחד, כאן רשימה שלמה. extend הייתה מוסיפה את 3 ואת 4 בנפרד.</explanation>
+  </question>
+  <question id="prog_python_047" level="2">
+    <prompt lang="he">מה עושה a.pop() לרשימה a כשקוראים לה בלי ארגומנט?</prompt>
+    <answer correct="false">מוחקת את הפריט הראשון</answer>
+    <answer correct="false">מרוקנת את הרשימה</answer>
+    <answer correct="false">מחזירה את הפריט האחרון ומשאירה אותו</answer>
+    <answer correct="true">מוציאה ומחזירה את הפריט האחרון</answer>
+    <explanation lang="he">pop() מוציאה מהרשימה את הפריט האחרון ומחזירה אותו. pop(i) עושה זאת לפריט באינדקס i.</explanation>
+  </question>
+  <question id="prog_python_048" level="2">
+    <prompt lang="he">אחרי a = [1, 2, 3, 2]; a.remove(2), מה הערך של a?</prompt>
+    <answer correct="false">[1, 3]</answer>
+    <answer correct="false">[1, 2, 2]</answer>
+    <answer correct="true">[1, 3, 2]</answer>
+    <answer correct="false">[1, 2, 3]</answer>
+    <explanation lang="he">remove מוחקת רק את הפריט הראשון ששווה לערך, ומעלה ValueError אם אין כזה.</explanation>
+  </question>
+  <question id="prog_python_049" level="2">
+    <prompt lang="he">בהינתן t = (1, 2), מה קורה בהרצת t[0] = 5?</prompt>
+    <answer correct="true">מתקבלת שגיאת TypeError</answer>
+    <answer correct="false">t הופך ל-(5, 2)</answer>
+    <answer correct="false">t הופך ל-(5, 1, 2)</answer>
+    <answer correct="false">tuple חדש מוצב ב-t</answer>
+    <explanation lang="he">tuple אינו ניתן לשינוי (immutable): אי אפשר להחליף את הפריטים שלו אחרי שהוא נוצר.</explanation>
+  </question>
+  <question id="prog_python_050" level="2">
+    <prompt lang="he">במילון d אין מפתח "x". מה מחזירה d.get("x", 0)?</prompt>
+    <answer correct="false">None</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">שגיאת KeyError</answer>
+    <answer correct="false">"x"</answer>
+    <explanation lang="he">get מחזירה את ברירת המחדל שבארגומנט השני, במקום להעלות KeyError כמו d["x"].</explanation>
+  </question>
+  <question id="prog_python_051" level="2">
+    <prompt lang="he">מה מחזירה len({1, 2, 2, 3})?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">שגיאה</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">2</answer>
+    <explanation lang="he">set שומר כל ערך פעם אחת בלבד, ולכן ה-2 הכפול נעלם ונשארים שלושה פריטים.</explanation>
+  </question>
+  <question id="prog_python_052" level="2">
+    <prompt lang="he">מה מחזירה type({})?</prompt>
+    <answer correct="true">&lt;class 'dict'&gt;</answer>
+    <answer correct="false">&lt;class 'set'&gt;</answer>
+    <answer correct="false">&lt;class 'list'&gt;</answer>
+    <answer correct="false">&lt;class 'tuple'&gt;</answer>
+    <explanation lang="he">סוגריים מסולסלים ריקים יוצרים dict ריק. set ריק נכתב set().</explanation>
+  </question>
+  <question id="prog_python_053" level="2">
+    <prompt lang="he">מה הערך של list(enumerate("ab"))?</prompt>
+    <answer correct="false">[('a', 0), ('b', 1)]</answer>
+    <answer correct="false">[0, 1]</answer>
+    <answer correct="false">[(1, 'a'), (2, 'b')]</answer>
+    <answer correct="true">[(0, 'a'), (1, 'b')]</answer>
+    <explanation lang="he">enumerate מצמידה לכל פריט את האינדקס שלו, החל מ-0, אלא אם נותנים ערך start אחר.</explanation>
+  </question>
+  <question id="prog_python_054" level="2">
+    <prompt lang="he">מה הערך של list(zip([1, 2], ["a", "b"]))?</prompt>
+    <answer correct="false">[1, 2, 'a', 'b']</answer>
+    <answer correct="true">[(1, 'a'), (2, 'b')]</answer>
+    <answer correct="false">[[1, 2], ['a', 'b']]</answer>
+    <answer correct="false">{1: 'a', 2: 'b'}</answer>
+    <explanation lang="he">zip עוברת על כמה אוספים במקביל ומחזירה בכל צעד tuple עם פריט אחד מכל אוסף.</explanation>
+  </question>
+  <question id="prog_python_055" level="2">
+    <prompt lang="he">מה הערך של "a,b,c".split(",")?</prompt>
+    <answer correct="false">('a', 'b', 'c')</answer>
+    <answer correct="false">'abc'</answer>
+    <answer correct="false">['a,b,c']</answer>
+    <answer correct="true">['a', 'b', 'c']</answer>
+    <explanation lang="he">split חותכת את המחרוזת בכל מפריד ומחזירה את החלקים כרשימה של מחרוזות.</explanation>
+  </question>
+  <question id="prog_python_056" level="2">
+    <prompt lang="he">מה הערך של "-".join(["a", "b", "c"])?</prompt>
+    <answer correct="false">"-a-b-c-"</answer>
+    <answer correct="false">"abc-"</answer>
+    <answer correct="true">"a-b-c"</answer>
+    <answer correct="false">['a-b-c']</answer>
+    <explanation lang="he">join מכניסה את המחרוזת שעליה היא נקראת בין פריטי הרשימה, לא לפניהם ולא אחריהם.</explanation>
+  </question>
+  <question id="prog_python_057" level="2">
+    <prompt lang="he">מה הערך של [x * x for x in range(4)]?</prompt>
+    <answer correct="true">[0, 1, 4, 9]</answer>
+    <answer correct="false">[1, 4, 9, 16]</answer>
+    <answer correct="false">[0, 2, 4, 6]</answer>
+    <answer correct="false">[0, 1, 2, 3]</answer>
+    <explanation lang="he">ה-list comprehension מעלה בריבוע כל x מתוך range(4), כלומר את 0, 1, 2 ו-3.</explanation>
+  </question>
+  <question id="prog_python_058" level="2">
+    <prompt lang="he">מה הערך של [x for x in range(10) if x % 3 == 0]?</prompt>
+    <answer correct="false">[3, 6, 9]</answer>
+    <answer correct="true">[0, 3, 6, 9]</answer>
+    <answer correct="false">[0, 3, 6]</answer>
+    <answer correct="false">[1, 4, 7]</answer>
+    <explanation lang="he">חלק ה-if משאיר רק ערכים שמתחלקים ב-3. גם 0 נכלל, כי 0 % 3 הוא 0.</explanation>
+  </question>
+  <question id="prog_python_059" level="2">
+    <prompt lang="he">איזה מהערכים הבאים הוא truthy?</prompt>
+    <answer correct="false">""</answer>
+    <answer correct="false">[]</answer>
+    <answer correct="true">"0"</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="he">כל מחרוזת לא ריקה היא truthy, גם "0". מחרוזות ריקות, אוספים ריקים ואפס הם falsy.</explanation>
+  </question>
+  <question id="prog_python_060" level="2">
+    <prompt lang="he">מהי הדרך המומלצת לבדוק אם x הוא None?</prompt>
+    <answer correct="false">x == None</answer>
+    <answer correct="false">x.isNone()</answer>
+    <answer correct="false">type(x) == None</answer>
+    <answer correct="true">x is None</answer>
+    <explanation lang="he">יש רק אובייקט None אחד, ולכן is בודק אותו ישירות. PEP 8 ממליץ על is None ולא על == None.</explanation>
+  </question>
+  <question id="prog_python_061" level="2">
+    <prompt lang="he">מה ההבדל בין == לבין is?</prompt>
+    <answer correct="true">== משווה ערכים, is משווה זהות</answer>
+    <answer correct="false">אין הבדל</answer>
+    <answer correct="false">is משווה ערכים, == משווה זהות</answer>
+    <answer correct="false">is עובד רק על מספרים</answer>
+    <explanation lang="he">a == b שואל אם הערכים שווים. a is b שואל אם שני השמות מצביעים על אותו אובייקט בדיוק.</explanation>
+  </question>
+  <question id="prog_python_062" level="2">
+    <prompt lang="he">בהינתן def f(): pass, מה מחזירה f()?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="true">None</answer>
+    <answer correct="false">מחרוזת ריקה</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">פונקציה שמסתיימת בלי משפט return מחזירה None.</explanation>
+  </question>
+  <question id="prog_python_063" level="2">
+    <prompt lang="he">אחרי a, b = 1, 2 ואז a, b = b, a, מה הערכים של a ו-b?</prompt>
+    <answer correct="true">a הוא 2, b הוא 1</answer>
+    <answer correct="false">a הוא 1, b הוא 2</answer>
+    <answer correct="false">שניהם 2</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">צד ימין בונה קודם את ה-tuple (2, 1), ואז מפרק אותו ל-a ול-b, וכך הם מתחלפים.</explanation>
+  </question>
+  <question id="prog_python_064" level="2">
+    <prompt lang="he">איזו חריגה מעלה int("abc")?</prompt>
+    <answer correct="false">TypeError</answer>
+    <answer correct="false">SyntaxError</answer>
+    <answer correct="false">NameError</answer>
+    <answer correct="true">ValueError</answer>
+    <explanation lang="he">הארגומנט מהסוג הנכון, str, אבל הערך שלו אינו מספר, ולכן int מעלה ValueError.</explanation>
+  </question>
+  <question id="prog_python_065" level="2">
+    <prompt lang="he">איזה מבנה מטפל בשגיאה כדי שהתוכנית לא תקרוס?</prompt>
+    <answer correct="false">if / else</answer>
+    <answer correct="false">with / as</answer>
+    <answer correct="true">try / except</answer>
+    <answer correct="false">for / else</answer>
+    <explanation lang="he">קוד שעלול להיכשל נכתב ב-try. אם הוא מעלה חריגה מתאימה, בלוק ה-except רץ והתוכנית לא קורסת.</explanation>
+  </question>
+  <question id="prog_python_066" level="2">
+    <prompt lang="he">מה מבטיח with open("data.txt") as f:?</prompt>
+    <answer correct="false">הקובץ נוצר אם אינו קיים</answer>
+    <answer correct="true">הקובץ נסגר כשהבלוק מסתיים</answer>
+    <answer correct="false">הקובץ ננעל לתוכנות אחרות</answer>
+    <answer correct="false">כל הקובץ נטען לזיכרון</answer>
+    <explanation lang="he">with סוגר את הקובץ כשהבלוק מסתיים, גם אם נזרקה חריגה בתוך הבלוק.</explanation>
+  </question>
+  <question id="prog_python_067" level="2">
+    <prompt lang="he">מה עושה open("log.txt", "w") לקובץ שכבר קיים?</prompt>
+    <answer correct="false">מוסיפה טקסט חדש בסופו</answer>
+    <answer correct="false">פותחת אותו לקריאה בלבד</answer>
+    <answer correct="false">מעלה שגיאה</answer>
+    <answer correct="true">מוחקת קודם את התוכן שלו</answer>
+    <explanation lang="he">מצב "w" מרוקן את הקובץ. מצב "a" מוסיף לסופו, ומצב "x" נכשל אם הקובץ כבר קיים.</explanation>
+  </question>
+  <question id="prog_python_068" level="2">
+    <prompt lang="he">אחרי import math, מה הערך של math.sqrt(16)?</prompt>
+    <answer correct="true">4.0</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">256</answer>
+    <answer correct="false">8.0</answer>
+    <explanation lang="he">math.sqrt תמיד מחזירה float, ולכן התוצאה 4.0. math.isqrt מחזירה מספר שלם (int).</explanation>
+  </question>
+  <question id="prog_python_069" level="2">
+    <prompt lang="he">מה בודקת השורה if __name__ == "__main__":?</prompt>
+    <answer correct="false">שקיימת פונקציה main()</answer>
+    <answer correct="false">שאין בקוד שגיאות</answer>
+    <answer correct="true">שהקובץ הורץ ישירות ולא יובא</answer>
+    <answer correct="false">שרצה גרסה 3 של Python</answer>
+    <explanation lang="he">בקובץ שמורץ כסקריפט, __name__ הוא "__main__". כשמייבאים אותו, __name__ הוא שם המודול.</explanation>
+  </question>
+  <question id="prog_python_070" level="2">
+    <prompt lang="he">מה עושה המשפט pass?</prompt>
+    <answer correct="false">מדלג לסיבוב הבא של הלולאה</answer>
+    <answer correct="true">כלום, הוא ממלא מקום שדורש קוד</answer>
+    <answer correct="false">יוצא מהפונקציה</answer>
+    <answer correct="false">מעלה שגיאה</answer>
+    <explanation lang="he">בלוק ריק הוא שגיאת תחביר, ולכן pass משמש כממלא מקום שלא עושה דבר.</explanation>
+  </question>
+  <question id="prog_python_071" level="2">
+    <prompt lang="he">איזו פקודה יוצרת סביבה וירטואלית בתיקייה בשם env?</prompt>
+    <answer correct="false">pip install venv env</answer>
+    <answer correct="false">python --new-env env</answer>
+    <answer correct="false">venv create env</answer>
+    <answer correct="true">python -m venv env</answer>
+    <explanation lang="he">המודול המובנה venv יוצר סביבה מבודדת, עם Python וחבילות משלה, לפרויקט אחד.</explanation>
+  </question>
+  <question id="prog_python_072" level="2">
+    <prompt lang="he">איזו פקודה מתקינה את החבילה requests מ-PyPI?</prompt>
+    <answer correct="false">pip get requests</answer>
+    <answer correct="false">python install requests</answer>
+    <answer correct="true">pip install requests</answer>
+    <answer correct="false">import requests --install</answer>
+    <explanation lang="he">pip מורידה את החבילה ואת התלויות שלה מ-Python Package Index ומתקינה אותן.</explanation>
+  </question>
+  <question id="prog_python_073" level="2">
+    <prompt lang="he">כמה רווחים לכל רמת הזחה ממליץ PEP 8?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="true">4</answer>
+    <answer correct="false">8</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="he">PEP 8, מדריך הסגנון של Python, ממליץ על 4 רווחים לכל רמת הזחה ועל רווחים במקום טאבים.</explanation>
+  </question>
+  <question id="prog_python_074" level="2">
+    <prompt lang="he">איזה שם פונקציה תואם ל-PEP 8?</prompt>
+    <answer correct="true">calculate_total</answer>
+    <answer correct="false">calculateTotal</answer>
+    <answer correct="false">CalculateTotal</answer>
+    <answer correct="false">CALCULATE_TOTAL</answer>
+    <explanation lang="he">פונקציות ומשתנים נכתבים באותיות קטנות עם _ בין המילים. מחלקות נכתבות ב-CapWords, וקבועים ב-UPPER_CASE.</explanation>
+  </question>
+  <question id="prog_python_075" level="2">
+    <prompt lang="he">בשביל מה משמשת המתודה __init__ במחלקה?</prompt>
+    <answer correct="false">מחיקת האובייקט</answer>
+    <answer correct="false">הרצת קוד כשהמודול מיובא</answer>
+    <answer correct="true">הגדרת המאפיינים של אובייקט חדש</answer>
+    <answer correct="false">הפיכת מאפיינים לפרטיים</answer>
+    <explanation lang="he">Python קוראת ל-__init__ מיד אחרי שהיא יוצרת אובייקט, כדי לקבוע את המאפיינים ההתחלתיים שלו.</explanation>
+  </question>
+  <question id="prog_python_076" level="2">
+    <prompt lang="he">למה מתייחס self בתוך מתודה?</prompt>
+    <answer correct="false">למחלקה עצמה</answer>
+    <answer correct="true">לאובייקט שעליו נקראה המתודה</answer>
+    <answer correct="false">למחלקת האב</answer>
+    <answer correct="false">למודול הנוכחי</answer>
+    <explanation lang="he">הקריאה obj.method() מעבירה את obj כארגומנט הראשון, ולפי המוסכמה קוראים לו self.</explanation>
+  </question>
+  <question id="prog_python_077" level="2">
+    <prompt lang="he">מה הערך של "even" if 4 % 2 == 0 else "odd"?</prompt>
+    <answer correct="false">"odd"</answer>
+    <answer correct="false">True</answer>
+    <answer correct="false">שגיאה</answer>
+    <answer correct="true">"even"</answer>
+    <explanation lang="he">ביטוי התנאי מחזיר את הערך שלפני if כשהתנאי מתקיים, ואחרת את הערך שאחרי else.</explanation>
+  </question>
+  <question id="prog_python_078" level="2">
+    <prompt lang="he">איך נקראת מחרוזת במירכאות משולשות בשורה הראשונה של גוף פונקציה?</prompt>
+    <answer correct="true">docstring</answer>
+    <answer correct="false">הערת בלוק</answer>
+    <answer correct="false">raw string</answer>
+    <answer correct="false">heredoc</answer>
+    <explanation lang="he">המחרוזת הראשונה בפונקציה, במחלקה או במודול היא ה-docstring שלהם. היא נשמרת ב-__doc__ ומוצגת ב-help().</explanation>
+  </question>
+  <question id="prog_python_079" level="2">
+    <prompt lang="he">איזו שגיאה Python מדווחת כשגוף של if אינו מוזח?</prompt>
+    <answer correct="false">ValueError</answer>
+    <answer correct="false">NameError</answer>
+    <answer correct="true">IndentationError</answer>
+    <answer correct="false">TypeError</answer>
+    <explanation lang="he">ההזחה היא חלק מהתחביר של Python, ולכן הזחה חסרה או לא עקבית נכשלת עוד לפני שהקוד רץ.</explanation>
+  </question>
+  <question id="prog_python_080" level="2">
+    <prompt lang="he">בהגדרה def f(x: int) -&gt; str:, מה מתאר ה-str שאחרי החץ?</prompt>
+    <answer correct="false">את הסוג של x</answer>
+    <answer correct="true">את סוג הערך שהפונקציה מחזירה</answer>
+    <answer correct="false">ערך ברירת מחדל ל-x</answer>
+    <answer correct="false">המרה של התוצאה ל-str</answer>
+    <explanation lang="he">החץ אחרי רשימת הפרמטרים מסמן את סוג ההחזרה, ו-x: int הוא רמז הסוג של הפרמטר.</explanation>
+  </question>
+  <question id="prog_python_081" level="3">
+    <prompt lang="he">בהינתן def f(a, L=[]): L.append(a); return L, ואחרי f(1), מה מחזירה f(2)?</prompt>
+    <answer correct="false">[2]</answer>
+    <answer correct="false">[2, 1]</answer>
+    <answer correct="true">[1, 2]</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">רשימת ברירת המחדל נוצרת פעם אחת, כשה-def רץ, וכל הקריאות חולקות אותה. הפתרון: L=None ויצירת רשימה בפנים.</explanation>
+  </question>
+  <question id="prog_python_082" level="3">
+    <prompt lang="he">אחרי a = [1, 2]; b = a; b.append(3), מה הערך של a?</prompt>
+    <answer correct="true">[1, 2, 3]</answer>
+    <answer correct="false">[1, 2]</answer>
+    <answer correct="false">[3]</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">b = a מעתיק רק את ההפניה: שני השמות מצביעים על אותה רשימה, ולכן שינוי דרך b נראה גם ב-a.</explanation>
+  </question>
+  <question id="prog_python_083" level="3">
+    <prompt lang="he">אחרי a = [[1], [2]]; b = a.copy(); b[0].append(9), מה הערך של a?</prompt>
+    <answer correct="false">[[1], [2]]</answer>
+    <answer correct="false">[[9], [2]]</answer>
+    <answer correct="false">[[1], [2], 9]</answer>
+    <answer correct="true">[[1, 9], [2]]</answer>
+    <explanation lang="he">copy() יוצרת העתקה רדודה: רשימה חיצונית חדשה, אבל הרשימות הפנימיות משותפות ל-a ול-b.</explanation>
+  </question>
+  <question id="prog_python_084" level="3">
+    <prompt lang="he">איזו קריאה מעתיקה רשימה יחד עם כל הרשימות שמקוננות בתוכה?</prompt>
+    <answer correct="false">a.copy()</answer>
+    <answer correct="true">copy.deepcopy(a)</answer>
+    <answer correct="false">a[:]</answer>
+    <answer correct="false">list(a)</answer>
+    <explanation lang="he">copy.deepcopy מעתיקה באופן רקורסיבי. a.copy(), a[:] ו-list(a) מעתיקות רק את הרשימה החיצונית.</explanation>
+  </question>
+  <question id="prog_python_085" level="3">
+    <prompt lang="he">בהינתן def f(*args): return args, מה מחזירה f(1, 2)?</prompt>
+    <answer correct="false">[1, 2]</answer>
+    <answer correct="true">(1, 2)</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">{1, 2}</answer>
+    <explanation lang="he">הפרמטר *args אוסף את כל הארגומנטים הנוספים שהועברו לפי מיקום לתוך tuple.</explanation>
+  </question>
+  <question id="prog_python_086" level="3">
+    <prompt lang="he">בהינתן def f(**kw): return kw, מה מחזירה f(a=1)?</prompt>
+    <answer correct="true">{'a': 1}</answer>
+    <answer correct="false">[('a', 1)]</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">('a', 1)</answer>
+    <explanation lang="he">הפרמטר **kw אוסף את כל הארגומנטים הנוספים שהועברו בשם לתוך dict, שממפה כל שם לערך שלו.</explanation>
+  </question>
+  <question id="prog_python_087" level="3">
+    <prompt lang="he">בהינתן def f(a, *, b): ..., איך אפשר להעביר את b?</prompt>
+    <answer correct="false">רק לפי מיקום</answer>
+    <answer correct="false">אי אפשר להעביר אותו</answer>
+    <answer correct="true">רק בשם, למשל f(1, b=2)</answer>
+    <answer correct="false">רק בתוך רשימה</answer>
+    <explanation lang="he">פרמטרים שאחרי כוכבית בודדת הם keyword-only, ולכן f(1, 2) מעלה TypeError.</explanation>
+  </question>
+  <question id="prog_python_088" level="3">
+    <prompt lang="he">באיזה סדר Python בודקת את הטווחים (scopes) כשהיא מחפשת שם?</prompt>
+    <answer correct="false">גלובלי, מקומי, מובנה, עוטף</answer>
+    <answer correct="false">מובנה, גלובלי, עוטף, מקומי</answer>
+    <answer correct="false">מקומי, גלובלי, עוטף, מובנה</answer>
+    <answer correct="true">מקומי, עוטף, גלובלי, מובנה</answer>
+    <explanation lang="he">זה כלל LEGB: קודם השמות של הפונקציה עצמה, אחר כך פונקציות עוטפות, המודול, ולבסוף השמות המובנים.</explanation>
+  </question>
+  <question id="prog_python_089" level="3">
+    <prompt lang="he">ברמת המודול מוגדר x = 0. מה מאפשר לפונקציה להציב ערך חדש ב-x הזה?</prompt>
+    <answer correct="true">כתיבת global x בפונקציה</answer>
+    <answer correct="false">כתיבת nonlocal x בפונקציה</answer>
+    <answer correct="false">כלום, x = 1 רגיל כבר עושה זאת</answer>
+    <answer correct="false">כתיבת import x בפונקציה</answer>
+    <explanation lang="he">בלי global x, הצבה ל-x בתוך פונקציה יוצרת משתנה מקומי חדש, וה-x של המודול לא משתנה.</explanation>
+  </question>
+  <question id="prog_python_090" level="3">
+    <prompt lang="he">איזו מילת מפתח מאפשרת לפונקציה פנימית להציב ערך במשתנה של הפונקציה שעוטפת אותה?</prompt>
+    <answer correct="false">global</answer>
+    <answer correct="false">outer</answer>
+    <answer correct="true">nonlocal</answer>
+    <answer correct="false">static</answer>
+    <explanation lang="he">nonlocal גורם לשם להתייחס למשתנה של הפונקציה העוטפת הקרובה, במקום ליצור משתנה מקומי חדש.</explanation>
+  </question>
+  <question id="prog_python_091" level="3">
+    <prompt lang="he">בהינתן def make(n): return lambda x: x + n, מה הערך של make(5)(1)?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="true">6</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">ה-lambda היא closure: היא שומרת גישה ל-n = 5 מהקריאה שיצרה אותה, גם אחרי ש-make הסתיימה.</explanation>
+  </question>
+  <question id="prog_python_092" level="3">
+    <prompt lang="he">מה הערך של sorted(["bb", "a", "ccc"], key=len)?</prompt>
+    <answer correct="false">['ccc', 'bb', 'a']</answer>
+    <answer correct="false">['bb', 'a', 'ccc']</answer>
+    <answer correct="false">[1, 2, 3]</answer>
+    <answer correct="true">['a', 'bb', 'ccc']</answer>
+    <explanation lang="he">key=len גורם ל-sorted להשוות את המחרוזות לפי האורך שלהן, 2, 1 ו-3, ולא לפי הטקסט.</explanation>
+  </question>
+  <question id="prog_python_093" level="3">
+    <prompt lang="he">אחרי a = [3, 1, 2].sort(), מה הערך של a?</prompt>
+    <answer correct="true">None</answer>
+    <answer correct="false">[1, 2, 3]</answer>
+    <answer correct="false">[3, 1, 2]</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">list.sort() ממיינת את הרשימה במקום ומחזירה None. sorted() מחזירה רשימה ממוינת חדשה.</explanation>
+  </question>
+  <question id="prog_python_094" level="3">
+    <prompt lang="he">מה הערך של {x: x * x for x in range(3)}?</prompt>
+    <answer correct="false">[0, 1, 4]</answer>
+    <answer correct="false">{0, 1, 4}</answer>
+    <answer correct="true">{0: 0, 1: 1, 2: 4}</answer>
+    <answer correct="false">{1: 1, 2: 4, 3: 9}</answer>
+    <explanation lang="he">dict comprehension בונה זוגות של מפתח: ערך, וכאן כל x ממופה לריבוע שלו.</explanation>
+  </question>
+  <question id="prog_python_095" level="3">
+    <prompt lang="he">מה הערך של sum(x * x for x in range(4))?</prompt>
+    <answer correct="false">30</answer>
+    <answer correct="true">14</answer>
+    <answer correct="false">16</answer>
+    <answer correct="false">9</answer>
+    <explanation lang="he">ביטוי ה-generator מניב את 0, 1, 4 ו-9 אחד אחרי השני, בלי לבנות רשימה, ו-sum מחברת אותם.</explanation>
+  </question>
+  <question id="prog_python_096" level="3">
+    <prompt lang="he">במבנה try / except / else, מתי רץ בלוק ה-else?</prompt>
+    <answer correct="false">תמיד, לפני finally</answer>
+    <answer correct="false">רק אחרי שטופלה חריגה</answer>
+    <answer correct="false">רק כש-except מעלה שוב את החריגה</answer>
+    <answer correct="true">רק כש-try לא העלה חריגה</answer>
+    <explanation lang="he">else רץ רק אם בלוק ה-try הסתיים בלי חריגה. כך בלוק ה-try נשאר קטן וממוקד.</explanation>
+  </question>
+  <question id="prog_python_097" level="3">
+    <prompt lang="he">מתי רץ בלוק finally?</prompt>
+    <answer correct="false">רק אם הייתה חריגה</answer>
+    <answer correct="false">רק אם לא הייתה חריגה</answer>
+    <answer correct="true">תמיד, עם חריגה או בלעדיה</answer>
+    <answer correct="false">רק כשהתוכנית מסתיימת</answer>
+    <explanation lang="he">finally רץ בכל דרך יציאה מ-try: סיום רגיל, חריגה או return. זה המקום לקוד ניקוי.</explanation>
+  </question>
+  <question id="prog_python_098" level="3">
+    <prompt lang="he">איך מגדירים בדרך כלל סוג חריגה מותאם אישית?</prompt>
+    <answer correct="true">class MyError(Exception): pass</answer>
+    <answer correct="false">def MyError(): raise</answer>
+    <answer correct="false">exception MyError: pass</answer>
+    <answer correct="false">MyError = Error()</answer>
+    <explanation lang="he">חריגות מותאמות יורשות מ-Exception או מאחת מתת-המחלקות שלה, וכך אפשר להעלות ולתפוס אותן כמו חריגות מובנות.</explanation>
+  </question>
+  <question id="prog_python_099" level="3">
+    <prompt lang="he">ב-class Dog(Animal), למה קוראת super().__init__(name) בתוך Dog.__init__?</prompt>
+    <answer correct="false">שוב ל-__init__ של Dog</answer>
+    <answer correct="true">ל-__init__ של Animal</answer>
+    <answer correct="false">רק ל-__init__ של object</answer>
+    <answer correct="false">לקוד האתחול של המודול</answer>
+    <explanation lang="he">super() נותנת גישה למחלקת האב, וכך גם קוד האתחול של האב רץ על ה-Dog החדש.</explanation>
+  </question>
+  <question id="prog_python_100" level="3">
+    <prompt lang="he">באיזו מתודה print(obj) משתמשת כדי לקבל את הטקסט של אובייקט?</prompt>
+    <answer correct="false">__repr__</answer>
+    <answer correct="false">__print__</answer>
+    <answer correct="false">__text__</answer>
+    <answer correct="true">__str__</answer>
+    <explanation lang="he">print קוראת ל-str(obj), שמשתמשת ב-__str__. אם במחלקה מוגדרת רק __repr__, הפונקציה str() משתמשת בה במקום.</explanation>
+  </question>
+  <question id="prog_python_101" level="3">
+    <prompt lang="he">מה מאפשר @property מעל מתודה?</prompt>
+    <answer correct="true">לקרוא אותה כמו מאפיין, בלי ()</answer>
+    <answer correct="false">לקרוא לה בלי להעביר self</answer>
+    <answer correct="false">להסתיר אותה ממודולים אחרים</answer>
+    <answer correct="false">להריץ אותה רק פעם אחת לכל אובייקט</answer>
+    <explanation lang="he">אז obj.area מריץ את המתודה ומחזיר את התוצאה. מתודה תואמת עם @area.setter יכולה לשלוט בהצבה.</explanation>
+  </question>
+  <question id="prog_python_102" level="3">
+    <prompt lang="he">מה מקבלת @classmethod כארגומנט הראשון שלה?</prompt>
+    <answer correct="false">את המופע, self</answer>
+    <answer correct="false">כלום</answer>
+    <answer correct="true">את המחלקה, cls</answer>
+    <answer correct="false">את מחלקת האב</answer>
+    <explanation lang="he">classmethod מקבלת את המחלקה שעליה נקראה, ולכן משתמשים בה הרבה ליצירת בנאים חלופיים כמו from_string.</explanation>
+  </question>
+  <question id="prog_python_103" level="3">
+    <prompt lang="he">איזה ארגומנט נוסף Python מעבירה אוטומטית ל-@staticmethod?</prompt>
+    <answer correct="false">self</answer>
+    <answer correct="false">cls</answer>
+    <answer correct="false">את המודול</answer>
+    <answer correct="true">אף ארגומנט נוסף</answer>
+    <explanation lang="he">staticmethod היא פונקציה רגילה שנשמרת במחלקה. היא מקבלת רק את הארגומנטים שהקוד הקורא מעביר.</explanation>
+  </question>
+  <question id="prog_python_104" level="3">
+    <prompt lang="he">אילו מתודות @dataclass מייצר אוטומטית מתוך השדות של המחלקה?</prompt>
+    <answer correct="false">getter ו-setter לכל שדה</answer>
+    <answer correct="true">__init__, __repr__ ו-__eq__</answer>
+    <answer correct="false">מתודות שמירה וטעינה ממסד נתונים</answer>
+    <answer correct="false">רק __init__</answer>
+    <explanation lang="he">משדות כמו x: int, ה-decorator של dataclass מייצר כברירת מחדל את __init__, __repr__ ו-__eq__.</explanation>
+  </question>
+  <question id="prog_python_105" level="3">
+    <prompt lang="he">בהינתן def f(x: int): return x, מה עושה f("hi")?</prompt>
+    <answer correct="false">מעלה TypeError</answer>
+    <answer correct="true">מחזירה "hi"</answer>
+    <answer correct="false">ממירה את "hi" ל-int</answer>
+    <answer correct="false">מעלה SyntaxError</answer>
+    <explanation lang="he">רמזי סוג (type hints) לא נבדקים בזמן ריצה. כלים כמו mypy בודקים אותם לפני שהקוד רץ.</explanation>
+  </question>
+  <question id="prog_python_106" level="3">
+    <prompt lang="he">איזה רמז סוג פירושו "int או None" ב-Python מודרנית?</prompt>
+    <answer correct="true">int | None</answer>
+    <answer correct="false">int or None</answer>
+    <answer correct="false">int &amp; None</answer>
+    <answer correct="false">int?</answer>
+    <explanation lang="he">מאז Python 3.10, הצורה X | Y מסמנת איחוד של סוגים. int | None זהה ל-Optional[int].</explanation>
+  </question>
+  <question id="prog_python_107" level="3">
+    <prompt lang="he">מה מדפיסה print(-7 // 2)?</prompt>
+    <answer correct="false">-3</answer>
+    <answer correct="false">-3.5</answer>
+    <answer correct="true">-4</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="he">// מעגל כלפי מטה, לכיוון מינוס אינסוף ולא לכיוון אפס. מינוס 3.5 מעוגל כלפי מטה הוא מינוס 4.</explanation>
+  </question>
+  <question id="prog_python_108" level="3">
+    <prompt lang="he">מה מחזיר 0.1 + 0.2 == 0.3?</prompt>
+    <answer correct="false">True</answer>
+    <answer correct="false">None</answer>
+    <answer correct="false">שגיאה</answer>
+    <answer correct="true">False</answer>
+    <explanation lang="he">מספרי float נשמרים בבסיס 2, ולכן 0.1 + 0.2 הוא 0.30000000000000004. משווים float עם math.isclose.</explanation>
+  </question>
+  <question id="prog_python_109" level="3">
+    <prompt lang="he">אחרי import json, מה הערך של json.dumps({"ok": True})?</prompt>
+    <answer correct="false">'{"ok": True}'</answer>
+    <answer correct="true">'{"ok": true}'</answer>
+    <answer correct="false">{'ok': True}</answer>
+    <answer correct="false">'ok=true'</answer>
+    <explanation lang="he">json.dumps הופכת אובייקטים של Python לטקסט JSON, שבו True הופך ל-true ו-None הופך ל-null.</explanation>
+  </question>
+  <question id="prog_python_110" level="3">
+    <prompt lang="he">אחרי from collections import Counter, מה הערך של Counter("hello").most_common(1)?</prompt>
+    <answer correct="true">[('l', 2)]</answer>
+    <answer correct="false">[('h', 1)]</answer>
+    <answer correct="false">('l', 2)</answer>
+    <answer correct="false">{'l': 2}</answer>
+    <explanation lang="he">Counter סופר כל פריט. most_common(n) מחזירה רשימה של n הזוגות (פריט, ספירה) השכיחים ביותר.</explanation>
+  </question>
+  <question id="prog_python_111" level="3">
+    <prompt lang="he">אחרי d = defaultdict(list); d["a"].append(1), מה הערך של d["a"]?</prompt>
+    <answer correct="false">שגיאת KeyError</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">[1]</answer>
+    <answer correct="false">None</answer>
+    <explanation lang="he">כשמפתח חסר, defaultdict קוראת ל-list() כדי ליצור ערך התחלתי, ולכן append עובד מיד.</explanation>
+  </question>
+  <question id="prog_python_112" level="3">
+    <prompt lang="he">מה הערך של {1, 2, 3} &amp; {2, 3, 4}?</prompt>
+    <answer correct="false">{1, 2, 3, 4}</answer>
+    <answer correct="false">{1, 4}</answer>
+    <answer correct="false">{1}</answer>
+    <answer correct="true">{2, 3}</answer>
+    <explanation lang="he">&amp; מחזיר את החיתוך: הפריטים שנמצאים בשתי הקבוצות. האופרטור | מחזיר את האיחוד.</explanation>
+  </question>
+  <question id="prog_python_113" level="3">
+    <prompt lang="he">מה קורה בהרצת d = {[1, 2]: "x"}?</prompt>
+    <answer correct="false">d מקבל את המפתח (1, 2)</answer>
+    <answer correct="true">שגיאת TypeError: unhashable type</answer>
+    <answer correct="false">d מקבל שני מפתחות, 1 ו-2</answer>
+    <answer correct="false">שגיאת KeyError</answer>
+    <explanation lang="he">מפתחות של dict חייבים להיות hashable. רשימות ניתנות לשינוי ולכן אינן כאלה. tuple כמו (1, 2) מתאים.</explanation>
+  </question>
+  <question id="prog_python_114" level="3">
+    <prompt lang="he">בהינתן def g(): yield 1; yield 2, מה הערך של list(g())?</prompt>
+    <answer correct="true">[1, 2]</answer>
+    <answer correct="false">[1]</answer>
+    <answer correct="false">[2]</answer>
+    <answer correct="false">אובייקט generator</answer>
+    <explanation lang="he">כל yield מניב ערך אחד. list() מריצה את ה-generator עד הסוף ואוספת את 1 ואת 2.</explanation>
+  </question>
+  <question id="prog_python_115" level="3">
+    <prompt lang="he">מה פירוש הכתיבה @deco מעל def f():?</prompt>
+    <answer correct="false">deco רצה בכל פעם ש-f מחזירה ערך</answer>
+    <answer correct="false">השם של f משתנה ל-deco</answer>
+    <answer correct="true">f = deco(f), מיד אחרי ש-f מוגדרת</answer>
+    <answer correct="false">f רצה פעם אחת כשהמודול נטען</answer>
+    <explanation lang="he">decorator היא פונקציה שמקבלת את f ומחזירה את מה שיחליף אותה. @deco הוא קיצור של f = deco(f).</explanation>
+  </question>
+  <question id="prog_python_116" level="3">
+    <prompt lang="he">אילו שתי מתודות מאפשרות להשתמש באובייקט במשפט with?</prompt>
+    <answer correct="false">__open__ ו-__close__</answer>
+    <answer correct="false">__init__ ו-__del__</answer>
+    <answer correct="false">__start__ ו-__stop__</answer>
+    <answer correct="true">__enter__ ו-__exit__</answer>
+    <explanation lang="he">with קורא ל-__enter__ בהתחלה ול-__exit__ בסוף, גם כשהבלוק מעלה חריגה.</explanation>
+  </question>
+  <question id="prog_python_117" level="3">
+    <prompt lang="he">מה התפקיד המסורתי של קובץ __init__.py בתיקייה?</prompt>
+    <answer correct="false">רשימת הקבצים לקומפילציה</answer>
+    <answer correct="true">סימון התיקייה כ-package רגיל</answer>
+    <answer correct="false">יצירת סביבה וירטואלית</answer>
+    <answer correct="false">שמירת הגדרות של pip</answer>
+    <explanation lang="he">הקובץ הופך את התיקייה ל-package רגיל, והקוד שלו רץ בפעם הראשונה שה-package מיובא.</explanation>
+  </question>
+  <question id="prog_python_118" level="3">
+    <prompt lang="he">מה יכול להכיל הגוף של lambda?</prompt>
+    <answer correct="true">ביטוי יחיד</answer>
+    <answer correct="false">כל מספר של משפטים</answer>
+    <answer correct="false">רק משפט return</answer>
+    <answer correct="false">רק שם של משתנה אחד</answer>
+    <explanation lang="he">גוף של lambda הוא ביטוי אחד שהערך שלו מוחזר. משפטים כמו לולאות, try או הצבות דורשים def.</explanation>
+  </question>
+  <question id="prog_python_119" level="3">
+    <prompt lang="he">מה עושה אופרטור ה-walrus בביטוי (n := len(a))?</prompt>
+    <answer correct="false">משווה בין שני ערכים</answer>
+    <answer correct="false">מגדיר קבוע</answer>
+    <answer correct="true">מציב ערך בתוך ביטוי</answer>
+    <answer correct="false">מגדיר את סוג המשתנה</answer>
+    <explanation lang="he">אופרטור ה-walrus, מ-Python 3.8, מציב ערך וגם מחזיר אותו, למשל while (line := f.readline()):.</explanation>
+  </question>
+  <question id="prog_python_120" level="3">
+    <prompt lang="he">במשפט match, מה תואם case _:?</prompt>
+    <answer correct="false">רק None</answer>
+    <answer correct="true">כל ערך שלא תאם case קודם</answer>
+    <answer correct="false">רק מחרוזת ריקה</answer>
+    <answer correct="false">רק משתנה בשם _</answer>
+    <explanation lang="he">_ היא תבנית ה-wildcard: היא תואמת כל דבר ולא קושרת שום שם, ולכן היא פועלת כמו ברירת מחדל.</explanation>
+  </question>
+  <question id="prog_python_121" level="4">
+    <prompt lang="he">בהינתן fs = [lambda: i for i in range(3)], מה הערך של [f() for f in fs]?</prompt>
+    <answer correct="false">[0, 1, 2]</answer>
+    <answer correct="false">[3, 3, 3]</answer>
+    <answer correct="false">שגיאה</answer>
+    <answer correct="true">[2, 2, 2]</answer>
+    <explanation lang="he">ה-closures מחפשות את i כשקוראים להן, לא כשהן נוצרות, ואז i כבר 2. הכתיבה lambda i=i: i פותרת זאת.</explanation>
+  </question>
+  <question id="prog_python_122" level="4">
+    <prompt lang="he">ברמת המודול x = 1. בהינתן def f(): print(x); x = 2, מה עושה f()?</prompt>
+    <answer correct="false">מדפיסה 1</answer>
+    <answer correct="false">מדפיסה 2</answer>
+    <answer correct="true">מעלה UnboundLocalError</answer>
+    <answer correct="false">מעלה TypeError</answer>
+    <explanation lang="he">ההצבה הופכת את x למקומי בכל הפונקציה, ולכן print(x) קורא משתנה מקומי שעדיין אין לו ערך.</explanation>
+  </question>
+  <question id="prog_python_123" level="4">
+    <prompt lang="he">בהינתן def f(a, /, b): ..., איזו קריאה מעלה TypeError?</prompt>
+    <answer correct="false">f(1, 2)</answer>
+    <answer correct="false">f(1, b=2)</answer>
+    <answer correct="false">f(*[1, 2])</answer>
+    <answer correct="true">f(a=1, b=2)</answer>
+    <explanation lang="he">פרמטרים שלפני / הם positional-only, ולכן אי אפשר להעביר את a בשם. את b אפשר להעביר בשתי הדרכים.</explanation>
+  </question>
+  <question id="prog_python_124" level="4">
+    <prompt lang="he">אחרי a = [1]; b = a; a += [2], מה הערך של b?</prompt>
+    <answer correct="true">[1, 2]</answer>
+    <answer correct="false">[1]</answer>
+    <answer correct="false">[2]</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">ברשימות, += מרחיב את אותה רשימה במקום. a = a + [2] היה בונה רשימה חדשה ומשאיר את b כ-[1].</explanation>
+  </question>
+  <question id="prog_python_125" level="4">
+    <prompt lang="he">אחרי g = (x for x in [1, 2]); list(g), מה תחזיר קריאה שנייה ל-list(g)?</prompt>
+    <answer correct="false">[1, 2]</answer>
+    <answer correct="false">שגיאת StopIteration</answer>
+    <answer correct="false">None</answer>
+    <answer correct="true">[]</answer>
+    <explanation lang="he">אפשר לעבור על generator פעם אחת בלבד. אחרי שהוא מוצה, הוא לא מניב יותר כלום.</explanation>
+  </question>
+  <question id="prog_python_126" level="4">
+    <prompt lang="he">איזו טענה על רשימה (list) נכונה?</prompt>
+    <answer correct="false">היא איטרטור עם __next__</answer>
+    <answer correct="true">היא iterable אבל לא איטרטור</answer>
+    <answer correct="false">אי אפשר להעביר אותה ל-iter()</answer>
+    <answer correct="false">היא סוג של generator</answer>
+    <explanation lang="he">iter(a_list) מחזירה בכל פעם איטרטור חדש של הרשימה. לרשימה עצמה יש __iter__ אבל אין __next__.</explanation>
+  </question>
+  <question id="prog_python_127" level="4">
+    <prompt lang="he">בהינתן def g(): yield from [1, 2]; yield 3, מה הערך של list(g())?</prompt>
+    <answer correct="true">[1, 2, 3]</answer>
+    <answer correct="false">[[1, 2], 3]</answer>
+    <answer correct="false">[3]</answer>
+    <answer correct="false">[1, 2]</answer>
+    <explanation lang="he">yield from מעביר הלאה כל ערך של האוסף הפנימי, אחד אחד, ואז ה-generator ממשיך.</explanation>
+  </question>
+  <question id="prog_python_128" level="4">
+    <prompt lang="he">מעל def f() כתוב @b, ומעליו @a. מה זה f אחר כך?</prompt>
+    <answer correct="false">b(a(f))</answer>
+    <answer correct="false">a(f) ו-b(f) בנפרד</answer>
+    <answer correct="false">a(b)(f)</answer>
+    <answer correct="true">a(b(f))</answer>
+    <explanation lang="he">decorators מופעלים מלמטה למעלה: הקרוב ל-def עוטף את f קודם, וזה שמעליו עוטף את התוצאה.</explanation>
+  </question>
+  <question id="prog_python_129" level="4">
+    <prompt lang="he">מה עושה @functools.wraps(func) על פונקציית ה-wrapper הפנימית של decorator?</prompt>
+    <answer correct="false">מאיצה את ה-wrapper</answer>
+    <answer correct="false">שומרת במטמון את התוצאות שלו</answer>
+    <answer correct="true">מעתיקה אליו את השם וה-docstring של func</answer>
+    <answer correct="false">תופסת את החריגות של func</answer>
+    <explanation lang="he">בלי wraps, הפונקציה המעוטרת הייתה מציגה את __name__ ואת __doc__ של ה-wrapper במקום את שלה.</explanation>
+  </question>
+  <question id="prog_python_130" level="4">
+    <prompt lang="he">בפונקציה עם @contextlib.contextmanager, איזו מילת מפתח מסמנת איפה רץ בלוק ה-with?</prompt>
+    <answer correct="true">yield</answer>
+    <answer correct="false">return</answer>
+    <answer correct="false">await</answer>
+    <answer correct="false">pass</answer>
+    <explanation lang="he">הקוד שלפני yield הוא ההכנה, הערך שמוחזר ב-yield עובר ל-as, והקוד שאחריו רץ כשהבלוק מסתיים.</explanation>
+  </question>
+  <question id="prog_python_131" level="4">
+    <prompt lang="he">מה עושה raise בלי ארגומנט בתוך בלוק except?</prompt>
+    <answer correct="false">מעלה RuntimeError חדשה</answer>
+    <answer correct="false">מסיימת את התוכנית בשקט</answer>
+    <answer correct="false">גורמת ל-SyntaxError</answer>
+    <answer correct="true">מעלה שוב את החריגה שבטיפול</answer>
+    <explanation lang="he">raise בלי ארגומנט מעלה מחדש את החריגה הנוכחית עם ה-traceback המקורי, למשל אחרי שרשמו אותה ללוג.</explanation>
+  </question>
+  <question id="prog_python_132" level="4">
+    <prompt lang="he">למה except Exception: לא תופס KeyboardInterrupt?</prompt>
+    <answer correct="false">מערכת ההפעלה מטפלת בה קודם</answer>
+    <answer correct="true">היא יורשת מ-BaseException ולא מ-Exception</answer>
+    <answer correct="false">היא בכלל לא חריגה</answer>
+    <answer correct="false">היא קורית רק ב-threads</answer>
+    <explanation lang="he">KeyboardInterrupt ו-SystemExit יורשות ישירות מ-BaseException, וכך Ctrl+C עדיין עוצר את התוכנית.</explanation>
+  </question>
+  <question id="prog_python_133" level="4">
+    <prompt lang="he">ל-class Shape(ABC) יש @abstractmethod בשם area שלא מומש. מה עושה Shape()?</prompt>
+    <answer correct="false">יוצרת אובייקט כרגיל</answer>
+    <answer correct="false">מחזירה None</answer>
+    <answer correct="true">מעלה TypeError</answer>
+    <answer correct="false">מעלה NotImplementedError</answer>
+    <explanation lang="he">אי אפשר ליצור מופע של מחלקה שיש לה מתודות מופשטות שלא מומשו. תת-מחלקה צריכה להגדיר את area קודם.</explanation>
+  </question>
+  <question id="prog_python_134" level="4">
+    <prompt lang="he">בתוך class Bank, תחת איזה שם מאפיין נשמר הערך של self.__pin = 1?</prompt>
+    <answer correct="false">__pin</answer>
+    <answer correct="false">_pin</answer>
+    <answer correct="true">_Bank__pin</answer>
+    <answer correct="false">Bank.pin</answer>
+    <explanation lang="he">שמות עם שני קווים תחתונים בהתחלה מקבלים את שם המחלקה (name mangling) כדי למנוע התנגשות בתת-מחלקות. זו לא פרטיות אמיתית.</explanation>
+  </question>
+  <question id="prog_python_135" level="4">
+    <prompt lang="he">בהינתן class C: items = [] ו-a, b = C(), C(), אחרי a.items.append(1), מה הערך של b.items?</prompt>
+    <answer correct="true">[1]</answer>
+    <answer correct="false">[]</answer>
+    <answer correct="false">שגיאת AttributeError</answer>
+    <answer correct="false">None</answer>
+    <explanation lang="he">items הוא מאפיין של המחלקה: רשימה אחת שמשותפת לכל המופעים. רשימה נפרדת לכל אובייקט מגדירים ב-__init__.</explanation>
+  </question>
+  <question id="prog_python_136" level="4">
+    <prompt lang="he">מה עושה @dataclass(frozen=True)?</prompt>
+    <answer correct="false">מונעת ירושה מהמחלקה</answer>
+    <answer correct="true">הופכת את השדות לקריאה בלבד אחרי היצירה</answer>
+    <answer correct="false">שומרת מופעים בדיסק</answer>
+    <answer correct="false">מאפשרת מופע אחד בלבד</answer>
+    <explanation lang="he">הצבה לשדה מעלה אז FrozenInstanceError, ועם eq=True, שהוא ברירת המחדל, המחלקה מקבלת גם __hash__.</explanation>
+  </question>
+  <question id="prog_python_137" level="4">
+    <prompt lang="he">ב-dataclass, איך נותנים לשדה רשימה ריקה חדשה כברירת מחדל?</prompt>
+    <answer correct="false">tags: list = []</answer>
+    <answer correct="false">tags: list = list</answer>
+    <answer correct="false">tags = list()</answer>
+    <answer correct="true">tags: list = field(default_factory=list)</answer>
+    <explanation lang="he">dataclass דוחה ברירת מחדל [] רגילה עם ValueError. default_factory יוצר רשימה חדשה לכל מופע.</explanation>
+  </question>
+  <question id="prog_python_138" level="4">
+    <prompt lang="he">באיזו מתודה של obj משתמשת print([obj]) כדי להציג אותו?</prompt>
+    <answer correct="true">__repr__</answer>
+    <answer correct="false">__str__</answer>
+    <answer correct="false">__format__</answer>
+    <answer correct="false">__print__</answer>
+    <explanation lang="he">אוספים מציגים את הפריטים שלהם עם repr(), אף ש-print קוראת ל-str() על הרשימה עצמה.</explanation>
+  </question>
+  <question id="prog_python_139" level="4">
+    <prompt lang="he">מה הערך של True + True?</prompt>
+    <answer correct="false">True</answer>
+    <answer correct="false">"TrueTrue"</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">שגיאת TypeError</answer>
+    <explanation lang="he">bool היא תת-מחלקה של int: בחשבון True מתנהג כמו 1 ו-False כמו 0.</explanation>
+  </question>
+  <question id="prog_python_140" level="4">
+    <prompt lang="he">מה מדפיסה print(-2 ** 2)?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">0.25</answer>
+    <answer correct="false">שגיאה</answer>
+    <answer correct="true">-4</answer>
+    <explanation lang="he">** קושר חזק יותר מסימן המינוס, ולכן קודם מחושב 2 ** 2 = 4, ורק אחר כך מופעל המינוס.</explanation>
+  </question>
+  <question id="prog_python_141" level="4">
+    <prompt lang="he">מה מחזירה round(2.5)?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">2.5</answer>
+    <answer correct="false">3.0</answer>
+    <explanation lang="he">round מעגלת חצאים מדויקים למספר הזוגי הקרוב (banker's rounding), ולכן 2.5 נותן 2 ו-3.5 נותן 4.</explanation>
+  </question>
+  <question id="prog_python_142" level="4">
+    <prompt lang="he">שני המשתנים a ו-b מכילים את המספר 1000. האם מובטח ש-a is b יחזיר True?</prompt>
+    <answer correct="true">לא, זה פרט מימוש</answer>
+    <answer correct="false">כן, מספרים שווים הם תמיד אותו אובייקט</answer>
+    <answer correct="false">כן, לכל מספר מתחת ל-10,000</answer>
+    <answer correct="false">לא, is תמיד מחזיר False על int</answer>
+    <explanation lang="he">אם מספרים שווים הם אותו אובייקט זה פרט מימוש שיכול להשתנות. מספרים תמיד משווים עם ==.</explanation>
+  </question>
+  <question id="prog_python_143" level="4">
+    <prompt lang="he">כאשר x = 5, מה הערך של f"{x=}"?</prompt>
+    <answer correct="false">"5"</answer>
+    <answer correct="false">"x"</answer>
+    <answer correct="true">"x=5"</answer>
+    <answer correct="false">"True"</answer>
+    <explanation lang="he">המפרט =, שנוסף ב-Python 3.8, מציג את טקסט הביטוי ואחריו את הערך שלו, וזה שימושי לדיבוג.</explanation>
+  </question>
+  <question id="prog_python_144" level="4">
+    <prompt lang="he">אחרי a = [1, 2, 3]; a[1:2] = [7, 8, 9], מה הערך של a?</prompt>
+    <answer correct="false">[1, [7, 8, 9], 3]</answer>
+    <answer correct="true">[1, 7, 8, 9, 3]</answer>
+    <answer correct="false">[1, 7, 3]</answer>
+    <answer correct="false">שגיאת ValueError</answer>
+    <explanation lang="he">הצבה לחיתוך מחליפה את החלק הזה ברשימה בפריטים החדשים, והרשימה יכולה לגדול או לקטון.</explanation>
+  </question>
+  <question id="prog_python_145" level="4">
+    <prompt lang="he">מה הערך של list(zip(*[[1, 2], [3, 4]]))?</prompt>
+    <answer correct="false">[(1, 2), (3, 4)]</answer>
+    <answer correct="false">[1, 2, 3, 4]</answer>
+    <answer correct="false">[[1, 3], [2, 4]]</answer>
+    <answer correct="true">[(1, 3), (2, 4)]</answer>
+    <explanation lang="he">הכוכבית מפרקת את השורות לארגומנטים נפרדים, ו-zip מצמידה את העמודות שלהן, וכך המטריצה עוברת transpose.</explanation>
+  </question>
+  <question id="prog_python_146" level="4">
+    <prompt lang="he">אחרי from itertools import combinations, מה הערך של len(list(combinations("abcd", 2)))?</prompt>
+    <answer correct="true">6</answer>
+    <answer correct="false">12</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">16</answer>
+    <explanation lang="he">combinations בוחרת זוגות בלי חשיבות לסדר ובלי חזרות: 4 * 3 / 2 = 6. permutations הייתה נותנת 12 זוגות מסודרים.</explanation>
+  </question>
+  <question id="prog_python_147" level="4">
+    <prompt lang="he">למה להשתמש ב-collections.deque ולא ברשימה עבור תור FIFO?</prompt>
+    <answer correct="false">הוא שומר את הפריטים ממוינים</answer>
+    <answer correct="false">הוא מסיר כפילויות</answer>
+    <answer correct="true">הוספה והסרה בשני הקצוות ב-O(1)</answer>
+    <answer correct="false">הוא לא צורך זיכרון לפריטים</answer>
+    <explanation lang="he">deque.popleft() הוא O(1), ואילו list.pop(0) חייבת להזיז את כל שאר הפריטים, כלומר O(n).</explanation>
+  </question>
+  <question id="prog_python_148" level="4">
+    <prompt lang="he">מה עושה @functools.lru_cache?</prompt>
+    <answer correct="false">מגביל כמה פעמים הפונקציה יכולה לרוץ</answer>
+    <answer correct="true">זוכר תוצאות עבור ארגומנטים שחוזרים</answer>
+    <answer correct="false">מריץ את הפונקציה ב-thread</answer>
+    <answer correct="false">רושם כל קריאה ללוג</answer>
+    <explanation lang="he">lru_cache שומר תוצאות לפי הארגומנטים, כך שקריאה חוזרת מחזירה תשובה מיד. הארגומנטים חייבים להיות hashable.</explanation>
+  </question>
+  <question id="prog_python_149" level="4">
+    <prompt lang="he">למה אסור להשתמש ב-pickle.load על נתונים ממקור לא מהימן?</prompt>
+    <answer correct="false">הוא איטי מדי לקבצים גדולים</answer>
+    <answer correct="false">הוא קורא רק טקסט</answer>
+    <answer correct="false">הוא מוחק את הקובץ אחרי הקריאה</answer>
+    <answer correct="true">טעינת pickle יכולה להריץ כל קוד</answer>
+    <explanation lang="he">קובץ pickle יכול לגרום ל-Python לקרוא לכל פונקציה בזמן הטעינה. לנתונים לא מהימנים עדיף פורמט בטוח כמו JSON.</explanation>
+  </question>
+  <question id="prog_python_150" level="4">
+    <prompt lang="he">ב-build ברירת המחדל של CPython, למה threads לא מאיצים קוד Python עתיר חישוב?</prompt>
+    <answer correct="true">ה-GIL מריץ bytecode של thread אחד בכל רגע</answer>
+    <answer correct="false">threads לא יכולים לחלוק זיכרון</answer>
+    <answer correct="false">ה-threads של Python אינם threads אמיתיים</answer>
+    <answer correct="false">מערכת ההפעלה מגבילה את Python לליבה אחת</answer>
+    <explanation lang="he">ה-Global Interpreter Lock מאפשר רק ל-thread אחד להריץ bytecode של Python בכל רגע. לעבודה חישובית משתמשים בתהליכים.</explanation>
+  </question>
+  <question id="prog_python_151" level="4">
+    <prompt lang="he">ב-CPython הרגיל, באיזה סוג עבודה threads עוזרים הכי הרבה?</prompt>
+    <answer correct="false">חישובים מספריים כבדים</answer>
+    <answer correct="false">הקטנת צריכת הזיכרון</answer>
+    <answer correct="true">המתנה ל-I/O, כמו קריאות רשת</answer>
+    <answer correct="false">האצה של לולאה אחת</answer>
+    <explanation lang="he">thread שממתין ל-I/O משחרר את ה-GIL, וכך threads אחרים יכולים לרוץ בינתיים.</explanation>
+  </question>
+  <question id="prog_python_152" level="4">
+    <prompt lang="he">למה multiprocessing יכול להאיץ קוד Python עתיר חישוב?</prompt>
+    <answer correct="true">לכל תהליך יש interpreter ו-GIL משלו</answer>
+    <answer correct="false">הוא מסיר את ה-GIL מהתהליך הראשי</answer>
+    <answer correct="false">הוא מהדר את הקוד ל-C</answer>
+    <answer correct="false">התהליכים שלו חולקים את כל המשתנים</answer>
+    <explanation lang="he">תהליכים נפרדים רצים במקביל על כמה ליבות. המחיר הוא שצריך להעתיק נתונים ביניהם.</explanation>
+  </question>
+  <question id="prog_python_153" level="4">
+    <prompt lang="he">בהינתן async def f(): return 1, מה מתקבל מקריאה ל-f() בלי await?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">אובייקט coroutine</answer>
+    <answer correct="false">None</answer>
+    <answer correct="false">Future שכבר הסתיים</answer>
+    <explanation lang="he">קריאה לפונקציה אסינכרונית רק יוצרת coroutine. הוא רץ כשעושים לו await או מתזמנים אותו, למשל עם asyncio.run.</explanation>
+  </question>
+  <question id="prog_python_154" level="4">
+    <prompt lang="he">מה עושה await asyncio.gather(a(), b())?</prompt>
+    <answer correct="false">מריץ את a() עד הסוף ואז את b()</answer>
+    <answer correct="false">מריץ את a() ואת b() בשני תהליכים</answer>
+    <answer correct="false">מחזיר רק את התוצאה הראשונה</answer>
+    <answer correct="true">מריץ את שניהם במקביל ומחזיר את שתי התוצאות</answer>
+    <explanation lang="he">gather מתזמן את ה-coroutines יחד ומחזיר רשימה של התוצאות שלהן, לפי סדר ההעברה.</explanation>
+  </question>
+  <question id="prog_python_155" level="4">
+    <prompt lang="he">מודול מיובא פעמיים באותה תוכנית. כמה פעמים רץ הקוד ברמה העליונה שלו?</prompt>
+    <answer correct="true">פעם אחת</answer>
+    <answer correct="false">פעמיים</answer>
+    <answer correct="false">בכל פעם שמשתמשים באחד השמות שלו</answer>
+    <answer correct="false">אף פעם</answer>
+    <explanation lang="he">הייבוא הראשון מריץ את המודול ושומר אותו ב-sys.modules. ייבואים מאוחרים יותר משתמשים במודול השמור.</explanation>
+  </question>
+  <question id="prog_python_156" level="4">
+    <prompt lang="he">באיזה סדר PEP 8 מקבץ את משפטי ה-import?</prompt>
+    <answer correct="false">מקומיים, צד שלישי, ספרייה סטנדרטית</answer>
+    <answer correct="false">לפי סדר האלף-בית, בלי קבוצות</answer>
+    <answer correct="true">ספרייה סטנדרטית, צד שלישי, מקומיים</answer>
+    <answer correct="false">צד שלישי, ספרייה סטנדרטית, מקומיים</answer>
+    <explanation lang="he">PEP 8 שם את ה-imports בראש הקובץ בשלוש קבוצות, עם שורה ריקה בין קבוצה לקבוצה.</explanation>
+  </question>
+  <question id="prog_python_157" level="4">
+    <prompt lang="he">מה ממליץ עיקרון ה-EAFP ב-Python?</prompt>
+    <answer correct="false">לבדוק כל תנאי לפני שפועלים</answer>
+    <answer correct="true">פשוט לנסות את הפעולה ולטפל בחריגה</answer>
+    <answer correct="false">לצאת הכי מהר שאפשר בשגיאה</answer>
+    <answer correct="false">להימנע מחריגות בקוד production</answer>
+    <explanation lang="he">EAFP פירושו "קל יותר לבקש סליחה מאשר רשות": משתמשים ב-try / except במקום בהרבה בדיקות if מראש.</explanation>
+  </question>
+  <question id="prog_python_158" level="4">
+    <prompt lang="he">מתי רץ בלוק ה-else של לולאת for?</prompt>
+    <answer correct="false">כשגוף הלולאה מעלה שגיאה</answer>
+    <answer correct="false">רק כשהאוסף ריק</answer>
+    <answer correct="false">אחרי כל סיבוב</answer>
+    <answer correct="true">כשהלולאה מסתיימת בלי break</answer>
+    <explanation lang="he">else רץ אם הלולאה הסתיימה כרגיל. break מדלג עליו, וזה מתאים ללולאות חיפוש שאולי לא ימצאו דבר.</explanation>
+  </question>
+  <question id="prog_python_159" level="4">
+    <prompt lang="he">איך asyncio מריץ הרבה משימות בבת אחת?</prompt>
+    <answer correct="true">thread אחד מחליף משימות בכל await</answer>
+    <answer correct="false">הוא פותח thread לכל משימה</answer>
+    <answer correct="false">הוא פותח תהליך לכל משימה</answer>
+    <answer correct="false">הוא מריץ משימות על ה-GPU</answer>
+    <explanation lang="he">לולאת האירועים (event loop) רצה ב-thread אחד, והמשימות מחזירות לה שליטה בנקודות await. זה ריבוי משימות שיתופי.</explanation>
+  </question>
+  <question id="prog_python_160" level="4">
+    <prompt lang="he">בשביל מה משמש הקובץ pyproject.toml?</prompt>
+    <answer correct="false">רשימת החבילות שמותקנות במחשב</answer>
+    <answer correct="false">אחסון של סביבה וירטואלית</answer>
+    <answer correct="true">מטא-דאטה של הפרויקט, בנייה והגדרות כלים</answer>
+    <answer correct="false">ההגדרות הגלובליות של Python</answer>
+    <explanation lang="he">הוא תוקנן ב-PEP 518 וב-PEP 621, ומגדיר איך לבנות את הפרויקט, את התלויות שלו ואת ההגדרות של כלים.</explanation>
+  </question>
+  <question id="prog_python_161" level="5">
+    <prompt lang="he">בלוק ה-try של פונקציה מריץ return 1, ובלוק ה-finally שלה מריץ return 2. מה מוחזר?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">(1, 2)</answer>
+    <answer correct="false">None</answer>
+    <explanation lang="he">finally רץ אחרי שנקבע ערך ההחזרה, וה-return שלו מחליף אותו. החל מ-Python 3.14 מוצגת על כך אזהרה.</explanation>
+  </question>
+  <question id="prog_python_162" level="5">
+    <prompt lang="he">מה קובע raise ValueError() from err בחריגה החדשה?</prompt>
+    <answer correct="false">את ההודעה שלה ל-str(err)</answer>
+    <answer correct="false">את ה-__traceback__ שלה ל-err</answer>
+    <answer correct="false">את ה-__context__ שלה ל-None</answer>
+    <answer correct="true">את ה-__cause__ שלה ל-err</answer>
+    <explanation lang="he">from קובע את __cause__, וה-traceback מציין שהחריגה הראשונה הייתה הסיבה הישירה לחריגה החדשה.</explanation>
+  </question>
+  <question id="prog_python_163" level="5">
+    <prompt lang="he">בתוך בלוק except, מה עושה raise NewError() from None?</prompt>
+    <answer correct="true">מסתירה את השגיאה המקורית מה-traceback</answer>
+    <answer correct="false">לא מעלה כלום</answer>
+    <answer correct="false">מעלה במקום זאת את השגיאה המקורית</answer>
+    <answer correct="false">מנקה את כל המטפלים בחריגות</answer>
+    <explanation lang="he">from None קובע את __suppress_context__, ולכן החלק "During handling of the above exception" לא מוצג.</explanation>
+  </question>
+  <question id="prog_python_164" level="5">
+    <prompt lang="he">במה מטפל except*, שנוסף ב-Python 3.11?</prompt>
+    <answer correct="false">בכל סוגי החריגות בבת אחת</answer>
+    <answer correct="false">בחריגות מכל ה-threads</answer>
+    <answer correct="true">בחלקים התואמים של ExceptionGroup</answer>
+    <answer correct="false">רק בחריגות מקוד אסינכרוני</answer>
+    <explanation lang="he">ExceptionGroup אורז כמה חריגות יחד. כל סעיף except* מטפל בחריגות שתואמות לסוג שלו.</explanation>
+  </question>
+  <question id="prog_python_165" level="5">
+    <prompt lang="he">מה קורה כש-__exit__ של מנהל הקשר מחזירה True אחרי חריגה בבלוק?</prompt>
+    <answer correct="false">החריגה מועלית פעמיים</answer>
+    <answer correct="false">בלוק ה-with רץ שוב</answer>
+    <answer correct="false">התוכנית יוצאת</answer>
+    <answer correct="true">החריגה מושתקת</answer>
+    <explanation lang="he">ערך אמת מ-__exit__ אומר ל-Python שהחריגה טופלה, והקוד שאחרי ה-with ממשיך לרוץ.</explanation>
+  </question>
+  <question id="prog_python_166" level="5">
+    <prompt lang="he">מה קורה למשפטי assert כש-Python רצה עם הדגל -O?</prompt>
+    <answer correct="false">הם הופכים לאזהרות</answer>
+    <answer correct="true">הם מוסרים ולא רצים בכלל</answer>
+    <answer correct="false">הם רצים פעמיים</answer>
+    <answer correct="false">הם מדפיסים במקום להעלות חריגה</answer>
+    <explanation lang="he">הדגל -O קובע את __debug__ ל-False ומסיר את ה-asserts, ולכן אסור להשתמש ב-assert לבדיקת קלט של משתמשים.</explanation>
+  </question>
+  <question id="prog_python_167" level="5">
+    <prompt lang="he">מוגדרות class X(A, B) ו-class Y(B, A), ואז class Z(X, Y). מה קורה?</prompt>
+    <answer correct="true">TypeError: אין MRO עקבי</answer>
+    <answer correct="false">ה-MRO של Z הוא Z, X, Y, A, B</answer>
+    <answer correct="false">ה-MRO של Z הוא Z, X, A, Y, B</answer>
+    <answer correct="false">Python בוחרת את A ראשונה בשקט</answer>
+    <explanation lang="he">X דורשת את A לפני B, ו-Y דורשת את B לפני A. אלגוריתם C3 לא יכול לקיים את שתי הדרישות, ולכן יצירת Z נכשלת.</explanation>
+  </question>
+  <question id="prog_python_168" level="5">
+    <prompt lang="he">מוגדרת class D(B, C), ו-B ו-C יורשות מ-A. עבור אובייקט D, למה קוראת super().m() בתוך B.m?</prompt>
+    <answer correct="false">A.m</answer>
+    <answer correct="false">שוב B.m</answer>
+    <answer correct="true">C.m</answer>
+    <answer correct="false">object.m</answer>
+    <explanation lang="he">super() הולכת לפי ה-MRO של type(self), שהוא D, B, C, A. המחלקה שאחרי B שם היא C, ולא A, מחלקת האב של B.</explanation>
+  </question>
+  <question id="prog_python_169" level="5">
+    <prompt lang="he">מחלקה מגדירה __eq__ אבל לא __hash__. מה קורה כשמכניסים אובייקט שלה ל-set?</prompt>
+    <answer correct="false">הוא עובר hash לפי id() כרגיל</answer>
+    <answer correct="false">ה-hash מחושב בעזרת __eq__</answer>
+    <answer correct="false">זה עובד אבל מודפסת אזהרה</answer>
+    <answer correct="true">TypeError: unhashable type</answer>
+    <explanation lang="he">הגדרת __eq__ קובעת את __hash__ ל-None, ולכן האובייקטים אינם hashable עד שמגדירים גם __hash__.</explanation>
+  </question>
+  <question id="prog_python_170" level="5">
+    <prompt lang="he">מה עושה הגדרת __slots__ = ("x",) במחלקה?</prompt>
+    <answer correct="false">הופכת את x למאפיין לקריאה בלבד</answer>
+    <answer correct="true">מאפשרת רק את x כמאפיין וחוסכת זיכרון</answer>
+    <answer correct="false">מאיצה רק קריאות למתודות</answer>
+    <answer correct="false">יוצרת setter עבור x</answer>
+    <explanation lang="he">למופעים יש מקומות קבועים ואין להם __dict__, ולכן הם צורכים פחות זיכרון, ומאפיין אחר מעלה AttributeError.</explanation>
+  </question>
+  <question id="prog_python_171" level="5">
+    <prompt lang="he">במה שונה __new__ מ-__init__?</prompt>
+    <answer correct="true">__new__ יוצרת אותו, __init__ מאתחלת אותו</answer>
+    <answer correct="false">__new__ רצה אחרי __init__</answer>
+    <answer correct="false">אלה שני שמות לאותה מתודה</answer>
+    <answer correct="false">__new__ קיימת רק ב-dataclasses</answer>
+    <explanation lang="he">__new__ היא מתודה סטטית שבונה ומחזירה את המופע. היא חשובה בסוגים שאינם ניתנים לשינוי וב-singletons.</explanation>
+  </question>
+  <question id="prog_python_172" level="5">
+    <prompt lang="he">מה קורה כש-__init__ של מחלקה מחזירה 5?</prompt>
+    <answer correct="false">האובייקט החדש הופך ל-5</answer>
+    <answer correct="false">מתעלמים מה-5 בשקט</answer>
+    <answer correct="false">SyntaxError בזמן ההגדרה</answer>
+    <answer correct="true">TypeError כשיוצרים אובייקט</answer>
+    <explanation lang="he">__init__ חייבת להחזיר None. Python בודקת זאת בכל יצירת אובייקט ומעלה TypeError אם לא.</explanation>
+  </question>
+  <question id="prog_python_173" level="5">
+    <prompt lang="he">איזה ערך __add__ צריכה להחזיר עבור אופרנד לא נתמך, כדי ש-Python תנסה את הצד השני?</prompt>
+    <answer correct="false">None</answer>
+    <answer correct="false">False</answer>
+    <answer correct="true">NotImplemented</answer>
+    <answer correct="false">NotImplementedError</answer>
+    <explanation lang="he">החזרת NotImplemented מאפשרת ל-Python לנסות את __radd__ של האופרנד השני, ולהעלות TypeError אם גם זה נכשל.</explanation>
+  </question>
+  <question id="prog_python_174" level="5">
+    <prompt lang="he">על איזה פרוטוקול בנויים property, classmethod ו-staticmethod?</prompt>
+    <answer correct="false">פרוטוקול האיטרטורים</answer>
+    <answer correct="true">פרוטוקול ה-descriptors</answer>
+    <answer correct="false">פרוטוקול ה-buffer</answer>
+    <answer correct="false">פרוטוקול מנהלי ההקשר</answer>
+    <explanation lang="he">descriptor הוא מאפיין של מחלקה עם __get__ (ואולי גם __set__ או __delete__) ששולט בגישה למאפיין.</explanation>
+  </question>
+  <question id="prog_python_175" level="5">
+    <prompt lang="he">מה מחזירה type(int)?</prompt>
+    <answer correct="true">&lt;class 'type'&gt;</answer>
+    <answer correct="false">&lt;class 'int'&gt;</answer>
+    <answer correct="false">&lt;class 'object'&gt;</answer>
+    <answer correct="false">&lt;class 'class'&gt;</answer>
+    <explanation lang="he">גם מחלקות הן אובייקטים. המחלקה של מחלקה היא ה-metaclass שלה, וה-metaclass שמשמש כברירת מחדל הוא type.</explanation>
+  </question>
+  <question id="prog_python_176" level="5">
+    <prompt lang="he">מה הערך של {True: "a", 1: "b"}?</prompt>
+    <answer correct="false">{True: 'a', 1: 'b'}</answer>
+    <answer correct="false">{1: 'b'}</answer>
+    <answer correct="false">{True: 'a'}</answer>
+    <answer correct="true">{True: 'b'}</answer>
+    <explanation lang="he">True == 1 ולשניהם אותו hash, ולכן הם מפתח אחד. אובייקט המפתח הראשון נשאר, והערך האחרון גובר.</explanation>
+  </question>
+  <question id="prog_python_177" level="5">
+    <prompt lang="he">בהינתן t = ([1],), מה קורה בהרצת t[0] += [2]?</prompt>
+    <answer correct="true">TypeError, אבל t[0] כבר [1, 2]</answer>
+    <answer correct="false">TypeError, ו-t לא משתנה</answer>
+    <answer correct="false">t[0] הופך ל-[1, 2] בלי שגיאה</answer>
+    <answer correct="false">SyntaxError</answer>
+    <explanation lang="he">האופרטור += קודם מרחיב את הרשימה במקום, ואז מנסה להציב אותה בחזרה ב-tuple, וההצבה הזאת נכשלת.</explanation>
+  </question>
+  <question id="prog_python_178" level="5">
+    <prompt lang="he">אחרי d = dict.fromkeys(["a", "b"], []); d["a"].append(1), מה הערך של d["b"]?</prompt>
+    <answer correct="false">[]</answer>
+    <answer correct="false">שגיאת KeyError</answer>
+    <answer correct="true">[1]</answer>
+    <answer correct="false">None</answer>
+    <explanation lang="he">fromkeys משתמשת באותו אובייקט רשימה כערך של כל המפתחות. לרשימות נפרדות כותבים {k: [] for k in keys}.</explanation>
+  </question>
+  <question id="prog_python_179" level="5">
+    <prompt lang="he">בהינתן def gen(): x = yield 1; yield x * 10, ואחרי g = gen(); next(g), מה מחזיר g.send(5)?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="true">50</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">1</answer>
+    <explanation lang="he">send(5) ממשיך את ה-yield שעצר, וה-yield הזה מקבל את הערך 5. לכן x הוא 5, וה-yield הבא נותן 50.</explanation>
+  </question>
+  <question id="prog_python_180" level="5">
+    <prompt lang="he">פונקציית generator מריצה return 7 אחרי ה-yield האחרון. לאן הולך ה-7?</prompt>
+    <answer correct="true">ל-StopIteration.value</answer>
+    <answer correct="false">הוא מוחזר ב-yield כפריט אחרון</answer>
+    <answer correct="false">ל-__dict__ של ה-generator</answer>
+    <answer correct="false">הוא מעלה TypeError</answer>
+    <explanation lang="he">return מסיים את ה-generator ושומר את הערך ב-StopIteration.value. ביטוי yield from מחזיר את הערך הזה.</explanation>
+  </question>
+  <question id="prog_python_181" level="5">
+    <prompt lang="he">מעל def f() כתוב @retry(3). מה retry(3) צריכה להחזיר?</prompt>
+    <answer correct="false">את המספר 3</answer>
+    <answer correct="false">את f העטופה הסופית</answer>
+    <answer correct="false">מחלקה</answer>
+    <answer correct="true">decorator שמקבל את f</answer>
+    <explanation lang="he">Python קוראת קודם ל-retry(3), ואז מפעילה את התוצאה על f. לכן decorator עם ארגומנטים דורש שלוש רמות של פונקציות.</explanation>
+  </question>
+  <question id="prog_python_182" level="5">
+    <prompt lang="he">אחרי from itertools import groupby, מה הערך של [k for k, _ in groupby("aabaa")]?</prompt>
+    <answer correct="false">['a', 'b']</answer>
+    <answer correct="true">['a', 'b', 'a']</answer>
+    <answer correct="false">['b', 'a']</answer>
+    <answer correct="false">['a', 'a', 'b', 'a', 'a']</answer>
+    <explanation lang="he">groupby מקבצת רק רצפים של איברים שווים וסמוכים, ולכן בדרך כלל ממיינים קודם כדי לקבל קבוצה אחת לכל מפתח.</explanation>
+  </question>
+  <question id="prog_python_183" level="5">
+    <prompt lang="he">ב-Python 3.12 ומעלה, מה הערך של list(itertools.batched("abcde", 2))?</prompt>
+    <answer correct="false">[('a', 'b'), ('c', 'd')]</answer>
+    <answer correct="false">['ab', 'cd', 'e']</answer>
+    <answer correct="true">[('a', 'b'), ('c', 'd'), ('e',)]</answer>
+    <answer correct="false">[('a', 'c', 'e'), ('b', 'd')]</answer>
+    <explanation lang="he">batched, שנוספה ב-3.12, מחלקת אוסף ל-tuples של n פריטים. ה-tuple האחרון יכול להיות קצר יותר.</explanation>
+  </question>
+  <question id="prog_python_184" level="5">
+    <prompt lang="he">באיזה תחביר של Python 3.12 מגדירים פונקציה גנרית?</prompt>
+    <answer correct="true">def first[T](xs: list[T]) -&gt; T:</answer>
+    <answer correct="false">def first&lt;T&gt;(xs: list&lt;T&gt;) -&gt; T:</answer>
+    <answer correct="false">generic T: def first(xs) -&gt; T:</answer>
+    <answer correct="false">def first(xs: list[T]) with T:</answer>
+    <explanation lang="he">PEP 695 מאפשר לכתוב פרמטרי סוג בסוגריים מרובעים אחרי שם הפונקציה, בלי לייבא TypeVar.</explanation>
+  </question>
+  <question id="prog_python_185" level="5">
+    <prompt lang="he">מה עושה type Point = tuple[float, float] ב-Python 3.12 ומעלה?</prompt>
+    <answer correct="false">קוראת לפונקציה type()</answer>
+    <answer correct="false">יוצרת מחלקה חדשה בשם Point</answer>
+    <answer correct="false">בודקת את הסוג של ערך</answer>
+    <answer correct="true">יוצרת כינוי סוג (type alias) בשם Point</answer>
+    <explanation lang="he">משפט type מ-PEP 695 יוצר TypeAliasType שמוערך בעצלות, ובודקי סוגים מתייחסים אליו ככינוי לסוג.</explanation>
+  </question>
+  <question id="prog_python_186" level="5">
+    <prompt lang="he">מה מחלקה שמבוססת על typing.Protocol מאפשרת לבודק סוגים לעשות?</prompt>
+    <answer correct="false">לאכוף סוגים בזמן ריצה</answer>
+    <answer correct="false">לטפל בפרוטוקולי רשת</answer>
+    <answer correct="true">להתאים סוגים לפי מתודות, לא לפי ירושה</answer>
+    <answer correct="false">להאיץ קריאות למתודות</answer>
+    <explanation lang="he">Protocol מאפשר structural typing: כל מחלקה עם המתודות הנכונות מתאימה, גם בלי לרשת ממנו.</explanation>
+  </question>
+  <question id="prog_python_187" level="5">
+    <prompt lang="he">מה מסיר ה-build האופציונלי free-threaded של CPython, שהוצג בגרסה 3.13?</prompt>
+    <answer correct="false">את ה-garbage collector</answer>
+    <answer correct="true">את ה-GIL</answer>
+    <answer correct="false">את ספירת ההפניות</answer>
+    <answer correct="false">את המודול threading</answer>
+    <explanation lang="he">PEP 703 יצר build בלי Global Interpreter Lock, כך ש-threads יכולים להריץ קוד Python על כמה ליבות בו-זמנית.</explanation>
+  </question>
+  <question id="prog_python_188" level="5">
+    <prompt lang="he">כמה threads מריצים count += 1 על int משותף. האם מובטח שהסכום הסופי נכון?</prompt>
+    <answer correct="false">כן, ה-GIL הופך את זה לאטומי</answer>
+    <answer correct="false">כן, כי int אינו ניתן לשינוי</answer>
+    <answer correct="false">לא, threads לא יכולים לחלוק int</answer>
+    <answer correct="true">לא, הקריאה, החיבור והכתיבה יכולים להשתלב</answer>
+    <explanation lang="he">count += 1 הוא כמה צעדי bytecode, ומעבר בין threads באמצע יכול לאבד עדכון. מגינים עליו עם Lock.</explanation>
+  </question>
+  <question id="prog_python_189" level="5">
+    <prompt lang="he">בשיטת ההפעלה spawn, למה קוד multiprocessing צריך if __name__ == "__main__":?</prompt>
+    <answer correct="true">תהליכי הבן מייבאים שוב את המודול הראשי</answer>
+    <answer correct="false">זה מאיץ את התהליכים</answer>
+    <answer correct="false">זה מכבה את ה-GIL</answer>
+    <answer correct="false">זה נדרש רק ב-Linux</answer>
+    <explanation lang="he">spawn, ברירת המחדל ב-Windows וב-macOS, מייבא מחדש את הסקריפט בכל תהליך בן. קוד לא מוגן היה מפעיל תהליכים שוב.</explanation>
+  </question>
+  <question id="prog_python_190" level="5">
+    <prompt lang="he">איך multiprocessing מעביר ארגומנטים לתהליך עובד?</prompt>
+    <answer correct="false">משתף את אותם אובייקטים בזיכרון</answer>
+    <answer correct="false">שולח רק את שמות המשתנים</answer>
+    <answer correct="false">ממיר אותם ל-JSON</answer>
+    <answer correct="true">עושה להם pickle ושולח עותק</answer>
+    <explanation lang="he">לתהליכים יש זיכרון נפרד, ולכן ארגומנטים ותוצאות עוברים pickle. שינויים בתהליך הבן לא מגיעים לתהליך האב.</explanation>
+  </question>
+  <question id="prog_python_191" level="5">
+    <prompt lang="he">מה קורה כש-coroutine קוראת ל-time.sleep(5) בתוך event loop של asyncio שרץ?</prompt>
+    <answer correct="false">רק המשימה הזאת ממתינה</answer>
+    <answer correct="false">מועלית שגיאה</answer>
+    <answer correct="true">כל ה-event loop קופא ל-5 שניות</answer>
+    <answer correct="false">Python הופכת את זה ל-asyncio.sleep</answer>
+    <explanation lang="he">time.sleep חוסם את ה-thread שמריץ את הלולאה, ולכן אף משימה אחרת לא רצה. משתמשים ב-await asyncio.sleep(5).</explanation>
+  </question>
+  <question id="prog_python_192" level="5">
+    <prompt lang="he">מה עושה asyncio.create_task(coro())?</prompt>
+    <answer correct="false">מריצה את coro ב-thread חדש</answer>
+    <answer correct="true">מתזמנת אותה לריצה במקביל על הלולאה</answer>
+    <answer correct="false">מריצה את coro עד הסוף מיד</answer>
+    <answer correct="false">מפעילה תהליך חדש</answer>
+    <explanation lang="he">המשימה מתחילה לרוץ בנקודת ה-await הבאה. צריך לשמור הפניה אליה, אחרת היא עלולה להיאסף באמצע הריצה.</explanation>
+  </question>
+  <question id="prog_python_193" level="5">
+    <prompt lang="he">ב-asyncio.TaskGroup (מגרסה 3.11), מה קורה כשמשימה אחת נכשלת?</prompt>
+    <answer correct="false">מתעלמים מהכישלון</answer>
+    <answer correct="false">המשימה שנכשלה רצה שוב</answer>
+    <answer correct="false">ה-event loop נעצר</answer>
+    <answer correct="true">השאר מבוטלות ומועלית ExceptionGroup</answer>
+    <explanation lang="he">TaskGroup מבטלת את שאר המשימות, וביציאה מ-async with מעלה את השגיאות יחד ב-ExceptionGroup.</explanation>
+  </question>
+  <question id="prog_python_194" level="5">
+    <prompt lang="he">אילו מתודות צריכות להיות לאובייקט כדי לעבור עליו עם async for?</prompt>
+    <answer correct="false">__iter__ ו-__next__</answer>
+    <answer correct="false">רק __await__</answer>
+    <answer correct="true">__aiter__ ו-__anext__</answer>
+    <answer correct="false">__aenter__ ו-__aexit__</answer>
+    <explanation lang="he">async for קורא ל-__aiter__ פעם אחת, ואז עושה await ל-__anext__ עד שהיא מעלה StopAsyncIteration.</explanation>
+  </question>
+  <question id="prog_python_195" level="5">
+    <prompt lang="he">איך CPython משחררת את רוב האובייקטים שכבר לא בשימוש?</prompt>
+    <answer correct="false">רק בעזרת garbage collector תקופתי</answer>
+    <answer correct="true">בספירת הפניות, ועוד אוסף מעגלים</answer>
+    <answer correct="false">רק כשהתוכנית מסתיימת</answer>
+    <answer correct="false">רק כשהקוד קורא ל-del</answer>
+    <explanation lang="he">אובייקט משתחרר ברגע שמספר ההפניות אליו יורד ל-0. המודול gc מוצא מעגלי הפניות שהספירה מפספסת.</explanation>
+  </question>
+  <question id="prog_python_196" level="5">
+    <prompt lang="he">למה משמש בעיקר המודול weakref?</prompt>
+    <answer correct="false">ליצירת העתקים עמוקים של אובייקטים</answer>
+    <answer correct="false">לנעילת אובייקטים בין threads</answer>
+    <answer correct="true">להפניה לאובייקט בלי להשאיר אותו בחיים</answer>
+    <answer correct="false">להפיכת אובייקטים לבלתי ניתנים לשינוי</answer>
+    <explanation lang="he">הפניה חלשה לא מגדילה את מונה ההפניות, ולכן האובייקט עדיין יכול להשתחרר. זה מתאים למטמונים.</explanation>
+  </question>
+  <question id="prog_python_197" level="5">
+    <prompt lang="he">מה מריצה הפקודה python -m mypkg כש-mypkg הוא package?</prompt>
+    <answer correct="false">רק את mypkg/__init__.py</answer>
+    <answer correct="false">את mypkg/main.py</answer>
+    <answer correct="false">את כל המודולים ב-mypkg</answer>
+    <answer correct="true">את mypkg/__main__.py</answer>
+    <explanation lang="he">הדגל -m מייבא את ה-package, כך ש-__init__.py רץ, ואז מריץ את __main__.py שלו כתוכנית הראשית.</explanation>
+  </question>
+  <question id="prog_python_198" level="5">
+    <prompt lang="he">במה שונה @functools.cached_property מ-@property?</prompt>
+    <answer correct="true">מחושב פעם אחת לכל מופע ואז נשמר</answer>
+    <answer correct="false">שומר ערך אחד לכל המופעים</answer>
+    <answer correct="false">מחושב כשהמחלקה נוצרת</answer>
+    <answer correct="false">אי אפשר לקרוא אותו מבחוץ</answer>
+    <explanation lang="he">הגישה הראשונה מריצה את המתודה ושומרת את התוצאה ב-__dict__ של המופע. קריאות מאוחרות יותר מדלגות על המתודה.</explanation>
+  </question>
+  <question id="prog_python_199" level="5">
+    <prompt lang="he">למחלקה יש __getitem__ אבל אין __iter__. האם לולאת for יכולה לעבור על האובייקטים שלה?</prompt>
+    <answer correct="false">לא, מועלית TypeError</answer>
+    <answer correct="false">רק אם יש לה גם __len__</answer>
+    <answer correct="true">כן, עם 0, 1, 2... עד IndexError</answer>
+    <answer correct="false">רק בתת-מחלקות של list</answer>
+    <explanation lang="he">כשאין __iter__, הפונקציה iter() חוזרת לפרוטוקול הרצפים הישן וקוראת ל-__getitem__ עם אינדקסים עולים.</explanation>
+  </question>
+  <question id="prog_python_200" level="5">
+    <prompt lang="he">ב-Python 3, x לא הוגדר מעולם. אחרי [x for x in range(3)], מה עושה print(x)?</prompt>
+    <answer correct="false">מדפיסה 2</answer>
+    <answer correct="true">מעלה NameError</answer>
+    <answer correct="false">מדפיסה 3</answer>
+    <answer correct="false">מדפיסה [0, 1, 2]</answer>
+    <explanation lang="he">ל-comprehension יש טווח משלו, ולכן משתנה הלולאה שלו לא דולף החוצה, בניגוד למשתנה של לולאת for.</explanation>
+  </question>
+</question-bank>

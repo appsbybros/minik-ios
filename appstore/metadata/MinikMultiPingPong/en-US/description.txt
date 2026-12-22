@@ -1,41 +1,42 @@
 More players. More angles. A new way to rally.
 
-Multiplayer Ping Pong brings a colorful twist to table tennis. Play a classic two-player match, try a three-player table or take on the four-sided cross table. Watch the ball, choose your target and turn a simple return into a clever shot.
+Multiplayer Ping Pong brings a colorful twist to table tennis. Play a classic two-player match, try a three-player table or take on the four-sided cross table, with house players or with friends online. Watch the ball, choose your target and turn a simple return into a clever shot.
 
 BUILD YOUR SKILLS, DAY BY DAY
-Explore a 30-stage daily skill journey: serve to a called court, aim at golden islands, paint shapes, protect your side and practice team passes and smashes. Earn a bonus for your first completed stage of the day, then keep playing at your own pace. Missing a day never erases your progress. Later cycles develop the same skills with more demanding challenges.
+Explore a 30-stage daily skill journey: serve to a marked court, aim at golden islands, paint shapes, protect your side and practice team passes and smashes. Earn a bonus for your first completed stage of the day, then keep playing at your own pace. Missing a day never erases your progress, and later cycles raise the goals.
 
 PICK A PARTNER. BUILD THE PLAY.
-Team up with a chosen house player for two against one or two against two. Choose your teammate and opponents, pass to your partner and set up a smash. Double-tap to set up your teammate; a well-timed swipe turns a received set into a faster attacking shot. The learning guide and daily challenges help you practice the teamwork.
-
-Choose Team play in a three- or four-player friendly game. Teammates share one score. Friends keep their own nicknames and avatars. The room creator taps players to arrange the teams or add house players; start when all places are filled and selected friends are connected. Team play is available for friendly games; individual tournaments keep Winner takes all and Elimination.
+Choose Team play in a three- or four-player friendly game: you and a teammate against one or two opponents, sharing one score. Double-tap to set the ball up for your teammate, and swipe through a raised ball to smash it. Play with house players, or create an online team room and share its code with friends. The guide and the daily journey help you practice the teamwork.
 
 ONE TABLE, MORE POSSIBILITIES
-In three- and four-player games, each player has their own arm of the table. Send the ball across the net to another player, switch your target and stay ready for the next return. A clear target indicator helps you follow who is receiving the shot.
+In three- and four-player games, each player has their own arm of the table. Send the ball across the net to any other player, switch your target and stay ready for the next return. A clear marker shows who the ball is going to.
+
+PORTRAIT OR LANDSCAPE
+Every game plays in portrait or landscape. Turn your device, or on a phone tap the rotate button, even with auto-rotate off. In landscape the game fills the whole screen with a bigger table, and the scores and buttons sit in one slim strip across the top.
+
+CHOOSE YOUR CAMERA
+In three- and four-player games, the camera button switches between the whole table, with every player in view, and a follow camera with bigger courts that follow the ball. You always see who is sending the ball to you.
+
+BALL ASSISTANCE
+Need more time? Turn on Ball assistance in Settings: the camera zooms in as the ball comes to you, and gentle slow motion gives you longer for your return. Use either one, or both.
 
 CONTROLS THAT GROW WITH YOU
-Beginner controls help with the timing: move your paddle into position and it returns the ball automatically. A small sideways swipe chooses who receives it. Standard puts return timing in your hands. Pro adds the challenge of a precise swipe. Choose the control level that feels right and practice at your own pace.
+One control level applies to the whole app: Starter, unless you choose another. Change it in Settings, in the daily journey, in the guide or when you set up a game. Beginner returns the ball by itself when your paddle meets it; a small swipe left or right chooses who receives it. Starter gives you a longer window to tap or swipe and aim. Standard puts the return in your hands, and faster swipes add power. Pro asks for a well-timed swipe that controls direction and power.
 
 LEARN WITH MINIK
-The interactive guide introduces the table, serving, returning and choosing a target. Watch the demonstrations, try the exercises and carry what you learn into a match.
+The interactive guide introduces the table, serving, returning, choosing a target, team sets and scoring. Watch the demonstrations, try each exercise yourself and carry what you learn into a match.
 
 MEET THE HOUSE PLAYERS
-Choose your avatar and face a colorful cast including Minik, Miniko, Kyra, Flare, Gaya, Mia and June. Different opponents bring their own playing styles to the table. Start a friendly game with house players for a quick table tennis challenge.
+Choose your avatar: your character plays for you at the table, also in classic one-on-one matches. Face a colorful cast including Minik, Miniko, Kyra, Flare, Gaya, Mia and June. Different opponents bring their own playing styles.
 
-INDIVIDUAL GAME TYPES
-Winner takes all: race to the target score. In a three- or four-player rally, a successful shot can add a point to the hitter and cost the receiver a point; ordinary scores stop at zero.
-Elimination: stay in the game as players drop out. The table changes with the remaining players, and a classic two-player duel can decide the final winner.
+GAME TYPES FOR THREE OR FOUR PLAYERS
+Winner takes all: the first player to reach the target wins. If someone misses your good shot, or returns it into the net, out or onto their own side: you +1, they −1. If your serve is not legal: you −1, nobody else changes. Scores never go below 0.
+Elimination: drop below 0 and you're out. When someone reaches the target, the lowest score is out and the rest restart from 0. A two-player final duel can decide the winner.
 
 BUILD YOUR OWN TOURNAMENT
-Choose a round-robin competition or a knockout tournament. Follow the table assignments, results and progress between rounds. House players can fill the empty places, so you can start a tournament without waiting for a full group.
-
-BRIGHT, PLAYFUL TABLE TENNIS
-Expressive characters, colorful tables and clear scores make each match easy to follow. Play a short friendly match or come back to an unfinished competition.
+Choose a round-robin competition or a knockout tournament. Follow the table assignments, results and progress between rounds. Invite friends with a code and let house players fill the empty places, so you can start without waiting for a full group.
 
 Choose your paddle position. Pick your target. Keep the rally going.
-
-SUNSET RALLIES
-Play three- and four-player matches in portrait or landscape on a sunset terrace. Your chosen character joins you at the paddle, with a clear view of the table and scores.
 
 Apps By Bros
 Support: appsbybros.dev@gmail.com

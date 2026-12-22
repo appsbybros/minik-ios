@@ -248,6 +248,7 @@ private final class SharedFlag: @unchecked Sendable {
         var roster: [(String, Node)] = []
         var hostNode = AmuduCodec.member(identity.copy(id: uid))
         hostNode["slot"] = "0"
+        hostNode.merge(joining()) { _, joining in joining }
         roster.append((uid, hostNode))
         // A league keeps its own chosen house players; a private room never reuses a human avatar.
         let candidates = inLeague ? house : AmuduCharacters.availableBots(humans: [identity], requested: house)
@@ -389,6 +390,9 @@ private final class SharedFlag: @unchecked Sendable {
                 }
                 var n = AmuduCodec.member(self.identity.copy(id: me))
                 n["slot"] = String(index)
+                n.merge(self.joining()) { _, joining in joining }
+                // "ready" is set at once: the lobby has no Ready any more, and an older host still waits for it before Start.
+                n["ready"] = true
                 r.child("members/" + me).setValue(n) { [weak self] failure, _ in
                     MainActor.assumeIsolated {
                         guard let self else { return }
@@ -422,7 +426,8 @@ private final class SharedFlag: @unchecked Sendable {
                     return
                 }
                 if self.active && !self.closed {
-                    r.child("members/" + me).updateChildValues(["connected": true, "motionProtocol": MotionState.VERSION, "gameProtocol": 2])
+                    r.child("members/" + me).updateChildValues(["connected": true, "motionProtocol": MotionState.VERSION, "gameProtocol": 2,
+                                                                "readyStep": ReadyGate.STEP])
                 }
             }
         }
@@ -444,6 +449,12 @@ private final class SharedFlag: @unchecked Sendable {
             self.syncRole()
             self.maybeWorld()
             self.lobby()
+            if ReadyGate.excluded(self.meta).contains(self.uid) && !self.leftOut {
+                self.leftOut = true
+                self.model?.leftOutOfGame(self.code)
+                return
+            }
+            self.readyUi()
         }
         watch("members") { [weak self] n in
             self?.membersChanged(n)
@@ -473,17 +484,20 @@ private final class SharedFlag: @unchecked Sendable {
             if humansElsewhere.contains(where: { oldMembers[$0.key] == nil }) { model?.sound("connected") }
             let becameReady = humansElsewhere.contains { entry in
                 let before = node(oldMembers[entry.key])
-                return node(entry.value).flag("ready") && !before.isEmpty && !before.flag("ready")
+                return node(entry.value).flag("playReady") && !before.isEmpty && !before.flag("playReady")
             }
             if becameReady { model?.sound("ready") }
         }
-        let removed = members[uid] != nil && n[uid] == nil
+        // No members at all means the whole room was deleted (the meta watcher says the room has ended and keeps the
+        // results on screen); only a room that still has others in it can have removed this player.
+        let removed = members[uid] != nil && !n.isEmpty && n[uid] == nil
         oldMembers = n
         members = n
         if removed {
             model?.removedFromLobby(code)
             return
         }
+        readyUi()
         maintainCleanup()
         if authority && !starting && !reconciling && meta.str("phase") == "lobby" {
             let humanArt = n.values.filter { !node($0).flag("bot") }.map { node($0).str("character") }
@@ -523,54 +537,16 @@ private final class SharedFlag: @unchecked Sendable {
         let sig = AmuduCodec.describe(members) + meta.str("host")
         if sig == signature { return }
         signature = sig
-        let nodes = Kotlin.stableSorted(members.values.map { node($0) }) { slotNumber($0) < slotNumber($1) }
-        let players = nodes.map { AmuduCodec.readMember($0) }
-        let ready = Set(members.filter { node($0.value).flag("ready") }.map { $0.key })
-        let me = uid
-        model?.lobby(code: code, players: players, ready: ready, uid: me, host: authority, onReady: { [weak self] in
-            guard let self, let r = self.room else { return }
-            r.child("members/\(me)/ready").setValue(true)
-        }, onStart: { [weak self] in
+        let players = ReadyGate.order(members).map { AmuduCodec.readMember(node(members[$0])) }
+        model?.lobby(code: code, players: players, uid: uid, host: authority, onStart: { [weak self] in
             self?.start()
         }, gameConfig: try? AmuduCodec.readConfig(node(meta["config"])))
-    }
-
-    /// Android `startWithoutUnready`: the host starts without the humans who are not Ready (they leave the room).
-    func startWithoutUnready() {
-        if !authority || starting || meta.str("phase") != "lobby" { return }
-        guard let r = room else { return }
-        let excluded = members.filter { $0.key != uid && !node($0.value).flag("bot") && !node($0.value).flag("ready") }
-        if members.count - excluded.count < 2 {
-            status(tr("At least 2 players are required to start a game.", "צריך לפחות 2 שחקנים כדי להתחיל משחק."))
-            return
-        }
-        var changes: [AnyHashable: Any] = [:]
-        for (id, v) in excluded {
-            changes["members/" + id] = NSNull()
-            changes["slots/" + node(v).str("slot")] = NSNull()
-        }
-        let gone = Set(excluded.keys)
-        r.updateChildValues(changes) { [weak self] error, _ in
-            MainActor.assumeIsolated {
-                guard let self else { return }
-                if let error {
-                    self.fail(error, "start without waiting players")
-                    return
-                }
-                self.members = self.members.filter { !gone.contains($0.key) }
-                self.start()
-            }
-        }
     }
 
     private func start() {
         if !authority || starting || meta.str("phase") != "lobby" { return }
         if reconciling {
             status(tr("Updating the house players. Tap Start in a moment.", "מעדכנים את שחקני הבית. לחצו התחלה בעוד רגע."))
-            return
-        }
-        if members.contains(where: { $0.key != uid && !node($0.value).flag("bot") && !node($0.value).flag("ready") }) {
-            status(tr("Everyone must be Ready.", "כולם צריכים להיות מוכנים."))
             return
         }
         guard let r = room else { return }
@@ -616,12 +592,15 @@ private final class SharedFlag: @unchecked Sendable {
             guard let self, let r = self.room else { return }
             let me = self.uid
             let lease = self.now() + 8000
+            // The game opens for everyone now, and waits in it until each player taps Ready.
+            let gate = ReadyGate.opened(self.now(), me)
             r.child("meta").runTransactionBlock({ d in
                 let host = d.childData(byAppendingPath: "host").value as? String
                 let phase = d.childData(byAppendingPath: "phase").value as? String
                 if host != me || phase != "lobby" { return TransactionResult.abort() }
                 d.childData(byAppendingPath: "phase").value = "playing"
                 d.childData(byAppendingPath: "leaseUntil").value = lease
+                d.childData(byAppendingPath: "readyGate").value = gate
                 return TransactionResult.success(withValue: d)
             }, andCompletionBlock: { [weak self] error, _, _ in
                 MainActor.assumeIsolated {
@@ -692,6 +671,173 @@ private final class SharedFlag: @unchecked Sendable {
         }
     }
 
+    // MARK: The Ready step (Android 5925fa6, `ReadyGate`): the game waits until every player taps Ready; the host may
+    // start without them.
+
+    private var readyOverlay: ReadyOverlay?
+    private var leftOut = false
+    private var gateWriting = false
+    private var lastReadyUi: Int64 = 0
+    private var handingOver = false
+    private var handOverSent = false
+    private var handOverTo = ""
+
+    private func joining() -> Node {
+        return ["readyStep": ReadyGate.STEP, "joinedAt": ServerValue.timestamp()]
+    }
+
+    /// Kotlin `value == false` on a transaction's data: only a stored Boolean false.
+    nonisolated static func storedFalse(_ value: Any?) -> Bool {
+        guard let n = value as? NSNumber, CFGetTypeID(n) == CFBooleanGetTypeID() else { return false }
+        return !n.boolValue
+    }
+
+    /// This player still has to tap Ready (a room opened by an older host has no Ready step).
+    func readyGateOpen() -> Bool {
+        return ReadyGate.open(meta) && !ReadyGate.excluded(meta).contains(uid)
+    }
+
+    func attachReady(_ o: ReadyOverlay) {
+        readyOverlay = o
+        o.onReady = { [weak self] in self?.tapReady() }
+        o.onKeepWaiting = { [weak self] in self?.keepWaiting() }
+        o.onStartNow = { [weak self] in self?.startNow() }
+        readyUi()
+    }
+
+    private func tapReady() {
+        room?.child("members/\(uid)/playReady").setValue(true) { [weak self] error, _ in
+            MainActor.assumeIsolated {
+                if let error { self?.fail(error, "ready") }
+            }
+        }
+    }
+
+    private func keepWaiting() {
+        if !authority || !ReadyGate.open(meta) || handingOver { return }
+        room?.child("meta/readyGate/promptAt").setValue(now() + ReadyGate.askAfterMs) { [weak self] error, _ in
+            MainActor.assumeIsolated {
+                if let error { self?.fail(error, "ready") }
+            }
+        }
+    }
+
+    private func startNow() {
+        if !authority || !ReadyGate.open(meta) || handingOver { return }
+        guard let r = room else { return }
+        let missing = ReadyGate.waiting(members, meta).filter { $0 != uid }
+        if !ReadyGate.canStartWithout(members, meta, missing) { return }
+        // The host's game is the real one: the missing players leave it now, and their apps are told by excluded.
+        if let e = world { for id in missing { e.depart(id) } }
+        r.child("members/\(uid)/playReady").setValue(true)
+        var update: [AnyHashable: Any] = ["meta/readyGate/done": true]
+        for id in missing { update["meta/readyGate/excluded/\(id)"] = true }
+        r.updateChildValues(update) { [weak self] error, _ in
+            MainActor.assumeIsolated {
+                if let error { self?.fail(error, "start without waiting players") }
+            }
+        }
+    }
+
+    private func readyTick(_ stamp: Int64) {
+        if readyOverlay != nil && stamp - lastReadyUi >= 400 {
+            lastReadyUi = stamp
+            readyUi()
+        }
+    }
+
+    /// What the Ready screen shows, from the room as everyone sees it.
+    private func readyUi() {
+        guard let o = readyOverlay else { return }
+        if !ReadyGate.open(meta) {
+            if meta.str("phase") != "lobby" {
+                readyOverlay = nil
+                model?.readyDone()
+            }
+            return
+        }
+        let waiting = ReadyGate.waiting(members, meta)
+        let hebrew = identity.hebrew
+        let name: (String) -> String = { [members] id in
+            AmuduCodec.readMember(AmuduCodec.node(members[id])).displayName(hebrew: hebrew)
+        }
+        let players = ReadyGate.players(members, meta).map { id -> ReadyOverlay.Player in
+            let m = node(members[id])
+            return ReadyOverlay.Player(id: id, name: name(id), character: m.str("character"), ready: m.flag("playReady"), you: id == uid)
+        }
+        let others = waiting.filter { $0 != uid }
+        o.show(ReadyOverlay.State(meReady: !waiting.contains(uid), players: players, waiting: others.map(name),
+                                  asking: ReadyGate.asking(meta, members, uid, now()),
+                                  canStart: ReadyGate.canStartWithout(members, meta, others),
+                                  hostNow: authority && ReadyGate.gate(meta).str("firstHost") != uid))
+    }
+
+    /// The host holds its game while the Ready step is open, closes it when everyone is ready, and hands the host role
+    /// on when it was asked and did not answer in time.
+    private func readyHost(_ e: AmuduEngine, _ stamp: Int64) {
+        let open = ReadyGate.open(meta)
+        e.readyHold = open
+        if !open || gateWriting { return }
+        guard let r = room else { return }
+        if handingOver {
+            // No snapshot may still be on its way: after the hand-over the rules refuse this player's writes.
+            if !handOverSent && inflightSnapshots == 0 {
+                handOverSent = true
+                handOver()
+            }
+            return
+        }
+        if ReadyGate.waiting(members, meta).isEmpty {
+            gateWriting = true
+            r.child("meta/readyGate/done").setValue(true) { [weak self] _, _ in
+                MainActor.assumeIsolated { self?.gateWriting = false }
+            }
+            return
+        }
+        if ReadyGate.handOverDue(meta, stamp) {
+            guard let next = ReadyGate.nextHost(members, meta, uid) else {
+                gateWriting = true
+                r.child("meta/readyGate/promptAt").setValue(stamp) { [weak self] _, _ in
+                    MainActor.assumeIsolated { self?.gateWriting = false }
+                }
+                return
+            }
+            handOverTo = next
+            handOverSent = false
+            handingOver = true
+        }
+    }
+
+    private func handOver() {
+        guard let r = room else {
+            handingOver = false
+            return
+        }
+        let next = handOverTo
+        let me = uid
+        let stamp = now()
+        r.child("meta").runTransactionBlock({ d in
+            let host = d.childData(byAppendingPath: "host").value as? String
+            let phase = d.childData(byAppendingPath: "phase").value as? String
+            let gate = d.childData(byAppendingPath: "readyGate")
+            if host != me || phase != "playing" || !OnlineRoom.storedFalse(gate.childData(byAppendingPath: "done").value) {
+                return TransactionResult.abort()
+            }
+            d.childData(byAppendingPath: "host").value = next
+            let epoch = (d.childData(byAppendingPath: "epoch").value as? NSNumber)?.int64Value ?? 0
+            d.childData(byAppendingPath: "epoch").value = epoch + 1
+            d.childData(byAppendingPath: "leaseUntil").value = stamp + 8000
+            gate.childData(byAppendingPath: "promptAt").value = stamp
+            return TransactionResult.success(withValue: d)
+        }, andCompletionBlock: { [weak self] error, _, _ in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.handingOver = false
+                if let error { self.fail(error, "ready host") }
+            }
+        })
+    }
+
     /// Android `applyDepartures`: members who left a started game stop playing.
     private func applyDepartures() {
         for (id, value) in members where node(value).flag("left") { world?.depart(id) }
@@ -753,6 +899,7 @@ private final class SharedFlag: @unchecked Sendable {
                     }
                     self.world = engine
                     engine.onlineHuddles = true
+                    engine.readyHold = ReadyGate.open(self.meta)
                     for a in engine.actors where !a.member.bot && !self.node(self.members[a.member.id]).flag("connected") { a.move = V.zero }
                     self.watchCommands()
                     self.model?.present(engine, uid: self.uid, network: self)
@@ -907,7 +1054,8 @@ private final class SharedFlag: @unchecked Sendable {
         let stamp = now()
         if let database = db { LagDiagnostics.upload(database.reference(), uid: uid, host: authority) }
         view?.networkWaiting = !authority && (received == 0 || uptimeMs() - received > 4500)
-        if authority && stamp - lastHeartbeat > 2000 {
+        readyTick(stamp)
+        if authority && !handingOver && stamp - lastHeartbeat > 2000 {
             lastHeartbeat = stamp
             r.child("meta/leaseUntil").setValue(stamp + 8000)
         }
@@ -918,7 +1066,8 @@ private final class SharedFlag: @unchecked Sendable {
         if authority { e.connectedHumanIds = connectedHumans() }
         let event = e.events.last?.id ?? 0
         let interval: Int64 = event > publishedEvent ? 50 : Int64(1000 / e.config.snapshotHz)
-        if authority && inflightSnapshots < 4 && stamp - lastPublish >= interval {
+        if authority { readyHost(e, stamp) }
+        if authority && !handingOver && inflightSnapshots < 4 && stamp - lastPublish >= interval {
             lastPublish = stamp
             publishedEvent = event
             let publishingHuddle = e.phase == .huddle ? e.huddleSerial : 0
@@ -927,7 +1076,12 @@ private final class SharedFlag: @unchecked Sendable {
                 .allSatisfy { Kotlin.toInt($0.num("motionProtocol")) >= MotionState.VERSION }
             var shared = motionPublication.encode(e, AmuduCodec.shared(e), motionReady)
             shared["publishedAt"] = stamp
-            let next: Node = ["public": SnapshotWire.presentation(shared), "checkpoint": AmuduCodec.checkpoint(e, shared: shared)]
+            // While the Ready screen is open the players see a paused game: without this their playback clock (and older
+            // apps' too) would run ahead of the held game by the whole wait. Only the public copy: the checkpoint a new host
+            // starts from stays unpaused, and that host holds its game from meta/readyGate itself.
+            var visible = SnapshotWire.presentation(shared)
+            if e.readyHold { visible["sharedPause"] = true }
+            let next: Node = ["public": visible, "checkpoint": AmuduCodec.checkpoint(e, shared: shared)]
             let delta = SnapshotDelta.between(snapshotBaseline, next)
             if JSONSerialization.isValidJSONObject(delta) {
                 snapshotBaseline = next
@@ -998,6 +1152,7 @@ private final class SharedFlag: @unchecked Sendable {
         claiming = true
         let me = uid
         let stamp = now()
+        let answer = ReadyGate.answerMs
         r.child("meta").runTransactionBlock({ d in
             let lease = (d.childData(byAppendingPath: "leaseUntil").value as? NSNumber)?.int64Value ?? Int64.max
             if lease >= stamp || (d.childData(byAppendingPath: "phase").value as? String) != "playing" { return TransactionResult.abort() }
@@ -1005,6 +1160,12 @@ private final class SharedFlag: @unchecked Sendable {
             let epoch = (d.childData(byAppendingPath: "epoch").value as? NSNumber)?.int64Value ?? 0
             d.childData(byAppendingPath: "epoch").value = epoch + 1
             d.childData(byAppendingPath: "leaseUntil").value = stamp + 8000
+            // A Ready step whose host was asked and never answered asks the new host at once (Android 5925fa6).
+            let gate = d.childData(byAppendingPath: "readyGate")
+            let prompt = (gate.childData(byAppendingPath: "promptAt").value as? NSNumber)?.int64Value ?? 0
+            if OnlineRoom.storedFalse(gate.childData(byAppendingPath: "done").value) && prompt + answer <= stamp {
+                gate.childData(byAppendingPath: "promptAt").value = stamp
+            }
             return TransactionResult.success(withValue: d)
         }, andCompletionBlock: { [weak self] error, _, _ in
             MainActor.assumeIsolated {
@@ -1089,18 +1250,21 @@ private final class SharedFlag: @unchecked Sendable {
         }
         if huddleMeta.isEmpty || huddleMeta.str("leader") != uid || huddleWriting { return }
         let target = huddleMeta.str("target")
+        // No word anyone in the match already has, in the named player's gender (owner, 2026-12-18; Android 3ef1ec6).
+        let female = e.actor(target).map { AmuduCharacters.isFemale($0.member.character) }
         if huddleMeta.flag("botOnly") {
             if Double(now()) > huddleMeta.num("deadline") {
                 huddleWriting = true
-                writeHuddleResult(r, id, name: Words.suggestion(e.huddleSerial, hebrew: identity.hebrew), winner: "house")
+                writeHuddleResult(r, id, name: Words.fallback(e.huddleSerial, hebrew: identity.hebrew, used: Words.assigned(e.actors), female: female),
+                                  winner: "house")
             }
             return
         }
         let bots = members.filter { $0.key != target && e.actor($0.key)?.active == true && node($0.value).flag("bot") }
         let botIds = bots.keys.sorted(by: Kotlin.less)
-        var used = Array(huddleSuggestions.values)
+        var used = Array(huddleSuggestions.values) + Words.assigned(e.actors)
         for bid in botIds where huddleSuggestions[bid] == nil {
-            let word = Words.uniqueSuggestion(Int(Kotlin.hashCode(bid)), hebrew: node(bots[bid]).flag("hebrew"), used: used)
+            let word = Words.uniqueSuggestion(Int(Kotlin.hashCode(bid)), hebrew: node(bots[bid]).flag("hebrew"), used: used, female: female)
             if !Kotlin.isBlank(word) {
                 used.append(word)
                 r.child("huddles/\(id)/suggestions/\(bid)").setValue(word)
@@ -1116,7 +1280,7 @@ private final class SharedFlag: @unchecked Sendable {
         let deadline = huddleMeta.num("deadline")
         let early = Double(now()) >= deadline - e.config.huddleSeconds * 1000 + 2000 && eligible.allSatisfy { huddleVotes[$0] != nil }
         if Double(now()) >= deadline || early {
-            let fallback = Words.suggestion(e.huddleSerial, hebrew: identity.hebrew)
+            let fallback = Words.fallback(e.huddleSerial, hebrew: identity.hebrew, used: Words.assigned(e.actors), female: female)
             let humans = members.filter { e.actor($0.key)?.active == true && !node($0.value).flag("bot") }.map { $0.key }
             let eligibleProposals = huddleSuggestions.filter { $0.key.hasPrefix("word_") || (e.actor($0.key)?.active == true && $0.key != target) }
             let eligibleVotes = huddleVotes.filter { e.actor($0.key)?.active == true && $0.key != target }
@@ -1165,6 +1329,7 @@ private final class SharedFlag: @unchecked Sendable {
         guard let r = room else { return }
         let word = Words.nfkcTrim(text)
         if huddleSuggestions.values.contains(where: { Words.normalize($0) == Words.normalize(word) }) { return }
+        if let w = world, Words.taken(word, Words.assigned(w.actors)) { return }
         let h = huddleId
         let key = "word_" + Words.proposalKey(word)
         let me = uid
@@ -1371,7 +1536,8 @@ private final class SharedFlag: @unchecked Sendable {
     }
 
     func attach(_ v: ArenaView) {}
-    func startWithoutUnready() {}
+    func readyGateOpen() -> Bool { return false }
+    func attachReady(_ o: ReadyOverlay) {}
     func canFinishGame() -> Bool { return false }
     func endGame() {}
     func setPaused(_ value: Bool) {}

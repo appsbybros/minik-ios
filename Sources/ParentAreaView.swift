@@ -260,6 +260,10 @@ struct ParentAreaView: View {
             languageActionButtons(metrics: metrics)
                 .padding(.top, metrics.switchToButtons)
 
+            // Android 5700e01 ParentEmailEntry: "Free worksheets by email" until the parent signs up
+            // (Minik Plus and Minik Plus English; phone dialogs are at most 420 wide).
+            ParentEmailEntry(product: configuration.variant, tablet: metrics.dialogWidth > 420)
+
             // Accessibility text sizes keep the footer links in the scrolling card.
             if metrics.usesAccessibilityLayout {
                 languageExtraLinks(metrics: metrics)

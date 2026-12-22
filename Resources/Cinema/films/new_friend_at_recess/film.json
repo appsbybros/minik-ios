@@ -1,0 +1,91 @@
+{
+  "id": "new_friend_at_recess",
+  "order": 3,
+  "name": {
+    "he": "חבר חדש בהפסקה",
+    "en": "A New Friend at Recess"
+  },
+  "poster": "poster.webp",
+  "video": "video.mp4",
+  "narration": [
+    {
+      "atMs": 200,
+      "text": {
+        "he": "מיניק יצא לחצר בהפסקה.",
+        "en": "Minik went outside for recess.",
+        "voice": { "he": "מיניק יצא לחצר בַּהַפְסָקָה." }
+      }
+    },
+    {
+      "atMs": 1850,
+      "text": {
+        "he": "הוא ראה ילד עצוב שישב לבד על הספסל.",
+        "en": "He saw a sad boy sitting alone on a bench."
+      }
+    },
+    {
+      "atMs": 3770,
+      "text": {
+        "he": "מיניק הציע לו לשחק יחד.",
+        "en": "Minik invited him to play."
+      }
+    },
+    {
+      "atMs": 5850,
+      "text": {
+        "he": "השניים שיחקו בכדור,",
+        "en": "They played ball together,"
+      }
+    },
+    {
+      "atMs": 7800,
+      "text": {
+        "he": "והחבר שמח מאוד.",
+        "en": "and his new friend was very happy.",
+        "voice": { "he": "והחבר שָׂמַח מאוד." }
+      }
+    }
+  ],
+  "pictures": ["story_1.webp", "story_2.webp", "story_3.webp", "story_4.webp", "story_5.webp"],
+  "questions": [
+    {
+      "question": {
+        "he": "איך הילד הרגיש כשישב לבד על הספסל?",
+        "en": "How did the boy feel when he was sitting alone on the bench?"
+      },
+      "options": [
+        { "emotion": "happy", "name": { "he": "שמח", "en": "Happy" }, "picture": "feeling_happy.webp" },
+        { "emotion": "sad", "name": { "he": "עצוב", "en": "Sad" }, "picture": "feeling_sad.webp" },
+        { "emotion": "surprised", "name": { "he": "מופתע", "en": "Surprised" }, "picture": "feeling_surprised.webp" }
+      ],
+      "answer": "sad",
+      "feedback": {
+        "he": "נכון! הילד היה עצוב כשישב לבד על הספסל.",
+        "en": "That's right! The boy was sad when he was sitting alone on the bench."
+      }
+    },
+    {
+      "question": {
+        "he": "איך הילד הרגיש כשמיניק הציע לו לשחק יחד?",
+        "en": "How did the boy feel when Minik invited him to play?",
+        "voice": { "he": "איך הילד הרגיש כְּשֶׁמִינִק הציע לו לשחק יחד?" }
+      },
+      "options": [
+        { "emotion": "happy", "name": { "he": "שמח", "en": "Happy" }, "picture": "feeling_happy.webp" },
+        { "emotion": "sad", "name": { "he": "עצוב", "en": "Sad" }, "picture": "feeling_sad.webp" },
+        { "emotion": "surprised", "name": { "he": "מופתע", "en": "Surprised" }, "picture": "feeling_surprised.webp" }
+      ],
+      "answer": "happy",
+      "feedback": {
+        "he": "נכון! הילד שמח כשמיניק הציע לו לשחק יחד.",
+        "en": "That's right! The boy was happy when Minik invited him to play.",
+        "voice": { "he": "נכון! הילד שָׂמַח כְּשֶׁמִינִק הציע לו לשחק יחד" }
+      }
+    }
+  ],
+  "closing": {
+    "he": "מיניק שם לב שהחבר עצוב והציע לו לשחק יחד. גם אתם יכולים להזמין ילדים שיושבים לבד לשחק איתכם. אולי אפילו תכירו חבר חדש!",
+    "en": "Minik noticed that his friend was sad and invited him to play. You can invite children who are sitting alone to play with you, too. You might even make a new friend!",
+    "voice": { "he": "מיניק שָׂם לֵב שהחבר עצוב והציע לו לשחק יחד. גם אתם יכולים להזמין ילדים שיושבים לבד לשחק איתכם. אולי אפילו תכירו חבר חדש!" }
+  }
+}

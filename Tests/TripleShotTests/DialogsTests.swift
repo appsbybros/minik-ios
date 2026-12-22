@@ -121,20 +121,22 @@ final class DialogsTests: XCTestCase {
     }
 
     func testOverallRatingVectors() {
-        // OVR = (inside + midRange + threePoint + speed + strength + height + blocking + stealing + ballHandling) / 9.
+        // Android 6b21d6b (d01feaf): OVR = (inside + midRange + threePoint + speed + strength + jumping + blocking +
+        // stealing + ballHandling) / 9 (Jumping where Height was), over the owner's new ratings (Kyra and Gaya apart).
         let expected: [(id: String, name: String, ovr: Int)] = [
-            ("bob", "BOB", 59), ("woman_dark", "Maya", 74), ("rooza", "Rooza", 75), ("nova", "Mia Essence Skies", 85),
-            ("unicorn_32", "Sonic", 73), ("coach_67", "Coach 67", 74), ("zephyr", "Comet", 81), ("kyra", "Gaya", 81),
-            ("kyra_original", "Kyra", 81), ("flare", "FLARE", 82), ("ace_23", "Ace 23", 78), ("buddy_23", "Buddy 23", 70)
+            ("bob", "BOB", 59), ("woman_dark", "Maya", 77), ("rooza", "Rooza", 78), ("nova", "Mia", 85),
+            ("unicorn_32", "Dunkicorn", 70), ("coach_67", "Coach 67", 73), ("zephyr", "Comet", 85), ("kyra", "Gaya", 86),
+            ("kyra_original", "Kyra", 84), ("flare", "FLARE", 84), ("ace_23", "Ace 23", 81), ("buddy_23", "Buddy 23", 73)
         ]
         let all = TripleShotCharacterRoster.all
         XCTAssertEqual(all.map { $0.id }, expected.map { $0.id })
         for (p, e) in zip(all, expected) {
             let r = p.ratings
             let overall = (r.inside + r.midRange + r.threePoint + r.speed + r.strength
-                + r.height + r.blocking + r.stealing + r.ballHandling) / 9
+                + r.jumping + r.blocking + r.stealing + r.ballHandling) / 9
             XCTAssertEqual(p.displayName, e.name, p.id)
             XCTAssertEqual(overall, e.ovr, p.id)
+            XCTAssertEqual(TripleShotLiveSetupFragment().overall(profile: p), e.ovr, p.id)
         }
     }
 
@@ -270,14 +272,15 @@ final class DialogsTests: XCTestCase {
     // MARK: Courts
 
     func testCourtButtonVisibilityRules() {
-        // refreshPresentation: TEAM_MATCH shows only the four full courts, every other mode hides the team-only ones
-        // (the buttons are added in catalog order).
+        // refreshPresentation: TEAM_MATCH shows only the team courts (fea74ed: TripleShotCourtCatalog.teamCourtIds, the
+        // four magical courts too), every other mode hides the team-only ones (the buttons are added in catalog order).
         func visible(teamMatch: Bool) -> [String] {
             return TripleShotCourtCatalog.all.map { $0.id }.filter { id in
                 SetupState.courtButtonVisibility(id: id, isTeamFullCourt: teamMatch) == AView.VISIBLE
             }
         }
-        XCTAssertEqual(visible(teamMatch: true), ["sunset_pulse", "sunset_cove", "neon_tide", "neon_falls"])
+        XCTAssertEqual(visible(teamMatch: true), ["sunset_pulse", "sunset_cove", "neon_tide", "neon_falls",
+                                                  "skyforge_peaks", "frostline", "rain_break", "midnight_arena"])
         XCTAssertEqual(visible(teamMatch: false),
                        ["enchanted_forest", "sunset_pulse", "skyforge_peaks", "frostline", "rain_break", "midnight_arena"])
         XCTAssertEqual(TripleShotCourtCatalog.DEFAULT_ID, "enchanted_forest")
@@ -287,7 +290,7 @@ final class DialogsTests: XCTestCase {
         let s = makeState(currentHumanId: "woman_dark", currentBotId: "bob", seed: 42)
         for (mode, court, expected) in [
             (GameType.TEAM_MATCH, "enchanted_forest", "sunset_pulse"), (GameType.TEAM_MATCH, "neon_falls", "neon_falls"),
-            (GameType.TEAM_MATCH, "frostline", "sunset_pulse"), (GameType.ONE_ON_ONE, "neon_tide", "sunset_pulse"),
+            (GameType.TEAM_MATCH, "frostline", "frostline"), (GameType.ONE_ON_ONE, "neon_tide", "sunset_pulse"),
             (GameType.ONE_ON_ONE, "sunset_pulse", "sunset_pulse"), (GameType.ONE_ON_ONE, "rain_break", "rain_break"),
             (GameType.HORSE, "sunset_cove", "sunset_pulse"), (GameType.SHOOTING_CHALLENGE, "midnight_arena", "midnight_arena")
         ] {
@@ -353,9 +356,13 @@ final class DialogsTests: XCTestCase {
                 teammates: [],
                 opponents: [profile("bob")],
                 gameOrientation: TripleShotGameOrientation.LANDSCAPE,
-                courtId: "enchanted_forest"
+                courtId: "enchanted_forest",
+                defenseLevel: DefenseLevel.NORMAL
             )
         )
+        // The Defender choice travels with the selection (Android f5bc7f9).
+        s.selectedDefenseLevel = DefenseLevel.EASY
+        XCTAssertEqual(s.startSelection()?.defenseLevel, DefenseLevel.EASY)
         // A stale team size travels with Shooting Challenge / HORSE (harmless downstream).
         tapSize(s, 2)
         tapShooting(s)

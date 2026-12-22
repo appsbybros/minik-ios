@@ -24,6 +24,9 @@ final class AmuduEngine {
     var result: Outcome?
     var paused = false
     var onlineHuddles = false
+    /// Kotlin `readyHold`: held at the start until the players tap Ready (`ReadyGate`); nothing moves and no command
+    /// is taken (Android 5925fa6).
+    var readyHold = false
     var frozen = false
     var regroupPending = false
     var circleFormation = true
@@ -62,6 +65,23 @@ final class AmuduEngine {
     var infoUntil = 0.0
     var infoActor = ""
     var infoCode = ""
+    /// The called player's catch attempts on the current name-call ball, so a miss can say why (owner, 2026-12-18;
+    /// Android 3ef1ec6).
+    private var attemptFlight = ""
+    private var attemptAt = -1.0
+    private var attemptBandSeen = false
+    private var attemptReachSeen = false
+    private var attemptSlipped = false
+    private var bandEnterAt = -1.0
+    private var bandLeftAt = -1.0
+    /// Extra name-call catch reach, in court units, added to every ball's own reach (owner, 2026-12-18).
+    static let CALL_CATCH_EXTRA = 0.12
+
+    /// How far from the called player a name-call ball can be caught: the ball's reach, plus a little (owner,
+    /// 2026-12-18: a ball landing right beside the player was a miss). Running humans reach a bit less far.
+    func callCatchReach(_ a: GameActor) -> Double {
+        return config.ball.catchRadius * a.catchReach + AmuduEngine.CALL_CATCH_EXTRA
+    }
     var pendingHuddles: [String] = []
     var events: [GameEvent] = []
     var suggestions = OrderedStringMap()
@@ -134,12 +154,12 @@ final class AmuduEngine {
         phaseAt = time
     }
 
-    private func message(_ en: String, _ he: String, _ who: String = "", _ code: String = "") {
+    private func message(_ en: String, _ he: String, _ who: String = "", _ code: String = "", seconds: Double = 3.0) {
         infoEn = en
         infoHe = he
         infoActor = who
         infoCode = code
-        infoUntil = time + 3.0
+        infoUntil = time + seconds
     }
 
     func ballWithinReach(_ uid: String) -> Bool {
@@ -150,7 +170,8 @@ final class AmuduEngine {
             ball.height >= a.jumpHeight + 1.05 && ball.height <= a.jumpHeight + 2.0
         let attack = phase == .flight && uid != thrower && ball.height >= a.jumpHeight + 0.35 && ball.height <= a.jumpHeight + 2.05
         let catching = nameCall || attack
-        return (pickup || catching) && (ball.position - a.position).length() < config.ball.catchRadius + (pickup ? 0.60 : 0.10)
+        return (pickup || catching) &&
+            (ball.position - a.position).length() < config.ball.catchRadius + (pickup ? 0.60 : nameCall ? AmuduEngine.CALL_CATCH_EXTRA : 0.10)
     }
 
     func isFrozen() -> Bool { return frozen || phase == .aim }
@@ -208,7 +229,7 @@ final class AmuduEngine {
 
     @discardableResult
     func command(_ uid: String, _ eventId: String, _ cmd: GameCommand) -> Bool {
-        if result != nil || paused || Kotlin.isBlank(eventId) || eventId.utf16.count > 120 { return false }
+        if result != nil || paused || readyHold || Kotlin.isBlank(eventId) || eventId.utf16.count > 120 { return false }
         if !consumed.insert(eventId) { return false }
         if consumed.count > 8192 { consumed.removeFirst() }
         guard let a = actor(uid) else { return false }
@@ -288,7 +309,11 @@ final class AmuduEngine {
                 let wasRunning = a.actuallyMoving || a.move.length() > 0.08
                 a.catchProbability = CatchPhysics.probability(a, ball, actor(thrower), phase == .flight)
                 a.catchReadyAt = time
-                a.catchReach = wasRunning && !a.member.bot ? 0.82 : 1.0
+                a.catchReach = wasRunning && !a.member.bot ? 0.88 : 1.0
+                if phase == .air && uid == called {
+                    attemptFlight = ball.flightId
+                    attemptAt = time
+                }
                 if phase == .flight {
                     if let approach = AttackPhysics.approach(ball, a, config, windVector) {
                         a.catchHeight = approach.height - a.jumpHeight
@@ -443,6 +468,13 @@ final class AmuduEngine {
             other.catchUntil = 0.0
             other.nextThink = time + reaction(other)
         }
+        attemptFlight = ""
+        attemptAt = -1.0
+        attemptBandSeen = false
+        attemptReachSeen = false
+        attemptSlipped = false
+        bandEnterAt = -1.0
+        bandLeftAt = -1.0
         frozen = false
         circleFormation = false
         pickupAnchor = nil
@@ -586,7 +618,7 @@ final class AmuduEngine {
     }
 
     func tick(_ rawDt: Double) {
-        if paused || sharedPause || result != nil { return }
+        if paused || readyHold || sharedPause || result != nil { return }
         var left = Kotlin.clamp(rawDt, 0.0, 0.1)
         while left > 1e-9 {
             let dt = min(left, 1.0 / 120)
@@ -597,8 +629,9 @@ final class AmuduEngine {
 
     private func airborne(_ dt: Double) {
         if ball.burst { return }
-        let wind = (phase == .air || phase == .retrieve) ? GroundBounce.edgeWind(ball, config, windVector) : windVector
-        BallFlight.advance(&ball, dt, config.scene.gravity, wind)
+        let call = phase == .air || phase == .retrieve
+        let wind = call ? GroundBounce.edgeWind(ball, config, windVector) : windVector
+        BallFlight.advance(&ball, call ? dt * CallLob.timeWarp(config.scene, ball.height) : dt, config.scene.gravity, wind)
     }
 
     private func ground() {
@@ -706,7 +739,10 @@ final class AmuduEngine {
             ground()
             if was == .air {
                 transition(.retrieve)
-                message("Pick it up. Throw now, or call SPUD to stop runners.", "אספו את הכדור. זרקו מיד, או קראו עמודו כדי לעצור את הרצים.", called, "pickup")
+                let reason = missReason()
+                // A reason stays long enough to read (owner, 2026-12-18); the plain pickup note keeps its three seconds.
+                message("Pick it up. Throw now, or call SPUD to stop runners.", "אספו את הכדור. זרקו מיד, או קראו עמודו כדי לעצור את הרצים.", called,
+                        reason.isEmpty ? "pickup" : "pickup_" + reason, seconds: reason.isEmpty ? 3.0 : 5.0)
             }
             if was == .flight && !config.allowGroundHit {
                 miss("The ball touched the ground first.", "הכדור נגע קודם בקרקע.")
@@ -779,9 +815,18 @@ final class AmuduEngine {
     /// The AIR/RETRIEVE branch of `step`; returns true when Kotlin returns from `step`.
     private func nameCallContact() -> Bool {
         guard let target = actor(called) else { return true }
-        let inHands = ball.height >= target.jumpHeight + 1.05 && ball.height <= target.jumpHeight + 2.0
-        if (ball.vz < 0 || phase == .retrieve) && inHands && (ball.position - target.position).length() < config.ball.catchRadius * target.catchReach &&
-            time >= target.catchReadyAt && time < target.catchUntil && time >= target.duckUntil {
+        let inBand = (ball.vz < 0 || phase == .retrieve) && ball.height >= target.jumpHeight + 1.05 && ball.height <= target.jumpHeight + 2.0
+        let inReach = (ball.position - target.position).length() < callCatchReach(target)
+        let windowOpen = time >= target.catchReadyAt && time < target.catchUntil && time >= target.duckUntil
+        if phase == .air && inBand {
+            if bandEnterAt < 0 { bandEnterAt = time }
+            bandLeftAt = time
+            if windowOpen && attemptFlight == ball.flightId {
+                attemptBandSeen = true
+                if inReach { attemptReachSeen = true }
+            }
+        }
+        if inBand && inReach && windowOpen {
             if target.catchRoll < target.catchProbability {
                 target.catchUntil = 0.0
                 target.catchAt = time
@@ -807,6 +852,7 @@ final class AmuduEngine {
                 }
                 return true
             }
+            if phase == .air && attemptFlight == ball.flightId { attemptSlipped = true }
             target.catchUntil = 0.0
         }
         let bodyTop = time < target.duckUntil ? max(config.duckHeight, 1.4) : 1.6
@@ -819,12 +865,27 @@ final class AmuduEngine {
                         who: called, code: "paint_hit")
                 return true
             }
+            let reason = phase == .air ? missReason() : ""
             rebound(target)
             transition(.retrieve)
-            message("It bounced off you. Pick it up to throw.", "הכדור פגע בכם. אספו אותו כדי לזרוק.", called, "air_hit")
+            message("It bounced off you. Pick it up to throw.", "הכדור פגע בכם. אספו אותו כדי לזרוק.", called,
+                    reason.isEmpty ? "air_hit" : "pickup_" + reason, seconds: reason.isEmpty ? 3.0 : 5.0)
             return true
         }
         return false
+    }
+
+    /// Kotlin `missReason()`: why the called player's catch failed: early, late, far or slipped (the skill roll);
+    /// empty without an attempt. Only a person is told: house players need no explanation.
+    private func missReason() -> String {
+        guard let a = actor(called) else { return "" }
+        if a.member.bot || attemptFlight != ball.flightId || attemptAt < 0 { return "" }
+        if attemptSlipped { return "slipped" }
+        if attemptBandSeen && !attemptReachSeen { return "far" }
+        if attemptBandSeen { return "" }
+        if bandEnterAt >= 0 && attemptAt + CatchPhysics.window(a, config) <= bandEnterAt { return "early" }
+        if bandLeftAt >= 0 && attemptAt > bandLeftAt { return "late" }
+        return ""
     }
 
     /// The FLIGHT branch of `step`: resolve ground contact before any actor beyond the crossing point.
@@ -844,11 +905,14 @@ final class AmuduEngine {
             let body = BallContact.first(before, ball.position, beforeZ, ball.height, a.position, 0.28 + radius, a.jumpHeight - radius / 2,
                                          a.jumpHeight + height + radius / 2)
             // An outstretched hand is a real contact, not merely an animation beside a tiny torso collider.
+            // A ball that touched the ground cannot be caught (owner, 2026-12-18: a house player was given a catch on the
+            // rebound). Only the body can meet it then, and that is a tag only where ground contact is allowed.
             var hand: Double?
-            if reaching {
+            if reaching && ball.bounces == 0 {
                 let low = a.catchHeight < 1.05
                 hand = BallContact.first(before, ball.position, beforeZ, ball.height, a.position + a.facing * 0.58, 0.20 + radius,
                                          a.jumpHeight + (low ? 0.35 : 1.05), a.jumpHeight + (low ? 1.05 : 2.0))
+                if let h = hand, h > groundT { hand = nil }
             }
             let found = [body, hand].compactMap { $0 }
             if let t = found.min() { collisions.append((actor: a, t: t)) }
@@ -861,7 +925,8 @@ final class AmuduEngine {
             let z = beforeZ + (ball.height - beforeZ) * t
             ball.position = before + delta * t
             ball.height = z
-            let caught = time >= a.catchReadyAt && time < a.catchUntil && time >= a.duckUntil && z - a.jumpHeight >= 0.35 &&
+            let caught = ball.bounces == 0 && t <= groundT && time >= a.catchReadyAt && time < a.catchUntil && time >= a.duckUntil &&
+                z - a.jumpHeight >= 0.35 &&
                 z - a.jumpHeight <= 2.05 &&
                 a.catchRoll < a.catchProbability * min(AttackPhysics.catchFactor(a.catchHeight), AttackPhysics.catchFactor(z - a.jumpHeight))
             if caught {
@@ -986,6 +1051,8 @@ final class AmuduEngine {
         if phase != .huddle || uid == huddleTarget || actor(uid)?.active != true || !Words.validSuggestion(text) { return false }
         let word = Words.nfkcTrim(text)
         if suggestions.values.contains(where: { Words.normalize($0) == Words.normalize(word) }) { return false }
+        // A word someone in this match already has is not offered again (owner, 2026-12-18).
+        if Words.taken(word, Words.assigned(actors)) { return false }
         let key = suggestions[uid] == nil ? uid : uid + "~" + Words.proposalKey(word)
         suggestions[key] = word
         votes[uid] = key
@@ -1017,8 +1084,9 @@ final class AmuduEngine {
     }
 
     private func finishHuddleLocal() {
-        if suggestions.isEmpty {
-            suggestions["fallback"] = Words.suggestion(huddleSerial, hebrew: actor(huddleTarget)?.member.hebrew ?? false)
+        if suggestions.isEmpty, let t = actor(huddleTarget) {
+            suggestions["fallback"] = Words.fallback(huddleSerial, hebrew: t.member.hebrew, used: Words.assigned(actors),
+                                                     female: AmuduCharacters.isFemale(t.member.character))
         }
         // Kotlin `activeActors.singleOrNull { !it.member.bot }?.member?.id?.takeIf { it != huddleTarget }?.let { votes[it] }`.
         let humans = activeActors.filter { !$0.member.bot }
@@ -1481,8 +1549,10 @@ final class AmuduEngine {
         let helpers = activeActors.filter { $0.member.bot && $0.member.id != huddleTarget }
         for a in helpers {
             if time > a.nextThink && suggestions[a.member.id] == nil {
+                let female = actor(huddleTarget).map { AmuduCharacters.isFemale($0.member.character) }
                 let index = Int(random.nextInt(until: 10000))
-                propose(a.member.id, Words.uniqueSuggestion(index, hebrew: a.member.hebrew, used: suggestions.values))
+                propose(a.member.id, Words.uniqueSuggestion(index, hebrew: a.member.hebrew, used: suggestions.values + Words.assigned(actors),
+                                                            female: female))
                 a.nextThink = time + 1.0
             }
             if time > a.nextThink && !suggestions.isEmpty && votes[a.member.id] == nil {

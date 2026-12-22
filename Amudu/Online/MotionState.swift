@@ -39,6 +39,18 @@ enum MotionState {
         var b = readBall(n)
         var left = Kotlin.clamp(at - n.num("motionAt", at), 0.0, 30.0)
         if !active || b.holder != nil || b.burst { return b }
+        // Andromeda's high name-call ball moves faster above CallLob.WARP_FROM, exactly as on the host: step it there
+        // (Android 3ef1ec6).
+        if contain && c.scene == .andromeda {
+            var guardCount = 0
+            while left > 1e-8 && b.height > CallLob.WARP_FROM && guardCount < 6000 {
+                guardCount += 1
+                let step = min(left, 1.0 / 120)
+                BallFlight.advance(&b, step * CallLob.timeWarp(c.scene, b.height), c.scene.gravity, GroundBounce.edgeWind(b, c, wind))
+                GroundBounce.contain(&b, c)
+                left -= step
+            }
+        }
         // Analytic free flight; only iterate at a real wall/floor boundary, not once per video frame.
         for _ in 0..<32 {
             if left <= 1e-8 || (b.height <= 0.23001 && abs(b.vz) < 0.01 && b.velocity.length() < 0.01) { return b }
@@ -147,6 +159,16 @@ enum MotionState {
         out["actors"] = actors
         out["ball"] = ballNode(b)
         return out
+    }
+
+    /// Kotlin `ballAt`: the ball alone at another time, as `materialize` places it (Android 3ef1ec6).
+    static func ballAt(_ n: Node, _ at: Double) -> Ball {
+        let phase = n.str("phase")
+        guard let c = try? AmuduCodec.readConfig(AmuduCodec.node(n["config"])) else { return readBall(AmuduCodec.node(n["ball"])) }
+        let factor = (c.challengeStep < 0 && ["AIR", "RETRIEVE"].contains(phase)) ? c.callWindFactor : 1.0
+        return ball(AmuduCodec.node(n["ball"]), c, wind(c, Kotlin.toLong(n.num("seed"))) * factor, at,
+                    !n.flag("sharedPause") && ["AIR", "RETRIEVE", "FLIGHT", "RESOLVE"].contains(phase),
+                    contain: ["AIR", "RETRIEVE"].contains(phase))
     }
 
     static func wind(_ c: GameConfig, _ seed: Int64) -> V {

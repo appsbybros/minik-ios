@@ -28,6 +28,16 @@ enum SnapshotDelta {
 /// Android `SnapshotPlayback`: locally evaluates known paths continuously. The host alone decides catches, possession
 /// and score. Times are `uptimeMs()` milliseconds (Android `SystemClock.uptimeMillis()`).
 final class SnapshotPlayback {
+    /// Near a catch, hit or bounce the guest's ball runs at most this far ahead of the host's last snapshot
+    /// (Android 3ef1ec6).
+    static let OUTCOME_LEAD = 0.10
+    /// After such a moment a held ball rejoins the normal clock this much faster than real time.
+    static let CATCH_UP = 1.5
+    /// The time the ball is drawn at while it is held (NaN: the normal clock), for one flight.
+    private var ballShownAt = Double.nan
+    private var ballShownFlight = ""
+    /// The time the ball was drawn at on the previous frame of this flight (NaN: none yet).
+    private var ballDrawnAt = Double.nan
     private var state: Node = [:]
     private var received: Int64 = 0
     private var transit = 0.0
@@ -97,12 +107,27 @@ final class SnapshotPlayback {
             if !first && delta.length() < 2.0 { offsets[id] = delta }
             if first { facings[id] = a.facing }
         }
-        let b = AmuduCodec.node(projected["ball"])
+        // A held ball (see render) is compared with the new snapshot at the time it is drawn at, not at the clock's time.
+        let b = sameFlight && !ballShownAt.isNaN ? MotionState.ballNode(MotionState.ballAt(state, ballShownAt)) : AmuduCodec.node(projected["ball"])
         let projectedPosition = AmuduCodec.vector(b["position"])
         ballOffset = (sameFlight && oldBall.holder == nil && (oldBall.position - projectedPosition).length() < 2)
             ? oldBall.position - projectedPosition : V(0.0, 0.0)
         heightOffset = (sameFlight && oldBall.holder == nil && abs(oldBall.height - b.num("height")) < 2)
             ? oldBall.height - b.num("height") : 0.0
+    }
+
+    /// Kotlin `outcomePending`: a catch, hit or bounce the host may be deciding right now: the name-call ball low near
+    /// the called player, an attack throw near any player, or a bounce this guest has only predicted.
+    func outcomePending(_ e: AmuduEngine, _ b: Ball) -> Bool {
+        let phase = state.str("phase")
+        if phase != "AIR" && phase != "FLIGHT" { return false }
+        if b.bounces > Kotlin.toInt(AmuduCodec.node(state["ball"]).num("bounces")) { return true }
+        if phase == "AIR" {
+            guard let called = e.actor(state.str("called")) else { return false }
+            return b.vz < 0 && b.height < called.jumpHeight + 2.6 && (b.position - called.position).length() < e.config.ball.catchRadius + 1.2
+        }
+        let thrower = state.str("thrower")
+        return e.actors.contains { $0.active && $0.member.id != thrower && (b.position - $0.position).length() < 1.4 }
     }
 
     func render(_ e: AmuduEngine, _ now: Int64) {
@@ -135,6 +160,31 @@ final class SnapshotPlayback {
             facings[id] = a.facing
         }
         e.ball = MotionState.readBall(AmuduCodec.node(rendered["ball"]))
+        // Only the host decides a catch, a hit or the ground. Near such a moment the ball is shown at most OUTCOME_LEAD
+        // beyond the host's last snapshot, so a guest never sees it bounce and then land in a player's hands
+        // (owner, 2026-12-18: house players seemed to catch balls on the rebound).
+        // It never moves backwards: it waits until the host's next snapshot, then rejoins the normal clock smoothly.
+        if e.ball.holder != nil || paused || e.ball.flightId != ballShownFlight {
+            ballShownAt = Double.nan
+            ballDrawnAt = Double.nan
+            ballShownFlight = e.ball.flightId
+        }
+        let pending = e.ball.holder == nil && !paused && outcomePending(e, e.ball)
+        if pending || !ballShownAt.isNaN {
+            // A new hold starts where the previous frame drew the ball, before any bounce this guest only predicted.
+            let base = !ballShownAt.isNaN ? ballShownAt : (ballDrawnAt.isNaN ? renderTime : min(renderTime, ballDrawnAt))
+            var shown = min(renderTime, base + dt * (pending ? 1.0 : SnapshotPlayback.CATCH_UP))
+            if pending {
+                shown = max(base, min(shown, state.num("time") + SnapshotPlayback.OUTCOME_LEAD))
+                // The ball waits just above the ground until the host reports the bounce (or the catch).
+                if shown > base && MotionState.ballAt(state, shown).bounces > Kotlin.toInt(AmuduCodec.node(state["ball"]).num("bounces")) {
+                    shown = base
+                }
+            }
+            ballShownAt = !pending && shown >= renderTime - 1e-6 ? Double.nan : shown
+            if !ballShownAt.isNaN { e.ball = MotionState.ballAt(state, ballShownAt) }
+        }
+        ballDrawnAt = ballShownAt.isNaN ? renderTime : ballShownAt
         if let holder = e.ball.holder {
             if let a = e.actor(holder) { e.ball.position = a.position }
             return

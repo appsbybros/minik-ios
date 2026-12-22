@@ -1,0 +1,50 @@
+{
+  "id": "birthday_gift",
+  "order": 1,
+  "name": { "he": "מתנת יום ההולדת", "en": "The Birthday Gift" },
+  "poster": "poster.webp",
+  "video": "video.mp4",
+  "narration": [
+    {
+      "atMs": 200,
+      "text": { "he": "מיניק חגג יום הולדת וקיבל מכונית צעצוע במתנה.", "en": "Minik celebrated his birthday and got a toy car as a present." }
+    },
+    {
+      "atMs": 2300,
+      "text": { "he": "מיניק היה שמח מאוד!", "en": "Minik was very happy!" }
+    },
+    {
+      "atMs": 4300,
+      "text": { "he": "מיניק רץ בחדר עם המכונית.", "en": "Minik ran around the room with his toy car." }
+    },
+    {
+      "atMs": 6300,
+      "text": { "he": "פתאום, המכונית נפלה ונשברה.", "en": "Suddenly, the toy car fell and broke." }
+    },
+    {
+      "atMs": 8000,
+      "text": { "he": "מיניק הרגיש עצוב.", "en": "Minik felt sad." }
+    }
+  ],
+  "pictures": ["story_1.webp", "story_2.webp", "story_3.webp", "story_4.webp", "story_5.webp"],
+  "questions": [
+    {
+      "question": { "he": "איך מיניק הרגיש כשהמכונית נשברה?", "en": "How did Minik feel when his toy car broke?" },
+      "options": [
+        {
+          "emotion": "happy",
+          "name": { "he": "שמח", "en": "Happy" }
+        },
+        {
+          "emotion": "sad",
+          "name": { "he": "עצוב", "en": "Sad" }
+        },
+        {
+          "emotion": "angry",
+          "name": { "he": "כועס", "en": "Angry" }
+        }
+      ],
+      "answer": "sad"
+    }
+  ]
+}

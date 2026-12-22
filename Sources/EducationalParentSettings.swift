@@ -140,7 +140,8 @@ final class LanguageParentLevelSettingsRepository {
     }
 
     private func storageKey(name: String, product: ProductVariant) -> String {
-        "\(storageKeyPrefix).\(product.rawValue).\(name)"
+        // Learning Progress (Android a9a3f88): the words level has an English twin in Minik Plus.
+        LearningLanguageProgress.key("\(storageKeyPrefix).\(product.rawValue).\(name)", in: userDefaults, product: product)
     }
 }
 
