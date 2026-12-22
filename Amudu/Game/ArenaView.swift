@@ -789,7 +789,8 @@ final class ArenaView: UIView {
             ctx.setLineWidth(2)
             ctx.strokePath()
         }
-        if engine.phase == .air || engine.phase == .retrieve {
+        // Only on the called player's own screen; everyone else follows the ball's shadow (LandingRing).
+        if LandingRing.visible(engine, ownId) {
             drawLandingRing(ctx, engine.phase == .air ? engine.landing : engine.ball.position)
         }
         let pixel = 1 / max(traitCollection.displayScale, 1)
@@ -852,7 +853,7 @@ final class ArenaView: UIView {
         drawLighting(ctx, width, height)
         // Android Spud 0.35: in the morning, evening and night the shade dims the landing ring, so it is drawn again
         // above the shade, but not over the players.
-        if engine.config.daylight != .noon && (engine.phase == .air || engine.phase == .retrieve) {
+        if engine.config.daylight != .noon && LandingRing.visible(engine, ownId) {
             ctx.saveGState()
             for body in actorRects.values {
                 ctx.addRect(rect)

@@ -28,4 +28,34 @@ final class OwnerDec22Tests: XCTestCase {
         XCTAssertEqual(0xff1f8fff, ArenaView.landingBlue)
         XCTAssertEqual(0xffffe14a, ArenaView.landingYellow)
     }
+
+    /// The landing ring is shown only on the called player's own screen; in a bot's turn, or another online player's
+    /// turn, the others see only the ball's shadow (the owner, 2026-12-22; Android Spud 0.36).
+    func testTheLandingRingIsOnlyOnTheCalledPlayersOwnScreen() throws {
+        let e = try AmuduEngine(members: [Member("me", "miniko", "Alex"), Member("bot", "kyra", "Kyra", bot: true),
+                                          Member("friend", "mia", "Dana")],
+                                config: GameConfig(scene: .beach, participants: 3, actionSeconds: 0))
+        e.phase = .air
+        e.called = "me"
+        XCTAssertTrue(LandingRing.visible(e, "me"))
+        XCTAssertFalse(LandingRing.visible(e, "friend"))
+        e.called = "bot"
+        XCTAssertFalse(LandingRing.visible(e, "me"))
+        XCTAssertFalse(LandingRing.visible(e, "friend"))
+        e.called = "friend"
+        XCTAssertTrue(LandingRing.visible(e, "friend"))
+        XCTAssertFalse(LandingRing.visible(e, "me"))
+        // After the ball lands, the called player still sees it marked while fetching it.
+        e.phase = .retrieve
+        e.called = "me"
+        XCTAssertTrue(LandingRing.visible(e, "me"))
+        XCTAssertFalse(LandingRing.visible(e, "friend"))
+        for p in Phase.allCases where p != .air && p != .retrieve {
+            e.phase = p
+            XCTAssertFalse(LandingRing.visible(e, "me"), p.rawValue)
+        }
+        e.phase = .air
+        e.called = ""
+        XCTAssertFalse(LandingRing.visible(e, ""))
+    }
 }
