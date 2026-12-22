@@ -20,14 +20,15 @@ enum StopCallVoice {
 }
 
 /// Android `SpokenNames`: names the phone's Hebrew voice says wrongly are played from a recording instead.
-/// - מיניק is said מלעיל, as in the Minik apps (owner, 2026-11-30); voices stress the last syllable.
+/// - מיניק is said מלעיל, as in the Minik apps (owner, 2026-11-30); voices stress the last syllable. The recording is
+///   the name said on its own, at the pace of Mia's (owner, 2026-12-22: the one cut from a sentence was "very fast").
 /// - מיה is said "Mee-YAH" (owner, 2026-12-18, Android 3ef1ec6); voices read it as מאיה, "MAH-yah".
 /// A nickname after the name ("מיה המצחיקה") is still said by the voice, right after the recording.
 enum SpokenNames {
     static let minikHebrew = "מיניק"
     static let miaHebrew = "מיה"
     /// The recorded names, with each recording's length in milliseconds (Audio/spud_name_*_he.mp3).
-    static let recorded: [String: Int] = [minikHebrew: 423, miaHebrew: 552]
+    static let recorded: [String: Int] = [minikHebrew: 744, miaHebrew: 552]
     static func isHebrewMinik(_ text: String) -> Bool { text.trimmingCharacters(in: .whitespaces) == minikHebrew }
 
     /// A recorded name at the start of `text`, and what follows it; nil when the text does not start with one.

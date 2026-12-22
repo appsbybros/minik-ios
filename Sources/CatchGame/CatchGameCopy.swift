@@ -97,6 +97,11 @@ struct CatchGameCopy {
         locale.text("catchGame.sayFindNumber \(number)")
     }
 
+    /// "Find the number" / "Find the shape" alone: a child who learns Hebrew on another screen hears this in the
+    /// screen's language, then the number or the shape's name in Hebrew (Android 1.25.8).
+    var sayFindTheNumber: String { locale.text("catchGame.sayFindTheNumber") }
+    var sayFindTheShape: String { locale.text("catchGame.sayFindTheShape") }
+
     var tryAgain: String { locale.text("catchGame.tryAgain") }
     var tryAlmost: String { locale.text("catchGame.tryAlmost") }
 
@@ -165,7 +170,9 @@ struct CatchSpokenPart: Equatable {
 
 /// What the games say (Android CatchGameFragment's speech). The screen's sentences are in the screen's language, or
 /// English when no voice can say it (Android speechContext); the letters in their own language; the numbers and
-/// shapes in the language the child learns (the owner, 2026-12-15). A Hebrew sentence and a Hebrew letter are one
+/// shapes in the language the child learns (the owner, 2026-12-15), but for a child who learns Hebrew on another
+/// screen only the number or the shape's name, the instruction in the screen's language (2026-12-22, Android
+/// 1.25.8). A Hebrew sentence and a Hebrew letter are one
 /// sentence (c7c35fc: the pause between two utterances was too long for the owner).
 struct CatchGameSpeech {
     let screen: InterfaceLocaleID
@@ -184,6 +191,9 @@ struct CatchGameSpeech {
     var spokenCopy: CatchGameCopy { CatchGameCopy(locale: spoken) }
     /// The numbers' and shapes' strings: Hebrew or English, as the child learns.
     var contentCopy: CatchGameCopy { CatchGameCopy(locale: learnsHebrew ? .hebrew : .english) }
+    /// A child who learns Hebrew on another screen: the numbers' and shapes' instructions in the screen's language,
+    /// only the number or the shape's name in Hebrew (the owner, 2026-12-22; Android 1.25.8).
+    var explainsOnScreen: Bool { CatchGameVoice.explainsInScreenLanguage(learnsHebrew: learnsHebrew, screen: screen) }
 
     /// Invisible direction marks are never said (String(localized:) puts isolates around every value it fills in),
     /// so a sentence finds its recording.
@@ -253,12 +263,18 @@ struct CatchGameSpeech {
             return full ? withLetter(spokenCopy.sayFindLetter, t.target, hebrew: hebrewLetters) : [letter(t.target, hebrew: hebrewLetters)]
         case .numbers:
             if t.prompt == .count {
-                return full ? [content(contentCopy.instruction(.countNumber))] : []
+                if !full { return [] }
+                return [explainsOnScreen ? say(spokenCopy.instruction(.countNumber)) : content(contentCopy.instruction(.countNumber))]
             }
             let number = contentNumber(Int(t.target) ?? 0)
-            return full ? [content(contentCopy.sayFindNumber(number))] : [content(number)]
+            if !full { return [content(number)] }
+            // "Find the number" in the screen's language, then the number in Hebrew (Android 1.25.8).
+            return explainsOnScreen ? [say(spokenCopy.sayFindTheNumber), content(number)] : [content(contentCopy.sayFindNumber(number))]
         case .shapes:
-            return [content(full ? contentCopy.sayShape(t.target) : contentCopy.shapeName(t.target))]
+            let name = content(contentCopy.shapeName(t.target))
+            if !full { return [name] }
+            // "Find the shape" in the screen's language, then the shape's name in Hebrew (Android 1.25.8).
+            return explainsOnScreen ? [say(spokenCopy.sayFindTheShape), name] : [content(contentCopy.sayShape(t.target))]
         case .forms:
             switch t.prompt {
             case .meet:

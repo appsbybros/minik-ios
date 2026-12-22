@@ -71,28 +71,42 @@ struct ToyStoreCopy {
     }
 }
 
-/// What the store says and writes, in the screen's language and in the spoken one. Everything the
-/// store says is in the language the child learns (Android f885564, GameVoice.spoken: "באנגלית כל
-/// משחק מדבר אנגלית"): a child who learns Hebrew hears Hebrew (the recorded Hila clips, then the
-/// system voice) on any screen, every other child hears English. The screen keeps its own language.
+/// What the store says and writes, in the screen's language and in the spoken one. The store says
+/// its explanations (`spoken`) in the language the child learns (Android f885564, GameVoice.spoken:
+/// "באנגלית כל משחק מדבר אנגלית"): a child who learns English hears English on any screen, a child who
+/// learns Hebrew on a Hebrew screen hears Hebrew (the recorded Hila clips, then the system voice). But a
+/// child who learns Hebrew on a screen in another language hears the explanations in the screen's
+/// language and only what is taught (`taught`: the toys counted into the basket, a coin's value) in
+/// Hebrew (the owner, 2026-12-22: "אם זה הסבר זה צריך להיות באנגלית"; Android 1.25.8).
 struct ToyStoreSpeech {
     let screen: InterfaceLocaleID
     let spoken: InterfaceLocaleID
+    /// The language of what is taught: the learned one (Hebrew or English).
+    let taught: InterfaceLocaleID
 
-    init(screen: InterfaceLocaleID, spoken: InterfaceLocaleID) {
+    init(screen: InterfaceLocaleID, spoken: InterfaceLocaleID, taught: InterfaceLocaleID? = nil) {
         self.screen = screen
         self.spoken = spoken
+        self.taught = taught ?? spoken
     }
 
-    /// Android GameVoice.spoken: Hebrew for a child who learns Hebrew (never in Minik Plus English),
-    /// otherwise English.
+    /// Android GameVoice.spoken with explainsInScreenLanguage: the explanations in Hebrew for a child who
+    /// learns Hebrew on a Hebrew screen, in the screen's language (or English with no voice for it) on
+    /// another screen, in English for every other child; what is taught in the learned language.
     init(screen: InterfaceLocaleID, learnsHebrew: Bool) {
-        self.init(screen: screen, spoken: learnsHebrew ? .hebrew : .english)
+        let learned: InterfaceLocaleID = learnsHebrew ? .hebrew : .english
+        let explainsOnScreen = CatchGameVoice.explainsInScreenLanguage(learnsHebrew: learnsHebrew, screen: screen)
+        self.init(screen: screen, spoken: explainsOnScreen ? Self.spokenLocale(for: screen) : learned, taught: learned)
     }
 
-    /// The screen's language when a voice can say it, otherwise English (as on Android). The store itself speaks the
-    /// learned language now (f885564); the catch games, Big · Small · Equal and the Cinema say their screen
-    /// sentences in this language.
+    /// A number the child is taught (a toy counted into the basket, a tapped coin), in `taught`.
+    func taughtNumberWord(_ n: Int) -> String {
+        taught == .hebrew ? ToyStoreHebrewNumbers.counting(n) : String(n)
+    }
+
+    /// The screen's language when a voice can say it, otherwise English (as on Android). The store speaks the
+    /// learned language (f885564), except to a child who learns Hebrew on another screen (1.25.8); the catch
+    /// games, Big · Small · Equal and the Cinema say their screen sentences in this language.
     static func spokenLocale(for screen: InterfaceLocaleID) -> InterfaceLocaleID {
         switch screen {
         case .english, .hebrew:

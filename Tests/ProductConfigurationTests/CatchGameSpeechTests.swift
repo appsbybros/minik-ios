@@ -187,13 +187,30 @@ final class CatchGameSpeechTests: XCTestCase {
     }
 
     func testNumbersAndShapesAreSaidInTheLearnedLanguageWhateverTheScreen() {
-        let hebrew = CatchGameSpeech(screen: .french, learnsHebrew: true)
+        // A child who learns Hebrew on a Hebrew screen: the whole sentence in Hebrew.
+        let hebrew = CatchGameSpeech(screen: .hebrew, learnsHebrew: true)
         let number = task(.numbers, level: 4, prompt: .byEar, target: "29", glyph: .number)
         XCTAssertEqual(hebrew.taskSpeech(number, full: true).map(\.text), ["מצאו את המספר עשרים ותשע"])
         XCTAssertEqual(hebrew.taskSpeech(number, full: false).map(\.text), ["עשרים ותשע"])
         let shape = task(.shapes, level: 1, prompt: .byEar, target: "triangle", glyph: .shape)
         XCTAssertEqual(hebrew.taskSpeech(shape, full: true).map(\.text), ["מצאו את המשולש!"])
         XCTAssertEqual(hebrew.taskSpeech(shape, full: false).map(\.text), ["משולש"])
+        // On another screen (the owner, 2026-12-22; Android 1.25.8) the instruction is in the screen's language,
+        // and only the number or the shape's name in Hebrew.
+        let onEnglish = CatchGameSpeech(screen: .english, learnsHebrew: true)
+        let parts = onEnglish.taskSpeech(number, full: true)
+        XCTAssertEqual(parts.map(\.text), ["Find the number", "עשרים ותשע"])
+        XCTAssertEqual(parts.map(\.languageTag), ["en", "he-IL"])
+        XCTAssertEqual(onEnglish.taskSpeech(number, full: false).map(\.text), ["עשרים ותשע"])
+        XCTAssertEqual(onEnglish.taskSpeech(shape, full: true).map(\.text), ["Find the shape", "משולש"])
+        XCTAssertEqual(onEnglish.taskSpeech(shape, full: false).map(\.text), ["משולש"])
+        let counting = task(.numbers, level: 2, prompt: .count, target: "4", glyph: .number)
+        XCTAssertEqual(onEnglish.taskSpeech(counting, full: true).map(\.text), ["Count and catch the correct number!"])
+        let onFrench = CatchGameSpeech(screen: .french, learnsHebrew: true)
+        XCTAssertEqual(onFrench.taskSpeech(shape, full: true).map(\.text), [onFrench.spokenCopy.sayFindTheShape, "משולש"])
+        XCTAssertTrue(CatchGameVoice.explainsInScreenLanguage(learnsHebrew: true, screen: .english))
+        XCTAssertFalse(CatchGameVoice.explainsInScreenLanguage(learnsHebrew: true, screen: .hebrew))
+        XCTAssertFalse(CatchGameVoice.explainsInScreenLanguage(learnsHebrew: false, screen: .hebrew))
         let english = CatchGameSpeech(screen: .hebrew, learnsHebrew: false)
         XCTAssertEqual(english.taskSpeech(number, full: true).map(\.text), ["Find the number 29"])
         XCTAssertEqual(english.taskSpeech(shape, full: true).map(\.text), ["Find the triangle!"])

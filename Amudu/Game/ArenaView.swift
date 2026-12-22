@@ -595,6 +595,57 @@ final class ArenaView: UIView {
         return camera
     }
 
+    /// Android `drawLandingRing` (Spud 0.35): where the ball will land (or lies), a thick ring with four triangles
+    /// pointing into it, bobbing gently. Vivid blue on the beach's sand, where the faint yellow ring was hard to see (the
+    /// owner, 2026-12-22); yellow on grass and in space. A darker edge keeps it clear on light and dark ground.
+    static let landingBlue: UInt32 = 0xff1f8fff, landingBlueEdge: UInt32 = 0xff0a4aa6
+    static let landingYellow: UInt32 = 0xffffe14a, landingYellowEdge: UInt32 = 0xff7a5600
+
+    private func drawLandingRing(_ ctx: CGContext, _ spot: V, glow: Bool = true) {
+        let sand = engine.config.scene == .beach
+        let color = sand ? Self.landingBlue : Self.landingYellow
+        let edge = sand ? Self.landingBlueEdge : Self.landingYellowEdge
+        let p = project(spot)
+        // Full size in the close view; smaller with the camera far away (the wide view), never under 65%.
+        let q = project(V(spot.x + 1.0, spot.y))
+        let s = min(max(hypot(q.x - p.x, q.y - p.y) * 0.55 / 25, 0.65), 1)
+        let rx: CGFloat = 25 * s, ry: CGFloat = 11 * s
+        let oval = CGRect(x: p.x - rx, y: p.y - ry, width: 2 * rx, height: 2 * ry)
+        ctx.saveGState()
+        // A soft white glow inside (a blue fill turned grey on the sand).
+        if glow {
+            ctx.setFillColor(argbColor(0x47ffffff).cgColor)
+            ctx.fillEllipse(in: oval)
+        }
+        ctx.setStrokeColor(argbColor(edge).cgColor)
+        ctx.setLineWidth(7.5 * s)
+        ctx.strokeEllipse(in: oval)
+        ctx.setStrokeColor(argbColor(color).cgColor)
+        ctx.setLineWidth(4.5 * s)
+        ctx.strokeEllipse(in: oval)
+        // Four triangles outside the ring, their tips toward it, moving in and out a little (0.9 s).
+        let bob = 3 * s * (0.5 + 0.5 * CGFloat(sin(CACurrentMediaTime() / 0.9 * 2 * .pi)))
+        let gap = 6 * s + bob, length: CGFloat = 10 * s, half: CGFloat = 6.5 * s
+        ctx.setLineJoin(.round)
+        for (dx, dy) in [(CGFloat(1), CGFloat(0)), (0, 1), (-1, 0), (0, -1)] {
+            let tip = CGPoint(x: p.x + dx * (rx + gap), y: p.y + dy * (ry + gap))
+            let base = CGPoint(x: tip.x + dx * length, y: tip.y + dy * length)
+            let tri = CGMutablePath()
+            tri.move(to: tip)
+            tri.addLine(to: CGPoint(x: base.x - dy * half, y: base.y + dx * half))
+            tri.addLine(to: CGPoint(x: base.x + dy * half, y: base.y - dx * half))
+            tri.closeSubpath()
+            ctx.addPath(tri)
+            ctx.setFillColor(argbColor(color).cgColor)
+            ctx.fillPath()
+            ctx.addPath(tri)
+            ctx.setStrokeColor(argbColor(edge).cgColor)
+            ctx.setLineWidth(1.6)
+            ctx.strokePath()
+        }
+        ctx.restoreGState()
+    }
+
     // MARK: Projection
 
     func project(_ v: V, _ z: Double = 0.0) -> CGPoint {
@@ -739,10 +790,7 @@ final class ArenaView: UIView {
             ctx.strokePath()
         }
         if engine.phase == .air || engine.phase == .retrieve {
-            let p = project(engine.phase == .air ? engine.landing : engine.ball.position)
-            ctx.setStrokeColor(argbColor(0x66fff06a).cgColor)
-            ctx.setLineWidth(3)
-            ctx.strokeEllipse(in: CGRect(x: p.x - 23, y: p.y - 10, width: 46, height: 20))
+            drawLandingRing(ctx, engine.phase == .air ? engine.landing : engine.ball.position)
         }
         let pixel = 1 / max(traitCollection.displayScale, 1)
         for splash in engine.paintSplashes {
@@ -802,6 +850,18 @@ final class ArenaView: UIView {
         }
         // Arena lighting of the ground is drawn by the world renderer; this tints the actors, not the HUD.
         drawLighting(ctx, width, height)
+        // Android Spud 0.35: in the morning, evening and night the shade dims the landing ring, so it is drawn again
+        // above the shade, but not over the players.
+        if engine.config.daylight != .noon && (engine.phase == .air || engine.phase == .retrieve) {
+            ctx.saveGState()
+            for body in actorRects.values {
+                ctx.addRect(rect)
+                ctx.addRect(body)
+                ctx.clip(using: .evenOdd)
+            }
+            drawLandingRing(ctx, engine.phase == .air ? engine.landing : engine.ball.position, glow: false)
+            ctx.restoreGState()
+        }
         drawAim(ctx, rect)
         drawTags(ctx, width, height)
         drawTarget(ctx)

@@ -5,6 +5,8 @@ import Foundation
 // - an instruction that stays the same is said in full once, then only what is asked (the number, the shape...);
 // - with the parents' "encouragement messages" off, a right answer says only what was chosen;
 // - a child who learns English hears the numbers and shapes in English.
+// And of 2026-12-22 (Android 1.25.8): a child who learns Hebrew on an English screen hears the explanations in
+// English, and only what is taught in Hebrew (CatchGameVoice.explainsInScreenLanguage).
 
 /// Which instructions were already said in full (Android InstructionMemory). `sayFull` is true for the first
 /// question after entering a game and whenever the task changes (another level or another kind of question);
@@ -111,5 +113,15 @@ enum CatchGameVoice {
     static func spoken(englishOnly: Bool, learnedLanguage: String?, learned: String?) -> Spoken {
         let hebrew = learnsHebrew(englishOnly: englishOnly, learnedLanguage: learnedLanguage)
         return Spoken(hebrew: hebrew, strings: hebrew ? .hebrew : .english, voiceTag: voiceTag(hebrew: hebrew, learned: learned))
+    }
+
+    /// Whether a game explains (its instructions, the order, prices, hints and praise) in the screen's language
+    /// rather than the learned one (Android GameVoice.explainsInScreenLanguage, 1.25.8): for a child who learns
+    /// Hebrew on a screen in another language. The owner, 2026-12-22, of Catch the Shapes and the Toy Store on an
+    /// English screen: "אם זה הסבר זה צריך להיות באנגלית"; only what is taught stays Hebrew (the shape's name, the
+    /// number, the toys counted into the basket, a coin's value). A child who learns English hears English on any
+    /// screen (2026-12-15), and a child who learns Hebrew on a Hebrew screen hears only Hebrew.
+    static func explainsInScreenLanguage(learnsHebrew: Bool, screen: InterfaceLocaleID) -> Bool {
+        learnsHebrew && screen != .hebrew
     }
 }

@@ -948,21 +948,24 @@ struct ShareText: Identifiable {
         defaults.set(wind.rawValue, forKey: Keys.wind)
     }
 
-    /// Android `loadRulePreferences`: each rule set remembers its own settings; SPUD starts with a required call and
-    /// four steps.
-    private func loadRulePreferences(_ value: RuleSet) {
+    /// Android `loadRulePreferences`: each rule set remembers its own rules (the call, the steps after it, how nicknames
+    /// are answered); SPUD starts with a required call and four steps. `everything` (at start) also loads the rest it
+    /// saved: arena, ball, players, time to act and so on. Switching the game type keeps those as they are (the owner,
+    /// 2026-12-22, Android Spud 0.35).
+    private func loadRulePreferences(_ value: RuleSet, everything: Bool = true) {
         let saved = jsonObject(defaults.string(forKey: Keys.ruleConfig(value)))
         var c: GameConfig?
         if !saved.isEmpty { c = try? AmuduCodec.readConfig(saved) }
         requireCall = c?.requireCall ?? (value == .spud)
         stepsAfterCall = c?.stepsAfterCall ?? (value == .spud ? 4 : 0)
-        actionSeconds = c?.actionSeconds ?? 30
+        if everything { actionSeconds = c?.actionSeconds ?? 30 }
         // Nicknames are shown by default; guessing is a choice (owner, 2026-12-18, Android 3ef1ec6). Saved settings made
         // before then hold the old default, so they move to showing once; a later choice to guess is kept.
         let shownByDefault = Keys.nicknameShown(value)
         let answer = c?.nicknameAnswer ?? .automatic
         nicknameAnswer = answer == .choices && !defaults.bool(forKey: shownByDefault) ? .automatic : answer
         if !defaults.bool(forKey: shownByDefault) { defaults.set(true, forKey: shownByDefault) }
+        guard everything else { return }
         if let c {
             scene = c.scene
             ball = c.ball
@@ -982,7 +985,7 @@ struct ShareText: Identifiable {
     func selectRules(_ value: RuleSet) {
         persist()
         rules = value
-        loadRulePreferences(value)
+        loadRulePreferences(value, everything: false)
         persist()
         house.removeAll { $0 == playAvatar }
         count = max(count, min(house.count + 1, 10))

@@ -101,12 +101,24 @@ final class ToyStoreCopyTests: XCTestCase {
         XCTAssertEqual("20 minus 15 equals 5. Well done!", speech.celebration(changeRound))
     }
 
-    /// Android f885564: the store speaks the learned language, whatever the screen's language.
+    /// Android f885564: the store speaks the learned language, whatever the screen's language; but (1.25.8, the
+    /// owner 2026-12-22) a child who learns Hebrew on another screen hears the explanations in the screen's
+    /// language, and only what is taught (the toys counted, a coin's value) in Hebrew.
     func testTheStoreSpeaksTheLearnedLanguageOnAnyScreen() {
         for screen in InterfaceLocaleID.allCases {
-            XCTAssertEqual(.hebrew, ToyStoreSpeech(screen: screen, learnsHebrew: true).spoken)
+            let hebrewLearner = ToyStoreSpeech(screen: screen, learnsHebrew: true)
+            let explained: InterfaceLocaleID = screen == .hebrew ? .hebrew : ToyStoreSpeech.spokenLocale(for: screen)
+            XCTAssertEqual(explained, hebrewLearner.spoken)
+            XCTAssertEqual(.hebrew, hebrewLearner.taught)
             XCTAssertEqual(.english, ToyStoreSpeech(screen: screen, learnsHebrew: false).spoken)
+            XCTAssertEqual(.english, ToyStoreSpeech(screen: screen, learnsHebrew: false).taught)
         }
+        let hebrewOnEnglishScreen = ToyStoreSpeech(screen: .english, learnsHebrew: true)
+        XCTAssertEqual("The package costs 7. Tap the right coins to pay.",
+                       hebrewOnEnglishScreen.instruction(for: countRound, stage: .pay))
+        XCTAssertEqual("2 dolls", hebrewOnEnglishScreen.orderPhrase(countRound.order[0].toy, count: 2, forSpeech: true))
+        XCTAssertEqual("שלוש", hebrewOnEnglishScreen.taughtNumberWord(3))
+        XCTAssertEqual("3", ToyStoreSpeech(screen: .hebrew, learnsHebrew: false).taughtNumberWord(3))
         let englishOnHebrewScreen = ToyStoreSpeech(screen: .hebrew, learnsHebrew: false)
         XCTAssertEqual("The package costs 7. Tap the right coins to pay.",
                        englishOnHebrewScreen.instruction(for: countRound, stage: .pay))

@@ -154,7 +154,7 @@ enum AmuduCodec {
         let allowGroundHit = n["allowGroundHit"] != nil ? n.flag("allowGroundHit") : n.str("throwMode") == "EASY"
         return try GameConfig(scene: scene, ball: ball, freezeRule: .freeze, participants: Kotlin.toInt(n.num("participants", 6.0)),
                               turns: Kotlin.toInt(n.num("turns", 0.0)), width: n.num("width", 16.0), depth: n.num("depth", 16.0),
-                              huddleSeconds: n.num("huddleSeconds", 24.0), daylight: daylight, throwMode: mode, wind: wind, rules: rules,
+                              huddleSeconds: n.num("huddleSeconds", 39.0), daylight: daylight, throwMode: mode, wind: wind, rules: rules,
                               requireCall: n.flag("requireCall"), stepsAfterCall: Kotlin.toInt(n.num("stepsAfterCall")),
                               actionSeconds: Kotlin.toInt(n.num("actionSeconds", 30.0)),
                               stepLengthFraction: n.num("stepLengthFraction", 0.03125), challengeStep: challengeStep,

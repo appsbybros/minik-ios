@@ -118,6 +118,9 @@ final class ToyStoreGame: ObservableObject {
     static let changeLevel = 7
     private var lastKinds: [String] = []
     private var lastPrice: Int?
+    /// Rounds started on `roundsLevel`: at a change level every third is a paying round (ToyStoreRules.playedLevel).
+    private var roundsLevel = 0
+    private var roundsAtLevel = 0
     private var moved = false
     private var dragStart: CGSize = .zero
     private var tasks: [Task<Void, Never>] = []
@@ -126,7 +129,8 @@ final class ToyStoreGame: ObservableObject {
     private var fontScale: CGFloat = 1
     private(set) var locale: InterfaceLocaleID = .english
     private(set) var speech = ToyStoreSpeech(screen: .english, spoken: .english)
-    /// Android GameVoice.learnsHebrew: what the store says is in the learned language (f885564).
+    /// Android GameVoice.learnsHebrew: what the store says is in the learned language (f885564), or its
+    /// explanations in the screen's language for a Hebrew learner on another screen (ToyStoreSpeech, 1.25.8).
     private var learnsHebrew = false
     /// The parents' encouragement messages (Android selectedUserShouldPlayGesture): off, no praise (a4bbf98).
     private(set) var encouragementEnabled = true
@@ -196,8 +200,20 @@ final class ToyStoreGame: ObservableObject {
     // MARK: Rounds
 
     func startRound() {
+        // A focused round (Learning Progress: subtraction) gives change only; the levels 7 and 8 mix in paying rounds.
+        let played: Int
+        if changeRounds {
+            played = Self.changeLevel
+        } else {
+            if progress.level != roundsLevel {
+                roundsLevel = progress.level
+                roundsAtLevel = 0
+            }
+            played = ToyStoreRules.playedLevel(progress.level, roundsAtLevel: roundsAtLevel)
+            roundsAtLevel += 1
+        }
         let next = ToyStoreRules.pickRound(
-            level: changeRounds ? Self.changeLevel : progress.level, random: &random, avoid: lastKinds, lastPrice: lastPrice
+            level: played, random: &random, avoid: lastKinds, lastPrice: lastPrice
         )
         round = next
         lastKinds = next.order.map { $0.toy.id }
@@ -412,9 +428,9 @@ final class ToyStoreGame: ObservableObject {
         toys[index].inBasket = true
         basket.removeAll { $0 == index }
         basket.append(index)
-        // Count aloud: how many of this toy are in the basket now.
+        // Count aloud: how many of this toy are in the basket now (taught: in the learned language).
         let id = toys[index].toy.id
-        speak(speech.numberWord(basket.filter { toys[$0].toy.id == id }.count))
+        speakTaught(basket.filter { toys[$0].toy.id == id }.count)
     }
 
     private func takeOut(_ index: Int) {
@@ -474,7 +490,7 @@ final class ToyStoreGame: ObservableObject {
     /// A coin of the row was tapped.
     func addCoin(_ value: Int) {
         guard let round, !busy, stage != .count else { return }
-        speak(speech.numberWord(value))
+        speakTaught(value)
         if paid.count >= round.slots {
             if round.slots > 1 {
                 wobble(.equation)
@@ -710,10 +726,21 @@ final class ToyStoreGame: ObservableObject {
         speak([InterfaceSpeechSentence(text: text)])
     }
 
-    /// Sentences said one after another (ToyStoreSpeech.spokenInstruction), in the learned language's
-    /// voice; `onSaid` runs when the last one was said or cut off (at once when nothing is said).
-    private func speak(_ sentences: [InterfaceSpeechSentence], onSaid: (@MainActor () -> Void)? = nil) {
-        let spoken = speech.spoken
+    /// A number the child is taught (a toy counted into the basket, a tapped coin), in the learned
+    /// language's voice even when the explanations follow the screen (Android 1.25.8).
+    private func speakTaught(_ n: Int) {
+        speak([InterfaceSpeechSentence(text: speech.taughtNumberWord(n))], in: speech.taught)
+    }
+
+    /// Sentences said one after another (ToyStoreSpeech.spokenInstruction), in the explanations' voice
+    /// (`speech.spoken`) or `language`'s; `onSaid` runs when the last one was said or cut off (at once
+    /// when nothing is said).
+    private func speak(
+        _ sentences: [InterfaceSpeechSentence],
+        in language: InterfaceLocaleID? = nil,
+        onSaid: (@MainActor () -> Void)? = nil
+    ) {
+        let spoken = language ?? speech.spoken
         let said = sentences
             .filter { !$0.text.isEmpty }
             .map { InterfaceSpeechSentence(text: spoken.spokenText(for: $0.text), clipKeys: $0.clipKeys) }

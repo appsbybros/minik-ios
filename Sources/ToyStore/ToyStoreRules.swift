@@ -255,11 +255,23 @@ enum ToyStoreRules {
 
     /// Levels 1-5 pay up to 15 with coins of 1 to 5; level 6 adds a coin of 10 and prices to 20; levels 7 and 8 are
     /// change: from 10 first, then from 20, as paying grows from small numbers to large ones (Android 2026-12-19,
-    /// Minik-plus-fixes.pdf 3.3).
+    /// Minik-plus-fixes.pdf 3.3), with a paying round every `payEvery`th round.
     static let maxLevel = 8
 
     /// The first level whose rounds give change (subtraction, from 10).
     static let changeLevel = 7
+
+    /// At the change levels every `payEvery`th round is a paying round of `mixedPayLevel` (prices 11 to 20 with the
+    /// coin of 10), so a child at the top level keeps adding as well as subtracting (the owner, 2026-12-22; Android
+    /// ToyStoreRules.playedLevel, Minik 1.25.10).
+    static let payEvery = 3
+    static let mixedPayLevel = 6
+
+    /// The level whose round to play as round `roundsAtLevel` (0 first) on `level`: the level itself, or at a change
+    /// level `mixedPayLevel` for every `payEvery`th round (change, change, pay, change, change, pay, ...).
+    static func playedLevel(_ level: Int, roundsAtLevel: Int) -> Int {
+        Self.level(level).change && roundsAtLevel % payEvery == payEvery - 1 ? mixedPayLevel : level
+    }
 
     /// The coins of levels 1-5.
     static let smallCoins: [Int] = [1, 2, 3, 4, 5]

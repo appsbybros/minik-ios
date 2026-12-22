@@ -5,8 +5,9 @@ import UIKit
 /// (6052005). The intro video plays when the game opens; then every round has two stages:
 /// counting (put the ordered number of each toy in the basket, then Done) and paying (tap coins
 /// that add up to the price, then Pay; from level 6 there is a coin of 10 and prices go to 20),
-/// and a celebration. At level 7 the second stage is change instead: Minik pays 10 or 20, and the
-/// child taps the coin Minik gets back (20 - 15 = 5).
+/// and a celebration. At levels 7 and 8 the second stage is change instead: Minik pays 10 or 20, and the
+/// child taps the coin Minik gets back (20 - 15 = 5); every third round there is a level-6 paying round, so
+/// the child keeps adding too (ToyStoreRules.playedLevel).
 ///
 /// The screen's texts follow the app's interface language (`\.interfaceLocaleID`); what the store
 /// says follows the language the child learns (`learnsHebrew`, Android f885564: Hebrew for a child

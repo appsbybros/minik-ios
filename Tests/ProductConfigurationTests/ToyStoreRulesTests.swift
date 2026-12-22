@@ -79,6 +79,29 @@ final class ToyStoreRulesTests: XCTestCase {
 
     private func toy(_ id: String) -> ToyStoreToy { ToyStoreToys.byID(id)! }
 
+    /// Android theChangeLevelsMixInAPayingRoundEveryThirdRound (the owner, 2026-12-22): a child at the top level
+    /// keeps adding, not only subtracting.
+    func testTheChangeLevelsMixInAPayingRoundEveryThirdRound() {
+        for level in levels {
+            let played = (0..<9).map { ToyStoreRules.playedLevel(level, roundsAtLevel: $0) }
+            if ToyStoreRules.level(level).change {
+                XCTAssertEqual([level, level, 6, level, level, 6, level, level, 6], played)
+            } else {
+                XCTAssertEqual(Array(repeating: level, count: 9), played)
+            }
+        }
+        // The mixed-in round pays (no change) with the coin of 10, prices 11 to 20; the others give change.
+        var random = ToyStoreSeededRandom(seed: 8)
+        for i in 0..<300 {
+            let r = ToyStoreRules.pickRound(level: ToyStoreRules.playedLevel(8, roundsAtLevel: i), random: &random)
+            if i % 3 == 2 {
+                XCTAssertTrue(!r.isChange && (11...20).contains(r.price) && r.coins.contains(10) && r.slots == 3, "round \(i) pays")
+            } else {
+                XCTAssertTrue(r.isChange && r.paidWith == 20, "round \(i) gives change from 20")
+            }
+        }
+    }
+
     func testEveryRoundKeepsItsLevelsNumbers() {
         for level in levels {
             let spec = ToyStoreRules.level(level)

@@ -259,7 +259,7 @@ struct SetupScreen: View {
                     model.persist()
                 }
             }
-            ChoiceMenu(title: RuleText["time"], items: AppModel.secondsChoices.map { $0 == 0 ? RuleText["noLimit"] : "\($0) s" },
+            ChoiceMenu(title: RuleText["time"], items: AppModel.secondsChoices.map { $0 == 0 ? RuleText["noLimit"] : RuleText.seconds($0) },
                        selected: AppModel.secondsChoices.firstIndex(of: model.actionSeconds) ?? -1) { i in
                 model.actionSeconds = AppModel.secondsChoices[i]
                 model.persist()
