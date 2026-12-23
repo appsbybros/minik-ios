@@ -19,8 +19,8 @@ permissions:
 
 jobs:
   compile:
-    # Check branch only: the xcode-27 runner was not given three times on 2026-12-23; the standard macos-26 image.
-    runs-on: macos-26
+    # Apple requires the iOS 27 SDK (Xcode 27) for uploads from April 2027 (ITMS-90725); GitHub has it on this image.
+    runs-on: xcode-27
     # The first eleven apps take about an hour; Triple Shot, the largest Swift module, and its tests add to it.
     timeout-minutes: 120
     steps:
