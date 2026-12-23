@@ -2060,6 +2060,20 @@ extension AppModel {
             e.ball = Ball(from + (target.position - from) * 0.45, 1.6, (target.position - from) * 0.6, 0.5, nil, flightId: "qa")
         }
         case "lobby.guest": qaLobbyGuest()
+        // The screens of Android Spud 0.37 (the owner's notes of 2026-12-23): the player's own throw with everyone in
+        // view and rings, standing still with the joystick looking around, a phrase's bubble, and "Game over!" on the
+        // field (game.over@6 or later: the scores that open after it).
+        case "game.choose": qaMatch { e, _ in e.circle("p0", regroup: false) }
+        case "game.look": qaMatch { e, _ in e.circle("house0", regroup: false) }
+        case "game.bubble": qaMatch { e, _ in
+            e.readyHold = false
+            _ = e.command("p0", "qa-say", .say(index: 0))
+            e.readyHold = true
+        }
+        case "game.over": qaMatch { e, _ in
+            e.readyHold = false
+            e.finish()
+        }
         default:
             if scene.hasPrefix("setup.scroll"), let percent = Int(scene.dropFirst("setup.scroll".count)) {
                 openSetup()
