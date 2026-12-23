@@ -1804,10 +1804,17 @@ struct ShareText: Identifiable {
                                      progress: progress))
         }
         let capacity = gameConfig?.participants ?? count
-        let note = tr("{0} players here · {1} free places. At least 2 players are required to start a game.",
-                      "{0} שחקנים כאן · {1} מקומות פנויים. צריך לפחות 2 שחקנים כדי להתחיל משחק.")
-            .replacingOccurrences(of: "{0}", with: String(players.count))
-            .replacingOccurrences(of: "{1}", with: String(max(capacity - players.count, 0)))
+        // One player, one free place: the singular (Android, the Pixels, 2026-12-23: "1 מקומות פנויים", "1 free places").
+        let here = players.count
+        let free = max(capacity - here, 0)
+        let herePart = here == 1 ? tr("1 player here", "שחקן אחד כאן")
+            : tr("{0} players here", "{0} שחקנים כאן").replacingOccurrences(of: "{0}", with: String(here))
+        let freePart = free == 1 ? tr("1 free place", "מקום פנוי אחד")
+            : tr("{0} free places", "{0} מקומות פנויים").replacingOccurrences(of: "{0}", with: String(free))
+        let note = tr("{0} · {1}. At least 2 players are required to start a game.",
+                      "{0} · {1}. צריך לפחות 2 שחקנים כדי להתחיל משחק.")
+            .replacingOccurrences(of: "{0}", with: herePart)
+            .replacingOccurrences(of: "{1}", with: freePart)
         lobbyState = LobbyState(code: code, players: lines, host: host, canStart: players.count >= 2, capacityNote: note,
                                 mode: gameConfig.map { RuleText.mode($0.rules) }, onStart: onStart)
         if screen != .lobby { screen = .lobby }

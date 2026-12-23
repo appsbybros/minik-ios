@@ -5,6 +5,11 @@ import Foundation
 /// labels in that language.
 enum SpudDec23Text {
     static let copy: [String: [String]] = [
+        "{0} · {1}. At least 2 players are required to start a game.": ["{0} · {1}. At least 2 players are required to start a game.", "{0} · {1}. צריך לפחות 2 שחקנים כדי להתחיל משחק.", "{0} · {1}. Se necesitan al menos 2 jugadores para empezar.", "{0} · {1}. يلزم لاعبان على الأقل لبدء اللعبة.", "{0} · {1}। शुरू करने के लिए कम से कम 2 खिलाड़ी चाहिए।", "{0} · {1}. Er zijn minstens 2 spelers nodig om te beginnen."],
+        "{0} players here": ["{0} players here", "{0} שחקנים כאן", "{0} jugadores", "{0} لاعبين هنا", "{0} खिलाड़ी यहाँ", "{0} spelers aanwezig"],
+        "1 player here": ["1 player here", "שחקן אחד כאן", "1 jugador", "لاعب واحد هنا", "1 खिलाड़ी यहाँ", "1 speler aanwezig"],
+        "{0} free places": ["{0} free places", "{0} מקומות פנויים", "{0} plazas libres", "{0} أماكن متاحة", "{0} खाली जगहें", "{0} vrije plaatsen"],
+        "1 free place": ["1 free place", "מקום פנוי אחד", "1 plaza libre", "مكان واحد متاح", "1 खाली जगह", "1 vrije plaats"],
         "Game over!": ["Game over!", "המשחק נגמר!", "¡Fin del juego!", "انتهت اللعبة!", "खेल ख़त्म!", "Spel voorbij!"],
         "Share code": ["Share code", "שיתוף הקוד", "Compartir código", "مشاركة الرمز", "कोड साझा करें", "Code delen"],
         "Come play Spud with me! In Spud, tap \"Join by code\" and type this code: ": [
