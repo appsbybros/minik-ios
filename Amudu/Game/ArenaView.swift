@@ -1228,8 +1228,11 @@ final class ArenaView: UIView {
             let most = max(fieldTop() - 6 - 72, 1)
             instructionBox = CGRect(x: 14, y: 72, width: width - 28, height: min(max(height * 0.215 - 72, need), most))
         }
-        panel(ctx, instructionBox, 0xf066b9ef)
-        paragraph(instructionText, instructionBox, 16, 0xff102940, center: false)
+        // Android 0.38: under "Game over!" no instructions: in landscape their box showed beside it.
+        if engine.result == nil || engine.practice != nil {
+            panel(ctx, instructionBox, 0xf066b9ef)
+            paragraph(instructionText, instructionBox, 16, 0xff102940, center: false)
+        }
         hudRects.removeAll()
         hud(instructionBox)
         if engine.practice != nil {
@@ -1724,10 +1727,9 @@ final class ArenaView: UIView {
             let pw = f.height * GameOverBoard.ASPECT
             if cell.player.winner {
                 let ring = CGRect(x: f.centerX - pw * 0.36, y: feet - pw * 0.075, width: pw * 0.72, height: pw * 0.15)
-                ctx.setFillColor(argbColor(0x40ffe49a).cgColor)
-                ctx.fillEllipse(in: ring)
+                // A gold ring only: a see-through gold fill looked grey on the dark blue.
                 ctx.setStrokeColor(argbColor(0xffffe49a).cgColor)
-                ctx.setLineWidth(2.5 * ui)
+                ctx.setLineWidth(3 * ui)
                 ctx.strokeEllipse(in: ring)
             }
             art.portrait(cell.player.character).draw(in: CGRect(x: f.centerX - pw / 2, y: f.top, width: pw, height: f.height))
