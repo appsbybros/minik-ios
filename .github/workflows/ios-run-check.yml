@@ -30,7 +30,7 @@ permissions:
 jobs:
   run:
     # Apple requires the iOS 27 SDK (Xcode 27) for uploads from April 2027 (ITMS-90725); GitHub has it on this image.
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 90
     env:
       SCHEME: ${{ inputs.scheme }}
