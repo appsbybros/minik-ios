@@ -183,6 +183,10 @@ final class ArenaView: UIView {
     private var stickR: CGFloat = 0
     private var stickTouch: UITouch?
     private var knob = CGPoint.zero
+    /// Android 0.37 `stickForRun`: the thumb went down to run: it stays a running thumb until lifted, so a short stop (a
+    /// catch, SPUD!) never turns the view away under it (Android's Pixel 3, 2026-12-23: Catch with the thumb on the
+    /// joystick slid the view off the ball).
+    private var stickForRun = false
     private var lastStick = V.zero
     private var lastStickAt: Int64 = 0
     private var catchPressedAt: Int64 = 0
@@ -424,7 +428,7 @@ final class ArenaView: UIView {
         let eased = initial ? target : autoCamera.toward(target, min(dt, 0.033))
         autoCamera = frameAirborneBall(eased, 0.0)
         // The joystick looks around when its player may not run: the view moves at a speed that suits its distance.
-        if stickTouch != nil && !stickRuns() && stickR > 0 {
+        if stickTouch != nil && !stickRuns() && !stickForRun && stickR > 0 {
             let kx = Double(knob.x / stickR)
             let ky = Double(knob.y / stickR)
             if hypot(kx, ky) > ArenaView.STICK_DEAD {
@@ -1567,7 +1571,7 @@ final class ArenaView: UIView {
     /// Android 0.37 `drawStick`.
     private func drawStick(_ ctx: CGContext) {
         if !stickVisible() || stickR <= 0 { return }
-        let runs = stickRuns()
+        let runs = stickRuns() || (stickTouch != nil && stickForRun)
         let r = stickR
         ctx.setFillColor(argbColor(0x66102840).cgColor)
         ctx.fillEllipse(in: CGRect(x: stick.x - r, y: stick.y - r, width: r * 2, height: r * 2))
@@ -2412,6 +2416,7 @@ final class ArenaView: UIView {
         // The joystick, also for a player who is out: it looks around.
         if stickVisible() && stickR > 0 && stickTouch == nil && distance2D(x - stick.x, y - stick.y) <= stickR * 1.6 {
             stickTouch = touch
+            stickForRun = stickRuns()
             moveStick(x, y)
             return
         }
