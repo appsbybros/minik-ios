@@ -2065,7 +2065,8 @@ extension AppModel {
         // field (game.over@6 or later: the scores that open after it).
         case "game.choose": qaMatch { e, _ in e.circle("p0", regroup: false) }
         case "game.look": qaMatch { e, _ in e.circle("house0", regroup: false) }
-        case "game.bubble": qaMatch { e, _ in
+        case "game.bubble": qaMatch { e, view in
+            view.qaHoldBubbles = true
             e.readyHold = false
             _ = e.command("p0", "qa-say", .say(index: 0))
             e.readyHold = true

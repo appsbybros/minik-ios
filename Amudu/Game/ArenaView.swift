@@ -192,6 +192,9 @@ final class ArenaView: UIView {
     private var catchPressedAt: Int64 = 0
     /// What each player said with Phrases, over their head until the time (uptime ms), in the order first said.
     private var bubbles: [(id: String, text: String, until: Int64)] = []
+    /// QA screenshots only (the "game.bubble" scene): a phrase's bubble stays until the picture is taken, which is
+    /// later than `BUBBLE_MS` after the phrase.
+    var qaHoldBubbles = false
     private var gameOverAt: Int64 = 0
 
     private struct Tag {
@@ -1641,7 +1644,7 @@ final class ArenaView: UIView {
             text = i >= 0 && i < Words.phrasesEn.count ? AppText.t(Words.phrasesEn[i]) : ""
         }
         if Kotlin.isBlank(text) { return }
-        let until = uptimeMs() + ArenaView.BUBBLE_MS
+        let until = qaHoldBubbles ? Int64.max : uptimeMs() + ArenaView.BUBBLE_MS
         if let index = bubbles.firstIndex(where: { $0.id == e.actor }) {
             bubbles[index] = (id: e.actor, text: text, until: until)
         } else {
