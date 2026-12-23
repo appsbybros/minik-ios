@@ -704,7 +704,7 @@ targets:
         SPUD_FULL_GAME_PRODUCT_IDENTIFIER: com.appsbybros.minik.spud.full_game
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         # The visible version is Android Spud's versionName (the owner, 2026-12-23).
-        MINIK_MARKETING_VERSION: "0.37"
+        MINIK_MARKETING_VERSION: "0.38"
         MINIK_BUILD_NUMBER: "1"
         OTHER_LDFLAGS: "$(inherited) -ObjC"
     preBuildScripts:

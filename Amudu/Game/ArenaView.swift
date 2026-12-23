@@ -87,8 +87,9 @@ final class ArenaView: UIView {
     /// Android `STATUS_AFTER` (3ef1ec6): seconds into a scoring pause before Players & Points opens (owner, 2026-12-18:
     /// it closed too soon to read).
     static let STATUS_AFTER = 1.0
-    /// Android 0.37 `GAME_OVER_MS`: how long "Game over!" stays on the field before the scores open, ms.
-    static let GAME_OVER_MS: Int64 = 2400
+    /// Android 0.38 `GAME_OVER_MS`: how long "Game over!" stays on the field before the scores open, ms: 4 s since
+    /// 0.38, when the box began to show every player with their score (2.4 s before, enough for the title only).
+    static let GAME_OVER_MS: Int64 = 4000
     /// Android 0.37 `BUBBLE_MS`: a phrase's bubble over its player's head, ms.
     static let BUBBLE_MS: Int64 = 3800
     /// Android 0.37 `STICK_DEAD` / `CATCH_HOLD_MS`: the joystick's dead centre (part of its radius), and how long it
@@ -195,6 +196,9 @@ final class ArenaView: UIView {
     /// QA screenshots only (the "game.bubble" scene): a phrase's bubble stays until the picture is taken, which is
     /// later than `BUBBLE_MS` after the phrase.
     var qaHoldBubbles = false
+    /// QA screenshots only (the "game.over.letters" and "game.over.ten" scenes): "Game over!" stays until the picture
+    /// is taken (the run check's waits vary by more than its 4 s).
+    var qaHoldGameOver = false
     private var gameOverAt: Int64 = 0
 
     private struct Tag {
@@ -373,7 +377,7 @@ final class ArenaView: UIView {
         // "Game over!" on the field first, then the scores (the owner, 2026-12-23). A challenge goes straight to its result.
         if let r = engine.result {
             if gameOverAt == 0 { gameOverAt = now }
-            if !shownResult && (engine.practice != nil || now - gameOverAt >= ArenaView.GAME_OVER_MS) {
+            if !shownResult && !qaHoldGameOver && (engine.practice != nil || now - gameOverAt >= ArenaView.GAME_OVER_MS) {
                 shownResult = true
                 onResult?(r)
             }
@@ -1227,8 +1231,11 @@ final class ArenaView: UIView {
             let most = max(fieldTop() - 6 - 72, 1)
             instructionBox = CGRect(x: 14, y: 72, width: width - 28, height: min(max(height * 0.215 - 72, need), most))
         }
-        panel(ctx, instructionBox, 0xf066b9ef)
-        paragraph(instructionText, instructionBox, 16, 0xff102940, center: false)
+        // Android 0.38: under "Game over!" no instructions: in landscape their box showed beside it.
+        if engine.result == nil || engine.practice != nil {
+            panel(ctx, instructionBox, 0xf066b9ef)
+            paragraph(instructionText, instructionBox, 16, 0xff102940, center: false)
+        }
         hudRects.removeAll()
         hud(instructionBox)
         if engine.practice != nil {
@@ -1450,6 +1457,13 @@ final class ArenaView: UIView {
     /// around.
     private func drawGameControls(_ ctx: CGContext, _ width: CGFloat, _ height: CGFloat, _ instructionBox: CGRect, _ resultAbove: Bool,
                                   _ mine: GameActor?) {
+        // Android 0.38: after the end only the "Game over!" box: the buttons can do nothing now (and Phrases showed
+        // under the box).
+        if engine.result != nil {
+            shoutRect = .zero; returnRect = .zero; chatRect = .zero; cameraRect = .zero
+            catchRect = .zero; jumpRect = .zero; duckRect = .zero
+            return
+        }
         let cfg = engine.config
         let rules = cfg.rules
         let s = ui
@@ -1695,24 +1709,65 @@ final class ArenaView: UIView {
         }
     }
 
-    /// Android 0.37 `drawGameOver`: "Game over!" in the middle of the field before the scores open.
+    /// Android 0.38 `drawGameOver`: the "Game over!" box: the title, who won and every player standing together with
+    /// their score (GameOverBoard).
     private func drawGameOver(_ ctx: CGContext, _ width: CGFloat, _ height: CGFloat) {
-        guard let r = engine.result, engine.practice == nil else { return }
-        let s = ui
-        let w = min(width - 40, 330 * s)
-        let h = 124 * s
-        let box = CGRect(x: (width - w) / 2, y: height * 0.42 - h / 2, width: w, height: h)
-        panel(ctx, box, 0xf2173049)
+        guard let b = gameOverBoard(width, height) else { return }
+        let box = b.box.rect
+        // Opaque: the players' name labels on the field no longer show through it.
+        panel(ctx, box, 0xff173049)
         ctx.setStrokeColor(argbColor(0xffffe49a).cgColor)
         ctx.setLineWidth(3)
         ctx.addPath(UIBezierPath(roundedRect: box, cornerRadius: 18).cgPath)
         ctx.strokePath()
-        centred(ctx, tr("Game over!", "המשחק נגמר!"), CGRect(x: box.minX, y: box.minY + 8, width: w, height: h * 0.6 - 8), 34 * s, 0xffffe49a)
-        let names = r.winners.compactMap { id in engine.actor(id).map { RuleText.name($0, ownId) } }.joined(separator: ", ")
-        if !Kotlin.isBlank(names) {
-            let prefix = r.winners.count == 1 ? tr("Winner: ", "המנצח/ת: ") : tr("Winners: ", "המנצחים: ")
-            centred(ctx, prefix + names, CGRect(x: box.minX, y: box.minY + h * 0.58, width: w, height: h * 0.42 - 10), 17 * s)
+        centred(ctx, tr("Game over!", "המשחק נגמר!"), b.title.rect, b.titleSize, 0xffffe49a)
+        for (i, line) in b.winners.enumerated() {
+            textLine(line, b.box.centerX, b.winnersTop + CGFloat(i) * b.winnersLineHeight, b.winnersLineHeight, b.winnersSize, 0xffffffff)
         }
+        for cell in b.cells {
+            let f = cell.figure
+            let feet = f.top + f.height * GameOverBoard.FEET
+            let pw = f.height * GameOverBoard.ASPECT
+            if cell.player.winner {
+                let ring = CGRect(x: f.centerX - pw * 0.36, y: feet - pw * 0.075, width: pw * 0.72, height: pw * 0.15)
+                // A gold ring only: a see-through gold fill looked grey on the dark blue.
+                ctx.setStrokeColor(argbColor(0xffffe49a).cgColor)
+                ctx.setLineWidth(3 * ui)
+                ctx.strokeEllipse(in: ring)
+            }
+            art.portrait(cell.player.character).draw(in: CGRect(x: f.centerX - pw / 2, y: f.top, width: pw, height: f.height))
+            for (i, line) in cell.names.enumerated() {
+                textLine(line, f.centerX, cell.nameTop + CGFloat(i) * b.lineHeight, b.lineHeight, b.nameSize, 0xffffffff)
+            }
+            centred(ctx, cell.player.score, cell.score.rect, b.scoreSize, 0xffffe49a)
+        }
+    }
+
+    private var boardKey = ""
+    private var board: GameOverBoard.Board?
+    /// Android 0.38 `gameOverBoard`: the box's layout, worked out once per result and screen size. Also read by the
+    /// screenshot scenes.
+    func gameOverBoard(_ width: CGFloat, _ height: CGFloat) -> GameOverBoard.Board? {
+        guard let r = engine.result, engine.practice == nil else { return nil }
+        let key = "\(r.id)/\(width)/\(height)/\(AppText.language)"
+        if key == boardKey { return board }
+        let names = r.winners.compactMap { id in engine.actor(id).map { RuleText.name($0, ownId) } }.joined(separator: ", ")
+        let winners = Kotlin.isBlank(names) ? "" : (r.winners.count == 1 ? tr("Winner: ", "המנצח/ת: ") : tr("Winners: ", "המנצחים: ")) + names
+        let players = GameOverBoard.order(engine.actors.map {
+            GameOverBoard.Player(id: $0.member.id, character: $0.member.character, name: RuleText.name($0, ownId),
+                                 score: RuleText.score($0, engine.config.rules), winner: r.winners.contains($0.member.id))
+        }, r.penalties)
+        board = GameOverBoard.layout(width, height, ui, rtl: AppText.rtl, title: tr("Game over!", "המשחק נגמר!"), winners: winners,
+                                     players, topLimit: wide ? 53 : 62) { [unowned self] s, size in self.measure(s, size) }
+        boardKey = key
+        return board
+    }
+
+    /// Android 0.38 `textLine`: one line of bold text, centred on `x`, in a line `lineHeight` tall starting at `top`.
+    private func textLine(_ s: String, _ x: CGFloat, _ top: CGFloat, _ lineHeight: CGFloat, _ size: CGFloat, _ color: UInt32) {
+        let f = font(size)
+        let baseline = top + lineHeight / 2 + (f.ascender + f.descender) / 2
+        text(s, x, baseline, size, color)
     }
 
     /// Android 0.37 `stickVector`: the knob's direction on the screen, as the ground direction from the player, and how

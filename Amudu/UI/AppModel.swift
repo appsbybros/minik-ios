@@ -2075,6 +2075,31 @@ extension AppModel {
             e.readyHold = false
             e.finish()
         }
+        // Spud 0.38 (Android GameOverDeviceTest): everyone in the box with their score, held until the picture. SPUD
+        // with 6, two players out with all four letters; nicknames with 10, numbers up to 7 and the nicknames that
+        // come with them. "game.scores.ten" is the same match without the hold: its scores page (@10 or later).
+        case "game.over.letters": qaMatch { e, view in
+            view.qaHoldGameOver = true
+            let letters = [1, 0, 2, 4, 3, 4]
+            for (i, a) in e.actors.enumerated() where i < letters.count {
+                a.penalties = letters[i]
+                if letters[i] >= 4 { a.spectator = .letters }
+            }
+            e.readyHold = false
+            e.finish()
+        }
+        case "game.over.ten", "game.scores.ten": qaMatch(rules: .nicknames, players: 10) { [weak self] e, view in
+            view.qaHoldGameOver = scene == "game.over.ten"
+            let penalties = [0, 3, 7, 1, 0, 2, 5, 1, 4, 2]
+            let words = (self?.hebrew ?? false) ? ["המצחיק", "בננה", "ישנוני", "טיל", "חמוץ", "ערמומי", "אטריה"]
+                : ["Funny", "Banana", "Sleepy", "Rocket", "Pickle", "Sneaky", "Noodle"]
+            for (i, a) in e.actors.enumerated() where i < penalties.count {
+                a.penalties = penalties[i]
+                a.suffixes.append(contentsOf: words.prefix(penalties[i]))
+            }
+            e.readyHold = false
+            e.finish()
+        }
         default:
             if scene.hasPrefix("setup.scroll"), let percent = Int(scene.dropFirst("setup.scroll".count)) {
                 openSetup()
@@ -2084,8 +2109,8 @@ extension AppModel {
     }
 
     /// QA only: a SPUD match held still (`readyHold`) in the state `configure` sets up 1.2 s after it opens.
-    private func qaMatch(rules: RuleSet = .spud, _ configure: @escaping @MainActor (AmuduEngine, ArenaView) -> Void) {
-        playStoreMatch(.park, .beach, .noon, mode: .easy, toss: false, rules: rules)
+    private func qaMatch(rules: RuleSet = .spud, players: Int = 6, _ configure: @escaping @MainActor (AmuduEngine, ArenaView) -> Void) {
+        playStoreMatch(.park, .beach, .noon, mode: .easy, toss: false, rules: rules, players: players)
         _ = afterDelay(1.2) { [weak self] in
             guard let self, let view = self.gameView else { return }
             view.engine.readyHold = true
@@ -2176,7 +2201,7 @@ extension AppModel {
     /// A six-player SPUD match against the house players. The player throws the ball up and calls Minik's name, so
     /// the capture shows the others running while Minik goes for the catch.
     private func playStoreMatch(_ arena: ArenaScene, _ kind: BallKind, _ light: Daylight, mode: ThrowMode = .standard,
-                                toss: Bool = true, rules qaRules: RuleSet = .spud) {
+                                toss: Bool = true, rules qaRules: RuleSet = .spud, players: Int = 6) {
         scene = arena
         ball = kind
         daylight = light
@@ -2187,7 +2212,7 @@ extension AppModel {
         throwMode = mode
         wind = Wind.none
         turns = 20
-        count = 6
+        count = players
         var roster = [Member("p0", avatar, AmuduCharacters.get(avatar).name(hebrew: hebrew), bot: false, hebrew: hebrew)]
         let picks = AmuduCharacters.availableBots(humans: [roster[0]], requested: ["minik", "mia", "kyra", "gaya", "flare"], fillTo: count - 1)
         for (i, id) in picks.prefix(count - 1).enumerated() {

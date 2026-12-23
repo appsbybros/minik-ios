@@ -861,7 +861,9 @@ struct ResultScreen: View {
                         }
                         .padding(.horizontal, 8)
                         .padding(.vertical, 5)
-                        .frame(height: 75)
+                        // Android 0.38: a row grows with a long nickname (it was cut at 75), and rows side by side
+                        // stay equal.
+                        .frame(minHeight: 75, maxHeight: .infinity)
                         .background(SkySurface(color: row.winner ? 0xb53c7b75 : 0xa51b3e59, radius: 18))
                     }
                 }
