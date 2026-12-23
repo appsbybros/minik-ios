@@ -207,6 +207,52 @@ def wait_for_state(version_id, wanted, tries=40):
     return state
 
 
+def iap_offer_report(app_id, iaps):
+    """Read-only: the countries where the app and each purchase are offered, and each purchase's price."""
+    def countries(ids):
+        return f"{len(ids)} countries, Israel {'yes' if 'ISR' in ids else 'NO'}, US {'yes' if 'USA' in ids else 'NO'}"
+    try:
+        av = get(f"/apps/{app_id}/appAvailabilityV2").get("data")
+        rows = get(f"/v2/appAvailabilities/{av['id']}/territoryAvailabilities?limit=200&include=territory").get("data", [])
+        ids = sorted(r["relationships"]["territory"]["data"]["id"] for r in rows if r["attributes"].get("available"))
+        print(f"   app offered in: {countries(ids)}")
+    except Exception as error:
+        print(f"   app availability not readable: {error}")
+    for p in iaps:
+        pid = p["attributes"].get("productId")
+        print(f"   purchase {pid}: type {p['attributes'].get('inAppPurchaseType')}, "
+              f"family sharing {p['attributes'].get('familySharable')}")
+        try:
+            av = get(f"/v2/inAppPurchases/{p['id']}/inAppPurchaseAvailability").get("data")
+            if not av:
+                print("      offered in: NOWHERE (no availability set)")
+            else:
+                rows = get(f"/inAppPurchaseAvailabilities/{av['id']}/availableTerritories?limit=200").get("data", [])
+                print(f"      offered in: {countries(sorted(r['id'] for r in rows))}; "
+                      f"new countries automatically {av['attributes'].get('availableInNewTerritories')}")
+        except Exception as error:
+            print(f"      availability not readable: {error}")
+        try:
+            schedule = get(f"/v2/inAppPurchases/{p['id']}/iapPriceSchedule?include=baseTerritory").get("data")
+            if not schedule:
+                print("      price: NONE")
+                continue
+            base = ((schedule.get("relationships") or {}).get("baseTerritory") or {}).get("data") or {}
+            prices = get(f"/inAppPurchasePriceSchedules/{schedule['id']}/manualPrices"
+                         "?include=inAppPurchasePricePoint,territory&limit=50")
+            points = {i["id"]: i["attributes"].get("customerPrice") for i in prices.get("included", [])
+                      if i["type"] == "inAppPurchasePricePoints"}
+            shown = []
+            for row in prices.get("data", []):
+                rel = row.get("relationships", {})
+                territory = ((rel.get("territory") or {}).get("data") or {}).get("id")
+                point = ((rel.get("inAppPurchasePricePoint") or {}).get("data") or {}).get("id")
+                shown.append(f"{territory} {points.get(point)}")
+            print(f"      price: base country {base.get('id')}; manual prices: {', '.join(shown) or 'none'}")
+        except Exception as error:
+            print(f"      price not readable: {error}")
+
+
 def run(scheme, version, submit, iap_ids=(), replace_build=False):
     bundles = meta.scheme_bundles()
     bundle_id = bundles.get(scheme)
@@ -243,6 +289,7 @@ def run(scheme, version, submit, iap_ids=(), replace_build=False):
         print(f"   review submission {s['id']}: {s['attributes'].get('state')}")
     if not submit:
         store_page_report(app, version_id)
+        iap_offer_report(app_id, iaps)
 
     newest = next((b for b in builds if b["attributes"].get("processingState") == "VALID" and not b["attributes"].get("expired")), None)
     # Purchases that are in review now ("Waiting for Review" or already "In Review"): they go back with the version.
