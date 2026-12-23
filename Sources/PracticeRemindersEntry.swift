@@ -150,6 +150,9 @@ private struct PracticeReminderTimeSheet: View {
         .environment(\.layoutDirection, locale.layoutDirection)
         .presentationDetents([.height(420)])
         .presentationDragIndicator(.visible)
+        // A plain white sheet like Android's time dialog: iOS's default glass let the Parent Area's purple and blue
+        // buttons show through as blurs behind the wheel and the buttons (Run Check, iPhone and iPad, 2026-12-23).
+        .presentationBackground(Color.white)
         // The Parent Area's light design.
         .preferredColorScheme(.light)
     }
