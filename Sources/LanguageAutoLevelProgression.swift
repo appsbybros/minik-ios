@@ -401,7 +401,10 @@ final class LanguageAutoProgressRepository {
     }
 
     private func storageKey(for scope: LanguageAutoScope) -> String {
-        "\(storageKeyPrefix).\(scope.product.rawValue).\(scope.profileID)"
+        // Learning Progress (Android a9a3f88): an English twin in Minik Plus.
+        LearningLanguageProgress.key(
+            "\(storageKeyPrefix).\(scope.product.rawValue).\(scope.profileID)", in: userDefaults, product: scope.product
+        )
     }
 }
 

@@ -86,8 +86,10 @@ final class ProtocolTests: XCTestCase {
 
     func testMemberAndConfigFieldsMatchTheRules() throws {
         let member = AmuduCodec.member(Member("alice", "kyra", "Alice", bot: false, hebrew: true))
-        // Android 2026-11: `points` (null when unknown), `motionProtocol` (MotionState.VERSION) and `gameProtocol` 2.
-        XCTAssertEqual(Set(["id", "character", "name", "bot", "hebrew", "points", "ready", "connected", "motionProtocol", "gameProtocol"]),
+        // Android 2026-11: `points` (null when unknown), `motionProtocol` (MotionState.VERSION) and `gameProtocol` 2;
+        // Android 0.37: `autoCatch` (this player's own choice).
+        XCTAssertEqual(Set(["id", "character", "name", "bot", "hebrew", "points", "ready", "connected", "motionProtocol", "gameProtocol",
+                            "autoCatch"]),
                        Set(member.keys))
         XCTAssertEqual(false, member["ready"] as? Bool)
         XCTAssertEqual(true, member["connected"] as? Bool)
@@ -98,7 +100,7 @@ final class ProtocolTests: XCTestCase {
                                                       daylight: .night, throwMode: .easy, wind: .fast))
         XCTAssertEqual(Set(["callWindFactor", "curriculumRevision", "controlsRevision", "allowGroundHit", "nicknameAnswer", "challengeStep",
                             "width", "depth", "stepLengthFraction", "scene", "ball", "freeze", "participants", "turns", "huddleSeconds",
-                            "daylight", "throwMode", "wind", "rules", "requireCall", "stepsAfterCall", "actionSeconds"]),
+                            "nicknameSeconds", "daylight", "throwMode", "wind", "rules", "requireCall", "stepsAfterCall", "actionSeconds"]),
                        Set(config.keys))
         XCTAssertEqual("CHOICES", config["nicknameAnswer"] as? String)
         XCTAssertEqual(false, config["allowGroundHit"] as? Bool)

@@ -703,6 +703,10 @@ struct PairsView: View {
         if isLanguagePairs {
             pendingLanguagePair = LanguagePairTransition(presentation: presentationIndex, result: result)
         }
+        // Learning Progress (Android LetterPairsFragment): the first card's letter, and the other card's.
+        if languageSkillID == LanguageSkillIDs.initialLetterAssociation {
+            LearningRecorder.record(LearningGameReports.pairAnswer(session: session, lastTapped: itemID))
+        }
         let gradedResult: GradedAttemptResult = result == .correct ? .correct : .incorrect
         let duration = Date().timeIntervalSince(attemptStartedAt)
 

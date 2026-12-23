@@ -22,6 +22,10 @@ extension Dictionary where Key == String, Value == Any {
 }
 
 enum AmuduCodec {
+    /// The longest nickname vote the room rules on the server accept today (meta/config/huddleSeconds and the vote's
+    /// deadline): 30 s. 0.35-0.36 sent 39 and could not open a room. The real time travels as nicknameSeconds.
+    static let RULES_HUDDLE_SECONDS = 30.0
+
     // MARK: Value helpers
 
     static func isNull(_ value: Any?) -> Bool {
@@ -100,12 +104,14 @@ enum AmuduCodec {
         n["connected"] = true
         n["motionProtocol"] = MotionState.VERSION
         n["gameProtocol"] = 2
+        n["autoCatch"] = m.autoCatch
         return n
     }
 
     static func readMember(_ n: Node) -> Member {
         let points = number(n["points"]).map { Kotlin.toInt($0) }
-        return Member(n.str("id"), n.str("character"), n.str("name"), bot: n.flag("bot"), hebrew: n.flag("hebrew"), points: points)
+        return Member(n.str("id"), n.str("character"), n.str("name"), bot: n.flag("bot"), hebrew: n.flag("hebrew"), points: points,
+                      autoCatch: n.flag("autoCatch"))
     }
 
     /// Court geometry and rules are shared match state; a config without them (an older save or room) restores the
@@ -126,7 +132,9 @@ enum AmuduCodec {
         n["freeze"] = c.freezeRule.rawValue
         n["participants"] = c.participants
         n["turns"] = c.turns
-        n["huddleSeconds"] = c.huddleSeconds
+        // The room rules accept at most 30 s here; the real nickname time travels as nicknameSeconds (Android 0.37).
+        n["huddleSeconds"] = min(c.huddleSeconds, AmuduCodec.RULES_HUDDLE_SECONDS)
+        n["nicknameSeconds"] = c.huddleSeconds
         n["daylight"] = c.daylight.rawValue
         n["throwMode"] = c.throwMode.rawValue
         n["wind"] = c.wind.rawValue
@@ -154,7 +162,7 @@ enum AmuduCodec {
         let allowGroundHit = n["allowGroundHit"] != nil ? n.flag("allowGroundHit") : n.str("throwMode") == "EASY"
         return try GameConfig(scene: scene, ball: ball, freezeRule: .freeze, participants: Kotlin.toInt(n.num("participants", 6.0)),
                               turns: Kotlin.toInt(n.num("turns", 0.0)), width: n.num("width", 16.0), depth: n.num("depth", 16.0),
-                              huddleSeconds: n.num("huddleSeconds", 24.0), daylight: daylight, throwMode: mode, wind: wind, rules: rules,
+                              huddleSeconds: n.num("nicknameSeconds", n.num("huddleSeconds", 120.0)), daylight: daylight, throwMode: mode, wind: wind, rules: rules,
                               requireCall: n.flag("requireCall"), stepsAfterCall: Kotlin.toInt(n.num("stepsAfterCall")),
                               actionSeconds: Kotlin.toInt(n.num("actionSeconds", 30.0)),
                               stepLengthFraction: n.num("stepLengthFraction", 0.03125), challengeStep: challengeStep,
@@ -232,6 +240,9 @@ enum AmuduCodec {
         x["nextThink"] = a.nextThink
         x["catchDecided"] = a.catchDecided
         x["movementPenaltyTurn"] = a.movementPenaltyTurn
+        x["pace"] = a.pace
+        x["runSince"] = a.runSince
+        x["runDir"] = v(a.runDir)
         return x
     }
 
@@ -432,7 +443,7 @@ enum AmuduCodec {
             a.rankEarned = Kotlin.toInt(x.num("rankEarned"))
             a.jumpHeight = x.num("jumpHeight")
             a.jumpVelocity = x.num("jumpVelocity")
-            a.suffixes = items(x["suffixes"]).map { text($0) }
+            a.suffixes = items(x["suffixes"]).map { Words.fromWire(text($0)) }
             a.duckUntil = x.num("duckUntil")
             a.catchUntil = x.num("catchUntil")
             a.throwAt = x.num("throwAt", -99.0)
@@ -447,6 +458,9 @@ enum AmuduCodec {
             a.nextThink = x.num("nextThink")
             a.catchDecided = x.flag("catchDecided")
             a.movementPenaltyTurn = Kotlin.toInt(x.num("movementPenaltyTurn", -1.0))
+            a.pace = Kotlin.clamp(x.num("pace", 1.0), 1.0, Sprint.TOP)
+            a.runSince = x.num("runSince", -1.0)
+            a.runDir = isNull(x["runDir"]) ? V(0.0, 0.0) : vector(x["runDir"])
         }
         let b = node(n["ball"])
         let holder = b.str("holder")

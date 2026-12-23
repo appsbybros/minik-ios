@@ -360,15 +360,19 @@ final class LanguageTowerContentProviderTests: XCTestCase {
         XCTAssertNil(math.makeTowerPracticeSession(for: .english))
     }
 
-    func testTowerAppearsOnlyInLanguageGamesSectionWithoutRequiringItToBeLast() throws {
+    /// Android dfa827a: the game keeps its card in Games and is also copied into Words (the owner:
+    /// "it's fine to have them twice"); no other category has it.
+    func testTowerIsInGamesAndCopiedIntoWordsOnly() throws {
         let sections = ActivityCatalog.languageSections(
             for: .configuration(for: .minikPlus)
         )
         let games = try XCTUnwrap(sections.first { $0.id == "games" })
+        let words = try XCTUnwrap(sections.first { $0.id == "words" })
 
         XCTAssertTrue(games.activities.contains(.tower))
+        XCTAssertTrue(words.activities.contains(.tower))
         XCTAssertFalse(sections
-            .filter { $0.id != "games" }
+            .filter { $0.id != "games" && $0.id != "words" }
             .contains(where: { $0.activities.contains(.tower) }))
     }
 

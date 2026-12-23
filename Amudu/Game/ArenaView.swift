@@ -1,3 +1,4 @@
+import CoreText
 import UIKit
 
 /// Android ARGB int (0xAARRGGBB) as a UIColor.
@@ -86,6 +87,14 @@ final class ArenaView: UIView {
     /// Android `STATUS_AFTER` (3ef1ec6): seconds into a scoring pause before Players & Points opens (owner, 2026-12-18:
     /// it closed too soon to read).
     static let STATUS_AFTER = 1.0
+    /// Android 0.37 `GAME_OVER_MS`: how long "Game over!" stays on the field before the scores open, ms.
+    static let GAME_OVER_MS: Int64 = 2400
+    /// Android 0.37 `BUBBLE_MS`: a phrase's bubble over its player's head, ms.
+    static let BUBBLE_MS: Int64 = 3800
+    /// Android 0.37 `STICK_DEAD` / `CATCH_HOLD_MS`: the joystick's dead centre (part of its radius), and how long it
+    /// waits after Catch before it runs again (ms).
+    static let STICK_DEAD = 0.14
+    static let CATCH_HOLD_MS: Int64 = 550
     /// Android `speechAvailable`: the "…" phrase button shows only while the speech engine works.
     var speechAvailable = false
 
@@ -148,6 +157,38 @@ final class ArenaView: UIView {
     /// Android `attackFlight` / `attackTarget`: the defender an attack is heading for (camera framing only).
     private var attackFlight = ""
     private var attackTarget: String?
+    /// Android 0.37 `hudRects`: the panels drawn over the field in the last frame; names keep clear of them, also when
+    /// pinned to the edge for a player out of view (Android's Pixel 3, 2026-12-23: names stacked under the message panel).
+    private var hudRects: [CGRect] = []
+    /// Android 0.37 `autoCamera`: the camera the game chooses (eased); `arenaCamera` is what is shown: this, moved by the
+    /// player's look (`lookCamera`).
+    private var autoCamera: ArenaCamera
+    // Looking around (the owner, 2026-12-23, and the two example videos): the joystick moves the view when the player may
+    // not run, two fingers drag and pinch it at any time. An offset from the game's camera, and a zoom factor.
+    private var manualActive = false
+    private var manualX = 0.0
+    private var manualY = 0.0
+    private var manualZoom = 1.0
+    private var pinchA: UITouch?
+    private var pinchB: UITouch?
+    private var pinchMid = CGPoint.zero
+    private var pinchDist: CGFloat = 1
+    private var pinchCamera: ArenaCamera?
+    private var pinchX = 0.0
+    private var pinchY = 0.0
+    private var pinchZoom = 1.0
+    private var lastPhase: Phase
+    // The joystick: fixed at the bottom left; its centre, radius, finger and the knob's offset from the centre.
+    private var stick = CGPoint.zero
+    private var stickR: CGFloat = 0
+    private var stickTouch: UITouch?
+    private var knob = CGPoint.zero
+    private var lastStick = V.zero
+    private var lastStickAt: Int64 = 0
+    private var catchPressedAt: Int64 = 0
+    /// What each player said with Phrases, over their head until the time (uptime ms), in the order first said.
+    private var bubbles: [(id: String, text: String, until: Int64)] = []
+    private var gameOverAt: Int64 = 0
 
     private struct Tag {
         let actor: GameActor
@@ -169,6 +210,8 @@ final class ArenaView: UIView {
         let camera = ArenaCamera(x: engine.config.width / 2, y: engine.config.depth / 2, distance: 34.0)
         arenaCamera = camera
         normalCamera = camera
+        autoCamera = camera
+        lastPhase = engine.phase
         sceneReady = engine.practice == nil
         super.init(frame: .zero)
         isMultipleTouchEnabled = true
@@ -245,7 +288,30 @@ final class ArenaView: UIView {
 
     private func fieldTop() -> CGFloat { return wide ? 64 : bounds.height * 0.24 }
 
-    private func fieldBottom() -> CGFloat { return wide ? bounds.height - 70 : bounds.height * 0.845 }
+    /// Android 0.37: in a match, the portrait field ends at the band with the joystick, Phrases and the action buttons.
+    private func fieldBottom() -> CGFloat {
+        if wide { return bounds.height - 70 }
+        return engine.practice == nil ? bounds.height - bandHeight() : bounds.height * 0.845
+    }
+
+    /// Android 0.37 `ui`: controls are a third larger on a tablet.
+    private var ui: CGFloat { return min(bounds.width, bounds.height) >= 600 ? 1.3 : 1 }
+
+    /// Android 0.37 `bandHeight`: portrait, the band at the bottom with the joystick, Phrases and the action buttons.
+    private func bandHeight() -> CGFloat { return 148 * ui }
+
+    /// Android 0.37 `controlBounds()`: every control of the last frame (tests and the name tags read it).
+    func controlBounds() -> [String: CGRect] {
+        let joystick = stickR > 0 ? CGRect(x: stick.x - stickR, y: stick.y - stickR, width: stickR * 2, height: stickR * 2) : .zero
+        return ["jump": jumpRect, "duck": duckRect, "catch": catchRect, "back": backRect, "rotate": rotateRect, "shout": shoutRect,
+                "roster": rosterRect, "camera": cameraRect, "chat": chatRect, "joystick": joystick]
+    }
+
+    /// Android 0.37 `lookingAround()`.
+    func lookingAround() -> Bool { return manualActive }
+
+    /// Android 0.37 `bubbleText(id)`.
+    func bubbleText(_ id: String) -> String? { return bubbles.first { $0.id == id }?.text }
 
     // MARK: Frame loop
 
@@ -281,8 +347,10 @@ final class ArenaView: UIView {
         let fresh = engine.events.filter { $0.id > eventCursor }
         for e in fresh {
             eventCursor = e.id
+            if e.kind == "say" { say(e) }
             onEvent?(e)
         }
+        if stickTouch != nil { sendStick() }
         if engine.phase == .huddle && shownHuddle != engine.huddleSerial {
             shownHuddle = engine.huddleSerial
             onHuddle?()
@@ -295,14 +363,23 @@ final class ArenaView: UIView {
             shownStatus = engine.statusSerial
             onStatus?()
         }
-        if let r = engine.result, !shownResult {
-            shownResult = true
-            onResult?(r)
+        // "Game over!" on the field first, then the scores (the owner, 2026-12-23). A challenge goes straight to its result.
+        if let r = engine.result {
+            if gameOverAt == 0 { gameOverAt = now }
+            if !shownResult && (engine.practice != nil || now - gameOverAt >= ArenaView.GAME_OVER_MS) {
+                shownResult = true
+                onResult?(r)
+            }
         }
         canvas.setNeedsDisplay()
     }
 
     func command(_ cmd: GameCommand) {
+        // A catch stops the player; a thumb still on the joystick would undo it, so the joystick waits a moment.
+        if cmd == .catchBall {
+            catchPressedAt = uptimeMs()
+            lastStick = V.zero
+        }
         if let send = sendCommand {
             send(cmd)
         } else {
@@ -334,13 +411,30 @@ final class ArenaView: UIView {
         let dt = initial ? 0.0 : Double(now - cameraAt) / 1000.0
         cameraAt = now
         let action = attackCamera()
-        let base = practiceCamera() ?? action ?? aimedCamera() ?? framedCamera(targetCamera())
+        if engine.phase != lastPhase {
+            if engine.phase == .air || engine.phase == .flight || engine.phase == .resolve || engine.phase == .circle { resetLook() }
+            lastPhase = engine.phase
+        }
+        if engine.result != nil { resetLook() }
+        let base = practiceCamera() ?? action ?? aimedCamera() ?? everyoneCamera() ?? framedCamera(targetCamera())
         normalCamera = base
         // Ground-only framing can lose a tall name-call toss above the screen. Anticipate
         // the ascent for smooth zoom-out, then contain the actual ball after camera easing.
         let target = frameAirborneBall(action != nil ? base : receptionCamera(base, dt), 0.35)
-        let eased = initial ? target : arenaCamera.toward(target, min(dt, 0.033))
-        arenaCamera = frameAirborneBall(eased, 0.0)
+        let eased = initial ? target : autoCamera.toward(target, min(dt, 0.033))
+        autoCamera = frameAirborneBall(eased, 0.0)
+        // The joystick looks around when its player may not run: the view moves at a speed that suits its distance.
+        if stickTouch != nil && !stickRuns() && stickR > 0 {
+            let kx = Double(knob.x / stickR)
+            let ky = Double(knob.y / stickR)
+            if hypot(kx, ky) > ArenaView.STICK_DEAD {
+                manualActive = true
+                let speed = arenaCamera.distance * 0.6 * min(dt, 0.05)
+                manualX += kx * speed
+                manualY -= ky * speed
+            }
+        }
+        arenaCamera = lookCamera(autoCamera)
         let night: Float
         switch engine.config.daylight {
         case .morning: night = 0.15
@@ -421,8 +515,8 @@ final class ArenaView: UIView {
         let right = w - 18
         let top = Double(fieldTop()) + 8
         let bottom = Double(fieldBottom()) - 20
-        if w < 1 || h < 1 || right <= left || bottom <= top { return arenaCamera }
-        var cam = arenaCamera.copy(x: 8.0, y: 8.0, distance: 12.0, focusHeight: 1.3, centerX: (left + right) / 2.0 / w,
+        if w < 1 || h < 1 || right <= left || bottom <= top { return autoCamera }
+        var cam = autoCamera.copy(x: 8.0, y: 8.0, distance: 12.0, focusHeight: 1.3, centerX: (left + right) / 2.0 / w,
                                    centerY: (top + (bottom - top) * 0.58) / h, tilt: 0.78)
         for _ in 0..<140 {
             let inside = positions.allSatisfy { v in
@@ -481,7 +575,7 @@ final class ArenaView: UIView {
         let top = Double(fieldTop()) + 8
         let bottom = Double(fieldBottom()) - 8
         if right <= left || bottom <= top { return nil }
-        return TightFraming.fit(arenaCamera.copy(x: mid.x, y: mid.y, focusHeight: 1.0, tilt: 0.86), points, w, h, left, right, top, bottom, 16.0)
+        return TightFraming.fit(autoCamera.copy(x: mid.x, y: mid.y, focusHeight: 1.0, tilt: 0.86), points, w, h, left, right, top, bottom, 16.0)
     }
 
     /// While aiming at a tapped player, frame the thrower and that player together.
@@ -501,9 +595,57 @@ final class ArenaView: UIView {
         let bottom = Double(fieldBottom()) - 35
         if right <= left || bottom <= top { return nil }
         let middle = (me + other) * 0.5
-        let base = arenaCamera.copy(x: middle.x, y: middle.y, distance: 20.0, focusHeight: 0.0, centerX: (left + right) / 2 / w,
-                                    centerY: (top + (bottom - top) * 0.62) / h, tilt: 0.9)
+        let base = autoCamera.copy(x: middle.x, y: middle.y, distance: 20.0, focusHeight: 0.0, centerX: (left + right) / 2 / w,
+                                   centerY: (top + (bottom - top) * 0.62) / h, tilt: 0.9)
         return LandscapeFraming.fit(base, [(me.x, me.y), (other.x, other.y)], w, h, left, right, top, bottom, 4.2)
+    }
+
+    /// Android 0.37 `choosingPlayer`: the player chooses whom to call or whom to throw at.
+    private func choosingPlayer() -> Bool {
+        guard engine.practice == nil, engine.actor(ownId)?.active == true else { return false }
+        return (engine.phase == .circle && engine.thrower == ownId && Kotlin.isBlank(engine.selected)) || (engine.canAim(ownId) && aimedAt == nil)
+    }
+
+    /// Android 0.37 `everyoneCamera`: while choosing, everyone in play is in view (the owner, 2026-12-23: the players must
+    /// see everyone; the children did not know they could tap a player to see them).
+    private func everyoneCamera() -> ArenaCamera? {
+        if playerCamera || !choosingPlayer() || (engine.phase == .circle && engine.circleFormation) { return nil }
+        let players = engine.activeActors.map { $0.position }
+        if players.count < 2 { return nil }
+        let w = Double(bounds.width)
+        let h = Double(bounds.height)
+        let left = Double(fieldLeft()) + 14
+        let right = w - 16
+        let top = Double(fieldTop()) + 12
+        let bottom = Double(fieldBottom()) - 12
+        if right <= left || bottom <= top { return nil }
+        let middle = V(players.map { $0.x }.reduce(0, +) / Double(players.count), players.map { $0.y }.reduce(0, +) / Double(players.count))
+        let base = autoCamera.copy(x: middle.x, y: middle.y, focusHeight: 0.0, centerX: (left + right) / 2.0 / w, centerY: (top + bottom) / 2.0 / h,
+                                   tilt: wide ? 0.76 : 0.9)
+        var points: [(Double, Double, Double)] = []
+        for p in players {
+            points.append((p.x, p.y, 0.0))
+            points.append((p.x, p.y, 4.0))
+        }
+        return TightFraming.fit(base, points, w, h, left, right, top, bottom)
+    }
+
+    /// Android 0.37 `lookCamera`: the game's camera moved by the player's look, kept over the court.
+    private func lookCamera(_ auto: ArenaCamera) -> ArenaCamera {
+        if !manualActive { return auto }
+        let x = Kotlin.clamp(auto.x + manualX, -1.0, engine.config.width + 1)
+        let y = Kotlin.clamp(auto.y + manualY, -1.0, engine.config.depth + 1)
+        manualX = x - auto.x
+        manualY = y - auto.y
+        return auto.copy(x: x, y: y, distance: Kotlin.clamp(auto.distance * manualZoom, 5.0, 75.0))
+    }
+
+    private func resetLook() {
+        manualActive = false
+        manualX = 0.0
+        manualY = 0.0
+        manualZoom = 1.0
+        endPinch()
     }
 
     private func targetCamera() -> ArenaCamera {
@@ -593,6 +735,57 @@ final class ArenaView: UIView {
             camera = LandscapeFraming.fit(camera, engine.activeActors.map { ($0.position.x, $0.position.y) }, w, h, left, right, top, bottom, 3.8)
         }
         return camera
+    }
+
+    /// Android `drawLandingRing` (Spud 0.35): where the ball will land (or lies), a thick ring with four triangles
+    /// pointing into it, bobbing gently. Vivid blue on the beach's sand, where the faint yellow ring was hard to see (the
+    /// owner, 2026-12-22); yellow on grass and in space. A darker edge keeps it clear on light and dark ground.
+    static let landingBlue: UInt32 = 0xff1f8fff, landingBlueEdge: UInt32 = 0xff0a4aa6
+    static let landingYellow: UInt32 = 0xffffe14a, landingYellowEdge: UInt32 = 0xff7a5600
+
+    private func drawLandingRing(_ ctx: CGContext, _ spot: V, glow: Bool = true) {
+        let sand = engine.config.scene == .beach
+        let color = sand ? Self.landingBlue : Self.landingYellow
+        let edge = sand ? Self.landingBlueEdge : Self.landingYellowEdge
+        let p = project(spot)
+        // Full size in the close view; smaller with the camera far away (the wide view), never under 65%.
+        let q = project(V(spot.x + 1.0, spot.y))
+        let s = min(max(hypot(q.x - p.x, q.y - p.y) * 0.55 / 25, 0.65), 1)
+        let rx: CGFloat = 25 * s, ry: CGFloat = 11 * s
+        let oval = CGRect(x: p.x - rx, y: p.y - ry, width: 2 * rx, height: 2 * ry)
+        ctx.saveGState()
+        // A soft white glow inside (a blue fill turned grey on the sand).
+        if glow {
+            ctx.setFillColor(argbColor(0x47ffffff).cgColor)
+            ctx.fillEllipse(in: oval)
+        }
+        ctx.setStrokeColor(argbColor(edge).cgColor)
+        ctx.setLineWidth(7.5 * s)
+        ctx.strokeEllipse(in: oval)
+        ctx.setStrokeColor(argbColor(color).cgColor)
+        ctx.setLineWidth(4.5 * s)
+        ctx.strokeEllipse(in: oval)
+        // Four triangles outside the ring, their tips toward it, moving in and out a little (0.9 s).
+        let bob = 3 * s * (0.5 + 0.5 * CGFloat(sin(CACurrentMediaTime() / 0.9 * 2 * .pi)))
+        let gap = 6 * s + bob, length: CGFloat = 10 * s, half: CGFloat = 6.5 * s
+        ctx.setLineJoin(.round)
+        for (dx, dy) in [(CGFloat(1), CGFloat(0)), (0, 1), (-1, 0), (0, -1)] {
+            let tip = CGPoint(x: p.x + dx * (rx + gap), y: p.y + dy * (ry + gap))
+            let base = CGPoint(x: tip.x + dx * length, y: tip.y + dy * length)
+            let tri = CGMutablePath()
+            tri.move(to: tip)
+            tri.addLine(to: CGPoint(x: base.x - dy * half, y: base.y + dx * half))
+            tri.addLine(to: CGPoint(x: base.x + dy * half, y: base.y - dx * half))
+            tri.closeSubpath()
+            ctx.addPath(tri)
+            ctx.setFillColor(argbColor(color).cgColor)
+            ctx.fillPath()
+            ctx.addPath(tri)
+            ctx.setStrokeColor(argbColor(edge).cgColor)
+            ctx.setLineWidth(1.6)
+            ctx.strokePath()
+        }
+        ctx.restoreGState()
     }
 
     // MARK: Projection
@@ -738,11 +931,9 @@ final class ArenaView: UIView {
             ctx.setLineWidth(2)
             ctx.strokePath()
         }
-        if engine.phase == .air || engine.phase == .retrieve {
-            let p = project(engine.phase == .air ? engine.landing : engine.ball.position)
-            ctx.setStrokeColor(argbColor(0x66fff06a).cgColor)
-            ctx.setLineWidth(3)
-            ctx.strokeEllipse(in: CGRect(x: p.x - 23, y: p.y - 10, width: 46, height: 20))
+        // Only on the called player's own screen; everyone else follows the ball's shadow (LandingRing).
+        if LandingRing.visible(engine, ownId) {
+            drawLandingRing(ctx, engine.phase == .air ? engine.landing : engine.ball.position)
         }
         let pixel = 1 / max(traitCollection.displayScale, 1)
         for splash in engine.paintSplashes {
@@ -802,7 +993,20 @@ final class ArenaView: UIView {
         }
         // Arena lighting of the ground is drawn by the world renderer; this tints the actors, not the HUD.
         drawLighting(ctx, width, height)
+        // Android Spud 0.35: in the morning, evening and night the shade dims the landing ring, so it is drawn again
+        // above the shade, but not over the players.
+        if engine.config.daylight != .noon && LandingRing.visible(engine, ownId) {
+            ctx.saveGState()
+            for body in actorRects.values {
+                ctx.addRect(rect)
+                ctx.addRect(body)
+                ctx.clip(using: .evenOdd)
+            }
+            drawLandingRing(ctx, engine.phase == .air ? engine.landing : engine.ball.position, glow: false)
+            ctx.restoreGState()
+        }
         drawAim(ctx, rect)
+        drawChoices(ctx)
         drawTags(ctx, width, height)
         drawTarget(ctx)
         drawHud(ctx, width, height)
@@ -1008,7 +1212,8 @@ final class ArenaView: UIView {
         // 13 points above and below its one line); the portrait box may grow to the top of the field for a long text.
         let instructionBox: CGRect
         if wide {
-            let bottom = min(height - 166, 64 + paragraphHeight(instructionText, sideWidth - 12, 16) + 12)
+            // Android 0.37: in a match it ends above the return button and the joystick's caption.
+            let bottom = min(height - (engine.practice == nil ? 196 * ui : 166), 64 + paragraphHeight(instructionText, sideWidth - 12, 16) + 12)
             instructionBox = CGRect(x: 12, y: 64, width: sideWidth - 12, height: max(bottom - 64, 1))
         } else {
             let need = paragraphHeight(instructionText, width - 28, 16) + 8
@@ -1017,6 +1222,28 @@ final class ArenaView: UIView {
         }
         panel(ctx, instructionBox, 0xf066b9ef)
         paragraph(instructionText, instructionBox, 16, 0xff102940, center: false)
+        hudRects.removeAll()
+        hud(instructionBox)
+        if engine.practice != nil {
+            drawPracticeControls(ctx, width, height, instructionBox, resultAbove, mine)
+        } else {
+            drawGameControls(ctx, width, height, instructionBox, resultAbove, mine)
+        }
+        drawBubbles(ctx, width)
+        drawGameOver(ctx, width, height)
+    }
+
+    private func hud(_ r: CGRect) {
+        if !r.isEmpty { hudRects.append(r) }
+    }
+
+    /// Android 0.37 `drawPracticeControls`: challenges keep their own controls: drag to run, tap to catch, a Jump button
+    /// where the view switch is.
+    private func drawPracticeControls(_ ctx: CGContext, _ width: CGFloat, _ height: CGFloat, _ instructionBox: CGRect, _ resultAbove: Bool,
+                                      _ mine: GameActor?) {
+        let cfg = engine.config
+        let rules = cfg.rules
+        stickR = 0
         if engine.phase == .shout && engine.called == ownId {
             shoutRect = wide ? CGRect(x: 12, y: height - 122, width: sideWidth - 12, height: 52)
                 : CGRect(x: width * 0.2, y: height * 0.86, width: width * 0.6, height: height * 0.08)
@@ -1158,6 +1385,428 @@ final class ArenaView: UIView {
         }
     }
 
+    /// Android 0.37 `centred`: one line of text centred on its glyphs (not on the font's line box) in `r`, smaller if it
+    /// would not fit, with an optional outline.
+    private func centred(_ ctx: CGContext, _ s: String, _ r: CGRect, _ size: CGFloat, _ color: UInt32 = 0xffffffff, outline: UInt32 = 0) {
+        if s.isEmpty || r.isEmpty { return }
+        let room = r.width - 10
+        var fitted = size
+        let natural = measure(s, size)
+        if natural > room && natural > 0 { fitted = size * max(0.62, room / natural) }
+        let f = font(fitted)
+        let shaped = CTLineCreateWithAttributedString(NSAttributedString(string: s, attributes: [.font: f]) as CFAttributedString)
+        let ink = CTLineGetBoundsWithOptions(shaped, .useGlyphPathBounds)
+        if ink.isNull || ink.isEmpty { return }
+        // The ink is measured up from the baseline: its middle goes on the middle of the rectangle.
+        let baseline = r.midY + (ink.minY + ink.maxY) / 2
+        let width = measure(s, fitted)
+        let origin = CGPoint(x: r.midX - width / 2, y: baseline - f.ascender)
+        if outline != 0 {
+            let stroke: [NSAttributedString.Key: Any] = [.font: f, .strokeColor: argbColor(outline), .strokeWidth: 3 / fitted * 100]
+            (s as NSString).draw(at: origin, withAttributes: stroke)
+        }
+        (s as NSString).draw(at: origin, withAttributes: [.font: f, .foregroundColor: argbColor(color)])
+    }
+
+    /// Android 0.37 `roundButton`.
+    private func roundButton(_ ctx: CGContext, _ r: CGRect, _ fill: UInt32) {
+        let radius = r.width / 2
+        ctx.setFillColor(argbColor(0x66000000).cgColor)
+        ctx.fillEllipse(in: CGRect(x: r.midX - radius, y: r.midY + 2.5 - radius, width: radius * 2, height: radius * 2))
+        ctx.setFillColor(argbColor(fill).cgColor)
+        ctx.fillEllipse(in: r)
+        ctx.setStrokeColor(argbColor(0xff173047).cgColor)
+        ctx.setLineWidth(2.5)
+        ctx.strokeEllipse(in: r.insetBy(dx: 1.25, dy: 1.25))
+    }
+
+    /// Android 0.37 `RectF.hit`: round buttons of a match are hit within their circle (a little beyond it).
+    private func hit(_ r: CGRect, _ p: CGPoint) -> Bool {
+        if r.isEmpty { return false }
+        if engine.practice == nil && abs(r.width - r.height) < 1 { return distance2D(p.x - r.midX, p.y - r.midY) <= r.width * 0.56 }
+        return r.contains(p)
+    }
+
+    /// Android 0.37 `stickRuns`: whether the joystick runs (or looks around): the player may run now.
+    private func stickRuns() -> Bool {
+        return engine.practice == nil && engine.actor(ownId)?.active == true && engine.canMove(ownId) && !networkWaiting && !readyWaiting &&
+            engine.result == nil
+    }
+
+    private func stickVisible() -> Bool { return engine.practice == nil && engine.result == nil }
+
+    /// Android 0.37 `drawGameControls`: the game's controls, like the games in the owner's two example videos
+    /// (2026-12-23): a fixed joystick at the bottom left, Catch big at the bottom right with Jump and Duck smaller beside
+    /// it, Phrases between them; the view switch at the top of the field, and "Back to auto view" there after looking
+    /// around.
+    private func drawGameControls(_ ctx: CGContext, _ width: CGFloat, _ height: CGFloat, _ instructionBox: CGRect, _ resultAbove: Bool,
+                                  _ mine: GameActor?) {
+        let cfg = engine.config
+        let rules = cfg.rules
+        let s = ui
+        let margin = 14 * s
+        stickR = 48 * s
+        stick = CGPoint(x: margin + stickR, y: height - margin - stickR)
+        let big = 40 * s
+        let small = 27 * s
+        let reach = 78 * s
+        let cx = width - margin - big
+        let cy = height - margin - big
+        let clusterLeft = cx - reach - small
+        // SPUD! for the called player, where Catch is.
+        shoutRect = .zero
+        if engine.phase == .shout && engine.called == ownId && mine?.active == true {
+            shoutRect = CGRect(x: width - margin - 176 * s, y: height - margin - 66 * s, width: 176 * s, height: 66 * s)
+            panel(ctx, shoutRect, 0xffffe05e)
+            centred(ctx, RuleText.call(rules), shoutRect, 26 * s, 0xff173047)
+        }
+        returnRect = .zero
+        if let mine, !mine.active {
+            let box = wide ? CGRect(x: 12, y: height - 190 * s, width: sideWidth - 12, height: 52 * s)
+                : CGRect(x: 12, y: height - bandHeight() - 64, width: width - 24, height: 58)
+            let canRequest = rules == .nicknames && mine.returnAttempts < cfg.returnAttemptLimit && !mine.returnQueued && engine.returnTarget != ownId
+            let label: String
+            if rules == .spud {
+                label = RuleText["spudOut"]
+            } else if mine.returnQueued || engine.returnTarget == ownId {
+                label = RuleText["queued"]
+            } else if !canRequest {
+                label = RuleText["noRequests"]
+            } else {
+                label = RuleText["askReturn"]
+            }
+            panel(ctx, box, canRequest ? 0xffe91e63 : 0xff173047)
+            paragraph(engine.time < engine.infoUntil && !resultAbove ? feedbackText() : label, box, 15)
+            hud(box)
+            returnRect = canRequest ? box : .zero
+        }
+        // What just happened (a miss, a penalty): over the bottom of the field in portrait, under the instructions in
+        // landscape.
+        let feedback = engine.time < engine.infoUntil && !resultAbove ? feedbackText() : ""
+        if !feedback.isEmpty && mine?.active != false {
+            if wide {
+                let r = CGRect(x: 12, y: instructionBox.maxY + 8, width: sideWidth - 12, height: 20 + paragraphHeight(feedback, sideWidth - 12, 14))
+                if r.maxY <= height - 196 * s && !(engine.phase == .circle && engine.thrower == ownId) {
+                    panel(ctx, r)
+                    paragraph(feedback, r, 14, center: false)
+                    hud(r)
+                }
+            } else {
+                let bottom = height - bandHeight() - 6
+                let need = paragraphHeight(feedback, width - 24, 14) + 20
+                let r = CGRect(x: 12, y: bottom - need, width: width - 24, height: need)
+                panel(ctx, r, 0xe6173049)
+                paragraph(feedback, r, 14, center: false)
+                hud(r)
+            }
+        }
+        // The view: switch it, or come back to the game's own view after looking around.
+        let cameraLabel = manualActive ? tr("Back to auto view", "חזרה למבט האוטומטי")
+            : (playerCamera ? tr("Your view · switch", "המבט שלכם · החלפה") : tr("Action view · switch", "מבט כללי · החלפה"))
+        let cameraWidth = min(measure(cameraLabel, 13 * s) + 28 * s, width * 0.62)
+        let pill = 36 * s
+        cameraRect = wide ? CGRect(x: width - 12 - cameraWidth, y: 64, width: cameraWidth, height: pill)
+            : CGRect(x: 12, y: fieldTop() + 6, width: cameraWidth, height: pill)
+        panel(ctx, cameraRect, manualActive ? 0xf2ffd166 : 0xe01b5668)
+        centred(ctx, cameraLabel, cameraRect, 13 * s, manualActive ? 0xff173047 : 0xffffffff)
+        // Phrases: always there for a player in the game (the owner, 2026-12-23: "we didn't see the sentences").
+        chatRect = .zero
+        if mine?.active == true {
+            let label = tr("Phrases", "משפטים")
+            let w = measure(label, 14 * s) + 26 * s
+            let h = 40 * s
+            if wide {
+                chatRect = CGRect(x: sideWidth + 12, y: height - 12 - h, width: w, height: h)
+            } else {
+                let left = stick.x + stickR + 8
+                let right = clusterLeft - 8
+                let mid = (left + right) / 2
+                let half = min(w, right - left) / 2
+                chatRect = CGRect(x: mid - half, y: cy - h / 2, width: half * 2, height: h)
+            }
+            panel(ctx, chatRect, 0xe6173049)
+            ctx.setStrokeColor(argbColor(0x99ffffff).cgColor)
+            ctx.setLineWidth(1.5)
+            ctx.addPath(UIBezierPath(roundedRect: chatRect, cornerRadius: 18).cgPath)
+            ctx.strokePath()
+            centred(ctx, label, chatRect, 14 * s)
+        }
+        // Catch, and Jump and Duck when a ball may come at this player; only Catch (or Pick up) for the called player.
+        jumpRect = .zero
+        catchRect = .zero
+        duckRect = .zero
+        let callerAction = (engine.phase == .air || engine.phase == .retrieve) && engine.called == ownId
+        let defending = engine.phase == .shout || engine.phase == .aim || (engine.phase == .flight && engine.thrower != ownId)
+        if let mine, mine.active, engine.ball.holder != ownId, callerAction || defending {
+            catchRect = CGRect(x: cx - big, y: cy - big, width: big * 2, height: big * 2)
+            roundButton(ctx, catchRect, 0xffffdf70)
+            centred(ctx, engine.phase == .retrieve ? tr("Pick up", "איסוף") : tr("Catch", "תפיסה"), catchRect, 16 * s, 0xff173047)
+            if !callerAction {
+                let jx = cx - reach * 0.7071
+                let jy = cy - reach * 0.7071
+                jumpRect = CGRect(x: jx - small, y: jy - small, width: small * 2, height: small * 2)
+                let dx = cx - reach
+                duckRect = CGRect(x: dx - small, y: cy - small, width: small * 2, height: small * 2)
+                roundButton(ctx, jumpRect, 0xffffeaa0)
+                centred(ctx, tr("Jump ↑", "קפיצה ↑"), jumpRect, 12 * s, 0xff173047)
+                roundButton(ctx, duckRect, 0xffffeaa0)
+                centred(ctx, tr("Duck", "כיפוף"), duckRect, 12 * s, 0xff173047)
+            }
+        }
+        if engine.phase == .circle && engine.thrower == ownId {
+            rosterRect = wide ? CGRect(x: 12, y: height - 190 * s, width: sideWidth - 12, height: 48 * s)
+                : CGRect(x: width - 137, y: height * 0.235, width: 125, height: 38)
+            panel(ctx, rosterRect, 0xee20777c)
+            centred(ctx, tr("Choose player", "בחירת שחקן"), rosterRect, 13)
+        } else {
+            rosterRect = .zero
+        }
+        drawStick(ctx)
+    }
+
+    /// Android 0.37 `drawStick`.
+    private func drawStick(_ ctx: CGContext) {
+        if !stickVisible() || stickR <= 0 { return }
+        let runs = stickRuns()
+        let r = stickR
+        ctx.setFillColor(argbColor(0x66102840).cgColor)
+        ctx.fillEllipse(in: CGRect(x: stick.x - r, y: stick.y - r, width: r * 2, height: r * 2))
+        ctx.setStrokeColor(argbColor(0xb8ffffff).cgColor)
+        ctx.setLineWidth(2.5)
+        ctx.strokeEllipse(in: CGRect(x: stick.x - r + 1.25, y: stick.y - r + 1.25, width: r * 2 - 2.5, height: r * 2 - 2.5))
+        // Four small arrows on the base say "move me".
+        ctx.setFillColor(argbColor(0x99ffffff).cgColor)
+        let dxs: [CGFloat] = [1, 0, -1, 0]
+        let dys: [CGFloat] = [0, 1, 0, -1]
+        for k in 0..<4 {
+            let dx = dxs[k]
+            let dy = dys[k]
+            let tx = stick.x + dx * r * 0.86
+            let ty = stick.y + dy * r * 0.86
+            let bx = stick.x + dx * r * 0.70
+            let by = stick.y + dy * r * 0.70
+            let h = r * 0.10
+            ctx.move(to: CGPoint(x: tx, y: ty))
+            ctx.addLine(to: CGPoint(x: bx - dy * h, y: by + dx * h))
+            ctx.addLine(to: CGPoint(x: bx + dy * h, y: by - dx * h))
+            ctx.closePath()
+            ctx.fillPath()
+        }
+        // The knob stays inside its ring (it went past the screen edge when pushed fully left), in the finger's direction.
+        let kr = r * 0.46
+        let k = stickTouch != nil ? CGPoint(x: knob.x * (1 - 0.46), y: knob.y * (1 - 0.46)) : .zero
+        ctx.setFillColor(argbColor(0x55000000).cgColor)
+        ctx.fillEllipse(in: CGRect(x: stick.x + k.x - kr, y: stick.y + k.y + 2 - kr, width: kr * 2, height: kr * 2))
+        ctx.setFillColor(argbColor(runs ? 0xff3d8bff : 0xff22a596).cgColor)
+        ctx.fillEllipse(in: CGRect(x: stick.x + k.x - kr, y: stick.y + k.y - kr, width: kr * 2, height: kr * 2))
+        ctx.setStrokeColor(UIColor.white.cgColor)
+        ctx.setLineWidth(2.5)
+        ctx.strokeEllipse(in: CGRect(x: stick.x + k.x - kr + 1.25, y: stick.y + k.y - kr + 1.25, width: kr * 2 - 2.5, height: kr * 2 - 2.5))
+        let caption = runs ? tr("Run", "ריצה") : tr("Look around", "מבט מסביב")
+        let box = CGRect(x: stick.x - r * 1.4, y: stick.y - r - 22 * ui, width: r * 2.8, height: 18 * ui)
+        centred(ctx, caption, box, 12 * ui, 0xffffffff, outline: 0xcc102840)
+    }
+
+    /// Android 0.37 `drawChoices`: rings under the players who can be chosen, so children see they can tap them (the
+    /// owner, 2026-12-23).
+    private func drawChoices(_ ctx: CGContext) {
+        if !choosingPlayer() || (engine.phase == .shout && engine.config.requireCall) { return }
+        let pulse = 0.5 + 0.5 * sin(Double(uptimeMs()) / 700.0 * 2 * Double.pi)
+        ctx.setStrokeColor(UIColor(red: 1, green: 236 / 255, blue: 120 / 255, alpha: CGFloat(120 + 110 * pulse) / 255).cgColor)
+        ctx.setLineWidth(3)
+        for a in engine.activeActors where a.member.id != ownId {
+            let p = project(a.position)
+            let q = project(V(a.position.x + 0.75, a.position.y))
+            let rx = min(max(abs(q.x - p.x), 10), 34)
+            let ry = rx * 0.42
+            ctx.strokeEllipse(in: CGRect(x: p.x - rx, y: p.y - ry, width: rx * 2, height: ry * 2))
+        }
+    }
+
+    /// Android 0.37 `say`: a phrase said with Phrases shows over its player's head on every screen.
+    private func say(_ e: GameEvent) {
+        guard let i = Int(e.text) else { return }
+        let text: String
+        if hebrew {
+            text = i >= 0 && i < Words.phrasesHe.count ? Words.phrasesHe[i] : ""
+        } else {
+            text = i >= 0 && i < Words.phrasesEn.count ? AppText.t(Words.phrasesEn[i]) : ""
+        }
+        if Kotlin.isBlank(text) { return }
+        let until = uptimeMs() + ArenaView.BUBBLE_MS
+        if let index = bubbles.firstIndex(where: { $0.id == e.actor }) {
+            bubbles[index] = (id: e.actor, text: text, until: until)
+        } else {
+            bubbles.append((id: e.actor, text: text, until: until))
+        }
+    }
+
+    /// Android 0.37 `drawBubbles`: a phrase in a speech bubble over its player's head.
+    private func drawBubbles(_ ctx: CGContext, _ width: CGFloat) {
+        let now = uptimeMs()
+        bubbles.removeAll { $0.until < now }
+        for b in bubbles {
+            guard let a = engine.actor(b.id), EliminationExit.visible(a, engine.time) else { continue }
+            let body = actorRects[b.id]
+            let head = project(a.position, 4.0)
+            let ax = body?.midX ?? head.x
+            let ay = body?.minY ?? head.y
+            let size = 14 * ui
+            let style = NSMutableParagraphStyle()
+            style.alignment = .center
+            style.baseWritingDirection = AppText.rtl ? .rightToLeft : .leftToRight
+            style.lineBreakMode = .byWordWrapping
+            let attributed = NSAttributedString(string: b.text, attributes: [.font: font(size), .foregroundColor: argbColor(0xff14324a),
+                                                                             .paragraphStyle: style])
+            let layoutWidth = max(min(190 * ui, measure(b.text, size) + 2), 1)
+            let layoutHeight = ceil(attributed.boundingRect(with: CGSize(width: layoutWidth, height: CGFloat.greatestFiniteMagnitude),
+                                                            options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil).height)
+            let bw = layoutWidth + 22
+            let bh = layoutHeight + 14
+            let left = min(max(ax - bw / 2, 6), width - 6 - bw)
+            var bottom = ay - 12
+            if bottom - bh < fieldTop() { bottom = fieldTop() + bh }
+            let r = CGRect(x: left, y: bottom - bh, width: bw, height: bh)
+            ctx.setFillColor(argbColor(0x55000000).cgColor)
+            ctx.addPath(UIBezierPath(roundedRect: r.offsetBy(dx: 0, dy: 2), cornerRadius: 14).cgPath)
+            ctx.fillPath()
+            ctx.setFillColor(UIColor.white.cgColor)
+            ctx.addPath(UIBezierPath(roundedRect: r, cornerRadius: 14).cgPath)
+            ctx.fillPath()
+            let tail = min(max(ax, r.minX + 16), r.maxX - 16)
+            ctx.move(to: CGPoint(x: tail - 7, y: r.maxY - 1))
+            ctx.addLine(to: CGPoint(x: tail + 7, y: r.maxY - 1))
+            ctx.addLine(to: CGPoint(x: tail, y: r.maxY + 9))
+            ctx.closePath()
+            ctx.fillPath()
+            attributed.draw(with: CGRect(x: r.minX + (bw - layoutWidth) / 2, y: r.minY + (bh - layoutHeight) / 2, width: layoutWidth, height: layoutHeight),
+                            options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil)
+        }
+    }
+
+    /// Android 0.37 `drawGameOver`: "Game over!" in the middle of the field before the scores open.
+    private func drawGameOver(_ ctx: CGContext, _ width: CGFloat, _ height: CGFloat) {
+        guard let r = engine.result, engine.practice == nil else { return }
+        let s = ui
+        let w = min(width - 40, 330 * s)
+        let h = 124 * s
+        let box = CGRect(x: (width - w) / 2, y: height * 0.42 - h / 2, width: w, height: h)
+        panel(ctx, box, 0xf2173049)
+        ctx.setStrokeColor(argbColor(0xffffe49a).cgColor)
+        ctx.setLineWidth(3)
+        ctx.addPath(UIBezierPath(roundedRect: box, cornerRadius: 18).cgPath)
+        ctx.strokePath()
+        centred(ctx, tr("Game over!", "המשחק נגמר!"), CGRect(x: box.minX, y: box.minY + 8, width: w, height: h * 0.6 - 8), 34 * s, 0xffffe49a)
+        let names = r.winners.compactMap { id in engine.actor(id).map { RuleText.name($0, ownId) } }.joined(separator: ", ")
+        if !Kotlin.isBlank(names) {
+            let prefix = r.winners.count == 1 ? tr("Winner: ", "המנצח/ת: ") : tr("Winners: ", "המנצחים: ")
+            centred(ctx, prefix + names, CGRect(x: box.minX, y: box.minY + h * 0.58, width: w, height: h * 0.42 - 10), 17 * s)
+        }
+    }
+
+    /// Android 0.37 `stickVector`: the knob's direction on the screen, as the ground direction from the player, and how
+    /// far it is pushed.
+    private func stickVector() -> V {
+        if stickR <= 0 { return V.zero }
+        let len = Double(distance2D(knob.x, knob.y) / stickR)
+        if len < ArenaView.STICK_DEAD { return V.zero }
+        guard let me = engine.actor(ownId)?.position else { return V.zero }
+        let w = Double(bounds.width)
+        let h = Double(bounds.height)
+        let p = arenaCamera.project(me.x, me.y, 0.0, w, h)
+        let end = arenaCamera.ground(p.x + Double(knob.x), p.y + Double(knob.y), w, h)
+        return V(end.x - me.x, end.y - me.y).unit() * Kotlin.clamp((len - ArenaView.STICK_DEAD) / 0.56, 0.25, 1.0)
+    }
+
+    private func moveStick(_ x: CGFloat, _ y: CGFloat) {
+        var dx = x - stick.x
+        var dy = y - stick.y
+        let len = distance2D(dx, dy)
+        if len > stickR && len > 0 {
+            dx *= stickR / len
+            dy *= stickR / len
+        }
+        knob = CGPoint(x: dx, y: dy)
+        sendStick()
+    }
+
+    /// Android 0.37 `sendStick`: runs while held; sends again now and then, so a pause in the game (a SPUD!, a catch)
+    /// does not leave it standing.
+    private func sendStick() {
+        if stickTouch == nil { return }
+        if !stickRuns() {
+            lastStick = V.zero
+            return
+        }
+        let now = uptimeMs()
+        if now - catchPressedAt < ArenaView.CATCH_HOLD_MS { return }
+        let v = stickVector()
+        if (v - lastStick).length() < 0.04 && (v.length() == 0.0 || now - lastStickAt < 400) { return }
+        lastStick = v
+        lastStickAt = now
+        command(.move(v))
+    }
+
+    private func releaseStick() {
+        stickTouch = nil
+        knob = .zero
+        if lastStick.length() > 0 || stickRuns() {
+            lastStick = V.zero
+            if engine.result == nil { command(.move(V.zero)) }
+        }
+    }
+
+    private func startPinch(_ a: UITouch, _ b: UITouch) {
+        heldCatch?.cancel()
+        heldCatch = nil
+        pendingTap?.cancel()
+        pendingTap = nil
+        pendingTapAction = nil
+        secondTap = false
+        if gesture == "move" && dragged { command(.move(V.zero)) }
+        pointer = nil
+        dragged = false
+        gesture = ""
+        let pa = a.location(in: self)
+        let pb = b.location(in: self)
+        pinchA = a
+        pinchB = b
+        pinchMid = CGPoint(x: (pa.x + pb.x) / 2, y: (pa.y + pb.y) / 2)
+        pinchDist = max(distance2D(pa.x - pb.x, pa.y - pb.y), 24)
+        pinchCamera = arenaCamera
+        pinchX = manualX
+        pinchY = manualY
+        pinchZoom = manualZoom
+        manualActive = true
+    }
+
+    /// Android 0.37 `updatePinch`: two fingers: the ground under them follows them, and pinching zooms (out up to about
+    /// twice as far).
+    private func updatePinch() {
+        guard let a = pinchA, let b = pinchB, let cam = pinchCamera else {
+            endPinch()
+            return
+        }
+        let pa = a.location(in: self)
+        let pb = b.location(in: self)
+        let mx = Double((pa.x + pb.x) / 2)
+        let my = Double((pa.y + pb.y) / 2)
+        let d = max(distance2D(pa.x - pb.x, pa.y - pb.y), 24)
+        let w = Double(bounds.width)
+        let h = Double(bounds.height)
+        let g0 = cam.ground(Double(pinchMid.x), Double(pinchMid.y), w, h)
+        let g1 = cam.ground(mx, my, w, h)
+        manualX = pinchX + Kotlin.clamp(g0.x - g1.x, -30.0, 30.0)
+        manualY = pinchY + Kotlin.clamp(g0.y - g1.y, -30.0, 30.0)
+        manualZoom = Kotlin.clamp(pinchZoom * Double(pinchDist / d), 0.45, 2.2)
+    }
+
+    private func endPinch() {
+        pinchA = nil
+        pinchB = nil
+        pinchCamera = nil
+    }
+
     private func drawLighting(_ ctx: CGContext, _ width: CGFloat, _ height: CGFloat) {
         let daylight = engine.config.daylight
         let area = CGRect(x: 0, y: 0, width: width, height: height)
@@ -1248,6 +1897,10 @@ final class ArenaView: UIView {
             let name = visibleName(owner)
             return tr("\(name) is choosing who to call.", "הגיע התור של \(name) לבחור למי לקרוא.")
         case .air:
+            if engine.called == ownId && engine.actor(ownId)?.member.autoCatch == true {
+                return tr("Your ball! Run to the landing ring.\nIt is caught for you when you are under it.",
+                          "הכדור שלכם! רוצו לטבעת הנחיתה.\nהוא נתפס בשבילכם כשאתם מתחתיו.")
+            }
             if engine.called == ownId {
                 return tr("Your ball! Run to the landing ring.\nTo catch it, tap your player or Catch just before it arrives.",
                           "הכדור שלכם! רוצו לטבעת הנחיתה.\nלתפיסה, לחצו על השחקן שלכם או על \"תפיסה\" רגע לפני שהכדור מגיע.")
@@ -1407,7 +2060,11 @@ final class ArenaView: UIView {
         var used: [LabelBox] = []
         tagRects.removeAll()
         let obstacles = Array(actorRects.values) + (practiceObstacle.map { [$0] } ?? [])
-        let bodies = obstacles.map { LabelBox(x: Float($0.minX - 3), y: Float($0.minY - 3), w: Float($0.width + 6), h: Float($0.height + 6)) }
+        // Android 0.37: and of the panels and controls drawn over the field in the last frame (names of players out of view
+        // stacked under the message panel and behind Catch).
+        let huds = (hudRects + controlBounds().values.filter { !$0.isEmpty })
+            .map { LabelBox(x: Float($0.minX - 4), y: Float($0.minY - 4), w: Float($0.width + 8), h: Float($0.height + 8)) }
+        let bodies = obstacles.map { LabelBox(x: Float($0.minX - 3), y: Float($0.minY - 3), w: Float($0.width + 6), h: Float($0.height + 6)) } + huds
         let left = fieldLeft()
         // Bug report 2026-11-22 (4.3): in portrait a tag never goes under the Catch / Jump / Duck bar drawn over the field.
         let lowest = wide ? height - 70 : min(fieldBottom(), catchRect == .zero ? fieldBottom() : catchRect.minY - 4)
@@ -1434,7 +2091,7 @@ final class ArenaView: UIView {
             let b: LabelBox
             if let own = actorRects[id] {
                 let body = LabelBox(x: Float(own.minX), y: Float(own.minY), w: Float(own.width), h: Float(own.height))
-                let others = obstacles.enumerated().filter { $0.element != own }.map { bodies[$0.offset] }
+                let others = obstacles.enumerated().filter { $0.element != own }.map { bodies[$0.offset] } + huds
                 b = stableLabels.placeNear(id, body: body, Float(w), Float(tagH), bounds, others, used)
             } else {
                 b = stableLabels.place(id, Float(tag.base.x), Float(tag.base.y + 5), Float(w), Float(tagH), bounds, bodies, used, 24)
@@ -1659,28 +2316,45 @@ final class ArenaView: UIView {
         return best
     }
 
+    // Android 0.37: every finger counts: a thumb on the joystick and another on Catch, or two fingers moving the view.
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
-        let wasEmpty = activeTouches.isEmpty
-        activeTouches.formUnion(touches)
-        guard wasEmpty, let touch = touches.first else { return }
-        actionDown(touch, touch.location(in: self))
+        for touch in touches {
+            let first = activeTouches.isEmpty
+            activeTouches.insert(touch)
+            actionDown(touch, touch.location(in: self), first: first)
+        }
     }
 
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
-        guard let primary = pointer, touches.contains(primary) else { return }
+        if let s = stickTouch, touches.contains(s) {
+            let p = s.location(in: self)
+            moveStick(p.x, p.y)
+        }
+        if pinchA != nil {
+            updatePinch()
+            return
+        }
+        guard let primary = pointer, touches.contains(primary), gesture != "look" else { return }
         actionMove(primary.location(in: self))
     }
 
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
         for touch in touches {
             activeTouches.remove(touch)
-            let primary = pointer === touch
-            if activeTouches.isEmpty {
-                actionUp(touch.location(in: self), touch.timestamp)
-            } else if primary {
-                // ACTION_POINTER_UP of the primary pointer.
-                cancelInput()
+            if touch === stickTouch {
+                releaseStick()
+                continue
             }
+            if touch === pinchA || touch === pinchB {
+                endPinch()
+                continue
+            }
+            guard let primary = pointer, primary === touch else { continue }
+            if gesture == "look" {
+                pointer = nil
+                continue
+            }
+            actionUp(touch.location(in: self), touch.timestamp)
         }
     }
 
@@ -1689,18 +2363,24 @@ final class ArenaView: UIView {
         cancelInput()
     }
 
-    private func actionDown(_ touch: UITouch, _ point: CGPoint) {
+    private func actionDown(_ touch: UITouch, _ point: CGPoint, first: Bool) {
         let x = point.x
         let y = point.y
-        if jumpRect.contains(point) {
+        if first {
+            stickTouch = nil
+            knob = .zero
+            endPinch()
+            pointer = nil
+        }
+        if hit(jumpRect, point) {
             command(.jump)
             return
         }
-        if catchRect.contains(point) {
+        if hit(catchRect, point) {
             command(.catchBall)
             return
         }
-        if duckRect.contains(point) {
+        if hit(duckRect, point) {
             command(.duck)
             return
         }
@@ -1714,7 +2394,7 @@ final class ArenaView: UIView {
             return
         }
         if cameraRect.contains(point) {
-            playerCamera = !playerCamera
+            if manualActive { resetLook() } else { playerCamera = !playerCamera }
             return
         }
         if returnRect.contains(point) {
@@ -1729,7 +2409,27 @@ final class ArenaView: UIView {
             onSay?()
             return
         }
-        if networkWaiting || engine.actor(ownId)?.active == false { return }
+        // The joystick, also for a player who is out: it looks around.
+        if stickVisible() && stickR > 0 && stickTouch == nil && distance2D(x - stick.x, y - stick.y) <= stickR * 1.6 {
+            stickTouch = touch
+            moveStick(x, y)
+            return
+        }
+        if pinchA != nil { return }
+        if let held = pointer {
+            if engine.practice == nil { startPinch(held, touch) }
+            return
+        }
+        if networkWaiting || engine.actor(ownId)?.active == false {
+            if engine.practice == nil {
+                pointer = touch
+                gesture = "look"
+                startX = x
+                startY = y
+                dragged = false
+            }
+            return
+        }
         if shoutRect.contains(point) {
             command(.shout)
             return
@@ -2036,6 +2736,11 @@ final class ArenaView: UIView {
     private func attackInstruction() -> String {
         switch engine.config.throwMode {
         case .easy:
+            // Everyone is in view while choosing (everyoneCamera): tapping a player throws at them.
+            if aimedAt == nil {
+                return tr("Tap a player to throw at them.\nTap a name to see that player up close.",
+                          "געו בשחקן כדי לזרוק עליו.\nגעו בשם כדי לראות את השחקן מקרוב.")
+            }
             return tr("Tap the exact spot to throw. Tap a name to bring the target into view.", "געו במקום המדויק כדי לזרוק. געו בשם כדי לראות את המטרה.")
         case .target:
             if aimCentre() == nil {
@@ -2058,6 +2763,10 @@ final class ArenaView: UIView {
         pointer = nil
         gestureCamera = nil
         gestureOrigin = nil
+        stickTouch = nil
+        knob = .zero
+        lastStick = V.zero
+        endPinch()
         if engine.result == nil { command(.move(V.zero)) }
     }
 }

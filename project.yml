@@ -111,6 +111,11 @@ targets:
       - path: Resources/HebrewSpeech
         type: folder
         buildPhase: resources
+      # Minik's Cinema: one folder per film (film.json, video, poster, story pictures) and the shared
+      # feeling pictures, as Android's assets/cinema (Sources/Cinema/CinemaFilm.swift, CinemaLibrary).
+      - path: Resources/Cinema
+        type: folder
+        buildPhase: resources
       - path: Resources/LanguageImages.xcassets
         buildPhase: resources
       - path: Resources/LanguageMedia
@@ -213,6 +218,10 @@ targets:
     templates: [MinikApplication]
     sources:
       - path: Resources/GameAudio
+        buildPhase: resources
+      # Minik's Cinema (Sources/Cinema): the films in English.
+      - path: Resources/Cinema
+        type: folder
         buildPhase: resources
       - path: Resources/LanguageImages.xcassets
         buildPhase: resources
@@ -671,7 +680,8 @@ targets:
         # Non-consumable, Family Sharing on (App Store Connect).
         SPUD_FULL_GAME_PRODUCT_IDENTIFIER: com.appsbybros.minik.spud.full_game
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        MINIK_MARKETING_VERSION: "1.0"
+        # The visible version is Android Spud's versionName (the owner, 2026-12-23).
+        MINIK_MARKETING_VERSION: "0.37"
         MINIK_BUILD_NUMBER: "1"
         OTHER_LDFLAGS: "$(inherited) -ObjC"
     preBuildScripts:

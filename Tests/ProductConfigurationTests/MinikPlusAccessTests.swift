@@ -614,11 +614,32 @@ final class MinikPlusAccessTests: XCTestCase {
         XCTAssertNotNil(controller.fullAccessProduct)
     }
 
+    func testDescendersAndNiqqudDoNotMoveAButtonLabel() {
+        // ui-rules rule 1, step 4: the letters' body is centred, so a y, a ק or ך, or niqqud under the letters
+        // leaves the label where the same letters without them sit (the Magic Lab's "Finish for today", 2.2 pt high).
+        for (with, without) in [("Finish for today", "Finish for toda"), ("המשך", "המש"), ("הפסקתי", "הפסתי"),
+                                ("שָׁלוֹם", "שום"), ("Открыть всё", "Открыть вс")] {
+            XCTAssertEqual(MinikPretty.inkCenterOffset(with, fontSize: 22),
+                           MinikPretty.inkCenterOffset(without, fontSize: 22), with)
+        }
+    }
+
     func testButtonLabelsMoveOnlyALittleToCenterTheirLetters() {
         XCTAssertEqual(MinikPretty.inkCenterOffset("", fontSize: 22), 0)
         for label in ["Unlock everything", "Continue", "פתחו את הכול", "המשך", "Открыть всё"] {
             let offset = MinikPretty.inkCenterOffset(label, fontSize: 22)
             XCTAssertLessThanOrEqual(abs(offset), 22 * 0.2, label)
+        }
+    }
+
+    func testOnlyHebrewMenuTitlesMoveUpAndOnlyALittle() {
+        for title in ["Thinking & Logic", "Réflexion et logique", "التفكير والمنطق", "Мышление и логика", ""] {
+            XCTAssertEqual(MinikPretty.hebrewBodyOffset(title, fontSize: 23), 0, title)
+        }
+        for title in ["חשיבה והיגיון", "מילים", "לומדים לקרוא"] {
+            let offset = MinikPretty.hebrewBodyOffset(title, fontSize: 23)
+            XCTAssertLessThanOrEqual(offset, 0, title)
+            XCTAssertGreaterThanOrEqual(offset, -23 * 0.2, title)
         }
     }
 

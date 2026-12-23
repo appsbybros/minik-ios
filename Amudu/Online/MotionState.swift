@@ -99,7 +99,9 @@ enum MotionState {
         let dt = active ? Kotlin.clamp(at - n.num("motionAt", at), 0.0, 30.0) : 0.0
         let start = AmuduCodec.vector(n["position"])
         let member = AmuduCodec.readMember(AmuduCodec.node(n["member"]))
-        let speed = c.moveSpeed * c.scene.run * (member.bot ? AmuduCharacters.get(member.character).qualities.runFactor : 1.0)
+        // A long run's extra speed (Sprint), as the host had it at this anchor; older hosts send none.
+        let speed = c.moveSpeed * c.scene.run * (member.bot ? AmuduCharacters.get(member.character).qualities.runFactor : 1.0) *
+            Kotlin.clamp(n.num("pace", 1.0), 1.0, Sprint.TOP)
         let velocity = n.flag("actuallyMoving") ? AmuduCodec.vector(n["move"]) * speed : V(0.0, 0.0)
         var movement = velocity * dt
         var arrived = false
@@ -228,10 +230,11 @@ final class MotionPublication {
             let reusable = !restart && sameTarget && !old.isEmpty && n.flag("actuallyMoving") == old.flag("actuallyMoving") &&
                 (AmuduCodec.vector(predicted["position"]) - a.position).length() < 0.025 &&
                 (AmuduCodec.vector(old["move"]) - a.move).length() < 0.035 &&
-                abs(predicted.num("jumpHeight") - a.jumpHeight) < 0.015 && abs(predicted.num("jumpVelocity") - a.jumpVelocity) < 0.03
+                abs(predicted.num("jumpHeight") - a.jumpHeight) < 0.015 && abs(predicted.num("jumpVelocity") - a.jumpVelocity) < 0.03 &&
+                abs(old.num("pace", 1.0) - a.pace) < 0.02
             var out = n
             if reusable {
-                for key in ["position", "move", "gait", "jumpHeight", "jumpVelocity", "motionAt", "motionTarget"] {
+                for key in ["position", "move", "gait", "jumpHeight", "jumpVelocity", "motionAt", "motionTarget", "pace"] {
                     out[key] = old[key] ?? NSNull()
                 }
             } else {

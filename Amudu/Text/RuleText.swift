@@ -12,6 +12,7 @@ enum RuleText {
         "advanced": ["Advanced rules", "חוקים מתקדמים", "Reglas avanzadas", "قواعد متقدمة", "अतिरिक्त नियम", "Extra spelregels"],
         "time": ["Time to act", "זמן לפעולה", "Tiempo para actuar", "مهلة التصرف", "चाल चलने का समय", "Tijd voor je actie"],
         "timerHint": ["In games with two or more people, each turn has a time limit. Picking up the ball starts the time again.", "במשחק עם שני אנשים או יותר, לכל תור יש זמן מוגבל. איסוף הכדור מתחיל את הזמן מחדש.", "En partidas con dos o más personas, cada turno tiene un tiempo límite. Recoger la pelota reinicia el tiempo.", "في الألعاب التي يشارك فيها شخصان أو أكثر، لكل دور وقت محدد. التقاط الكرة يبدأ الوقت من جديد.", "दो या ज़्यादा लोगों वाले खेल में हर बारी का समय तय होता है। गेंद उठाने पर समय फिर से शुरू होता है।", "In spellen met twee of meer mensen heeft elke beurt een tijdslimiet. De bal oprapen start de tijd opnieuw."],
+        "secondsValue": ["%d seconds", "%d שניות", "%d segundos", "%d ثانية", "%d सेकंड", "%d seconden"],
         "noLimit": ["No limit", "ללא הגבלה", "Sin límite", "بلا حد", "कोई सीमा नहीं", "Geen limiet"],
         "callRule": ["Call before throwing", "קריאה לפני זריקה", "Gritar antes de lanzar", "النداء قبل الرمي", "फेंकने से पहले पुकार", "Roepen vóór het gooien"],
         "optional": ["Optional", "לא חובה", "Opcional", "اختياري", "वैकल्पिक", "Niet verplicht"],
@@ -73,6 +74,12 @@ enum RuleText {
     /// Kotlin `String.format` of a `%.1f` template (default locale, like Java).
     static func format(_ template: String, _ value: Double) -> String {
         return String(format: template, locale: Locale.current, value)
+    }
+
+    /// Android `RuleText.seconds` (Spud 0.35): a time to act, "30 seconds" or "30 שניות", never "30 s" (the owner,
+    /// 2026-12-22).
+    static func seconds(_ n: Int) -> String {
+        return format(RuleText["secondsValue"], n)
     }
 
     static func mode(_ r: RuleSet) -> String {
