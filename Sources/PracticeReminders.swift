@@ -29,6 +29,11 @@ enum PracticeReminders {
     static let kindKey = "minikPracticeReminder"
 
     /// Android PracticeReminders.enabled (IS_PLUS && PLAY_REMINDERS): Minik Plus and Minik Plus English.
+    /// QA captures of the Parent Area with the reminders on: `-MinikScreenshotScene parents.reminders`, and with the
+    /// time picker open: `parents.reminders.time`.
+    static var capturesSwitchOn: Bool { StoreScreenshotScene.name?.hasPrefix("parents.reminders") == true }
+    static var capturesTimePicker: Bool { StoreScreenshotScene.name == "parents.reminders.time" }
+
     static func isEnabled(in configuration: ProductConfiguration) -> Bool {
         configuration.isOn(.playReminders)
             && (configuration.variant == .minikPlus || configuration.variant == .minikPlusEnglish)
@@ -479,7 +484,9 @@ final class PracticeReminderController: ObservableObject {
         guard isEnabled else { return }
         chosenMinutes = store.minutes
         guard live else {
-            switchIsOn = store.on
+            // QA captures "parents.reminders" and "parents.reminders.time": the switch on, at the chosen time; nothing
+            // is asked or scheduled.
+            switchIsOn = store.on || PracticeReminders.capturesSwitchOn
             return
         }
         updateSwitch(await service.authorization())

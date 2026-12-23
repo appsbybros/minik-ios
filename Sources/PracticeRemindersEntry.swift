@@ -37,7 +37,10 @@ struct PracticeRemindersEntry: View {
                     .padding(.top, 10)
             }
         }
-        .task { await controller.refresh() }
+        .task {
+            await controller.refresh()
+            if PracticeReminders.capturesTimePicker { timeSheetIsPresented = true }
+        }
         .onChange(of: scenePhase) { _, phase in
             // Back from the app's notification settings: the switch as iOS allows it now.
             if phase == .active {

@@ -461,7 +461,7 @@ struct MinikActivityHubView: View {
             mathActivitySessionID = ActivitySessionID()
         } else if scene == "progress" {
             route = .progress
-        } else if scene == "parents" {
+        } else if scene == "parents" || PracticeReminders.capturesSwitchOn {
             // App Store screenshot captures only.
             parentAreaVisit.grownUpCheckPassed()
             route = .parentArea
