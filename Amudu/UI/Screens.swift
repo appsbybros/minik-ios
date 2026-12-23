@@ -182,6 +182,17 @@ struct SetupScreen: View {
                 model.throwMode = ThrowMode.allCases[i]
                 model.persist()
             }
+            // Android 0.37 (the owner, 2026-12-23: kids found the timing of the catch hard): a choice for this device's
+            // player only.
+            ChoiceMenu(title: model.tr("Catch when your name is called", "תפיסה כשקוראים בשמכם"),
+                       items: [model.tr("Tap Catch", "לוחצים על תפיסה"), model.tr("Automatic", "אוטומטית")],
+                       selected: model.autoCatch ? 1 : 0) { i in
+                model.autoCatch = i == 1
+                model.persist()
+            }
+            AmuduParagraph(model.tr("Automatic: when your name is called, the ball is caught for you if you are under it. A ball thrown at you still needs a tap. Only for the player on this device.",
+                                    "אוטומטית: כשקוראים בשמכם, הכדור נתפס בשבילכם אם אתם מתחתיו. כדור שזורקים עליכם עדיין צריך לחיצה. רק לשחקן במכשיר הזה."),
+                           size: 14, color: 0xffd0e4ee)
             // Pointers in a player's first games (owner, 2026-12-18): where the more interesting options are.
             if hints {
                 Text(model.tr("Explore more interesting options!", "בדקו עוד אפשרויות מעניינות!"))
@@ -774,6 +785,8 @@ struct LobbyScreen: View {
         AmuduPage(model.tr("Your private game", "המשחק הפרטי שלכם"), background: model.art.scene(model.scene), back: { model.leaveLobby() }) {
             if let state = model.lobbyState {
                 AmuduLabel(state.code, size: 32, color: 0xffa2fff1)
+                // Android 0.37: Share sends the code with a line that says what to do with it.
+                AmuduButton(model.tr("Share code", "שיתוף הקוד"), color: 0xffc4ffd8) { model.shareCode(state.code) }
                 AmuduButton(model.tr("Copy code", "העתקת הקוד"), color: 0xffc4e5ff) { model.copyCode(state.code) }
                 if let mode = state.mode {
                     AmuduLabel(mode, size: 18, color: 0xffa8f7df)
@@ -791,6 +804,9 @@ struct LobbyScreen: View {
                 }
                 AmuduParagraph(state.capacityNote, size: 16)
             }
+        }
+        .sheet(item: $model.shareSheet) { item in
+            ActivityView(text: item.text)
         }
     }
 
@@ -815,7 +831,7 @@ struct LobbyScreen: View {
     }
 }
 
-/// Android `result()` (2026-11): "What a game!" after ten minutes or more (else "Game ended"), the winners, the players
+/// Android `result()` (0.37): "Game over!", "What a game!" under it after ten minutes or more, the winners, the players
 /// in as many 220 dp columns as fit in landscape (at most three), and the way back (to the league after a league round).
 struct ResultScreen: View {
     @ObservedObject var model: AppModel
@@ -827,6 +843,9 @@ struct ResultScreen: View {
             let count = landscape ? min(max(Int(column / 220), 1), 3) : 1
             let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: count)
             AmuduPage(model.resultHeading, background: model.art.scene(model.scene), back: { model.leaveResult() }) {
+                if !model.resultPraise.isEmpty {
+                    AmuduLabel(model.resultPraise, size: 20, color: 0xffffe49a)
+                }
                 AmuduLabel(model.resultTitle, size: 18, color: 0xffacffe7)
                 LazyVGrid(columns: columns, spacing: 10) {
                     ForEach(model.results) { row in

@@ -333,6 +333,24 @@ final class MinikCommerceController: ObservableObject {
         isPaywallConfigured && (plusAccess.isLocked || isPaywallRequested)
     }
 
+    /// Until when the child can play (the practice reminders plan no day after it; Android e0ed9ec,
+    /// PlusAccess.isBlocked): nil while the app is locked, the free week's end during it, and
+    /// `.distantFuture` with full access or where no paywall is configured.
+    var playableUntil: Date? {
+        guard isPaywallConfigured else { return .distantFuture }
+        switch plusAccess {
+        case .fullAccess:
+            return .distantFuture
+        case .trialNotStarted, .trialEnded:
+            return nil
+        case .trial(let daysLeft):
+            if let start = accessRecord.freeWeekStartedAt {
+                return start.addingTimeInterval(MinikPlusAccessPolicy.trialLength)
+            }
+            return clock().addingTimeInterval(TimeInterval(daysLeft) * MinikPlusAccessPolicy.day)
+        }
+    }
+
     /// Checks the free week against the clock now: at launch, on return to the app and before an
     /// activity opens. Returns true when the app is locked.
     @discardableResult

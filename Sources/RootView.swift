@@ -8,8 +8,9 @@ struct RootView: View {
     @StateObject private var learningReminderController: LearningReminderController
     @StateObject private var commerceController: MinikCommerceController
     @StateObject private var removeAdsReminderController: RemoveAdsReminderController
-    /// Minik Plus: "Minik misses you!" every 3 days after the free week starts (Android 6095509).
-    @StateObject private var playReminderController: PlayReminderController
+    /// Minik Plus and Minik Plus English: the practice reminders (the owner, 2026-12-23; Android 1d6f312). They
+    /// replace "Minik misses you!" and, in these two apps, the weekly learning reminder.
+    @StateObject private var practiceReminderController: PracticeReminderController
     private let adCoordinator: MinikAdCoordinator
     private let pingPongHostServices: MinikPingPongHostServices
     /// Minik Plus: the thank-you note after full access was bought or restored.
@@ -42,7 +43,11 @@ struct RootView: View {
             product: configuration.variant
         )
         _commerceController = StateObject(wrappedValue: resolvedCommerceController)
-        _playReminderController = StateObject(wrappedValue: PlayReminderController(configuration: configuration))
+        _practiceReminderController = StateObject(wrappedValue: PracticeReminderController(
+            configuration: configuration,
+            // No reminder while the app is locked (Android e0ed9ec).
+            playableUntil: { resolvedCommerceController.playableUntil }
+        ))
         _removeAdsReminderController = StateObject(wrappedValue:
             removeAdsReminderController ?? RemoveAdsReminderController(product: configuration.variant)
         )
@@ -79,6 +84,7 @@ struct RootView: View {
                     configuration: configuration,
                     interfaceLocaleController: interfaceLocaleController,
                     learningReminderController: learningReminderController,
+                    practiceReminderController: practiceReminderController,
                     commerceController: commerceController,
                     adCoordinator: adCoordinator
                 )
@@ -89,14 +95,11 @@ struct RootView: View {
         .accessibilityHidden(commerceController.showsPaywall)
         .overlay {
             if commerceController.showsPaywall {
+                // The notification prompt is no longer asked when the free week starts: the practice reminders
+                // ask once, over the home screen (the owner, 2026-12-23).
                 MinikPlusPaywallView(
                     commerce: commerceController,
-                    variant: configuration.variant,
-                    onFreeWeekStarted: {
-                        // Android PaywallActivity: right after the week starts, while the parent is
-                        // here, the system's own notification prompt only.
-                        Task { await playReminderController.startAfterFreeWeek(locale: interfaceLocaleController.selectedLocale) }
-                    }
+                    variant: configuration.variant
                 )
                 .transition(.opacity)
             }
@@ -157,8 +160,11 @@ struct RootView: View {
             // Minik Plus: the free week is checked at launch, before the App Store answers. During
             // the week the window opens by itself the first time the app is used each day.
             commerceController.evaluateAccessOnBecomingActive()
-            await learningReminderController.synchronize(locale: interfaceLocaleController.selectedLocale)
-            await playReminderController.appOpened(locale: interfaceLocaleController.selectedLocale)
+            // Minik Plus and Minik Plus English have the practice reminders instead of the weekly one.
+            if !practiceReminderController.isEnabled {
+                await learningReminderController.synchronize(locale: interfaceLocaleController.selectedLocale)
+            }
+            await practiceReminderController.appOpened(locale: interfaceLocaleController.selectedLocale)
             await commerceController.start()
             // Modern Ping Pong runs its own match-based ads (MPAds); the shared coordinator
             // would only preload an interstitial it never shows. Minik Plus has no ads.
@@ -173,23 +179,34 @@ struct RootView: View {
                 // the daily window opens if the app was not used yet today.
                 commerceController.evaluateAccessOnBecomingActive()
                 Task {
-                    await learningReminderController.synchronize(locale: interfaceLocaleController.selectedLocale)
-                    await playReminderController.appOpened(locale: interfaceLocaleController.selectedLocale)
+                    if !practiceReminderController.isEnabled {
+                        await learningReminderController.synchronize(locale: interfaceLocaleController.selectedLocale)
+                    }
+                    await practiceReminderController.appOpened(locale: interfaceLocaleController.selectedLocale)
                     await commerceController.refreshEntitlements()
                     await evaluateRemoveAdsReminder()
                 }
             } else if newPhase == .background {
                 Task { await adCoordinator.applicationDidEnterBackground() }
+                // The day's time in the app, and the coming days planned with today's practice.
+                Task { await practiceReminderController.appWentToBackground() }
             }
         }
         .onChange(of: interfaceLocaleController.selectedLocale) { _, newLocale in
             Task {
-                await learningReminderController.rescheduleForLocaleChange(newLocale)
-                await playReminderController.languageChanged(newLocale)
+                if !practiceReminderController.isEnabled {
+                    await learningReminderController.rescheduleForLocaleChange(newLocale)
+                }
+                await practiceReminderController.languageChanged(newLocale)
             }
             applyFamilyLanguage()
         }
         .onAppear { applyFamilyLanguage() }
+        // The practice reminders plan only the days the child can play: again when the free week starts or ends,
+        // or full access is bought.
+        .onChange(of: commerceController.plusAccess) { _, _ in
+            Task { await practiceReminderController.accessChanged() }
+        }
         .onChange(of: commerceController.plusAccess) { oldAccess, newAccess in
             guard commerceController.isPaywallConfigured,
                   newAccess == .fullAccess, oldAccess != .fullAccess else { return }

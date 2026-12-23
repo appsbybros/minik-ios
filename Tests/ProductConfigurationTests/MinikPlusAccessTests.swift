@@ -240,6 +240,34 @@ final class MinikPlusAccessTests: XCTestCase {
         await store.finishUpdates()
     }
 
+    /// The practice reminders plan only the days the child can play (Android e0ed9ec): none before the free week,
+    /// up to its end during it, none after it with nothing bought, and every day with full access.
+    @MainActor
+    func testThePracticeRemindersKnowUntilWhenTheChildCanPlay() async {
+        let clock = TestClock(start)
+        let store = InMemoryCommerceStore(
+            products: products(),
+            outcomeByProductID: [
+                freeWeekID: .purchased(EntitlementState(activeEntitlementIDs: [.minikPlusFreeWeek])),
+                fullAccessID: .purchased(EntitlementState(activeEntitlementIDs: [.minikPlusFreeWeek, .minikPlusFullAccess]))
+            ]
+        )
+        let controller = makeController(store: store, clock: clock, reader: TestFreeWeekLedger())
+        await controller.start()
+        XCTAssertNil(controller.playableUntil, "before the free week")
+
+        await controller.startFreeWeek()
+        XCTAssertEqual(controller.playableUntil, start.addingTimeInterval(7 * day))
+
+        clock.now = start.addingTimeInterval(7 * day)
+        controller.evaluateAccess()
+        XCTAssertNil(controller.playableUntil, "after the week, with nothing bought")
+
+        await controller.purchaseFullAccess()
+        XCTAssertEqual(controller.playableUntil, .distantFuture)
+        await store.finishUpdates()
+    }
+
     @MainActor
     func testTheBuyScreenOpenedDuringTheFreeWeekCanBeClosed() async {
         let clock = TestClock(start.addingTimeInterval(day))

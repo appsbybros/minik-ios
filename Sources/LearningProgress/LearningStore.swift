@@ -89,6 +89,27 @@ final class LearningStore: @unchecked Sendable {
         }
     }
 
+    /// Every child's days, those still waiting to be written too (the practice reminders: a day of practice of any
+    /// child, as Android reads every child's "stats" keys). Read on the store's queue without blocking the caller.
+    func allDays() async -> [[String: LearningDay]] {
+        await withCheckedContinuation { continuation in
+            queue.async {
+                // The days in memory (the newest), then the files of the children not loaded (read, not cached).
+                var result: [[String: LearningDay]] = []
+                var loadedFiles = Set<String>()
+                for (childID, record) in self.days {
+                    result.append(record)
+                    loadedFiles.insert(self.file(childID, ext: "days").lastPathComponent)
+                }
+                let files = (try? FileManager.default.contentsOfDirectory(at: self.folder, includingPropertiesForKeys: nil)) ?? []
+                for file in files where file.pathExtension == "days" && !loadedFiles.contains(file.lastPathComponent) {
+                    result.append(Self.parseDays(try? String(contentsOf: file, encoding: .utf8)))
+                }
+                continuation.resume(returning: result)
+            }
+        }
+    }
+
     /// Writes what is waiting now (the app goes to the background). Does not block.
     func flush() {
         queue.async { self.saveDirty() }
@@ -141,14 +162,18 @@ final class LearningStore: @unchecked Sendable {
 
     private func daysOf(_ childID: String) -> [String: LearningDay] {
         if let cached = days[childID] { return cached }
-        let text = (try? String(contentsOf: file(childID, ext: "days"), encoding: .utf8)) ?? ""
+        let record = Self.parseDays(try? String(contentsOf: file(childID, ext: "days"), encoding: .utf8))
+        days[childID] = record
+        return record
+    }
+
+    private static func parseDays(_ text: String?) -> [String: LearningDay] {
         var record: [String: LearningDay] = [:]
-        for line in text.split(separator: "\n") {
+        for line in (text ?? "").split(separator: "\n") {
             let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
             guard f.count >= 4, f[0].count == 8 else { continue }
             record[f[0]] = LearningDay(right: Int(f[1]) ?? 0, wrong: Int(f[2]) ?? 0, seconds: Double(f[3]) ?? 0)
         }
-        days[childID] = record
         return record
     }
 

@@ -163,8 +163,9 @@ targets:
         MINIK_APP_ICON_NAME: MinikPlusAppIcon
         MINIK_PLUS_BUNDLE_IDENTIFIER: com.appsbybros.minik.plus
         PRODUCT_BUNDLE_IDENTIFIER: $(MINIK_PLUS_BUNDLE_IDENTIFIER)
-        # Minik Plus and Minik Plus English only; the other apps keep the shared version.
-        MINIK_MARKETING_VERSION: "1.8.0"
+        # Minik Plus and Minik Plus English only: the Android app's versionName (the owner, 2026-12-23: each iOS
+        # app's visible version is its Android versionName); the other apps keep the shared version.
+        MINIK_MARKETING_VERSION: "1.25.12"
         # App Store product IDs are unique per developer account. The free week is the free
         # Non-Consumable "7-day Trial" (App Review 3.1.1). Whoever bought the earlier Remove Ads
         # (remove_ads_minik) has full access forever; it is no longer sold.
@@ -225,7 +226,13 @@ targets:
         buildPhase: resources
       - path: Resources/LanguageImages.xcassets
         buildPhase: resources
+      # No Hebrew in this app (the owner, 2026-12-23): the bridge's success video without its Hebrew voice, from
+      # Resources/EnglishOnly; the films lose their Hebrew texts in the last build phase.
       - path: Resources/LanguageMedia
+        buildPhase: resources
+        excludes:
+          - letter_bridge_success.mp4
+      - path: Resources/EnglishOnly
         buildPhase: resources
       - path: Resources/LanguageLetters.xcassets
         buildPhase: resources
@@ -272,8 +279,9 @@ targets:
         MINIK_APP_ICON_NAME: MinikPlusEnglishAppIcon
         MINIK_PLUS_ENGLISH_BUNDLE_IDENTIFIER: com.appsbybros.minik.plus.english
         PRODUCT_BUNDLE_IDENTIFIER: $(MINIK_PLUS_ENGLISH_BUNDLE_IDENTIFIER)
-        # Minik Plus and Minik Plus English only; the other apps keep the shared version.
-        MINIK_MARKETING_VERSION: "1.8.0"
+        # Minik Plus and Minik Plus English only: the Android app's versionName (the owner, 2026-12-23: each iOS
+        # app's visible version is its Android versionName); the other apps keep the shared version.
+        MINIK_MARKETING_VERSION: "1.25.12"
         # App Store product IDs are unique per developer account. The free week is the free
         # Non-Consumable "7-day Trial" (App Review 3.1.1). Whoever bought the earlier Remove Ads
         # (remove_ads_minik_english) has full access forever; it is no longer sold.
@@ -311,6 +319,11 @@ targets:
           firebase_destination="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/GoogleService-Info.plist"
           /bin/mkdir -p "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH"
           /bin/cp "$MINIK_FIREBASE_PLIST_PATH" "$firebase_destination"
+    postBuildScripts:
+      - name: No Hebrew in the bundle
+        basedOnDependencyAnalysis: false
+        script: |
+          /usr/bin/env python3 "$SRCROOT/Scripts/english_only_bundle.py" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH"
     dependencies:
       - package: AppStoreCommerceKit
         product: AppStoreCommerceKit
@@ -375,6 +388,8 @@ targets:
         MINIK_APP_ICON_NAME: MinikMathPlusAppIcon
         MINIK_MATH_PLUS_BUNDLE_IDENTIFIER: com.appsbybros.minik.math.plus
         PRODUCT_BUNDLE_IDENTIFIER: $(MINIK_MATH_PLUS_BUNDLE_IDENTIFIER)
+        # The visible version is the Android app's versionName (C:/Projects/MinikMathPlus; the owner, 2026-12-23).
+        MINIK_MARKETING_VERSION: "1.0.2"
         # App Store product IDs are unique per developer account; remove_ads_math stays with
         # the Minik Math app record, which the small Minik Math now uses.
         MINIK_REMOVE_ADS_PRODUCT_IDENTIFIER: remove_ads_math_plus
@@ -423,6 +438,8 @@ targets:
         MINIK_APP_ICON_NAME: MinikMathAppIcon
         MINIK_MATH_BUNDLE_IDENTIFIER: com.appsbybros.minik.math
         PRODUCT_BUNDLE_IDENTIFIER: $(MINIK_MATH_BUNDLE_IDENTIFIER)
+        # The visible version is the Android app's versionName (C:/Projects/minikMath; the owner, 2026-12-23).
+        MINIK_MARKETING_VERSION: "1.0.9"
         MINIK_REMOVE_ADS_PRODUCT_IDENTIFIER: remove_ads_math
         PRODUCT_NAME: MinikMath
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) MINIK_MATH_WEB"
@@ -498,6 +515,8 @@ targets:
         MODERN_PONG_TEST_ADS: NO
         MINIK_PING_PONG_BUNDLE_IDENTIFIER: com.appsbybros.minik.pingpong
         PRODUCT_BUNDLE_IDENTIFIER: $(MINIK_PING_PONG_BUNDLE_IDENTIFIER)
+        # The visible version is the Android app's versionName (C:/Projects/MinikPingPong; the owner, 2026-12-23).
+        MINIK_MARKETING_VERSION: "1.0.19"
         # App Store product IDs are unique per developer account.
         MINIK_REMOVE_ADS_PRODUCT_IDENTIFIER: remove_ads_pingpong
         PRODUCT_NAME: MinikPingPong
@@ -547,6 +566,8 @@ targets:
       base:
         MINIK_APP_ICON_NAME: RetroPongAppIcon
         PRODUCT_BUNDLE_IDENTIFIER: com.appsbybros.minik.bouncelearn
+        # The visible version is the Android app's versionName (C:/Projects/MinikPaddleAndLearn; the owner, 2026-12-23).
+        MINIK_MARKETING_VERSION: "10.0"
         PRODUCT_NAME: MinikRetroPingPong
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) MINIK_RETRO_PING_PONG"
         OTHER_LDFLAGS: "$(inherited) -ObjC"
@@ -608,6 +629,8 @@ targets:
         MINIK_APP_ICON_NAME: MultiPingPongAppIcon
         MODERN_PONG_TEST_ADS: NO
         PRODUCT_BUNDLE_IDENTIFIER: com.appsbybros.minik.crosspong
+        # The visible version is the Android app's versionName (C:/Projects/MinikCrossPong; the owner, 2026-12-23).
+        MINIK_MARKETING_VERSION: "1.0.0"
         MINIK_REMOVE_ADS_PRODUCT_IDENTIFIER: remove_ads_multipingpong
         PRODUCT_NAME: MinikMultiPingPong
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) MINIK_PING_PONG MINIK_MULTI_PING_PONG"
@@ -680,7 +703,8 @@ targets:
         # Non-consumable, Family Sharing on (App Store Connect).
         SPUD_FULL_GAME_PRODUCT_IDENTIFIER: com.appsbybros.minik.spud.full_game
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        MINIK_MARKETING_VERSION: "1.0"
+        # The visible version is Android Spud's versionName (the owner, 2026-12-23).
+        MINIK_MARKETING_VERSION: "0.37"
         MINIK_BUILD_NUMBER: "1"
         OTHER_LDFLAGS: "$(inherited) -ObjC"
     preBuildScripts:
@@ -766,7 +790,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.appsbybros.minik.splash
         PRODUCT_NAME: MinikSplash
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        MINIK_MARKETING_VERSION: "1.0"
+        # The visible version is the Android app's versionName (C:/Projects/MinikSplash (Android says 0.2.0-debug; iOS allows only digits and dots); the owner, 2026-12-23).
+        MINIK_MARKETING_VERSION: "0.2.0"
         MINIK_BUILD_NUMBER: "1"
         OTHER_LDFLAGS: "$(inherited) -ObjC"
     dependencies:
@@ -831,7 +856,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.appsbybros.minik.squash
         PRODUCT_NAME: MinikSquash
         ASSETCATALOG_COMPILER_APPICON_NAME: SquashIcon
-        MINIK_MARKETING_VERSION: "1.0"
+        # The visible version is the Android app's versionName (C:/Projects/MinikSports/squash; the owner, 2026-12-23).
+        MINIK_MARKETING_VERSION: "0.1.0"
         MINIK_BUILD_NUMBER: "1"
         OTHER_LDFLAGS: "$(inherited) -ObjC"
     dependencies:
@@ -884,7 +910,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.appsbybros.minik.beachvolley
         PRODUCT_NAME: MinikBeachVolley
         ASSETCATALOG_COMPILER_APPICON_NAME: VolleyIcon
-        MINIK_MARKETING_VERSION: "1.0"
+        # The visible version is the Android app's versionName (C:/Projects/MinikSports/volley; the owner, 2026-12-23).
+        MINIK_MARKETING_VERSION: "0.1.0"
         MINIK_BUILD_NUMBER: "1"
         OTHER_LDFLAGS: "$(inherited) -ObjC"
     dependencies:

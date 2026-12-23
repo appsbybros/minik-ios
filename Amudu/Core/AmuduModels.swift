@@ -54,7 +54,9 @@ struct Skills: Equatable {
         return Double(max(catching - (wasRunning ? 2 : 0), 0)) / 5.0
     }
 
-    var runFactor: Double { return 0.58 + 0.14 * Double(speed) }
+    /// A house player's running speed against a person's (1.0): wider apart than before (0.72 to 1.28; the owner,
+    /// 2026-12-23: "more difference between the players"), 0.64 for speed 1 to 1.36 for speed 5.
+    var runFactor: Double { return 0.46 + 0.18 * Double(speed) }
     var powerFactor: Double { return 0.75 + 0.10 * Double(power) }
 }
 
@@ -410,9 +412,9 @@ struct GameConfig: Equatable {
     let callWindFactor: Double
 
     init(scene: ArenaScene = .park, ball: BallKind = .foam, freezeRule: FreezeRule = .freeze, participants: Int = 6, turns: Int = 0,
-         width: Double = 16.0, depth: Double = 16.0, moveSpeed: Double = 4.4, catchWindow: Double = 0.7, duckSeconds: Double = 0.8,
+         width: Double = 16.0, depth: Double = 16.0, moveSpeed: Double = 5.2, catchWindow: Double = 0.7, duckSeconds: Double = 0.8,
          duckHeight: Double = 1.4, standingHeight: Double = 1.75, doubleTapMs: Int = 190, resolveSeconds: Double = 2.2,
-         huddleSeconds: Double = 39.0, snapshotHz: Int = 12, daylight: Daylight = .noon, throwMode: ThrowMode = .easy,
+         huddleSeconds: Double = 120.0, snapshotHz: Int = 12, daylight: Daylight = .noon, throwMode: ThrowMode = .easy,
          wind: Wind = .none, rules: RuleSet = .nicknames, requireCall: Bool = false, stepsAfterCall: Int = 0, actionSeconds: Int = 30,
          stepLengthFraction: Double = 0.03125, returnVoteSeconds: Double = 15.0, idleLimit: Int = 3, returnAttemptLimit: Int = 3,
          challengeStep: Int = -1, nicknameAnswer: NicknameAnswer = .choices, allowGroundHit: Bool = false, practiceLesson: String = "",
@@ -477,9 +479,12 @@ struct GameConfig: Equatable {
     }
 
     /// The Kotlin defaults (6 players, park, foam, noon, Easy controls, no wind, no turn limit, nickname rules, 16x16 court).
+    /// huddleSeconds: two minutes to choose a nickname (the owner, 2026-12-23; 39 s in 0.35-0.36, which the room rules
+    /// refused). Online the rules allow 30 s until they are updated (AmuduCodec.config, OnlineRoom.manageHuddle).
+    /// moveSpeed: 5.2 (4.4 before; the owner, 2026-12-23: "they move too slowly"); a long run speeds up (Sprint).
     static let defaults = GameConfig(raw: .park, ball: .foam, freezeRule: .freeze, participants: 6, turns: 0, width: 16.0, depth: 16.0,
-                                     moveSpeed: 4.4, catchWindow: 0.7, duckSeconds: 0.8, duckHeight: 1.4, standingHeight: 1.75,
-                                     doubleTapMs: 190, resolveSeconds: 2.2, huddleSeconds: 39.0, snapshotHz: 12, daylight: .noon,
+                                     moveSpeed: 5.2, catchWindow: 0.7, duckSeconds: 0.8, duckHeight: 1.4, standingHeight: 1.75,
+                                     doubleTapMs: 190, resolveSeconds: 2.2, huddleSeconds: 120.0, snapshotHz: 12, daylight: .noon,
                                      throwMode: .easy, wind: .none, rules: .nicknames, requireCall: false, stepsAfterCall: 0,
                                      actionSeconds: 30, stepLengthFraction: 0.03125, returnVoteSeconds: 15.0, idleLimit: 3,
                                      returnAttemptLimit: 3, challengeStep: -1, nicknameAnswer: .choices, allowGroundHit: false,
@@ -532,14 +537,19 @@ struct Member: Equatable {
     let hebrew: Bool
     /// Kotlin `points`: the colour-rank points a room member publishes (nil when unknown).
     let points: Int?
+    /// Kotlin `autoCatch`: this person's own choice (on their device) to have the ball thrown up at their name caught
+    /// for them (the owner, 2026-12-23). Room key "autoCatch".
+    let autoCatch: Bool
 
-    init(_ id: String, _ character: String, _ name: String, bot: Bool = false, hebrew: Bool = false, points: Int? = nil) {
+    init(_ id: String, _ character: String, _ name: String, bot: Bool = false, hebrew: Bool = false, points: Int? = nil,
+         autoCatch: Bool = false) {
         self.id = id
         self.character = character
         self.name = name
         self.bot = bot
         self.hebrew = hebrew
         self.points = points
+        self.autoCatch = autoCatch
     }
 
     func displayName(hebrew: Bool) -> String {
@@ -548,12 +558,17 @@ struct Member: Equatable {
 
     /// Kotlin `copy(id = ..., bot = ...)`.
     func copy(id newId: String? = nil, bot newBot: Bool? = nil) -> Member {
-        return Member(newId ?? id, character, name, bot: newBot ?? bot, hebrew: hebrew, points: points)
+        return Member(newId ?? id, character, name, bot: newBot ?? bot, hebrew: hebrew, points: points, autoCatch: autoCatch)
     }
 
     /// Kotlin `copy(points = ...)`.
     func copy(points newPoints: Int?) -> Member {
-        return Member(id, character, name, bot: bot, hebrew: hebrew, points: newPoints)
+        return Member(id, character, name, bot: bot, hebrew: hebrew, points: newPoints, autoCatch: autoCatch)
+    }
+
+    /// Kotlin `copy(autoCatch = ...)`.
+    func copy(autoCatch newAutoCatch: Bool) -> Member {
+        return Member(id, character, name, bot: bot, hebrew: hebrew, points: points, autoCatch: newAutoCatch)
     }
 }
 
@@ -598,6 +613,10 @@ final class GameActor {
     var returnAttempts = 0
     var returnQueued = false
     var returnAfterBreak = 0
+    /// Sprint: how much faster than normal this actor runs now (1.0 up to Sprint.top), since when, and which way.
+    var pace = 1.0
+    var runSince = -1.0
+    var runDir = V.zero
     var nextThink = 0.0
     var catchDecided = false
     var movementPenaltyTurn = -1
@@ -822,13 +841,50 @@ enum Words {
         return Kotlin.trim(text).precomposedStringWithCompatibilityMapping
     }
 
-    /// Private-room nicknames are one Unicode word, never links/control characters.
+    /// Private-room nicknames are one Unicode word, never links/control characters. A geresh or apostrophe may follow a
+    /// letter (the owner, 2026-12-23); it is never first or doubled. Kotlin regex
+    /// `[\p{L}\p{M}\p{N}]+(?:'[\p{L}\p{M}\p{N}]+)*'?`.
     static func validSuggestion(_ text: String) -> Bool {
-        let word = nfkcTrim(text)
+        let word = tidy(text)
         let count = word.unicodeScalars.count
         if count < 1 || count > 24 { return false }
         if !word.unicodeScalars.contains(where: { isLetter($0) }) { return false }
-        return word.unicodeScalars.allSatisfy { isLetter($0) || isMark($0) || isNumber($0) }
+        let parts = word.unicodeScalars.split(separator: "'", omittingEmptySubsequences: false)
+        for (i, part) in parts.enumerated() {
+            if part.isEmpty {
+                // Only one trailing apostrophe after a word part: "abc'" yes, "'abc", "a''b" and "'" no.
+                if i == parts.count - 1 && i > 0 { continue }
+                return false
+            }
+            if !part.allSatisfy({ isLetter($0) || isMark($0) || isNumber($0) }) { return false }
+        }
+        return true
+    }
+
+    /// Kotlin `APOSTROPHES`: every apostrophe-like mark a keyboard may give (geresh, curly quotes, backtick, acute accent,
+    /// modifier apostrophe) and the online form U+01C0, all read as one plain '.
+    private static let apostrophes: Set<UInt32> = [0x05F3, 0x2019, 0x2018, 0x60, 0xB4, 0x02BC, 0x01C0]
+
+    private static func plainApostrophes(_ text: String) -> String {
+        var view = String.UnicodeScalarView()
+        for s in text.unicodeScalars { view.append(apostrophes.contains(s.value) ? "'" : s) }
+        return String(view)
+    }
+
+    /// Kotlin `tidy`: a typed or received nickname word as it is kept: NFKC, trimmed, one kind of apostrophe.
+    static func tidy(_ text: String) -> String {
+        return plainApostrophes(nfkcTrim(text))
+    }
+
+    /// Kotlin `toWire`: the room rules on the server accept only letters in a suggested word, so an apostrophe travels as
+    /// U+01C0 (itself a letter) and becomes ' again on arrival (fromWire). Older apps show that thin mark instead.
+    static func toWire(_ word: String) -> String {
+        return tidy(word).replacingOccurrences(of: "'", with: "\u{01C0}")
+    }
+
+    /// Kotlin `fromWire`.
+    static func fromWire(_ word: String) -> String {
+        return word.replacingOccurrences(of: "\u{01C0}", with: "'")
     }
 
     static func suggestion(_ index: Int, hebrew: Bool) -> String {
@@ -870,6 +926,6 @@ enum Words {
                 inSpace = false
             }
         }
-        return String(view).precomposedStringWithCompatibilityMapping.lowercased()
+        return plainApostrophes(String(view).precomposedStringWithCompatibilityMapping).lowercased()
     }
 }

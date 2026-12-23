@@ -136,6 +136,7 @@ struct ShareText: Identifiable {
         static let daylight = "amudu.daylight"
         static let throwMode = "amudu.throwMode"
         static let allowGroundHit = "amudu.allowGroundHit"
+        static let autoCatch = "amudu.autoCatch"
         static let wind = "amudu.wind"
         static let room = "amudu.room"
         static let saved = "amudu.saved"
@@ -185,6 +186,9 @@ struct ShareText: Identifiable {
     @Published var daylight: Daylight
     @Published var throwMode: ThrowMode
     @Published var allowGroundHit: Bool
+    /// Android `autoCatch`: this device's player has the ball thrown up at their name caught for them
+    /// (Member.autoCatch); not a game rule.
+    @Published var autoCatch: Bool
     @Published var nicknameAnswer: NicknameAnswer = .choices
     @Published var wind: Wind
     @Published var rules: RuleSet
@@ -204,6 +208,8 @@ struct ShareText: Identifiable {
     @Published private(set) var results: [ResultRow] = []
     @Published private(set) var resultHeading = ""
     @Published private(set) var resultTitle = ""
+    /// "What a game!" under "Game over!" after ten minutes or more (Android 0.37); empty otherwise.
+    @Published private(set) var resultPraise = ""
     @Published private(set) var resultLeague = false
     @Published private(set) var pauseVisible = false
     @Published private(set) var huddle: HuddleState?
@@ -307,6 +313,7 @@ struct ShareText: Identifiable {
         throwMode = ThrowMode(rawValue: d.string(forKey: Keys.throwMode) ?? "EASY") ?? .easy
         wind = Wind(rawValue: d.string(forKey: Keys.wind) ?? "SLOW") ?? .slow
         allowGroundHit = (d.object(forKey: Keys.allowGroundHit) as? Bool) ?? false
+        autoCatch = (d.object(forKey: Keys.autoCatch) as? Bool) ?? false
         // Android (2026-11): no house player is preselected.
         house = AppModel.validHouse(d.stringArray(forKey: Keys.house) ?? [])
         // Android: earlier players keep the nickname game; a first English launch starts with SPUD letters.
@@ -945,6 +952,7 @@ struct ShareText: Identifiable {
         defaults.set(daylight.rawValue, forKey: Keys.daylight)
         defaults.set(throwMode.rawValue, forKey: Keys.throwMode)
         defaults.set(allowGroundHit, forKey: Keys.allowGroundHit)
+        defaults.set(autoCatch, forKey: Keys.autoCatch)
         defaults.set(wind.rawValue, forKey: Keys.wind)
     }
 
@@ -1056,7 +1064,8 @@ struct ShareText: Identifiable {
         persist()
         activeLeagueRound = false
         localLeagueId = ""
-        var roster = [Member("p0", playAvatar, AmuduCharacters.get(playAvatar).name(hebrew: hebrew), bot: false, hebrew: hebrew)]
+        var roster = [Member("p0", playAvatar, AmuduCharacters.get(playAvatar).name(hebrew: hebrew), bot: false, hebrew: hebrew,
+                             autoCatch: autoCatch)]
         // iOS payment model (CLAUDE.md): without the full game, at most 3 players, the free arena and balls.
         let team = spudHouse
         let chosen = Array(AmuduCharacters.availableBots(humans: [roster[0]], requested: team, fillTo: 0).prefix(team.count))
@@ -1155,10 +1164,11 @@ struct ShareText: Identifiable {
                                                negative: (self.tr("Back", "חזרה"), {}))
             self.showDialog(request)
         }
-        // Android (2026-11): phrases are offered only while speech works.
         view.speechAvailable = speechReady
+        // Android 0.37: the phrases are always offered (the owner, 2026-12-23: "we didn't see the sentences"); they show
+        // in a bubble over the player, and are also said when a voice is there.
         view.onSay = { [weak self, weak view] in
-            guard let self, self.speechReady else { return }
+            guard let self else { return }
             let request = SpudDialogStyle.make(title: self.tr("Say something", "אומרים משהו"), items: self.sayPhrases,
                                                onItem: { [weak view] i in view?.command(.say(index: i)) })
             self.showDialog(request)
@@ -1323,8 +1333,9 @@ struct ShareText: Identifiable {
         case "renamed":
             if e.actor != localId {
                 let name = gameView?.engine.actor(e.actor)?.fullName(hebrew: hebrew) ?? e.text
+                // Shown, not said: players sit next to each other and would hear the secret nickname (the owner,
+                // 2026-12-23).
                 status(tr("Remember: ", "זכרו: ") + name)
-                speak(name)
             }
         case "freeze":
             if let recorded {
@@ -1369,7 +1380,9 @@ struct ShareText: Identifiable {
             journeyResult(e, r)
             return
         }
-        resultHeading = r.elapsed >= 600 ? tr("What a game!", "איזה משחק!") : tr("Game ended", "המשחק הסתיים")
+        // "Game over!" and then the scores (the owner, 2026-12-23); the field said so just before (ArenaView.gameOverAt).
+        resultHeading = tr("Game over!", "המשחק נגמר!")
+        resultPraise = r.elapsed >= 600 ? tr("What a game!", "איזה משחק!") : ""
         let winnerNames = r.winners.compactMap { id in e.actor(id).map { RuleText.name($0, localId) } }.joined(separator: ", ")
         resultTitle = (r.winners.count == 1 ? tr("Winner: ", "המנצח/ת: ") : tr("Winners: ", "המנצחים: ")) + winnerNames
         resultLeague = activeLeagueRound
@@ -1735,7 +1748,7 @@ struct ShareText: Identifiable {
         connectingInfo = tr("Connecting to your private room.", "מתחברים לחדר הפרטי.")
         connectingLeague = false
         screen = .connecting
-        let identity = Member("", playAvatar, Kotlin.trim(playerName), bot: false, hebrew: hebrew, points: rankPoints)
+        let identity = Member("", playAvatar, Kotlin.trim(playerName), bot: false, hebrew: hebrew, points: rankPoints, autoCatch: autoCatch)
         // iOS payment model (CLAUDE.md): only the host's room is limited (`code == nil`); joiners never are.
         let hosting = SpudAccess.limitsRoom(owner: fullGame, hosting: code == nil)
         let net = OnlineRoom(model: self, identity: identity, config: config(nil, limited: hosting) ?? GameConfig.defaults,
@@ -1791,10 +1804,17 @@ struct ShareText: Identifiable {
                                      progress: progress))
         }
         let capacity = gameConfig?.participants ?? count
-        let note = tr("{0} players here · {1} free places. At least 2 players are required to start a game.",
-                      "{0} שחקנים כאן · {1} מקומות פנויים. צריך לפחות 2 שחקנים כדי להתחיל משחק.")
-            .replacingOccurrences(of: "{0}", with: String(players.count))
-            .replacingOccurrences(of: "{1}", with: String(max(capacity - players.count, 0)))
+        // One player, one free place: the singular (Android, the Pixels, 2026-12-23: "1 מקומות פנויים", "1 free places").
+        let here = players.count
+        let free = max(capacity - here, 0)
+        let herePart = here == 1 ? tr("1 player here", "שחקן אחד כאן")
+            : tr("{0} players here", "{0} שחקנים כאן").replacingOccurrences(of: "{0}", with: String(here))
+        let freePart = free == 1 ? tr("1 free place", "מקום פנוי אחד")
+            : tr("{0} free places", "{0} מקומות פנויים").replacingOccurrences(of: "{0}", with: String(free))
+        let note = tr("{0} · {1}. At least 2 players are required to start a game.",
+                      "{0} · {1}. צריך לפחות 2 שחקנים כדי להתחיל משחק.")
+            .replacingOccurrences(of: "{0}", with: herePart)
+            .replacingOccurrences(of: "{1}", with: freePart)
         lobbyState = LobbyState(code: code, players: lines, host: host, canStart: players.count >= 2, capacityNote: note,
                                 mode: gameConfig.map { RuleText.mode($0.rules) }, onStart: onStart)
         if screen != .lobby { screen = .lobby }
@@ -1825,6 +1845,19 @@ struct ShareText: Identifiable {
         online = nil
         openSetup()
         status(tr("The host started without you. Join the next game when you are ready.", "המארח התחיל בלעדיכם. אפשר להצטרף למשחק הבא כשתהיו מוכנים."))
+    }
+
+    /// Android `rememberedRoom()`: the private room this device last opened or joined.
+    func rememberedRoom() -> String? {
+        return defaults.string(forKey: Keys.room)
+    }
+
+    /// Android `shareCode(code)`: the code with a line that says what to do with it; the room stays open meanwhile
+    /// (OnlineRoom.background).
+    func shareCode(_ code: String) {
+        let text = tr("Come play Spud with me! In Spud, tap \"Join by code\" and type this code: ",
+                      "בואו לשחק איתי עמודו! בעמודו לחצו על ״הצטרפות עם קוד״ והקלידו את הקוד: ") + code
+        shareSheet = ShareText(text: text)
     }
 
     /// Android `forgetRoom(code)`: "Return to room" disappears once that room is gone.
@@ -1868,7 +1901,7 @@ struct ShareText: Identifiable {
 
     /// Android `leagueIdentity()`.
     func leagueIdentity() -> Member {
-        return Member("", playAvatar, Kotlin.trim(playerName), bot: false, hebrew: hebrew, points: rankPoints)
+        return Member("", playAvatar, Kotlin.trim(playerName), bot: false, hebrew: hebrew, points: rankPoints, autoCatch: autoCatch)
     }
 
     /// Android home "Family league".
@@ -2027,6 +2060,21 @@ extension AppModel {
             e.ball = Ball(from + (target.position - from) * 0.45, 1.6, (target.position - from) * 0.6, 0.5, nil, flightId: "qa")
         }
         case "lobby.guest": qaLobbyGuest()
+        // The screens of Android Spud 0.37 (the owner's notes of 2026-12-23): the player's own throw with everyone in
+        // view and rings, standing still with the joystick looking around, a phrase's bubble, and "Game over!" on the
+        // field (game.over@6 or later: the scores that open after it).
+        case "game.choose": qaMatch { e, _ in e.circle("p0", regroup: false) }
+        case "game.look": qaMatch { e, _ in e.circle("house0", regroup: false) }
+        case "game.bubble": qaMatch { e, view in
+            view.qaHoldBubbles = true
+            e.readyHold = false
+            _ = e.command("p0", "qa-say", .say(index: 0))
+            e.readyHold = true
+        }
+        case "game.over": qaMatch { e, _ in
+            e.readyHold = false
+            e.finish()
+        }
         default:
             if scene.hasPrefix("setup.scroll"), let percent = Int(scene.dropFirst("setup.scroll".count)) {
                 openSetup()

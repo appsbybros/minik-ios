@@ -4,12 +4,14 @@ import XCTest
 /// Port of Android `OwnerDec22Test.kt` (Spud 0.35): the owner's notes of 2026-12-22, the time to choose a nickname
 /// and the time-to-act wording.
 final class OwnerDec22Tests: XCTestCase {
-    func testChoosingANicknameTakesFifteenSecondsMoreThanBefore() throws {
-        XCTAssertEqual(39.0, try GameConfig().huddleSeconds)
+    func testChoosingANicknameTakesTwoMinutesSinceDecember23() throws {
+        // 39 s in 0.35-0.36; two minutes since the owner's notes of 2026-12-23 (OwnerDec23Tests has the room rules' side).
+        XCTAssertEqual(120.0, try GameConfig().huddleSeconds)
         // A room's config from an older app without the value, and one saved with it, both read right.
         var withoutValue = AmuduCodec.config(try GameConfig())
         withoutValue.removeValue(forKey: "huddleSeconds")
-        XCTAssertEqual(39.0, try AmuduCodec.readConfig(withoutValue).huddleSeconds)
+        withoutValue.removeValue(forKey: "nicknameSeconds")
+        XCTAssertEqual(120.0, try AmuduCodec.readConfig(withoutValue).huddleSeconds)
         XCTAssertEqual(24.0, try AmuduCodec.readConfig(AmuduCodec.config(try GameConfig(huddleSeconds: 24.0))).huddleSeconds)
     }
 

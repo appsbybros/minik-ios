@@ -16,7 +16,7 @@ paywall's longer name and "Minik misses you".
 | `menu_icon_123`, `menu_icon_magic(_he)`, `menu_icon_thinking` | `Resources/MinikVisuals.xcassets/minik_pretty_menu_icon_{123,magic,magic_he,thinking}.imageset` (PNG from the webp; rows in `docs/minik-pretty-asset-provenance.tsv`) |
 
 Switches on in both Plus apps: Letter Bridge, Toy Store, Rhymes, Opposites, Odd One Out, Syllables, play
-reminders. Off, code kept: Flash Cards, Mixed Practice (as Android).
+reminders (now the practice reminders). Off, code kept: Flash Cards, Mixed Practice (as Android).
 
 ### Adding a game that another port brings (insertion points)
 
@@ -36,12 +36,19 @@ reminders. Off, code kept: Flash Cards, Mixed Practice (as Android).
 - **Paywall (dfa827a, 44d5719):** `Sources/MinikPlusPaywallView.swift` names the app with `minik.appTitle`
   (Android `minik_app_title`, the longer name). "Try again" already grows (`minHeight: 44`, no line limit), so Arabic
   is not clipped.
-- **Minik misses you (6095509):** `Sources/PlayReminders.swift` (`PlayReminderSchedule`,
-  `PlayReminderController`), started from `RootView` when the free week starts. iOS has no repeating
-  "every 3 days" trigger, so it keeps 20 one-shot notifications on the 3-day beat from the free week's
-  start and schedules them again at every launch; one due within 20 hours of the last launch is skipped
-  (Android skips a reminder when the app was opened in the last 20 hours). Texts: `playReminder.title`, `playReminder.text`.
-  Device-wide (not per child), as Android. Only the system permission prompt, no screen of its own.
+- **Practice reminders (1d6f312, the owner's spec of 2026-12-23):** they replaced "Minik misses you" (6095509) and,
+  in the two Plus apps, the weekly learning reminder. The rules are `Sources/PracticeReminderRules.swift` (a port of
+  Android `ReminderRules.kt`, with `plan`); `Sources/PracticeReminders.swift` has `PracticeReminderController`,
+  the store, the notification service and delegate; `Sources/PracticeRemindersEntry.swift` is the Parent Area's switch
+  and time. iOS cannot run code at the chosen time, so at every app open, background, game screen closed, time-zone or
+  clock change, and switch or time change, the pending ones are removed and the coming days (at most 30) scheduled
+  again as one-shot calendar notifications with floating date components, decided with the same rules as if the
+  child practised no more, and none while the app is locked (Android e0ed9ec: before the free week, or after it with
+  nothing bought; during it, only the days up to its end, `MinikCommerceController.playableUntil`; a purchase or the
+  week's start plans again). The first-launch prompt and a tapped progress message wait for the home screen
+  (`MinikActivityHubView.waitForHomeForPracticeReminders`). Device-wide (not per child), as Android. Texts:
+  `practiceReminders.*`; the Hebrew sentences are in the All catalog only. The free week no longer asks.
+  `playReminder.title` and `playReminder.text` stay in the catalogs, unused.
 - **Toy Store (a4bbf98, f885564):** speaks the learned language; the whole instruction once per stage and
   level, then the short one; no praise with the encouragement messages off. `Sources/ToyStore/`.
 - **Letters Tower (ea668a7):** no "tower completed" praise with the encouragement messages off.
@@ -91,13 +98,15 @@ New progress is kept per child (ChildProfileStoredKey.learnerKeys) and per learn
 
 Not split yet (whoever ports a9a3f88 with its one-time copy of a child's progress): the Toy Store
 (`minik.toy-store.progress.v1`) and Letter Bridge (`LetterBridgeStoredKeys`) keep one key for both learning
-languages; Android keeps `toyStoreEn_<slot>` and `letterBridgeEn_<slot>` apart. The play reminders are
+languages; Android keeps `toyStoreEn_<slot>` and `letterBridgeEn_<slot>` apart. The practice reminders are
 device-wide on both platforms.
 
 ## Deliberate differences
 
-- Reminders: 20 one-shot notifications rescheduled at every launch instead of a WorkManager job (iOS has
-  no repeating 3-day trigger); the 20-hour rule is applied when scheduling.
+- Practice reminders: up to 30 one-shot notifications planned ahead and planned again at every launch (and the
+  other moments above) instead of a WorkManager run at the chosen time. The sentence is the notification's body,
+  with no title (iOS cuts a title to one line). A reminder that comes while the app is in front is not shown and does
+  not count as sent (Android posts none then).
 - The new category pills are darker than Android's (white title at 3:1 or more), as the older iOS pills are.
 - Mixed Practice and Flash Cards are no longer production activities on iOS (they are not in the menu);
   their code and tests stay.

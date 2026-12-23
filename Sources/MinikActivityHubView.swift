@@ -27,6 +27,10 @@ struct MinikActivityHubView: View {
     let configuration: ProductConfiguration
     @ObservedObject private var interfaceLocaleController: InterfaceLocaleController
     @ObservedObject private var learningReminderController: LearningReminderController
+    /// Minik Plus and Minik Plus English: the practice reminders (the owner, 2026-12-23). Off in the other apps.
+    @ObservedObject private var practiceReminderController: PracticeReminderController
+    /// A tapped practice reminder (PracticeReminderNotificationDelegate).
+    @ObservedObject private var practiceReminderTaps: PracticeReminderTaps
     @ObservedObject private var commerceController: MinikCommerceController
     private let adCoordinator: MinikAdCoordinator
 
@@ -57,6 +61,8 @@ struct MinikActivityHubView: View {
     @State private var hasShownLanguageOpening = false
     /// The Top 20 opened by itself over the intro (RecordsAutoShowPolicy).
     @State private var recordsAutoPresented = false
+    /// A dialog of the intro itself (a child's name, the grown-up check) is open.
+    @State private var introIsCovered = false
     @State private var languageRewards = RewardState()
     @State private var languageWordBonusRun = 0
     @State private var pingPongCompletedMatchCount = 0
@@ -124,6 +130,7 @@ struct MinikActivityHubView: View {
         configuration: ProductConfiguration,
         interfaceLocaleController: InterfaceLocaleController,
         learningReminderController: LearningReminderController,
+        practiceReminderController: PracticeReminderController,
         commerceController: MinikCommerceController,
         adCoordinator: MinikAdCoordinator,
         learnedLanguageRepository: LearnedLanguageRepository = LearnedLanguageRepository(),
@@ -134,6 +141,8 @@ struct MinikActivityHubView: View {
         self.configuration = configuration
         self.interfaceLocaleController = interfaceLocaleController
         self.learningReminderController = learningReminderController
+        self.practiceReminderController = practiceReminderController
+        _practiceReminderTaps = ObservedObject(wrappedValue: PracticeReminderTaps.shared)
         self.commerceController = commerceController
         self.adCoordinator = adCoordinator
         self.learnedLanguageRepository = learnedLanguageRepository
@@ -377,10 +386,22 @@ struct MinikActivityHubView: View {
             languageAutoState.applicationDidStop()
             languageAutoRepository.save(languageAutoState)
         }
-        .onChange(of: practiceIsOnScreen, initial: true) { _, onScreen in
+        .onChange(of: practiceIsOnScreen, initial: true) { wasOnScreen, onScreen in
             practiceClock.setRunning(onScreen)
             // Learning Progress: the day's practice time (Android practice:<slot>:<day>:seconds).
             LearningRecorder.practiceVisible(onScreen)
+            // The practice reminders: today may be a day of practice now, so today's reminder may go.
+            if wasOnScreen && !onScreen {
+                Task { await practiceReminderController.practiceChanged() }
+            }
+        }
+        // The practice reminders (Android PracticeRemindersHome): the first-launch prompt and a tapped weekly
+        // progress message wait until the home screen itself shows; any tapped reminder brings the home screen.
+        .task(id: practiceReminderWaitsForHome) {
+            await waitForHomeForPracticeReminders()
+        }
+        .onChange(of: practiceReminderTaps.homeRequests) { _, _ in
+            openHomeFromPracticeReminder()
         }
         .onAppear(perform: syncLearningRecorder)
         .onChange(of: languageLevelSettings.wordLevel) { _, _ in syncLearningRecorder() }
@@ -417,6 +438,9 @@ struct MinikActivityHubView: View {
               StoreScreenshotScene.name == nil,
               route == nil,
               !languageMenuIsPresented,
+              // Opened from the weekly progress message: the parent asked to see the progress, so it comes first
+              // (the parents' gate, then Learning Progress), not the children's Top 20 (Android 6c04ada).
+              !practiceReminderTaps.openProgressPending,
               publicRecordsConfigured,
               RecordsAutoShowPolicy.claimAutomaticShowing(points: languageRewards.points) else { return }
         withAnimation(.easeOut(duration: 0.2)) {
@@ -437,7 +461,7 @@ struct MinikActivityHubView: View {
             mathActivitySessionID = ActivitySessionID()
         } else if scene == "progress" {
             route = .progress
-        } else if scene == "parents" {
+        } else if scene == "parents" || PracticeReminders.capturesSwitchOn {
             // App Store screenshot captures only.
             parentAreaVisit.grownUpCheckPassed()
             route = .parentArea
@@ -456,6 +480,7 @@ struct MinikActivityHubView: View {
             languageLevelSettings: languageLevelSettings,
             mathLevelState: configuration.contentDomain == .math ? mathLevelController.state : nil,
             learningReminderController: learningReminderController,
+            practiceReminderController: practiceReminderController.isEnabled ? practiceReminderController : nil,
             commerceController: commerceController,
             publicLeaderboardController: publicLeaderboardController,
             onSelectLanguage: selectLearnedLanguage,
@@ -607,6 +632,68 @@ struct MinikActivityHubView: View {
         }
     }
 
+    /// The practice reminders have something for the home screen: the first-launch prompt, or a tapped weekly
+    /// progress message.
+    private var practiceReminderWaitsForHome: Bool {
+        practiceReminderController.isEnabled
+            && (practiceReminderTaps.openProgressPending || practiceReminderController.firstPromptPending)
+    }
+
+    /// The home screen itself, with nothing over it (Android IntroScreen.homeScreenShowing): the app in front, the
+    /// opening animation over, the intro with no game, menu, Plus window, dialog, check or offer above it.
+    private var practiceReminderHomeShowing: Bool {
+        configuration.contentDomain == .language
+            && UIApplication.shared.applicationState == .active
+            && hasShownLanguageOpening
+            && route == nil
+            && !languageMenuIsPresented
+            && !commerceController.showsPaywall
+            && !parentAreaGateIsPresented
+            && !recordsAutoPresented
+            && languageLevelUp == nil
+            && !publicAliasPromptIsPresented
+            && !pendingPublicationNoticeIsPresented
+            && !introIsCovered
+            && ParentEmailOffer.shared.session == nil
+    }
+
+    /// Android PracticeRemindersHome.watch: every 700 ms; it acts once the home screen showed at two checks in a row,
+    /// so a dialog that is just opening or closing is not run over. The progress message first (Learning Progress
+    /// through the parents' gate), then the system's first-launch prompt, once.
+    private func waitForHomeForPracticeReminders() async {
+        guard practiceReminderWaitsForHome else { return }
+        var steadyChecks = 0
+        while !Task.isCancelled {
+            try? await Task.sleep(for: .milliseconds(700))
+            guard !Task.isCancelled else { return }
+            steadyChecks = practiceReminderHomeShowing ? steadyChecks + 1 : 0
+            guard steadyChecks >= 2 else { continue }
+            steadyChecks = 0
+            if practiceReminderTaps.takeOpenProgress() {
+                if LearningRecorder.isAvailable(in: configuration.variant) {
+                    gateOpensLearningProgress = true
+                    parentAreaGateIsPresented = true
+                }
+            } else if practiceReminderController.firstPromptPending {
+                // Its own task: this one ends as soon as nothing waits any more.
+                let controller = practiceReminderController
+                Task { await controller.askAtFirstLaunch() }
+                return
+            } else {
+                return
+            }
+        }
+    }
+
+    /// A tapped practice reminder opens the home screen (Android: MainActivity with CLEAR_TOP), from a game too.
+    private func openHomeFromPracticeReminder() {
+        guard practiceReminderController.isEnabled, configuration.contentDomain == .language else { return }
+        if route != nil {
+            returnToHub()
+        }
+        languageMenuIsPresented = false
+    }
+
     private var parentAreaPresented: Binding<Bool> {
         Binding(
             get: {
@@ -652,7 +739,8 @@ struct MinikActivityHubView: View {
                 onLearningProgress: LearningRecorder.isAvailable(in: configuration.variant) ? {
                     gateOpensLearningProgress = true
                     parentAreaGateIsPresented = true
-                } : nil
+                } : nil,
+                onCoverChanged: { introIsCovered = $0 }
             )
         }
     }

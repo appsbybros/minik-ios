@@ -115,6 +115,9 @@ private final class SharedFlag: @unchecked Sendable {
     private var publishedHuddle = 0
     private var creatingHuddle = false
     private var nextHuddleAttempt: Int64 = 0
+    /// The room rules refused a two-minute nickname vote (rules not updated yet): votes are 30 s from then on.
+    private var rulesCapHuddle = false
+    private var cleaning = false
     private var pump: Timer?
     private var clockOpened = false
 
@@ -233,6 +236,7 @@ private final class SharedFlag: @unchecked Sendable {
 
     private func create() {
         guard let database = db else { return }
+        let previous = model?.rememberedRoom()
         if Kotlin.isBlank(fixedCode) {
             let alphabet = Array("ABCDEFGHJKLMNPQRSTUVWXYZ23456789")
             var made = ""
@@ -284,7 +288,20 @@ private final class SharedFlag: @unchecked Sendable {
                 }
                 if self.inLeague { self.model?.leagueRoomCreated() }
                 self.listen()
+                self.removeOldLobby(previous)
             }
+        }
+    }
+
+    /// A lobby this host left behind (the app was closed while it waited in another app) goes when they open a new one.
+    private func removeOldLobby(_ previous: String?) {
+        guard let old = previous, old != code, let database = db else { return }
+        let ref = database.reference(withPath: OnlineRoom.root + old)
+        let me = uid
+        Task { @MainActor in
+            guard let snapshot = try? await ref.child("meta").getData() else { return }
+            let n = AmuduCodec.node(snapshot.value)
+            if n.str("phase") == "lobby" && n.str("host") == me { ref.removeValue { _, _ in } }
         }
     }
 
@@ -525,7 +542,10 @@ private final class SharedFlag: @unchecked Sendable {
             }
         }, withCancel: { [weak self] error in
             MainActor.assumeIsolated {
-                guard let self, !self.closed else { return }
+                // A finished game's room is deleted once everyone has seen the scores; the listeners then lose their
+                // permission. That is the end of the game, not an error (the owner, 2026-12-23: "the host got an error
+                // and no game over").
+                guard let self, !self.closed, !self.gameOver() else { return }
                 self.fail(error, path)
             }
         })
@@ -1201,7 +1221,9 @@ private final class SharedFlag: @unchecked Sendable {
                 let first = self.huddleMeta.isEmpty
                 self.huddleMeta = n
                 if first && !n.isEmpty && self.uid != n.str("target") {
-                    self.watch("huddles/\(id)/suggestions") { [weak self] s in self?.huddleSuggestions = AmuduCodec.stringMap(s) }
+                    self.watch("huddles/\(id)/suggestions") { [weak self] s in
+                        self?.huddleSuggestions = AmuduCodec.stringMap(s).mapValues { Words.fromWire($0) }
+                    }
                     self.watch("huddles/\(id)/votes") { [weak self] s in self?.huddleVotes = AmuduCodec.stringMap(s) }
                 }
             }
@@ -1215,12 +1237,16 @@ private final class SharedFlag: @unchecked Sendable {
         // optimistic snapshot is insufficient; wait for the completed publication.
         if authority && huddleMeta.isEmpty && publishedHuddle == e.huddleSerial && !creatingHuddle && now() >= nextHuddleAttempt {
             let leader = connectedHumanLeader(e, excluding: e.huddleTarget)
+            // Two minutes to choose (the owner, 2026-12-23). Until the room rules allow it, they refuse a vote longer
+            // than 30 s: then this one, and every later one in this app session, is 30 s, without an error on screen.
+            let seconds = rulesCapHuddle ? min(e.config.huddleSeconds, AmuduCodec.RULES_HUDDLE_SECONDS) : e.config.huddleSeconds
             creatingHuddle = true
             var value: Node = [:]
             value["target"] = e.huddleTarget
             value["leader"] = leader ?? uid
-            value["deadline"] = now() + Kotlin.toLong(e.config.huddleSeconds * 1000)
+            value["deadline"] = now() + Kotlin.toLong(seconds * 1000)
             value["botOnly"] = leader == nil
+            value["seconds"] = seconds
             r.child("huddles/\(id)/meta").setValue(value) { [weak self] error, _ in
                 MainActor.assumeIsolated {
                     guard let self else { return }
@@ -1228,13 +1254,18 @@ private final class SharedFlag: @unchecked Sendable {
                     self.nextHuddleAttempt = self.now() + 1000
                     if let error {
                         self.huddleMeta = [:]
-                        self.fail(error)
+                        if seconds > AmuduCodec.RULES_HUDDLE_SECONDS && !self.rulesCapHuddle {
+                            self.rulesCapHuddle = true
+                            self.nextHuddleAttempt = 0
+                        } else {
+                            self.fail(error)
+                        }
                     }
                 }
             }
         }
         if authority && !huddleResult.isEmpty && (huddleMeta.str("leader") != uid || huddleCommitted) {
-            _ = e.applyHuddle(huddleResult.str("name"))
+            _ = e.applyHuddle(Words.fromWire(huddleResult.str("name")))
             return
         }
         if authority && !huddleMeta.isEmpty && !replacingLeader {
@@ -1278,18 +1309,16 @@ private final class SharedFlag: @unchecked Sendable {
         }
         let eligible = members.keys.filter { $0 != target && e.actor($0)?.active == true }
         let deadline = huddleMeta.num("deadline")
-        let early = Double(now()) >= deadline - e.config.huddleSeconds * 1000 + 2000 && eligible.allSatisfy { huddleVotes[$0] != nil }
+        // The vote's own length ("seconds"; older hosts wrote none and used the game's setting).
+        let voteSeconds = huddleMeta.num("seconds", e.config.huddleSeconds)
+        let early = Double(now()) >= deadline - voteSeconds * 1000 + 2000 && eligible.allSatisfy { huddleVotes[$0] != nil }
         if Double(now()) >= deadline || early {
             let fallback = Words.fallback(e.huddleSerial, hebrew: identity.hebrew, used: Words.assigned(e.actors), female: female)
-            let humans = members.filter { e.actor($0.key)?.active == true && !node($0.value).flag("bot") }.map { $0.key }
             let eligibleProposals = huddleSuggestions.filter { $0.key.hasPrefix("word_") || (e.actor($0.key)?.active == true && $0.key != target) }
             let eligibleVotes = huddleVotes.filter { e.actor($0.key)?.active == true && $0.key != target }
-            // Kotlin `human?.takeIf{it != target}?.let{eligibleVotes[it]}?.takeIf{it in eligibleProposals}`.
-            var priority: String?
-            if humans.count == 1, humans[0] != target, let choice = eligibleVotes[humans[0]], eligibleProposals[choice] != nil {
-                priority = choice
-            }
-            let winner = priority ?? AmuduEngine.rankedWinner(keys: Array(eligibleProposals.keys), votes: Array(eligibleVotes.values))
+            // The children decide; the house players' votes only break a tie (Android OnlineRoom, 2026-12-23).
+            let humans = Set(members.filter { !node($0.value).flag("bot") }.map { $0.key })
+            let winner = AmuduEngine.huddleWinner(proposals: Set(eligibleProposals.keys), votes: eligibleVotes, humans: humans)
             huddleWriting = true
             let name = winner.flatMap { huddleSuggestions[$0] } ?? fallback
             writeHuddleResult(r, id, name: name, winner: winner ?? "fallback")
@@ -1297,7 +1326,8 @@ private final class SharedFlag: @unchecked Sendable {
     }
 
     private func writeHuddleResult(_ r: DatabaseReference, _ id: String, name: String, winner: String) {
-        let value: [String: Any] = ["name": name, "winner": winner, "at": ServerValue.timestamp()]
+        // An apostrophe travels as U+01C0 (Words.toWire): the room rules accept only letters.
+        let value: [String: Any] = ["name": Words.toWire(name), "winner": winner, "at": ServerValue.timestamp()]
         r.child("huddles/\(id)/result").setValue(value) { [weak self] error, _ in
             MainActor.assumeIsolated {
                 guard let self else { return }
@@ -1327,15 +1357,16 @@ private final class SharedFlag: @unchecked Sendable {
     func propose(_ text: String) {
         if world?.actor(uid)?.active != true || Kotlin.isBlank(huddleId) || !Words.validSuggestion(text) || huddleMeta.str("target") == uid { return }
         guard let r = room else { return }
-        let word = Words.nfkcTrim(text)
+        let word = Words.tidy(text)
         if huddleSuggestions.values.contains(where: { Words.normalize($0) == Words.normalize(word) }) { return }
         if let w = world, Words.taken(word, Words.assigned(w.actors)) { return }
         let h = huddleId
         let key = "word_" + Words.proposalKey(word)
         let me = uid
+        let wire = Words.toWire(word)
         r.child("huddles/\(h)/suggestions/\(key)").runTransactionBlock({ d in
             if let current = d.value, !(current is NSNull) { return TransactionResult.abort() }
-            d.value = word
+            d.value = wire
             return TransactionResult.success(withValue: d)
         }, andCompletionBlock: { [weak self] error, committed, _ in
             MainActor.assumeIsolated {
@@ -1400,13 +1431,18 @@ private final class SharedFlag: @unchecked Sendable {
         }
         active = false
         pending.removeAll()
+        // The host may be sending the code on WhatsApp: the waiting lobby stays (the owner, 2026-12-23).
+        if disconnectDelete && room != nil && !closed { keepRoomOnDisconnect() }
     }
 
     func foreground() {
         if closed { return }
         active = true
         setPaused(false)
-        if room != nil && !uid.isEmpty { registerPresence() }
+        if room != nil && !uid.isEmpty {
+            registerPresence()
+            maintainCleanup()
+        }
     }
 
     /// Android `close(leave = true)`: leaving a lobby removes this player (the host's lobby removes the room); leaving
@@ -1437,9 +1473,7 @@ private final class SharedFlag: @unchecked Sendable {
         pump?.invalidate()
         pump = nil
         openTimeout?.cancel()
-        stopCommands()
-        for (ref, handle) in listeners { ref.removeObserver(withHandle: handle) }
-        listeners.removeAll()
+        detach()
         view?.sendCommand = nil
         view?.remoteUpdate = nil
     }
@@ -1468,33 +1502,48 @@ private final class SharedFlag: @unchecked Sendable {
         guard !closed, !deleting, let r = room, !members.isEmpty else { return }
         let humans = members.filter { !node($0.value).flag("bot") }
         let alone = !humans.contains { $0.key != uid && node($0.value).flag("connected") }
-        if alone && meta.str("phase") == "lobby" && !disconnectDelete {
+        // A lobby with only its host in it goes away if the app is closed, but not while the host is in another app:
+        // they may be sending the code on WhatsApp (the owner, 2026-12-23: the room closed and nobody could join).
+        let deleteOnDisconnect = alone && meta.str("phase") == "lobby" && active
+        if deleteOnDisconnect && !disconnectDelete {
             disconnectDelete = true
             r.onDisconnectRemoveValue { [weak self] error, _ in
                 MainActor.assumeIsolated {
                     if error != nil { self?.disconnectDelete = false }
                 }
             }
-        } else if (!alone || meta.str("phase") != "lobby") && disconnectDelete {
-            disconnectDelete = false
-            // Cancelling a parent disconnect operation also cancels its child registrations.
-            let me = uid
-            r.cancelDisconnectOperations { [weak self] error, _ in
-                MainActor.assumeIsolated {
-                    guard let self, error == nil, !self.closed else { return }
-                    r.child("members/\(me)/connected").onDisconnectSetValue(false)
-                }
-            }
+        } else if !deleteOnDisconnect && disconnectDelete {
+            keepRoomOnDisconnect()
         }
         if meta.str("phase") == "finished" && humans.allSatisfy({ !node($0.value).flag("connected") || node($0.value).flag("resultsSeen") }) {
             cleanupIfUnused()
         }
     }
 
+    private func keepRoomOnDisconnect() {
+        guard let r = room else { return }
+        disconnectDelete = false
+        // Cancelling a parent disconnect operation also cancels its child registrations.
+        let me = uid
+        r.cancelDisconnectOperations { [weak self] error, _ in
+            MainActor.assumeIsolated {
+                guard let self, error == nil, !self.closed else { return }
+                r.child("members/\(me)/connected").onDisconnectSetValue(false)
+            }
+        }
+    }
+
     private func cleanupIfUnused() {
         guard let r = room else { return }
+        if cleaning { return }
+        cleaning = true
         Task { @MainActor [weak self] in
-            guard let snapshot = try? await r.child("members").getData(), let self else { return }
+            let snapshot = try? await r.child("members").getData()
+            guard let self else { return }
+            guard let snapshot else {
+                self.cleaning = false
+                return
+            }
             self.removeIfUnused(r, self.node(snapshot.value))
         }
     }
@@ -1503,18 +1552,41 @@ private final class SharedFlag: @unchecked Sendable {
     private func removeIfUnused(_ r: DatabaseReference, _ current: Node) {
         let humans = current.values.map { node($0) }.filter { !$0.flag("bot") }
         let finished = meta.str("phase") == "finished"
-        if humans.contains(where: { $0.flag("connected") && (!finished || !$0.flag("resultsSeen")) }) { return }
+        if humans.contains(where: { $0.flag("connected") && (!finished || !$0.flag("resultsSeen")) }) {
+            cleaning = false
+            return
+        }
+        // This phone stops listening first, so deleting the room cannot show it an error.
+        deleting = true
+        if closed || finished { detach() }
         let roomCode = code
         r.removeValue { [weak self] error, _ in
             MainActor.assumeIsolated {
-                if error == nil { self?.model?.forgetRoom(roomCode) }
+                guard let self else { return }
+                if error == nil {
+                    self.model?.forgetRoom(roomCode)
+                } else {
+                    self.deleting = false
+                    self.cleaning = false
+                }
             }
         }
     }
 
+    /// The scores are on screen or due: nothing the room does from now on is worth an error message.
+    private func gameOver() -> Bool {
+        return seenResult || world?.result != nil || meta.str("phase") == "finished"
+    }
+
+    private func detach() {
+        for (ref, handle) in listeners { ref.removeObserver(withHandle: handle) }
+        listeners.removeAll()
+        stopCommands()
+    }
+
     private func fail(_ error: Error, _ operation: String = "connection") {
         LagDiagnostics.error(operation)
-        if !closed { status(OnlineErrors.message(error)) }
+        if !closed && !(gameOver() && operation != "nickname") { status(OnlineErrors.message(error)) }
         let tag = "SpudOnline"
         NSLog("%@ %@: %@", tag, operation, String(describing: type(of: error)))
     }

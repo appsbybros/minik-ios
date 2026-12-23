@@ -99,6 +99,14 @@ enum CinemaFilms {
 
     /// The languages a film is told in: the two the app teaches. Every text of a film has both.
     static let contentLanguages = ["he", "en"]
+    /// Android `REQUIRED_LANGUAGES`: the languages a film must have to be shown in this app. Minik Plus English
+    /// bundles no Hebrew (its films lose their Hebrew texts when it is built, Scripts/english_only_bundle.py; the
+    /// owner, 2026-12-23).
+    #if MINIK_PLUS_ENGLISH
+    static let requiredLanguages = ["en"]
+    #else
+    static let requiredLanguages = contentLanguages
+    #endif
 
     static let minPictures = 3
     static let maxPictures = 5
@@ -241,7 +249,7 @@ enum CinemaFilms {
             out.append("id \"\(film.id)\": use lowercase letters, digits and _")
         }
         func texts(_ t: CinemaTexts, _ what: String) {
-            let missing = contentLanguages.filter { !t.has($0) }
+            let missing = requiredLanguages.filter { !t.has($0) }
             if !missing.isEmpty { out.append("\(what): missing \(missing.joined(separator: ", "))") }
         }
         texts(film.name, "name")

@@ -76,6 +76,8 @@ final class AmuduEngine {
     private var bandLeftAt = -1.0
     /// Extra name-call catch reach, in court units, added to every ball's own reach (owner, 2026-12-18).
     static let CALL_CATCH_EXTRA = 0.12
+    /// How early an automatic catch starts before the ball comes into reach, in seconds; the try lasts half a second.
+    static let AUTO_CATCH_LEAD = 0.10
 
     /// How far from the called player a name-call ball can be caught: the ball's reach, plus a little (owner,
     /// 2026-12-18: a ball landing right beside the player was a miss). Running humans reach a bit less far.
@@ -162,6 +164,12 @@ final class AmuduEngine {
         infoUntil = time + seconds
     }
 
+    /// Android 0.37 `pickedUp`: the ball is in hand, so "pick it up" is done (it stayed on screen up to 3 s, over the
+    /// throw; Android's Pixel 6, 2026-12-23). A lesson ("Next time, ...") stays to be read.
+    private func pickedUp() {
+        if infoCode == "pickup" || infoCode == "air_hit" { infoUntil = time }
+    }
+
     func ballWithinReach(_ uid: String) -> Bool {
         guard let a = actor(uid) else { return false }
         if !a.active || ball.holder != nil || time < a.duckUntil { return false }
@@ -175,6 +183,12 @@ final class AmuduEngine {
     }
 
     func isFrozen() -> Bool { return frozen || phase == .aim }
+
+    /// Whether this player may run right now (the joystick moves the camera instead when not).
+    func canMove(_ uid: String) -> Bool {
+        guard let a = actor(uid) else { return false }
+        return canRun(a)
+    }
 
     func canAim(_ uid: String) -> Bool {
         return actor(uid)?.active == true && uid == thrower && ball.holder == uid && (phase == .shout || phase == .aim)
@@ -248,6 +262,8 @@ final class AmuduEngine {
         switch cmd {
         case .move(let v):
             if !v.finite() { return false }
+            // An automatic catch is not undone by a thumb still on the joystick (autoCatch); a tapped one is, by running.
+            if a.member.autoCatch && phase == .air && uid == called && attemptFlight == ball.flightId && time < a.catchUntil { return false }
             if !a.member.bot && v.length() > 0.08 {
                 a.catchUntil = 0.0
                 a.catchRecoveryUntil = 0.0
@@ -299,6 +315,7 @@ final class AmuduEngine {
                 pickupAnchor = a.position
                 transition(.shout)
                 a.nextThink = time + 0.7
+                pickedUp()
                 emit("pickup", uid)
                 return true
             }
@@ -696,6 +713,7 @@ final class AmuduEngine {
         }
         for (i, a) in actors.enumerated() { movementStart[i] = a.position }
         moveActors(dt)
+        autoCatch()
         if movingPhase() { separateActors() }
         walkPoses(dt)
         if freeCatchReturn() && time >= (recallAt > 0 ? recallAt : phaseAt + config.resolveSeconds) {
@@ -761,11 +779,44 @@ final class AmuduEngine {
                 a.move = V.zero
                 a.actuallyMoving = false
             }
+            Sprint.update(a, time)
             if a.move.length() > 0.01 {
                 let factor = a.member.bot ? AmuduCharacters.get(a.member.character).qualities.runFactor : 1.0
-                moveActor(a, a.move * (config.moveSpeed * config.scene.run * factor * dt), contact: true)
+                moveActor(a, a.move * (config.moveSpeed * config.scene.run * factor * a.pace * dt), contact: true)
             }
         }
+    }
+
+    /// The ball thrown up at a name call is caught without a tap for a person who chose so on their device
+    /// (Member.autoCatch, the owner, 2026-12-23): just before it comes into their hands, when they stand within its reach.
+    /// One try per flight, decided like a tap that stood still (CatchPhysics). House players catch as before, and a ball
+    /// thrown at a player still needs a tap.
+    private func autoCatch() {
+        if practice != nil || phase != .air || ball.holder != nil || ball.burst || ball.vz >= 0 { return }
+        guard let a = actor(called) else { return }
+        if !a.member.autoCatch || a.member.bot || !a.active || time < a.catchUntil || time < a.duckUntil || attemptFlight == ball.flightId {
+            return
+        }
+        let top = a.jumpHeight + 2.0
+        if ball.height < a.jumpHeight + 1.05 { return }
+        let ahead = max((ball.height - top) / -ball.vz, 0.0)
+        if ahead > AmuduEngine.AUTO_CATCH_LEAD { return }
+        let spot = ball.position + ball.velocity * ahead
+        if (spot - a.position).length() >= (config.ball.catchRadius + AmuduEngine.CALL_CATCH_EXTRA) * 0.95 { return }
+        a.move = V.zero
+        a.actuallyMoving = false
+        Sprint.reset(a)
+        a.facing = (ball.position - a.position).unit()
+        a.catchProbability = CatchPhysics.probability(a, ball, actor(thrower))
+        a.catchReadyAt = time
+        a.catchReach = 1.0
+        attemptFlight = ball.flightId
+        attemptAt = time
+        a.catchHeight = 1.3
+        a.catchRoll = random.nextDouble()
+        a.catchUntil = time + CatchPhysics.window(a, config)
+        a.catchRecoveryUntil = time
+        emit("catch_attempt", a.member.id)
     }
 
     private func separateActors() {
@@ -803,7 +854,7 @@ final class AmuduEngine {
             a.actuallyMoving = a.move.length() > 0.01 && forward > dt * (a.actuallyMoving ? 0.01 : 0.025)
             if a.actuallyMoving {
                 let factor = a.member.bot ? AmuduCharacters.get(a.member.character).qualities.runFactor : 1.0
-                let speed = config.moveSpeed * config.scene.run * factor
+                let speed = config.moveSpeed * config.scene.run * factor * a.pace
                 a.gait += min(forward, speed * dt) / speed * 9
                 a.facing = direction
             } else if ball.holder != a.member.id && (ball.position - a.position).length() > 0.05 {
@@ -845,6 +896,7 @@ final class AmuduEngine {
                     target.actuallyMoving = false
                     transition(.shout)
                     target.nextThink = time + 0.7
+                    pickedUp()
                     emit("pickup", called)
                 } else {
                     emit("catch", called)
@@ -1049,7 +1101,7 @@ final class AmuduEngine {
     @discardableResult
     func propose(_ uid: String, _ text: String) -> Bool {
         if phase != .huddle || uid == huddleTarget || actor(uid)?.active != true || !Words.validSuggestion(text) { return false }
-        let word = Words.nfkcTrim(text)
+        let word = Words.tidy(text)
         if suggestions.values.contains(where: { Words.normalize($0) == Words.normalize(word) }) { return false }
         // A word someone in this match already has is not offered again (owner, 2026-12-18).
         if Words.taken(word, Words.assigned(actors)) { return false }
@@ -1083,6 +1135,30 @@ final class AmuduEngine {
         return best
     }
 
+    /// Android `Codec.huddleWinner`: the nickname vote's winner online. The children's votes decide, the house players'
+    /// votes only break a tie, then the key (before, with two children and one of them named, the other child's word
+    /// lost a 1-1-1 tie to a house player's word, whose key sorts first; the Pixels, 2026-12-23).
+    static func huddleWinner(proposals: Set<String>, votes: [String: String], humans: Set<String>) -> String? {
+        let counted = votes.filter { proposals.contains($0.value) }
+        var humanCounts: [String: Int] = [:]
+        var allCounts: [String: Int] = [:]
+        for (voter, key) in counted {
+            allCounts[key, default: 0] += 1
+            if humans.contains(voter) { humanCounts[key, default: 0] += 1 }
+        }
+        var best: String?
+        for key in proposals {
+            guard let current = best else {
+                best = key
+                continue
+            }
+            let h = (humanCounts[key] ?? 0, humanCounts[current] ?? 0)
+            let a = (allCounts[key] ?? 0, allCounts[current] ?? 0)
+            if h.0 > h.1 || (h.0 == h.1 && (a.0 > a.1 || (a.0 == a.1 && Kotlin.less(key, current)))) { best = key }
+        }
+        return best
+    }
+
     private func finishHuddleLocal() {
         if suggestions.isEmpty, let t = actor(huddleTarget) {
             suggestions["fallback"] = Words.fallback(huddleSerial, hebrew: t.member.hebrew, used: Words.assigned(actors),
@@ -1103,7 +1179,7 @@ final class AmuduEngine {
     func applyHuddle(_ winner: String) -> Bool {
         if phase != .huddle || !Words.validSuggestion(winner) { return false }
         guard let a = actor(huddleTarget) else { return false }
-        a.suffixes.append(Kotlin.trim(winner))
+        a.suffixes.append(Words.tidy(winner))
         statusSerial += 1
         emit("renamed", a.member.id, a.fullName())
         huddleTarget = ""

@@ -154,11 +154,20 @@ class Metadata(unittest.TestCase):
 
     def test_versions(self):
         versions = m.app_versions()
-        # Minik Plus and Minik Plus English: 1.8.0 (free week and buy wall); the other apps keep 1.7.9.
-        self.assertEqual(versions["MinikPlus"], "1.8.0")
-        self.assertEqual(versions["MinikPlusEnglish"], "1.8.0")
-        self.assertEqual(versions["MinikMathPlus"], "1.7.9")
-        self.assertEqual(versions["MinikAmudu"], "1.0")
+        # Each app's visible version is its Android app's versionName (the owner, 2026-12-23). Minik Maze's comes
+        # from its Godot game files (Maze/game/export_presets.cfg).
+        self.assertEqual(versions["MinikPlus"], "1.25.12")
+        self.assertEqual(versions["MinikPlusEnglish"], "1.25.12")
+        self.assertEqual(versions["MinikMathPlus"], "1.0.2")
+        self.assertEqual(versions["MinikMath"], "1.0.9")
+        self.assertEqual(versions["MinikPingPong"], "1.0.19")
+        self.assertEqual(versions["MinikRetroPingPong"], "10.0")
+        self.assertEqual(versions["MinikMultiPingPong"], "1.0.0")
+        self.assertEqual(versions["MinikAmudu"], "0.37")
+        self.assertEqual(versions["MinikSplash"], "0.2.0")
+        self.assertEqual(versions["MinikSquash"], "0.1.0")
+        self.assertEqual(versions["MinikBeachVolley"], "0.1.0")
+        self.assertEqual(versions["MinikTripleShot"], "1.0")
         self.assertRegex(versions["MinikMaze"], r"^\d+\.\d+(\.\d+)?$")
         project = ('settings:\n  base:\n    MINIK_MARKETING_VERSION: "2.0"\ntargetTemplates:\n  T:\n    settings:\n'
                    '      base:\n        MINIK_MARKETING_VERSION: "3.0"\ntargets:\n  A:\n    type: application\n'
@@ -386,7 +395,7 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(code, 0, text)
         self.assertEqual([call for call in connect.calls if call[0] != "GET"], [])
         self.assertIn("DRY RUN", text)
-        self.assertIn("would rename the editable version 1.0 to 1.8.0", text)
+        self.assertIn("would rename the editable version 1.0 to 1.25.12", text)
         self.assertIn("Nothing was submitted for review.", text)
 
     def test_unknown_app(self):
