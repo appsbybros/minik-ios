@@ -8,6 +8,9 @@ struct ParentAreaView: View {
     let languageLevelSettings: LanguageParentLevelSettings
     let mathLevelState: MathLevelState?
     @ObservedObject var learningReminderController: LearningReminderController
+    /// Minik Plus and Minik Plus English: the practice reminders' switch and time (the owner, 2026-12-23), in
+    /// place of the menu's weekly "Learning reminders" page. Nil in the other apps.
+    let practiceReminderController: PracticeReminderController?
     @ObservedObject var commerceController: MinikCommerceController
     @ObservedObject var publicLeaderboardController: PublicLeaderboardController
     let onSelectLanguage: (LanguageIdentifier) -> Void
@@ -44,6 +47,7 @@ struct ParentAreaView: View {
         languageLevelSettings: LanguageParentLevelSettings = .androidDefault,
         mathLevelState: MathLevelState?,
         learningReminderController: LearningReminderController,
+        practiceReminderController: PracticeReminderController? = nil,
         commerceController: MinikCommerceController,
         publicLeaderboardController: PublicLeaderboardController,
         encouragementRepository: EncouragementPreferenceRepository = EncouragementPreferenceRepository(),
@@ -63,6 +67,7 @@ struct ParentAreaView: View {
         self.languageLevelSettings = languageLevelSettings
         self.mathLevelState = mathLevelState
         self.learningReminderController = learningReminderController
+        self.practiceReminderController = practiceReminderController
         self.commerceController = commerceController
         self.publicLeaderboardController = publicLeaderboardController
         self.encouragementRepository = encouragementRepository
@@ -256,6 +261,13 @@ struct ParentAreaView: View {
 
             encouragementSwitch(metrics: metrics)
                 .padding(.top, metrics.fieldToSwitch)
+
+            // Android item_practice_reminders (1d6f312): "Practice reminders" under the switches, with the time
+            // while they are on (Minik Plus and Minik Plus English).
+            if let practiceReminderController {
+                PracticeRemindersEntry(controller: practiceReminderController, metrics: metrics)
+                    .padding(.top, metrics.fieldToSwitch)
+            }
 
             languageActionButtons(metrics: metrics)
                 .padding(.top, metrics.switchToButtons)
@@ -516,7 +528,8 @@ struct ParentAreaView: View {
     private func extraPagesMenuLink(metrics: LanguageParentDialogMetrics) -> some View {
         let interfaceLocale = interfaceLocaleController.selectedLocale
         return Menu {
-            ForEach(LanguageParentExtra.footerMenuPages) { extra in
+            // The practice reminders replace the iOS-only weekly "Learning reminders" page: one reminder setting, as on Android.
+            ForEach(LanguageParentExtra.footerMenuPages.filter { $0 != .reminders || practiceReminderController == nil }) { extra in
                 Button {
                     openExtra(extra)
                 } label: {

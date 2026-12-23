@@ -154,9 +154,10 @@ class Metadata(unittest.TestCase):
 
     def test_versions(self):
         versions = m.app_versions()
-        # Minik Plus and Minik Plus English: 1.8.0 (free week and buy wall); the other apps keep 1.7.9.
-        self.assertEqual(versions["MinikPlus"], "1.8.0")
-        self.assertEqual(versions["MinikPlusEnglish"], "1.8.0")
+        # Minik Plus and Minik Plus English: the Android versionName, 1.25.12 (the owner, 2026-12-23); the other
+        # apps keep 1.7.9.
+        self.assertEqual(versions["MinikPlus"], "1.25.12")
+        self.assertEqual(versions["MinikPlusEnglish"], "1.25.12")
         self.assertEqual(versions["MinikMathPlus"], "1.7.9")
         self.assertEqual(versions["MinikAmudu"], "1.0")
         self.assertRegex(versions["MinikMaze"], r"^\d+\.\d+(\.\d+)?$")

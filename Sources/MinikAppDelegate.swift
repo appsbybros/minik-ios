@@ -10,6 +10,10 @@ final class MinikAppDelegate: NSObject, UIApplicationDelegate {
         // Spoken words and game sounds are part of the lesson, so they play even
         // when the device is set to silent, as on Android, and mix with other audio.
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers])
+        // Minik Plus and Minik Plus English: a tapped practice reminder opens the home screen, the weekly progress
+        // message Learning Progress (the owner, 2026-12-23). Set here, before launching ends, so the tap that opens
+        // the app is not lost. The other apps keep no delegate, as before.
+        PracticeReminderNotificationDelegate.install(for: ProductConfiguration.configuration(for: .current))
         return true
     }
 

@@ -216,7 +216,8 @@ enum PlusFeature: String, CaseIterable, Hashable, Sendable {
     case flashCards
     /// SHOW_MIXED_PRACTICE: Mixed Practice left the menu too.
     case mixedPractice
-    /// PLAY_REMINDERS: "Minik misses you" every 3 days, asked for right after the free week starts.
+    /// PLAY_REMINDERS: the practice reminders (the owner, 2026-12-23; Android 1d6f312 keeps this flag for them), at most
+    /// one a day at the parent's time (Sources/PracticeReminders.swift). They replaced "Minik misses you" every 3 days.
     case playReminders
 
     /// The switches that are on in both Plus apps (Android's `plus` and `plus-english-only` columns, 1.25.0;

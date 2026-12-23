@@ -19,6 +19,9 @@ struct LanguageIntroView: View {
     let learnedLanguage: LanguageIdentifier
     let onSelectLearnedLanguage: ((LanguageIdentifier) -> Void)?
     let onLearningProgress: (() -> Void)?
+    /// The practice reminders' first prompt waits while a dialog of the intro (a child's name, the grown-up check)
+    /// covers it (Android IntroScreen.homeScreenShowing: no dialog open).
+    let onCoverChanged: ((Bool) -> Void)?
     @Environment(\.interfaceLocaleID) private var interfaceLocaleID
     // Android's sp text follows the font-size setting; this follows Dynamic Type.
     @ScaledMetric(relativeTo: .title2) private var textPercent: CGFloat = 100
@@ -37,7 +40,8 @@ struct LanguageIntroView: View {
         onParentArea: @escaping () -> Void,
         learnedLanguage: LanguageIdentifier = .hebrew,
         onSelectLearnedLanguage: ((LanguageIdentifier) -> Void)? = nil,
-        onLearningProgress: (() -> Void)? = nil
+        onLearningProgress: (() -> Void)? = nil,
+        onCoverChanged: ((Bool) -> Void)? = nil
     ) {
         self.rewards = rewards
         self.variant = variant
@@ -49,6 +53,7 @@ struct LanguageIntroView: View {
         self.learnedLanguage = learnedLanguage
         self.onSelectLearnedLanguage = onSelectLearnedLanguage
         self.onLearningProgress = onLearningProgress
+        self.onCoverChanged = onCoverChanged
     }
 
     var body: some View {
@@ -82,6 +87,9 @@ struct LanguageIntroView: View {
                     }
                 }
             )
+        }
+        .onChange(of: childDialog != nil || removeAdsGateIsPresented, initial: true) { _, covered in
+            onCoverChanged?(covered)
         }
     }
 
