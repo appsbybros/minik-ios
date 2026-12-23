@@ -1135,6 +1135,30 @@ final class AmuduEngine {
         return best
     }
 
+    /// Android `Codec.huddleWinner`: the nickname vote's winner online. The children's votes decide, the house players'
+    /// votes only break a tie, then the key (before, with two children and one of them named, the other child's word
+    /// lost a 1-1-1 tie to a house player's word, whose key sorts first; the Pixels, 2026-12-23).
+    static func huddleWinner(proposals: Set<String>, votes: [String: String], humans: Set<String>) -> String? {
+        let counted = votes.filter { proposals.contains($0.value) }
+        var humanCounts: [String: Int] = [:]
+        var allCounts: [String: Int] = [:]
+        for (voter, key) in counted {
+            allCounts[key, default: 0] += 1
+            if humans.contains(voter) { humanCounts[key, default: 0] += 1 }
+        }
+        var best: String?
+        for key in proposals {
+            guard let current = best else {
+                best = key
+                continue
+            }
+            let h = (humanCounts[key] ?? 0, humanCounts[current] ?? 0)
+            let a = (allCounts[key] ?? 0, allCounts[current] ?? 0)
+            if h.0 > h.1 || (h.0 == h.1 && (a.0 > a.1 || (a.0 == a.1 && Kotlin.less(key, current)))) { best = key }
+        }
+        return best
+    }
+
     private func finishHuddleLocal() {
         if suggestions.isEmpty, let t = actor(huddleTarget) {
             suggestions["fallback"] = Words.fallback(huddleSerial, hebrew: t.member.hebrew, used: Words.assigned(actors),

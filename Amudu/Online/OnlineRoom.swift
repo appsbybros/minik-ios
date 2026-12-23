@@ -1314,15 +1314,11 @@ private final class SharedFlag: @unchecked Sendable {
         let early = Double(now()) >= deadline - voteSeconds * 1000 + 2000 && eligible.allSatisfy { huddleVotes[$0] != nil }
         if Double(now()) >= deadline || early {
             let fallback = Words.fallback(e.huddleSerial, hebrew: identity.hebrew, used: Words.assigned(e.actors), female: female)
-            let humans = members.filter { e.actor($0.key)?.active == true && !node($0.value).flag("bot") }.map { $0.key }
             let eligibleProposals = huddleSuggestions.filter { $0.key.hasPrefix("word_") || (e.actor($0.key)?.active == true && $0.key != target) }
             let eligibleVotes = huddleVotes.filter { e.actor($0.key)?.active == true && $0.key != target }
-            // Kotlin `human?.takeIf{it != target}?.let{eligibleVotes[it]}?.takeIf{it in eligibleProposals}`.
-            var priority: String?
-            if humans.count == 1, humans[0] != target, let choice = eligibleVotes[humans[0]], eligibleProposals[choice] != nil {
-                priority = choice
-            }
-            let winner = priority ?? AmuduEngine.rankedWinner(keys: Array(eligibleProposals.keys), votes: Array(eligibleVotes.values))
+            // The children decide; the house players' votes only break a tie (Android OnlineRoom, 2026-12-23).
+            let humans = Set(members.filter { !node($0.value).flag("bot") }.map { $0.key })
+            let winner = AmuduEngine.huddleWinner(proposals: Set(eligibleProposals.keys), votes: eligibleVotes, humans: humans)
             huddleWriting = true
             let name = winner.flatMap { huddleSuggestions[$0] } ?? fallback
             writeHuddleResult(r, id, name: name, winner: winner ?? "fallback")

@@ -140,6 +140,20 @@ final class OwnerDec23Tests: XCTestCase {
         XCTAssertFalse(manual.contains { $0.kind == "catch_attempt" && $0.actor == "me" }, "without the choice nothing is caught for you")
     }
 
+    func testAChildsNicknameIsNotOutvotedByHousePlayers() {
+        // Two children (one is being named) and two house players who each vote for their own word: the child's word wins.
+        XCTAssertEqual("word_abc", AmuduEngine.huddleWinner(proposals: ["house0", "house1", "word_abc"],
+                                                            votes: ["guest": "word_abc", "house0": "house0", "house1": "house1"], humans: ["host", "guest"]))
+        // Two children disagree: the house players' votes break the tie.
+        XCTAssertEqual("word_b", AmuduEngine.huddleWinner(proposals: ["word_a", "word_b", "house0"],
+                                                          votes: ["c1": "word_a", "c2": "word_b", "house0": "word_b"], humans: ["c1", "c2"]))
+        // Only house players voted: the most votes, then the key.
+        XCTAssertEqual("house1", AmuduEngine.huddleWinner(proposals: ["house0", "house1"], votes: ["house0": "house1", "house1": "house1"], humans: ["host"]))
+        // A vote for a word that is no longer eligible counts for nothing.
+        XCTAssertEqual("house0", AmuduEngine.huddleWinner(proposals: ["house0"], votes: ["guest": "word_gone"], humans: ["guest"]))
+        XCTAssertEqual("a", AmuduEngine.huddleWinner(proposals: ["b", "a"], votes: [:], humans: []))
+    }
+
     func testThePickUpNoteEndsWhenTheBallIsPickedUp() throws {
         for (code, stays) in [("pickup", false), ("air_hit", false), ("pickup_far", true)] {
             let e = try AmuduEngine(members: [Member("a", "minik", "A"), Member("b", "mia", "B")], config: GameConfig(participants: 2), seed: 17)
