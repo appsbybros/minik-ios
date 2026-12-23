@@ -109,11 +109,25 @@ final class GameOverBoardTests: XCTestCase {
             let p = GameOverBoard.layout(440, 956, 1, rtl: false, title: "Game over!", winners: "Winner: You", players(n), topLimit: 62, measure)
             XCTAssertGreaterThanOrEqual(p.box.top, 70 - 0.5, "\(n) players")
         }
-        // Ten players with long nicknames in landscape need the whole height: the box then covers the bar, still on screen.
+        // Ten players with long nicknames on the iPhone SE in landscape need the whole height (under the bar the figures
+        // would shrink by more than 15%): the box then covers the bar, still on screen.
         let words = "Funny Banana Sleepy Rocket Pickle Sneaky Noodle".split(separator: " ").map(String.init)
         let long = players(10, name: { i in words.prefix(1 + i % 7).joined(separator: " ") })
         let c = GameOverBoard.layout(sc.w, sc.h, sc.s, rtl: false, title: "Game over!", winners: "Winner: You", long, topLimit: 53, measure)
         check(sc, c, "long nicknames on the iPhone SE in landscape")
+    }
+
+    func testABoxALittleTooTallStandsUnderTheBarWithSmallerFigures() {
+        // An iPhone in landscape (956 x 419 pt above the home indicator) with ten long nicknames: at full figure size the
+        // box was 2 pt too tall for the space under the bar, so it covered the bar, whose ends showed beside it (2026-12-24).
+        let words = "Funny Banana Sleepy Rocket Pickle Sneaky Noodle".split(separator: " ").map(String.init)
+        let long = players(10, name: { i in words.prefix(1 + i % 7).joined(separator: " ") })
+        let b = GameOverBoard.layout(956, 419, 1, rtl: false, title: "Game over!", winners: "Winners: You, Gaya", long, topLimit: 53, measure)
+        XCTAssertGreaterThanOrEqual(b.box.top, 53 + 8 - 0.5, "under the bar")
+        check(Screen(name: "iPhone landscape", w: 956, h: 419, s: 1), b, "long nicknames on an iPhone in landscape")
+        // The figures only a little smaller than with room to spare.
+        let roomy = GameOverBoard.layout(956, 600, 1, rtl: false, title: "Game over!", winners: "Winners: You, Gaya", long, topLimit: 53, measure)
+        XCTAssertGreaterThanOrEqual(b.cells[0].figure.height, roomy.cells[0].figure.height * 0.85 - 0.5, "figures")
     }
 
     func testEachRowIsOnlyAsTallAsItsOwnNames() {

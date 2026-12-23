@@ -132,9 +132,10 @@ enum GameOverBoard {
                 ?? plans.min(by: { $0.total < $1.total })!
         }
         let belowBar = max(12 * dp, topLimit + 8 * dp), bottomEdge = h - 12 * dp
-        let under = choose(bottomEdge - belowBar)
-        let fitsUnder = under.total <= bottomEdge - belowBar && under.full
-        let best = fitsUnder ? under : choose(h - 24 * dp)
+        let under = choose(bottomEdge - belowBar), whole = choose(h - 24 * dp)
+        // Under the bar also with figures a little smaller (at least 85%): over the bar, its ends showed beside the box.
+        let fitsUnder = under.total <= bottomEdge - belowBar && (under.full || under.fh >= whole.fh * 0.85)
+        let best = fitsUnder ? under : whole
         let boxH = best.total
         let left = (w - boxW) / 2
         let low = fitsUnder ? belowBar : 12 * dp
