@@ -2075,9 +2075,11 @@ extension AppModel {
             e.readyHold = false
             e.finish()
         }
-        // Spud 0.38 (Android GameOverDeviceTest): everyone in the box with their score. SPUD with 6, two players out
-        // with all four letters; nicknames with 10, numbers up to 7 and the nicknames that come with them.
-        case "game.over.letters": qaMatch { e, _ in
+        // Spud 0.38 (Android GameOverDeviceTest): everyone in the box with their score, held until the picture. SPUD
+        // with 6, two players out with all four letters; nicknames with 10, numbers up to 7 and the nicknames that
+        // come with them. "game.scores.ten" is the same match without the hold: its scores page (@10 or later).
+        case "game.over.letters": qaMatch { e, view in
+            view.qaHoldGameOver = true
             let letters = [1, 0, 2, 4, 3, 4]
             for (i, a) in e.actors.enumerated() where i < letters.count {
                 a.penalties = letters[i]
@@ -2086,7 +2088,8 @@ extension AppModel {
             e.readyHold = false
             e.finish()
         }
-        case "game.over.ten": qaMatch(rules: .nicknames, players: 10) { [weak self] e, _ in
+        case "game.over.ten", "game.scores.ten": qaMatch(rules: .nicknames, players: 10) { [weak self] e, view in
+            view.qaHoldGameOver = scene == "game.over.ten"
             let penalties = [0, 3, 7, 1, 0, 2, 5, 1, 4, 2]
             let words = (self?.hebrew ?? false) ? ["המצחיק", "בננה", "ישנוני", "טיל", "חמוץ", "ערמומי", "אטריה"]
                 : ["Funny", "Banana", "Sleepy", "Rocket", "Pickle", "Sneaky", "Noodle"]

@@ -196,6 +196,9 @@ final class ArenaView: UIView {
     /// QA screenshots only (the "game.bubble" scene): a phrase's bubble stays until the picture is taken, which is
     /// later than `BUBBLE_MS` after the phrase.
     var qaHoldBubbles = false
+    /// QA screenshots only (the "game.over.letters" and "game.over.ten" scenes): "Game over!" stays until the picture
+    /// is taken (the run check's waits vary by more than its 4 s).
+    var qaHoldGameOver = false
     private var gameOverAt: Int64 = 0
 
     private struct Tag {
@@ -374,7 +377,7 @@ final class ArenaView: UIView {
         // "Game over!" on the field first, then the scores (the owner, 2026-12-23). A challenge goes straight to its result.
         if let r = engine.result {
             if gameOverAt == 0 { gameOverAt = now }
-            if !shownResult && (engine.practice != nil || now - gameOverAt >= ArenaView.GAME_OVER_MS) {
+            if !shownResult && !qaHoldGameOver && (engine.practice != nil || now - gameOverAt >= ArenaView.GAME_OVER_MS) {
                 shownResult = true
                 onResult?(r)
             }
