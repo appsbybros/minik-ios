@@ -1297,7 +1297,9 @@ final class ArenaView: UIView {
             // Bug report 2026-11-22 (5.4): the same 14-point, reading-edge text as the status above it; in landscape the
             // box is as tall as its text and ends above the view button.
             let showResult = engine.time < engine.infoUntil && !resultAbove
-            let outText = showResult ? feedbackText() : (rules == .spud ? RuleText["spudOut"] : RuleText["askReturn"])
+            // Android 0.37: an empty feedback text (a pick-up note that ended) falls back to the panel's own label.
+            let shownFeedback = showResult ? feedbackText() : ""
+            let outText = shownFeedback.isEmpty ? (rules == .spud ? RuleText["spudOut"] : RuleText["askReturn"]) : shownFeedback
             let outHeight = wide ? max(44, paragraphHeight(outText, sideWidth - 12, 14) + 14) : 0
             let box = wide ? CGRect(x: 12, y: height - 66 - outHeight, width: sideWidth - 12, height: outHeight)
                 : CGRect(x: 12, y: height * 0.855, width: width - 24, height: height - 50 - height * 0.855)
@@ -1313,7 +1315,7 @@ final class ArenaView: UIView {
                 label = RuleText["askReturn"]
             }
             panel(ctx, box, canRequest ? 0xffe91e63 : 0xff173047)
-            paragraph(showResult ? feedbackText() : label, box, 14, center: false)
+            paragraph(shownFeedback.isEmpty ? label : shownFeedback, box, 14, center: false)
             returnRect = canRequest ? box : .zero
         }
         // Bug report 2026-11-22 (3.3): 8 points under the bottom buttons in portrait (3 before).
@@ -1480,7 +1482,9 @@ final class ArenaView: UIView {
                 label = RuleText["askReturn"]
             }
             panel(ctx, box, canRequest ? 0xffe91e63 : 0xff173047)
-            paragraph(engine.time < engine.infoUntil && !resultAbove ? feedbackText() : label, box, 15)
+            // An empty feedback text (a pick-up note that ended) falls back to the panel's own label.
+            let shownFeedback = engine.time < engine.infoUntil && !resultAbove ? feedbackText() : ""
+            paragraph(shownFeedback.isEmpty ? label : shownFeedback, box, 15)
             hud(box)
             returnRect = canRequest ? box : .zero
         }
@@ -2225,6 +2229,11 @@ final class ArenaView: UIView {
         }
     }
 
+    /// Android 0.37 `waiting`: "X needs to pick up the ball" only while the ball still waits on the ground.
+    private func waiting(_ text: String) -> String {
+        return engine.phase == .retrieve ? text : ""
+    }
+
     /// Android `feedbackText()`: names the actor ("You" only for the local player, nicknames as they are now).
     func feedbackText() -> String {
         let actor = engine.actor(engine.infoActor)
@@ -2244,16 +2253,16 @@ final class ArenaView: UIView {
                 : tr("The ball hit \(name). One penalty.", "הכדור פגע ב\(name). נקודת חובה אחת.")
         // Who must pick the ball up, not whether it touched them (owner, 2026-12-18).
         case "air_hit", "pickup":
-            return you ? pickupPrompt() : tr("\(name) needs to pick up the ball.", "על \(name) לאסוף את הכדור.")
+            return you ? pickupPrompt() : waiting(tr("\(name) needs to pick up the ball.", "על \(name) לאסוף את הכדור."))
         case "pickup_early", "pickup_late":
             return you ? tr("Next time, tap just before the ball reaches you.", "בפעם הבאה לחצו רגע לפני שהכדור מגיע אליכם.")
-                : tr("\(name) needs to pick up the ball.", "על \(name) לאסוף את הכדור.")
+                : waiting(tr("\(name) needs to pick up the ball.", "על \(name) לאסוף את הכדור."))
         case "pickup_far":
             return you ? tr("Next time, stand inside the landing ring.", "בפעם הבאה עמדו בתוך טבעת הנחיתה.")
-                : tr("\(name) needs to pick up the ball.", "על \(name) לאסוף את הכדור.")
+                : waiting(tr("\(name) needs to pick up the ball.", "על \(name) לאסוף את הכדור."))
         case "pickup_slipped":
             return you ? tr("Standing still and facing the ball makes catching easier.", "קל יותר לתפוס כשעומדים במקום ומסתכלים אל הכדור.")
-                : tr("\(name) needs to pick up the ball.", "על \(name) לאסוף את הכדור.")
+                : waiting(tr("\(name) needs to pick up the ball.", "על \(name) לאסוף את הכדור."))
         case "miss":
             return you ? tr("Your throw missed. One penalty.", "הזריקה שלכם החטיאה. נקודת חובה אחת.")
                 : tr("\(name) missed. One penalty.", "הזריקה של \(name) החטיאה. נקודת חובה אחת.")

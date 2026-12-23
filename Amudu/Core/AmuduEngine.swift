@@ -164,6 +164,12 @@ final class AmuduEngine {
         infoUntil = time + seconds
     }
 
+    /// Android 0.37 `pickedUp`: the ball is in hand, so "pick it up" is done (it stayed on screen up to 3 s, over the
+    /// throw; Android's Pixel 6, 2026-12-23). A lesson ("Next time, ...") stays to be read.
+    private func pickedUp() {
+        if infoCode == "pickup" || infoCode == "air_hit" { infoUntil = time }
+    }
+
     func ballWithinReach(_ uid: String) -> Bool {
         guard let a = actor(uid) else { return false }
         if !a.active || ball.holder != nil || time < a.duckUntil { return false }
@@ -309,6 +315,7 @@ final class AmuduEngine {
                 pickupAnchor = a.position
                 transition(.shout)
                 a.nextThink = time + 0.7
+                pickedUp()
                 emit("pickup", uid)
                 return true
             }
@@ -889,6 +896,7 @@ final class AmuduEngine {
                     target.actuallyMoving = false
                     transition(.shout)
                     target.nextThink = time + 0.7
+                    pickedUp()
                     emit("pickup", called)
                 } else {
                     emit("catch", called)

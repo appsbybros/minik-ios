@@ -140,6 +140,23 @@ final class OwnerDec23Tests: XCTestCase {
         XCTAssertFalse(manual.contains { $0.kind == "catch_attempt" && $0.actor == "me" }, "without the choice nothing is caught for you")
     }
 
+    func testThePickUpNoteEndsWhenTheBallIsPickedUp() throws {
+        for (code, stays) in [("pickup", false), ("air_hit", false), ("pickup_far", true)] {
+            let e = try AmuduEngine(members: [Member("a", "minik", "A"), Member("b", "mia", "B")], config: GameConfig(participants: 2), seed: 17)
+            let b = try XCTUnwrap(e.actor("b"))
+            e.phase = .retrieve
+            e.called = "b"
+            e.ball = Ball(b.position + V(0.3, 0.0), 0.23, V.zero, 0.0)
+            e.infoCode = code
+            e.infoActor = "b"
+            e.infoEn = "Pick it up."
+            e.infoUntil = e.time + 3.0
+            XCTAssertTrue(e.command("b", "pick-\(code)", .catchBall))
+            XCTAssertEqual(.shout, e.phase)
+            XCTAssertEqual(stays, e.time < e.infoUntil, "\(code) after the pick-up")
+        }
+    }
+
     // Arena checks that need no synthetic touches (Android OwnerDec23DeviceTest drives them with real fingers).
 
     @MainActor func testTheCalledPlayerWhoChoseAutomaticCatchIsToldSo() throws {
