@@ -98,7 +98,7 @@ import StoreKit
             await commerce.start(); await model.start(hebrew: he, removeAds: commerce.isRemoveAdsActive)
             if model.experience == .full { model.applyStoreScreenshotScene() }
             // The purchase's App Review screenshot only (`pong.removeAds.<US price>`): the Remove ads screen itself.
-            if model.experience == .full, storePreviewPrice != nil { commerceUnlocked = true; showCommerce = true }
+            if model.experience == .full, StoreScreenshotScene.value(after: "pong.removeAds") != nil { commerceUnlocked = true; showCommerce = true }
         }
         .onChange(of: he) { _, value in model.hebrew = value }
         .onChange(of: phase) { _, value in model.lifecycle(active: value == .active) }
