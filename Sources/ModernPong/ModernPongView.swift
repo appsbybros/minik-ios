@@ -97,6 +97,8 @@ import StoreKit
         .task {
             await commerce.start(); await model.start(hebrew: he, removeAds: commerce.isRemoveAdsActive)
             if model.experience == .full { model.applyStoreScreenshotScene() }
+            // The purchase's App Review screenshot only (`pong.removeAds.<US price>`): the Remove ads screen itself.
+            if model.experience == .full, storePreviewPrice != nil { commerceUnlocked = true; showCommerce = true }
         }
         .onChange(of: he) { _, value in model.hebrew = value }
         .onChange(of: phase) { _, value in model.lifecycle(active: value == .active) }
@@ -923,17 +925,26 @@ import StoreKit
             }
         }.padding(24) }.navigationTitle(t("How to play", "איך משחקים")).navigationBarTitleDisplayMode(.inline).toolbar { ToolbarItem(placement: .topBarLeading) { backButton { showHelp = false } } } }
     }
+    /// App Store review screenshot of the purchase only (`-MinikScreenshotScene pong.removeAds.4.99`): the Simulator has
+    /// no App Store product, so the screen shows the given US price as it would with the product loaded. Never set for users.
+    private var storePreviewPrice: String? {
+        guard commerce.removeAdsProduct == nil, let amount = StoreScreenshotScene.value(after: "pong.removeAds"),
+              let value = Decimal(string: amount, locale: Locale(identifier: "en_US_POSIX")) else { return nil }
+        let format = NumberFormatter(); format.numberStyle = .currency; format.currencyCode = "USD"; format.locale = Locale(identifier: "en_US")
+        return format.string(from: value as NSDecimalNumber)
+    }
     private var commerceSheet: some View {
-        NavigationStack { ScrollView { VStack(spacing: 18) {
+        let price = commerce.removeAdsProduct?.displayPrice ?? storePreviewPrice
+        return NavigationStack { ScrollView { VStack(spacing: 18) {
             Text(commerce.isRemoveAdsActive ? t("Ads are removed on this Apple account.", "הפרסומות הוסרו בחשבון Apple הזה.") : t("Remove ads with a one-time App Store purchase.", "הסירו פרסומות ברכישה חד־פעמית ב־App Store.")).multilineTextAlignment(.center)
             if !commerce.isRemoveAdsActive {
-                action(t("Remove ads", "הסרת פרסומות") + (commerce.removeAdsProduct.map { " · " + $0.displayPrice } ?? ""), color: MPStyle.mint) { Task { await commerce.purchaseRemoveAds() } }.disabled(commerce.removeAdsProduct == nil || commerce.isBusy)
-                if commerce.removeAdsProduct == nil { Text(t("The App Store product is currently unavailable. Please try again later.", "המוצר אינו זמין כרגע ב־App Store. נסו שוב מאוחר יותר.")).font(.callout) }
+                action(t("Remove ads", "הסרת פרסומות") + (price.map { " · " + $0 } ?? ""), color: MPStyle.mint) { Task { await commerce.purchaseRemoveAds() } }.disabled(price == nil || commerce.isBusy)
+                if price == nil { Text(t("The App Store product is currently unavailable. Please try again later.", "המוצר אינו זמין כרגע ב־App Store. נסו שוב מאוחר יותר.")).font(.callout) }
             }
             action(t("Restore purchases", "שחזור רכישות")) { Task { await commerce.restorePurchases() } }.disabled(commerce.isBusy)
             action(t("Redeem App Store code", "מימוש קוד App Store"), color: MPStyle.lilac) { showCommerce = false; DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { redeem = true } }
             if commerce.status == .pending { Text(t("Waiting for purchase approval.", "ממתינים לאישור הרכישה.")) }
-            if commerce.status == .failed { Text(t("The purchase could not be completed. Your entitlement has not been changed.", "לא ניתן היה להשלים את הרכישה. הזכאות שלכם לא שונתה.")) }
+            if commerce.status == .failed, storePreviewPrice == nil { Text(t("The purchase could not be completed. Your entitlement has not been changed.", "לא ניתן היה להשלים את הרכישה. הזכאות שלכם לא שונתה.")) }
         }.padding(24) }.navigationTitle(t("Remove ads", "הסרת פרסומות")).navigationBarTitleDisplayMode(.inline).toolbar { ToolbarItem(placement: .topBarLeading) { backButton { showCommerce = false } } } }
         // The grown-up gate uses a medium sheet; the unlocked options use the full height.
         .presentationDetents([.large])

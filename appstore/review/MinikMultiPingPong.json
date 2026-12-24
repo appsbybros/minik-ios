@@ -1,0 +1,41 @@
+{
+  "about": "Multi Ping Pong's App Store Connect forms, filled in by Scripts/appstore-review-setup.py (workflow 'App Store submit', mode forms). The App Review notes are MinikMultiPingPong-notes.txt. Answers are from the code (2026-12-24): no ads and no ad SDK (MultiPong/MPAds.swift, project.yml), nothing for sale; online play only in private rooms joined by a 6-character code, nicknames only from fixed lists, no chat or free text (MultiPong/MPPreferences.swift, MPRepository.swift); matches, tournaments and the daily journey are contests with no prizes (Infrequent keeps 4+, as Spud).",
+  "contentRights": "DOES_NOT_USE_THIRD_PARTY_CONTENT",
+  "categories": {
+    "primary": "GAMES",
+    "primarySubcategoryOne": "GAMES_SPORTS",
+    "primarySubcategoryTwo": "GAMES_FAMILY"
+  },
+  "ageRatingReference": "MinikAmudu",
+  "ageRating": {
+    "advertising": false,
+    "ageAssurance": false,
+    "alcoholTobaccoOrDrugUseOrReferences": "NONE",
+    "contests": "INFREQUENT_OR_MILD",
+    "datingAndRelationships": false,
+    "gambling": false,
+    "gamblingSimulated": "NONE",
+    "gunsOrOtherWeapons": "NONE",
+    "healthOrWellnessTopics": false,
+    "horrorOrFearThemes": "NONE",
+    "lootBox": false,
+    "matureOrSuggestiveThemes": "NONE",
+    "medicalOrTreatmentInformation": "NONE",
+    "messagingAndChat": false,
+    "parentalControls": false,
+    "profanityOrCrudeHumor": "NONE",
+    "sexualContentGraphicAndNudity": "NONE",
+    "sexualContentOrNudity": "NONE",
+    "sharedLocation": false,
+    "socialMedia": false,
+    "socialMediaAgeRestricted": false,
+    "unrestrictedWebAccess": false,
+    "userGeneratedContent": false,
+    "violenceCartoonOrFantasy": "NONE",
+    "violenceRealistic": "NONE",
+    "violenceRealisticProlongedGraphicOrSadistic": "NONE"
+  },
+  "price": "free",
+  "reviewContactFrom": ["MinikAmudu", "MinikMaze"],
+  "demoAccountRequired": false
+}

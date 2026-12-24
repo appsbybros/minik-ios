@@ -1,0 +1,41 @@
+{
+  "about": "Minik Ping Pong's App Store Connect forms, filled in by Scripts/appstore-review-setup.py (workflow 'App Store submit', mode forms). The App Review notes are MinikPingPong-notes.txt. Answers are from the code (2026-12-24): Release shows child-directed, non-personalised AdMob interstitials after finished matches (Sources/ModernPong/MPAds.swift, project.yml MINIK_ADS_ENABLED YES); one non-consumable remove_ads_pingpong behind the grown-up check; online play only in private rooms joined by a 6-character code, nicknames only from fixed lists, no chat or free text (Sources/ModernPong/MPPreferences.swift, MPRepository.swift); matches, knockout tournaments and the colour ranking are contests with no prizes (Infrequent keeps 4+, as Spud).",
+  "contentRights": "DOES_NOT_USE_THIRD_PARTY_CONTENT",
+  "categories": {
+    "primary": "GAMES",
+    "primarySubcategoryOne": "GAMES_SPORTS",
+    "primarySubcategoryTwo": "GAMES_FAMILY"
+  },
+  "ageRatingReference": "MinikAmudu",
+  "ageRating": {
+    "advertising": true,
+    "ageAssurance": false,
+    "alcoholTobaccoOrDrugUseOrReferences": "NONE",
+    "contests": "INFREQUENT_OR_MILD",
+    "datingAndRelationships": false,
+    "gambling": false,
+    "gamblingSimulated": "NONE",
+    "gunsOrOtherWeapons": "NONE",
+    "healthOrWellnessTopics": false,
+    "horrorOrFearThemes": "NONE",
+    "lootBox": false,
+    "matureOrSuggestiveThemes": "NONE",
+    "medicalOrTreatmentInformation": "NONE",
+    "messagingAndChat": false,
+    "parentalControls": false,
+    "profanityOrCrudeHumor": "NONE",
+    "sexualContentGraphicAndNudity": "NONE",
+    "sexualContentOrNudity": "NONE",
+    "sharedLocation": false,
+    "socialMedia": false,
+    "socialMediaAgeRestricted": false,
+    "unrestrictedWebAccess": false,
+    "userGeneratedContent": false,
+    "violenceCartoonOrFantasy": "NONE",
+    "violenceRealistic": "NONE",
+    "violenceRealisticProlongedGraphicOrSadistic": "NONE"
+  },
+  "price": "free",
+  "reviewContactFrom": ["MinikAmudu", "MinikMaze"],
+  "demoAccountRequired": false
+}
