@@ -7,6 +7,10 @@ on:
         description: Also run ProductConfigurationTests (adds build and test time)
         type: boolean
         default: false
+      only_testing:
+        description: Tests to run, separated by spaces (each becomes an xcodebuild -only-testing)
+        type: string
+        default: ProductConfigurationTests
 
 permissions:
   contents: read
@@ -315,9 +319,12 @@ jobs:
         shell: bash
         env:
           SIMULATOR_UDID: ${{ steps.prepare_simulator.outputs.udid }}
+          ONLY_TESTING: ${{ inputs.only_testing }}
         run: |
           set -euo pipefail
           mkdir -p build/logs build/TestResults
+          only=()
+          for t in $ONLY_TESTING; do only+=("-only-testing:$t"); done
           xcodebuild test \
             -project Minik.xcodeproj \
             -scheme MinikPlus \
@@ -325,7 +332,10 @@ jobs:
             -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" \
             -derivedDataPath build/DerivedData/Shared \
             -resultBundlePath build/TestResults/ProductConfigurationTests.xcresult \
-            -only-testing:ProductConfigurationTests \
+            "${only[@]}" \
+            -test-timeouts-enabled YES \
+            -default-test-execution-time-allowance 120 \
+            -maximum-test-execution-time-allowance 300 \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
