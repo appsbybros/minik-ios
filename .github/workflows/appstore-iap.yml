@@ -2,7 +2,10 @@ name: App Store in-app purchase
 # Creates and fills in an app's in-app purchase in App Store Connect from appstore/iap/<Scheme>.json (Scripts/appstore-iap.py).
 # It sets a price only when the owner's chosen US price is given and the purchase has none yet, and never submits
 # anything: the owner presses "Add for Review". Only started by hand.
-run-name: ${{ format('App Store in-app purchase {0}{1}', inputs.app, inputs.dry_run && ' (dry run)' || '') }}
+# With "subscription" on it fills in the app's auto-renewable subscription instead, from
+# appstore/subscriptions/<Scheme>.json (Scripts/appstore-subscription.py: Minik Plus's monthly plan, 24 December 2026),
+# with the owner's Israeli price, the offer codes and the one-time purchase's Israeli price check when asked.
+run-name: ${{ format('App Store {0} {1}{2}', inputs.subscription && 'subscription' || 'in-app purchase', inputs.app, inputs.dry_run && ' (dry run)' || '') }}
 
 on:
   workflow_dispatch:
@@ -17,6 +20,22 @@ on:
         default: true
       price:
         description: The owner's chosen US price (e.g. 3.99), set only when the purchase has no price yet; empty = no price
+        required: false
+        default: ""
+      subscription:
+        description: The app's subscription (appstore/subscriptions/<app>.json) instead of its in-app purchase
+        type: boolean
+        default: false
+      subscription_price:
+        description: Subscription only. The owner's monthly price in Israel, shekels (e.g. 29.90); Apple equalizes the rest
+        required: false
+        default: ""
+      codes:
+        description: Subscription only. Also create the file's offer codes (free periods, custom and one-time codes)
+        type: boolean
+        default: false
+      once_price:
+        description: Subscription only. Check the one-time purchase's Israeli price (e.g. 199.00) and set it if it differs
         required: false
         default: ""
 
@@ -36,10 +55,16 @@ jobs:
         shell: bash
         env:
           APP: ${{ inputs.app }}
+          SUBSCRIPTION: ${{ inputs.subscription }}
         run: |
           set -euo pipefail
           python3 Scripts/test_appstore_iap.py
-          python3 Scripts/appstore-iap.py --check-only --app "$APP"
+          python3 Scripts/test_appstore_subscription.py
+          if [ "$SUBSCRIPTION" = "true" ]; then
+            python3 Scripts/appstore-subscription.py --check-only --app "$APP"
+          else
+            python3 Scripts/appstore-iap.py --check-only --app "$APP"
+          fi
 
       - name: Fill in App Store Connect
         shell: bash
@@ -50,6 +75,10 @@ jobs:
           APP: ${{ inputs.app }}
           DRY_RUN: ${{ inputs.dry_run }}
           PRICE: ${{ inputs.price }}
+          SUBSCRIPTION: ${{ inputs.subscription }}
+          SUBSCRIPTION_PRICE: ${{ inputs.subscription_price }}
+          CODES: ${{ inputs.codes }}
+          ONCE_PRICE: ${{ inputs.once_price }}
         run: |
           set -euo pipefail
           export ASC_KEY_ID="$(printf '%s' "$ASC_KEY_ID" | tr -d '[:space:]')"
@@ -59,7 +88,20 @@ jobs:
           if [ "$DRY_RUN" = "true" ]; then
             args+=(--dry-run)
           fi
-          if [ -n "$PRICE" ]; then
-            args+=(--price "$PRICE")
+          if [ "$SUBSCRIPTION" = "true" ]; then
+            if [ -n "$SUBSCRIPTION_PRICE" ]; then
+              args+=(--price "$SUBSCRIPTION_PRICE")
+            fi
+            if [ "$CODES" = "true" ]; then
+              args+=(--codes)
+            fi
+            if [ -n "$ONCE_PRICE" ]; then
+              args+=(--once-price "$ONCE_PRICE")
+            fi
+            python3 Scripts/appstore-subscription.py "${args[@]}"
+          else
+            if [ -n "$PRICE" ]; then
+              args+=(--price "$PRICE")
+            fi
+            python3 Scripts/appstore-iap.py "${args[@]}"
           fi
-          python3 Scripts/appstore-iap.py "${args[@]}"

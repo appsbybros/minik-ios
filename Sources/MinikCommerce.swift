@@ -10,26 +10,33 @@ extension EntitlementID {
     static let minikPlusFullAccess = EntitlementID(rawValue: "minik_plus_full_access")
     /// Minik Plus: the free "7-day Trial" product (a free Non-Consumable, App Review 3.1.1).
     static let minikPlusFreeWeek = EntitlementID(rawValue: "minik_plus_free_week")
+    /// Minik Plus: the monthly plan (an auto-renewable subscription), while it is active.
+    static let minikPlusMonthly = EntitlementID(rawValue: "minik_plus_monthly")
 }
 
 /// Minik Plus and Minik Plus English sell no Remove Ads and show no ads: a free week, then the
-/// one-time full-access purchase (MinikPlusAccess.swift). Each target names its products in its
-/// Info.plist (project.yml); the other apps have none of these keys and keep Remove Ads.
+/// monthly plan or the one-time full-access purchase (MinikPlusAccess.swift). Each target names its
+/// products in its Info.plist (project.yml); the other apps have none of these keys and keep Remove Ads.
 struct MinikPaywallProducts: Equatable, Sendable {
     static let fullAccessProductInfoKey = "MinikFullAccessProductIdentifier"
     static let freeWeekProductInfoKey = "MinikFreeWeekProductIdentifier"
     static let legacyRemoveAdsProductInfoKey = "MinikLegacyRemoveAdsProductIdentifier"
+    static let monthlyProductInfoKey = "MinikMonthlyProductIdentifier"
 
     let fullAccessProductID: CommerceProductID
     let freeWeekProductID: CommerceProductID
     /// The Remove Ads product sold before 1.8.0: whoever owns it has full access forever.
     let legacyRemoveAdsProductID: CommerceProductID?
+    /// The monthly plan (auto-renewable subscription, owner 24 December 2026). Nil when the target names none
+    /// or names one of the other products.
+    let monthlyProductID: CommerceProductID?
 
     /// Nil unless both the full-access and the free-week products are named.
     init?(
         fullAccessProductIdentifier: String?,
         freeWeekProductIdentifier: String?,
-        legacyRemoveAdsProductIdentifier: String?
+        legacyRemoveAdsProductIdentifier: String?,
+        monthlyProductIdentifier: String? = nil
     ) {
         guard let fullAccess = MinikCommerceConfiguration.productID(fullAccessProductIdentifier),
               let freeWeek = MinikCommerceConfiguration.productID(freeWeekProductIdentifier),
@@ -38,15 +45,24 @@ struct MinikPaywallProducts: Equatable, Sendable {
         }
         fullAccessProductID = fullAccess
         freeWeekProductID = freeWeek
-        legacyRemoveAdsProductID = MinikCommerceConfiguration.productID(legacyRemoveAdsProductIdentifier)
+        let legacy = MinikCommerceConfiguration.productID(legacyRemoveAdsProductIdentifier)
+        legacyRemoveAdsProductID = legacy
+        let monthly = MinikCommerceConfiguration.productID(monthlyProductIdentifier)
+        monthlyProductID = [fullAccess, freeWeek, legacy].contains(monthly) ? nil : monthly
     }
 
     static func load(bundle: Bundle = .main) -> MinikPaywallProducts? {
         MinikPaywallProducts(
             fullAccessProductIdentifier: bundle.object(forInfoDictionaryKey: fullAccessProductInfoKey) as? String,
             freeWeekProductIdentifier: bundle.object(forInfoDictionaryKey: freeWeekProductInfoKey) as? String,
-            legacyRemoveAdsProductIdentifier: bundle.object(forInfoDictionaryKey: legacyRemoveAdsProductInfoKey) as? String
+            legacyRemoveAdsProductIdentifier: bundle.object(forInfoDictionaryKey: legacyRemoveAdsProductInfoKey) as? String,
+            monthlyProductIdentifier: bundle.object(forInfoDictionaryKey: monthlyProductInfoKey) as? String
         )
+    }
+
+    /// The products a parent can buy (the free week gives nothing to keep).
+    var sellableProductIDs: [CommerceProductID] {
+        [monthlyProductID, fullAccessProductID].compactMap { $0 }
     }
 }
 
@@ -100,12 +116,21 @@ struct MinikCommerceConfiguration: Equatable, Sendable {
                 // Grandfathering: the earlier Remove Ads purchase unlocks everything.
                 entitlementByProductID[legacy] = .minikPlusFullAccess
             }
+            if let monthly = paywall.monthlyProductID {
+                entitlementByProductID[monthly] = .minikPlusMonthly
+            }
         }
         guard !entitlementByProductID.isEmpty else { return nil }
         return CommerceCatalog(
             entitlementByProductID: entitlementByProductID,
-            supportedProductKinds: [.nonConsumable]
+            supportedProductKinds: supportedProductKinds
         )
+    }
+
+    /// Remove Ads, full access and the free week are non-consumables. Only Minik Plus's monthly plan is an
+    /// auto-renewable subscription; the apps without it accept no other kind.
+    var supportedProductKinds: Set<CommerceProductKind> {
+        paywall?.monthlyProductID == nil ? [.nonConsumable] : [.nonConsumable, .autoRenewableSubscription]
     }
 }
 
@@ -151,6 +176,11 @@ enum MinikCommerceComposition {
         repository: MinikCommerceEntitlementRepository = MinikCommerceEntitlementRepository()
     ) -> MinikCommerceController {
         let configuration = MinikCommerceConfiguration.load(product: product, bundle: bundle)
+        // QA captures of the window and the Purchases page (minikqa.plus.*): a store in memory, never the App Store.
+        if let scene = MinikPlusQAScene.current,
+           let controller = scene.makeController(configuration: configuration, product: product) {
+            return controller
+        }
         let freeWeekStartReader: (any MinikFreeWeekStartReading)? =
             configuration.paywall == nil ? nil : StoreKitFreeWeekStartReader()
         guard let catalog = configuration.catalog else {
@@ -242,8 +272,12 @@ final class MinikCommerceController: ObservableObject {
     /// Minik Plus: the full-access and free-week products, once the App Store has loaded them.
     @Published private(set) var fullAccessProduct: CommerceProduct?
     @Published private(set) var freeWeekProduct: CommerceProduct?
+    /// Minik Plus: the monthly plan, once the App Store has loaded it.
+    @Published private(set) var monthlyProduct: CommerceProduct?
     /// Minik Plus: what the app may open now. Always `.fullAccess` where no paywall is configured.
     @Published private(set) var plusAccess: MinikPlusAccess
+    /// Minik Plus: the monthly plan, the one-time purchase, or both (the Parent Area's plan status).
+    @Published private(set) var plan: MinikPlusPlan = .none
     /// The window is up during the free week: a grown-up opened it (the chip or the Parent Area),
     /// or it opened by itself the first time the app became active today.
     @Published private(set) var isPaywallRequested = false
@@ -317,6 +351,17 @@ final class MinikCommerceController: ObservableObject {
             isStoreScreenshotCapture: isStoreScreenshotCapture,
             now: clock()
         )
+        plan = configuration.paywall == nil ? .none : record.plan
+    }
+
+    /// Minik Plus: the App Store has something to sell (the monthly plan or the one-time purchase).
+    var hasProductToSell: Bool {
+        monthlyProduct != nil || fullAccessProduct != nil
+    }
+
+    /// Minik Plus: the monthly plan is configured for this app (its button is shown).
+    var sellsMonthlyPlan: Bool {
+        configuration.paywall?.monthlyProductID != nil
     }
 
     var isBusy: Bool {
@@ -366,6 +411,7 @@ final class MinikCommerceController: ObservableObject {
             now: now
         )
         if plusAccess != access { plusAccess = access }
+        if plan != accessRecord.plan { plan = accessRecord.plan }
         if access == .fullAccess, isPaywallRequested { isPaywallRequested = false }
         return access.isLocked
     }
@@ -503,6 +549,17 @@ final class MinikCommerceController: ObservableObject {
         await purchasePaywallProduct(configuration.paywall?.fullAccessProductID)
     }
 
+    /// Minik Plus: subscribes to the monthly plan (after the grown-up check).
+    func purchaseMonthlyPlan() async {
+        await purchasePaywallProduct(configuration.paywall?.monthlyProductID)
+    }
+
+    /// Minik Plus: after "Redeem code" (an App Store offer code) the App Store's answer arrives as a transaction
+    /// update; this asks once more so the plan shows at once, also when the update came before the sheet closed.
+    func offerCodeRedemptionFinished() async {
+        await refreshEntitlements()
+    }
+
     /// Minik Plus: takes the free 7-day Trial product, which starts the free week (after the
     /// grown-up check). When the App Store cannot give it (unreachable, the product missing, the
     /// request failing or waiting for approval), the week starts on this device from now, so the
@@ -527,9 +584,13 @@ final class MinikCommerceController: ObservableObject {
                 if let fullAccess = loaded.first(where: { $0.id == paywall.fullAccessProductID }) {
                     fullAccessProduct = fullAccess
                 }
-                if fullAccessProduct == nil {
+                if let monthlyID = paywall.monthlyProductID,
+                   let monthly = loaded.first(where: { $0.id == monthlyID }) {
+                    monthlyProduct = monthly
+                }
+                if !hasProductToSell {
                     storeProblem = .productUnavailable
-                    storeProblemDetail = Self.missingProductDetail(paywall.fullAccessProductID, loaded: loaded)
+                    storeProblemDetail = Self.missingProductsDetail(paywall.sellableProductIDs, loaded: loaded)
                 }
             } catch {
                 storeProblem = connectionProblem()
@@ -568,7 +629,7 @@ final class MinikCommerceController: ObservableObject {
         accessRecord.recordFreeWeekStart(clock())
         evaluateAccess()
         recordWindowShownToday()
-        status = fullAccessProduct == nil ? .failed : .ready
+        status = hasProductToSell ? .ready : .failed
     }
 
     private func purchasePaywallProduct(_ productID: CommerceProductID?) async {
@@ -617,9 +678,9 @@ final class MinikCommerceController: ObservableObject {
     }
 
     /// Minik Plus: the products and the purchases, each given `storeRequestTimeout` to answer.
-    /// Without the full-access product (offline, or the product not available in the App Store)
-    /// the status is `.failed`: the window shows Unlock everything without a price, unavailable,
-    /// with Try again. It never waits forever.
+    /// Without anything to sell (offline, or neither the monthly plan nor full access available in the
+    /// App Store) the status is `.failed`: the window shows both choices without a price, unavailable,
+    /// with Try again. It never waits forever. With only one of the two, the window offers that one.
     private func loadPaywallProductsAndRefreshEntitlements(
         store: any CommerceStore,
         paywall: MinikPaywallProducts
@@ -640,17 +701,18 @@ final class MinikCommerceController: ObservableObject {
         if let loadedProducts {
             fullAccessProduct = loadedProducts.first { $0.id == paywall.fullAccessProductID }
             freeWeekProduct = loadedProducts.first { $0.id == paywall.freeWeekProductID }
+            monthlyProduct = paywall.monthlyProductID.flatMap { id in loadedProducts.first { $0.id == id } }
         }
         if let state {
             await recordFreeWeekStartFromStore()
             apply(state)
         }
-        if fullAccessProduct != nil && state != nil {
+        if hasProductToSell && state != nil {
             status = .ready
-        } else if let loadedProducts, fullAccessProduct == nil {
-            // The App Store answered, without Unlock everything (e.g. not yet ready in App Store Connect,
-            // or a product ID that differs from the one in App Store Connect).
-            fail(.productUnavailable, detail: Self.missingProductDetail(paywall.fullAccessProductID, loaded: loadedProducts))
+        } else if let loadedProducts, !hasProductToSell {
+            // The App Store answered, without the monthly plan or Unlock everything (e.g. not yet ready in App
+            // Store Connect, or a product ID that differs from the one in App Store Connect).
+            fail(.productUnavailable, detail: Self.missingProductsDetail(paywall.sellableProductIDs, loaded: loadedProducts))
         } else {
             let error = productsError ?? entitlementsError
             fail(connectionProblem(), detail: error.map { Self.storeErrorDetail($0, timeout: timeout) } ?? "")
@@ -663,10 +725,25 @@ final class MinikCommerceController: ObservableObject {
         status = .failed
     }
 
+    /// The monthly plan after an App Store answer. Online, the answer decides: a plan that expired, was
+    /// refunded or revoked is no longer in it. Offline, StoreKit answers from the device's copy, which has not
+    /// seen a renewal made since; a plan the App Store confirmed earlier then stays until the device is back
+    /// online (as when the App Store cannot be reached at all), so a child is not locked out on a trip on the
+    /// day the plan renews.
+    nonisolated static func isSubscribed(answer: Bool, remembered: Bool, isOffline: Bool) -> Bool {
+        answer || (remembered && isOffline)
+    }
+
     /// The App Store answered without `productID`: names it and what the answer held instead.
     nonisolated static func missingProductDetail(_ productID: CommerceProductID, loaded: [CommerceProduct]) -> String {
+        missingProductsDetail([productID], loaded: loaded)
+    }
+
+    /// The App Store answered without any of `productIDs`: names them and what the answer held instead.
+    nonisolated static func missingProductsDetail(_ productIDs: [CommerceProductID], loaded: [CommerceProduct]) -> String {
         let received = loaded.map(\.id.rawValue).sorted()
-        return "App Store: no product \"\(productID.rawValue)\" (received: "
+        let missing = productIDs.map { "\"\($0.rawValue)\"" }.joined(separator: ", ")
+        return "App Store: no product \(missing) (received: "
             + (received.isEmpty ? "none" : received.joined(separator: ", ")) + ")"
     }
 
@@ -714,10 +791,16 @@ final class MinikCommerceController: ObservableObject {
         applyPlusAccess(state)
     }
 
-    /// Minik Plus: the App Store's answer decides ownership; the free week's start only moves earlier.
+    /// Minik Plus: the App Store's answer decides ownership and the monthly plan; the free week's start only
+    /// moves earlier. A request that failed never gets here, so the last answer holds offline.
     private func applyPlusAccess(_ state: EntitlementState) {
         guard isPaywallConfigured else { return }
         accessRecord.ownsFullAccess = state.contains(.minikPlusFullAccess)
+        accessRecord.isSubscribed = Self.isSubscribed(
+            answer: state.contains(.minikPlusMonthly),
+            remembered: accessRecord.isSubscribed,
+            isOffline: isOffline()
+        )
         if state.contains(.minikPlusFreeWeek), accessRecord.freeWeekStartedAt == nil {
             // The App Store's date was not readable yet: the week counts from now, and a later
             // reading can only move it earlier.

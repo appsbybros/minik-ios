@@ -1,0 +1,37 @@
+{
+  "about": "Minik Plus's monthly plan (owner, 24 December 2026), filled in by Scripts/appstore-subscription.py (workflow 'App Store in-app purchase' with subscription on). Prices are NOT here: the owner's Israeli price is passed with --price (Israel is the base, Apple's equalization gives the other countries). productId must match MINIK_MONTHLY_PRODUCT_IDENTIFIER in project.yml; oneTimeProductId is the one-time purchase (MINIK_FULL_ACCESS_PRODUCT_IDENTIFIER) whose price --once-price checks. The offer codes are free periods of the monthly plan; after one, the plan renews at the monthly price unless it is cancelled.",
+  "bundleId": "com.appsbybros.minik.plus",
+  "group": {
+    "referenceName": "Minik Plus",
+    "localizations": {
+      "en-US": {"name": "Minik Plus"},
+      "he": {"name": "מיניק פלוס"}
+    }
+  },
+  "productId": "minik_plus_monthly",
+  "referenceName": "Minik Plus monthly plan",
+  "period": "ONE_MONTH",
+  "familySharable": false,
+  "oneTimeProductId": "minik_plus_full_acces",
+  "reviewNote": "Auto-renewable monthly subscription, the only level of the group \"Minik Plus\". It unlocks the whole app for as long as it runs, like the one-time purchase minik_plus_full_acces (the parent chooses one of the two). To reach it: on first launch the welcome screen (\"Try Minik's Learning Adventure free for 7 days\") shows \"<price> / month\" with the renewal terms under it, \"<price> once, yours forever\", Restore Purchases and Redeem code, and the Privacy Policy, Terms of Use (Apple's standard EULA) and Support links. Every one of them first asks a grown-up question (an addition problem). The same screen is the wall after the free week, and the Parent Area (Parents button, grown-up question) > menu > Purchases shows the plan's status and Manage subscription. No ads, no account, no other payment.",
+  "localizations": {
+    "en-US": {"name": "Monthly plan", "description": "Every game and word, renews each month"},
+    "he": {"name": "מנוי חודשי", "description": "כל המשחקים והמילים, מתחדש בכל חודש"}
+  },
+  "offerCodes": [
+    {
+      "name": "Free week",
+      "duration": "ONE_WEEK",
+      "customCode": "MINIK7",
+      "customCodeCount": 1000,
+      "oneTimeCodeCount": 10
+    },
+    {
+      "name": "Free month",
+      "duration": "ONE_MONTH",
+      "customCode": "MINIK30",
+      "customCodeCount": 1000,
+      "oneTimeCodeCount": 10
+    }
+  ]
+}

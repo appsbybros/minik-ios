@@ -31,6 +31,26 @@ final class CommerceTypesTests: XCTestCase {
         XCTAssertFalse(state.contains(inactive))
     }
 
+    func testRevokedOrUpgradedTransactionsGiveNoEntitlement() {
+        XCTAssertTrue(CommerceEntitlementRule.grantsEntitlement(revocationDate: nil, isUpgraded: false))
+        // Refunded or revoked by Apple (e.g. a refunded subscription or Family Sharing ended).
+        XCTAssertFalse(CommerceEntitlementRule.grantsEntitlement(revocationDate: Date(), isUpgraded: false))
+        // Replaced by a newer transaction in the same subscription group.
+        XCTAssertFalse(CommerceEntitlementRule.grantsEntitlement(revocationDate: nil, isUpgraded: true))
+    }
+
+    func testSubscriptionsArePersistentEntitlementsAndConsumablesAreNot() {
+        let monthly = CommerceProductID(rawValue: "other.app.monthly")
+        let catalog = CommerceCatalog(
+            entitlementByProductID: [monthly: EntitlementID(rawValue: "other.app.monthly")],
+            supportedProductKinds: [.nonConsumable, .autoRenewableSubscription]
+        )
+        XCTAssertTrue(catalog.supports(.autoRenewableSubscription))
+        XCTAssertTrue(catalog.supports(.nonConsumable))
+        XCTAssertFalse(catalog.supports(.consumable))
+        XCTAssertFalse(catalog.supports(.nonRenewingSubscription))
+    }
+
     func testInMemoryStoreReportsConfiguredPendingOutcome() async throws {
         let id = CommerceProductID(rawValue: "other.app.remove.ads")
         let product = CommerceProduct(

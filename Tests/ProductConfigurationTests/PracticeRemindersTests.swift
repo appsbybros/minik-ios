@@ -10,7 +10,6 @@ final class PracticeRemindersTests: XCTestCase {
     private var now = Date()
     private var zone = TimeZone(identifier: "Asia/Jerusalem")!
     private var practice: [[String: LearningDay]] = []
-    private var settingsOpened = 0
     /// MinikCommerceController.playableUntil: nil while the app is locked.
     private var playable: Date? = .distantFuture
 
@@ -21,7 +20,6 @@ final class PracticeRemindersTests: XCTestCase {
         now = at(2026, 12, 23, 9, 0)
         zone = jerusalem
         practice = []
-        settingsOpened = 0
         playable = .distantFuture
     }
 
@@ -51,7 +49,6 @@ final class PracticeRemindersTests: XCTestCase {
                 return calendar
             },
             learningDays: { [unowned self] in self.practice },
-            openSettings: { [unowned self] in self.settingsOpened += 1 },
             playableUntil: { [unowned self] in self.playable },
             capturing: capturing
         )
@@ -85,7 +82,6 @@ final class PracticeRemindersTests: XCTestCase {
             await reminders.appOpened(locale: .english)
             await reminders.askAtFirstLaunch()
             await reminders.appWentToBackground()
-            await reminders.switchedOn()
             XCTAssertFalse(reminders.firstPromptPending)
         }
         XCTAssertEqual(service.calls, 0)
@@ -96,7 +92,7 @@ final class PracticeRemindersTests: XCTestCase {
         service.authorizationStatus = .allowed
         let reminders = controller(capturing: true)
         await reminders.appOpened(locale: .english)
-        await reminders.switchedOn()
+        await reminders.askAtFirstLaunch()
         XCTAssertEqual(service.calls, 0)
     }
 
@@ -120,7 +116,6 @@ final class PracticeRemindersTests: XCTestCase {
         XCTAssertEqual(first.kind, .regular)
         XCTAssertTrue(PracticeReminderTexts.sentences(.regular, locale: .english).contains(first.sentence))
         XCTAssertTrue(service.pending.count <= PracticeReminderRules.planDays)
-        XCTAssertTrue(reminders.switchIsOn)
     }
 
     @MainActor
@@ -294,33 +289,32 @@ final class PracticeRemindersTests: XCTestCase {
     }
 
     @MainActor
-    func testTheSwitchOffRemovesEveryPendingReminder() async {
+    func testTurnedOffInSettingsRemovesEveryPendingReminder() async {
         service.authorizationStatus = .allowed
         let reminders = controller()
         await reminders.appOpened(locale: .english)
         XCTAssertFalse(service.pending.isEmpty)
-        await reminders.switchedOff()
-        XCTAssertTrue(service.pending.isEmpty)
-        XCTAssertFalse(reminders.switchIsOn)
-        XCTAssertFalse(store().on)
-        // Opened again: still off, nothing asked.
+        // Turned off in the iPhone's Settings (there is no switch in the app, the owner 2026-12-24).
+        service.authorizationStatus = .denied
         await reminders.appOpened(locale: .english)
         XCTAssertTrue(service.pending.isEmpty)
         XCTAssertFalse(reminders.firstPromptPending)
+        XCTAssertEqual(service.authorizationRequests, 0)
     }
 
     @MainActor
-    func testTheChosenTimeIsUsedAndKeptBetweenEightAndHalfPastSeven() async {
+    func testATimeChosenInTheOldParentAreaIsKept() async {
+        // 1.25.12's Parent Area let the parent choose a time between 08:00 and 19:30; there is no picker now.
         service.authorizationStatus = .allowed
+        let saved = store()
+        saved.minutes = 8 * 60 + 47
         let reminders = controller()
         await reminders.appOpened(locale: .english)
-        await reminders.setChosenMinutes(8 * 60 + 47)
-        XCTAssertEqual(reminders.chosenMinutes, 8 * 60 + 47)
         XCTAssertTrue(service.pending.values.allSatisfy { $0.dateComponents.hour == 8 && $0.dateComponents.minute == 47 })
         // It is 09:00: 08:47 has passed today, so from tomorrow.
         XCTAssertEqual(pendingDays().first, today + 1)
-        await reminders.setChosenMinutes(23 * 60)
-        XCTAssertEqual(reminders.chosenMinutes, 19 * 60 + 30)
+        saved.minutes = 23 * 60
+        await reminders.appOpened(locale: .english)
         XCTAssertTrue(service.pending.values.allSatisfy { $0.dateComponents.hour == 19 && $0.dateComponents.minute == 30 })
     }
 
@@ -340,50 +334,37 @@ final class PracticeRemindersTests: XCTestCase {
         XCTAssertTrue(service.pending.values.allSatisfy { $0.dateComponents.hour == 16 && $0.dateComponents.timeZone == nil })
     }
 
-    // MARK: - The Parent Area's switch
+    // MARK: - No switch in the app (the owner, 2026-12-24)
 
     @MainActor
-    func testTheSwitchAsksWhileNotDecided() async {
+    func testAllowedLaterInSettingsTurnsThemOn() async {
         service.authorizationStatus = .notDetermined
-        service.grants = true
+        service.grants = false
         let reminders = controller()
         await reminders.appOpened(locale: .english)
-        await reminders.switchedOn()
-        XCTAssertEqual(service.authorizationRequests, 1)
-        XCTAssertTrue(store().on)
-        XCTAssertTrue(reminders.switchIsOn)
-        XCTAssertFalse(reminders.firstPromptPending)
-    }
-
-    @MainActor
-    func testTheSwitchOpensTheSettingsWhenDenied() async {
-        service.authorizationStatus = .denied
-        let reminders = controller()
-        await reminders.appOpened(locale: .english)
-        await reminders.switchedOn()
-        XCTAssertEqual(settingsOpened, 1)
-        XCTAssertEqual(service.authorizationRequests, 0)
-        XCTAssertFalse(reminders.switchIsOn)
-        // Back from the settings with notifications allowed: on.
-        service.authorizationStatus = .allowed
-        await reminders.appOpened(locale: .english)
-        XCTAssertTrue(store().on)
-        XCTAssertTrue(reminders.switchIsOn)
-        XCTAssertFalse(service.pending.isEmpty)
-    }
-
-    @MainActor
-    func testTheSwitchIsOffWhileIOSBlocksThem() async {
-        service.authorizationStatus = .allowed
-        let reminders = controller()
-        await reminders.appOpened(locale: .english)
-        XCTAssertTrue(reminders.switchIsOn)
-        // Turned off in the iPhone's Settings.
-        service.authorizationStatus = .denied
-        await reminders.refresh()
-        XCTAssertFalse(reminders.switchIsOn)
-        await reminders.appOpened(locale: .english)
+        await reminders.askAtFirstLaunch()
+        XCTAssertFalse(store().on)
         XCTAssertTrue(service.pending.isEmpty)
+        // Allowed later in the iPhone's Settings: on at the next app open, with no prompt.
+        service.authorizationStatus = .allowed
+        await reminders.appOpened(locale: .english)
+        XCTAssertTrue(store().on)
+        XCTAssertFalse(service.pending.isEmpty)
+        XCTAssertEqual(service.authorizationRequests, 1)
+    }
+
+    @MainActor
+    func testTheOldSwitchTurnedOffIsOnAgainWhileAllowed() async {
+        // 1.25.12 had a switch in the Parent Area.
+        service.authorizationStatus = .allowed
+        let saved = store()
+        saved.asked = true
+        saved.on = false
+        let reminders = controller()
+        await reminders.appOpened(locale: .english)
+        XCTAssertTrue(store().on)
+        XCTAssertFalse(service.pending.isEmpty)
+        XCTAssertFalse(reminders.firstPromptPending)
     }
 
     // MARK: - The texts
@@ -430,40 +411,20 @@ final class PracticeRemindersTests: XCTestCase {
         }
     }
 
-    func testTheParentAreaLabelsAreInEveryLanguage() {
-        XCTAssertEqual(InterfaceLocaleID.english.text("practiceReminders.title"), "Practice reminders")
-        XCTAssertEqual(
-            InterfaceLocaleID.english.text("practiceReminders.hint"),
-            "At most one gentle message a day. No reminder on a day of practice."
-        )
-        XCTAssertEqual(InterfaceLocaleID.english.text("practiceReminders.time"), "Reminder time")
-        XCTAssertEqual(InterfaceLocaleID.hebrew.text("practiceReminders.title"), "תזכורות תרגול")
-        XCTAssertEqual(InterfaceLocaleID.hebrew.text("practiceReminders.time"), "שעת התזכורת")
-        for key in ["practiceReminders.title", "practiceReminders.hint", "practiceReminders.time"] {
-            let english = InterfaceLocaleID.english.text(String.LocalizationValue(key))
-            for locale in InterfaceLocaleID.allCases {
-                let text = locale.text(String.LocalizationValue(key))
-                XCTAssertNotEqual(text, key, "\(locale.rawValue): \(key)")
-                if locale != .english {
-                    XCTAssertNotEqual(text, english, "\(locale.rawValue): \(key) is translated")
-                }
+    func testTheParentAreaHasNoReminderTexts() throws {
+        for variant in ["All", "EnglishOnly"] {
+            let catalog = try catalogStrings(variant: variant)
+            for key in ["practiceReminders.title", "practiceReminders.hint", "practiceReminders.time"] {
+                XCTAssertNil(catalog[key], "\(variant): \(key)")
             }
         }
-    }
-
-    func testTheTimeIsShownInThePhonesClock() {
-        XCTAssertEqual(PracticeReminderTimeText.text(16 * 60, locale: .english, twentyFourHour: true), "16:00")
-        XCTAssertTrue(PracticeReminderTimeText.text(16 * 60, locale: .english, twentyFourHour: false).hasPrefix("4:00"))
-        XCTAssertEqual(PracticeReminderTimeText.text(23 * 60, locale: .english, twentyFourHour: true), "19:30")
-        XCTAssertEqual(PracticeReminderTimeText.minutes(of: PracticeReminderTimeText.date(minutes: 8 * 60 + 47)), 8 * 60 + 47)
     }
 
     /// Minik Plus English: no Hebrew in its catalog's reminder texts, and the same keys as the full catalog.
     func testTheEnglishOnlyCatalogHasNoHebrewReminderText() throws {
         let all = try catalogStrings(variant: "All")
         let englishOnly = try catalogStrings(variant: "EnglishOnly")
-        let keys = ["practiceReminders.title", "practiceReminders.hint", "practiceReminders.time"]
-            + PracticeReminderTexts.regularKeys + PracticeReminderTexts.comebackKeys + PracticeReminderTexts.progressKeys
+        let keys = PracticeReminderTexts.regularKeys + PracticeReminderTexts.comebackKeys + PracticeReminderTexts.progressKeys
         for key in keys {
             let full = try XCTUnwrap((all[key] as? [String: Any])?["localizations"] as? [String: Any], key)
             XCTAssertNotNil(full["he"], key)

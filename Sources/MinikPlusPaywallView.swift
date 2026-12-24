@@ -1,3 +1,5 @@
+import AppStoreCommerceKit
+import StoreKit
 import SwiftUI
 
 /// Minik Plus and Minik Plus English: the texts of the free week and the buy wall, in the
@@ -20,6 +22,78 @@ enum MinikPlusPaywallText {
         guard let price else { return locale.text("Unlock everything") }
         return String(format: locale.text("Unlock everything – %@"), price)
     }
+
+    /// The monthly plan's button (Android paywall_monthly / paywall_monthly_with_price): "₪29.90 / month" with the
+    /// App Store's price, "Monthly plan" while it is not loaded.
+    static func monthlyButton(price: String?, locale: InterfaceLocaleID) -> String {
+        guard let price else { return locale.text("Monthly plan") }
+        return String(format: locale.text("%@ / month"), price)
+    }
+
+    /// The one-time purchase's button (Android paywall_once / paywall_once_with_price).
+    static func onceButton(price: String?, locale: InterfaceLocaleID) -> String {
+        guard let price else { return locale.text("Pay once, yours forever") }
+        return String(format: locale.text("%@ once, yours forever"), price)
+    }
+
+    /// The window's main text: the two choices (Android paywall_body).
+    static func body(brandName: String, sellsMonthlyPlan: Bool, locale: InterfaceLocaleID) -> String {
+        guard sellsMonthlyPlan else {
+            // A build without the monthly plan sells only the one-time purchase.
+            return String(format: locale.text("Unlock all of %@ with a one-time purchase. No ads, no subscription."), brandName)
+        }
+        return String(
+            format: locale.text("Unlock all of %@ with a monthly plan, or with a one-time purchase that unlocks everything forever. No ads."),
+            brandName
+        )
+    }
+
+    /// What App Review 3.1.2 wants next to a subscription's price: its name and length, that it renews by itself
+    /// until cancelled, who charges it and how to cancel (Android paywall_monthly_terms, with Apple's wording).
+    static func monthlyTerms(locale: InterfaceLocaleID) -> String {
+        locale.text("Monthly plan: renews automatically every month until you cancel. Payment is charged to your Apple Account. Cancel any time in Settings, at least 24 hours before it renews.")
+    }
+
+    /// The Parent Area's plan status (Android plus_plan_*). Nil when nothing was bought.
+    static func planStatus(_ plan: MinikPlusPlan, brandName: String, locale: InterfaceLocaleID) -> String? {
+        switch plan {
+        case .none:
+            return nil
+        case .subscribed:
+            return locale.text("Your monthly plan is active.")
+        case .owned:
+            return String(format: locale.text("All of %@ is yours forever."), brandName)
+        case .ownedAndSubscribed:
+            return String(
+                format: locale.text("All of %@ is yours forever. You can cancel the monthly plan in Settings."),
+                brandName
+            )
+        }
+    }
+}
+
+/// Minik Plus: which of the two choices the window and the Parent Area offer (Android PaywallOffers). Each shows
+/// with the App Store's price; while the App Store is being asked, or when it gave neither, both show without a
+/// price (unavailable, with Try again); a choice the App Store answered without is hidden while the other one
+/// can be bought.
+struct MinikPlusChoices: Equatable {
+    let showsMonthly: Bool
+    let showsOnce: Bool
+
+    init(sellsMonthlyPlan: Bool, monthlyLoaded: Bool, onceLoaded: Bool) {
+        let nothingToSell = !monthlyLoaded && !onceLoaded
+        showsMonthly = sellsMonthlyPlan && (monthlyLoaded || nothingToSell)
+        showsOnce = onceLoaded || nothingToSell
+    }
+
+    @MainActor
+    init(_ commerce: MinikCommerceController) {
+        self.init(
+            sellsMonthlyPlan: commerce.sellsMonthlyPlan,
+            monthlyLoaded: commerce.monthlyProduct != nil,
+            onceLoaded: commerce.fullAccessProduct != nil
+        )
+    }
 }
 
 /// One full-screen view for the welcome before the free week ("Try Minik Plus free for 7 days"),
@@ -39,6 +113,8 @@ struct MinikPlusPaywallView: View {
     /// Unlocked by the grown-up check; it runs once the check's sheet has gone.
     @State private var pendingAction: MinikPlusPaywallAction?
     @State private var restoreFoundNothing = false
+    /// Apple's offer code sheet (Redeem code), after the grown-up check.
+    @State private var showsOfferCodeRedemption = false
     private let releaseInformation = MinikReleaseInformation.load()
 
     init(commerce: MinikCommerceController, variant: ProductVariant, onFreeWeekStarted: @escaping () -> Void = {}) {
@@ -78,12 +154,15 @@ struct MinikPlusPaywallView: View {
                 }
             )
         }
-        // Offline at launch, or the product not available yet: the App Store is asked again while
-        // the window is up, and a later answer fills in the price.
+        .offerCodeRedemption(isPresented: $showsOfferCodeRedemption) { _ in
+            Task { await commerce.offerCodeRedemptionFinished() }
+        }
+        // Offline at launch, or the products not available yet: the App Store is asked again while
+        // the window is up, and a later answer fills in the prices.
         .task {
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(15))
-                if commerce.fullAccessProduct == nil, !commerce.isBusy {
+                if !commerce.hasProductToSell, !commerce.isBusy {
                     await commerce.reloadStore()
                 }
             }
@@ -125,9 +204,10 @@ struct MinikPlusPaywallView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
 
-                Text(verbatim: String(
-                    format: interfaceLocale.text("Unlock all of %@ with a one-time purchase. No ads, no subscription."),
-                    brandName
+                Text(verbatim: MinikPlusPaywallText.body(
+                    brandName: brandName,
+                    sellsMonthlyPlan: commerce.sellsMonthlyPlan,
+                    locale: interfaceLocale
                 ))
                 .font(MinikPretty.bodyFont(18 * textScale))
                 .foregroundStyle(MinikPretty.navy)
@@ -176,32 +256,35 @@ struct MinikPlusPaywallView: View {
                 .accessibilityHint(Text(verbatim: interfaceLocale.text("Opens a grown-up check before contacting the App Store")))
             }
 
-            Button {
-                request(.unlock)
-            } label: {
-                HStack(spacing: 10) {
-                    MinikInkCenteredText(MinikPlusPaywallText.unlockButton(
-                        price: commerce.fullAccessProduct?.displayPrice,
-                        locale: interfaceLocale
-                    ), fontSize: 22 * textScale)
-                    // Only while the App Store is being asked. When it did not answer (or has no
-                    // such product yet) the button stays without a price, unavailable, and the
-                    // message below offers Try again.
-                    if isLoadingPrice {
-                        ProgressView()
-                            .tint(.white)
-                    }
+            // The two choices (owner, 24 December 2026; Android paywallMonthlyButton and paywallBuyButton): first
+            // the monthly plan with the line that says it renews and how to cancel, then the one-time purchase.
+            let choices = MinikPlusChoices(commerce)
+            if choices.showsMonthly {
+                VStack(spacing: 8) {
+                    choiceButton(
+                        MinikPlusPaywallText.monthlyButton(price: commerce.monthlyProduct?.displayPrice, locale: interfaceLocale),
+                        look: startsFreeWeek ? MinikPretty.PillLook.purple : MinikPretty.PillLook.warm,
+                        product: commerce.monthlyProduct,
+                        action: .subscribeMonthly
+                    )
+                    Text(verbatim: MinikPlusPaywallText.monthlyTerms(locale: interfaceLocale))
+                        .font(MinikPretty.bodyFont(13 * textScale))
+                        .foregroundStyle(MinikPretty.softInk)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal, 4)
                 }
-                .frame(maxWidth: .infinity)
             }
-            .buttonStyle(MinikPretty.HeroButtonStyle(
-                look: commerce.plusAccess == .trialNotStarted ? MinikPretty.PillLook.purple : MinikPretty.PillLook.warm,
-                fontSize: 22 * textScale,
-                minHeight: 58
-            ))
-            .disabled(commerce.isBusy || commerce.fullAccessProduct == nil)
-            .opacity(isUnlockUnavailable ? 0.55 : 1)
-            .accessibilityHint(Text(verbatim: interfaceLocale.text("Opens a grown-up check before contacting the App Store")))
+            if choices.showsOnce {
+                choiceButton(
+                    commerce.sellsMonthlyPlan
+                        ? MinikPlusPaywallText.onceButton(price: commerce.fullAccessProduct?.displayPrice, locale: interfaceLocale)
+                        : MinikPlusPaywallText.unlockButton(price: commerce.fullAccessProduct?.displayPrice, locale: interfaceLocale),
+                    look: onceLook,
+                    product: commerce.fullAccessProduct,
+                    action: .unlock
+                )
+            }
 
             if canClose {
                 // During the free week (the daily window or the chip): back to the app. Leaving
@@ -233,7 +316,65 @@ struct MinikPlusPaywallView: View {
             ))
             .disabled(commerce.isBusy)
             .accessibilityHint(Text(verbatim: interfaceLocale.text("Opens a grown-up check before restoring App Store purchases")))
+
+            if commerce.sellsMonthlyPlan {
+                // An App Store offer code (a free week or month of the monthly plan, App Review 3.1.1: no codes of
+                // the app's own). Apple's redemption sheet, after the grown-up check.
+                Button {
+                    request(.redeemCode)
+                } label: {
+                    MinikInkCenteredText(interfaceLocale.text("Redeem code"), fontSize: 18 * textScale)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(MinikPretty.HeroButtonStyle(
+                    look: MinikPretty.PillLook.white,
+                    fontSize: 18 * textScale,
+                    minHeight: 50
+                ))
+                .disabled(commerce.isBusy)
+                .accessibilityHint(Text(verbatim: interfaceLocale.text("Opens a grown-up check before contacting the App Store")))
+            }
         }
+    }
+
+    /// One of the two choices: the App Store's price, or none and unavailable while it is not loaded. The spinner
+    /// shows only while the App Store is being asked; when it did not answer (or has no such product yet) the
+    /// button stays without a price, unavailable, and the message below offers Try again.
+    private func choiceButton(
+        _ title: String,
+        look: MinikPretty.PillLook,
+        product: CommerceProduct?,
+        action: MinikPlusPaywallAction
+    ) -> some View {
+        Button {
+            request(action)
+        } label: {
+            HStack(spacing: 10) {
+                MinikInkCenteredText(title, fontSize: 22 * textScale)
+                if product == nil && commerce.status == .loading {
+                    ProgressView()
+                        .tint(.white)
+                }
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(MinikPretty.HeroButtonStyle(look: look, fontSize: 22 * textScale, minHeight: 58))
+        .disabled(commerce.isBusy || product == nil)
+        .opacity(product == nil && commerce.status != .loading ? 0.55 : 1)
+        .accessibilityHint(Text(verbatim: interfaceLocale.text("Opens a grown-up check before contacting the App Store")))
+    }
+
+    /// Before the free week: Start free week is the warm button, so the two choices are purple and blue; after it
+    /// the monthly plan is warm and the one-time purchase purple (Android activity_paywall).
+    private var startsFreeWeek: Bool {
+        commerce.plusAccess == .trialNotStarted
+    }
+
+    private var onceLook: MinikPretty.PillLook {
+        if startsFreeWeek {
+            return commerce.sellsMonthlyPlan ? MinikPretty.PillLook.blue : MinikPretty.PillLook.purple
+        }
+        return commerce.sellsMonthlyPlan ? MinikPretty.PillLook.purple : MinikPretty.PillLook.warm
     }
 
     @ViewBuilder
@@ -244,7 +385,7 @@ struct MinikPlusPaywallView: View {
                     .font(MinikPretty.bodyFont(15 * textScale))
                     .foregroundStyle(MinikPretty.softInk)
             }
-        } else if outcomeMessage != nil || isUnlockUnavailable || commerce.status == .failed {
+        } else if outcomeMessage != nil || isStoreUnavailable || commerce.status == .failed {
             VStack(spacing: 8) {
                 if let outcome = outcomeMessage {
                     Text(verbatim: outcome)
@@ -253,16 +394,16 @@ struct MinikPlusPaywallView: View {
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                if isUnlockUnavailable || commerce.status == .failed {
+                if isStoreUnavailable || commerce.status == .failed {
                     storeUnavailableMessage
                 }
             }
         }
     }
 
-    /// The App Store did not answer, or it has no full-access product yet: Unlock everything waits
-    /// without a price, and Try again asks once more (the window also asks every 15 s). The message
-    /// names the real reason; only a device that is offline is told to check the internet.
+    /// The App Store did not answer, or it has neither product yet: the choices wait without a price,
+    /// and Try again asks once more (the window also asks every 15 s). The message names the real
+    /// reason; only a device that is offline is told to check the internet.
     private var storeUnavailableMessage: some View {
         VStack(spacing: 8) {
             Text(verbatim: storeProblemMessage)
@@ -293,27 +434,32 @@ struct MinikPlusPaywallView: View {
         }
     }
 
-    /// The App Store is being asked for the price (at launch or Try again).
-    private var isLoadingPrice: Bool {
-        commerce.fullAccessProduct == nil && commerce.status == .loading
+    /// Nothing to sell: the App Store did not answer, or has neither product yet.
+    private var isStoreUnavailable: Bool {
+        !commerce.hasProductToSell && commerce.status != .loading
     }
 
-    /// Unlock everything has no product to sell: the App Store did not answer, or has none yet.
-    private var isUnlockUnavailable: Bool {
-        commerce.fullAccessProduct == nil && commerce.status != .loading
-    }
-
-    /// Privacy Policy and Support, small, each behind the grown-up check.
+    /// Privacy Policy, Terms of Use (Apple's standard EULA, App Review 3.1.2 for the monthly plan) and
+    /// Support, small, each behind the grown-up check. They wrap onto two lines where one is too narrow.
     private var links: some View {
-        HStack(spacing: 18) {
-            if releaseInformation.url(for: .privacyPolicy) != nil {
-                linkButton(interfaceLocale.text("Privacy Policy"), action: .privacyPolicy)
-            }
-            if releaseInformation.url(for: .support) != nil {
-                linkButton(interfaceLocale.text("Support"), action: .support)
-            }
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 18) { linkButtons }
+            VStack(spacing: 0) { linkButtons }
         }
         .padding(.top, 2)
+    }
+
+    @ViewBuilder
+    private var linkButtons: some View {
+        if releaseInformation.url(for: .privacyPolicy) != nil {
+            linkButton(interfaceLocale.text("Privacy Policy"), action: .privacyPolicy)
+        }
+        if releaseInformation.url(for: .termsOfUse) != nil {
+            linkButton(interfaceLocale.text("Terms of Use"), action: .termsOfUse)
+        }
+        if releaseInformation.url(for: .support) != nil {
+            linkButton(interfaceLocale.text("Support"), action: .support)
+        }
     }
 
     private func linkButton(_ title: String, action: MinikPlusPaywallAction) -> some View {
@@ -350,6 +496,10 @@ struct MinikPlusPaywallView: View {
     }
 
     private var freeWeekTerms: String {
+        if commerce.sellsMonthlyPlan {
+            // Android paywall_start_terms: no price in it, the two buttons carry the prices.
+            return interfaceLocale.text("After the free week, the whole app is locked until you choose the monthly plan or the one-time purchase.")
+        }
         guard let price = commerce.fullAccessProduct?.displayPrice else {
             return interfaceLocale.text("Your free week lasts 7 days. After that, the whole app is locked until you unlock it with a one-time purchase.")
         }
@@ -366,6 +516,9 @@ struct MinikPlusPaywallView: View {
         case .notAnswering:
             return interfaceLocale.text("The App Store isn't answering right now. Please try again in a little while.")
         case .productUnavailable:
+            if commerce.sellsMonthlyPlan {
+                return interfaceLocale.text("Purchases aren't available in the App Store right now. Please try again later.")
+            }
             return interfaceLocale.text("Unlock everything isn't available in the App Store right now. Please try again later.")
         case .purchasesNotAllowed:
             return interfaceLocale.text("Purchases are turned off on this device. A parent can allow them in Settings > Screen Time.")
@@ -428,6 +581,10 @@ struct MinikPlusPaywallView: View {
             }
         case .unlock:
             Task { await commerce.purchaseFullAccess() }
+        case .subscribeMonthly:
+            Task { await commerce.purchaseMonthlyPlan() }
+        case .redeemCode:
+            showsOfferCodeRedemption = true
         case .restore:
             Task {
                 await commerce.restorePurchases()
@@ -435,6 +592,8 @@ struct MinikPlusPaywallView: View {
             }
         case .privacyPolicy:
             if let url = releaseInformation.url(for: .privacyPolicy) { openURL(url) }
+        case .termsOfUse:
+            if let url = releaseInformation.url(for: .termsOfUse) { openURL(url) }
         case .support:
             if let url = releaseInformation.url(for: .support) { openURL(url) }
         }
@@ -444,8 +603,11 @@ struct MinikPlusPaywallView: View {
 private enum MinikPlusPaywallAction: String, Identifiable {
     case startFreeWeek
     case unlock
+    case subscribeMonthly
     case restore
+    case redeemCode
     case privacyPolicy
+    case termsOfUse
     case support
 
     var id: String { rawValue }

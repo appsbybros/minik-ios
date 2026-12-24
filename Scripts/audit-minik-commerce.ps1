@@ -12,7 +12,9 @@ function Require-Pattern([string]$Path, [string]$Pattern, [string]$Message) {
 
 Require-Pattern 'project.yml' 'AppStoreCommerceKit:[\s\S]*path: Packages/AppStoreCommerceKit' 'local commerce package is not declared'
 Require-Pattern 'project.yml' 'MinikRemoveAdsProductIdentifier: \$\(MINIK_REMOVE_ADS_PRODUCT_IDENTIFIER\)' 'injectable product-ID Info hook missing'
-Require-Pattern 'Sources/MinikCommerce.swift' 'supportedProductKinds: \[\.nonConsumable\]' 'Remove Ads must be a non-consumable'
+# Remove Ads, full access and the free week are non-consumables; only Minik Plus's monthly plan adds the
+# auto-renewable subscription kind (owner, 24 December 2026), and never a consumable.
+Require-Pattern 'Sources/MinikCommerce.swift' 'monthlyProductID == nil \? \[\.nonConsumable\] : \[\.nonConsumable, \.autoRenewableSubscription\]' 'Remove Ads must be a non-consumable; only the monthly plan is a subscription'
 Require-Pattern 'Sources/MinikCommerce.swift' 'StoreKitCommerceStore\(' 'production StoreKit adapter is not composed'
 Require-Pattern 'Sources/MinikCommerce.swift' 'transactionUpdates\(\)' 'transaction update listener missing'
 Require-Pattern 'Sources/MinikCommerce.swift' 'refreshEntitlements\(\)' 'entitlement reconciliation missing'

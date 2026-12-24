@@ -42,8 +42,9 @@ targetTemplates:
         MINIK_ADS_APPLICATION_IDENTIFIER: "ca-app-pub-3940256099942544~1458002511"
         MINIK_INTERSTITIAL_AD_UNIT_IDENTIFIER: ""
         MINIK_PRIVACY_POLICY_URL: https://miniklearn.com/privacy
-        # No Terms of Use link: the apps sell only the one-time Remove Ads (no subscription),
-        # so Apple's standard EULA applies. The earlier link was Easy Call & Answer's terms.
+        # No Terms of Use link: these apps sell only one-time purchases (no subscription), so
+        # Apple's standard EULA applies. The earlier link was Easy Call & Answer's terms. Minik Plus
+        # and Minik Plus English sell the monthly plan and link Apple's standard EULA (their targets).
         MINIK_TERMS_OF_USE_URL: ""
         MINIK_SUPPORT_URL: https://miniklearn.com/contact
         # The app's App Store ID (App Store Connect > App Information > Apple ID), digits only.
@@ -153,11 +154,12 @@ targets:
         UISupportedInterfaceOrientations~ipad:REPLACE:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationPortraitUpsideDown
-        # No ads (owner, 12 November 2026): a free week, then a one-time purchase
-        # (Sources/MinikPlusAccess.swift, docs/minik-plus-paywall-ios.md).
+        # No ads (owner, 12 November 2026): a free week, then the monthly plan (owner, 24 December
+        # 2026) or the one-time purchase (Sources/MinikPlusAccess.swift, docs/minik-plus-paywall-ios.md).
         MinikFullAccessProductIdentifier: $(MINIK_FULL_ACCESS_PRODUCT_IDENTIFIER)
         MinikFreeWeekProductIdentifier: $(MINIK_FREE_WEEK_PRODUCT_IDENTIFIER)
         MinikLegacyRemoveAdsProductIdentifier: $(MINIK_LEGACY_REMOVE_ADS_PRODUCT_IDENTIFIER)
+        MinikMonthlyProductIdentifier: $(MINIK_MONTHLY_PRODUCT_IDENTIFIER)
     settings:
       base:
         MINIK_APP_ICON_NAME: MinikPlusAppIcon
@@ -174,6 +176,12 @@ targets:
         MINIK_FULL_ACCESS_PRODUCT_IDENTIFIER: minik_plus_full_acces
         MINIK_FREE_WEEK_PRODUCT_IDENTIFIER: minik_plus_free_week
         MINIK_LEGACY_REMOVE_ADS_PRODUCT_IDENTIFIER: remove_ads_minik
+        # The monthly plan: an auto-renewable subscription in its own subscription group
+        # (appstore/subscriptions/, Scripts/appstore-subscription.py).
+        MINIK_MONTHLY_PRODUCT_IDENTIFIER: minik_plus_monthly
+        # The monthly plan is a subscription: the window and the Parent Area link the Terms of Use
+        # (App Review 3.1.2), here Apple's standard EULA.
+        MINIK_TERMS_OF_USE_URL: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
         CODE_SIGN_ENTITLEMENTS: Resources/Entitlements/MinikLanguage.entitlements
         MINIK_FIREBASE_PLIST_PATH: "$(SRCROOT)/Config/Firebase/MinikPlus/GoogleService-Info.plist"
         PRODUCT_NAME: MinikPlus
@@ -267,11 +275,12 @@ targets:
         UISupportedInterfaceOrientations~ipad:REPLACE:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationPortraitUpsideDown
-        # No ads (owner, 12 November 2026): a free week, then a one-time purchase
-        # (Sources/MinikPlusAccess.swift, docs/minik-plus-paywall-ios.md).
+        # No ads (owner, 12 November 2026): a free week, then the monthly plan (owner, 24 December
+        # 2026) or the one-time purchase (Sources/MinikPlusAccess.swift, docs/minik-plus-paywall-ios.md).
         MinikFullAccessProductIdentifier: $(MINIK_FULL_ACCESS_PRODUCT_IDENTIFIER)
         MinikFreeWeekProductIdentifier: $(MINIK_FREE_WEEK_PRODUCT_IDENTIFIER)
         MinikLegacyRemoveAdsProductIdentifier: $(MINIK_LEGACY_REMOVE_ADS_PRODUCT_IDENTIFIER)
+        MinikMonthlyProductIdentifier: $(MINIK_MONTHLY_PRODUCT_IDENTIFIER)
     settings:
       base:
         # The same rainbow icon as Minik Plus (owner, 2 November 2026); the set holds a byte copy of
@@ -290,6 +299,12 @@ targets:
         MINIK_FULL_ACCESS_PRODUCT_IDENTIFIER: minik_english_full_acces
         MINIK_FREE_WEEK_PRODUCT_IDENTIFIER: minik_english_free_week
         MINIK_LEGACY_REMOVE_ADS_PRODUCT_IDENTIFIER: remove_ads_minik_english
+        # The monthly plan: an auto-renewable subscription in its own subscription group
+        # (appstore/subscriptions/, Scripts/appstore-subscription.py).
+        MINIK_MONTHLY_PRODUCT_IDENTIFIER: minik_english_monthly
+        # The monthly plan is a subscription: the window and the Parent Area link the Terms of Use
+        # (App Review 3.1.2), here Apple's standard EULA.
+        MINIK_TERMS_OF_USE_URL: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
         CODE_SIGN_ENTITLEMENTS: Resources/Entitlements/MinikLanguage.entitlements
         MINIK_FIREBASE_PLIST_PATH: "$(SRCROOT)/Config/Firebase/MinikPlusEnglish/GoogleService-Info.plist"
         PRODUCT_NAME: MinikPlusEnglish
