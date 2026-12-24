@@ -227,18 +227,13 @@ private actor RewardCoveragePublicLeaderboardStateStore: PublicLeaderboardStateS
     init(enabled: Bool) {
         state = PublicLeaderboardLocalState(
             participationEnabled: enabled,
-            selectedAlias: PublicLeaderboardAlias(
-                adjective: .bright,
-                noun: .otter,
-                number: 27,
-                avatar: .star
-            ),
+            selectedAlias: "Dani",
             pendingCandidate: nil
         )
     }
 
     func loadState() async -> PublicLeaderboardLocalState { state }
     func saveState(_ state: PublicLeaderboardLocalState) async throws { self.state = state }
-    func selectedPublicAlias() async -> PublicLeaderboardAlias? { state.selectedAlias }
+    func selectedPublicAlias() async -> String? { state.selectedAlias }
     func isLeaderboardParticipationEnabled() async -> Bool { state.participationEnabled }
 }

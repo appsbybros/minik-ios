@@ -160,9 +160,14 @@ actor RewardRecordSubmissionService {
         return scorePosition != nil || streakPosition != nil ? .publicAliasRequired : .noNewRecord
     }
 
-    func selectPublicAliasAndRetry(_ alias: PublicLeaderboardAlias) async -> RewardRecordSyncResult {
+    /// "Save record" in the "New record!" dialog (Android LeaderboardState.chooseAlias): the typed name,
+    /// trimmed, is kept for this child's later records and the waiting best is published. A name that
+    /// breaks the rules (PublicLeaderboardName) is not saved; the dialog asks again.
+    func selectPublicAliasAndRetry(_ alias: String) async -> RewardRecordSyncResult {
+        let name = PublicLeaderboardName.normalize(alias)
+        guard PublicLeaderboardName.isValid(name) else { return .publicAliasRequired }
         var localState = await localStateStore.loadState()
-        localState.selectedAlias = alias
+        localState.selectedAlias = name
         do {
             try await localStateStore.saveState(localState)
         } catch {
@@ -341,7 +346,9 @@ struct RemoteRecordsDeletion: Equatable, Sendable {
 
 protocol RemoteRecordsDataSource: Sendable {
     func query(_ query: RemoteRecordsQuery) async throws -> RemoteRecordsQueryResult
-    func mergeAtomically(_ writes: [RemoteRecordsWrite]) async throws
+    /// Writes each record whole, as Android's transaction.set: a field an earlier version wrote and
+    /// this one does not (the generated aliases' avatar_id) does not survive.
+    func replaceAtomically(_ writes: [RemoteRecordsWrite]) async throws
     func deleteAtomically(_ deletions: [RemoteRecordsDeletion]) async throws
 }
 
@@ -394,10 +401,10 @@ struct AuthenticatedRemoteRecordsDataSource: RemoteRecordsDataSource {
         return try await dataSource.query(query)
     }
 
-    func mergeAtomically(_ writes: [RemoteRecordsWrite]) async throws {
+    func replaceAtomically(_ writes: [RemoteRecordsWrite]) async throws {
         guard !writes.isEmpty else { return }
         _ = try await authentication.ensureAuthenticated()
-        try await dataSource.mergeAtomically(writes)
+        try await dataSource.replaceAtomically(writes)
     }
 
     func deleteAtomically(_ deletions: [RemoteRecordsDeletion]) async throws {
@@ -516,7 +523,9 @@ actor AndroidCompatibleRecordsRepository: RecordsRepository {
         guard await participationProvider.isLeaderboardParticipationEnabled() else {
             throw RemoteRecordsRepositoryError.participationDisabled
         }
-        guard let publicAlias = await publicAliasProvider.selectedPublicAlias() else {
+        // Android LeaderboardContract.payload: only a name that keeps the rules is published.
+        guard let publicAlias = await publicAliasProvider.selectedPublicAlias(),
+              PublicLeaderboardName.isValid(publicAlias) else {
             throw RemoteRecordsRepositoryError.publicAliasRequired
         }
 
@@ -599,7 +608,7 @@ actor AndroidCompatibleRecordsRepository: RecordsRepository {
         }
         do {
             try await ownershipStore.ensureOwnership(of: playerID)
-            try await dataSource.mergeAtomically(writes)
+            try await dataSource.replaceAtomically(writes)
             return .saved(placements)
         } catch {
             throw RemoteRecordsRepositoryError.saveFailed
@@ -669,7 +678,7 @@ actor AndroidCompatibleRecordsRepository: RecordsRepository {
             score: document.integer(RemoteRecordsSchema.score),
             correctAnswersInRow: document.integer(RemoteRecordsSchema.correctAnswersInRow),
             dateAchieved: document.date(RemoteRecordsSchema.dateAchieved),
-            publicAlias: PublicLeaderboardAlias.validatedRemoteAlias(
+            publicAlias: PublicLeaderboardName.validatedRemoteName(
                 document.string(RemoteRecordsSchema.userName)
             ) ?? "",
             avatarID: document.validatedAvatarID(RemoteRecordsSchema.avatarID)
@@ -692,7 +701,7 @@ actor AndroidCompatibleRecordsRepository: RecordsRepository {
             playerID: document.string(RemoteRecordsSchema.playerID),
             correctAnswersInRow: document.integer(RemoteRecordsSchema.correctAnswersInRow),
             dateAchieved: document.date(RemoteRecordsSchema.dateAchieved),
-            publicAlias: PublicLeaderboardAlias.validatedRemoteAlias(
+            publicAlias: PublicLeaderboardName.validatedRemoteName(
                 document.string(RemoteRecordsSchema.userName)
             ) ?? "",
             avatarID: document.validatedAvatarID(RemoteRecordsSchema.avatarID)
@@ -701,42 +710,35 @@ actor AndroidCompatibleRecordsRepository: RecordsRepository {
 
     private static func scoreFields(
         playerID: String,
-        publicAlias: PublicLeaderboardAlias,
+        publicAlias: String,
         points: Int64,
         bestStreak: Int64
     ) -> [String: RemoteRecordValue] {
-        var fields: [String: RemoteRecordValue] = [
+        [
             RemoteRecordsSchema.appID: .string(RemoteRecordsConfiguration.appID),
             RemoteRecordsSchema.playerID: .string(playerID),
             RemoteRecordsSchema.score: .integer(points),
             RemoteRecordsSchema.correctAnswersInRow: .integer(bestStreak),
             RemoteRecordsSchema.dateAchieved: .serverTimestamp,
-            // user_name is the legacy Android field name. Its value is always
-            // the curated public alias, never a local child/profile name.
-            RemoteRecordsSchema.userName: .string(publicAlias.publicAlias)
+            // user_name is the legacy Android field name. Its value is always the public
+            // name the child typed for the leaderboard, never a local child/profile name.
+            // As on Android, no avatar_id is written.
+            RemoteRecordsSchema.userName: .string(publicAlias)
         ]
-        if let avatarID = publicAlias.avatarID {
-            fields[RemoteRecordsSchema.avatarID] = .string(avatarID)
-        }
-        return fields
     }
 
     private static func streakFields(
         playerID: String,
-        publicAlias: PublicLeaderboardAlias,
+        publicAlias: String,
         bestStreak: Int64
     ) -> [String: RemoteRecordValue] {
-        var fields: [String: RemoteRecordValue] = [
+        [
             RemoteRecordsSchema.appID: .string(RemoteRecordsConfiguration.appID),
             RemoteRecordsSchema.playerID: .string(playerID),
             RemoteRecordsSchema.correctAnswersInRow: .integer(bestStreak),
             RemoteRecordsSchema.dateAchieved: .serverTimestamp,
-            RemoteRecordsSchema.userName: .string(publicAlias.publicAlias)
+            RemoteRecordsSchema.userName: .string(publicAlias)
         ]
-        if let avatarID = publicAlias.avatarID {
-            fields[RemoteRecordsSchema.avatarID] = .string(avatarID)
-        }
-        return fields
     }
 }
 

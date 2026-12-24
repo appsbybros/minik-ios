@@ -71,7 +71,6 @@ struct MinikActivityHubView: View {
     /// Android LevelUpDialogFragment while it is open.
     @State private var languageLevelUp: LanguageLevelUpAnnouncement?
     @State private var publicAliasPromptIsPresented = false
-    @State private var publicAliasChoices: [PublicLeaderboardAlias] = []
     @State private var publicAliasIsSaving = false
     @State private var pendingPublicationNoticeIsPresented = false
     @State private var lastPendingNoticeKey: String?
@@ -461,6 +460,23 @@ struct MinikActivityHubView: View {
             mathActivitySessionID = ActivitySessionID()
         } else if scene == "progress" {
             route = .progress
+        } else if let nameScene = PublicLeaderboardNameQAScene.current {
+            // QA captures only: the "New record!" dialog, or the Parent Area's Online leaderboard page.
+            if nameScene.opensParentArea {
+                let scope = RewardScope(ownerID: childProfiles.activeLearner.rewardOwnerID, product: configuration.variant)
+                let name = nameScene == .parentsNamed
+                    ? PublicLeaderboardNameQAScene.sampleName(for: interfaceLocaleController.selectedLocale)
+                    : nil
+                Task {
+                    await PublicLeaderboardNameQAScene.saveName(name, scope: scope)
+                    await MainActor.run {
+                        parentAreaVisit.grownUpCheckPassed()
+                        route = .parentArea
+                    }
+                }
+            } else {
+                publicAliasPromptIsPresented = true
+            }
         } else if scene == "parents" {
             // App Store screenshot captures only.
             parentAreaVisit.grownUpCheckPassed()
@@ -2031,96 +2047,18 @@ struct MinikActivityHubView: View {
         }
     }
 
+    /// Android's "New record!" dialog: the child types the public leaderboard name.
     private var publicAliasPrompt: some View {
-        ZStack {
-            Color.black.opacity(0.38).ignoresSafeArea()
-            VStack(spacing: 18) {
-                Text("Great score!")
-                    .font(.title.bold())
-                    .foregroundStyle(Color(red: 0.12, green: 0.37, blue: 0.46))
-                Text("Choose a fun public alias for the online leaderboard.")
-                    .font(.body.weight(.medium))
-                    .multilineTextAlignment(.center)
-                    .foregroundStyle(Color(red: 0.27, green: 0.45, blue: 0.53))
-
-                VStack(spacing: 10) {
-                    ForEach(publicAliasChoices) { alias in
-                        Button {
-                            selectPublicAlias(alias)
-                        } label: {
-                            publicAliasChoiceLabel(alias)
-                        }
-                        .buttonStyle(MinikPretty.PressScaleStyle())
-                        .disabled(publicAliasIsSaving)
-                        .opacity(publicAliasIsSaving ? 0.5 : 1)
-                    }
-                }
-
-                Button("Show different aliases") { rerollPublicAliases() }
-                    .buttonStyle(.plain)
-                    .disabled(publicAliasIsSaving)
-
-                Text("Nothing is shared before you choose a public alias.")
-                    .font(.footnote.weight(.medium))
-                    .multilineTextAlignment(.center)
-                    .foregroundStyle(Color(red: 0.35, green: 0.47, blue: 0.52))
-
-                HStack(spacing: 14) {
-                    Button("Not now") {
-                        publicAliasPromptIsPresented = false
-                        Task { await rewardRecordSubmissionService.dismissPublicAliasPrompt() }
-                    }
-                        .buttonStyle(.bordered)
-                        .disabled(publicAliasIsSaving)
-                }
-                if publicAliasIsSaving {
-                    ProgressView()
-                        .accessibilityLabel(String(localized: "Choosing alias"))
-                }
+        PublicLeaderboardNameDialog(
+            isSaving: publicAliasIsSaving,
+            qaScene: PublicLeaderboardNameQAScene.current,
+            onSave: selectPublicAlias,
+            onNotNow: {
+                publicAliasPromptIsPresented = false
+                Task { await rewardRecordSubmissionService.dismissPublicAliasPrompt() }
             }
-            // Narrower margins than the other notices, so the aliases keep the width
-            // of a 375-point iPhone (the owner's QA, 25 October 2026: they were cut).
-            .padding(20)
-            .frame(maxWidth: 480)
-            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
-            // The fixed teal and navy text needs the light card in Dark Mode too.
-            .environment(\.colorScheme, .light)
-            .padding(16)
-        }
+        )
         .transition(.opacity)
-        .accessibilityAddTraits(.isModal)
-    }
-
-    /// One alias to choose: the whole alias, wrapped onto a second line when it
-    /// is too wide (never cut), in navy on white with the design's lavender rim.
-    private func publicAliasChoiceLabel(_ alias: PublicLeaderboardAlias) -> some View {
-        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
-        return HStack(spacing: 10) {
-            if let avatar = alias.avatar {
-                Image(systemName: avatar.symbolName)
-                    .foregroundStyle(MinikPretty.purple)
-                    .frame(width: 24)
-            }
-            Text(verbatim: alias.publicAlias)
-                .font(.headline)
-                .foregroundStyle(MinikPretty.navy)
-                .multilineTextAlignment(.leading)
-                .lineLimit(2)
-                .minimumScaleFactor(0.75)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .layoutPriority(1)
-            Image(systemName: "checkmark.circle")
-                .foregroundStyle(MinikPretty.purple)
-                .accessibilityHidden(true)
-        }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 10)
-        .frame(maxWidth: .infinity, minHeight: 50)
-        .background(Color.white, in: shape)
-        .overlay {
-            shape.strokeBorder(MinikPretty.lavenderRim, lineWidth: 1.5)
-        }
-        .contentShape(shape)
     }
 
     private var pendingPublicationNotice: some View {
@@ -2156,7 +2094,6 @@ struct MinikActivityHubView: View {
     private func handleRecordSubmission(_ result: RewardRecordSyncResult, noticeKey: String? = nil) {
         switch result {
         case .publicAliasRequired:
-            rerollPublicAliases()
             publicAliasPromptIsPresented = true
         case .participationDisabled, .notConfigured:
             publicAliasPromptIsPresented = false
@@ -2176,7 +2113,7 @@ struct MinikActivityHubView: View {
         }
     }
 
-    private func selectPublicAlias(_ alias: PublicLeaderboardAlias) {
+    private func selectPublicAlias(_ alias: String) {
         publicAliasIsSaving = true
         Task {
             let result = await rewardRecordSubmissionService.selectPublicAliasAndRetry(alias)
@@ -2186,10 +2123,6 @@ struct MinikActivityHubView: View {
                 handleRecordSubmission(result)
             }
         }
-    }
-
-    private func rerollPublicAliases() {
-        publicAliasChoices = PublicLeaderboardAliasGenerator().choices()
     }
 
     /// Like Android Math, a finished Math round is an ad opportunity.

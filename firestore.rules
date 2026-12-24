@@ -28,13 +28,19 @@ service cloud.firestore {
       return playerID == data.player_id && ownsPlayerID(playerID);
     }
 
-    function isCuratedAlias(value) {
+    // The public name, as in Android's live rules (Minik firebase/firestore.rules, hasValidV2Common):
+    // 1-32 characters with no space at either end. The apps publish the name the child typed
+    // (at most five characters, Android PublicAliases and iOS PublicLeaderboardName); records that
+    // earlier iOS versions published with a generated alias ("Bright Otter 27") still fit.
+    function isPublicName(value) {
       return value is string
-        && value.size() >= 7
+        && value.size() >= 1
         && value.size() <= 32
-        && value.matches('^(Bright|Brave|Clever|Cosmic|Friendly|Happy|Mighty|Playful|Quick|Sunny|Super|Wise) (Dolphin|Fox|Koala|Lion|Otter|Owl|Panda|Penguin|Rabbit|Tiger|Turtle|Whale) ([1-9]|[1-9][0-9])$');
+        && value.matches('^\\S(.*\\S)?$');
     }
 
+    // Optional, as in Android's live rules: the apps no longer write it, but records that earlier
+    // iOS versions published with an avatar stay valid until they are replaced.
     function hasValidAvatar(data) {
       return !('avatar_id' in data)
         || (data.avatar_id is string
@@ -44,7 +50,7 @@ service cloud.firestore {
     function hasCommonValues(data) {
       return data.app_id == '3'
         && isSecurePlayerID(data.player_id)
-        && isCuratedAlias(data.user_name)
+        && isPublicName(data.user_name)
         && hasValidAvatar(data)
         && data.correct_answers_in_row is int
         && data.correct_answers_in_row >= 0

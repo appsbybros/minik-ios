@@ -5,12 +5,8 @@ private let testSecurePlayerID = "v2_00000000-0000-4000-8000-000000000001"
 
 final class RemoteRecordsTests: XCTestCase {
     private let scope = RewardScope(ownerID: .localDefault, product: .minikPlus)
-    private let alias = PublicLeaderboardAlias(
-        adjective: .bright,
-        noun: .otter,
-        number: 27,
-        avatar: .star
-    )!
+    /// A public name the child typed (Android PublicAliases: at most five characters).
+    private let alias = "Dani"
 
     func testAndroidCompatibleConfigurationPreservesProductCollections() throws {
         let plus = try XCTUnwrap(RemoteRecordsConfiguration.androidCompatible(for: .minikPlus))
@@ -33,7 +29,7 @@ final class RemoteRecordsTests: XCTestCase {
             "score": .integer(64),
             "correct_answers_in_row": .integer(9),
             "date_achived": .date(Date(timeIntervalSince1970: 1_700_000_000)),
-            "user_name": .string(alias.publicAlias)
+            "user_name": .string(alias)
         ]
         let dataSource = FakeRemoteRecordsDataSource(results: [
             "score_records": RemoteRecordsQueryResult(
@@ -48,17 +44,15 @@ final class RemoteRecordsTests: XCTestCase {
         XCTAssertEqual(decoded.first?.playerID, "android-player")
         XCTAssertEqual(decoded.first?.score, 64)
         XCTAssertEqual(decoded.first?.correctAnswersInRow, 9)
-        XCTAssertEqual(decoded.first?.publicAlias, alias.publicAlias)
+        XCTAssertEqual(decoded.first?.publicAlias, alias)
 
         let writeSource = FakeRemoteRecordsDataSource(results: emptyResults())
         _ = try await makeRepository(dataSource: writeSource).submit(candidate(points: 64, streak: 9))
         let writeBatches = await writeSource.recordedWriteBatches()
         let writes = writeBatches.flatMap { $0 }
         let scoreWrite = try XCTUnwrap(writes.first { $0.collection == "score_records" })
-        XCTAssertEqual(
-            Set(scoreWrite.fields.keys),
-            Set(androidFields.keys).union(["avatar_id"])
-        )
+        // The same fields as Android's record, and no avatar_id (Android LeaderboardContract.payload).
+        XCTAssertEqual(Set(scoreWrite.fields.keys), Set(androidFields.keys))
         XCTAssertEqual(scoreWrite.fields["date_achived"], .serverTimestamp)
     }
 
@@ -83,8 +77,8 @@ final class RemoteRecordsTests: XCTestCase {
                     score: 42,
                     streak: 7,
                     date: date,
-                    publicAlias: alias.publicAlias,
-                    avatarID: alias.avatarID
+                    publicAlias: "Bright Otter 27",
+                    avatarID: "star"
                 )],
                 isFromCache: false
             ),
@@ -110,8 +104,9 @@ final class RemoteRecordsTests: XCTestCase {
             score: 42,
             correctAnswersInRow: 7,
             dateAchieved: date,
-            publicAlias: alias.publicAlias,
-            avatarID: alias.avatarID
+            // A record an earlier iOS version published with its generated alias and avatar.
+            publicAlias: "Bright Otter 27",
+            avatarID: "star"
         )])
         XCTAssertEqual(snapshot.streakRecords.first?.correctAnswersInRow, 12)
         // An Android player's approved public name is shown as written.
@@ -216,8 +211,8 @@ final class RemoteRecordsTests: XCTestCase {
             "date_achived", "user_name", "avatar_id"
         ]
         XCTAssertTrue(writes.allSatisfy { Set($0.fields.keys).isSubset(of: allowedKeys) })
-        XCTAssertTrue(writes.allSatisfy { $0.fields["user_name"] == .string(alias.publicAlias) })
-        XCTAssertTrue(writes.allSatisfy { $0.fields["avatar_id"] == .string("star") })
+        XCTAssertTrue(writes.allSatisfy { $0.fields["user_name"] == .string(alias) })
+        XCTAssertTrue(writes.allSatisfy { $0.fields["avatar_id"] == nil })
         XCTAssertFalse(writes.contains { write in
             write.fields.values.contains(.string(localChildName))
         })
@@ -238,7 +233,7 @@ final class RemoteRecordsTests: XCTestCase {
                     playerID: testSecurePlayerID,
                     score: 50,
                     streak: 8,
-                    publicAlias: alias.publicAlias
+                    publicAlias: alias
                 )],
                 isFromCache: false
             ),
@@ -247,7 +242,7 @@ final class RemoteRecordsTests: XCTestCase {
                     id: testSecurePlayerID,
                     playerID: testSecurePlayerID,
                     streak: 8,
-                    publicAlias: alias.publicAlias
+                    publicAlias: alias
                 )],
                 isFromCache: false
             )
@@ -285,7 +280,7 @@ final class RemoteRecordsTests: XCTestCase {
 
         let aliasResult = await service.selectPublicAliasAndRetry(alias)
         guard case .saved = aliasResult else {
-            return XCTFail("Expected curated alias selection to publish the pending record.")
+            return XCTFail("Expected the typed public name to publish the pending record.")
         }
         queries = await dataSource.recordedQueries()
         writeBatches = await dataSource.recordedWriteBatches()
@@ -496,7 +491,7 @@ final class RemoteRecordsTests: XCTestCase {
         }
         let firstWriteBatches = await dataSource.recordedWriteBatches()
         let firstBatch = try XCTUnwrap(firstWriteBatches.first)
-        XCTAssertTrue(firstBatch.allSatisfy { $0.fields["user_name"] == .string(alias.publicAlias) })
+        XCTAssertTrue(firstBatch.allSatisfy { $0.fields["user_name"] == .string(alias) })
 
         let disableResult = await service.setParticipationEnabled(false)
         XCTAssertEqual(disableResult, .noEligibleValue)
@@ -564,36 +559,22 @@ final class RemoteRecordsTests: XCTestCase {
         XCTAssertNotNil(stateAfterDeletion.pendingCandidate)
     }
 
-    func testAliasGeneratorProducesOnlyCuratedTypedValuesAndRejectsFreeText() throws {
-        var generator = SeededGenerator(seed: 0xC0FFEE)
-        let choices = PublicLeaderboardAliasGenerator().choices(count: 24, using: &generator)
-
-        XCTAssertEqual(choices.count, 24)
-        XCTAssertEqual(Set(choices).count, choices.count)
-        XCTAssertTrue(choices.allSatisfy { PublicLeaderboardAlias.numberRange.contains($0.number) })
-        XCTAssertTrue(choices.allSatisfy {
-            PublicLeaderboardAlias.validatedRemoteAlias($0.publicAlias) == $0.publicAlias
-        })
-        // iOS's own alias stays curated: free text never decodes as this device's alias.
-        let arbitraryJSON = Data(#"{"adjective":"Uncurated","noun":"Otter","number":27,"avatar":"star"}"#.utf8)
-        XCTAssertThrowsError(try JSONDecoder().decode(PublicLeaderboardAlias.self, from: arbitraryJSON))
-    }
-
-    /// Android's approved public names (typed, at most five characters) are shown as written, like
-    /// iOS aliases, under the shared Firestore user_name contract (1...32 characters, no outer spaces).
+    /// The public names typed on Android and iOS (at most five characters), and the generated aliases of
+    /// earlier iOS versions, are shown as written under the shared Firestore user_name contract
+    /// (1...32 characters, no outer spaces).
     func testRemoteNamesFromEitherPlatformAreShownUnderTheSharedContract() {
-        XCTAssertEqual(PublicLeaderboardAlias.validatedRemoteAlias("Maya"), "Maya")
-        XCTAssertEqual(PublicLeaderboardAlias.validatedRemoteAlias("נועה"), "נועה")
-        XCTAssertEqual(PublicLeaderboardAlias.validatedRemoteAlias("  Tom1 "), "Tom1")
-        XCTAssertEqual(PublicLeaderboardAlias.validatedRemoteAlias("Bright Otter 27"), "Bright Otter 27")
-        XCTAssertEqual(PublicLeaderboardAlias.validatedRemoteAlias(String(repeating: "a", count: 32)),
+        XCTAssertEqual(PublicLeaderboardName.validatedRemoteName("Maya"), "Maya")
+        XCTAssertEqual(PublicLeaderboardName.validatedRemoteName("נועה"), "נועה")
+        XCTAssertEqual(PublicLeaderboardName.validatedRemoteName("  Tom1 "), "Tom1")
+        XCTAssertEqual(PublicLeaderboardName.validatedRemoteName("Bright Otter 27"), "Bright Otter 27")
+        XCTAssertEqual(PublicLeaderboardName.validatedRemoteName(String(repeating: "a", count: 32)),
                        String(repeating: "a", count: 32))
-        XCTAssertNil(PublicLeaderboardAlias.validatedRemoteAlias(String(repeating: "a", count: 33)))
-        XCTAssertNil(PublicLeaderboardAlias.validatedRemoteAlias(""))
-        XCTAssertNil(PublicLeaderboardAlias.validatedRemoteAlias("   "))
-        XCTAssertNil(PublicLeaderboardAlias.validatedRemoteAlias("Ma\nya"))
-        XCTAssertNil(PublicLeaderboardAlias.validatedRemoteAlias("Ma\u{202E}ya"))
-        XCTAssertNil(PublicLeaderboardAlias.validatedRemoteAlias("Ma\u{2066}ya"))
+        XCTAssertNil(PublicLeaderboardName.validatedRemoteName(String(repeating: "a", count: 33)))
+        XCTAssertNil(PublicLeaderboardName.validatedRemoteName(""))
+        XCTAssertNil(PublicLeaderboardName.validatedRemoteName("   "))
+        XCTAssertNil(PublicLeaderboardName.validatedRemoteName("Ma\nya"))
+        XCTAssertNil(PublicLeaderboardName.validatedRemoteName("Ma\u{202E}ya"))
+        XCTAssertNil(PublicLeaderboardName.validatedRemoteName("Ma\u{2066}ya"))
     }
 
     func testAliasAndParticipationPreferencePersistIndependentlyPerLocalProfile() async throws {
@@ -875,7 +856,7 @@ private actor InMemoryPublicLeaderboardStateStore: PublicLeaderboardStateStoring
 
     func loadState() async -> PublicLeaderboardLocalState { state }
     func saveState(_ state: PublicLeaderboardLocalState) async throws { self.state = state }
-    func selectedPublicAlias() async -> PublicLeaderboardAlias? { state.selectedAlias }
+    func selectedPublicAlias() async -> String? { state.selectedAlias }
     func isLeaderboardParticipationEnabled() async -> Bool { state.participationEnabled }
 }
 
@@ -911,7 +892,7 @@ private actor FakeRemoteRecordsDataSource: RemoteRecordsDataSource, RemoteRecord
         return result
     }
 
-    func mergeAtomically(_ writes: [RemoteRecordsWrite]) async throws {
+    func replaceAtomically(_ writes: [RemoteRecordsWrite]) async throws {
         writeBatches.append(writes)
     }
 
@@ -972,18 +953,5 @@ private actor FailingRecordsRepository: RecordsRepository {
 
     func deleteParticipantRecords() async throws {
         throw RemoteRecordsRepositoryError.deleteFailed
-    }
-}
-
-private struct SeededGenerator: RandomNumberGenerator {
-    private var state: UInt64
-
-    init(seed: UInt64) {
-        state = seed
-    }
-
-    mutating func next() -> UInt64 {
-        state = state &* 6_364_136_223_846_793_005 &+ 1
-        return state
     }
 }

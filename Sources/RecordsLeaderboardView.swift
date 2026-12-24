@@ -593,7 +593,7 @@ struct RecordsLeaderboardView: View {
     private static let scoreInk = MinikPretty.color(0x4938B5)
     private static let streakInk = MinikPretty.color(0x009688)
 
-    /// Public names arrive as published by either platform (PublicLeaderboardAlias.validatedRemoteAlias);
+    /// Public names arrive as published by either platform (PublicLeaderboardName.validatedRemoteName);
     /// only an empty or unsafe name shows as "Player".
     private func displayName(for row: RecordRow) -> String {
         row.publicAlias.isEmpty ? String(localized: "Player") : row.publicAlias

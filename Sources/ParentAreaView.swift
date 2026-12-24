@@ -31,9 +31,9 @@ struct ParentAreaView: View {
     @State private var encouragementEnabled: Bool
     @State private var mathReadAloudEnabled = MathReadAloudPreferenceRepository().load()
     @State private var showsLanguageLevels = false
-    @State private var languageExtra: LanguageParentExtra?
-    @State private var showsPublicAliasChoices = false
-    @State private var publicAliasChoices: [PublicLeaderboardAlias] = []
+    // QA captures (minikqa.recordname.parents*) open the Online leaderboard page at once.
+    @State private var languageExtra: LanguageParentExtra? =
+        PublicLeaderboardNameQAScene.current?.opensParentArea == true ? .leaderboard : nil
     @State private var shareRequest: MinikShareText?
     /// Android's "No suitable app is installed" toast, shown under the buttons instead.
     @State private var keepInTouchProblem: String?
@@ -980,10 +980,11 @@ struct ParentAreaView: View {
                     perform(.leaderboardParticipation(enabled))
                 }
             )) {
+                // Android's Leaderboard privacy dialog (LeaderboardPrivacyUi.showSettings).
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Share records using a generated alias.")
+                    Text("Share best records")
                         .font(.headline)
-                    Text("Your child’s local name stays on this device.")
+                    Text("Only the public name and best records are shared. The child’s profile name stays in this app.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
@@ -993,7 +994,7 @@ struct ParentAreaView: View {
             .accessibilityHint("Turns public leaderboard participation on or off")
 
             VStack(alignment: .leading, spacing: 5) {
-                Text("Only an opaque participant identifier, generated alias or avatar, score or streak, product identifier, and timestamp are sent.")
+                Text("Only an opaque participant identifier, public name, score or streak, product identifier, and timestamp are sent.")
                 Text("Firebase stores the public leaderboard.")
                 Text("You can turn participation off later.")
                 Text("You can delete this participant’s public leaderboard records.")
@@ -1001,55 +1002,17 @@ struct ParentAreaView: View {
             .font(.caption)
             .foregroundStyle(.secondary)
 
-            if let alias = publicLeaderboardController.selectedAlias {
-                LabeledContent("Public alias") {
-                    HStack(spacing: 6) {
-                        if let avatar = alias.avatar {
-                            Image(systemName: avatar.symbolName)
-                                .accessibilityHidden(true)
-                        }
-                        Text(verbatim: alias.publicAlias)
-                    }
+            // The name the child typed in the "New record!" dialog. As on Android, it is shown
+            // here and not changed; a parent can turn sharing off and delete the public records.
+            Group {
+                if let name = publicLeaderboardController.selectedAlias {
+                    Text("Public name: \(name)")
+                } else {
+                    Text("No public name yet")
                 }
-                .font(.subheadline.weight(.semibold))
-
-                Button("Show different aliases") {
-                    rerollPublicAliasChoices()
-                    showsPublicAliasChoices = true
-                }
-                .buttonStyle(ParentAreaActionButtonStyle(look: MinikPretty.PillLook.white))
-                .disabled(publicLeaderboardController.isWorking)
-
-                if showsPublicAliasChoices {
-                    VStack(spacing: 8) {
-                        ForEach(publicAliasChoices) { choice in
-                            Button {
-                                showsPublicAliasChoices = false
-                                Task { await publicLeaderboardController.selectPublicAlias(choice) }
-                            } label: {
-                                HStack(spacing: 8) {
-                                    if let avatar = choice.avatar {
-                                        Image(systemName: avatar.symbolName)
-                                            .accessibilityHidden(true)
-                                    }
-                                    Text(verbatim: choice.publicAlias)
-                                    Spacer(minLength: 0)
-                                }
-                                .frame(maxWidth: .infinity, minHeight: 44)
-                            }
-                            .buttonStyle(ParentAreaActionButtonStyle(look: MinikPretty.PillLook.white))
-                            .accessibilityLabel(Text(choice.publicAlias))
-                        }
-
-                        Button("Show different aliases", action: rerollPublicAliasChoices)
-                            .buttonStyle(.plain)
-                    }
-                }
-            } else {
-                Text("The child chooses from generated aliases after a qualifying score.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
             }
+            .font(.subheadline.weight(.semibold))
+            .fixedSize(horizontal: false, vertical: true)
 
             if publicLeaderboardController.hasPendingPublication {
                 Label("A best score is waiting to publish.", systemImage: "clock.badge.exclamationmark")
@@ -1083,7 +1046,8 @@ struct ParentAreaView: View {
         case .enabled:
             return String(localized: "Online leaderboard enabled.")
         case .enabledWaitingForAlias:
-            return String(localized: "Online leaderboard is waiting for an alias.")
+            // "No public name yet" above says what it waits for.
+            return String(localized: "Online leaderboard enabled.")
         case .enabledPendingRetry:
             return String(localized: "Online leaderboard will retry the pending record when Firebase is available.")
         case .disabled:
@@ -1093,10 +1057,6 @@ struct ParentAreaView: View {
         case .failed:
             return String(localized: "The leaderboard setting could not be updated.")
         }
-    }
-
-    private func rerollPublicAliasChoices() {
-        publicAliasChoices = PublicLeaderboardAliasGenerator().choices(count: 4)
     }
 
     private func commerceSection(compact: Bool, inDialog: Bool = false) -> some View {
