@@ -163,7 +163,7 @@ class Metadata(unittest.TestCase):
         self.assertEqual(versions["MinikPingPong"], "1.0.19")
         self.assertEqual(versions["MinikRetroPingPong"], "10.0")
         self.assertEqual(versions["MinikMultiPingPong"], "1.0.0")
-        self.assertEqual(versions["MinikAmudu"], "0.38")
+        self.assertEqual(versions["MinikAmudu"], "0.39")
         self.assertEqual(versions["MinikSplash"], "0.2.0")
         self.assertEqual(versions["MinikSquash"], "0.1.0")
         self.assertEqual(versions["MinikBeachVolley"], "0.1.0")
