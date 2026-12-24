@@ -22,14 +22,14 @@
       "duration": "ONE_WEEK",
       "customCode": "MINIKEN7",
       "customCodeCount": 1000,
-      "oneTimeCodeCount": 10
+      "oneTimeCodeCount": 500
     },
     {
       "name": "Free month",
       "duration": "ONE_MONTH",
       "customCode": "MINIKEN30",
       "customCodeCount": 1000,
-      "oneTimeCodeCount": 10
+      "oneTimeCodeCount": 500
     }
   ]
 }

@@ -51,6 +51,10 @@ BASE_TERRITORY = "ISR"
 # Offer codes: who may redeem them (new and lapsed subscribers), and for how long the codes work.
 CUSTOMER_ELIGIBILITIES = ["NEW", "EXPIRED"]
 CODE_LIFETIME_DAYS = 179
+# Apple makes one-time codes in batches of 500 to 25,000, and custom and one-time codes only for an approved
+# subscription of an app on the App Store (HTTP 409 "parent Subscription is not approved" before).
+ONE_TIME_CODES = (500, 25000)
+CODES_NEED_STATE = "APPROVED"
 
 
 # ---- The settings file --------------------------------------------------------------------------------------------
@@ -112,10 +116,12 @@ def check_config(config):
         if custom and (not re.fullmatch(r"[A-Z0-9]{6,64}", custom) or custom in customs):
             problems.append(f"offer code {name}: custom code {custom} needs 6 to 64 capital letters or digits, once")
         customs.add(custom)
-        for key in ("customCodeCount", "oneTimeCodeCount"):
-            count = offer.get(key, 0)
-            if not isinstance(count, int) or count < 0 or count > 25000:
-                problems.append(f"offer code {name}: {key} must be a whole number from 0 to 25000")
+        count = offer.get("customCodeCount", 0)
+        if not isinstance(count, int) or count < 0 or count > 1000000:
+            problems.append(f"offer code {name}: customCodeCount must be a whole number from 0 to 1000000")
+        count = offer.get("oneTimeCodeCount", 0)
+        if not isinstance(count, int) or not (count == 0 or ONE_TIME_CODES[0] <= count <= ONE_TIME_CODES[1]):
+            problems.append(f"offer code {name}: oneTimeCodeCount must be 0 or from {ONE_TIME_CODES[0]} to {ONE_TIME_CODES[1]}")
         if custom and not offer.get("customCodeCount"):
             problems.append(f"offer code {name}: a custom code needs customCodeCount")
     return problems
@@ -355,7 +361,7 @@ def fill(asc, config, screenshot=None):
     sync_screenshot(asc, sub_id, screenshot)
     sync_price(asc, sub_id, territories)
     if asc.codes:
-        sync_offer_codes(asc, sub_id, config, territories)
+        sync_offer_codes(asc, sub_id, config, territories, subscription["attributes"].get("state"))
     asc.owner.append("on the app version's page, under In-App Purchases and Subscriptions, select the subscription so it "
                      "is reviewed with the app (a first subscription goes with a new app version)")
 
@@ -518,7 +524,9 @@ def sync_price(asc, sub_id, territories):
     asc.report.append(f"prices: Israel ₪{base['attributes']['customerPrice']} (base), US ${us_price} ({sent} territories)")
 
 
-def sync_offer_codes(asc, sub_id, config, territories):
+def sync_offer_codes(asc, sub_id, config, territories, state):
+    """The offers (free periods) at once; their custom and one-time codes once Apple has approved the subscription."""
+    codes_allowed = state == CODES_NEED_STATE
     status, existing = asc.get_all(f"/v1/subscriptions/{sub_id}/offerCodes?limit=50")
     if status != 200:
         asc.errors.append(f"could not list the offer codes: HTTP {status}: {errors_text(existing)}")
@@ -556,6 +564,11 @@ def sync_offer_codes(asc, sub_id, config, territories):
             asc.skipped.append(f"offer code \"{name}\" exists ({code['id']})")
         code_id = code["id"]
         asc.report.append(f"offer code \"{name}\" ({offer['duration']} free): {code_id}")
+        if not codes_allowed:
+            asc.skipped.append(f"\"{name}\": its custom code {offer.get('customCode')} and "
+                               f"{offer.get('oneTimeCodeCount', 0)} one-time codes wait until Apple approves the "
+                               f"subscription (it is {state or 'new'})")
+            continue
 
         status, one_time = asc.get_all(f"/v1/subscriptionOfferCodes/{code_id}/oneTimeUseCodes?limit=50")
         if status != 200:
@@ -595,6 +608,10 @@ def sync_offer_codes(asc, sub_id, config, territories):
                                    "relationships": {"offerCode": {"data": {"type": "subscriptionOfferCodes", "id": code_id}}}}})
         if made:
             asc.report.append(f"  custom code {custom}: {made['data']['id']}, {offer['customCodeCount']} redemptions, until {expires}")
+    if not codes_allowed:
+        asc.owner.append("once Apple has approved the subscription (with the app version), run this again with codes "
+                         "on: it adds the custom codes and the one-time codes")
+        return
     asc.owner.append("download the one-time codes in App Store Connect: the app > Subscriptions > the group > the "
                      "subscription > Offer Codes > the code > One-Time Use Codes > Download (this script never reads them)")
 

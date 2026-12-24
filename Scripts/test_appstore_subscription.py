@@ -98,7 +98,9 @@ class SettingsFile(unittest.TestCase):
         bad["localizations"]["he"]["description"] = "א" * 46
         bad["price"] = "29.90"
         bad["offerCodes"][0]["customCode"] = "minik"
+        bad["offerCodes"][1]["oneTimeCodeCount"] = 10
         problems = " ".join(sub.check_config(bad))
+        self.assertIn("oneTimeCodeCount must be 0 or from 500", problems)
         self.assertIn("he description has 46 characters", problems)
         self.assertIn("price does not belong", problems)
         self.assertIn("custom code minik", problems)
@@ -204,7 +206,10 @@ class Fill(unittest.TestCase):
         self.assertTrue(any("closest is ₪29.90" in line for line in asc.skipped))
 
     def test_offer_codes_are_free_periods_with_their_custom_and_one_time_codes(self):
-        api = FakeApi()
+        approved = {"id": "s1", "attributes": {"productId": "minik_plus_monthly", "subscriptionPeriod": "ONE_MONTH",
+                                               "name": CONFIG["referenceName"], "reviewNote": CONFIG["reviewNote"],
+                                               "familySharable": False, "state": "APPROVED"}}
+        api = FakeApi(group=True, subscription=approved)
         asc = sub.Asc(dry_run=False, transport=api, price="29.90", codes=True)
         sub.fill(asc, CONFIG)
         self.assertEqual(asc.errors, [])
@@ -219,14 +224,25 @@ class Fill(unittest.TestCase):
         customs = [b["data"]["attributes"]["customCode"] for _, _, b in writes(api, "/v1/subscriptionOfferCodeCustomCodes")]
         self.assertEqual(customs, ["MINIK7", "MINIK30"])
         one_time = [b["data"]["attributes"]["numberOfCodes"] for _, _, b in writes(api, "/v1/subscriptionOfferCodeOneTimeUseCodes")]
-        self.assertEqual(one_time, [10, 10])
+        self.assertEqual(one_time, [500, 500])  # Apple's smallest batch
         self.assertFalse(any("/values" in p for _, p, _ in api.calls))
         self.assertTrue(any("download the one-time codes" in line for line in asc.owner))
+
+    def test_custom_and_one_time_codes_wait_until_apple_approves_the_subscription(self):
+        api = FakeApi()  # a new subscription: MISSING_METADATA until it is reviewed with the app
+        asc = sub.Asc(dry_run=False, transport=api, price="29.90", codes=True)
+        sub.fill(asc, CONFIG)
+        self.assertEqual(asc.errors, [])
+        self.assertEqual(len(writes(api, "/v1/subscriptionOfferCodes")), 2)  # the offers themselves
+        self.assertFalse(writes(api, "/v1/subscriptionOfferCodeCustomCodes"))
+        self.assertFalse(writes(api, "/v1/subscriptionOfferCodeOneTimeUseCodes"))
+        self.assertTrue(any("wait until Apple approves" in line for line in asc.skipped))
+        self.assertTrue(any("run this again with codes" in line for line in asc.owner))
 
     def test_existing_offer_codes_are_reported_not_made_twice(self):
         existing = {"id": "s1", "attributes": {"productId": "minik_plus_monthly", "subscriptionPeriod": "ONE_MONTH",
                                                "name": CONFIG["referenceName"], "reviewNote": CONFIG["reviewNote"],
-                                               "familySharable": False}}
+                                               "familySharable": False, "state": "APPROVED"}}
         api = FakeApi(group=True, subscription=existing, priced=True, codes=True)
         asc = sub.Asc(dry_run=False, transport=api, codes=True)
         sub.fill(asc, CONFIG)
