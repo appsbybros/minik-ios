@@ -64,7 +64,10 @@ class FakeConnect:
         elif bare == "/v1/appPriceSchedules":
             self.prices = "0.0"
         elif bare == "/v2/appAvailabilities":
-            self.availability = [i["relationships"]["territory"]["data"]["id"] for i in body["included"]]
+            self.availability = [i["relationships"]["territory"]["data"]["id"] for i in body["included"]
+                                 if i["attributes"]["available"]]
+            self.closed = [i["relationships"]["territory"]["data"]["id"] for i in body["included"]
+                           if not i["attributes"]["available"]]
         elif bare == "/v1/appStoreReviewDetails":
             self.detail = dict(attributes)
             return 201, {"data": {"id": "detail1", "attributes": self.detail}}
@@ -122,8 +125,8 @@ class FakeConnect:
         if bare == "/v1/apps/ref/appAvailabilityV2":
             return 200, {"data": {"id": "refav", "attributes": {"availableInNewTerritories": True}}}
         if bare == "/v2/appAvailabilities/refav/territoryAvailabilities":
-            return 200, {"data": [{"attributes": {"available": True}, "relationships": {"territory": {"data": {"id": t}}}}
-                                  for t in ("USA", "ISR", "GBR")]}
+            return 200, {"data": [{"attributes": {"available": t != "CHN"}, "relationships": {"territory": {"data": {"id": t}}}}
+                                  for t in ("USA", "ISR", "GBR", "CHN")]}
         if bare == "/v2/appAvailabilities/av1/territoryAvailabilities":
             return 200, {"data": [{"attributes": {"available": True}, "relationships": {"territory": {"data": {"id": t}}}}
                                   for t in self.availability]}
@@ -187,7 +190,7 @@ class ReviewSetupTests(unittest.TestCase):
         for value in CONTACT.values():
             self.assertNotIn(value, out)
         for expected in ("would content rights", "would categories", "would age rating", "would price: free",
-                         "would availability: the 3 territories", "would App Review information"):
+                         "would availability: the 3 territories of Ref (not CHN)", "would App Review information"):
             self.assertIn(expected, out)
 
     def test_real_run_fills_everything_then_changes_nothing(self):
@@ -204,6 +207,7 @@ class ReviewSetupTests(unittest.TestCase):
         price = next(body for method, path, body in fake.writes if path == "/v1/appPriceSchedules")
         self.assertEqual(price["included"][0]["relationships"]["appPricePoint"]["data"]["id"], "free-usa")
         self.assertEqual(sorted(fake.availability), ["GBR", "ISR", "USA"])
+        self.assertEqual(fake.closed, ["CHN"])  # Apple wants every territory, the closed ones as not available
         self.assertEqual({k: fake.detail[k] for k in CONTACT}, CONTACT)
         self.assertIs(fake.detail["demoAccountRequired"], False)
         self.assertEqual(fake.detail["notes"], "How to play: tap.")

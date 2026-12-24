@@ -543,7 +543,8 @@ class AppSetup:
                                                                                    "id": free[0]["id"]}}}}]})
 
     def _territories(self, app_id):
-        """(availableInNewTerritories, [territory IDs available]) of an app, or None when it has no availability."""
+        """(availableInNewTerritories, [territory IDs available], [territory IDs not available]) of an app, or None
+        when it has no availability."""
         status, availability = self.asc.get(f"/v1/apps/{app_id}/appAvailabilityV2")
         data = availability.get("data") if status == 200 else None
         if not data:
@@ -551,10 +552,11 @@ class AppSetup:
         status, rows = self.asc.get_all(f"/v2/appAvailabilities/{data['id']}/territoryAvailabilities"
                                         "?include=territory&limit=200")
         if status != 200:
-            return data.get("attributes", {}).get("availableInNewTerritories"), None
-        available = sorted(((r.get("relationships", {}).get("territory") or {}).get("data") or {}).get("id")
-                           for r in rows if r.get("attributes", {}).get("available"))
-        return data.get("attributes", {}).get("availableInNewTerritories"), available
+            return data.get("attributes", {}).get("availableInNewTerritories"), None, None
+        listed = [(((r.get("relationships", {}).get("territory") or {}).get("data") or {}).get("id"),
+                   bool(r.get("attributes", {}).get("available"))) for r in rows]
+        return (data.get("attributes", {}).get("availableInNewTerritories"),
+                sorted(t for t, available in listed if t and available), sorted(t for t, available in listed if t and not available))
 
     def _availability(self):
         report = self.report
@@ -570,19 +572,22 @@ class AppSetup:
             report.owner.append("the app has no availability yet and the reference app's could not be read: choose "
                                 "the countries in App Store Connect (Pricing and Availability)")
             return
-        new_territories, territories = reference
-        ids = {t: "${t-" + t + "}" for t in territories}
-        self.asc.write(report, f"availability: the {len(territories)} territories of {scheme}, new territories "
-                               f"{bool(new_territories)}", "POST", "/v2/appAvailabilities",
+        # Apple wants every territory in the request: the reference's own, the ones it is not in as not available.
+        new_territories, territories, closed = reference
+        listed = [(t, True) for t in territories] + [(t, False) for t in closed or []]
+        ids = {t: "${t-" + t + "}" for t, _ in listed}
+        self.asc.write(report, f"availability: the {len(territories)} territories of {scheme}"
+                               + (f" (not {', '.join(closed)})" if closed else "")
+                               + f", new territories {bool(new_territories)}", "POST", "/v2/appAvailabilities",
                        {"data": {"type": "appAvailabilities",
                                  "attributes": {"availableInNewTerritories": bool(new_territories)},
                                  "relationships": {"app": {"data": {"type": "apps", "id": self.app_id}},
                                                    "territoryAvailabilities": {"data": [
                                                        {"type": "territoryAvailabilities", "id": ids[t]}
-                                                       for t in territories]}}},
-                        "included": [{"type": "territoryAvailabilities", "id": ids[t], "attributes": {"available": True},
+                                                       for t, _ in listed]}}},
+                        "included": [{"type": "territoryAvailabilities", "id": ids[t], "attributes": {"available": available},
                                       "relationships": {"territory": {"data": {"type": "territories", "id": t}}}}
-                                     for t in territories]})
+                                     for t, available in listed]})
 
     # App Review information
 
