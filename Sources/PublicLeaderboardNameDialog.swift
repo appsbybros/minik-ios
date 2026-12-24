@@ -93,31 +93,18 @@ struct PublicLeaderboardNameDialog: View {
                     .accessibilityHidden(true)
             }
             .padding(.top, 8)
-            HStack(spacing: 14) {
-                Button(action: onNotNow) {
-                    MinikInkCenteredText(interfaceLocaleID.text("Not now"), fontSize: sizes.button)
-                        .frame(maxWidth: .infinity)
+            // Side by side, in two equal halves, when both labels fit there on one line; otherwise one
+            // above the other (as Android's dialog stacks its buttons), so a long translation such as
+            // "Rekord speichern" never makes one button taller than the other or breaks a word.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 14) {
+                    notNowButton(sizes, sharingWidthWith: saveTitle)
+                    saveButton(sizes, sharingWidthWith: notNowTitle)
                 }
-                .buttonStyle(MinikPretty.HeroButtonStyle(
-                    look: MinikPretty.PillLook.white,
-                    fontSize: sizes.button,
-                    minHeight: sizes.buttonHeight
-                ))
-                Button(action: save) {
-                    HStack(spacing: 8) {
-                        MinikInkCenteredText(interfaceLocaleID.text("Save record"), fontSize: sizes.button)
-                        if isSaving {
-                            ProgressView()
-                                .tint(.white)
-                        }
-                    }
-                    .frame(maxWidth: .infinity)
+                VStack(spacing: 12) {
+                    saveButton(sizes, sharingWidthWith: nil)
+                    notNowButton(sizes, sharingWidthWith: nil)
                 }
-                .buttonStyle(MinikPretty.HeroButtonStyle(
-                    look: MinikPretty.PillLook.purple,
-                    fontSize: sizes.button,
-                    minHeight: sizes.buttonHeight
-                ))
             }
             .disabled(isSaving)
             .padding(.top, sizes.buttonsGap)
@@ -137,6 +124,59 @@ struct PublicLeaderboardNameDialog: View {
         .environment(\.colorScheme, .light)
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isModal)
+    }
+
+    private var notNowTitle: String { interfaceLocaleID.text("Not now") }
+    private var saveTitle: String { interfaceLocaleID.text("Save record") }
+
+    private func notNowButton(_ sizes: PublicLeaderboardNameDialogSizes, sharingWidthWith other: String?) -> some View {
+        Button(action: onNotNow) {
+            buttonLabel(notNowTitle, sizes: sizes, sharingWidthWith: other)
+        }
+        .buttonStyle(MinikPretty.HeroButtonStyle(
+            look: MinikPretty.PillLook.white,
+            fontSize: sizes.button,
+            minHeight: sizes.buttonHeight
+        ))
+    }
+
+    private func saveButton(_ sizes: PublicLeaderboardNameDialogSizes, sharingWidthWith other: String?) -> some View {
+        Button(action: save) {
+            // While saving, the spinner takes the label's place, so the button keeps its size.
+            ZStack {
+                buttonLabel(saveTitle, sizes: sizes, sharingWidthWith: other)
+                    .opacity(isSaving ? 0 : 1)
+                if isSaving {
+                    ProgressView()
+                        .tint(.white)
+                }
+            }
+        }
+        .buttonStyle(MinikPretty.HeroButtonStyle(
+            look: MinikPretty.PillLook.purple,
+            fontSize: sizes.button,
+            minHeight: sizes.buttonHeight
+        ))
+    }
+
+    /// A button's label, centred on its letters. Side by side, each label is as wide as the wider of the
+    /// two (the other one is laid out invisibly behind it), so the row is chosen only when both fit.
+    private func buttonLabel(
+        _ title: String,
+        sizes: PublicLeaderboardNameDialogSizes,
+        sharingWidthWith other: String?
+    ) -> some View {
+        ZStack {
+            if let other {
+                Text(verbatim: other)
+                    .lineLimit(1)
+                    .hidden()
+                    .accessibilityHidden(true)
+            }
+            MinikInkCenteredText(title, fontSize: sizes.button)
+                .lineLimit(other == nil ? 2 : 1)
+        }
+        .frame(maxWidth: .infinity)
     }
 
     private func nameField(_ sizes: PublicLeaderboardNameDialogSizes) -> some View {
