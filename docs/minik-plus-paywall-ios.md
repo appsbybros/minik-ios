@@ -56,7 +56,11 @@ pays monthly or once.
 - **Free codes (7 or 30 days).** App Review 3.1.1 does not allow codes of the app's own for a purchase, so iOS uses
   App Store **offer codes** of the monthly plan: a free week and a free month (`Scripts/appstore-subscription.py`,
   `appstore/subscriptions/`). A parent redeems one with Redeem code (or in the App Store). After the free period the
-  plan renews at the monthly price unless it is cancelled; the window's terms line says so.
+  plan renews at the monthly price unless it is cancelled; the window's terms line says so. Apple makes the codes
+  themselves (custom codes like MINIK7 / MINIK30, one-time codes in batches of 500 to 25,000) only once it has approved
+  the subscription with an app version: until then the script creates the two offers and skips their codes; run it
+  again with codes on after the approval. The script never reads one-time code values (public logs): download them
+  in App Store Connect.
 - **Texts.** Every new text is in both String Catalogs, in every language of the two apps (Minik Plus English without
   Hebrew), with the same meaning as Android's, and App Store / Settings instead of Google Play. No text promises "no
   subscription" any more where the monthly plan is sold. The privacy pages (`appstore/privacy/Minik*/`) and the store

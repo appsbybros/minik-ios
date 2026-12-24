@@ -381,8 +381,9 @@ def dry_run_rest(asc, config, screenshot, group_too):
         asc.done.append(f"would set the price: ₪{asc.monthly_price} in Israel (base), Apple's equalized price elsewhere")
     if asc.codes:
         for offer in config.get("offerCodes") or []:
-            asc.done.append(f"would create the offer code \"{offer['name']}\" ({offer['duration']} free) with "
-                            f"{offer.get('oneTimeCodeCount', 0)} one-time codes and custom code {offer.get('customCode')}")
+            asc.done.append(f"would create the offer code \"{offer['name']}\" ({offer['duration']} free); its custom "
+                            f"code {offer.get('customCode')} and {offer.get('oneTimeCodeCount', 0)} one-time codes "
+                            "only once Apple has approved the subscription")
 
 
 def sync_availability(asc, sub_id):
