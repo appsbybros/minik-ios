@@ -8,8 +8,8 @@ struct ParentAreaView: View {
     let languageLevelSettings: LanguageParentLevelSettings
     let mathLevelState: MathLevelState?
     @ObservedObject var learningReminderController: LearningReminderController
-    /// Minik Plus and Minik Plus English: the practice reminders' switch and time (the owner, 2026-12-23), in
-    /// place of the menu's weekly "Learning reminders" page. Nil in the other apps.
+    /// Minik Plus and Minik Plus English: the practice reminders (the owner, 2026-12-23) replace the menu's weekly
+    /// "Learning reminders" page; they have no switch or time here (2026-12-24). Nil in the other apps.
     let practiceReminderController: PracticeReminderController?
     @ObservedObject var commerceController: MinikCommerceController
     @ObservedObject var publicLeaderboardController: PublicLeaderboardController
@@ -261,13 +261,6 @@ struct ParentAreaView: View {
 
             encouragementSwitch(metrics: metrics)
                 .padding(.top, metrics.fieldToSwitch)
-
-            // Android item_practice_reminders (1d6f312): "Practice reminders" under the switches, with the time
-            // while they are on (Minik Plus and Minik Plus English).
-            if let practiceReminderController {
-                PracticeRemindersEntry(controller: practiceReminderController, metrics: metrics)
-                    .padding(.top, metrics.fieldToSwitch)
-            }
 
             languageActionButtons(metrics: metrics)
                 .padding(.top, metrics.switchToButtons)

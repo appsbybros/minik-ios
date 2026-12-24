@@ -228,33 +228,15 @@ enum PracticeReminderRules {
         case stayOff
     }
 
-    /// The first launch of the app, or the first after the update with these reminders (the owner, 2026-12-23):
-    /// notifications already allowed turn the reminders on with no screen; not decided yet gets the system's own
-    /// prompt (over the home screen); denied in Settings stays off and is never asked again by the app itself.
+    /// At every app open (Android ReminderRules.firstLaunch; the owner, 2026-12-23 and 2026-12-24): there is no switch
+    /// in the app, so the reminders are on whenever iOS lets notifications through (also when the parent allowed them
+    /// later in Settings, or had turned off the Parent Area's switch of 1.25.12). Not decided yet gets the system's own
+    /// prompt once, over the home screen, at the first launch (or the first after the update with these reminders);
+    /// denied stays off and is never asked again by the app itself: Settings is the parent's way to turn them on or off.
     static func firstLaunch(asked: Bool, authorization: PracticeReminderAuthorization) -> FirstLaunch {
+        if authorization == .allowed { return .turnOn }
         if asked { return .nothing }
-        switch authorization {
-        case .allowed: return .turnOn
-        case .notDetermined: return .ask
-        case .denied: return .stayOff
-        }
-    }
-
-    enum SwitchOn: Equatable, Sendable {
-        case turnOn
-        case request
-        case openSettings
-    }
-
-    /// The parent turns the switch on in the Parent Area (their own action, so the app may ask there): on at once
-    /// when allowed; the system's prompt while iOS still shows it (never decided); else the app's notification
-    /// settings (iOS shows its prompt only once).
-    static func switchOn(authorization: PracticeReminderAuthorization) -> SwitchOn {
-        switch authorization {
-        case .allowed: return .turnOn
-        case .notDetermined: return .request
-        case .denied: return .openSettings
-        }
+        return authorization == .notDetermined ? .ask : .stayOff
     }
 }
 
