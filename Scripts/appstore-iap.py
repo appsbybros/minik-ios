@@ -100,7 +100,9 @@ class Refused(Exception):
 # Never: prices, submissions, reviews, releases, deletions (also not for reading, except reading the price schedule).
 FORBIDDEN_PATH = re.compile(r"submi|releaseRequest|phasedRelease|reviewDetail|customerReview|pricePoint|priceSchedule"
                             r"|inAppPurchasePrice", re.I)
-READABLE_PRICE = re.compile(r"/v2/inAppPurchases/[\w-]+/iapPriceSchedule")
+# Reading the existing price (to report it; it is never changed): the schedule, its base territory and its prices.
+READABLE_PRICE = re.compile(r"/v2/inAppPurchases/[\w-]+/iapPriceSchedule"
+                            r"|/v1/inAppPurchasePriceSchedules/[\w-]+/(baseTerritory|manualPrices)")
 # Only with --price: reading the purchase's price points and creating its first price schedule.
 PRICE_READ = re.compile(r"/v2/inAppPurchases/[\w-]+/pricePoints")
 PRICE_WRITE = "/v1/inAppPurchasePriceSchedules"
@@ -364,12 +366,37 @@ def fill(asc, config, screenshot=None):
     prices = ((schedule.get("data") or {}).get("relationships", {}).get("manualPrices", {}).get("data")
               if status == 200 else None) or [i for i in (schedule.get("included") or []) if status == 200]
     if prices:
-        asc.skipped.append("a price is set (not changed by this script)")
+        asc.skipped.append(f"a price is set{describe_price(asc, schedule)} (not changed by this script)")
     elif asc.price:
         set_price(asc, iap_id, asc.price)
     else:
         asc.owner.append("set the price on the purchase's page (Price Schedule)")
     asc.owner.append("on version 1.0's page, under In-App Purchases, select this purchase so it is reviewed with the app")
+
+
+def describe_price(asc, schedule):
+    """The set price, e.g. ": 15.90 in ISR (base ISR, ILS)", read only; empty when Apple does not say."""
+    schedule_id = (schedule.get("data") or {}).get("id")
+    if not schedule_id:
+        return ""
+    status, base = asc.get(f"/v1/inAppPurchasePriceSchedules/{schedule_id}/baseTerritory")
+    base = (base.get("data") or {}) if status == 200 else {}
+    status, manual = asc.get(f"/v1/inAppPurchasePriceSchedules/{schedule_id}/manualPrices"
+                             f"?include=inAppPurchasePricePoint,territory&limit=50")
+    if status != 200:
+        return ""
+    points = {item["id"]: (item.get("attributes") or {}).get("customerPrice")
+              for item in manual.get("included") or [] if item.get("type") == "inAppPurchasePricePoints"}
+    parts = []
+    for price in manual.get("data") or []:
+        relationships = price.get("relationships") or {}
+        territory = ((relationships.get("territory") or {}).get("data") or {}).get("id", "?")
+        point = ((relationships.get("inAppPurchasePricePoint") or {}).get("data") or {}).get("id")
+        parts.append(f"{points.get(point, '?')} in {territory}")
+    if not parts:
+        return ""
+    currency = (base.get("attributes") or {}).get("currency")
+    return f": {', '.join(parts)}" + (f" (base {base['id']}{', ' + currency if currency else ''})" if base.get("id") else "")
 
 
 def price_label(territory, price):
