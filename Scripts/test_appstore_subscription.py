@@ -150,6 +150,9 @@ class Guard(unittest.TestCase):
         self.assertTrue(all(method == "GET" for method, _, _ in api.calls))
         self.assertTrue(any("would create the subscription group" in line for line in asc.done))
         self.assertTrue(any("would create the offer code \"Free month\"" in line for line in asc.done))
+        # The one-time purchase's price is read even when nothing of the subscription exists yet.
+        self.assertTrue(any("before: Israel ₪249.00" in line for line in asc.report))
+        self.assertTrue(any("would set the one-time purchase" in line for line in asc.done))
 
 
 class Fill(unittest.TestCase):

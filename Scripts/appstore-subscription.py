@@ -277,6 +277,9 @@ def fill(asc, config, screenshot=None):
     if not app_id:
         return
     print(f"App {app_id} ({config['bundleId']}), subscription {config['productId']}")
+    # First, as it needs nothing new (a dry run reads it too): the one-time purchase's price.
+    if asc.once_price is not None and config.get("oneTimeProductId"):
+        check_once_price(asc, app_id, config["oneTimeProductId"])
 
     # The subscription group.
     group_config = config["group"]
@@ -353,8 +356,6 @@ def fill(asc, config, screenshot=None):
     sync_price(asc, sub_id, territories)
     if asc.codes:
         sync_offer_codes(asc, sub_id, config, territories)
-    if asc.once_price is not None and config.get("oneTimeProductId"):
-        check_once_price(asc, app_id, config["oneTimeProductId"])
     asc.owner.append("on the app version's page, under In-App Purchases and Subscriptions, select the subscription so it "
                      "is reviewed with the app (a first subscription goes with a new app version)")
 
