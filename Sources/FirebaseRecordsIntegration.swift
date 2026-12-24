@@ -155,12 +155,14 @@ private final class FirebaseFirestoreRecordsDataSource:
         )
     }
 
-    func mergeAtomically(_ writes: [RemoteRecordsWrite]) async throws {
+    func replaceAtomically(_ writes: [RemoteRecordsWrite]) async throws {
         guard !writes.isEmpty else { return }
         let batch = database.batch()
         for write in writes {
             let reference = database.collection(write.collection).document(write.documentID)
-            batch.setData(Self.firebaseFields(write.fields), forDocument: reference, merge: true)
+            // The whole record, as Android's transaction.set (FirebaseLeaderboardRemote.publishBest):
+            // an avatar_id written with an earlier version's generated alias does not stay.
+            batch.setData(Self.firebaseFields(write.fields), forDocument: reference, merge: false)
         }
         try await batch.commit()
     }
