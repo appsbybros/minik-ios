@@ -334,18 +334,20 @@ import SpriteKit
             }
             .scrollDismissesKeyboard(.interactively)
             .onAppear { loadForms() }
-            // App Store captures only (multi.avatar): the opened profile editor whole in view, in the middle of the menu, so
-            // neither of its edges sits in a fading edge or under the title. A phone's editor fills the menu, so the card is
-            // centred; an iPad has room for the whole open Start & learn section, so the section is (no faded button under
-            // the title, Save well above the bottom edge). A task, not onChange: it also runs when the menu appears after the
-            // editor was opened (Run Check 51778662676: the Hebrew capture on the smallest iPhone never scrolled).
+            // App Store captures only (multi.avatar): the opened profile editor whole in view, so neither of its edges sits in a
+            // fading edge or under the title. A phone's editor fills the menu, so the card is centred. An iPad has room for the
+            // whole open Start & learn section: it sits low (90 %), so the editor ends above the bottom fade and the next
+            // section's buttons stay below the screen's edge (centred, "New friendly game" showed half in the fade, run
+            // 51797223659). A task, not onChange: it also runs when the menu appears after the editor was opened (Run Check
+            // 51778662676: the Hebrew capture on the smallest iPhone never scrolled).
             .task(id: section) {
                 guard section == "profile", StoreScreenshotScene.name == "multi.avatar" else { return }
-                let target = UIDevice.current.userInterfaceIdiom == .pad ? MPStoreScreenshot.avatarSection : MPStoreScreenshot.avatarAnchor
+                let pad = UIDevice.current.userInterfaceIdiom == .pad
+                let target = pad ? MPStoreScreenshot.avatarSection : MPStoreScreenshot.avatarAnchor
                 // Again after the opened editor and a slow first launch have settled (one Hebrew capture stayed at the top).
                 for delay in [400, 800, 1_300] as [UInt64] {
                     guard (try? await Task.sleep(nanoseconds: delay * 1_000_000)) != nil else { return }
-                    reader.scrollTo(target, anchor: .center)
+                    reader.scrollTo(target, anchor: pad ? UnitPoint(x: 0.5, y: 0.9) : .center)
                 }
             }
         }

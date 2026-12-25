@@ -9,7 +9,7 @@ import Foundation
     static let seed: Int64 = 20_261_024
 
     /// The open profile editor's card, and the Start & learn section around it: `multi.avatar` centres the card in a phone's
-    /// menu (it fits between the menu's 28 pt fading edges on a 6.9" iPhone) and the whole section on an iPad.
+    /// menu (it fits between the menu's 28 pt fading edges on a 6.9" iPhone) and places the whole section low on an iPad.
     static let avatarAnchor = "store-avatar-choice"
     static let avatarSection = "store-avatar-section"
 
