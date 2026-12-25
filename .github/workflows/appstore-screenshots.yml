@@ -168,6 +168,15 @@ jobs:
               --cellularMode active --cellularBars 4 \
               --batteryState charged --batteryLevel 100 < /dev/null > /dev/null 2>&1
           }
+          # Every shot shows 9:41 with full bars: the override is set again just before each capture (run 51759701130: set
+          # only when the Simulator booted, the iOS 27 Simulators showed the real time and no cellular bars).
+          statusbar() {
+            limit 30 xcrun simctl status_bar "$1" override --time "9:41" \
+              --dataNetwork wifi --wifiMode active --wifiBars 3 \
+              --cellularMode active --cellularBars 4 \
+              --batteryState charged --batteryLevel 100 < /dev/null > build/statusbar.log 2>&1 \
+              || echo "::warning::Status bar override failed on $1: $(head -c 300 build/statusbar.log)"
+          }
           shot() {
             rm -f "$OUT"
             limit 60 xcrun simctl terminate "$UDID" "$BUNDLE" < /dev/null > /dev/null 2>&1
@@ -178,6 +187,7 @@ jobs:
               -MinikOfflineSmoke YES \
               -AppleLanguages "($LANGUAGE)" \
               -AppleLocale "$LOCALE" < /dev/null > /dev/null 2>&1 || return 1
+            statusbar "$UDID"
             sleep "$WAIT"
             limit 60 xcrun simctl io "$UDID" screenshot "$OUT" < /dev/null > /dev/null 2>&1 && [ -s "$OUT" ]
             local captured=$?

@@ -306,9 +306,6 @@ import SpriteKit
                                 }
                                 section = section == "profile" ? nil : "profile"
                             }.accessibilityLabel(t("Choose your nickname and avatar", "בחירת כינוי ודמות"))
-                            // App Store captures only (multi.avatar) scroll this row to the top: it sits under the menu's fading top
-                            // edge and the whole editor card shows below it, from "Choose a nickname" to Save.
-                            .id(MPStoreScreenshot.avatarAnchor)
                             if section == "profile" { profileEditor }
                         }
                         MPXSection(title: t("Play", "משחקים"), color: MPXMenu.play, preferences: model.preferences, defaultOpen: true) {
@@ -340,9 +337,12 @@ import SpriteKit
             // App Store captures only (multi.avatar): the avatar choice of the opened profile editor in view.
             .onChange(of: section) { _, open in
                 guard open == "profile", StoreScreenshotScene.name == "multi.avatar" else { return }
+                // Again after the opened editor and a slow first launch have settled (one Hebrew capture stayed at the top).
                 Task { @MainActor in
-                    try? await Task.sleep(nanoseconds: 400_000_000)
-                    reader.scrollTo(MPStoreScreenshot.avatarAnchor, anchor: .top)
+                    for delay in [400, 800, 1_300] as [UInt64] {
+                        try? await Task.sleep(nanoseconds: delay * 1_000_000)
+                        reader.scrollTo(MPStoreScreenshot.avatarAnchor, anchor: .top)
+                    }
                 }
             }
         }
@@ -525,7 +525,9 @@ import SpriteKit
     private var profileEditor: some View {
         card {
             Text(t("Choose a nickname", "בחרו כינוי")).font(.title3.bold())
-            nicknameRow
+            // App Store captures only (multi.avatar) scroll this row to the top: it sits under the menu's fading top edge and the
+            // editor shows whole below it, to Save (the card is taller than a 6.9" iPhone's menu with both of its edges faded).
+            nicknameRow.id(MPStoreScreenshot.avatarAnchor)
             Text(t("Choose a playful name. Character names match your avatar. A number is added only if the name is already taken.", "בחרו כינוי חמוד. שם הדמות הוא חלק מהכינוי. מספר יתווסף רק אם הכינוי כבר תפוס.")).font(.footnote)
                 .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
             Text(t("Choose your avatar", "בחרו את הדמות שלכם")).font(.title3.bold())

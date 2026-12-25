@@ -79,6 +79,8 @@ struct MPXLandscapeTipProbe: View {
                 .onAppear { observe(geo.size) }
                 .onChange(of: geo.size) { _, size in observe(size) }
                 .task(id: id) {
+                    // App Store captures (StoreScreenshotScene) show the game itself: no tip covers the players.
+                    if StoreScreenshotScene.name != nil { return }
                     try? await Task.sleep(nanoseconds: 500_000_000)
                     var tries = 0
                     while !Task.isCancelled {
