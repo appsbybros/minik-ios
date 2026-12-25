@@ -24,6 +24,16 @@ enum MinikPlusQAScene: String, CaseIterable {
     case parentOwned = "parent.owned"
     /// The Purchases page with both: the monthly plan can be cancelled.
     case parentBoth = "parent.both"
+    /// The Purchases page after the one-time purchase with the referral code opened (docs/agents-referrals.md), empty.
+    case parentAgent = "parent.agent"
+    /// A code sent, the server not answering yet.
+    case parentAgentChecking = "parent.agent.checking"
+    /// A code that no agent has.
+    case parentAgentNotFound = "parent.agent.notfound"
+    /// A code sent without an internet connection.
+    case parentAgentOffline = "parent.agent.offline"
+    /// The sample agent's code saved.
+    case parentAgentSaved = "parent.agent.saved"
 
     static let prefix = "minikqa.plus"
 
@@ -34,6 +44,25 @@ enum MinikPlusQAScene: String, CaseIterable {
     /// The hub opens the Parent Area, and the Parent Area its Purchases page.
     var opensParentPurchases: Bool {
         rawValue.hasPrefix("parent.")
+    }
+
+    /// The agent scenes' server (Sources/Agents/MinikAgentReferralsIntegration.swift); nil in the other scenes.
+    var agentAnswer: MinikQAAgentBackend.Answer? {
+        switch self {
+        case .parentAgent, .parentAgentNotFound, .parentAgentSaved: return .agents
+        case .parentAgentOffline: return .offline
+        case .parentAgentChecking: return .silent
+        default: return nil
+        }
+    }
+
+    /// What the agent scenes type into the referral code field and send (nil: the field stays empty).
+    var agentTypedCode: String? {
+        switch self {
+        case .parentAgentChecking, .parentAgentOffline, .parentAgentSaved: return "Dana"
+        case .parentAgentNotFound: return "lena"
+        default: return nil
+        }
     }
 
     /// Sample prices, as the Israeli App Store shows them.
@@ -61,7 +90,8 @@ enum MinikPlusQAScene: String, CaseIterable {
         case .parentSubscribed:
             record.isSubscribed = true
             entitlements = [.minikPlusFreeWeek, .minikPlusMonthly]
-        case .parentOwned:
+        case .parentOwned, .parentAgent, .parentAgentChecking, .parentAgentNotFound, .parentAgentOffline, .parentAgentSaved:
+            // The agent scenes: the short page of a family that bought, so the open field fits on an iPhone.
             record.ownsFullAccess = true
             entitlements = [.minikPlusFullAccess]
         case .parentBoth:

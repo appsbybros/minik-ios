@@ -7,6 +7,9 @@ final class MinikAppDelegate: NSObject, UIApplicationDelegate {
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
         _ = FirebaseBootstrap.configureIfAvailable(for: .current)
+        // Minik Plus: the sales agents' records still waiting from an earlier launch (Sources/Agents). Returns at once;
+        // Firestore answers later or never, and nothing waits for it.
+        MinikAgentReferrals.start()
         // Spoken words and game sounds are part of the lesson, so they play even
         // when the device is set to silent, as on Android, and mix with other audio.
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers])

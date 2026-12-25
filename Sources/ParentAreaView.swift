@@ -42,6 +42,9 @@ struct ParentAreaView: View {
     /// Minik Plus: Apple's Manage subscription sheet and offer code sheet (Redeem code).
     @State private var showsManageSubscriptions = false
     @State private var showsOfferCodeRedemption = false
+    /// Minik Plus: the referral code of a sales agent (Sources/Agents, docs/agents-referrals.md). Kept here, not in
+    /// the Purchases page, so an open field survives the page being built again (ViewThatFits, a scroll view).
+    @StateObject private var agentCode = MinikAgentCodeModel(engine: MinikAgentReferrals.shared)
     private let encouragementRepository: EncouragementPreferenceRepository
     private let releaseInformation: MinikReleaseInformation
 
@@ -1130,8 +1133,18 @@ struct ParentAreaView: View {
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(commerceController.status == .failed ? .red : .secondary)
             }
+
+            // Last and small: most parents have no referral code.
+            if commerceController.isPaywallConfigured, agentCode.isAvailable {
+                ParentAreaAgentCodeSection(model: agentCode, locale: interfaceLocaleController.selectedLocale)
+            }
         }
         .manageSubscriptionsSheet(isPresented: $showsManageSubscriptions)
+        // An agent just recorded: the App Store is asked again, so a purchase made a moment before counts as the
+        // agent's sale (MinikAgentSalesRecorder; nothing older than a day before the code).
+        .onChange(of: agentCode.recordedID) { _, recorded in
+            if recorded != nil { Task { await commerceController.refreshEntitlements() } }
+        }
         .offerCodeRedemption(isPresented: $showsOfferCodeRedemption) { _ in
             Task { await commerceController.offerCodeRedemptionFinished() }
         }
@@ -1594,6 +1607,141 @@ private enum LanguageParentExtra: String, CaseIterable, Hashable, Identifiable {
 
     /// The pages in the footer menu; Privacy has its own footer link.
     static let footerMenuPages: [LanguageParentExtra] = [.records, .reminders, .purchases, .leaderboard]
+}
+
+/// The referral code on the Purchases page (MinikAgentCodeModel): the link, or the open field with its answer, or the
+/// recorded code. In the interface language, as the rest of the page.
+private struct ParentAreaAgentCodeSection: View {
+    @ObservedObject var model: MinikAgentCodeModel
+    let locale: InterfaceLocaleID
+    @FocusState private var fieldFocused: Bool
+
+    /// Android's error red (#C62828, dialog_agent_code.xml).
+    private static let errorRed = Color(red: 198 / 255, green: 40 / 255, blue: 40 / 255)
+
+    var body: some View {
+        Group {
+            if model.isOpen {
+                form
+            } else if let recordedID = model.recordedID {
+                Text(verbatim: locale.text("Referral code: \(recordedID)"))
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            } else {
+                Button {
+                    model.open()
+                    fieldFocused = true
+                } label: {
+                    Text(verbatim: locale.text("Have a referral code?"))
+                        .font(.footnote)
+                        .underline()
+                        .foregroundStyle(.secondary)
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .frame(maxWidth: .infinity)
+            }
+        }
+        .onAppear {
+            if let scene = MinikPlusQAScene.current { model.startQAScene(scene) }
+        }
+    }
+
+    private var form: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(verbatim: locale.text("Referral code"))
+                .font(.headline)
+                .foregroundStyle(MinikPretty.navy)
+            Text(verbatim: locale.text("Did someone recommend this app to you? Enter their code so we know who to thank."))
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            field
+            answer
+            HStack(spacing: 12) {
+                Button {
+                    model.close()
+                } label: {
+                    MinikInkCenteredText(model.phase == .saved ? locale.text("Close") : locale.text("Cancel"), fontSize: 17)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(ParentAreaActionButtonStyle(look: MinikPretty.PillLook.white))
+                if model.phase != .saved {
+                    Button {
+                        model.submit()
+                    } label: {
+                        MinikInkCenteredText(locale.text("Save"), fontSize: 17)
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(ParentAreaActionButtonStyle(look: MinikPretty.PillLook.yellow))
+                    .disabled(!model.canSave)
+                }
+            }
+        }
+        .padding(14)
+        .background(Color.white, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .strokeBorder(MinikPretty.lavenderRim, lineWidth: 1.5)
+        }
+    }
+
+    private var field: some View {
+        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+        let hint = locale.text("Enter code here")
+        return TextField(text: $model.code, prompt: Text(verbatim: hint)) {
+            Text(verbatim: hint)
+        }
+        .font(.system(size: 17))
+        .foregroundStyle(MinikPretty.navy)
+        .textInputAutocapitalization(.never)
+        .autocorrectionDisabled()
+        .keyboardType(.asciiCapable)
+        .submitLabel(.done)
+        .onSubmit { model.submit() }
+        .focused($fieldFocused)
+        .disabled(!model.acceptsInput)
+        .onChange(of: model.code) { _, _ in model.codeChanged() }
+        .padding(.horizontal, 14)
+        .frame(maxWidth: .infinity, minHeight: 48)
+        .background(Color.white, in: shape)
+        .overlay { shape.strokeBorder(MinikPretty.lavenderRim, lineWidth: 2) }
+        .contentShape(shape)
+        .onTapGesture { fieldFocused = true }
+    }
+
+    @ViewBuilder
+    private var answer: some View {
+        switch model.phase {
+        case .checking:
+            HStack(spacing: 8) {
+                ProgressView()
+                Text(verbatim: locale.text("Checking…"))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+        case .saved:
+            message(locale.text("Thank you! The code was saved."), color: MinikPretty.navy)
+        case .notFound:
+            message(locale.text("We couldn't find this code. Check it and try again."), color: Self.errorRed)
+        case .noConnection:
+            message(locale.text("No internet connection. Try again when you're online."), color: Self.errorRed)
+        case .failed:
+            message(locale.text("The code couldn't be checked right now. Please try again later."), color: Self.errorRed)
+        case .closed, .editing:
+            EmptyView()
+        }
+    }
+
+    private func message(_ text: String, color: Color) -> some View {
+        Text(verbatim: text)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(color)
+            .fixedSize(horizontal: false, vertical: true)
+    }
 }
 
 /// The design's glossy pill (MinikPretty.PillBackground) with Fredoka text that

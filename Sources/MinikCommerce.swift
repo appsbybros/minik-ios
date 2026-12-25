@@ -202,7 +202,8 @@ enum MinikCommerceComposition {
             configuration: configuration,
             store: store,
             repository: repository,
-            freeWeekStartReader: freeWeekStartReader
+            freeWeekStartReader: freeWeekStartReader,
+            agentSales: configuration.paywall.map { MinikAgentSalesRecorder(paywall: $0) }
         )
     }
 }
@@ -317,6 +318,9 @@ final class MinikCommerceController: ObservableObject {
     private var accessRecord: MinikPlusAccessRecord
     private var updateTask: Task<Void, Never>?
     private var hasStarted = false
+    /// Minik Plus: each verified App Store answer also goes to the sales agents' records (Sources/Agents). It
+    /// returns at once and never changes what the app unlocks.
+    private let agentSales: MinikAgentSalesRecorder?
 
     init(
         configuration: MinikCommerceConfiguration,
@@ -329,8 +333,10 @@ final class MinikCommerceController: ObservableObject {
         storeRequestTimeout: Duration = .seconds(12),
         isStoreScreenshotCapture: Bool = StoreScreenshotScene.name != nil,
         isOffline: @escaping @Sendable () -> Bool = { MinikNetworkStatus.shared.isOffline },
-        canMakePayments: @escaping @Sendable () -> Bool = { AppStore.canMakePayments }
+        canMakePayments: @escaping @Sendable () -> Bool = { AppStore.canMakePayments },
+        agentSales: MinikAgentSalesRecorder? = nil
     ) {
+        self.agentSales = agentSales
         self.configuration = configuration
         self.store = store
         self.repository = repository
@@ -651,7 +657,7 @@ final class MinikCommerceController: ObservableObject {
             switch try await store.purchase(productID: productID) {
             case .purchased(let state):
                 await recordFreeWeekStartFromStore()
-                apply(state)
+                apply(state, purchased: productID)
                 status = .ready
             case .pending:
                 status = .pending
@@ -793,11 +799,13 @@ final class MinikCommerceController: ObservableObject {
         return connectionProblem()
     }
 
-    private func apply(_ state: EntitlementState) {
+    /// `purchased`: the product just bought in the app's purchase screen.
+    private func apply(_ state: EntitlementState, purchased: CommerceProductID? = nil) {
         ownershipResolved = true
         isRemoveAdsActive = state.contains(.minikRemoveAds)
         repository.save(state, for: configuration.product)
         applyPlusAccess(state)
+        agentSales?.entitlementsVerified(state, purchased: purchased)
     }
 
     /// Minik Plus: the App Store's answer decides ownership and the monthly plan; the free week's start only
