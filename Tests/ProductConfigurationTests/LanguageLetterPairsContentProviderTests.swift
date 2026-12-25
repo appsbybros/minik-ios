@@ -16,7 +16,8 @@ final class LanguageLetterPairsContentProviderTests: XCTestCase {
         let groupInitials = try initials(in: sets)
 
         try assertGroups(sets, language: .english)
-        XCTAssertEqual(groupInitials, ["G", "K", "L", "P"])
+        XCTAssertEqual(Set(groupInitials).count, 4)
+        XCTAssertTrue(Set(groupInitials).isSubset(of: try eligibleInitials(.english)))
     }
 
     func testHebrewGroupsContainDistinctImagesWithSharedInitials() throws {
@@ -24,7 +25,35 @@ final class LanguageLetterPairsContentProviderTests: XCTestCase {
         let groupInitials = try initials(in: sets)
 
         try assertGroups(sets, language: .hebrew)
-        XCTAssertEqual(Set(groupInitials), Set(["ל", "מ", "ש", "ת"]))
+        XCTAssertEqual(Set(groupInitials).count, 4)
+        XCTAssertTrue(Set(groupInitials).isSubset(of: try eligibleInitials(.hebrew)))
+    }
+
+    /// Android `LetterPairsFragment.buildRoundTiles` groups every level word that has a picture by its first letter
+    /// and shuffles the groups, so each board has four random letters. With only the fruits that was always
+    /// G, K, L, P; with every level-A picture no letter may sit on (almost) every board.
+    func testBoardsTakeRandomLettersFromTheWholeLevelLikeAndroid() throws {
+        let boards = 200
+        for language in [LanguageIdentifier.english, .hebrew] {
+            let eligible = try eligibleInitials(language)
+            var boardsWithInitial: [String: Int] = [:]
+            for _ in 0 ..< boards {
+                let sets = try makeSets(language: language)
+                XCTAssertEqual(sets.count, 4)
+                for initial in try initials(in: sets) {
+                    boardsWithInitial[initial, default: 0] += 1
+                }
+            }
+
+            XCTAssertGreaterThan(eligible.count, 8, "\(language.rawValue)")
+            XCTAssertTrue(Set(boardsWithInitial.keys).isSubset(of: eligible), "\(language.rawValue)")
+            XCTAssertGreaterThan(boardsWithInitial.count, 8, "\(language.rawValue)")
+            XCTAssertLessThan(
+                boardsWithInitial.values.max() ?? boards,
+                boards * 3 / 5,
+                "\(language.rawValue): \(boardsWithInitial)"
+            )
+        }
     }
 
     func testSemanticIDsRepresentInitialConceptsRatherThanWordItems() throws {
@@ -187,6 +216,11 @@ final class LanguageLetterPairsContentProviderTests: XCTestCase {
         return provider.equivalenceSets(for: request, learnedLanguage: language)
     }
 
+    /// The first letters that have two different level-A pictures, written as `initials(in:)` writes them.
+    private func eligibleInitials(_ language: LanguageIdentifier) throws -> Set<String> {
+        Set(try XCTUnwrap(provider.eligibleGroups(for: language)).keys.map { $0.uppercased() })
+    }
+
     private func makeRequest(
         activityType: ActivityType = .pairs,
         curriculumStage: CurriculumStageID = LanguageCurriculumStageIDs.wordsLevelA,
@@ -210,8 +244,10 @@ final class LanguageLetterPairsContentProviderTests: XCTestCase {
         file: StaticString = #filePath,
         line: UInt = #line
     ) throws {
-        let itemsByImage = Dictionary(uniqueKeysWithValues:
-            LanguageLetterPairsContentProvider.catalogItems.map { ($0.image, $0) }
+        // Every level-A word with a picture (and the two supporting words), as the board draws them.
+        let itemsByImage = Dictionary(
+            LanguageWordLevelContent.wordsLevelA.letterPairItems(constrainedTo: nil).map { ($0.image, $0) },
+            uniquingKeysWith: { first, _ in first }
         )
 
         for set in sets {

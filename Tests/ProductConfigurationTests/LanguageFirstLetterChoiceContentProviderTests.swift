@@ -109,13 +109,15 @@ final class LanguageFirstLetterChoiceContentProviderTests: XCTestCase {
             let displayedInitials = try choiceTexts(in: challenge)
             let distractorInitials = displayedInitials.filter { $0 != correctInitial }
 
-            XCTAssertEqual(correctItem.category, "fruits")
+            // Android WriteScreen (letters mode): any level-A word with a picture; the wrong letters are the first
+            // letters of other words in its category.
+            XCTAssertEqual(correctItem.androidLevel, "A")
             XCTAssertEqual(distractorInitials.count, challenge.choices.count - 1)
             XCTAssertFalse(distractorInitials.contains(correctInitial))
             XCTAssertEqual(Set(distractorInitials).count, distractorInitials.count)
 
             for distractorInitial in distractorInitials {
-                XCTAssertTrue(LanguageWordContentProvider.levelAFruits.contains { item in
+                XCTAssertTrue(levelAPictureItems.contains { item in
                     item.id != correctItem.id
                         && item.category == correctItem.category
                         && LanguageLetterPairsContentProvider.initialLetter(
@@ -270,6 +272,11 @@ final class LanguageFirstLetterChoiceContentProviderTests: XCTestCase {
         LanguageFirstLetterChoiceContentProvider(configuration: .configuration(for: .minikPlus))
     }
 
+    /// Every level-A word that has a picture on iOS: the pool the level-A games draw from.
+    private var levelAPictureItems: [LanguageWordCatalogItem] {
+        LanguageWordLevelContent.wordsLevelA.items.filter(\.isImageReady)
+    }
+
     private func makeChallenge(
         language: LanguageIdentifier
     ) throws -> Challenge {
@@ -308,7 +315,7 @@ final class LanguageFirstLetterChoiceContentProviderTests: XCTestCase {
             return XCTFail("Expected image prompt.", file: file, line: line)
         }
         XCTAssertNotNil(
-            LanguageWordContentProvider.levelAFruits.first { $0.image == image },
+            levelAPictureItems.first { $0.image == image },
             file: file,
             line: line
         )
@@ -343,7 +350,7 @@ final class LanguageFirstLetterChoiceContentProviderTests: XCTestCase {
 
     private func promptItem(for challenge: Challenge) throws -> LanguageWordCatalogItem {
         guard case .imageAsset(let image) = challenge.prompt.representations[0],
-              let item = LanguageWordContentProvider.levelAFruits.first(where: {
+              let item = levelAPictureItems.first(where: {
                   $0.image == image
               }) else {
             throw TestError.invalidPromptRepresentation
