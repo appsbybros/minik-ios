@@ -262,4 +262,30 @@ extension EnvironmentValues {
         get { self[MPXToolHeightKey.self] }
         set { self[MPXToolHeightKey.self] = newValue }
     }
+    /// The match screen's tablet scale (`MPXTablet`), set by MPXMatchLayout for its portrait bars: 1 on a phone.
+    var mpxScale: CGFloat {
+        get { self[MPXScaleKey.self] }
+        set { self[MPXScaleKey.self] = newValue }
+    }
+}
+private struct MPXScaleKey: EnvironmentKey {
+    static let defaultValue: CGFloat = 1
+}
+
+/// iOS (store screenshot review, 2026-12-25): on an iPad the portrait match screen's bars (tools, status, scores, name tags) grow
+/// with the screen instead of keeping a phone's sizes on a 13" display. 1 on a phone and in landscape (the strip keeps its own
+/// sizes); on an iPad the shorter side over 600 pt, from 1 to 1.35 (iPad mini 1.24, 11" and 13" 1.35; a narrow Split View 1).
+enum MPXTablet {
+    static let most: CGFloat = 1.35
+    @MainActor static func scale(_ size: CGSize) -> CGFloat {
+        guard UIDevice.current.userInterfaceIdiom == .pad, size.height >= size.width else { return 1 }
+        return min(most, max(1, size.width / 600))
+    }
+}
+
+/// Reads the match screen's tablet scale where a status view is built (`mpxScale`).
+struct MPXScaled<Content: View>: View {
+    @Environment(\.mpxScale) private var scale
+    @ViewBuilder let content: (CGFloat) -> Content
+    var body: some View { content(scale) }
 }

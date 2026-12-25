@@ -184,6 +184,26 @@ struct MPXSunsetBackground: View {
     }
 }
 
+/// iOS (store screenshot review, 2026-12-25): a soft light band behind the status bar over the home painting, so the dark clock,
+/// date and battery stay readable over its palms and bright sky (the iPad's status bar is thin and sits right on the fronds). It
+/// covers the status bar and fades out just below it; it never takes a touch.
+struct MPXStatusBand: View {
+    var body: some View {
+        GeometryReader { geo in
+            VStack(spacing: 0) {
+                LinearGradient(stops: [.init(color: .white.opacity(0.62), location: 0), .init(color: .white.opacity(0.42), location: 0.55),
+                                       .init(color: .white.opacity(0), location: 1)], startPoint: .top, endPoint: .bottom)
+                    // The status bar's own height (at most 34: a phone's taller safe area also holds the camera, not text), and a
+                    // 16 pt fade under it that stays above the home title.
+                    .frame(height: min(geo.safeAreaInsets.top, 34) + 16)
+                Spacer(minLength: 0)
+            }
+        }
+        .ignoresSafeArea()
+        .allowsHitTesting(false).accessibilityHidden(true)
+    }
+}
+
 /// Android MatchSceneLayout + MatchToolbar (5c1aa4d, 2039041, 5d4719b). Portrait: the toolbar row (up to 8 tools in one row), the
 /// status and the court; each screen's status keeps a fixed number of lines (Android `fixedPortraitStatusLines`, 4 by default), so
 /// a changing message never resizes the court and never moves the table (2039041). Landscape (5d4719b, v36 owner): the court takes
@@ -208,9 +228,14 @@ struct MPXMatchLayout<Tools: View, Status: View, Court: View>: View {
                     }
                 } else {
                     let columns = max(1, min(tools, geo.size.width < 300 ? 2 : 8))
-                    let grid = LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: columns), spacing: 6) { toolbar() }
+                    // iPad (MPXTablet): taller tools at most 2.5 times as wide as tall, in a centred row (not flat strips across
+                    // the whole width), and a larger status.
+                    let s = MPXTablet.scale(geo.size)
+                    let tool = GridItem(s > 1 ? .flexible(maximum: 48 * s * 2.5) : .flexible(), spacing: 4 * s)
+                    let grid = LazyVGrid(columns: Array(repeating: tool, count: columns), spacing: 6) { toolbar() }
+                        .environment(\.mpxToolHeight, 48 * s)
                         .padding(.horizontal, 2).padding(.vertical, 3)
-                    VStack(spacing: 0) { grid; status(false); court().frame(maxWidth: .infinity, maxHeight: .infinity) }
+                    VStack(spacing: 0) { grid; status(false).environment(\.mpxScale, s); court().frame(maxWidth: .infinity, maxHeight: .infinity) }
                         // Portrait: nothing over the court (MPXStrip sets the landscape strip).
                         .onAppear { strip.court?.strip(keepOut: [], scores: nil); MPXGameNotice.shared.slot = nil }
                 }
@@ -230,7 +255,9 @@ struct MPXTool: View {
     @Environment(\.mpxToolHeight) private var toolHeight
     var body: some View {
         Button(action: action) {
-            Image(systemName: symbol).font(.title3.bold()).foregroundStyle(tint).frame(maxWidth: .infinity, minHeight: toolHeight, maxHeight: toolHeight)
+            // A taller iPad tool (MPXTablet) gets a symbol as much larger.
+            Image(systemName: symbol).font(toolHeight > 48 ? .system(size: 20 * toolHeight / 48, weight: .bold) : .title3.bold())
+                .foregroundStyle(tint).frame(maxWidth: .infinity, minHeight: toolHeight, maxHeight: toolHeight)
                 .background(fill, in: RoundedRectangle(cornerRadius: 12))
         }.buttonStyle(.plain).accessibilityLabel(label)
     }
@@ -400,12 +427,21 @@ struct MPXGuideCard: View {
     /// Android 0b03418 / 84008a8 GuideDialog `extra`: an optional control under the text (the tutorial's control difficulty
     /// selector); on a landscape screen it gets its own column beside the text.
     var extra: AnyView? = nil
+    /// A card shown over a court (the guided tour, the match help): in portrait it sits at the bottom of the court.
+    var overCourt = false
     let close: () -> Void
     var body: some View {
         // Android `landscape`: the screen wider than tall; here the room the card is shown in.
+        // iOS (store screenshot review, as Minik Ping Pong's lesson): what is behind the card is dimmed, as Android's dialog dims
+        // it, so no name tag seems to peek out of the card; over a portrait court the card sits at the bottom, with the far player
+        // and the table whole above it, instead of cutting through the middle of the court.
         GeometryReader { geo in
-            card(landscape: geo.size.width > geo.size.height, room: geo.size)
-                .frame(width: geo.size.width, height: geo.size.height)
+            let landscape = geo.size.width > geo.size.height
+            ZStack {
+                Color.black.opacity(0.32).accessibilityHidden(true)
+                card(landscape: landscape, room: geo.size)
+                    .frame(width: geo.size.width, height: geo.size.height, alignment: overCourt && !landscape ? .bottom : .center)
+            }
         }
     }
     private func card(landscape: Bool, room: CGSize) -> some View {
@@ -422,9 +458,14 @@ struct MPXGuideCard: View {
             if landscape {
                 landscapeBody(side: side).frame(maxHeight: .infinity)
             } else {
+                // iOS (as Minik Ping Pong's lesson, store screenshot review): when the card does not fit, only the text and the
+                // selector scroll (fading at the edge they continue past); the actions stay whole under them, above Back / Next.
                 ViewThatFits(in: .vertical) {
                     content
-                    ScrollView { content }
+                    VStack(spacing: 0) {
+                        MPXFadingScroll { scrolled.padding(.horizontal, 2).padding(.vertical, 12) }
+                        ForEach(actions.indices, id: \.self) { i in button(actions[i]).padding(.top, i == 0 ? 4 : 16) }
+                    }
                 }
             }
             if !bottom.isEmpty {
@@ -441,11 +482,17 @@ struct MPXGuideCard: View {
     }
     private var content: some View {
         VStack(spacing: 16) {
-            messageText(GuideFit.from)
-            if let extra { extra }
+            scrolled
             ForEach(actions.indices, id: \.self) { button(actions[$0]) }
         }
         .padding(.horizontal, 2).padding(.vertical, 12)
+    }
+    /// The text and the selector: what scrolls in a portrait card that does not fit.
+    private var scrolled: some View {
+        VStack(spacing: 16) {
+            messageText(GuideFit.from)
+            if let extra { extra }
+        }
     }
     private func messageText(_ size: Double) -> some View {
         Text(message).font(.system(size: CGFloat(size))).foregroundStyle(MPXGuideStyle.ink).lineSpacing(3).multilineTextAlignment(.leading)

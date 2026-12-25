@@ -55,9 +55,11 @@ final class MPPreferences {
     // room kind, players going through from each knockout table (1 or 2; default 2) and the knockout size (default 8).
     func tableSize(_ kind: MPSessionKind) -> Int {
         let value = defaults.integer(forKey: prefix + "tableSize." + kind.rawValue)
-        return (2...4).contains(value) ? value : 4
+        return (MPGroupTournament.minTable...MPGroupTournament.maxTable).contains(value) ? value : MPGroupTournament.maxTable
     }
-    func setTableSize(_ kind: MPSessionKind, _ value: Int) { defaults.set(min(4, max(2, value)), forKey: prefix + "tableSize." + kind.rawValue) }
+    func setTableSize(_ kind: MPSessionKind, _ value: Int) {
+        defaults.set(MPGroupTournament.tableSize(value), forKey: prefix + "tableSize." + kind.rawValue)
+    }
     func gameMode(_ kind: MPSessionKind) -> MPGameMode {
         MPGameMode(rawValue: defaults.string(forKey: prefix + "gameMode." + kind.rawValue) ?? "") ?? .winnerTakesAll
     }

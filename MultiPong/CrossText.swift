@@ -273,7 +273,8 @@ enum CrossText {
         return base
     }
     /// Android 21237ac `serveHint`: with two players (final duel, tie-break) there is one opponent and the drag places the ball
-    /// across that player's half (CrossAimMap), so the hint never offers a choice of player (final QA of the v36 round).
+    /// across that player's half (CrossAimMap), so the hint never offers a choice of player (final QA of the v36 round). Since
+    /// Android 0e834a7 the owner's serve text names no player, so only Pro's swipe differs between two and three or four players.
     static func serveHint(_ control: CrossControl, players: Int, hebrew he: Bool) -> String {
         // Android 5d4719b: a hint: in the landscape strip only when it fits at the minimum size, else "Your serve" (LandscapeStrip).
         LandscapeStrip.hint(serveHintText(control, duel: players == 2, hebrew: he), MPText.t("Your serve", "ההגשה שלכם", he))
@@ -282,8 +283,9 @@ enum CrossText {
         func tr(_ en: String, _ hebrew: String) -> String { MPText.t(en, hebrew, he) }
         if control == .pro && duel { return tr("Your serve: swipe up through the ball toward your opponent", "ההגשה שלכם: החליקו למעלה דרך הכדור לעבר היריב") }
         if control == .pro { return tr("Your serve: swipe up through the ball toward a player", "ההגשה שלכם: החליקו למעלה דרך הכדור לעבר שחקן") }
-        if duel { return tr("Your serve: tap your side. Drag sideways to aim left or right", "ההגשה שלכם: הקישו בצד שלכם. גררו הצידה כדי לכוון ימינה או שמאלה") }
-        return tr("Your serve: tap your side. Drag sideways to choose who gets it", "ההגשה שלכם: הקישו בצד שלכם. גררו הצידה כדי לבחור למי")
+        // Android 0e834a7: the owner's wording (Multiplayer_Ping_Pong_Feedback_EN.pdf, section 5, 13 December 2026), at any
+        // table. It replaces "Drag sideways to choose who gets it", whose Hebrew stopped at "…כדי לבחור למי".
+        return tr("Your serve: Tap on your side. Swipe in the direction you want to aim your serve.", "ההגשה שלכם: הקישו בצד שלכם. החליקו לכיוון שאליו תרצו לכוון את ההגשה.")
     }
     /// Android 21237ac `returnHint`: with two players nothing chooses a player (the 🎯 always marks the one opponent).
     static func returnHint(_ control: CrossControl, players: Int, hebrew he: Bool) -> String {
@@ -295,7 +297,8 @@ enum CrossText {
         switch control {
         case .beginner:
             if duel { return tr("Move your paddle to the ball — it hits by itself. Swipe a little left or right to aim", "הזיזו את המחבט לכדור — החבטה אוטומטית. החליקו מעט שמאלה או ימינה כדי לכוון") }
-            return tr("Move your paddle to the ball — it hits by itself. Swipe a little left or right to choose who gets it (🎯)", "הזיזו את המחבט לכדור — החבטה אוטומטית. החליקו מעט שמאלה או ימינה כדי לבחור למי (🎯)")
+            // Android 0e834a7 (CrossText.kt:238): the Hebrew no longer stops at "…כדי לבחור למי".
+            return tr("Move your paddle to the ball — it hits by itself. Swipe a little left or right to choose who gets it (🎯).", "הזיזו את המחבט לכדור — החבטה אוטומטית. החליקו מעט שמאלה או ימינה כדי לבחור למי לשלוח את הכדור (🎯).")
         // Android b0cdeb3 / 0b03418.
         case .starter:
             return tr("Move into reach, then tap or swipe when the ball comes close to aim. Starter gives you a longer return window.", "זזים אל הכדור, וכשהכדור מתקרב מקישים או מחליקים כדי לכוון. בשליטה נינוחה יש יותר זמן להחזרה.")

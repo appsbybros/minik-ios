@@ -46,8 +46,13 @@ final class DuelHintsTests: XCTestCase {
     func testOnlyTheTwoPlayerTableChangesAndEveryNewHintIsTranslated() {
         inEveryLanguage { lang, he in
             for c in CrossControl.allCases {
-                // Every 3/4-player serve hint offers a choice of player; the duel's never does.
-                XCTAssertNotEqual(CrossText.serveHint(c, players: 4, hebrew: he), CrossText.serveHint(c, players: 2, hebrew: he), "\(lang) \(c)")
+                // Android 0e834a7: the owner's serve text (13 December 2026) names no player, so it is the same at every table;
+                // only Pro's swipe goes "toward your opponent" at two players and "toward a player" at three or four.
+                if c == .pro {
+                    XCTAssertNotEqual(CrossText.serveHint(c, players: 4, hebrew: he), CrossText.serveHint(c, players: 2, hebrew: he), "\(lang) \(c)")
+                } else {
+                    XCTAssertEqual(CrossText.serveHint(c, players: 4, hebrew: he), CrossText.serveHint(c, players: 2, hebrew: he), "\(lang) \(c)")
+                }
                 XCTAssertEqual(CrossText.serveHint(c, players: 4, hebrew: he), CrossText.serveHint(c, players: 3, hebrew: he))
                 XCTAssertEqual(CrossText.returnHint(c, players: 4, hebrew: he), CrossText.returnHint(c, players: 3, hebrew: he))
                 // Starter and Standard returns only say "aim", right for two players too.
@@ -79,9 +84,13 @@ final class DuelHintsTests: XCTestCase {
             XCTAssertEqual(CrossStatus.yourReturn, duel.engine.status)
             XCTAssertEqual(CrossText.returnHint(c, players: 2, hebrew: false), CrossText.status(duel.engine, names: names, last: nil, hebrew: false))
         }
-        // The 3/4-player table keeps its choice of player.
+        // The 3/4-player table: the owner's serve text (Multiplayer_Ping_Pong_Feedback_EN.pdf, section 5; Android 0e834a7).
         let table = CrossEngine(seats: localTable("flare", "kyra", "mia"), control: .beginner, target: 7, seed: 7)
-        XCTAssertEqual("Your serve: tap your side. Drag sideways to choose who gets it",
+        XCTAssertEqual("Your serve: Tap on your side. Swipe in the direction you want to aim your serve.",
                        CrossText.status(table, names: names + ["Kyra", "Mia"], last: nil, hebrew: false))
+        XCTAssertEqual("ההגשה שלכם: הקישו בצד שלכם. החליקו לכיוון שאליו תרצו לכוון את ההגשה.",
+                       CrossText.status(table, names: names + ["Kyra", "Mia"], last: nil, hebrew: true))
+        // The 3/4-player return names whom the ball goes to in full (the Hebrew once stopped at "…כדי לבחור למי").
+        XCTAssertTrue(CrossText.returnHint(.beginner, players: 4, hebrew: true).contains("כדי לבחור למי לשלוח את הכדור"))
     }
 }

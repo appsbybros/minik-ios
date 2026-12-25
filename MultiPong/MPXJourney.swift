@@ -442,21 +442,26 @@ struct MPXJourneyResult: Equatable {
                     Spacer()
                 }
             }.frame(minHeight: 60).padding(.horizontal, 8).background(MPStyle.bar, in: RoundedRectangle(cornerRadius: 15)).padding(.horizontal, 8).padding(.top, 4)
-            ScrollView {
-                VStack(spacing: 9) {
-                    switch model.page {
-                    case .brief: brief
-                    case .list: list
-                    case .teams: teams
-                    case .settings: settings
-                    case .game: EmptyView()
+            // iOS (store screenshot review): a page longer than the screen fades out over 28 pt at the edge it continues past.
+            MPXFadingScroll {
+                // One stack, so the fading scroll measures the whole page (with the team links under the card).
+                VStack {
+                    VStack(spacing: 9) {
+                        switch model.page {
+                        case .brief: brief
+                        case .list: list
+                        case .teams: teams
+                        case .settings: settings
+                        case .game: EmptyView()
+                        }
                     }
+                    .padding(.horizontal, 18).padding(.top, 16).padding(.bottom, 24)
+                    .background(MPXMenu.panel, in: RoundedRectangle(cornerRadius: 28))
+                    .frame(maxWidth: 620).padding(12).frame(maxWidth: .infinity)
+                    if model.page == .teams { teamLinks.padding(.bottom, 16) }
                 }
-                .padding(.horizontal, 18).padding(.top, 16).padding(.bottom, 24)
-                .background(MPXMenu.panel, in: RoundedRectangle(cornerRadius: 28))
-                .frame(maxWidth: 620).padding(12).frame(maxWidth: .infinity)
-                if model.page == .teams { teamLinks.padding(.bottom, 16) }
             }
+            if model.page == .brief { briefActions }
         }
     }
     /// Android 7254ab2 journey colours: Start green, Your journey blue, the endless playground yellow, Back to menu pink.
@@ -496,13 +501,24 @@ struct MPXJourneyResult: Equatable {
         text(s.skill == .paint ? tr("90 seconds · Capture more area to win", "90 שניות · כובשים יותר שטח כדי לנצח")
              : tr("Goal: \(s.goal(n / 30)) · Three misses before a retry", "מטרה: \(s.goal(n / 30)) · אחרי שלוש החטאות מנסים שוב"), 18, bold: true)
         if s.streak { text(tr("Keep a streak: a miss resets the counter.", "שומרים על רצף: החטאה מאפסת את המונה.")) }
-        button(tr("Start challenge", "מתחילים באתגר"), primary: true) { model.startChallenge() }
-        // Android 7254ab2: the team match resumes from the team page; one endless playground for the current stage.
-        if model.savedPractice { button(tr("Resume practice", "המשך אימון"), primary: true) { model.resumePractice() } }
+        // Start challenge (and Resume practice) are under the page (`briefActions`).
         button(tr("Your journey", "המסע שלכם"), fill: MPXJourneyView.blue) { model.journeyList() }
         button(model.endlessTitle, fill: MPXJourneyView.yellow) { model.endless() }
         Text(tr("Practice stars", "כוכבי אימון") + ": \(model.preferences.journeyStars)").font(.system(size: 16)).multilineTextAlignment(.center)
             .frame(maxWidth: .infinity, minHeight: 56).padding(.top, 12)
+    }
+    /// iOS (store screenshot review: on a 6.9" iPhone the brief's last action was cut at the screen's bottom edge; as Android's
+    /// GuideDialog keeps the primary actions outside the scrolling content): Start challenge, and Resume practice when there is
+    /// one, stay whole under the brief, which scrolls above them.
+    private var briefActions: some View {
+        VStack(spacing: 0) {
+            button(tr("Start challenge", "מתחילים באתגר"), primary: true) { model.startChallenge() }
+            // Android 7254ab2: the team match resumes from the team page; one endless playground for the current stage.
+            if model.savedPractice { button(tr("Resume practice", "המשך אימון"), primary: true) { model.resumePractice() } }
+        }
+        .padding(.horizontal, 18).padding(.bottom, MPSpacing.actionTop)
+        .background(MPXMenu.panel, in: RoundedRectangle(cornerRadius: 24))
+        .frame(maxWidth: 620).padding(.horizontal, 12).padding(.bottom, 4).frame(maxWidth: .infinity)
     }
     @ViewBuilder private var list: some View {
         let current = model.step % 30
@@ -634,12 +650,16 @@ struct MPXJourneyResult: Equatable {
     /// In portrait the panel keeps a fixed slot of three lines (team match) or four (practice) plus the larger title and the gap,
     /// so a changing hint never resizes it and never moves the table. Landscape: the strip shows `model.hud` (MPXStrip).
     private func hudView(wide: Bool) -> some View {
-        let font = UIFont.systemFont(ofSize: 16, weight: .bold)
+        // iPad: the panel's lines grow with the match screen's tablet scale (MPXTablet).
+        MPXScaled { s in hudPanel(wide: wide, scale: s) }
+    }
+    private func hudPanel(wide: Bool, scale s: CGFloat) -> some View {
+        let font = UIFont.systemFont(ofSize: 16 * s, weight: .bold)
         let practice = model.hudControls != nil
         let fixed = MPHudLines.slotHeight(lineHeight: font.lineHeight, lines: model.hudLines, gap: practice ? MPHudLines.practiceGap : 0)
         let used = practice ? 2 : 1
         return VStack(spacing: 0) {
-            Text(model.hudTitle).font(.system(size: 16 * MPHudLines.titleScale, weight: .bold)).multilineTextAlignment(.center).frame(maxWidth: .infinity)
+            Text(model.hudTitle).font(.system(size: 16 * s * MPHudLines.titleScale, weight: .bold)).multilineTextAlignment(.center).frame(maxWidth: .infinity)
             Text(model.hudTip).multilineTextAlignment(.center).lineLimit(max(1, (wide ? 3 : model.hudLines) - used)).minimumScaleFactor(wide ? 0.8 : 1)
                 .frame(maxWidth: .infinity)
             if let controls = model.hudControls, let score = model.hudScore {
@@ -650,7 +670,7 @@ struct MPXJourneyResult: Equatable {
                 .frame(maxWidth: .infinity).padding(.top, MPHudLines.practiceGap)
             }
         }
-        .font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
+        .font(.system(size: 16 * s, weight: .bold)).foregroundStyle(.white)
         .frame(maxWidth: .infinity, minHeight: wide ? nil : fixed, maxHeight: wide ? nil : fixed)
         // Android cd336d3: 3 pt above and below (was 6).
         .padding(.horizontal, 8).padding(.vertical, 3).clipped().background(MPXMenu.hud, in: RoundedRectangle(cornerRadius: 14))

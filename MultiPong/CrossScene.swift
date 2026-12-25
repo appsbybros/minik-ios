@@ -378,6 +378,9 @@ final class CrossScene: SKScene {
     /// Android `stage`: where the table is laid out and the camera looks (base view coordinates). `board`: the scores, a row above
     /// the table in portrait, a column on the far side in landscape (empty without scores).
     private var stage = CrossBox(0, 0, 0, 0), board = CrossBox(0, 0, 0, 0)
+    /// iOS (store screenshot review): the portrait scoreboard and name tags grow on an iPad (MPXTablet); 1 on a phone and in
+    /// landscape.
+    private var ui = 1.0
     private var landscapeLayout = false
     private var laidOutScores: Bool?
     /// Android 5d4719b `keepOuts` (ReservedArea.keepOut from MatchSceneLayout's strip): the part of the court the landscape strip
@@ -661,6 +664,7 @@ final class CrossScene: SKScene {
         contactFlightKey = ""; contactFlightOffset = .zero
         let wide = w > h
         landscapeLayout = wide; laidOutScores = showsScores
+        ui = Double(MPXTablet.scale(CGSize(width: w, height: h)))
         stage = CrossBox(0, 0, w, h)
         boardInStrip = false
         if !showsScores { board = CrossBox(0, 0, 0, 0) }
@@ -671,8 +675,8 @@ final class CrossScene: SKScene {
             board = start ? CrossBox(0, 0, bw, h) : CrossBox(w - bw, 0, w, h)
             stage = start ? CrossBox(bw, 0, w, h) : CrossBox(0, 0, w - bw, h)
         } else {
-            board = CrossBox(0, 0, w, 66)
-            stage = CrossBox(0, 66 + 8, w, h)
+            board = CrossBox(0, 0, w, 66 * ui)
+            stage = CrossBox(0, (66 + 8) * ui, w, h)
         }
         let projection = CrossProjection.of(g.players, landscape: wide, follow: fullScreen)
         tilt = projection.tilt; depth = projection.depth
@@ -1933,9 +1937,9 @@ final class CrossScene: SKScene {
             let homeView = g.toView(viewSeat, g.home(s))
             let at: CGPoint
             if s == viewSeat {
-                if let box = bodyBounds[s] { at = painted(CGPoint(x: box.midX, y: box.minY - 12)) } else { at = CGPoint(x: stage.centerX, y: stage.bottom - 9) }
+                if let box = bodyBounds[s] { at = painted(CGPoint(x: box.midX, y: box.minY - 12 * ui)) } else { at = CGPoint(x: stage.centerX, y: stage.bottom - 9 * ui) }
             } else if let box = bodyBounds[s] {
-                at = painted(CGPoint(x: box.midX, y: homeView.x > 0.5 ? box.maxY + 24 : box.minY - 12))
+                at = painted(CGPoint(x: box.midX, y: homeView.x > 0.5 ? box.maxY + 24 * ui : box.minY - 12 * ui))
             } else {
                 // The sprite's stand-line projection: a separate world-height projection can put the badge over a face.
                 let lateral = g.toLocal(s, engine.racket(s)).u.mpClamp(-0.75, 0.75)
@@ -1945,11 +1949,11 @@ final class CrossScene: SKScene {
             let label = (MPText.rtl ? "\u{200F}" : "\u{200E}") + (serving ? "🏓 " : "") + "\u{2068}" + CrossScene.withoutIsolates(s < names.count ? names[s] : "")
                 + "\u{2069}" + (showsScores && engine.teams == nil ? "  " + String(ref.score(s)) : "")
             tag.label.text = label
-            tag.label.fontSize = 13.5
-            let boxWidth = CrossScene.textWidth(label, 13.5) + 16
+            tag.label.fontSize = CGFloat(13.5 * ui)
+            let boxWidth = CrossScene.textWidth(label, 13.5 * ui) + 16 * ui
             // On wide screens the far player's head can approach the top of the stage: the name goes beside that head rather than
             // onto the face.
-            let minimumY = stage.top + 18
+            let minimumY = stage.top + 18 * ui
             var badge = at
             // Android 5d4719b (landscape strip, v36 owner: big table and players): the far player's tag never takes room above the
             // head; where it would meet the strip it goes beside the head (the whole-table fit keeps no room above them).
@@ -1960,10 +1964,10 @@ final class CrossScene: SKScene {
                 // Android 9862dc6: the central far badge shares the left neighbour's head row, so it goes to the right of its head;
                 // genuinely left-hand seats keep their outside-left badge.
                 let left = homeView.x < -0.05
-                badge = painted(CGPoint(x: left ? Double(box.minX) - boxWidth / 2 - 10 : Double(box.maxX) + boxWidth / 2 + 10, y: Double(box.minY) + 22))
+                badge = painted(CGPoint(x: left ? Double(box.minX) - boxWidth / 2 - 10 * ui : Double(box.maxX) + boxWidth / 2 + 10 * ui, y: Double(box.minY) + 22 * ui))
             }
             let x = Double(badge.x).mpClamp(stage.left + boxWidth / 2 + 2, max(stage.left + boxWidth / 2 + 2, stage.right - boxWidth / 2 - 2))
-            var y = Double(badge.y).mpClamp(minimumY, max(minimumY, stage.bottom - 12))
+            var y = Double(badge.y).mpClamp(minimumY, max(minimumY, stage.bottom - 12 * ui))
             // Android 5d4719b (v36 final QA: with the follow camera's zoom a tag sat under the status box): a tag never goes under the
             // strip. It moves to just below the strip while its player is seen below it, and is left out while the strip cuts the
             // player (it returns with them).
@@ -1981,8 +1985,8 @@ final class CrossScene: SKScene {
                 clear = hypot(max(0, max(x - boxWidth / 2 - bx, bx - x - boxWidth / 2)), max(0, max(y - 15 - by, by - y - 6))) - ballRadius
             }
             let fade = CGFloat(0.18 + 0.82 * (clear / 18).mpClamp(0, 1))
-            let box = CGRect(x: x - boxWidth / 2, y: height - (y + 6), width: boxWidth, height: 21)
-            tag.box.path = CrossScene.rounded(box, 10)
+            let box = CGRect(x: x - boxWidth / 2, y: height - (y + 6 * ui), width: boxWidth, height: 21 * ui)
+            tag.box.path = CrossScene.rounded(box, 10 * ui)
             tag.box.fillColor = tagColor(s)
             tag.box.alpha = fade
             let highlight = (tutorialTarget ?? engine.predictedReceiver) == s
@@ -2040,10 +2044,10 @@ final class CrossScene: SKScene {
         if let teams = engine.teams { renderTeamScoreboard(teams); return }
         let ref = engine.referee
         let order = g.seats.map { g.wrap(viewSeat + $0) }
-        let gap = 6.0, n = Double(max(1, order.count))
-        let h = landscapeLayout ? min(66, (board.height - gap * (n + 1)) / n) : board.height - 12
+        let gap = 6.0 * ui, n = Double(max(1, order.count))
+        let h = landscapeLayout ? min(66, (board.height - gap * (n + 1)) / n) : board.height - 12 * ui
         let w = landscapeLayout ? board.width - 2 * gap : (board.width - gap * (n + 1)) / n
-        let firstY = landscapeLayout ? board.top + (board.height - n * h - (n - 1) * gap) / 2 : board.top + 6
+        let firstY = landscapeLayout ? board.top + (board.height - n * h - (n - 1) * gap) / 2 : board.top + 6 * ui
         let now = CACurrentMediaTime()
         for (i, s) in order.enumerated() {
             guard let card = boards[s] else { continue }
@@ -2051,19 +2055,20 @@ final class CrossScene: SKScene {
             let x = landscapeLayout ? board.left + gap : board.left + gap + Double(i) * (w + gap)
             let top = landscapeLayout ? firstY + Double(i) * (h + gap) : firstY
             let rect = CGRect(x: x, y: height - (top + h), width: max(1, w), height: max(1, h))
-            card.box.path = CrossScene.rounded(rect, 14)
+            card.box.path = CrossScene.rounded(rect, 14 * ui)
             let c = CrossScene.seatColors[colorIndex(s) % CrossScene.seatColors.count]
             card.box.fillColor = UIColor(red: CGFloat((c.0 / 2 + 15) / 255), green: CGFloat((c.1 / 2 + 15) / 255), blue: CGFloat((c.2 / 2 + 25) / 255), alpha: 225 / 255)
             card.outline.isHidden = !(ref.winner == s || (tutorialTarget ?? engine.predictedReceiver) == s)
             card.outline.path = card.box.path
             card.showFlash(scoreFeedback.color(s, now: now))
             // Lead QA 1206: the whole name ("Flare בנצנוץ", not "Flare בנצ…"): 13 pt, smaller down to 10 pt, then "…".
-            let line = cardName(ref.server == s ? "🏓 " : "", s < names.count ? names[s] : "", w - 12)
+            // iPad: the name fitted at the phone's size in the card's width over the scale, then drawn that much larger.
+            let line = cardName(ref.server == s ? "🏓 " : "", s < names.count ? names[s] : "", (w - 12 * ui) / ui)
             card.name.text = line.text
-            card.name.fontSize = CGFloat(line.size)
+            card.name.fontSize = CGFloat(line.size * ui)
             card.name.position = CGPoint(x: x + w / 2, y: height - (top + h * 0.36))
             card.score.text = String(ref.score(s))
-            card.score.fontSize = landscapeLayout ? 21 : 25
+            card.score.fontSize = landscapeLayout ? 21 : 25 * ui
             card.score.position = CGPoint(x: x + w / 2, y: height - (top + h * 0.86))
         }
     }
@@ -2174,10 +2179,10 @@ final class CrossScene: SKScene {
         var ids = [mine]
         for id in teams.seats where !ids.contains(id) { ids.append(id) }
         // Android dd94c09: each team box (and its highlight) reaches 4 pt further down; the texts keep their places.
-        let bottomPadding = 4.0, gap = 6.0, n = Double(ids.count)
-        let h = landscapeLayout ? min(78, (board.height - gap * (n + 1)) / n - bottomPadding) : board.height - 12
+        let bottomPadding = 4.0 * ui, gap = 6.0 * ui, n = Double(ids.count)
+        let h = landscapeLayout ? min(78, (board.height - gap * (n + 1)) / n - bottomPadding) : board.height - 12 * ui
         let w = landscapeLayout ? board.width - 2 * gap : (board.width - gap * (n + 1)) / n
-        let firstY = landscapeLayout ? board.top + (board.height - n * (h + bottomPadding) - (n - 1) * gap) / 2 : board.top + 6
+        let firstY = landscapeLayout ? board.top + (board.height - n * (h + bottomPadding) - (n - 1) * gap) / 2 : board.top + 6 * ui
         let hebrew = MPText.language == "he"
         let now = CACurrentMediaTime()
         for (s, card) in boards {
@@ -2188,19 +2193,19 @@ final class CrossScene: SKScene {
             card.box.isHidden = false; card.name.isHidden = false; card.score.isHidden = false; card.outline.isHidden = true
             let x = landscapeLayout ? board.left + gap : board.left + gap + Double(index) * (w + gap)
             let y = landscapeLayout ? firstY + Double(index) * (h + bottomPadding + gap) : firstY
-            card.box.path = CrossScene.rounded(CGRect(x: x, y: height - (y + h + bottomPadding), width: max(1, w), height: h + bottomPadding), 12)
+            card.box.path = CrossScene.rounded(CGRect(x: x, y: height - (y + h + bottomPadding), width: max(1, w), height: h + bottomPadding), 12 * ui)
             card.showFlash(members.lazy.compactMap { self.scoreFeedback.color($0, now: now) }.first)
             let c = CrossScene.seatColors[ids[index] % CrossScene.seatColors.count]
             card.box.fillColor = UIColor(red: CGFloat(c.0 / 255), green: CGFloat(c.1 / 255), blue: CGFloat(c.2 / 255), alpha: 1)
             // Android ef36941/f1ec8ee: the team's names joined in the app language (CrossText.teamName), each first-strong.
             let title = CrossText.teamName(members.map { $0 < names.count ? names[$0] : engine.seats[$0].name }, hebrew: hebrew)
             card.name.text = title
-            var font = 13.0
-            while CrossScene.textWidth(title, font) > w - 12 && font > 10 { font -= 0.5 }
+            var font = 13.0 * ui
+            while CrossScene.textWidth(title, font) > w - 12 * ui && font > 10 * ui { font -= 0.5 }
             card.name.fontSize = CGFloat(font)
             card.name.position = CGPoint(x: x + w / 2, y: height - (y + h * 0.34))
             card.score.text = String(engine.referee.score(members[0]))
-            card.score.fontSize = landscapeLayout ? 21 : 25
+            card.score.fontSize = landscapeLayout ? 21 : 25 * ui
             card.score.position = CGPoint(x: x + w / 2, y: height - (y + h * 0.88))
         }
     }

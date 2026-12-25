@@ -598,11 +598,14 @@ extension ModernPongView {
     /// portrait the panel always has room for its longest message (4 lines), so a changing message never resizes the court. In
     /// landscape the strip (MPXStrip) shows the same text, 14 pt down to what fits.
     private func courtStatus(_ text: String, wide: Bool) -> some View {
-        Text(text).font(.system(size: 14, weight: .bold)).foregroundStyle(.white).multilineTextAlignment(.leading)
-            .lineLimit(wide ? 3 : 4, reservesSpace: !wide).minimumScaleFactor(wide ? 0.85 : 1)
-            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).padding(.horizontal, 10).padding(.vertical, 4)
-            .background(MPXMenu.status, in: RoundedRectangle(cornerRadius: 16)).padding(.horizontal, 4)
-            .accessibilityAddTraits(.updatesFrequently)
+        // iPad: the status grows with the match screen's tablet scale (MPXTablet).
+        MPXScaled { s in
+            Text(text).font(.system(size: 14 * s, weight: .bold)).foregroundStyle(.white).multilineTextAlignment(.leading)
+                .lineLimit(wide ? 3 : 4, reservesSpace: !wide).minimumScaleFactor(wide ? 0.85 : 1)
+                .frame(maxWidth: .infinity, minHeight: 44 * s, alignment: .leading).padding(.horizontal, 10 * s).padding(.vertical, 4 * s)
+                .background(MPXMenu.status, in: RoundedRectangle(cornerRadius: 16 * s)).padding(.horizontal, 4)
+                .accessibilityAddTraits(.updatesFrequently)
+        }
     }
     /// Android PrivateMatchActivity cross screen (5c1aa4d MatchSceneLayout): Back, the stage and control level, the status line
     /// and the court, in portrait or landscape over the evening terrace.
@@ -620,8 +623,10 @@ extension ModernPongView {
         } status: { wide in
             VStack(spacing: 4) {
                 // Android 47ad0c9: a dark outline keeps the header readable over the bright sunset.
-                Text(model.crossHeader).font(.system(size: 18, weight: .bold)).foregroundStyle(.white).multilineTextAlignment(.center)
-                    .shadow(color: MPStyle.outline, radius: 1).shadow(color: MPStyle.outline, radius: 1)
+                MPXScaled { s in
+                    Text(model.crossHeader).font(.system(size: 18 * s, weight: .bold)).foregroundStyle(.white).multilineTextAlignment(.center)
+                        .shadow(color: MPStyle.outline, radius: 1).shadow(color: MPStyle.outline, radius: 1)
+                }
                 courtStatus(model.crossStatus, wide: wide)
             }
         } court: {
@@ -672,7 +677,7 @@ extension ModernPongView {
                         .background(MPXLandscapeTipProbe(id: ObjectIdentifier(court), active: { !model.crossPaused && model.crossResult == nil }))
                 }
                 if let tourCard = model.tourCard { tourCardView(tourCard) }
-                if let help = model.crossHelp { MPXGuideCard(title: help.title, message: help.message) { model.closeCrossHelp() } }
+                if let help = model.crossHelp { MPXGuideCard(title: help.title, message: help.message, overCourt: true) { model.closeCrossHelp() } }
             }
         }
         // Android 1dbfe33 MatchResultDialog: the result card over the whole match screen.
@@ -702,7 +707,7 @@ extension ModernPongView {
         return MPXGuideCard(title: tourCard.title, message: tourCard.message, actions: actions,
                             back: tourCard.canGoBack ? MPXGuideAction(title: t("Back", "חזרה"), fill: MPXGuideStyle.backFill, ink: .white) { model.tourBack() } : nil,
                             next: tourCard.canGoNext ? MPXGuideAction(title: t("Next", "הבא"), fill: MPXGuideStyle.nextFill) { model.tourNext() } : nil,
-                            extra: chooser) { model.exitLearning() }
+                            extra: chooser, overCourt: true) { model.exitLearning() }
     }
     /// Android 47ad0c9 CrossActivity.showResult: names in seat colours, a pink Menu first and Play again (green #83DFAD, 5375378);
     /// no "not saved" note.

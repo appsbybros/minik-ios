@@ -476,14 +476,17 @@ struct MPXLobbyPlayer: Identifiable {
             if MPOrientationChoice.honoured { MPXRotateTool(fill: MPXMenu.cyan, tint: MPXMenu.deepInk) }
             MPXTool(symbol: "questionmark", label: tr("Help", "עזרה"), fill: MPXMenu.cyan, tint: MPXMenu.deepInk) { model.openHelp() }
         } status: { wide in
-            VStack(spacing: 2) {
-                Text(tr("Team match", "משחק קבוצתי")).font(.system(size: 20, weight: .bold)).environment(\.layoutDirection, .leftToRight)
-                // Android cd336d3 (owner's report 21.2): the explanation is centred under the "Team match" heading.
-                Text(model.hint).font(.system(size: 15, weight: .bold)).multilineTextAlignment(.center).lineLimit(wide ? 3 : 4).minimumScaleFactor(wide ? 0.8 : 1)
-                    .frame(maxWidth: .infinity, alignment: .center)
+            // iPad: the panel grows with the match screen's tablet scale (MPXTablet).
+            MPXScaled { s in
+                VStack(spacing: 2) {
+                    Text(tr("Team match", "משחק קבוצתי")).font(.system(size: 20 * s, weight: .bold)).environment(\.layoutDirection, .leftToRight)
+                    // Android cd336d3 (owner's report 21.2): the explanation is centred under the "Team match" heading.
+                    Text(model.hint).font(.system(size: 15 * s, weight: .bold)).multilineTextAlignment(.center).lineLimit(wide ? 3 : 4).minimumScaleFactor(wide ? 0.8 : 1)
+                        .frame(maxWidth: .infinity, alignment: .center)
+                }
+                .foregroundStyle(.white).frame(maxWidth: .infinity).padding(.horizontal, 8 * s).padding(.vertical, 6 * s)
+                .background(MPXMenu.hud, in: RoundedRectangle(cornerRadius: 14 * s)).padding(.horizontal, 4)
             }
-            .foregroundStyle(.white).frame(maxWidth: .infinity).padding(.horizontal, 8).padding(.vertical, 6)
-            .background(MPXMenu.hud, in: RoundedRectangle(cornerRadius: 14)).padding(.horizontal, 4)
         } court: {
             if let court = model.court {
                 MPXCourt(scene: court, label: tr("Team match", "משחק קבוצתי"))

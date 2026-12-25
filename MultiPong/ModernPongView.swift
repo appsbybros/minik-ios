@@ -83,6 +83,8 @@ import SpriteKit
             if model.experience == .simple { MPIllustratedBackground().ignoresSafeArea() }
             // Android SunsetTerrace: the integrated menu painting on the home, the evening terrace elsewhere.
             else { MPXSunsetBackground(menu: model.route == .menu && !creatingSetup && !model.loadingMatch).ignoresSafeArea() }
+            // iOS: the status bar stays readable over the home painting (MPXStatusBand).
+            if model.experience != .simple && model.route == .menu && !creatingSetup && !model.loadingMatch { MPXStatusBand() }
             VStack(spacing: 0) {
                 if !ownBar { header }
                 // Android 1dbfe33: a room match's result card shows over its court, which stays the same view.
@@ -280,7 +282,9 @@ import SpriteKit
     // ---- home -------------------------------------------------------------------------------------------------------------
     private var menu: some View {
         ScrollViewReader { reader in
-            ScrollView {
+            // iOS (store screenshot review): the long home list fades out over 28 pt where it continues past the screen's edge,
+            // instead of a section cut hard at the bottom (or under the title once scrolled).
+            MPXFadingScroll {
                 VStack(spacing: gap) {
                     if model.experience == .simple {
                         Image("mpx_app_icon").resizable().scaledToFit().frame(maxWidth: 220, maxHeight: 220).accessibilityHidden(true).padding(.bottom, 16)
@@ -324,7 +328,9 @@ import SpriteKit
                         }
                     }
                     if model.busy { ProgressView().accessibilityLabel(t("Loading", "טוען")) }
-                }.frame(maxWidth: 560).padding(.horizontal, 20).padding(.bottom, 28).frame(maxWidth: .infinity)
+                // iOS (store screenshot review): on an iPad the home column is as wide as Minik Ping Pong's (680), not a phone's
+                // strip in the middle of the screen; a phone's column is its screen width either way.
+                }.frame(maxWidth: 680).padding(.horizontal, 20).padding(.bottom, 28).frame(maxWidth: .infinity)
             }
             .scrollDismissesKeyboard(.interactively)
             .onAppear { loadForms() }
@@ -514,12 +520,20 @@ import SpriteKit
         .accessibilityLabel(step < 0 ? t("Previous nickname", "הכינוי הקודם") : t("Next nickname", "הכינוי הבא"))
     }
     private var profileEditor: some View {
+        VStack(spacing: 0) {
+            // App Store captures only (multi.avatar) scroll here: 40 pt above the editor's card, so the whole card shows below
+            // the menu's fading top edge, from "Choose a nickname" to Save.
+            Color.clear.frame(height: 40).id(MPStoreScreenshot.avatarAnchor).padding(.top, -40).accessibilityHidden(true)
+            profileCard
+        }
+    }
+    private var profileCard: some View {
         card {
             Text(t("Choose a nickname", "בחרו כינוי")).font(.title3.bold())
             nicknameRow
             Text(t("Choose a playful name. Character names match your avatar. A number is added only if the name is already taken.", "בחרו כינוי חמוד. שם הדמות הוא חלק מהכינוי. מספר יתווסף רק אם הכינוי כבר תפוס.")).font(.footnote)
                 .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
-            Text(t("Choose your avatar", "בחרו את הדמות שלכם")).font(.title3.bold()).id(MPStoreScreenshot.avatarAnchor)
+            Text(t("Choose your avatar", "בחרו את הדמות שלכם")).font(.title3.bold())
             LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 4), spacing: 12) {
                 ForEach(MPRoster.all) { player in
                     Button { avatarCharacter = player.id; profileSaved = false } label: {
