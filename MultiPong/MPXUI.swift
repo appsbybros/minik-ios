@@ -555,12 +555,32 @@ struct MPXGuideCard: View {
 struct MPXFadingScroll<Content: View>: View {
     @ViewBuilder let content: () -> Content
     @State private var frame = CGRect.zero
+    /// iOS 18+: how far the content continues above and below the visible part, and the visible height (the scroll view's own
+    /// geometry). Run Check 51739928082: the content frame read through a preference never arrived, so no edge faded.
+    @State private var geometry: [Double] = [0, 0, 0]
     private static var space: String { "mpxFadingScroll" }
     var body: some View {
         GeometryReader { box in
             let height = box.size.height
-            let above = min(1, max(0, -frame.minY / 28)), below = min(1, max(0, (frame.maxY - height) / 28))
+            let modern = geometry[2] > 0
+            let aboveRoom = modern ? geometry[0] : -frame.minY, belowRoom = modern ? geometry[1] : frame.maxY - height
+            let above = min(1, max(0, aboveRoom / 28)), below = min(1, max(0, belowRoom / 28))
             let edge = height > 0 ? min(0.5, 28 / height) : 0
+            scroll
+                .mask {
+                    LinearGradient(stops: [.init(color: .black.opacity(1 - above), location: 0), .init(color: .black, location: edge),
+                                           .init(color: .black, location: 1 - edge), .init(color: .black.opacity(1 - below), location: 1)],
+                                   startPoint: .top, endPoint: .bottom)
+                }
+        }
+    }
+    @ViewBuilder private var scroll: some View {
+        if #available(iOS 18.0, *) {
+            ScrollView { content() }
+                .onScrollGeometryChange(for: [Double].self) { g in
+                    [Double(g.visibleRect.minY), Double(g.contentSize.height - g.visibleRect.maxY), Double(g.containerSize.height)]
+                } action: { _, now in geometry = now }
+        } else {
             ScrollView {
                 content().background(GeometryReader { inner in
                     Color.clear.preference(key: MPXFadingScrollKey.self, value: inner.frame(in: .named(Self.space)))
@@ -568,11 +588,6 @@ struct MPXFadingScroll<Content: View>: View {
             }
             .coordinateSpace(.named(Self.space))
             .onPreferenceChange(MPXFadingScrollKey.self) { frame = $0 }
-            .mask {
-                LinearGradient(stops: [.init(color: .black.opacity(1 - above), location: 0), .init(color: .black, location: edge),
-                                       .init(color: .black, location: 1 - edge), .init(color: .black.opacity(1 - below), location: 1)],
-                               startPoint: .top, endPoint: .bottom)
-            }
         }
     }
 }

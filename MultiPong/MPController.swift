@@ -62,7 +62,7 @@ struct MPRoomExitPrompt: Equatable {
     /// Android PongMenuMusic: the quiet menu remix on the home and room screens.
     private let menuMusic = MPXMenuMusic()
     @Published var scene: MPScene?
-    @Published var crossScene: CrossScene?
+    @Published var crossScene: CrossScene? { didSet { syncCardTags() } }
     @Published var session: MPSession?
     @Published var fixture: MPFixture?
     @Published var identity: MPIdentity?
@@ -98,8 +98,10 @@ struct MPRoomExitPrompt: Equatable {
     /// Android `cross/close_camera` (a9140c3) and e7fb968 CameraChoice: the follow camera of every cross court (the local match,
     /// the room's table, the daily challenge and online teams), remembered; off by default.
     @Published var actionCamera: Bool { didSet { preferences.crossCloseCamera = actionCamera; crossScene?.fullScreen = actionCamera } }
-    @Published var tourCard: CrossTourCard?
-    @Published var crossHelp: CrossHelpCard?
+    @Published var tourCard: CrossTourCard? { didSet { syncCardTags() } }
+    @Published var crossHelp: CrossHelpCard? { didSet { syncCardTags() } }
+    /// The court draws no name tags while the tour or the help card is over it (CrossScene.tagsHidden).
+    private func syncCardTags() { crossScene?.tagsHidden = tourCard != nil || crossHelp != nil }
     @Published var crossResult: CrossLocalResult?
     @Published var crossTourActive = false
     private var repo: any MPRepository, subscriptions: [MPSubscription] = [], link: MPMatchLink?

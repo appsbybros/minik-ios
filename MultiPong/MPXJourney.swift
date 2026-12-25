@@ -442,26 +442,37 @@ struct MPXJourneyResult: Equatable {
                     Spacer()
                 }
             }.frame(minHeight: 60).padding(.horizontal, 8).background(MPStyle.bar, in: RoundedRectangle(cornerRadius: 15)).padding(.horizontal, 8).padding(.top, 4)
-            // iOS (store screenshot review): a page longer than the screen fades out over 28 pt at the edge it continues past.
-            MPXFadingScroll {
-                // One stack, so the fading scroll measures the whole page (with the team links under the card).
-                VStack {
-                    VStack(spacing: 9) {
-                        switch model.page {
-                        case .brief: brief
-                        case .list: list
-                        case .teams: teams
-                        case .settings: settings
-                        case .game: EmptyView()
+            if model.page == .brief {
+                // iOS (store screenshot review: on a 6.9" iPhone the brief's last action was cut at the screen's bottom edge; as
+                // Android's GuideDialog keeps its primary actions outside the scrolling content): one card whose text scrolls, fading
+                // at the edge it continues past, above Start challenge (and Resume practice), which stay whole at the card's foot. A
+                // brief that fits keeps its own height.
+                ViewThatFits(in: .vertical) {
+                    briefCard { briefText }
+                    briefCard { MPXFadingScroll { briefText } }
+                }
+                .frame(maxHeight: .infinity, alignment: .top)
+            } else {
+                // iOS (store screenshot review): a page longer than the screen fades out over 28 pt at the edge it continues past.
+                MPXFadingScroll {
+                    // One stack, so the fading scroll measures the whole page (with the team links under the card).
+                    VStack {
+                        VStack(spacing: 9) {
+                            switch model.page {
+                            case .brief: brief
+                            case .list: list
+                            case .teams: teams
+                            case .settings: settings
+                            case .game: EmptyView()
+                            }
                         }
+                        .padding(.horizontal, 18).padding(.top, 16).padding(.bottom, 24)
+                        .background(MPXMenu.panel, in: RoundedRectangle(cornerRadius: 28))
+                        .frame(maxWidth: 620).padding(12).frame(maxWidth: .infinity)
+                        if model.page == .teams { teamLinks.padding(.bottom, 16) }
                     }
-                    .padding(.horizontal, 18).padding(.top, 16).padding(.bottom, 24)
-                    .background(MPXMenu.panel, in: RoundedRectangle(cornerRadius: 28))
-                    .frame(maxWidth: 620).padding(12).frame(maxWidth: .infinity)
-                    if model.page == .teams { teamLinks.padding(.bottom, 16) }
                 }
             }
-            if model.page == .brief { briefActions }
         }
     }
     /// Android 7254ab2 journey colours: Start green, Your journey blue, the endless playground yellow, Back to menu pink.
@@ -507,18 +518,25 @@ struct MPXJourneyResult: Equatable {
         Text(tr("Practice stars", "כוכבי אימון") + ": \(model.preferences.journeyStars)").font(.system(size: 16)).multilineTextAlignment(.center)
             .frame(maxWidth: .infinity, minHeight: 56).padding(.top, 12)
     }
-    /// iOS (store screenshot review: on a 6.9" iPhone the brief's last action was cut at the screen's bottom edge; as Android's
-    /// GuideDialog keeps the primary actions outside the scrolling content): Start challenge, and Resume practice when there is
-    /// one, stay whole under the brief, which scrolls above them.
+    /// The brief's card: its text (whole, or scrolling) and the foot, on one panel, so it stays one card with its corners at the
+    /// foot whether the text scrolls or not.
+    private func briefCard<Inner: View>(@ViewBuilder _ text: () -> Inner) -> some View {
+        VStack(spacing: 0) { text(); briefActions }
+            .background(MPXMenu.panel, in: RoundedRectangle(cornerRadius: 28))
+            .frame(maxWidth: 620).padding(12).frame(maxWidth: .infinity)
+    }
+    /// The brief's text, selector and secondary links: the part of its card that scrolls.
+    private var briefText: some View {
+        VStack(spacing: 9) { brief }.padding(.horizontal, 18).padding(.top, 16).padding(.bottom, 8)
+    }
+    /// The foot of the brief's card: Start challenge, and Resume practice when there is one, always whole.
     private var briefActions: some View {
         VStack(spacing: 0) {
             button(tr("Start challenge", "מתחילים באתגר"), primary: true) { model.startChallenge() }
             // Android 7254ab2: the team match resumes from the team page; one endless playground for the current stage.
             if model.savedPractice { button(tr("Resume practice", "המשך אימון"), primary: true) { model.resumePractice() } }
         }
-        .padding(.horizontal, 18).padding(.bottom, MPSpacing.actionTop)
-        .background(MPXMenu.panel, in: RoundedRectangle(cornerRadius: 24))
-        .frame(maxWidth: 620).padding(.horizontal, 12).padding(.bottom, 4).frame(maxWidth: .infinity)
+        .padding(.horizontal, 18).padding(.bottom, 24)
     }
     @ViewBuilder private var list: some View {
         let current = model.step % 30

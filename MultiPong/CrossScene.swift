@@ -479,6 +479,9 @@ final class CrossScene: SKScene {
     private let paddleNode = SKNode()
     private let arrowNode = SKShapeNode()
     private var tags: [Int: CrossTagNodes] = [:]
+    /// iOS (store screenshot review: "Mia 0" peeked out above the tour card): while a guide or help card is laid over the court
+    /// (MPXGuideCard), the players' name tags are not drawn, so no label shows around the card's edge.
+    var tagsHidden = false { didSet { if tagsHidden != oldValue { render() } } }
     private var boards: [Int: CrossBoardNodes] = [:]
     private static let font = "HelveticaNeue-Bold"
     private var width: Double { Double(size.width) }
@@ -1919,6 +1922,7 @@ final class CrossScene: SKScene {
     /// character is mostly out of the picture, and the name is a first-strong isolate inside a tag laid out in the reader's
     /// direction, so a mixed nickname reads the same everywhere and a score never lands inside it.
     private func renderTags() {
+        if tagsHidden { tags.values.forEach { $0.setHidden(true) }; return }
         let now = CACurrentMediaTime()
         let ref = engine.referee
         let ballOnScreen: CGPoint? = engine.ballVisible ? painted(renderedBallPoint()) : nil
