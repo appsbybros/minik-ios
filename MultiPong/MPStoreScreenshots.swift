@@ -27,5 +27,14 @@ import Foundation
         for key in defaults.dictionaryRepresentation().keys where key.hasPrefix("modern.") {
             defaults.removeObject(forKey: key)
         }
+        // `-MinikScreenshotOrientation landscape` (Run Check scenes "name@landscape"): on iPhone the game screens turn as after
+        // a tap on the rotate button; `turnIfLandscape` turns an iPad, whose screens follow the window.
+        if StoreScreenshotScene.wantsLandscape { MPPreferences().gameOrientation = MPOrientationChoice.landscape }
+    }
+
+    /// iPad (MPOrientationChoice not honoured): a landscape capture turns the window itself.
+    static func turnIfLandscape() {
+        guard StoreScreenshotScene.name != nil, StoreScreenshotScene.wantsLandscape, !MPOrientationChoice.honoured else { return }
+        StoreScreenshotScene.applyOrientation()
     }
 }

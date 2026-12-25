@@ -975,8 +975,10 @@ struct MPXTableCardLayout: Layout {
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         let frames = arrange(bounds.width, subviews).frames
         for (index, subview) in subviews.enumerated() {
+            // Centred in its frame: a figure (scaled to fit) is narrower than its seat's column and would otherwise sit at
+            // the column's left edge, away from its name and inside the table on the right-hand seat.
             let f = frames[index]
-            subview.place(at: CGPoint(x: bounds.minX + f.minX, y: bounds.minY + f.minY), anchor: .topLeading, proposal: ProposedViewSize(f.size))
+            subview.place(at: CGPoint(x: bounds.minX + f.midX, y: bounds.minY + f.midY), anchor: .center, proposal: ProposedViewSize(f.size))
         }
     }
     private func arrange(_ width: CGFloat, _ subviews: Subviews) -> (frames: [CGRect], height: CGFloat) {

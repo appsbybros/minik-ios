@@ -156,7 +156,10 @@ import SpriteKit
                 Image("mpx_loading_action").resizable().scaledToFit()
                     .frame(maxWidth: min(648, max(0, geo.size.width - 32)), maxHeight: min(UIScreen.main.bounds.height * 0.52, room))
                     .accessibilityHidden(true)
-                ProgressView().controlSize(.large).frame(width: 48, height: 48).padding(.top, 24)
+                // Android's ProgressBar in Theme.Material.Light: the theme's accent, material deep teal 500 (#009688), so it
+                // shows on the dark terrace floor (iOS's grey default hardly does).
+                ProgressView().controlSize(.large).tint(Color(red: 0, green: 0x96 / 255, blue: 0x88 / 255))
+                    .frame(width: 48, height: 48).padding(.top, 24)
                     .accessibilityLabel(t("Loading…", "טוענים…"))
             }
             .padding(EdgeInsets(top: 8, leading: 16, bottom: 28, trailing: 16))
