@@ -176,6 +176,7 @@
       "name": "Multi Ping Pong",
       "palette": "multi",
       "languages": ["en", "he", "ar", "es", "hi", "nl"],
+      "values": {"fewest": "MultiPong/MPGroupMatch.swift:minTable", "most": "MultiPong/MPGroupMatch.swift:maxTable"},
       "scenes": [
         {"id": "01-team-play", "scene": "multi.teams", "wait": 9,
          "caption": {"en": ["FOUR SIDES. ONE TABLE.", "Team up for 2-on-2", "Play with a teammate on a cross-shaped table."],
@@ -213,12 +214,12 @@
                      "hi": ["आपका किरदार, आपका अंदाज़", "अपना खिलाड़ी चुनें", "गेम के खिलाड़ियों में से चुनें।"],
                      "nl": ["JOUW PERSONAGE. JOUW STIJL.", "Kies je speler", "Kies uit de huisgenoten."]}},
         {"id": "06-home", "scene": "home", "wait": 5,
-         "caption": {"en": ["PING PONG FOR THREE OR FOUR", "Play together around one table", "House players, friends and tournaments."],
-                     "he": ["פינג פונג לשלושה או ארבעה", "משחקים יחד סביב שולחן אחד", "שחקני בית, חברים וטורנירים."],
-                     "ar": ["بينغ بونغ لثلاثة أو أربعة لاعبين", "العبوا معًا حول طاولة واحدة", "شخصيات اللعبة والأصدقاء والبطولات."],
-                     "es": ["PING PONG PARA TRES O CUATRO", "Jugad juntos en una sola mesa", "Personajes, amigos y torneos."],
-                     "hi": ["तीन या चार के लिए पिंग पोंग", "एक टेबल के चारों ओर साथ खेलें", "गेम के खिलाड़ी, दोस्त और टूर्नामेंट।"],
-                     "nl": ["PINGPONG VOOR DRIE OF VIER", "Speel samen aan één tafel", "Huisgenoten, vrienden en toernooien."]}}
+         "caption": {"en": ["PING PONG FOR {fewest} TO {most} PLAYERS", "Play together around one table", "House players, friends and tournaments."],
+                     "he": ["פינג פונג ל־{fewest} עד {most} שחקנים", "משחקים יחד סביב שולחן אחד", "שחקני בית, חברים וטורנירים."],
+                     "ar": ["بينغ بونغ من {fewest} إلى {most} لاعبين", "العبوا معًا حول طاولة واحدة", "شخصيات اللعبة والأصدقاء والبطولات."],
+                     "es": ["PING PONG DE {fewest} A {most} JUGADORES", "Jugad juntos en una sola mesa", "Personajes, amigos y torneos."],
+                     "hi": ["{fewest} से {most} खिलाड़ियों के लिए पिंग पोंग", "एक टेबल के चारों ओर साथ खेलें", "गेम के खिलाड़ी, दोस्त और टूर्नामेंट।"],
+                     "nl": ["PINGPONG VOOR {fewest} TOT {most} SPELERS", "Speel samen aan één tafel", "Huisgenoten, vrienden en toernooien."]}}
       ]
     },
     "MinikAmudu": {

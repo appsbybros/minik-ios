@@ -116,7 +116,7 @@ enum CrossJSON {
     }
     func playerAt(_ seat: Int) -> String? { seats.first { $0.value == seat }?.key }
     func nameAt(_ seat: Int, hebrew: Bool) -> String {
-        if let player = playerAt(seat), let name = profiles[player]?.name { return name }
+        if let player = playerAt(seat), let name = profiles[player]?.name { return MPNames.shown(name) }
         return (MPRoster.find(characterAt(seat)) ?? MPRoster.all[0]).name(hebrew: hebrew)
     }
     func partnerSeat(_ seat: Int) -> Int? { let p = (seat + 2) % 4; return p < capacity ? p : nil }

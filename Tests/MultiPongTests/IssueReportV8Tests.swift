@@ -108,16 +108,31 @@ final class IssueReportV8Tests: XCTestCase {
         XCTAssertEqual("Volver al torneo", MPText.t("Back to tournament", "חזרה לטורניר", false))
     }
 
-    /// Android TournamentTableCard 47ad0c9: the fixture's first seat is at the bottom and every seat has its own place around
-    /// the table in the middle; the scores use the court's seat colours.
+    /// Android TournamentTableCard 47ad0c9 and 0e834a7 (owner's report Multiplayer_Ping_Pong_Feedback_EN.pdf, section 8): the
+    /// fixture's first seat is under the table; every player's drawing stands the same gap from the table's drawn edge (under it,
+    /// beside it or above it), inside the card; the scores use the court's seat colours.
     @MainActor
-    func testTournamentTableSeatsSurroundTheTable() {
+    func testTournamentTableSeatsStandOneGapFromTheTable() {
+        XCTAssertEqual(22, MPXTableCard.gap); XCTAssertEqual(34, MPXTableCard.textGap)
+        XCTAssertEqual(26, MPXTableCard.padTop); XCTAssertEqual(26, MPXTableCard.padBottom)
         for count in 2...4 {
-            let places = (0..<count).map { MPXTournamentTable.place($0, count: count) }
-            XCTAssertEqual(1, places[0].column); XCTAssertEqual(2, places[0].row)
-            XCTAssertEqual(count, Set(places.map { $0.column * 3 + $0.row }).count, "\(count) seats need \(count) places")
-            XCTAssertFalse(places.contains { $0.column == 1 && $0.row == 1 }, "the middle holds the table")
+            let g = CrossGeometry(count), scale: CGFloat = 116 / 2.4
+            let table = MPXTableCard.tableInk(g, scale: scale)
+            let inks = Array(repeating: CGSize(width: 70, height: 100), count: count)
+            let placed = MPXTableCard.place(inks, geometry: g, scale: scale, width: 348)
+            XCTAssertEqual(MPXTableCard.gap, placed.gap, "\(count) players are not crowded")
+            XCTAssertEqual(table.maxY + MPXTableCard.gap, placed.boxes[0].minY, accuracy: 0.001, "the first seat is under the table")
+            for (i, b) in placed.boxes.enumerated() {
+                let d = g.dir(i)
+                let distance = d.y > 0.5 ? b.minY - table.maxY : d.x > 0.99 ? b.minX - table.maxX : d.x < -0.99 ? table.minX - b.maxX : table.minY - b.maxY
+                XCTAssertEqual(MPXTableCard.gap, distance, accuracy: 0.001, "\(count) players, seat \(i)")
+                XCTAssertGreaterThanOrEqual(b.minX, -174.001, "\(count) players, seat \(i)"); XCTAssertLessThanOrEqual(b.maxX, 174.001, "\(count) players, seat \(i)")
+            }
         }
+        // Two drawings that would touch move apart together: the gap grows 4 pt at a time.
+        let crowded = MPXTableCard.place(Array(repeating: CGSize(width: 150, height: 160), count: 4), geometry: CrossGeometry(4), scale: 116 / 2.4, width: 348)
+        XCTAssertGreaterThan(crowded.gap, MPXTableCard.gap)
+        XCTAssertEqual(0, (crowded.gap - MPXTableCard.gap).truncatingRemainder(dividingBy: 4), accuracy: 0.001)
         for seat in 0..<4 {
             let c = CrossScene.seatColors[seat]
             XCTAssertEqual(0xff00_0000 | UInt32(c.0) << 16 | UInt32(c.1) << 8 | UInt32(c.2), MPXSeatColor.argb(seat))

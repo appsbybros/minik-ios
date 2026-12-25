@@ -21,7 +21,10 @@ Connect's rules.
   python Scripts/appstore-screenshots.py check
       Checks appstore/screenshots.json itself (captions for every language, ids, groups).
 
-Captions, scenes, languages and palettes live in appstore/screenshots.json.
+Captions, scenes, languages and palettes live in appstore/screenshots.json. A caption may name an app's
+"values" in braces ("2 to {most} players"): each is read from the app's code ("File.swift:constant", a
+`static let constant = 4`), so a store picture never promises a number the code no longer has. The last two
+words of every caption line stay together, so no line ends with a single word on its own.
 """
 import argparse
 import html
@@ -71,6 +74,35 @@ def slot(device):
     return CONFIG["devices"][device]["folder"]
 
 
+VALUE = re.compile(r"\{([A-Za-z][A-Za-z0-9]*)\}")
+
+
+def code_value(reference):
+    """The integer of `static let <name> = <n>` in <file> for a "values" entry "<file>:<name>"; None when it is not there once."""
+    path, _, name = reference.rpartition(":")
+    source = ROOT / path
+    if not path or not source.is_file():
+        return None
+    found = re.findall(r"\bstatic\s+let\s+" + re.escape(name) + r"\s*(?::\s*Int\s*)?=\s*(\d+)\b", source.read_text(encoding="utf-8"))
+    return int(found[0]) if len(found) == 1 else None
+
+
+def app_values(app):
+    return {name: code_value(reference) for name, reference in app.get("values", {}).items()}
+
+
+def filled(app, caption):
+    """The caption with the app's code values in place of their {names}."""
+    values = app_values(app)
+    return [VALUE.sub(lambda m: str(values[m.group(1)]), line) for line in caption]
+
+
+def no_lone_last_word(line):
+    """Joins the last two words with a no-break space, so a wrapped line never leaves one word alone (three words or more)."""
+    parts = line.rsplit(" ", 1)
+    return parts[0] + "\u00a0" + parts[1] if len(line.split()) >= 3 else line
+
+
 def check_config():
     """Problems in appstore/screenshots.json itself."""
     problems = []
@@ -93,6 +125,10 @@ def check_config():
         for language in app["languages"]:
             if language not in CONFIG["locales"]:
                 problems.append(f"{name}: language {language} has no entry in 'locales'")
+        values = app_values(app)
+        for value, number in values.items():
+            if number is None:
+                problems.append(f"{name}: value {value} ({app['values'][value]}) is not one `static let {value} = <number>` in the code")
         for scene in app["scenes"]:
             if not NAME.match(scene["id"] + ".png"):
                 problems.append(f"{name}/{scene['id']}: the id must look like NN-name")
@@ -104,6 +140,9 @@ def check_config():
                 if not (isinstance(caption, list) and len(caption) == 3 and all(isinstance(t, str) and t.strip() for t in caption)):
                     problems.append(f"{name}/{scene['id']}: no [eyebrow, title, subtitle] caption in '{language}'")
                     continue
+                for used in VALUE.findall(" ".join(caption)):
+                    if used not in values:
+                        problems.append(f"{name}/{scene['id']}/{language}: {{{used}}} is not one of the app's values")
                 text = " ".join(caption).lower()
                 if "for kids" in text or "for children" in text:
                     problems.append(f"{name}/{scene['id']}/{language}: Apple reserves 'for kids' / 'for children'")
@@ -189,7 +228,7 @@ def find_browser():
 def page(width, height, landscape, language, palette, caption, image_uri):
     base = min(width, height)
     rtl = language in RTL
-    eyebrow, title, subtitle = (caption + ["", "", ""])[:3]
+    eyebrow, title, subtitle = [no_lone_last_word(line) for line in (caption + ["", "", ""])[:3]]
     pad = round(base * 0.075)
     align = ("right" if rtl else "left") if landscape else "center"
     blobs = "".join(
@@ -316,7 +355,7 @@ def compose(raw_root, out_root, apps, languages):
                         width, height = sizes["landscape" if landscape else "portrait"]
                         capture = prepared_capture(raw, landscape, workdir)
                         output = render(browser, page(width, height, landscape, language, palette,
-                                                      scene["caption"][language], capture.as_uri()),
+                                                      filled(app, scene["caption"][language]), capture.as_uri()),
                                         width, height, folder / f"{scene['id']}.png", workdir)
                         made.append(output)
                         print(f"{output.relative_to(out_root).as_posix()}  {width}x{height}")

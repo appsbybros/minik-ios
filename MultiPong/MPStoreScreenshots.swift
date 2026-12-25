@@ -8,8 +8,12 @@ import Foundation
     /// The fixed seed of every captured match: the same house players and the same first rallies.
     static let seed: Int64 = 20_261_024
 
-    /// The avatar heading on the home page's profile editor (`multi.avatar` scrolls it into view).
+    /// The open profile editor's card, and the Start & learn section around it: `multi.avatar` centres the card in a phone's
+    /// menu (it fits between the menu's 28 pt fading edges on a 6.9" iPhone) and places the whole section low on an iPad.
     static let avatarAnchor = "store-avatar-choice"
+    static let avatarSection = "store-avatar-section"
+    /// `multi.tournament`: the first table of the first round, scrolled to the top of the room screen.
+    static let tableAnchor = "store-table-0-0"
 
     private static var prepared = false
 
@@ -23,5 +27,9 @@ import Foundation
         for key in defaults.dictionaryRepresentation().keys where key.hasPrefix("modern.") {
             defaults.removeObject(forKey: key)
         }
+        // `-MinikScreenshotOrientation landscape` (Run Check scenes "name@landscape"): on iPhone the game screens turn as after
+        // a tap on the rotate button. An iPad cannot be turned this way: Multi supports iPad multitasking, so its screens
+        // follow the window and iPadOS ignores the app's orientation requests (a 25 December Run Check stayed portrait).
+        if StoreScreenshotScene.wantsLandscape { MPPreferences().gameOrientation = MPOrientationChoice.landscape }
     }
 }

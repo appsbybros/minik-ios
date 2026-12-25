@@ -1,13 +1,14 @@
 import XCTest
 @testable import MinikMultiPingPong
 
-// Android multiplayer/NicknameRulesTest.kt (MinikCrossPong 711a4c7).
+// Android multiplayer/NicknameRulesTest.kt (MinikCrossPong 711a4c7, 0e834a7).
 // Name map: Kotlin `BotRoster.selected(id)` -> `MPRoster.find(id) ?? MPRoster.all[0]`; `BotCharacter.nicknameName(he)` ->
 // `MPHousePlayer.nicknameName(hebrew:)`; `Nicknames.candidate(i, he, suffix, c)` -> `MPNames.candidate(i, hebrew:, suffix:,
 // character:)`; `Nicknames.base(i, he, c)` -> `MPNames.candidate(i, hebrew:, character:)` (no suffix); `Nicknames.count`,
 // `Nicknames.matches` and `Nicknames.allowed` -> `NicknameMirror` below (Swift has no nickname validator);
 // `Participant.displayName(he)` -> `MPParticipant.name(hebrew:)`; `MatchText` -> `MPMatchText`; `MatchResultWords` ->
-// `MPResultWords`; `AppText.configure` -> `MPText.configure`.
+// `MPResultWords`; `AppText.configure` -> `MPText.configure`; `Nicknames.shown` -> `MPNames.shown`; `Participant(Identity(...))`
+// -> `MPParticipant(identity: MPIdentity(...))`.
 
 /// Fix 1207: Flare is ברק in Hebrew (owner, 2026-12-07), but the production Firebase rules accept only a fixed list of nicknames
 /// and may not be changed, so every nickname the app can make must still be in that list (the `nicknames` rule's
@@ -79,11 +80,36 @@ final class NicknameRulesTests: XCTestCase {
         XCTAssertEqual("BestFlare", MPNames.candidate(0, hebrew: false, character: "flare"))
         // Until the owner adds them to the rules: when this fails, the rules accept "ברק ..." and the stem may follow.
         XCTAssertFalse(accepted("ברק בכתר", rules))
+        // Coach67 is המאמן in Hebrew (owner's report 13 December 2026); its nicknames keep "Coach67" for the same rules.
+        let coach = try XCTUnwrap(MPRoster.find("coach67"))
+        XCTAssertEqual("המאמן", coach.name(hebrew: true)); XCTAssertEqual("Coach67", coach.name(hebrew: false)); XCTAssertEqual("Coach67", coach.nicknameName(hebrew: true))
+        XCTAssertTrue(accepted(MPNames.candidate(0, hebrew: true, character: "coach67"), rules))
         // Every other character's nickname uses its shown name.
-        for c in MPRoster.all where c.id != "flare" { XCTAssertEqual(c.name(hebrew: true), c.nicknameName(hebrew: true), c.id) }
+        for c in MPRoster.all where !["flare", "coach67"].contains(c.id) { XCTAssertEqual(c.name(hebrew: true), c.nicknameName(hebrew: true), c.id) }
         // Old saved nicknames stay valid for their avatar.
         XCTAssertTrue(NicknameMirror.matches("Flare בנצנוץ", hebrew: true, character: "flare"))
         XCTAssertTrue(NicknameMirror.matches("Flare בכתר12", hebrew: true, character: "flare"))
+    }
+
+    /// The screen never shows "Flare" or "Coach67" in a Hebrew nickname (owner's report 13 December 2026, section 1): the stored
+    /// nickname stays as the rules accept it, the shown one uses the Hebrew name.
+    // Kotlin: hebrewNicknamesShowTheHebrewNames
+    func testHebrewNicknamesShowTheHebrewNames() {
+        XCTAssertEqual("ברק בכתר", MPNames.shown("Flare בכתר")); XCTAssertEqual("ברק בנצנוץ4556", MPNames.shown("Flare בנצנוץ4556"))
+        XCTAssertEqual("המאמן בכיף", MPNames.shown("Coach67 בכיף")); XCTAssertEqual("המאמן בשמש12", MPNames.shown("Coach67 בשמש12"))
+        // English nicknames, other names and anything not made by the picker are shown as they are.
+        for name in ["BestFlare", "HappyCoach67", "Flare", "Coach67", "צפרדע ירוקה", "Flare Flare", "GreenFrog"] { XCTAssertEqual(name, MPNames.shown(name)) }
+        // Every Hebrew nickname of every character shows without a Latin name.
+        for c in MPRoster.all {
+            for i in 0..<NicknameMirror.count(c.id) {
+                let shown = MPNames.shown(MPNames.candidate(i, hebrew: true, character: c.id))
+                XCTAssertFalse(shown.unicodeScalars.contains { ("A"..."Z").contains($0) || ("a"..."z").contains($0) }, shown)
+                XCTAssertTrue(shown.hasPrefix(c.name(hebrew: true) + " "), shown)
+            }
+        }
+        // A person's nickname shows the same way wherever a room lists it.
+        XCTAssertEqual("ברק בכתר", MPParticipant(identity: MPIdentity(id: "u1", name: "Flare בכתר")).name(hebrew: true))
+        XCTAssertEqual("ברק בכתר", MPParticipant(identity: MPIdentity(id: "u1", name: "Flare בכתר")).name(hebrew: false))
     }
 
     /// Names in mixed scripts keep working: a Latin + Hebrew nickname ("Coach67 בכתר", the kept "Flare בכתר") and Flare's new

@@ -103,7 +103,9 @@ struct MPHousePlayer: Identifiable {
     /// (Tests/MultiPongFirebase/rules/crosspong.fragment.json, `nicknames`), written when Flare was "Flare" in Hebrew too. Flare's
     /// Hebrew name is ברק since 2026-12-07 (owner), but its Hebrew nicknames stay "Flare בכתר" ... until those rules accept
     /// "ברק ..." (owner's rule: the rules are not changed or deployed for this), or every Hebrew player with the Flare avatar, the
-    /// default one, would be refused online. NicknameRulesTests checks every nickname against the rules file.
+    /// default one, would be refused online. Coach67 is המאמן in Hebrew since Android 0e834a7 and keeps "Coach67 …" the same
+    /// way. The screen shows such a nickname with the Hebrew name (`MPNames.shown`). NicknameRulesTests checks every nickname
+    /// against the rules file.
     func nicknameName(hebrew: Bool) -> String { hebrew ? self.hebrewNickname : english }
 }
 struct MPIdentity: Codable, Equatable {
@@ -142,9 +144,10 @@ struct MPParticipant: Codable, Equatable {
     var identity: MPIdentity; var bot: MPBot?
     var id: String { identity.id }
     /// Android `Participant.displayName`: a house character shows its localized name; a repeated one in a tournament keeps its
-    /// number ("Kyra 2" / "ספיר 2").
+    /// number ("Kyra 2" / "ספיר 2"). A person's nickname is shown through `MPNames.shown` (Android 0e834a7: "Flare בכתר" is
+    /// shown as "ברק בכתר" in every language, as Android does).
     func name(hebrew: Bool) -> String {
-        guard let character = MPRoster.find(bot?.characterId ?? "") else { return identity.name }
+        guard let character = MPRoster.find(bot?.characterId ?? "") else { return MPNames.shown(identity.name) }
         return character.name(hebrew: hebrew) + (mpHouseCopy(identity.name).map { " \($0)" } ?? "")
     }
 }

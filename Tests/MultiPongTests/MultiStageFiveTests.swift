@@ -179,7 +179,7 @@ final class MultiStageFiveTests: XCTestCase {
         XCTAssertNil(model.hudScore)
         XCTAssertNil(model.hudControls)
         XCTAssertEqual("Team match", model.hudTitle)
-        XCTAssertEqual("Tap an opponent’s side to serve", model.hudTip, "the learner serves first in a team match")
+        XCTAssertEqual("Tap an opponent’s side to serve.", model.hudTip, "the learner serves first in a team match")
         model.back()
     }
 
@@ -195,8 +195,8 @@ final class MultiStageFiveTests: XCTestCase {
             if e.referee.mayServe(0) { e.touch(p.target); e.endTouch() }
             if e.receivingSet {
                 if e.referee.phase == .receivable {
-                    XCTAssertEqual("Swipe up through the bounced ball to smash", CrossText.receivingSetTip(e, false))
-                    XCTAssertEqual("החליקו למעלה דרך הכדור אחרי הקפיצה כדי להנחית", CrossText.receivingSetTip(e, true))
+                    XCTAssertEqual("Swipe up through the bounced ball to smash.", CrossText.receivingSetTip(e, false))
+                    XCTAssertEqual("החליקו למעלה דרך הכדור אחרי הקפיצה כדי להנחית.", CrossText.receivingSetTip(e, true))
                     swiped = true; break
                 }
                 XCTAssertEqual("Your teammate is setting for you. Wait for the bounce.", CrossText.receivingSetTip(e, false))

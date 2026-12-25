@@ -83,6 +83,8 @@ import SpriteKit
             if model.experience == .simple { MPIllustratedBackground().ignoresSafeArea() }
             // Android SunsetTerrace: the integrated menu painting on the home, the evening terrace elsewhere.
             else { MPXSunsetBackground(menu: model.route == .menu && !creatingSetup && !model.loadingMatch).ignoresSafeArea() }
+            // iOS: the status bar stays readable over the home painting (MPXStatusBand).
+            if model.experience != .simple && model.route == .menu && !creatingSetup && !model.loadingMatch { MPXStatusBand() }
             VStack(spacing: 0) {
                 if !ownBar { header }
                 // Android 1dbfe33: a room match's result card shows over its court, which stays the same view.
@@ -142,14 +144,27 @@ import SpriteKit
         // Last, so the alert and the sheets read right to left too (Android LocalizedActivity / GuideDialog: `AppText.rtl`).
         .environment(\.layoutDirection, MPText.rtl ? .rightToLeft : .leftToRight)
     }
-    /// Android 5375378 PlayActivity.showMatchLoading: the page titled "Loading…" (3f13c40, six languages) with a 48 pt spinner
-    /// 24 pt below its bar.
+    /// Android 5375378 PlayActivity.showMatchLoading: the page titled "Loading…" (3f13c40, six languages) with a 48 pt spinner.
+    /// Android 0e834a7 `loadingArt` (owner's report Multiplayer_Ping_Pong_Feedback_EN.pdf, section 7, 13 December 2026): above
+    /// the spinner, 24 pt apart, the loading picture (a smash at the cross table, made from the players' own art,
+    /// mpx_loading_action), at most 52 % of the screen's height and never scrolled; both centred on the page (the page's 16 pt
+    /// sides, 8 pt top and 28 pt bottom, as Android's content column). The spinner keeps the page's spoken label.
     private var matchLoading: some View {
-        VStack(spacing: 0) {
-            ProgressView().controlSize(.large).frame(width: 48, height: 48).padding(.top, 24)
-                .accessibilityLabel(t("Loading…", "טוענים…"))
-            Spacer(minLength: 0)
-        }.frame(maxWidth: .infinity, maxHeight: .infinity)
+        GeometryReader { geo in
+            let room = max(0, geo.size.height - 8 - 28 - 48 - 24)
+            VStack(spacing: 0) {
+                Image("mpx_loading_action").resizable().scaledToFit()
+                    .frame(maxWidth: min(648, max(0, geo.size.width - 32)), maxHeight: min(UIScreen.main.bounds.height * 0.52, room))
+                    .accessibilityHidden(true)
+                // Android's ProgressBar in Theme.Material.Light: the theme's accent, material deep teal 500 (#009688), so it
+                // shows on the dark terrace floor (iOS's grey default hardly does).
+                ProgressView().controlSize(.large).tint(Color(red: 0, green: 0x96 / 255, blue: 0x88 / 255))
+                    .frame(width: 48, height: 48).padding(.top, 24)
+                    .accessibilityLabel(t("Loading…", "טוענים…"))
+            }
+            .padding(EdgeInsets(top: 8, leading: 16, bottom: 28, trailing: 16))
+            .frame(width: geo.size.width, height: geo.size.height)
+        }
     }
     /// Android 83b050d / 9adf1f1 PlayActivity.confirmRoomExit: a light rounded card (246, 248, 255; corner 22) at most 460 pt wide
     /// on a dimmed screen, which an outside tap does not close: the bold centred question, the explanation chosen for this room,
@@ -264,14 +279,20 @@ import SpriteKit
     func toggle(_ key: String) { if expanded.contains(key) { expanded.remove(key) } else { expanded.insert(key) } }
     /// Android PlayActivity.button. Android 84008a8: `fitsOneLine` (one line, shrinking to 85 % before it wraps) and, for a dialog's
     /// actions, DIALOG_BUTTON_DP (56) instead of 64; cd336d3 / 84008a8 (17.3): the letters' ink on the face's middle (UI rule 1).
-    func action(_ title: String, color: Color = MPStyle.blue, dialog: Bool = false, _ perform: @escaping () -> Void) -> some View {
+    /// `raised` (the home menu's rows, Android PlayActivity `mainMenuButton`): a raised face (`MPRaisedFace`) instead of a flat one,
+    /// so a row in a panel of its own colour still reads as a button.
+    func action(_ title: String, color: Color = MPStyle.blue, dialog: Bool = false, raised: Bool = false, _ perform: @escaping () -> Void) -> some View {
         // Android 47ad0c9 PongButton: a mint or light green action face becomes #58BD8C.
         let face = color == MPStyle.mint || color == MPXMenu.play ? MPStyle.green : color
-        return Button(action: perform) {
-            MPButtonLabel(title, size: 17, weight: .bold, rounded: true)
-                .frame(maxWidth: .infinity, minHeight: dialog ? MPSpacing.dialogButton : 64).padding(.horizontal, 8).contentShape(Rectangle())
-        }
-            .buttonStyle(.plain).background(face, in: RoundedRectangle(cornerRadius: 18)).disabled(model.busy)
+        let label = MPButtonLabel(title, size: 17, weight: .bold, rounded: true)
+            .frame(maxWidth: .infinity, minHeight: dialog ? MPSpacing.dialogButton : 64).padding(.horizontal, 8).contentShape(Rectangle())
+        return Group {
+            if raised, let argb = MPRaisedFace.argb(face) {
+                Button(action: perform) { label }.buttonStyle(MPRaisedFace(color: argb))
+            } else {
+                Button(action: perform) { label }.buttonStyle(.plain).background(face, in: RoundedRectangle(cornerRadius: 18))
+            }
+        }.disabled(model.busy)
     }
     func card<Content: View>(_ color: Color = Color.white.opacity(0.82), @ViewBuilder _ content: () -> Content) -> some View {
         VStack(spacing: gap, content: content).padding(16).frame(maxWidth: .infinity).background(color, in: RoundedRectangle(cornerRadius: 18))
@@ -280,7 +301,9 @@ import SpriteKit
     // ---- home -------------------------------------------------------------------------------------------------------------
     private var menu: some View {
         ScrollViewReader { reader in
-            ScrollView {
+            // iOS (store screenshot review): the long home list fades out over 28 pt where it continues past the screen's edge,
+            // instead of a section cut hard at the bottom (or under the title once scrolled).
+            MPXFadingScroll {
                 VStack(spacing: gap) {
                     if model.experience == .simple {
                         Image("mpx_app_icon").resizable().scaledToFit().frame(maxWidth: 220, maxHeight: 220).accessibilityHidden(true).padding(.bottom, 16)
@@ -292,29 +315,29 @@ import SpriteKit
                         Color.clear.frame(height: heroSpace).padding(.bottom, 24).accessibilityHidden(true)
                         // Android 5c1aa4d PlayActivity.home: four FamilyMenu sections.
                         MPXSection(title: t("Start & learn", "מתחילים ולומדים"), color: MPXMenu.learn, preferences: model.preferences, defaultOpen: true) {
-                            action(t("Learn how to play with Minik", "לומדים לשחק עם מיניק"), color: MPXMenu.learn) { model.openCross(learn: true) }
-                            action(t("Daily skill journey", "אתגר יומי"), color: MPXMenu.learn) { model.openJourney(.brief) }
+                            action(t("Learn how to play with Minik", "לומדים לשחק עם מיניק"), color: MPXMenu.learn, raised: true) { model.openCross(learn: true) }
+                            action(t("Daily skill journey", "אתגר יומי"), color: MPXMenu.learn, raised: true) { model.openJourney(.brief) }
                             // Android 7254ab2: the profile editor's header shows + / − like the other expanders. Android 84008a8
                             // `MatchText.inText`: the nickname is isolated in the reader's direction inside the header.
-                            action((section == "profile" ? "− " : "+ ") + t("Nickname & avatar", "כינוי ודמות") + " · " + MPMatchText.inText(profileName), color: MPXMenu.learn) {
+                            action((section == "profile" ? "− " : "+ ") + t("Nickname & avatar", "כינוי ודמות") + " · " + MPMatchText.inText(MPNames.shown(profileName)), color: MPXMenu.learn, raised: true) {
                                 if section != "profile" {
                                     avatarIndex = model.identity?.avatar ?? 0; avatarCharacter = model.identity?.characterId ?? MPProfileAvatar.defaultCharacter; profileSaved = false
                                 }
                                 section = section == "profile" ? nil : "profile"
                             }.accessibilityLabel(t("Choose your nickname and avatar", "בחירת כינוי ודמות"))
-                            if section == "profile" { profileEditor }
-                        }
+                            if section == "profile" { profileEditor.id(MPStoreScreenshot.avatarAnchor) }
+                        }.id(MPStoreScreenshot.avatarSection)
                         MPXSection(title: t("Play", "משחקים"), color: MPXMenu.play, preferences: model.preferences, defaultOpen: true) {
                             // Android 7254ab2: each opens its own setup page (the open-game limit is checked first).
-                            action(t("New friendly game", "משחק ידידות חדש"), color: MPXMenu.play) { openSetup(.friendly) }
-                            action(t("New tournament", "טורניר חדש"), color: MPXMenu.play) { openSetup(.tournament) }
+                            action(t("New friendly game", "משחק ידידות חדש"), color: MPXMenu.play, raised: true) { openSetup(.friendly) }
+                            action(t("New tournament", "טורניר חדש"), color: MPXMenu.play, raised: true) { openSetup(.tournament) }
                         }
                         MPXSection(title: t("Saved games", "משחקים שמורים"), color: MPXMenu.saved, preferences: model.preferences, defaultOpen: false) {
                             roomSection(.friendly)
                             roomSection(.tournament)
                         }
                         MPXSection(title: t("Advanced", "מתקדם"), color: MPXMenu.advanced, preferences: model.preferences, defaultOpen: false) {
-                            action(t("Settings · Feedback & sharing", "הגדרות · משוב ושיתוף"), color: MPXMenu.advanced) { model.openJourney(.settings) }
+                            action(t("Settings · Feedback & sharing", "הגדרות · משוב ושיתוף"), color: MPXMenu.advanced, raised: true) { model.openJourney(.settings) }
                             // Android PlayActivity (Advanced): "More Minik apps & games" as a link, behind the family grown-up gate.
                             MPXLink(title: FamilyMessages.text("More Minik apps & games", "עוד אפליקציות ומשחקי מיניק")) { FamilyMessages.shared.showMoreApps(gate: nil) }
                         }
@@ -324,16 +347,26 @@ import SpriteKit
                         }
                     }
                     if model.busy { ProgressView().accessibilityLabel(t("Loading", "טוען")) }
-                }.frame(maxWidth: 560).padding(.horizontal, 20).padding(.bottom, 28).frame(maxWidth: .infinity)
+                // iOS (store screenshot review): on an iPad the home column is as wide as Minik Ping Pong's (680), not a phone's
+                // strip in the middle of the screen; a phone's column is its screen width either way.
+                }.frame(maxWidth: 680).padding(.horizontal, 20).padding(.bottom, 28).frame(maxWidth: .infinity)
             }
             .scrollDismissesKeyboard(.interactively)
             .onAppear { loadForms() }
-            // App Store captures only (multi.avatar): the avatar choice of the opened profile editor in view.
-            .onChange(of: section) { _, open in
-                guard open == "profile", StoreScreenshotScene.name == "multi.avatar" else { return }
-                Task { @MainActor in
-                    try? await Task.sleep(nanoseconds: 400_000_000)
-                    reader.scrollTo(MPStoreScreenshot.avatarAnchor, anchor: .top)
+            // App Store captures only (multi.avatar): the opened profile editor whole in view, so neither of its edges sits in a
+            // fading edge or under the title. A phone's editor fills the menu, so the card is centred. An iPad has room for the
+            // whole open Start & learn section: it sits low (90 %), so the editor ends above the bottom fade and the next
+            // section's buttons stay below the screen's edge (centred, "New friendly game" showed half in the fade, run
+            // 51797223659). A task, not onChange: it also runs when the menu appears after the editor was opened (Run Check
+            // 51778662676: the Hebrew capture on the smallest iPhone never scrolled).
+            .task(id: section) {
+                guard section == "profile", StoreScreenshotScene.name == "multi.avatar" else { return }
+                let pad = UIDevice.current.userInterfaceIdiom == .pad
+                let target = pad ? MPStoreScreenshot.avatarSection : MPStoreScreenshot.avatarAnchor
+                // Again after the opened editor and a slow first launch have settled (one Hebrew capture stayed at the top).
+                for delay in [400, 800, 1_300] as [UInt64] {
+                    guard (try? await Task.sleep(nanoseconds: delay * 1_000_000)) != nil else { return }
+                    reader.scrollTo(target, anchor: pad ? UnitPoint(x: 0.5, y: 0.9) : .center)
                 }
             }
         }
@@ -477,9 +510,10 @@ import SpriteKit
     /// left / right order in both reading directions (they browse a list); the name's letters share the arrows' middle.
     private var nicknameRow: some View {
         let count = nicknameCount
-        let shown = MPNames.candidate(nicknameIndex, hebrew: he, character: avatarCharacter)
+        // Android 0e834a7: the nickname as it is shown ("ברק בכתר"; the stored one stays "Flare בכתר" for the online rules).
+        let shown = MPNames.shown(MPNames.candidate(nicknameIndex, hebrew: he, character: avatarCharacter))
         let font = UIFont.systemFont(ofSize: UIFontMetrics.default.scaledValue(for: 21), weight: .bold)
-        let names = (0..<count).map { MPNames.candidate($0, hebrew: he, character: avatarCharacter) } + [shown]
+        let names = (0..<count).map { MPNames.shown(MPNames.candidate($0, hebrew: he, character: avatarCharacter)) } + [shown]
         let widths = names.map { ($0 as NSString).size(withAttributes: [.font: font]).width }
         let widest = names[widths.indices.max { widths[$0] < widths[$1] } ?? names.count - 1]
         return ViewThatFits(in: .horizontal) {
@@ -519,22 +553,25 @@ import SpriteKit
             nicknameRow
             Text(t("Choose a playful name. Character names match your avatar. A number is added only if the name is already taken.", "בחרו כינוי חמוד. שם הדמות הוא חלק מהכינוי. מספר יתווסף רק אם הכינוי כבר תפוס.")).font(.footnote)
                 .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
-            Text(t("Choose your avatar", "בחרו את הדמות שלכם")).font(.title3.bold()).id(MPStoreScreenshot.avatarAnchor)
+            Text(t("Choose your avatar", "בחרו את הדמות שלכם")).font(.title3.bold())
             LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 4), spacing: 12) {
                 ForEach(MPRoster.all) { player in
                     Button { avatarCharacter = player.id; profileSaved = false } label: {
-                        VStack { MPAvatar(character: player.id, icon: 0).frame(height: 64); Text(player.name(hebrew: he)).font(.caption).lineLimit(1) }
+                        // iOS (Run Check 51778662676): "Bouncy Bob" ended in "…" on the smallest iPhone; the name shrinks a little instead.
+                        VStack { MPAvatar(character: player.id, icon: 0).frame(height: 64); Text(player.name(hebrew: he)).font(.caption).lineLimit(1).minimumScaleFactor(0.75) }
                             .padding(4).background(avatarCharacter == player.id ? MPStyle.mint : .clear, in: RoundedRectangle(cornerRadius: 12))
                     }.buttonStyle(.plain)
                 }
             }
             Text(t("Or choose an icon", "או בחרו סמל")).font(.headline)
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 3), spacing: 8) {
-                ForEach(0..<MPNames.icons.count, id: \.self) { index in
-                    Button { avatarCharacter = ""; avatarIndex = index; profileSaved = false } label: {
-                        Text(MPNames.icons[index]).font(.system(size: 32)).frame(maxWidth: .infinity, minHeight: 64)
-                            .background(avatarCharacter.isEmpty && avatarIndex == index ? MPStyle.mint : .white, in: RoundedRectangle(cornerRadius: 14))
-                    }.buttonStyle(.plain).accessibilityLabel(avatarName(index))
+            // iOS (store screenshot review): where each icon keeps 48 pt (a 6.9" iPhone, an iPad) the six share one row, 56 pt
+            // high, so the open editor fits whole on a large phone's home; narrower phones keep Android's two rows of three (64 pt).
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) {
+                    ForEach(0..<MPNames.icons.count, id: \.self) { index in iconChoice(index, height: 56).frame(minWidth: 48) }
+                }
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 3), spacing: 8) {
+                    ForEach(0..<MPNames.icons.count, id: \.self) { index in iconChoice(index, height: 64) }
                 }
             }
             // Android 63466d8: the shared 16 pt above Save (was 24) and 16 pt below it.
@@ -546,6 +583,12 @@ import SpriteKit
             }.disabled(!model.connected).padding(.top, MPSpacing.actionTop - gap).padding(.bottom, 16 - gap)
             if profileSaved { Text(t("Nickname and avatar saved", "הכינוי והדמות נשמרו")).font(.callout.bold()) }
         }
+    }
+    private func iconChoice(_ index: Int, height: CGFloat) -> some View {
+        Button { avatarCharacter = ""; avatarIndex = index; profileSaved = false } label: {
+            Text(MPNames.icons[index]).font(.system(size: 32)).frame(maxWidth: .infinity, minHeight: height)
+                .background(avatarCharacter.isEmpty && avatarIndex == index ? MPStyle.mint : .white, in: RoundedRectangle(cornerRadius: 14))
+        }.buttonStyle(.plain).accessibilityLabel(avatarName(index))
     }
     /// Android PlayActivity.avatarNames: the spoken names of the six icons (`MPNames.icons` order).
     func avatarName(_ index: Int) -> String {
@@ -823,7 +866,7 @@ import SpriteKit
             } else {
                 VStack(spacing: 0) {
                     HStack {
-                        Text(model.identity?.name ?? t("You", "אתם")).lineLimit(1); Spacer(); Text(MPMatchText.score(model.childScore, model.opponentScore)).font(.title.bold()).monospacedDigit(); Spacer(); Text(opponentName).lineLimit(1)
+                        Text(model.identity.map { MPNames.shown($0.name) } ?? t("You", "אתם")).lineLimit(1); Spacer(); Text(MPMatchText.score(model.childScore, model.opponentScore)).font(.title.bold()).monospacedDigit(); Spacer(); Text(opponentName).lineLimit(1)
                         if MPOrientationChoice.honoured { MPXRotateTool(fill: Color(red: 29 / 255, green: 112 / 255, blue: 176 / 255)).frame(width: 48) }
                     }.font(.headline).padding(.horizontal, 18).padding(.vertical, 8)
                     if model.session == nil {
@@ -999,6 +1042,45 @@ import SpriteKit
                                  : MPXResultCard.Action(title: close, color: 0xffa6dcff, close: { model.closeResult() }),
                              secondary: again ? MPXResultCard.Action(title: close, close: { model.closeResult() }) : nil,
                              note: note)
+    }
+}
+
+/// Android PlayActivity `button` / `mainMenuButton` (PongButton on `surface(colour, 15)`, a FamilySkyDrawable): a raised face
+/// with a darker lower edge, sinking while pressed. The label's ink, centred in the label's own frame (MPButtonLabel), is moved
+/// onto the middle of the raised face above that edge (Android PongFace.target, `copyFaceBounds`; UI rule 1), not the whole
+/// button's middle.
+struct MPRaisedFace: ButtonStyle {
+    let color: UInt32
+    var cornerRadius: CGFloat = 15
+    /// The ARGB of the home rows' faces (the Start & learn blue, the Play green, the Advanced yellow); nil for any other colour.
+    static func argb(_ face: Color) -> UInt32? {
+        if face == MPXMenu.learn { return 0xffb8d9ff }
+        if face == MPStyle.green { return 0xff58bd8c }
+        if face == MPXMenu.advanced { return 0xffffe082 }
+        return nil
+    }
+    /// How far the label moves (down positive) so the middle of its frame is the middle of the raised face.
+    static func faceShift(_ size: CGSize, cornerRadius: CGFloat, pressed: Bool, pixel: CGFloat) -> CGFloat {
+        let face = FamilyKit.SkyLook.faceRect(size: size, radius: cornerRadius, panel: false, pressed: pressed, pixel: pixel)
+        return face.height > 0 ? face.midY - size.height / 2 : 0
+    }
+    func makeBody(configuration: Configuration) -> some View {
+        MPRaisedFaceBody(label: configuration.label, pressed: configuration.isPressed, color: color, cornerRadius: cornerRadius)
+    }
+}
+private struct MPRaisedFaceBody<Label: View>: View {
+    let label: Label
+    let pressed: Bool
+    let color: UInt32
+    let cornerRadius: CGFloat
+    @Environment(\.displayScale) private var displayScale
+    @State private var size = CGSize.zero
+    var body: some View {
+        label
+            .onGeometryChange(for: CGSize.self) { $0.size } action: { size = $0 }
+            .offset(y: MPRaisedFace.faceShift(size, cornerRadius: cornerRadius, pressed: pressed, pixel: 1 / max(displayScale, 1)))
+            .background(FamilyKit.SkySurface(color: color, cornerRadius: cornerRadius, pressed: pressed))
+            .contentShape(Rectangle())
     }
 }
 

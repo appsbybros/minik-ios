@@ -142,6 +142,9 @@ enum MPTableSimulation {
 ///   `MPSession.advance` players through (1 or 2), a table no larger than that is a walkover; 2...4 players play one final table
 ///   (2 a classic pair final) whose winner takes the tournament.
 enum MPGroupTournament {
+    /// The players one table seats: 2 (the classic table) to 4 (the cross table). The App Store captions read both
+    /// (appstore/screenshots.json "values"), so they never promise another number.
+    static let minTable = 2
     static let maxTable = 4
     static let minPlayers = 3
     static let maxRoundRobin = 8
@@ -149,7 +152,7 @@ enum MPGroupTournament {
     static let maxDesign = 9
     /// Standings points for 1st, 2nd, 3rd and 4th place at a finished table.
     static let placePoints = [3, 2, 1, 0]
-    static func tableSize(_ requested: Int) -> Int { min(maxTable, max(2, requested)) }
+    static func tableSize(_ requested: Int) -> Int { min(maxTable, max(minTable, requested)) }
     static func capacity(_ requested: Int, _ format: MPTournamentFormat) -> Int {
         min(format == .knockout ? MPKnockout.maxPlayers : maxRoundRobin, max(minPlayers, requested))
     }

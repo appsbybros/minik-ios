@@ -98,9 +98,11 @@ final class MPScene: SKScene {
         farCrop.maskNode = farMask; farCrop.addChild(farShadow); farCrop.addChild(farBody); farCrop.zPosition = 3.2; farBody.zPosition = 0.01
         farHandsCrop.maskNode = farHandsMask; farHandsCrop.addChild(farHands); farHandsCrop.zPosition = 3.3
         farCrop.isHidden = true; farHandsCrop.isHidden = true
-        // Android 2039041: the foreground plants still cover the table's corners, but never a player or the ball (they are drawn
-        // before them): above the table, the bounce ring and the ball's shadow (3), under the far player and every ball (3.1 up).
-        foliageCrop.maskNode = foliageMask; foliageCrop.addChild(foliage); foliageCrop.zPosition = 3.05
+        // Android 0e834a7 ModernCourt (owner's report 4.1, 13 December 2026): the foreground plants stand between the players and
+        // the camera, drawn after both players (the far player 3.2-3.3, the local player and paddle 4) and before a ball coming
+        // towards the near player (5) and the guide (6); a ball behind the far player or short of the near one (3.1, 3.4) goes
+        // behind them.
+        foliageCrop.maskNode = foliageMask; foliageCrop.addChild(foliage); foliageCrop.zPosition = 4.5
         [actorMask, frontMask, armMask, farMask, farHandsMask, floorMask, foliageMask].forEach { $0.fillColor = .white; $0.strokeColor = .clear; $0.lineWidth = 0 }
         let nodes: [SKNode] = [floorCrop, compactFrame, actorCrop, frontCrop, farCrop, farHandsCrop, bounceNode, shadowNode, playerShadow, playerNode, paddleNode, ballNode, guideNode, iconNode]
         nodes.forEach(addChild)
@@ -185,10 +187,19 @@ final class MPScene: SKScene {
         backdropNode.position = CGPoint(x: 0, y: Double(size.height) / 2 - art.height * cover / 2)
         // Android 3b52d51 `SunsetTerrace.drawForeground`: the same painting's foreground foliage, over the court.
         let painting = CGRect(x: -art.width * cover / 2, y: -Double(size.height) / 2, width: art.width * cover, height: art.height * cover)
-        let foliagePath = CGMutablePath()
-        foliagePath.addPath(MPXTerraceFoliage.path(portrait: !landscape, in: painting), transform: CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0, ty: 0))
-        foliageMask.path = foliagePath
-        foliage.texture = backdropNode.texture; foliage.size = backdropNode.size; foliage.position = backdropNode.position
+        // Android 0e834a7 `SunsetTerrace.plantsCut`: the colour cut-out of the leaves and flowers, unmasked; without it the
+        // painting inside the traced outline, as before.
+        if let cut = UIImage(named: landscape ? "mpx_sunset_landscape_plants" : "mpx_sunset_portrait_plants"), cut.size == CGSize(width: art.width, height: art.height) {
+            foliageCrop.maskNode = nil
+            foliage.texture = SKTexture(image: cut)
+        } else {
+            let foliagePath = CGMutablePath()
+            foliagePath.addPath(MPXTerraceFoliage.path(portrait: !landscape, in: painting), transform: CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0, ty: 0))
+            foliageMask.path = foliagePath
+            foliageCrop.maskNode = foliageMask
+            foliage.texture = backdropNode.texture
+        }
+        foliage.size = backdropNode.size; foliage.position = backdropNode.position
         placeCamera()
         arenaOrigin = CGPoint(x: x, y: h - top)
         floorNode.position = arenaOrigin; floorNode.size = CGSize(width: 941 * horizontalScale, height: 1672 * verticalScale)

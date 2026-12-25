@@ -124,7 +124,7 @@ struct MPXJourneyResult: Equatable {
     @discardableResult func choose(_ place: Int, _ id: String) -> Bool {
         guard place > 0, place < ids.count else { return false }
         if ids.enumerated().contains(where: { $0.offset != place && $0.element == id }) {
-            notice = tr("Choose a different character for each place", "בחרו דמות אחרת לכל מקום")
+            notice = tr("Choose a different character for each place.", "בחרו דמות אחרת לכל מקום.")
             return false
         }
         ids[place] = id
@@ -239,7 +239,7 @@ struct MPXJourneyResult: Equatable {
         // Android 971e958: wait for the teammate's high pass to bounce, then swipe up through it.
         else if e.receivingSet { tip = CrossText.receivingSetTip(e, hebrew) }
         // Android 57c52af / 0b03418: the team serve hint at the app-wide level, in every language (catalog row).
-        else if e.referee.mayServe(0) { tip = CrossText.teamServeTip(e, hebrew, tap: tr("Tap an opponent’s side to serve", "הקישו על צד של יריב כדי להגיש")) }
+        else if e.referee.mayServe(0) { tip = CrossText.teamServeTip(e, hebrew, tap: tr("Tap an opponent’s side to serve.", "הקישו על צד של יריב כדי להגיש.")) }
         // Android c93e760: a practice explains its own gesture (tap the gold target first in an aiming lesson).
         else if let p { tip = CrossPracticeGuide.tip(p, hebrew) }
         else { tip = CrossText.setTip(e, hebrew) ?? CrossText.teamPlayTip(e, hebrew, beginner: tr("Choose your target. Move your paddle to the ball.", "בחרו יעד. הזיזו את המחבט לכדור.")) }
@@ -383,7 +383,7 @@ struct MPXJourneyResult: Equatable {
         mail.scheme = "mailto"; mail.path = "appsbybros.dev@gmail.com"
         mail.queryItems = [URLQueryItem(name: "subject", value: "Multiplayer Ping Pong feedback")]
         guard let url = mail.url else { return }
-        let failed = tr("No suitable app is installed", "לא מותקנת אפליקציה מתאימה")
+        let failed = tr("No suitable app is installed.", "לא מותקנת אפליקציה מתאימה.")
         UIApplication.shared.open(url) { [weak self] opened in
             MainActor.assumeIsolated { if !opened { self?.notice = failed } }
         }
@@ -442,20 +442,36 @@ struct MPXJourneyResult: Equatable {
                     Spacer()
                 }
             }.frame(minHeight: 60).padding(.horizontal, 8).background(MPStyle.bar, in: RoundedRectangle(cornerRadius: 15)).padding(.horizontal, 8).padding(.top, 4)
-            ScrollView {
-                VStack(spacing: 9) {
-                    switch model.page {
-                    case .brief: brief
-                    case .list: list
-                    case .teams: teams
-                    case .settings: settings
-                    case .game: EmptyView()
+            if model.page == .brief {
+                // iOS (store screenshot review: on a 6.9" iPhone the brief's last action was cut at the screen's bottom edge; as
+                // Android's GuideDialog keeps its primary actions outside the scrolling content): one card whose text scrolls, fading
+                // at the edge it continues past, above Start challenge (and Resume practice), which stay whole at the card's foot. A
+                // brief that fits keeps its own height.
+                ViewThatFits(in: .vertical) {
+                    briefCard { briefText }
+                    briefCard { MPXFadingScroll { briefText } }
+                }
+                .frame(maxHeight: .infinity, alignment: .top)
+            } else {
+                // iOS (store screenshot review): a page longer than the screen fades out over 28 pt at the edge it continues past.
+                MPXFadingScroll {
+                    // One stack, so the fading scroll measures the whole page (with the team links under the card).
+                    VStack {
+                        VStack(spacing: 9) {
+                            switch model.page {
+                            case .brief: brief
+                            case .list: list
+                            case .teams: teams
+                            case .settings: settings
+                            case .game: EmptyView()
+                            }
+                        }
+                        .padding(.horizontal, 18).padding(.top, 16).padding(.bottom, 24)
+                        .background(MPXMenu.panel, in: RoundedRectangle(cornerRadius: 28))
+                        .frame(maxWidth: 620).padding(12).frame(maxWidth: .infinity)
+                        if model.page == .teams { teamLinks.padding(.bottom, 16) }
                     }
                 }
-                .padding(.horizontal, 18).padding(.top, 16).padding(.bottom, 24)
-                .background(MPXMenu.panel, in: RoundedRectangle(cornerRadius: 28))
-                .frame(maxWidth: 620).padding(12).frame(maxWidth: .infinity)
-                if model.page == .teams { teamLinks.padding(.bottom, 16) }
             }
         }
     }
@@ -496,13 +512,31 @@ struct MPXJourneyResult: Equatable {
         text(s.skill == .paint ? tr("90 seconds · Capture more area to win", "90 שניות · כובשים יותר שטח כדי לנצח")
              : tr("Goal: \(s.goal(n / 30)) · Three misses before a retry", "מטרה: \(s.goal(n / 30)) · אחרי שלוש החטאות מנסים שוב"), 18, bold: true)
         if s.streak { text(tr("Keep a streak: a miss resets the counter.", "שומרים על רצף: החטאה מאפסת את המונה.")) }
-        button(tr("Start challenge", "מתחילים באתגר"), primary: true) { model.startChallenge() }
-        // Android 7254ab2: the team match resumes from the team page; one endless playground for the current stage.
-        if model.savedPractice { button(tr("Resume practice", "המשך אימון"), primary: true) { model.resumePractice() } }
+        // Start challenge (and Resume practice) are under the page (`briefActions`).
         button(tr("Your journey", "המסע שלכם"), fill: MPXJourneyView.blue) { model.journeyList() }
         button(model.endlessTitle, fill: MPXJourneyView.yellow) { model.endless() }
         Text(tr("Practice stars", "כוכבי אימון") + ": \(model.preferences.journeyStars)").font(.system(size: 16)).multilineTextAlignment(.center)
             .frame(maxWidth: .infinity, minHeight: 56).padding(.top, 12)
+    }
+    /// The brief's card: its text (whole, or scrolling) and the foot, on one panel, so it stays one card with its corners at the
+    /// foot whether the text scrolls or not.
+    private func briefCard<Inner: View>(@ViewBuilder _ text: () -> Inner) -> some View {
+        VStack(spacing: 0) { text(); briefActions }
+            .background(MPXMenu.panel, in: RoundedRectangle(cornerRadius: 28))
+            .frame(maxWidth: 620).padding(12).frame(maxWidth: .infinity)
+    }
+    /// The brief's text, selector and secondary links: the part of its card that scrolls.
+    private var briefText: some View {
+        VStack(spacing: 9) { brief }.padding(.horizontal, 18).padding(.top, 16).padding(.bottom, 8)
+    }
+    /// The foot of the brief's card: Start challenge, and Resume practice when there is one, always whole.
+    private var briefActions: some View {
+        VStack(spacing: 0) {
+            button(tr("Start challenge", "מתחילים באתגר"), primary: true) { model.startChallenge() }
+            // Android 7254ab2: the team match resumes from the team page; one endless playground for the current stage.
+            if model.savedPractice { button(tr("Resume practice", "המשך אימון"), primary: true) { model.resumePractice() } }
+        }
+        .padding(.horizontal, 18).padding(.bottom, 24)
     }
     @ViewBuilder private var list: some View {
         let current = model.step % 30
@@ -634,12 +668,16 @@ struct MPXJourneyResult: Equatable {
     /// In portrait the panel keeps a fixed slot of three lines (team match) or four (practice) plus the larger title and the gap,
     /// so a changing hint never resizes it and never moves the table. Landscape: the strip shows `model.hud` (MPXStrip).
     private func hudView(wide: Bool) -> some View {
-        let font = UIFont.systemFont(ofSize: 16, weight: .bold)
+        // iPad: the panel's lines grow with the match screen's tablet scale (MPXTablet).
+        MPXScaled { s in hudPanel(wide: wide, scale: s) }
+    }
+    private func hudPanel(wide: Bool, scale s: CGFloat) -> some View {
+        let font = UIFont.systemFont(ofSize: 16 * s, weight: .bold)
         let practice = model.hudControls != nil
         let fixed = MPHudLines.slotHeight(lineHeight: font.lineHeight, lines: model.hudLines, gap: practice ? MPHudLines.practiceGap : 0)
         let used = practice ? 2 : 1
         return VStack(spacing: 0) {
-            Text(model.hudTitle).font(.system(size: 16 * MPHudLines.titleScale, weight: .bold)).multilineTextAlignment(.center).frame(maxWidth: .infinity)
+            Text(model.hudTitle).font(.system(size: 16 * s * MPHudLines.titleScale, weight: .bold)).multilineTextAlignment(.center).frame(maxWidth: .infinity)
             Text(model.hudTip).multilineTextAlignment(.center).lineLimit(max(1, (wide ? 3 : model.hudLines) - used)).minimumScaleFactor(wide ? 0.8 : 1)
                 .frame(maxWidth: .infinity)
             if let controls = model.hudControls, let score = model.hudScore {
@@ -650,7 +688,7 @@ struct MPXJourneyResult: Equatable {
                 .frame(maxWidth: .infinity).padding(.top, MPHudLines.practiceGap)
             }
         }
-        .font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
+        .font(.system(size: 16 * s, weight: .bold)).foregroundStyle(.white)
         .frame(maxWidth: .infinity, minHeight: wide ? nil : fixed, maxHeight: wide ? nil : fixed)
         // Android cd336d3: 3 pt above and below (was 6).
         .padding(.horizontal, 8).padding(.vertical, 3).clipped().background(MPXMenu.hud, in: RoundedRectangle(cornerRadius: 14))

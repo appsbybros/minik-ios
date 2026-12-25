@@ -89,7 +89,18 @@ enum MPRoute { case menu, lobby, game, guide, result, journey, createTournament,
     private static let practiceLevelKey = "modern.pong.practice.level"
     /// CI smoke launches pass `-MinikOfflineSmoke YES`; they must never reach production Firebase.
     static var offlineSmoke: Bool { UserDefaults.standard.bool(forKey: "MinikOfflineSmoke") }
+    private static var storeCapturePrepared = false
+    /// App Store captures only (as Multi Ping Pong's MPStoreScreenshot.prepare): every capture starts like a fresh
+    /// install, so a Hebrew capture never shows the English nickname ("BestMiniko") an earlier English capture saved on
+    /// the same Simulator. Removes the "modern." keys once per launch, before they are read. Normal launches have no
+    /// StoreScreenshotScene and keep everything.
+    private static func prepareStoreCapture(_ defaults: UserDefaults) {
+        guard !storeCapturePrepared, StoreScreenshotScene.name != nil else { return }
+        storeCapturePrepared = true
+        for key in defaults.dictionaryRepresentation().keys where key.hasPrefix("modern.") { defaults.removeObject(forKey: key) }
+    }
     init(experience: ModernPongExperience, preferences: MPPreferences = .init(), repository: (any MPRepository)? = nil, onClose: @escaping (ModernPongResult?) -> Void) {
+        MPController.prepareStoreCapture(preferences.defaults)
         self.experience = experience; self.preferences = preferences; completion = onClose; ads = .init(preferences: preferences, experience: experience)
         level = preferences.control; target = preferences.control.target(preferences.target); skipGuide = preferences.skipGuide; identity = preferences.identity
         ranking = MPRanking(preferences.defaults); friendlyArena = preferences.arena(.friendly); tournamentArena = preferences.arena(.tournament)
