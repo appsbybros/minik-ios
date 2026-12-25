@@ -1131,7 +1131,7 @@ struct MPChoiceGrid<Value: Hashable>: View {
     @State private var width: CGFloat = 0
     private static var spacing: CGFloat { 8 }
     var body: some View {
-        let count = MPChoiceChip.columns(for: options.map(\.label), most: columns, width: width, spacing: Self.spacing)
+        let count = MPChoiceChip.columns(for: options.map { $0.label }, most: columns, width: width, spacing: Self.spacing)
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Self.spacing), count: count), spacing: Self.spacing) {
             ForEach(options.indices, id: \.self) { index in
                 let option = options[index], chosen = option.value == selection
