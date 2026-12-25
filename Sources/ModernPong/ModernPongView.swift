@@ -869,13 +869,19 @@ import StoreKit
     /// Android GuideDialog (2026-10): the lesson text and secondary actions scroll; the two primary actions stay below.
     private var guideControls: some View {
         VStack(spacing: 12) {
-            // A lesson that fits keeps its own height, so the primary actions follow it; a longer one scrolls above them.
-            // When it scrolls, its bottom edge fades out, so a row cut there reads as "more below", and the last row can
-            // scroll clear of the fade.
+            // A lesson that fits keeps its own height, so the buttons follow it; a longer one scrolls above them. When it
+            // scrolls, its bottom edge fades out, so a line cut there reads as "more below", and the last line can scroll
+            // clear of the fade. All four buttons stay outside it: in landscape a scrolled lesson used to show only the
+            // empty tops of Next and To the game (run 51705889276).
             ViewThatFits(in: .vertical) {
                 guideContent
                 ScrollView { guideContent.padding(.bottom, 20) }.scrollIndicatorsFlash(onAppear: true)
                     .mask { VStack(spacing: 0) { Color.black; LinearGradient(colors: [.black, .black.opacity(0)], startPoint: .top, endPoint: .bottom).frame(height: 28) } }
+            }
+            // Side by side, so a lesson with its court fits a 6.9-inch iPhone without scrolling.
+            HStack(spacing: 12) {
+                if model.tutorialPhase == .explanation || model.tutorialPhase == .feedback { action(t("Next", "הבא")) { model.tutorialNext() } }
+                action(t("To the game", "למשחק")) { model.guideToGame() }
             }
             HStack(spacing: 12) {
                 action(t("Show me", "הראו לי"), color: MPStyle.lilac) { model.tutorialStart(demo: true) }
@@ -903,11 +909,6 @@ import StoreKit
             }
             if model.tutorialPhase == .feedback {
                 Label(guideFeedback, systemImage: model.tutorialSuccess ? "checkmark.circle.fill" : "arrow.counterclockwise.circle.fill").font(.headline).foregroundStyle(model.tutorialSuccess ? Color.green : MPStyle.pink)
-            }
-            // Side by side, so a lesson with its court fits a 6.9-inch iPhone without scrolling.
-            HStack(spacing: 12) {
-                if model.tutorialPhase == .explanation || model.tutorialPhase == .feedback { action(t("Next", "הבא")) { model.tutorialNext() } }
-                action(t("To the game", "למשחק")) { model.guideToGame() }
             }
             if model.experience == .full && model.tutorialStep == .serveMiddle && model.tutorialPhase == .explanation {
                 action(t("Learn team play", "לומדים משחק קבוצתי"), color: MPStyle.blue) { model.openJourney(.teams) }
