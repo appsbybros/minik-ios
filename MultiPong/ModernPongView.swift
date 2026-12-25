@@ -337,16 +337,15 @@ import SpriteKit
             // App Store captures only (multi.avatar): the opened profile editor whole in view, in the middle of the menu, so
             // neither of its edges sits in a fading edge or under the title. A phone's editor fills the menu, so the card is
             // centred; an iPad has room for the whole open Start & learn section, so the section is (no faded button under
-            // the title, Save well above the bottom edge).
-            .onChange(of: section) { _, open in
-                guard open == "profile", StoreScreenshotScene.name == "multi.avatar" else { return }
+            // the title, Save well above the bottom edge). A task, not onChange: it also runs when the menu appears after the
+            // editor was opened (Run Check 51778662676: the Hebrew capture on the smallest iPhone never scrolled).
+            .task(id: section) {
+                guard section == "profile", StoreScreenshotScene.name == "multi.avatar" else { return }
                 let target = UIDevice.current.userInterfaceIdiom == .pad ? MPStoreScreenshot.avatarSection : MPStoreScreenshot.avatarAnchor
                 // Again after the opened editor and a slow first launch have settled (one Hebrew capture stayed at the top).
-                Task { @MainActor in
-                    for delay in [400, 800, 1_300] as [UInt64] {
-                        try? await Task.sleep(nanoseconds: delay * 1_000_000)
-                        reader.scrollTo(target, anchor: .center)
-                    }
+                for delay in [400, 800, 1_300] as [UInt64] {
+                    guard (try? await Task.sleep(nanoseconds: delay * 1_000_000)) != nil else { return }
+                    reader.scrollTo(target, anchor: .center)
                 }
             }
         }
@@ -536,7 +535,8 @@ import SpriteKit
             LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 4), spacing: 12) {
                 ForEach(MPRoster.all) { player in
                     Button { avatarCharacter = player.id; profileSaved = false } label: {
-                        VStack { MPAvatar(character: player.id, icon: 0).frame(height: 64); Text(player.name(hebrew: he)).font(.caption).lineLimit(1) }
+                        // iOS (Run Check 51778662676): "Bouncy Bob" ended in "…" on the smallest iPhone; the name shrinks a little instead.
+                        VStack { MPAvatar(character: player.id, icon: 0).frame(height: 64); Text(player.name(hebrew: he)).font(.caption).lineLimit(1).minimumScaleFactor(0.75) }
                             .padding(4).background(avatarCharacter == player.id ? MPStyle.mint : .clear, in: RoundedRectangle(cornerRadius: 12))
                     }.buttonStyle(.plain)
                 }
