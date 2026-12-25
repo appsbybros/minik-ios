@@ -1139,7 +1139,18 @@ struct ParentAreaView: View {
                     .foregroundStyle(.secondary)
             }
 
-            if commerceController.configuration.removeAdsProductID != nil || commerceController.isPaywallConfigured {
+            if commerceController.isPaywallConfigured {
+                // Minik Plus: as wide as the choices, Manage subscription and Redeem code around it, in the
+                // interface language like them.
+                Button {
+                    perform(.restore)
+                } label: {
+                    MinikInkCenteredText(interfaceLocaleController.selectedLocale.text("Restore Purchases"), fontSize: 17)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(ParentAreaActionButtonStyle(look: MinikPretty.PillLook.white))
+                .disabled(commerceController.isBusy)
+            } else if commerceController.configuration.removeAdsProductID != nil {
                 Button("Restore Purchases") {
                     perform(.restore)
                 }
@@ -1147,7 +1158,8 @@ struct ParentAreaView: View {
                 .disabled(commerceController.isBusy)
             }
 
-            if commerceController.isPaywallConfigured, commerceController.sellsMonthlyPlan {
+            // Only while a code can help: owned forever or already on the monthly plan, it would give nothing.
+            if commerceController.isPaywallConfigured, MinikPlusChoices(commerceController).showsRedeemCode {
                 plusRedeemCodeButton
             }
 
@@ -1230,7 +1242,7 @@ struct ParentAreaView: View {
             plusChoiceButton(
                 MinikPlusPaywallText.monthlyButton(price: commerceController.monthlyProduct?.displayPrice, locale: interfaceLocale),
                 product: commerceController.monthlyProduct,
-                look: MinikPretty.PillLook.purple,
+                look: MinikPlusButtonLooks.monthly,
                 action: .subscribeMonthly
             )
             Text(verbatim: MinikPlusPaywallText.monthlyTerms(locale: interfaceLocale))
@@ -1244,7 +1256,7 @@ struct ParentAreaView: View {
                     ? MinikPlusPaywallText.onceButton(price: commerceController.fullAccessProduct?.displayPrice, locale: interfaceLocale)
                     : MinikPlusPaywallText.unlockButton(price: commerceController.fullAccessProduct?.displayPrice, locale: interfaceLocale),
                 product: commerceController.fullAccessProduct,
-                look: MinikPretty.PillLook.blue,
+                look: MinikPlusButtonLooks.once,
                 action: .unlockEverything
             )
         }
@@ -1323,6 +1335,14 @@ struct ParentAreaView: View {
         case .restoring:
             return String(localized: "Restoring purchases…")
         case .failed:
+            if commerceController.isPaywallConfigured {
+                // Minik Plus: the real cause, as in the window (app-qa 18).
+                return MinikPlusPaywallText.storeProblem(
+                    commerceController.storeProblem,
+                    sellsMonthlyPlan: commerceController.sellsMonthlyPlan,
+                    locale: interfaceLocaleController.selectedLocale
+                )
+            }
             return String(localized: "The App Store request could not be completed.")
         }
     }

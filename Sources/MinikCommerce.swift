@@ -2,6 +2,7 @@ import AppStoreCommerceKit
 import Combine
 import Foundation
 import Network
+import OSLog
 import StoreKit
 
 extension EntitlementID {
@@ -284,9 +285,17 @@ final class MinikCommerceController: ObservableObject {
     /// Minik Plus: the reason of the latest store failure, for the window's message.
     @Published private(set) var storeProblem: MinikStoreProblem = .notAnswering
     /// Minik Plus: what the App Store itself answered at the latest failure (its error, or which product
-    /// was missing from its answer), shown under the message so a parent or the developer sees the real
-    /// cause (owner, 29 November 2026). Empty when there is nothing more to say.
-    @Published private(set) var storeProblemDetail = ""
+    /// was missing from its answer). For the developer only: it goes to the device log (Console, category
+    /// "store") and never on screen, where the window names the cause in words (app-qa 18 and 21: no product
+    /// IDs or error codes in the player's UI). Empty when there is nothing more to say.
+    @Published private(set) var storeProblemDetail = "" {
+        didSet {
+            if !storeProblemDetail.isEmpty {
+                Self.storeLog.notice("\(self.storeProblemDetail, privacy: .public)")
+            }
+        }
+    }
+    private nonisolated static let storeLog = Logger(subsystem: "com.appsbybros.minik", category: "store")
 
     let configuration: MinikCommerceConfiguration
     private let store: (any CommerceStore)?

@@ -32,14 +32,17 @@ pays monthly or once.
   decides.
 - **The window** (`MinikPlusPaywallView`), as Android's `activity_paywall`:
   - "Unlock all of {app} with a monthly plan, or with a one-time purchase that unlocks everything forever. No ads."
-  - Before the free week: Start free week (warm), then "{price} / month" (purple) and "{price} once, yours forever"
-    (blue), and "After the free week, the whole app is locked until you choose the monthly plan or the one-time
+  - Before the free week: Start free week (blue), then "{price} / month" (warm) and "{price} once, yours forever"
+    (purple), and "After the free week, the whole app is locked until you choose the monthly plan or the one-time
     purchase."
-  - During and after the week: "{price} / month" (warm) and "{price} once, yours forever" (purple).
+  - During and after the week: "{price} / month" (warm) and "{price} once, yours forever" (purple); Continue (blue)
+    during the week. The same colours in every state and in the Parent Area, as on Android (`MinikPlusButtonLooks`).
   - Under the monthly button, App Review 3.1.2's terms: "Monthly plan: renews automatically every month until you
     cancel. Payment is charged to your Apple Account. Cancel any time in Settings, at least 24 hours before it renews."
   - Restore Purchases, **Redeem code** (Apple's offer code sheet, `offerCodeRedemption`), and small Privacy Policy,
     **Terms of Use** (Apple's standard EULA) and Support links. Every one of them waits for the grown-up check.
+    Redeem code shows only where a code can help (`MinikPlusChoices.showsRedeemCode`): the App Store sells the monthly
+    plan, and nothing is owned or subscribed.
   - Without a price a button reads "Monthly plan" or "Pay once, yours forever". A choice the App Store answered without
     is hidden while the other one can be bought (`MinikPlusChoices`); with neither, both stay without a price,
     unavailable, with "Purchases aren't available in the App Store right now. Please try again later." and Try again.
@@ -52,7 +55,9 @@ pays monthly or once.
   | Both | "All of {app} is yours forever. You can cancel the monthly plan in Settings." | Manage subscription |
   | Free week, or after it | the days left / "Your free week is over" | the two choices with the terms line, Privacy Policy and Terms of Use |
 
-  Restore Purchases and Redeem code are on the page in every state. The Parent Area's own grown-up check covers them.
+  Restore Purchases is on the page in every state, as wide as the buttons around it; Redeem code only while a code
+  can help (not when owned forever or already on the plan). The Parent Area's own grown-up check covers them. A
+  failed request names its real cause there too, as in the window.
 - **Free codes (7 or 30 days).** App Review 3.1.1 does not allow codes of the app's own for a purchase, so iOS uses
   App Store **offer codes** of the monthly plan: a free week and a free month (`Scripts/appstore-subscription.py`,
   `appstore/subscriptions/`). A parent redeems one with Redeem code (or in the App Store). After the free period the
@@ -196,10 +201,12 @@ the app no longer depends on them to let the child in:
 App Store answered without them in every TestFlight build. A product ID can never be changed, so `project.yml` now
 uses the App Store Connect spelling. (Android's Play product keeps `minik_plus_full_access`; it is another store.)
 
-**The App Store's own answer under the message.** Under the friendly message the window now shows, small, what the
-App Store itself said (`MinikCommerceController.storeProblemDetail`): its error with domain and code, a timeout, or
-"no product "<id>" (received: ...)" with the products it did send. Minik Maze shows the same under "Purchase
-unavailable" (`get_last_problem()` in `Maze/native/src/maze_storekit.mm`).
+**The App Store's own answer goes to the log, not the screen.** What the App Store itself said
+(`MinikCommerceController.storeProblemDetail`: its error with domain and code, a timeout, or "no product "<id>"
+(received: ...)") is written to the device log (Console, subsystem com.appsbybros.minik, category "store"). Since
+25 December 2026 it is no longer shown under the message: no product IDs or error codes in the player's UI (app-qa
+21); the message itself names the cause in words (offline, the App Store not answering, nothing to sell yet,
+purchases turned off; app-qa 18).
 
 ## Bug report of 22 November 2026: button text and the store message
 

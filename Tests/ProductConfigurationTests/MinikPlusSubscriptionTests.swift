@@ -244,6 +244,45 @@ final class MinikPlusSubscriptionTests: XCTestCase {
         XCTAssertTrue(withoutPlan.showsOnce)
     }
 
+    func testRedeemCodeShowsOnlyWhereACodeCanHelp() {
+        // An offer code is a free week or month of the monthly plan, for new and lapsed subscribers (app-qa 20).
+        func redeem(sells: Bool = true, monthly: Bool = true, plan: MinikPlusPlan) -> Bool {
+            MinikPlusChoices(sellsMonthlyPlan: sells, monthlyLoaded: monthly, onceLoaded: true, plan: plan).showsRedeemCode
+        }
+        XCTAssertTrue(redeem(plan: .none))
+        XCTAssertFalse(redeem(plan: .owned), "owned forever: a code gives nothing")
+        XCTAssertFalse(redeem(plan: .subscribed), "already on the plan")
+        XCTAssertFalse(redeem(plan: .ownedAndSubscribed))
+        XCTAssertFalse(redeem(monthly: false, plan: .none), "the App Store has no monthly plan to redeem a code for (offline, or not yet approved)")
+        XCTAssertFalse(redeem(sells: false, monthly: false, plan: .none), "a build without the monthly plan")
+    }
+
+    func testTheStoreProblemNamesTheCauseInWordsWithoutProductIDs() {
+        let problems: [MinikStoreProblem] = [.offline, .notAnswering, .productUnavailable, .purchasesNotAllowed]
+        for locale in InterfaceLocaleID.allCases {
+            for sells in [true, false] {
+                let texts = problems.map { MinikPlusPaywallText.storeProblem($0, sellsMonthlyPlan: sells, locale: locale) }
+                XCTAssertEqual(Set(texts).count, problems.count, "\(locale): each cause has its own text")
+                for text in texts {
+                    XCTAssertFalse(text.isEmpty)
+                    for developerText in ["minik_", "App Store:", "received", "test.plus", "SKError", "StoreKit", "Domain"] {
+                        XCTAssertFalse(text.contains(developerText), "\(locale): \(text)")
+                    }
+                }
+            }
+        }
+        // Only an offline device is told to check the internet (app-qa 18).
+        let english = InterfaceLocaleID.english
+        XCTAssertTrue(MinikPlusPaywallText.storeProblem(.offline, sellsMonthlyPlan: true, locale: english).contains("internet"))
+        for problem in [MinikStoreProblem.notAnswering, .productUnavailable, .purchasesNotAllowed] {
+            XCTAssertFalse(MinikPlusPaywallText.storeProblem(problem, sellsMonthlyPlan: true, locale: english).contains("internet"))
+        }
+        XCTAssertNotEqual(
+            MinikPlusPaywallText.storeProblem(.notAnswering, sellsMonthlyPlan: true, locale: .hebrew),
+            MinikPlusPaywallText.storeProblem(.notAnswering, sellsMonthlyPlan: true, locale: english)
+        )
+    }
+
     @MainActor
     func testOnlyTheMonthlyPlanLoadedIsEnoughToSell() async {
         let store = PlanStore(products: [products()[0]], state: [])
@@ -258,6 +297,7 @@ final class MinikPlusSubscriptionTests: XCTestCase {
         await empty.start()
         XCTAssertEqual(empty.status, .failed)
         XCTAssertEqual(empty.storeProblem, .productUnavailable)
+        // The missing product IDs are for the device log only; the window shows the cause in words.
         XCTAssertTrue(empty.storeProblemDetail.contains(monthlyID.rawValue))
         XCTAssertTrue(empty.storeProblemDetail.contains(fullAccessID.rawValue))
     }
