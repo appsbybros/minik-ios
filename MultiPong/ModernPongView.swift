@@ -306,6 +306,9 @@ import SpriteKit
                                 }
                                 section = section == "profile" ? nil : "profile"
                             }.accessibilityLabel(t("Choose your nickname and avatar", "בחירת כינוי ודמות"))
+                            // App Store captures only (multi.avatar) scroll this row to the top: it sits under the menu's fading top
+                            // edge and the whole editor card shows below it, from "Choose a nickname" to Save.
+                            .id(MPStoreScreenshot.avatarAnchor)
                             if section == "profile" { profileEditor }
                         }
                         MPXSection(title: t("Play", "משחקים"), color: MPXMenu.play, preferences: model.preferences, defaultOpen: true) {
@@ -520,14 +523,6 @@ import SpriteKit
         .accessibilityLabel(step < 0 ? t("Previous nickname", "הכינוי הקודם") : t("Next nickname", "הכינוי הבא"))
     }
     private var profileEditor: some View {
-        VStack(spacing: 0) {
-            // App Store captures only (multi.avatar) scroll here: 40 pt above the editor's card, so the whole card shows below
-            // the menu's fading top edge, from "Choose a nickname" to Save.
-            Color.clear.frame(height: 40).id(MPStoreScreenshot.avatarAnchor).padding(.top, -40).accessibilityHidden(true)
-            profileCard
-        }
-    }
-    private var profileCard: some View {
         card {
             Text(t("Choose a nickname", "בחרו כינוי")).font(.title3.bold())
             nicknameRow

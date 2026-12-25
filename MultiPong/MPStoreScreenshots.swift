@@ -8,7 +8,7 @@ import Foundation
     /// The fixed seed of every captured match: the same house players and the same first rallies.
     static let seed: Int64 = 20_261_024
 
-    /// Just above the home page's profile editor card (`multi.avatar` scrolls the whole card into view).
+    /// The home page's "Nickname & avatar" row, just above the profile editor (`multi.avatar` scrolls the whole card into view).
     static let avatarAnchor = "store-avatar-choice"
 
     private static var prepared = false
