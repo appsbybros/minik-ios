@@ -1220,8 +1220,14 @@ struct MPRoomExitPrompt: Equatable {
     /// App Store captures only (StoreScreenshotScene, MPStoreScreenshot): opens one screen at launch, offline, with house
     /// players and a fixed seed. Each capture starts from a fresh install, so the rally skips the first-visit tour.
     /// `multi.avatar` (the profile editor's avatar choice) is opened by the home view; `home` needs nothing.
+    /// Run Check captures of Android 0e834a7's screens (its QaScenes "tournament" and qaHoldLoading): `multi.tournament` (a local
+    /// knockout's first round, ModernPongRooms scrolls to its first table), `multi.tournament.done` (played to the end, Mia winning
+    /// every table she plays: "המנצחת") and `multi.loading` (the match loading page, held).
     func applyStoreScreenshotScene() {
         switch StoreScreenshotScene.name ?? "" {
+        case "multi.tournament": storeTournament(finished: false)
+        case "multi.tournament.done": storeTournament(finished: true)
+        case "multi.loading": loadingMatch = true
         case "pong.play":
             preferences.crossGuideSeen = true
             openCross(learn: false, seed: MPStoreScreenshot.seed)
@@ -1234,6 +1240,42 @@ struct MPRoomExitPrompt: Equatable {
             journey?.startTeamMatch(seed: MPStoreScreenshot.seed, firstServer: 1)
         case "multi.journey": openJourney(.brief)
         default: break
+        }
+    }
+
+    /// Android 0e834a7 QaScenes.tournament (captures only): a local 8-player knockout on tables of four, three points, one player
+    /// through from each table, with seven house players (not this player's character), opened on the room screen. `finished`
+    /// plays it to the end as Android's qaFinish=all with qaWinner=mia: Mia reaches the target at every table she plays, the
+    /// others end on distinct lower scores, and the placement follows the scores.
+    private func storeTournament(finished: Bool) {
+        Task {
+            await perform {
+                guard let me = self.identity else { throw MPError.configuration }
+                let uid = self.repo.uid
+                var s = MPSession(code: MPRules.code(), kind: .tournament, host: me, capacity: 8, legs: 1, winPoints: 3, difficulty: self.level.rawValue,
+                                  target: 3, format: .knockout, tableSize: 4, gameMode: .winnerTakesAll, advance: 1)
+                for player in MPRoster.all.filter({ $0.id != me.characterId }).prefix(7) {
+                    s = try MPRules.addBot(s, actor: uid, bot: MPRules.housePlayer(player))
+                }
+                s = try MPRules.start(s, actor: uid)
+                var played = 0
+                while finished && !s.complete && played < 16, let m = s.matches.values.sorted(by: { $0.id < $1.id }).first(where: { !$0.terminal }) {
+                    played += 1
+                    var playing = m
+                    playing.phase = .playing
+                    s.matches[m.id] = playing
+                    let ordered = m.players.enumerated().sorted { a, b in
+                        let wa = s.participants[a.element]?.bot?.characterId == "mia" ? 0 : 1, wb = s.participants[b.element]?.bot?.characterId == "mia" ? 0 : 1
+                        return wa != wb ? wa < wb : a.offset < b.offset
+                    }.map(\.element)
+                    var score: [String: Int] = [:]
+                    // A pair ends two points apart (valid with or without the two-point lead), a table of 3-4 on distinct scores.
+                    let target = MPRules.fixtureTarget(s, m), pair = ordered.count == 2
+                    for (i, id) in ordered.enumerated() { score[id] = i == 0 ? target : max(0, target - i - (pair ? 1 : 0)) }
+                    s = try MPRules.finish(s, match: m.id, actor: s.authority(playing), scores: m.players.map { score[$0] ?? 0 }, placement: ordered)
+                }
+                self.enter(try await self.repo.create(s))
+            }
         }
     }
 
@@ -1302,7 +1344,7 @@ struct MPRoomExitPrompt: Equatable {
     private func myName() -> String { identity?.name ?? MPNames.candidate(0, hebrew: hebrew, character: identity?.characterId ?? MPProfileAvatar.defaultCharacter) }
     private func newCrossEngine(seed: Int64? = nil) -> CrossEngine {
         // Android 0b03418: the player is pictured as their character (Flare by default) and no house player repeats it.
-        let me = CrossSeat(index: 0, kind: .local, id: "local", name: myName(), characterId: myCharacter, avatar: identity?.avatar ?? 0)
+        let me = CrossSeat(index: 0, kind: .local, id: "local", name: MPNames.shown(myName()), characterId: myCharacter, avatar: identity?.avatar ?? 0)
         // Android 0b03418 CrossActivity `opponents` (CrossHouse.opponents): the saved list as stored, so a lookalike is swapped in place.
         let ids = CrossHouse.opponents(saved: preferences.crossOpponentsSaved, me: myCharacter, count: preferences.crossPlayers - 1)
         let others = ids.enumerated().map { item -> CrossSeat in

@@ -124,7 +124,7 @@ struct MPXJourneyResult: Equatable {
     @discardableResult func choose(_ place: Int, _ id: String) -> Bool {
         guard place > 0, place < ids.count else { return false }
         if ids.enumerated().contains(where: { $0.offset != place && $0.element == id }) {
-            notice = tr("Choose a different character for each place", "בחרו דמות אחרת לכל מקום")
+            notice = tr("Choose a different character for each place.", "בחרו דמות אחרת לכל מקום.")
             return false
         }
         ids[place] = id
@@ -239,7 +239,7 @@ struct MPXJourneyResult: Equatable {
         // Android 971e958: wait for the teammate's high pass to bounce, then swipe up through it.
         else if e.receivingSet { tip = CrossText.receivingSetTip(e, hebrew) }
         // Android 57c52af / 0b03418: the team serve hint at the app-wide level, in every language (catalog row).
-        else if e.referee.mayServe(0) { tip = CrossText.teamServeTip(e, hebrew, tap: tr("Tap an opponent’s side to serve", "הקישו על צד של יריב כדי להגיש")) }
+        else if e.referee.mayServe(0) { tip = CrossText.teamServeTip(e, hebrew, tap: tr("Tap an opponent’s side to serve.", "הקישו על צד של יריב כדי להגיש.")) }
         // Android c93e760: a practice explains its own gesture (tap the gold target first in an aiming lesson).
         else if let p { tip = CrossPracticeGuide.tip(p, hebrew) }
         else { tip = CrossText.setTip(e, hebrew) ?? CrossText.teamPlayTip(e, hebrew, beginner: tr("Choose your target. Move your paddle to the ball.", "בחרו יעד. הזיזו את המחבט לכדור.")) }
@@ -383,7 +383,7 @@ struct MPXJourneyResult: Equatable {
         mail.scheme = "mailto"; mail.path = "appsbybros.dev@gmail.com"
         mail.queryItems = [URLQueryItem(name: "subject", value: "Multiplayer Ping Pong feedback")]
         guard let url = mail.url else { return }
-        let failed = tr("No suitable app is installed", "לא מותקנת אפליקציה מתאימה")
+        let failed = tr("No suitable app is installed.", "לא מותקנת אפליקציה מתאימה.")
         UIApplication.shared.open(url) { [weak self] opened in
             MainActor.assumeIsolated { if !opened { self?.notice = failed } }
         }

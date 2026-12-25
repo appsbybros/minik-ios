@@ -859,7 +859,8 @@ final class GroupTournamentTests: XCTestCase {
         XCTAssertEqual(0, MPCompletionText.place(s, third))
         let name = s.participants[champion]?.identity.name ?? ""
         XCTAssertEqual("Tournament finished. Winner: \(name)", MPCompletionText.headline(s, third, hebrew: false))
-        XCTAssertEqual("הטורניר הסתיים. המנצח: \(name)", MPCompletionText.headline(s, third, hebrew: true))
+        // A person's gender is unknown: הזוכה, written the same for both (owner's report 13 December 2026, section 6; Android 0e834a7).
+        XCTAssertEqual("הטורניר הסתיים. הזוכה: \(name)", MPCompletionText.headline(s, third, hebrew: true))
         XCTAssertTrue(MPCompletionText.won(s, champion))
         XCTAssertFalse(MPCompletionText.won(s, second))
         // Five players: a table of three and a walkover pair that advances without playing (no byes).

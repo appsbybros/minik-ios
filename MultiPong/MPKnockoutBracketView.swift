@@ -99,7 +99,7 @@ struct MPKnockoutBracketView: View {
     private var winnerCard: some View {
         let winner = MPKnockout.winner(session)
         return VStack(spacing: 0) {
-            title(MPText.t("🏆 Winner!", "🏆 המנצח!", hebrew)).frame(height: 42)
+            title(MPResultWords.winnerTitle(winner.flatMap { session.participants[$0]?.bot?.characterId }, hebrew: hebrew)).frame(height: 42)
             if let winner { player(winner, nil, bye: true).frame(height: 54) }
             else { title(MPText.t("Who will win?", "מי ינצח?", hebrew)).frame(height: 42) }
         }

@@ -80,8 +80,8 @@ enum CrossText {
             e.predictedReceiver != local || e.referee.phase == .resolved || e.referee.mayServe(local) { return nil }
         // Android 5d4719b: hints (LandscapeStrip): in the landscape strip only when they fit at the minimum size.
         let coming = MPText.t("The ball is coming to you!", "הכדור בדרך אליכם!", he)
-        if e.setArmed { return LandscapeStrip.hint(MPText.t("Set ready! Meet the ball to lift it to your teammate", "ההרמה מוכנה! פגשו את הכדור כדי להרים לחבר", he), coming) }
-        return LandscapeStrip.hint(MPText.t("Double-tap near the ball to set up your teammate's smash", "הקישו פעמיים ליד הכדור להרמה לחבר שינחית", he), coming)
+        if e.setArmed { return LandscapeStrip.hint(MPText.t("Set ready! Meet the ball to lift it to your teammate.", "ההרמה מוכנה! פגשו את הכדור כדי להרים לחבר.", he), coming) }
+        return LandscapeStrip.hint(MPText.t("Double-tap near the ball to set up your teammate's smash.", "הקישו פעמיים ליד הכדור להרמה לחבר שינחית.", he), coming)
     }
     /// Android 0b03418 `teamPlayTip`: team games at the app-wide level: what to do while the ball is in play. `beginner` is the
     /// screen's own Beginner text.
@@ -91,7 +91,7 @@ enum CrossText {
     private static func teamPlayTipText(_ e: CrossEngine, _ he: Bool, beginner: String) -> String {
         switch e.control {
         case .beginner: return beginner
-        case .pro: return MPText.t("Swipe through the ball toward a player", "החליקו דרך הכדור לעבר שחקן", he)
+        case .pro: return MPText.t("Swipe through the ball toward a player.", "החליקו דרך הכדור לעבר שחקן.", he)
         case .starter, .standard:
             return MPText.t("Choose your target. Move to the ball and tap when it comes close.", "בחרו יעד. זוזו אל הכדור והקישו כשהוא מתקרב.", he)
         }
@@ -101,7 +101,7 @@ enum CrossText {
         LandscapeStrip.hint(teamServeTipText(e, he, tap: tap), MPText.t("Your serve", "ההגשה שלכם", he))
     }
     private static func teamServeTipText(_ e: CrossEngine, _ he: Bool, tap: String) -> String {
-        if e.control == .pro { return MPText.t("Your serve: swipe up through the ball toward a player", "ההגשה שלכם: החליקו למעלה דרך הכדור לעבר שחקן", he) }
+        if e.control == .pro { return MPText.t("Your serve: Swipe up through the ball toward a player.", "ההגשה שלכם: החליקו למעלה דרך הכדור לעבר שחקן.", he) }
         return tap
     }
     /// Android 971e958 `receivingSetTip`: while the teammate's high pass comes to the local player, wait for its bounce; once it
@@ -111,7 +111,7 @@ enum CrossText {
     }
     private static func receivingSetTipText(_ e: CrossEngine, _ he: Bool) -> String {
         if e.referee.phase == .receivable {
-            return MPText.t("Swipe up through the bounced ball to smash", "החליקו למעלה דרך הכדור אחרי הקפיצה כדי להנחית", he)
+            return MPText.t("Swipe up through the bounced ball to smash.", "החליקו למעלה דרך הכדור אחרי הקפיצה כדי להנחית.", he)
         }
         return MPText.t("Your teammate is setting for you. Wait for the bounce.", "חבר הקבוצה מרים לכם. חכו לקפיצה בצד שלכם.", he)
     }
@@ -175,7 +175,7 @@ enum CrossText {
             if t == local {
                 return phrase("You reached {0}! The player with the fewest points is out", "הגעתם ל־{0}! מי שיש לו/ה הכי מעט נקודות יוצא/ת", he, "\(reached)")
             }
-            return MPText.t("\(n(t)) reached \(reached)! The player with the fewest points is out", "\(n(t)) הגיע/ה ל־\(reached)! מי שיש לו/ה הכי מעט נקודות יוצא/ת", he)
+            return MPText.t("\(n(t)) reached \(reached)! The player with the fewest points is out.", "\(n(t)) הגיע/ה ל־\(reached)! מי שיש לו/ה הכי מעט נקודות יוצא/ת.", he)
         }
         let loser = o.loser ?? o.striker
         let why = reason(o, names: names, local: local, hebrew: he)
@@ -281,8 +281,8 @@ enum CrossText {
     }
     private static func serveHintText(_ control: CrossControl, duel: Bool, hebrew he: Bool) -> String {
         func tr(_ en: String, _ hebrew: String) -> String { MPText.t(en, hebrew, he) }
-        if control == .pro && duel { return tr("Your serve: swipe up through the ball toward your opponent", "ההגשה שלכם: החליקו למעלה דרך הכדור לעבר היריב") }
-        if control == .pro { return tr("Your serve: swipe up through the ball toward a player", "ההגשה שלכם: החליקו למעלה דרך הכדור לעבר שחקן") }
+        if control == .pro && duel { return tr("Your serve: Swipe up through the ball toward your opponent.", "ההגשה שלכם: החליקו למעלה דרך הכדור לעבר היריב.") }
+        if control == .pro { return tr("Your serve: Swipe up through the ball toward a player.", "ההגשה שלכם: החליקו למעלה דרך הכדור לעבר שחקן.") }
         // Android 0e834a7: the owner's wording (Multiplayer_Ping_Pong_Feedback_EN.pdf, section 5, 13 December 2026), at any
         // table. It replaces "Drag sideways to choose who gets it", whose Hebrew stopped at "…כדי לבחור למי".
         return tr("Your serve: Tap on your side. Swipe in the direction you want to aim your serve.", "ההגשה שלכם: הקישו בצד שלכם. החליקו לכיוון שאליו תרצו לכוון את ההגשה.")
@@ -296,21 +296,21 @@ enum CrossText {
         func tr(_ en: String, _ hebrew: String) -> String { MPText.t(en, hebrew, he) }
         switch control {
         case .beginner:
-            if duel { return tr("Move your paddle to the ball — it hits by itself. Swipe a little left or right to aim", "הזיזו את המחבט לכדור — החבטה אוטומטית. החליקו מעט שמאלה או ימינה כדי לכוון") }
+            if duel { return tr("Move your paddle to the ball — it hits by itself. Swipe a little left or right to aim.", "הזיזו את המחבט לכדור — החבטה אוטומטית. החליקו מעט שמאלה או ימינה כדי לכוון.") }
             // Android 0e834a7 (CrossText.kt:238): the Hebrew no longer stops at "…כדי לבחור למי".
             return tr("Move your paddle to the ball — it hits by itself. Swipe a little left or right to choose who gets it (🎯).", "הזיזו את המחבט לכדור — החבטה אוטומטית. החליקו מעט שמאלה או ימינה כדי לבחור למי לשלוח את הכדור (🎯).")
         // Android b0cdeb3 / 0b03418.
         case .starter:
             return tr("Move into reach, then tap or swipe when the ball comes close to aim. Starter gives you a longer return window.", "זזים אל הכדור, וכשהכדור מתקרב מקישים או מחליקים כדי לכוון. בשליטה נינוחה יש יותר זמן להחזרה.")
-        case .standard: return tr("Tap as the ball reaches your paddle; drag sideways to aim", "הקישו כשהכדור מגיע למחבט; גררו הצידה לכיוון")
+        case .standard: return tr("Tap as the ball reaches your paddle; drag sideways to aim.", "הקישו כשהכדור מגיע למחבט; גררו הצידה לכיוון.")
         case .pro:
-            if duel { return tr("Swipe through the ball toward your opponent", "החליקו דרך הכדור לעבר היריב") }
-            return tr("Swipe through the ball toward a player", "החליקו דרך הכדור לעבר שחקן")
+            if duel { return tr("Swipe through the ball toward your opponent.", "החליקו דרך הכדור לעבר היריב.") }
+            return tr("Swipe through the ball toward a player.", "החליקו דרך הכדור לעבר שחקן.")
         }
     }
     static func status(_ e: CrossEngine, names: [String], last: CrossRallyOutcome?, hebrew he: Bool) -> String {
         func tr(_ en: String, _ hebrew: String) -> String { MPText.t(en, hebrew, he) }
-        if e.paused { return tr("Paused — tap ▶ to continue", "מושהה — הקישו ▶ כדי להמשיך") }
+        if e.paused { return tr("Paused — tap ▶ to continue.", "מושהה — הקישו ▶ כדי להמשיך.") }
         let ref = e.referee
         switch e.status {
         case .yourServe: return serveHint(e.control, players: e.players, hebrew: he)
@@ -322,7 +322,7 @@ enum CrossText {
             return inFlight(e, names: names, hebrew: he)
         case .point: return last.map { outcome($0, names: names, local: e.localSeat, hebrew: he, classic: e.scoring == .classic) } ?? ""
         case .youWon: return tr("You win! 🎉", "ניצחתם! 🎉")
-        case .matchOver: return tr("\(name(names, ref.winner ?? 0)) wins the match", "ניצחון ל־\(name(names, ref.winner ?? 0))")
+        case .matchOver: return tr("\(name(names, ref.winner ?? 0)) wins the match.", "ניצחון ל־\(name(names, ref.winner ?? 0)).")
         case .practiceDone: return ""
         }
     }

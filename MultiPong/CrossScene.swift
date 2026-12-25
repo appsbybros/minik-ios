@@ -489,8 +489,10 @@ final class CrossScene: SKScene {
     /// Android 7254ab2: serving practice shows neither the match scoreboard nor the score beside each name.
     private var showsScores: Bool { practice?.stage.skill != .serve }
     private let scoreFeedback = CrossScoreFeedback()
-    /// Android 3b52d51 `SunsetTerrace.foreground`: the terrace painting's foreground foliage, drawn over the table but before the
-    /// players and the ball (2039041), unzoomed.
+    /// Android 3b52d51 `SunsetTerrace.foreground`: the terrace painting's foreground foliage, unzoomed. Since Android 0e834a7
+    /// (owner's report 4.1, 13 December 2026) it stands in front of the players: the colour cut-out of the leaves and flowers
+    /// (mpx_sunset_*_plants), not the painting inside the traced outline, whose straight edges would show pieces of floor over a
+    /// player.
     private let foliageCrop = SKCropNode(), foliageMask = SKShapeNode(), foliage = SKSpriteNode()
     private var foliageFrame = CGRect.null, foliageWindow = CGSize.zero
 
@@ -537,11 +539,12 @@ final class CrossScene: SKScene {
         for node in [ballShadow, ballNode, ballShine, netFlash] { canvas.addChild(node) }
         canvas.addChild(paddleNode)
         addChild(arrowNode)
-        // Android 2039041: the foliage pass covers the table's corners and legs but never a player or the ball: it is drawn after
-        // the table and the practice marks (z up to 1.7 in the canvas) and before the nets after a point (1.9) and the players
-        // (2 and up). SpriteKit orders the scene by global z, so this root node sits between the canvas's children.
+        // Android 0e834a7 CrossCourt `foreground()` (owner's report 4.1, 13 December 2026): the plants cover the table's corners
+        // and legs and every player they overlap: after the players (2 to 3.03) and the nets (4), before the ball in play (4.8 up)
+        // and the paddle (6). A ball bouncing away after a point is depth-sorted with the players (under 2.4), so it may go behind
+        // them, as on Android. SpriteKit orders the scene by global z, so this root node sits between the canvas's children.
         foliageMask.fillColor = .white; foliageMask.strokeColor = .clear; foliageMask.lineWidth = 0
-        foliageCrop.maskNode = foliageMask; foliageCrop.addChild(foliage); foliageCrop.zPosition = 1.8; foliageCrop.isHidden = true
+        foliageCrop.maskNode = foliageMask; foliageCrop.addChild(foliage); foliageCrop.zPosition = 4.5; foliageCrop.isHidden = true
         addChild(foliageCrop)
         buildPaddle()
         rebuild()
@@ -1883,10 +1886,18 @@ final class CrossScene: SKScene {
         let w = image.size.width * cover, h = image.size.height * cover
         // The painting's rectangle in this scene's view coordinates (y down).
         let destination = CGRect(x: (terrace.width - w) / 2 - frame.minX, y: -frame.minY, width: w, height: h)
-        let skMask = CGMutablePath()
-        skMask.addPath(MPXTerraceFoliage.path(portrait: !landscape, in: destination), transform: CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0, ty: size.height))
-        foliageMask.path = skMask
-        foliage.texture = SKTexture(image: image)
+        // Android 0e834a7 `SunsetTerrace.plantsCut`: the cut-out, the painting's size, drawn unmasked; without it the painting
+        // inside the traced outline (MPXTerraceFoliage), as before.
+        if let cut = UIImage(named: landscape ? "mpx_sunset_landscape_plants" : "mpx_sunset_portrait_plants"), cut.size == image.size {
+            foliageCrop.maskNode = nil
+            foliage.texture = SKTexture(image: cut)
+        } else {
+            let skMask = CGMutablePath()
+            skMask.addPath(MPXTerraceFoliage.path(portrait: !landscape, in: destination), transform: CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0, ty: size.height))
+            foliageMask.path = skMask
+            foliageCrop.maskNode = foliageMask
+            foliage.texture = SKTexture(image: image)
+        }
         foliage.texture?.filteringMode = .linear
         foliage.size = CGSize(width: w, height: h)
         foliage.position = sk(CGPoint(x: destination.midX, y: destination.midY))

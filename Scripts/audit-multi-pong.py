@@ -82,6 +82,11 @@ ISSUE = 'app/src/main/res/values{}/issue_review.xml'
 FOLDERS = {'he': '-iw', 'es': '-es', 'ar': '-ar', 'hi': '-hi', 'nl': '-nl'}
 # Android strings that are not catalog rows: the app name, "Minik" and two format-only strings, the same in every language.
 STRINGS_WITHOUT_ROW = {'app_name', 'minik', 'guide_progress', 'guide_live'}
+# Android 0e834a7 ended the catalog row of these strings.xml texts with a period (the team games show it through tr); the classic
+# court's status keeps the resource text, which iOS Multi shows nowhere (its classic status is Sources/PingPongScene's).
+STRINGS_ROW_WITH_PERIOD = {'move_paddle'}
+# Catalog keys of the stage checks (read at dd94c09) that Android 0e834a7 ended with a period.
+FEEDBACK_PERIOD_KEYS = {'Swipe up through the bounced ball to smash'}
 # v36 (2026-12-06): strings Android no longer reads (no R.string use at 0a88c47) whose resource text kept a name the catalog has
 # since changed: R.string.starter still says "Inicial", "Starter"… while the catalog's "Starter" row is "Relajado", "Ontspannen"…
 V36_UNREAD_STRINGS = {'starter'}
@@ -373,7 +378,9 @@ def write_catalog(rows, source_hash, commit=ANDROID_COMMIT, source=APP_TEXT):
 # The Android commit the catalog is generated from: the v36 round's final commit (the landscape strip, online and camera merges
 # 5d4719b, df0d02f and 7a00c49; its code is the same as 7a00c49's). ANDROID_COMMIT moved there with it (the strip step, the last
 # of the round).
-CATALOG_COMMIT = '1600b087eed420b2f78f88e4a48a5ca23a3ba6a5'
+# Store setup round 2 (2026-12-25): the catalog follows Android 0e834a7 (the 13 December feedback: sentences end with a period,
+# the owner's serve text, "Tournament finished." and the gendered winner label, "The screen is loading…"), FEEDBACK_COMMIT below.
+CATALOG_COMMIT = '0e834a74cfa1205c7f5738365ca25789a1c20dde'
 # AppText.kt and the files of the row groups it adds with `+` (Android 4c4a339, the v36 rules and camera rounds, 84008a8 and
 # df0d02f's online elimination texts).
 CATALOG_FILES = [APP_TEXT] + ['app/src/main/java/com/appsbybros/minik/localization/' + name + '.kt'
@@ -522,6 +529,9 @@ def check_resources(android, table, overrides):
         check(sorted(local) == sorted(english), f'values-{lang}/strings.xml and values/strings.xml name different strings')
         for name, value in sorted(local.items()):
             key = english.get(name)
+            if key not in table and name in STRINGS_ROW_WITH_PERIOD:
+                check(key + '.' in table, f'values-{lang} string {name}: the catalog has no row {key + "."!r}')
+                continue
             if key not in table:
                 check(name in STRINGS_WITHOUT_ROW and value == key, f'values-{lang} string {name} is not a catalog row')
                 continue
@@ -627,7 +637,11 @@ def swift_pair(en, he):
 
 
 def has_pair(sources, en, he):
-    """A Swift call site with the English and Hebrew text next to each other (a line break may separate them)."""
+    """A Swift call site with the English and Hebrew text next to each other (a line break may separate them). A pair Android
+    0e834a7 no longer has in the files it changed (FEEDBACK_SUPERSEDED) counts as found: check_feedback_1213 compares those files'
+    pairs at 0e834a7 instead."""
+    if (en, he) in FEEDBACK_SUPERSEDED:
+        return True
     return re.search(re.escape(swift_literal(en)) + r',\s*' + re.escape(swift_literal(he)), sources) is not None
 
 
@@ -861,8 +875,9 @@ def check_stage2(android, sources):
          'let duration = (hit.ball.lift + sqrt(hit.ball.lift * hit.ball.lift + 2 * gravity * max(0, hit.ball.height))) / gravity'),
         # The far name badge (9862dc6).
         (court, 'val left=g.toView(viewSeat,g.home(s)).x<-.05', scene, 'let left = homeView.x < -0.05'),
+        # Store setup round 1 (2026-12-24): `ui` scales the badge on an iPad; it is 1 on a phone, as Android's density-only rule.
         (court, 'it.left-w/2-10*density else it.right+w/2+10*density,it.top+22*density', scene,
-         'left ? Double(box.minX) - boxWidth / 2 - 10 : Double(box.maxX) + boxWidth / 2 + 10, y: Double(box.minY) + 22'),
+         'left ? Double(box.minX) - boxWidth / 2 - 10 * ui : Double(box.maxX) + boxWidth / 2 + 10 * ui, y: Double(box.minY) + 22 * ui'),
         # The foreground foliage (3b52d51): since Android 2039041 it is drawn before the players (check_court_v36).
         # The classic court (a9140c3, 3b52d51, 4969038, d376d64, 5375378).
         (modern, 'val footOffset=max(1627f*scale,(NearPlayerProjection.imageY(.87)*scale).toFloat()-pose.racket.y)', classic,
@@ -1175,7 +1190,8 @@ def check_stage4(android, sources):
     # The catalog: "Loading…" right after "Opening…" (3f13c40) and the novemberSeven2026 group (452d82c), Android's texts.
     app_text = android_rows(android_blob(android, APP_TEXT))
     catalog = swift_rows(CATALOG.read_text(encoding='utf-8'))
-    for key, before in (('Loading…', 'Opening…'),):
+    # Android 0e834a7 renamed "Opening…" to "The screen is loading…" in its place.
+    for key, before in (('Loading…', 'The screen is loading…'),):
         expected = [r for r in app_text if r[1] == key]
         mine = [r for r in catalog if r[1] == key]
         check(len(expected) == 1 and [r[2] for r in mine] == [expected[0][2]], f'the catalog row {key!r} differs from Android')
@@ -1374,6 +1390,11 @@ def check_stage5(android, sources):
         compared += len(expected)
     for key in ('Tap the golden court to serve there. The ball must bounce on your court first, then on the highlighted side.',
                 'Swipe up through the bounced ball to smash', 'Your teammate is setting for you. Wait for the bounce.'):
+        if key in FEEDBACK_PERIOD_KEYS:
+            # Android 0e834a7 ended this row with a period; the catalog check compares it with 0e834a7's row.
+            check(not any(r[1] == key for r in catalog) and any(r[1] == key + '.' for r in catalog), f'the catalog row {key[:50]!r} has no 0e834a7 period')
+            compared += 1
+            continue
         check([r for r in catalog if r[1] == key] == [r for r in app_text if r[1] == key] and any(r[1] == key for r in catalog),
               f'the catalog row {key[:50]!r} differs from Android')
         compared += 1
@@ -1452,8 +1473,9 @@ def check_stage5(android, sources):
         (journey, 'else if(e.receivingSet)CrossText.receivingSetTip(e,hebrew)else if(e.referee.mayServe(0))getString(R.string.tap_opponent_side_to_serve)else if(p!=null)CrossPracticeGuide.tip(p,hebrew)',
          ios_journey, 'else if e.receivingSet { tip = CrossText.receivingSetTip(e, hebrew) }'),
         # v36 (Android 57c52af / 0b03418): the team serve hint is a catalog row, and Pro swipes (CrossText.teamServeTip).
+        # Android 0e834a7 shows it through tr, with a final period (check_feedback_1213).
         (journey, 'getString(R.string.tap_opponent_side_to_serve)', ios_journey,
-         'else if e.referee.mayServe(0) { tip = CrossText.teamServeTip(e, hebrew, tap: tr("Tap an opponent’s side to serve", "הקישו על צד של יריב כדי להגיש")) }'),
+         'else if e.referee.mayServe(0) { tip = CrossText.teamServeTip(e, hebrew, tap: tr("Tap an opponent’s side to serve.", "הקישו על צד של יריב כדי להגיש.")) }'),
         (journey, 'else if(p!=null)CrossPracticeGuide.tip(p,hebrew)else CrossText.setTip(e,hebrew)', ios_journey, 'else if let p { tip = CrossPracticeGuide.tip(p, hebrew) }'),
         # v36 (Android cd336d3, owner's reports 11 and 21.2): the title, the explanation, then the controls / progress line.
         # v36 strip step (Android 5d4719b progressLine): one isolate for the score (MPHudLines.together, MPScreensV36.swift).
@@ -1485,15 +1507,17 @@ def check_stage5(android, sources):
         (activity, 'MatchResultDialog.Action(tr("Play again","לשחק שוב"),0xff83dfad.toInt()){restart()}', ios_rooms,
          'primary: .init(title: t("Play again", "לשחק שוב"), color: 0xff83dfad) { model.closeCrossResult(playAgain: true) }'),
         # 1fc4bc2: status lines from the reading edge (the classic court's stays centred, b0cdeb3).
-        (activity, 'gravity = Gravity.START or Gravity.CENTER_VERTICAL; textDirection=', ios_rooms, '.frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)'),
+        # Store setup round 1 (2026-12-24): `s` scales the status strip on an iPad; it is 1 on a phone.
+        (activity, 'gravity = Gravity.START or Gravity.CENTER_VERTICAL; textDirection=', ios_rooms, '.frame(maxWidth: .infinity, minHeight: 44 * s, alignment: .leading)'),
         (match_kt, 'status=label("",16f,true).apply {outlined=true;setTextColor(Color.WHITE);gravity=Gravity.START or Gravity.CENTER_VERTICAL;', ios_rooms,
-         'Text(text).font(.system(size: 14, weight: .bold)).foregroundStyle(.white).multilineTextAlignment(.leading)'),
+         'Text(text).font(.system(size: 14 * s, weight: .bold)).foregroundStyle(.white).multilineTextAlignment(.leading)'),
         (match_kt, 'status=label("",16f,true).apply {outlined=true;setTextColor(Color.WHITE);gravity=Gravity.CENTER;', ios_view,
          # v36 (Android 0a88c47 MatchText.separated): the same centred status, its separators kept at the ends of lines.
          'Text(MPMatchText.separated(gameStatus)).font(.callout.bold()).multilineTextAlignment(.center)'),
         (teams_kt, 'hint=label("",15f,true).apply{setTextColor(Color.WHITE);gravity=Gravity.START or Gravity.CENTER_VERTICAL;', ios_teams,
          # v36 (Android cd336d3): the team room's hint is centred.
-         'Text(model.hint).font(.system(size: 15, weight: .bold)).multilineTextAlignment(.center)'),
+         # Store setup round 1 (2026-12-24): `s` scales the hint on an iPad; it is 1 on a phone.
+         'Text(model.hint).font(.system(size: 15 * s, weight: .bold)).multilineTextAlignment(.center)'),
         # d376d64 / 80fc74e: the steady point highlight.
         (feedback_kt, 'const val HOLD=2150L;const val DURATION=2750L', ios_feedback, 'static let hold = 2150\n    static let duration = 2750'),
         (feedback_kt, 'val alpha=if(age<HOLD)255 else ((DURATION-age)*255/(DURATION-HOLD)).toInt()', ios_feedback,
@@ -2108,9 +2132,10 @@ def check_screens_v36(android, sources):
     ui = read('MultiPong/MPXUI.swift')
     nickname, fit = v36_block(screens, 'enum MPNicknameLayout {'), v36_block(screens, 'enum MPButtonFit {')
     cleanup = v36_block(screens, 'enum MPPortraitCleanup {')
-    # The strip step (2026-12-07) moved the catalog to the round's final commit; the screens' rules stay those of 0a88c47.
-    check(V36_GAME_COMMIT == '0a88c47df1e75fa5f66e1afc92d6ea7b4a34dc66' and CATALOG_COMMIT == STRIP_COMMIT,
-          'the v36 screens and game checks read other Android commits than 0a88c47 and the catalog\'s 1600b08')
+    # The strip step (2026-12-07) moved the catalog to the round's final commit, and the 13 December feedback (store setup round 2)
+    # to 0e834a7; the screens' rules stay those of 0a88c47.
+    check(V36_GAME_COMMIT == '0a88c47df1e75fa5f66e1afc92d6ea7b4a34dc66' and CATALOG_COMMIT == FEEDBACK_COMMIT,
+          'the v36 screens and game checks read other Android commits than 0a88c47 and the catalog\'s 0e834a7')
     # ---- numbers ----
     numbers = [
         (kt('PongHudLines.kt'), r'const val TITLE_SCALE = ([.\d]+)f', screens, r'static let titleScale: CGFloat = ([.\d]+)'),
@@ -2233,7 +2258,7 @@ def check_screens_v36(android, sources):
         compared += 1
     # The scan itself still sees the app's texts (a broken scanner would pass silently).
     check(len(found) > 500, f'the EN/HE scan found only {len(found)} pairs')
-    check(any(e == 'Tap another court to serve' for _, _, e in found) and any(e == 'You reached the final!' for _, _, e in found),
+    check(any(e == 'Tap another court to serve.' for _, _, e in found) and any(e == 'You reached the final!' for _, _, e in found),
           'the EN/HE scan misses known texts')
     check([e for _, e in v36_en_he_pairs('let x = tr("Hi \\(name), \\"quoted\\"", "שלום \\(name)") // tr("no", "לא")\nlet y = he ? "כן" : "Yes"\n')] ==
           ['Hi \x01, "quoted"', 'Yes'], 'the EN/HE scanner misreads Swift strings')
@@ -2354,8 +2379,8 @@ def check_court_v36(android, sources):
         # Strip step (Android df0d02f): a network player's drawn walk is smoothed (`shownLateral`, drawing only).
         (court_kt, 'val u=if(seat==viewSeat)local.u.coerceIn(-CrossGeometry.STRIKE_HALF,engine.localFootworkRight)else (shownLateral[seat]?:local.u).coerceIn(-PLAYER_LATERAL,PLAYER_LATERAL)',
          scene, 'let u = seat == viewSeat ? local.u.mpClamp(-CrossGeometry.strikeHalf, engine.localFootworkRight) : (shownLateral[seat] ?? local.u).mpClamp(-CrossScene.playerLateral, CrossScene.playerLateral)'),
-        # The foreground plants under every player and ball (2039041): drawn between the table and the bodies.
-        (court_kt, 'SunsetTerrace.foreground(this,canvas);perf?.lap("fg")\n        receptionCamera.begin(canvas)', scene, 'foliageCrop.zPosition = 1.8'),
+        # The foreground plants under every player and ball (2039041) stand in front of the players since Android 0e834a7
+        # (check_feedback_1213).
         # The classic court (e7fb968, 0a88c47): landscape growth, portrait widening, the racket hand by the footwork, the zoom pivot.
         (modern_kt, 'minOf(fittedScale*LANDSCAPE_GROWTH,(h-10*d)/(254f+foot)).coerceAtLeast(fittedScale)', classic_scene,
          'max(fitted, min(fitted * MPScene.landscapeGrowth, (h - 10) / (254 + foot)))'),
@@ -2564,6 +2589,165 @@ def court_v36_not_ios_row(en):
     return swift_literal(en) + ', [' not in ios
 
 
+# ---- the 13 December feedback (store setup round 2, 2026-12-25): Android 0e834a7 ---------------------------------------------
+
+# Android 0e834a7 ports the owner's report Multiplayer_Ping_Pong_Feedback_EN.pdf (sections 1-8). The earlier checks stay pinned to
+# dd94c09, 0a88c47 and 1600b08. An English/Hebrew pair that 0e834a7 removed from the files it changed (FEEDBACK_FILES, read at
+# FEEDBACK_BASE) is no longer looked for by them (FEEDBACK_SUPERSEDED, see has_pair); check_feedback_1213 compares those files'
+# pairs at 0e834a7 with MultiPong/ instead, and the rules of the port.
+FEEDBACK_COMMIT = '0e834a74cfa1205c7f5738365ca25789a1c20dde'
+FEEDBACK_BASE = '1600b087eed420b2f78f88e4a48a5ca23a3ba6a5'
+FEEDBACK_FILES = ('cross/CrossText.kt', 'cross/CrossJourneyActivity.kt', 'cross/CrossOnlineTeamsActivity.kt', 'cross/CrossTeamRoom.kt',
+                  'cross/CrossActivity.kt', 'cross/CrossLink.kt', 'multiplayer/Knockout.kt', 'multiplayer/KnockoutBracketView.kt',
+                  'multiplayer/PlayActivity.kt', 'MatchResultWords.kt', 'TournamentTableCard.kt', 'TeamLobbyCards.kt', 'BotPicker.kt')
+# Pairs those files gained at 0e834a7 that iOS does not show, with the reason.
+FEEDBACK_ANDROID_ONLY = {
+    # PlayActivity.openRoom's page while a room connects ("Opening…" before): iOS opens a room at once (MPController.enter).
+    ('The screen is loading…', 'המסך נטען…'),
+}
+FEEDBACK_SUPERSEDED = set()
+
+
+def feedback_blob(android, rel, commit=FEEDBACK_COMMIT):
+    result = subprocess.run(['git', '-C', str(android), 'show', f'{commit}:{rel}'], capture_output=True)
+    if result.returncode != 0:
+        raise OSError(f'{rel} is missing at {commit[:7]}')
+    return result.stdout
+
+
+def feedback_pairs(text):
+    pairs = []
+    for starter in (r'\btr\(', r'AppText\.t\(', r'\bt\(', r'\bphrase\('):
+        pairs += [p for p in kotlin_pairs(text, starter) if p not in pairs]
+    return pairs
+
+
+def feedback_superseded(android):
+    """The English/Hebrew pairs of FEEDBACK_FILES at FEEDBACK_BASE that none of them has at FEEDBACK_COMMIT."""
+    old, new = set(), set()
+    for rel in FEEDBACK_FILES:
+        old |= set(feedback_pairs(feedback_blob(android, KT + rel, FEEDBACK_BASE).decode('utf-8')))
+        new |= set(feedback_pairs(feedback_blob(android, KT + rel).decode('utf-8')))
+    return old - new
+
+
+def image_size(data):
+    """(width, height) of a PNG or an extended (VP8X) WebP file; None for anything else."""
+    if data[:8] == bytes([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]):
+        return int.from_bytes(data[16:20], 'big'), int.from_bytes(data[20:24], 'big')
+    if data[:4] == b'RIFF' and data[8:16] == b'WEBPVP8X':
+        return int.from_bytes(data[24:27], 'little') + 1, int.from_bytes(data[27:30], 'little') + 1
+    return None
+
+
+def check_feedback_1213(android, sources):
+    """Android 0e834a7 (the owner's report of 13 December 2026) on iOS: every English/Hebrew pair it added to the files it changed,
+    Nicknames.shown and its call sites, Coach67's Hebrew name, the winner label by gender, the plants in front of the players
+    (from the colour cut-outs), the loading picture, and TournamentTableCard's spacing."""
+    compared = 0
+    def strict(en, he):
+        return re.search(re.escape(swift_literal(en)) + r',\s*' + re.escape(swift_literal(he)), sources) is not None
+    for rel in FEEDBACK_FILES:
+        before = set(feedback_pairs(feedback_blob(android, KT + rel, FEEDBACK_BASE).decode('utf-8')))
+        for en, he in feedback_pairs(feedback_blob(android, KT + rel).decode('utf-8')):
+            if (en, he) in before or (en, he) in FEEDBACK_ANDROID_ONLY:
+                continue
+            check(strict(en, he), f'13 December feedback: MultiPong lacks the Android text of {rel}: {en[:60]!r}')
+            compared += 1
+    # The pairs 0e834a7 replaced are gone from iOS too.
+    for en, he in sorted(FEEDBACK_SUPERSEDED):
+        check(not strict(en, he), f'13 December feedback: MultiPong still has the replaced text {en[:60]!r}')
+        compared += 1
+    kt = lambda rel: feedback_blob(android, KT + rel).decode('utf-8')
+    preferences, roster, models = read('MultiPong/MPPreferences.swift'), read('MultiPong/MPRoster.swift'), read('MultiPong/MPMultiplayerModels.swift')
+    controller, link, room = read('MultiPong/MPController.swift'), read('MultiPong/CrossLink.swift'), read('MultiPong/CrossTeamRoom.swift')
+    teams, view, rooms = read('MultiPong/MPXTeams.swift'), read('MultiPong/ModernPongView.swift'), read('MultiPong/ModernPongRooms.swift')
+    result, knockout, bracket = read('MultiPong/MPXResult.swift'), read('MultiPong/MPKnockout.swift'), read('MultiPong/MPKnockoutBracketView.swift')
+    scene, classic = read('MultiPong/CrossScene.swift'), read('MultiPong/MPScene.swift')
+    nick, bots, words = kt('multiplayer/Nicknames.kt'), kt('multiplayer/BotRoster.kt'), kt('MatchResultWords.kt')
+    play, card, layout = kt('multiplayer/PlayActivity.kt'), kt('TournamentTableCard.kt'), kt('MatchSceneLayout.kt')
+    rules = [
+        # 1. Hebrew nicknames show the Hebrew names: Nicknames.shown, where Android calls it, and Coach67's Hebrew name.
+        (nick, 'if(c.hebrewNickname==c.hebrew)continue', preferences, 'for c in MPRoster.all where c.hebrewNickname != c.hebrew {'),
+        (nick, 'rest.removePrefix(w).matches(Regex("[1-9][0-9]{0,3}"))', preferences, 'number.range(of: "^[1-9][0-9]{0,3}$", options: .regularExpression) != nil'),
+        (nick, 'return c.hebrew+" "+rest', preferences, 'if known { return c.hebrew + " " + rest }'),
+        (bots, 'character("coach67","Coach67","המאמן",5,7,7,5,4,7,6,7,heNickname="Coach67")', roster,
+         '.init(id: "coach67", english: "Coach67", hebrew: "המאמן", profile: .init(speed: 5, reaction: 7, accuracy: 7, power: 5, agility: 4, characterId: "coach67", forehandSkill: 7, backhandSkill: 6, serveSkill: 7), hebrewNickname: "Coach67")'),
+        (bots, 'Nicknames.shown(identity.name)', models, 'else { return MPNames.shown(identity.name) }'),
+        (kt('cross/CrossActivity.kt'), 'Nicknames.shown(myName())', controller, 'name: MPNames.shown(myName())'),
+        (kt('cross/CrossLink.kt'), 'p?.identity?.name?.let(Nicknames::shown) ?: id', link, 'name: p.map { MPNames.shown($0.identity.name) } ?? id'),
+        (kt('cross/CrossTeamRoom.kt'), 'profiles[it]?.name?.let(com.appsbybros.minik.pingpong.multiplayer.Nicknames::shown)', room,
+         'let name = profiles[player]?.name { return MPNames.shown(name) }'),
+        (kt('TeamLobbyCards.kt'), 'Nicknames.shown', teams, 'Text(MPNames.shown(item.element.1.name))'),
+        (play, 'MatchText.inText(Nicknames.shown(currentName()))', view, 'MPMatchText.inText(MPNames.shown(profileName))'),
+        # 6. The winner label by gender.
+        (words, 'private val femaleHousePlayers = setOf("kyra", "gaya", "mia", "amber", "june")', result,
+         'private static let femaleHousePlayers: Set<String> = ["kyra", "gaya", "mia", "amber", "june"]'),
+        (words, 'private val maleHousePlayers = setOf("minik", "flare", "miniko", "moshiko", "coach67", "comet")', result,
+         'private static let maleHousePlayers: Set<String> = ["minik", "flare", "miniko", "moshiko", "coach67", "comet"]'),
+        (words, '"he" -> if (female) "המנצחת: " else if (male) "המנצח: " else "הזוכה: "', result, 'case "he": return female ? "המנצחת: " : male ? "המנצח: " : "הזוכה: "'),
+        (words, '"he" -> if (female) "🏆 המנצחת!" else if (male) "🏆 המנצח!" else "🏆 הזוכה!"', result, 'case "he": return female ? "🏆 המנצחת!" : male ? "🏆 המנצח!" : "🏆 הזוכה!"'),
+        (kt('multiplayer/Knockout.kt'), 'AppText.t("Tournament finished.","הטורניר הסתיים.",he)+" "+com.appsbybros.minik.pingpong.MatchResultWords.winnerLabel(w.bot?.characterId,he)+w.displayName(he)',
+         knockout, 'MPText.t("Tournament finished.", "הטורניר הסתיים.", he) + " " + MPResultWords.winnerLabel(w.bot?.characterId, hebrew: he) + w.name(hebrew: he)'),
+        (kt('multiplayer/KnockoutBracketView.kt'), 'MatchResultWords.winnerTitle(winner?.let{session.participants[it]?.bot?.characterId},he)', bracket,
+         'MPResultWords.winnerTitle(winner.flatMap { session.participants[$0]?.bot?.characterId }, hebrew: hebrew)'),
+        (play, 'MatchResultWords.winnerLabel(champion.bot?.characterId,hebrew)+MatchText.inText(champion.displayName(hebrew))', rooms,
+         'MPResultWords.winnerLabel(champion.bot?.characterId, hebrew: he) + MPMatchText.inText(champion.name(hebrew: he))'),
+        (play, 'MatchResultWords.winnerLabel(w?.bot?.characterId,hebrew)+MatchText.inText(w?.displayName(hebrew)?:"?")', rooms,
+         'MPResultWords.winnerLabel(champion?.bot?.characterId, hebrew: he) + MPMatchText.inText(champion?.name(hebrew: he) ?? "?")'),
+        # 4. The plants in front of the players, from the colour cut-outs.
+        (kt('cross/CrossCourt.kt'), 'drawNets(canvas);perf?.lap("nets")\n            foreground()\n            drawBall(canvas)', scene, 'foliageCrop.zPosition = 4.5'),
+        (kt('ModernCourt.kt'), 'SunsetTerrace.foreground(this,canvas)\n        receptionCamera.begin(canvas)\n        if(!behindFar && !behindNear)drawVisibleBall()', classic,
+         'foliageCrop.zPosition = 4.5'),
+        (layout, 'R.drawable.cross_sunset_landscape_plants else R.drawable.cross_sunset_portrait_plants', scene, '"mpx_sunset_landscape_plants" : "mpx_sunset_portrait_plants"'),
+        (layout, 'R.drawable.cross_sunset_landscape_plants else R.drawable.cross_sunset_portrait_plants', classic, '"mpx_sunset_landscape_plants" : "mpx_sunset_portrait_plants"'),
+        # 7. The loading picture over the spinner.
+        (play, 'page(tr("Loading…","טוענים…"));loadingArt()', view, 'Image("mpx_loading_action").resizable().scaledToFit()'),
+        (play, 'maxHeight=(resources.displayMetrics.heightPixels*.52f).toInt()', view, 'UIScreen.main.bounds.height * 0.52'),
+        (play, 'LinearLayout.LayoutParams(dp(48),dp(48)).apply{gravity=Gravity.CENTER;topMargin=dp(24)}', view, '.frame(width: 48, height: 48).padding(.top, 24)'),
+        # 8. The tournament table card, spaced on what is drawn.
+        (card, 'const val GAP=22', rooms, 'static let gap: CGFloat = 22'),
+        (card, 'const val TEXT_GAP=34', rooms, 'static let textGap: CGFloat = 34'),
+        (card, 'const val PAD_TOP=26', rooms, 'static let padTop: CGFloat = 26'),
+        (card, 'const val PAD_BOTTOM=26', rooms, 'static let padBottom: CGFloat = 26'),
+        (card, 'val row=maxOf(dp(116),seats.maxOfOrNull{it.measuredHeight+dp(6)}?:0)', rooms, 'let row = max(116, (heights.max() ?? 0) + 6)'),
+        (card, 'scale=minOf(width/3,row)/2.4f', rooms, 'let scale = min(seatWidth, row) / 2.4'),
+        (card, 'd.y>0.5 ->r.offsetTo(reachX-r.width()/2,tableInk.bottom+gap)', rooms,
+         'if d.y > 0.5 { r = CGRect(origin: CGPoint(x: reachX - size.width / 2, y: table.maxY + gap), size: size) }'),
+        (card, 'd.x>0.99->r.offsetTo(tableInk.right+gap,-r.height()/2)', rooms, 'else if d.x > 0.99 { r = CGRect(origin: CGPoint(x: table.maxX + gap, y: -size.height / 2), size: size) }'),
+        (card, 'd.x< -0.99->r.offsetTo(tableInk.left-gap-r.width(),-r.height()/2)', rooms,
+         'else if d.x < -0.99 { r = CGRect(origin: CGPoint(x: table.minX - gap - size.width, y: -size.height / 2), size: size) }'),
+        (card, 'var tries=0;while(crowded(boxes)&&tries++<12){gap+=dp(4);boxes=place(gap)}', rooms, 'while crowded(boxes) && tries < 12 { tries += 1; gap += 4; boxes = at(gap) }'),
+        (card, 'val padTop=titleSpace?.let{maxOf(0f,dp(TEXT_GAP)-it)}?:dp(PAD_TOP).toFloat()', rooms, 'drawingTop = max(size.height, inkBottom + MPXTableCard.textGap)'),
+        (card, 'val padBottom=statusSpace?.let{maxOf(0f,dp(TEXT_GAP)-it)}?:dp(PAD_BOTTOM).toFloat()', rooms, 'let y = drawingBottom + max(0, MPXTableCard.textGap - inkTop)'),
+    ]
+    for kotlin_source, kotlin, swift_source, swift in rules:
+        check(kotlin in kotlin_source, f'13 December feedback: Android {FEEDBACK_COMMIT[:7]} no longer has: {kotlin[:80]}')
+        check(swift in swift_source, f'13 December feedback: iOS lacks the Android rule: {swift[:80]}')
+    compared += len(rules)
+    # The rules 0e834a7 replaced are gone: the plants under the players, the grid of the table card.
+    for old, source, label in [('foliageCrop.zPosition = 1.8', scene, 'the cross court\'s plants under the players'),
+                               ('foliageCrop.zPosition = 3.05', classic, 'the classic court\'s plants under the players'),
+                               ('Grid(horizontalSpacing: 0, verticalSpacing: 0)', rooms, 'the table card\'s 3 x 3 grid')]:
+        check(old not in source, f'13 December feedback: MultiPong still has {label} ({old})')
+        compared += 1
+    # The images: the plants' cut-outs have their painting's size (Android uses them only then), the loading picture Android's.
+    assets = ROOT / 'Resources' / 'MultiPongAssets.xcassets'
+    for name, android_name in [('mpx_sunset_portrait_plants', 'cross_sunset_portrait_plants'),
+                               ('mpx_sunset_landscape_plants', 'cross_sunset_landscape_plants'),
+                               ('mpx_loading_action', 'cross_loading_action')]:
+        png = assets / (name + '.imageset') / (name + '.png')
+        ios_size = image_size(png.read_bytes()) if png.is_file() else None
+        android_size = image_size(feedback_blob(android, f'app/src/main/res/drawable-nodpi/{android_name}.webp'))
+        check(ios_size is not None and ios_size == android_size, f'13 December feedback: {name}.png is {ios_size}, Android {android_size}')
+        compared += 1
+    check(image_size((assets / 'mpx_sunset_portrait_plants.imageset' / 'mpx_sunset_portrait_plants.png').read_bytes()) == (941, 1672),
+          'the portrait plants are not the painting\'s 941 x 1672')
+    check(image_size((assets / 'mpx_sunset_landscape_plants.imageset' / 'mpx_sunset_landscape_plants.png').read_bytes()) == (1794, 877),
+          'the landscape plants are not the painting\'s 1794 x 877')
+    return compared
+
+
 def main():
     # Non-ASCII failure texts must not crash a Windows console (cp1252).
     if hasattr(sys.stdout, 'reconfigure'):
@@ -2625,7 +2809,9 @@ def main():
     check(team_room.count('"minikCrossTeams/') >= 3, 'the team rooms left the minikCrossTeams root')
     assets = ROOT / 'Resources' / 'MultiPongAssets.xcassets'
     for name in ['mpx_pose_atlas.dataset', 'mpx_menu_music.dataset', 'mpx_sunset_portrait.imageset', 'mpx_sunset_landscape.imageset',
-                 'mpx_menu_portrait.imageset', 'mpx_menu_landscape.imageset', 'mpx_tournament_remove.imageset']:
+                 'mpx_menu_portrait.imageset', 'mpx_menu_landscape.imageset', 'mpx_tournament_remove.imageset',
+                 # Android 0e834a7: the plants' colour cut-outs and the loading picture (check_feedback_1213).
+                 'mpx_sunset_portrait_plants.imageset', 'mpx_sunset_landscape_plants.imageset', 'mpx_loading_action.imageset']:
         check((assets / name / 'Contents.json').is_file(), f'MultiPongAssets lacks {name}')
     for character in ['minik', 'miniko', 'coach67', 'kyra', 'flare', 'gaya', 'mia', 'amber', 'comet', 'june', 'moshiko']:
         for name in [f'mpx_pose_{character}', f'mpx_pose_{character}_walk', f'mpx_team_{character}']:
@@ -2665,6 +2851,11 @@ def main():
 
     # Stage 1 (2026-11-09): read from --android, or from the MinikCrossPong checkout next to this repository.
     stage1_android = pathlib.Path(args.android) if args.android else ROOT.parent.parent / 'MinikCrossPong'
+    # Store setup round 2: the pairs Android 0e834a7 replaced, before the earlier checks look for them (has_pair).
+    try:
+        FEEDBACK_SUPERSEDED.update(feedback_superseded(stage1_android))
+    except (OSError, ValueError) as error:
+        failures.append(f'13 December feedback: the replaced texts could not be read ({stage1_android}): {error}')
     try:
         print(f'Stage-1 values compared with Android {STAGE1_COMMIT[:7]}: {check_stage1(stage1_android, sources)}')
     except (OSError, ValueError, IndexError, AttributeError) as error:
@@ -2702,6 +2893,10 @@ def main():
         print(f'v36 strip values compared with Android {STRIP_COMMIT[:7]}: {check_strip_v36(stage1_android, sources)}')
     except (OSError, ValueError, IndexError, AttributeError) as error:
         failures.append(f'v36 court Android comparison failed ({stage1_android}): {error}')
+    try:
+        print(f'13 December feedback values compared with Android {FEEDBACK_COMMIT[:7]}: {check_feedback_1213(stage1_android, sources)}')
+    except (OSError, ValueError, IndexError, AttributeError) as error:
+        failures.append(f'13 December feedback Android comparison failed ({stage1_android}): {error}')
 
     if args.android:
         android = pathlib.Path(args.android)

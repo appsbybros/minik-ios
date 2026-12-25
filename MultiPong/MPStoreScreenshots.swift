@@ -12,6 +12,8 @@ import Foundation
     /// menu (it fits between the menu's 28 pt fading edges on a 6.9" iPhone) and places the whole section low on an iPad.
     static let avatarAnchor = "store-avatar-choice"
     static let avatarSection = "store-avatar-section"
+    /// `multi.tournament`: the first table of the first round, scrolled to the top of the room screen.
+    static let tableAnchor = "store-table-0-0"
 
     private static var prepared = false
 

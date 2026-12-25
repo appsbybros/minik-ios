@@ -6,8 +6,39 @@ import SwiftUI
 /// house character's Hebrew and Arabic sentence agrees with the character; a person gets a neutral sentence. Names are
 /// isolated (U+2068…U+2069), so a Latin name keeps a Hebrew or Arabic sentence in order.
 enum MPResultWords {
-    private static let femaleHousePlayers: Set<String> = ["kyra", "gaya", "mia", "amber"]
-    private static let maleHousePlayers: Set<String> = ["minik", "flare", "miniko", "moshiko", "coach67"]
+    // Android 0e834a7: Comet (שביט) and June (סהר) by their art, a boy and a girl.
+    private static let femaleHousePlayers: Set<String> = ["kyra", "gaya", "mia", "amber", "june"]
+    private static let maleHousePlayers: Set<String> = ["minik", "flare", "miniko", "moshiko", "coach67", "comet"]
+    private static func lang(_ hebrew: Bool, _ language: String) -> String { hebrew ? "he" : (language != "he" ? language : "en") }
+    /// Android 0e834a7 `winnerLabel` (owner's report Multiplayer_Ping_Pong_Feedback_EN.pdf, section 6, 13 December 2026):
+    /// "Winner: " before the winner's name. Hebrew says המנצחת for a female house player and המנצח for a male one; a
+    /// person's gender is not known, so a person gets הזוכה, written the same for a boy and a girl. Arabic and Spanish follow
+    /// the same rule.
+    static func winnerLabel(_ houseCharacter: String?, hebrew: Bool, language: String = MPText.language) -> String {
+        let female = houseCharacter.map { femaleHousePlayers.contains($0) } ?? false
+        let male = houseCharacter.map { maleHousePlayers.contains($0) } ?? false
+        switch lang(hebrew, language) {
+        case "he": return female ? "המנצחת: " : male ? "המנצח: " : "הזוכה: "
+        case "ar": return female ? "الفائزة: " : "الفائز: "
+        case "es": return female ? "Ganadora: " : "Ganador: "
+        case "hi": return "विजेता: "
+        case "nl": return "Winnaar: "
+        default: return "Winner: "
+        }
+    }
+    /// Android 0e834a7 `winnerTitle`: the bracket's title over the winner (`winnerLabel`'s rule); no winner yet is a person's word.
+    static func winnerTitle(_ houseCharacter: String?, hebrew: Bool, language: String = MPText.language) -> String {
+        let female = houseCharacter.map { femaleHousePlayers.contains($0) } ?? false
+        let male = houseCharacter.map { maleHousePlayers.contains($0) } ?? false
+        switch lang(hebrew, language) {
+        case "he": return female ? "🏆 המנצחת!" : male ? "🏆 המנצח!" : "🏆 הזוכה!"
+        case "ar": return female ? "🏆 الفائزة!" : "🏆 الفائز!"
+        case "es": return female ? "🏆 ¡Ganadora!" : "🏆 ¡Ganador!"
+        case "hi": return "🏆 विजेता!"
+        case "nl": return "🏆 Winnaar!"
+        default: return "🏆 Winner!"
+        }
+    }
     static func winner(_ name: String, houseCharacter: String? = nil, language: String = MPText.language) -> String {
         let isolated = "\u{2068}\(name)\u{2069}"
         let female = houseCharacter.map { femaleHousePlayers.contains($0) } ?? false

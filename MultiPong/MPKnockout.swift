@@ -271,12 +271,11 @@ enum MPKnockout {
         if s.complete {
             let champion = winner(s)
             if champion == uid { return MPText.t("You won the tournament!", "ניצחת בטורניר!", he) }
-            if let champion {
-                let winnerEnglish = s.participants[champion]?.name(hebrew: false) ?? ""
-                let winnerHebrew = s.participants[champion]?.name(hebrew: true) ?? ""
-                return MPText.t("Tournament finished. Winner: \(winnerEnglish)", "הטורניר הסתיים. המנצח: \(winnerHebrew)", he)
+            // Android 0e834a7: "Tournament finished." and the winner label by gender (MatchResultWords.winnerLabel).
+            if let champion, let w = s.participants[champion] {
+                return MPText.t("Tournament finished.", "הטורניר הסתיים.", he) + " " + MPResultWords.winnerLabel(w.bot?.characterId, hebrew: he) + w.name(hebrew: he)
             }
-            return MPText.t("Tournament finished", "הטורניר הסתיים", he)
+            return MPText.t("Tournament finished.", "הטורניר הסתיים.", he)
         }
         let round = current(s)
         let drawn = s.rounds[round]

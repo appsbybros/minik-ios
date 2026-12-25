@@ -5,11 +5,13 @@ import Foundation
 /// (Tests/MultiPongFirebase/rules/crosspong.fragment.json `nicknames`; NicknameRulesTests).
 enum MPNames {
     static let icons = ["🐱", "🦊", "🐼", "🐸", "🐯", "🐧"]
+    /// Android `Nicknames.characterWordsHe`: the second word of a character avatar's Hebrew nickname ("<name> בכתר").
+    static let characterWordsHe = ["בכתר", "בכיף", "בקצב", "בקיץ", "בחורף", "בירוק", "בכחול", "בשמש", "בזהב", "בנצנוץ"]
     static func candidate(_ index: Int, hebrew: Bool, suffix: Int = 0, character: String = "") -> String {
         let i = abs(index % 100), extra = suffix > 0 ? String(suffix) : ""
         if let player = MPRoster.find(character) {
             let en = ["Best", "Happy", "Human", "Summer", "Winter", "Green", "Blue", "Sunny", "Super", "Brave"]
-            let he = ["בכתר", "בכיף", "בקצב", "בקיץ", "בחורף", "בירוק", "בכחול", "בשמש", "בזהב", "בנצנוץ"]
+            let he = characterWordsHe
             let word = character == "moshiko" && i % 10 == 3 ? "Beach" : character == "moshiko" && i % 10 == 4 ? "Snowy" : en[i % 10]
             // The nickname's own character name ("Flare בכתר"), which the online rules accept; not always the shown name.
             return (hebrew ? player.nicknameName(hebrew: true) + " " + he[i % 10] : word + player.english.replacingOccurrences(of: " ", with: "")) + extra
@@ -20,6 +22,24 @@ enum MPNames {
         let masculine = ["ירוק", "כחול", "ורוד", "זוהר", "שמח", "אמיץ", "מתוק", "זריז", "חייכן", "חמוד"]
         let feminine = ["ירוקה", "כחולה", "ורודה", "זוהרת", "שמחה", "אמיצה", "מתוקה", "זריזה", "חייכנית", "חמודה"]
         return (hebrew ? nouns[i % 10] + " " + ([0, 1, 4, 5].contains(i % 10) ? feminine : masculine)[i / 10] : adjectives[i / 10] + animals[i % 10]) + extra
+    }
+    /// Android 0e834a7 `Nicknames.shown` (owner's report Multiplayer_Ping_Pong_Feedback_EN.pdf, section 1, 13 December 2026): a
+    /// nickname as it is shown. Flare is ברק and Coach67 is המאמן in Hebrew, so a Hebrew nickname never shows "Flare" or
+    /// "Coach67". The stored and sent nickname keeps the name the online rules accept ("Flare בכתר"); only the screen shows
+    /// "ברק בכתר", old saved nicknames included. Any other name, English nicknames included, is returned as it is.
+    static func shown(_ name: String) -> String {
+        for c in MPRoster.all where c.hebrewNickname != c.hebrew {
+            let prefix = c.hebrewNickname + " "
+            guard name.hasPrefix(prefix) else { continue }
+            let rest = String(name.dropFirst(prefix.count))
+            let known = characterWordsHe.contains { word in
+                guard rest.hasPrefix(word) else { return false }
+                let number = rest.dropFirst(word.count)
+                return number.isEmpty || number.range(of: "^[1-9][0-9]{0,3}$", options: .regularExpression) != nil
+            }
+            if known { return c.hebrew + " " + rest }
+        }
+        return name
     }
 }
 final class MPPreferences {

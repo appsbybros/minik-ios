@@ -91,7 +91,7 @@ struct MPXLobbyPlayer: Identifiable {
         guard let r = link else { return }
         if r.phase == "closed" && !cancelling {
             r.close(); link = nil; preferences.teamRoom = nil
-            notice = tr("This room was cancelled", "החדר בוטל")
+            notice = tr("This room was cancelled.", "החדר בוטל.")
             setup(); return
         }
         if r.code.isEmpty || r.meta.isEmpty || r.members[r.uid] == nil { return }
@@ -104,12 +104,12 @@ struct MPXLobbyPlayer: Identifiable {
             // Android cd336d3: the team outcome names the players as the court does.
             if let outcome = CrossText.teamOutcome(game, local: r.localSeat, names: court?.names, hebrew) { next = outcome }
             else if r.phase == "finished" { next = tr("Match complete", "המשחק הסתיים") }
-            else if r.waiting { next = tr("Waiting for every player to return", "ממתינים שכל השחקנים יחזרו") }
+            else if r.waiting { next = tr("Waiting for every player to return.", "ממתינים שכל השחקנים יחזרו.") }
             // Android 971e958: wait for the teammate's high pass to bounce, then swipe up through it (catalog languages).
             else if game.receivingSet { next = CrossText.receivingSetTip(game, hebrew) }
             // Android 0b03418: the serve and play hints at the room's control level (Pro swipes; Beginner meets the ball).
-            else if game.referee.mayServe(r.localSeat) { next = CrossText.teamServeTip(game, hebrew, tap: tr("Tap another court to serve", "הקישו על שולחן אחר להגשה")) }
-            else { next = CrossText.setTip(game, hebrew) ?? CrossText.teamPlayTip(game, hebrew, beginner: tr("Move your paddle to the ball", "הזיזו את המחבט לכדור")) }
+            else if game.referee.mayServe(r.localSeat) { next = CrossText.teamServeTip(game, hebrew, tap: tr("Tap another court to serve.", "הקישו על שולחן אחר להגשה.")) }
+            else { next = CrossText.setTip(game, hebrew) ?? CrossText.teamPlayTip(game, hebrew, beginner: tr("Move your paddle to the ball.", "הזיזו את המחבט לכדור.")) }
             if hint != next { hint = next }
             court?.acceptsInput = !r.waiting && r.phase == "playing"
             // Android 21237ac (final QA of the v36 round): the end of the match: after the deciding point's tail, the result card on
@@ -185,7 +185,7 @@ struct MPXLobbyPlayer: Identifiable {
             group.map { seat -> MPXLobbyPlayer in
                 let user = r.playerAt(seat)
                 let token = user.map { "u:" + $0 } ?? (r.occupied(seat) ? "b:" + r.characterAt(seat) : CrossLineup.empty)
-                let name = r.occupied(seat) ? r.nameAt(seat, hebrew: hebrew) : (r.host ? tr("Tap to choose", "הקישו לבחירה") : tr("Waiting for the host", "ממתינים לבחירת המארח"))
+                let name = r.occupied(seat) ? r.nameAt(seat, hebrew: hebrew) : (r.host ? tr("Tap to choose", "הקישו לבחירה") : tr("Waiting for the host.", "ממתינים לבחירת המארח."))
                 return MPXLobbyPlayer(seat: seat, token: token, name: name, character: r.occupied(seat) ? r.characterAt(seat) : nil,
                                       connected: user.map { r.present($0) } ?? true)
             }
@@ -385,7 +385,7 @@ struct MPXLobbyPlayer: Identifiable {
             if r.host {
                 button(tr("Start match", "מתחילים במשחק"), accent: true) { model.start() }
                     .disabled(!r.canStart).opacity(r.canStart ? 1 : 0.42)
-                    .accessibilityLabel(r.canStart ? tr("Start match", "מתחילים במשחק") : tr("Choose every player and wait for selected friends to connect", "בחרו שחקן לכל מקום והמתינו לחיבור החברים שבחרתם"))
+                    .accessibilityLabel(r.canStart ? tr("Start match", "מתחילים במשחק") : tr("Choose every player and wait for selected friends to connect.", "בחרו שחקן לכל מקום והמתינו לחיבור החברים שבחרתם."))
             }
             button(tr("Cancel", "ביטול"), fill: MPXMenu.pink, ink: .white) { model.cancelRoom() }
         }
@@ -405,7 +405,7 @@ struct MPXLobbyPlayer: Identifiable {
                     .accessibilityLabel(player.name + (editable ? tr(". Tap to change player", ". הקישו להחלפת שחקן") : ""))
             }
             Text(index == 0 ? tr("Your team", "הקבוצה שלכם") : tr("Other team", "הקבוצה היריבה")).font(.system(size: 18, weight: .bold)).multilineTextAlignment(.center)
-            Text(editable ? tr("Tap a player to change", "הקישו על שחקן כדי להחליף") : tr("The host arranges the teams", "המארח מסדר את הקבוצות"))
+            Text(editable ? tr("Tap a player to change.", "הקישו על שחקן כדי להחליף.") : tr("The host arranges the teams.", "המארח מסדר את הקבוצות."))
                 .font(.system(size: 14, weight: .bold)).multilineTextAlignment(.center)
         }
         .padding(.horizontal, 6).padding(.vertical, 8).frame(maxWidth: .infinity)
@@ -434,7 +434,7 @@ struct MPXLobbyPlayer: Identifiable {
                     if !people.isEmpty { Text(tr("Connected friends", "חברים מחוברים")).font(.system(size: 19, weight: .bold)) }
                     ForEach(Array(people.enumerated()), id: \.offset) { item in
                         Button { model.choose(seat, "u:" + item.element.0) } label: {
-                            HStack { MPXPortrait(character: item.element.1.character).frame(width: 66, height: 76); Text(item.element.1.name).font(.system(size: 17, weight: .bold)).foregroundStyle(MPXMenu.deepInk); Spacer() }
+                            HStack { MPXPortrait(character: item.element.1.character).frame(width: 66, height: 76); Text(MPNames.shown(item.element.1.name)).font(.system(size: 17, weight: .bold)).foregroundStyle(MPXMenu.deepInk); Spacer() }
                                 .padding(6).background(Color(red: 0xe4 / 255, green: 0xf0 / 255, blue: 1), in: RoundedRectangle(cornerRadius: 18))
                         }.buttonStyle(.plain)
                     }

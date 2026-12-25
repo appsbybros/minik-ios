@@ -1,5 +1,7 @@
 import SwiftUI
 import SpriteKit
+import UIKit
+import CoreText
 
 /// Room, tournament and cross-table screens of Multi Ping Pong (Android MinikCrossPong 5c1aa4d PlayActivity.renderRoom, friendly,
 /// seatLobby, tournament, waitingRoster, matchRow, groupBracket, standings; PrivateMatchActivity cross screen; CrossActivity).
@@ -17,6 +19,12 @@ extension ModernPongView {
             }
             // Android 1fc4bc2 renderRoom: a seat lobby whose last seat was just taken scrolls to its top.
             .onChange(of: model.lobbyScrollTop) { _, _ in reader.scrollTo(MPLobbyAnchor.top, anchor: .top) }
+            // Run Check captures only (multi.tournament): the first table of the round in view.
+            .task(id: model.session?.code) {
+                guard StoreScreenshotScene.name == "multi.tournament", model.session != nil else { return }
+                try? await Task.sleep(nanoseconds: 1_500_000_000)
+                reader.scrollTo(MPStoreScreenshot.tableAnchor, anchor: .top)
+            }
         }
         .confirmationDialog(leaveTitle, isPresented: $confirmLeave, titleVisibility: .visible) {
             if let s = model.session {
@@ -270,7 +278,7 @@ extension ModernPongView {
         let winner = s.knockout ? MPKnockout.winner(s) : MPRules.standings(s).first?.id
         if let id = winner, let champion = s.participants[id] {
             card(MPStyle.rose) {
-                Text(t("Winner: ", "המנצח: ") + MPMatchText.inText(champion.name(hebrew: he))).font(.system(size: 24, weight: .bold)).multilineTextAlignment(.center)
+                Text(MPResultWords.winnerLabel(champion.bot?.characterId, hebrew: he) + MPMatchText.inText(champion.name(hebrew: he))).font(.system(size: 24, weight: .bold)).multilineTextAlignment(.center)
                 playerPicture(champion).frame(width: 130, height: 140)
             }
         }
@@ -292,7 +300,7 @@ extension ModernPongView {
         return card {
             Text(t("Players", "שחקנים")).font(.title3.bold())
             Text(t("\(count) players · Skills out of 10", "\(count) שחקנים · יכולות מתוך 10")).font(.system(size: 15)).multilineTextAlignment(.center)
-            Text(t("Swipe sideways to see every skill", "החליקו לצדדים כדי לראות את כל היכולות")).font(.system(size: 13)).multilineTextAlignment(.center)
+            Text(t("Swipe sideways to see every skill.", "החליקו לצדדים כדי לראות את כל היכולות.")).font(.system(size: 13)).multilineTextAlignment(.center)
             ScrollView(.horizontal) {
                 VStack(spacing: 5) {
                     HStack(spacing: 0) {
@@ -433,7 +441,8 @@ extension ModernPongView {
         if MPRules.needsDuel(s, m) && winner == nil {
             return t("Finalists: ", "העולים לגמר: ") + m.placement.prefix(2).map { name(s, $0) }.joined(separator: ", ")
         }
-        return t("Winner: ", "המנצח: ") + MPMatchText.inText(winner.flatMap { s.participants[$0]?.name(hebrew: he) } ?? "?")
+        let champion = winner.flatMap { s.participants[$0] }
+        return MPResultWords.winnerLabel(champion?.bot?.characterId, hebrew: he) + MPMatchText.inText(champion?.name(hebrew: he) ?? "?")
     }
     /// `inTable`: the controls sit in a tournament table card (Android a6c0b9a), 8 pt above and below each action; in a fixture
     /// row (8 pt spacing) an action is 16 pt below the text above it (Android 63466d8).
@@ -516,6 +525,7 @@ extension ModernPongView {
             paragraph(t("(✓ – through)", "(✓ – עלו)"), size: 14)
             ForEach(Array(tables.enumerated()), id: \.offset) { item in
                 tableCard(s, item.element, title: t("Table \(item.offset + 1)", "שולחן \(item.offset + 1)"), through: through)
+                    .id("store-table-\(round)-\(item.offset)")
                 if let tie = s.matches[MPKnockout.tiebreakId(s.code, round, item.offset)] {
                     tableCard(s, tie, title: t("Tie-break for 2nd place", "שובר שוויון על המקום השני"), through: through)
                 }
@@ -537,12 +547,11 @@ extension ModernPongView {
     }
     /// Android 47ad0c9 TournamentTableCard in a white card: the title, the players around their table ("You" under this player,
     /// a6c0b9a), the state. Android a6c0b9a: this player's controls stay inside their own table's card, 8 pt above and below each
-    /// action.
+    /// action. Android 0e834a7 (`frame(heading, status)`): the title and the state are spaced with the table, on their lettering.
     private func tableCard(_ s: MPSession, _ m: MPFixture, title: String, through: Set<String>) -> some View {
         card(Color.white) {
-            Text(title).font(.system(size: 18, weight: .bold)).multilineTextAlignment(.center)
             MPXTournamentTable(session: s, match: m, through: through, hebrew: he, localId: model.userID)
-            Text(tableState(m)).font(.system(size: 16, weight: .bold)).multilineTextAlignment(.center)
+                .framed(title: title, status: tableState(m))
             if !s.complete && m.contains(model.userID) && !m.terminal { matchControls(s, m, pair: m.players.count == 2, inTable: true) }
         }
     }
@@ -560,7 +569,7 @@ extension ModernPongView {
     func standings(_ s: MPSession) -> some View {
         card {
             Text(t("Tournament table", "טבלת הטורניר")).font(.title3.bold())
-            Text(t("Swipe sideways to see every column", "החליקו לצדדים כדי לראות את כל העמודות")).font(.caption)
+            Text(t("Swipe sideways to see every column.", "החליקו לצדדים כדי לראות את כל העמודות.")).font(.caption)
             ScrollView(.horizontal) {
                 VStack(spacing: 4) {
                     HStack(spacing: 0) {
@@ -781,9 +790,14 @@ extension ModernPongView {
     }
 }
 
-/// Android TournamentTableCard (MinikCrossPong 47ad0c9): a fixture's actual seats around their shared table, on a 3 × 3 grid
-/// with the table in the middle and this fixture's first seat at the bottom. Each seat shows the player's avatar, a ✓ when they
-/// go through, the name and, once finished, the score in the seat colour. The grid itself is always left to right.
+/// Android TournamentTableCard (MinikCrossPong 47ad0c9, 0e834a7): a fixture's actual seats around their shared table, this
+/// fixture's first seat at the bottom. Each seat shows the player's avatar, a ✓ when they go through, the name and, once
+/// finished, the score in the seat colour. The drawing itself is always left to right.
+/// Android 0e834a7 (owner's report Multiplayer_Ping_Pong_Feedback_EN.pdf, section 8, 13 December 2026): every player stands
+/// `MPXTableCard.gap` from the table, measured on what is drawn (the figure, the name, "You" and score lettering, the table's
+/// edge), not on the views' boxes; the card's title above and its status below (`framed`, Android `frame`) stand
+/// `MPXTableCard.textGap` from the nearest player, measured on their lettering, so Hebrew (a hanging ן, no tall letters) and
+/// English look alike.
 struct MPXTournamentTable: View {
     let session: MPSession
     let match: MPFixture
@@ -791,68 +805,254 @@ struct MPXTournamentTable: View {
     let hebrew: Bool
     /// Android a6c0b9a `localId`: this player's seat says "You" under the name.
     var localId: String? = nil
+    /// Android 0e834a7 `frame(title, status)`: the card's title and status, laid out with the table.
+    private(set) var title: String? = nil
+    private(set) var status: String? = nil
     private static let ink = Color(red: 0x17 / 255, green: 0x36 / 255, blue: 0x4a / 255)
+    func framed(title: String, status: String) -> MPXTournamentTable {
+        var copy = self
+        copy.title = title; copy.status = status
+        return copy
+    }
     var body: some View {
-        Grid(horizontalSpacing: 0, verticalSpacing: 0) {
-            ForEach(0..<3, id: \.self) { row in
-                GridRow {
-                    ForEach(0..<3, id: \.self) { column in cell(row: row, column: column) }
-                }
+        let count = match.players.count
+        let direction: LayoutDirection = MPText.rtl ? .rightToLeft : .leftToRight
+        MPXTableCardLayout(geometry: CrossGeometry(min(4, max(2, count))), seats: (0..<count).map(seatInk), title: title, status: status) {
+            if let title {
+                Text(title).font(.system(size: 18, weight: .bold)).multilineTextAlignment(.center)
+                    .environment(\.layoutDirection, direction).layoutValue(key: MPXTablePartKey.self, value: .title)
+            }
+            MPXTableShape(players: count).layoutValue(key: MPXTablePartKey.self, value: .table)
+            ForEach(0..<count, id: \.self) { seat in seatParts(seat, direction) }
+            if let status {
+                Text(status).font(.system(size: 16, weight: .bold)).multilineTextAlignment(.center)
+                    .environment(\.layoutDirection, direction).layoutValue(key: MPXTablePartKey.self, value: .status)
             }
         }
         .environment(\.layoutDirection, .leftToRight)
     }
-    /// Android `onLayout`: (column, row) of each seat for a table of 2, 3 or 4.
-    static func place(_ seat: Int, count: Int) -> (column: Int, row: Int) {
-        switch count {
-        case 2: return seat == 0 ? (1, 2) : (1, 0)
-        case 3: return seat == 0 ? (1, 2) : (seat == 1 ? (2, 0) : (0, 0))
-        default:
-            switch seat {
-            case 0: return (1, 2)
-            case 1: return (2, 1)
-            case 2: return (1, 0)
-            default: return (0, 1)
-            }
-        }
-    }
-    @ViewBuilder private func cell(row: Int, column: Int) -> some View {
-        let count = match.players.count
-        let seat = (0..<count).first { candidate in
-            let at = MPXTournamentTable.place(candidate, count: count)
-            return at.column == column && at.row == row
-        }
-        if row == 1 && column == 1 {
-            MPXTableShape(players: count).frame(height: 116).frame(maxWidth: .infinity)
-        } else if let seat {
-            seatView(seat)
-        } else {
-            Color.clear.frame(maxWidth: .infinity, minHeight: 116)
-        }
-    }
-    private func seatView(_ seat: Int) -> some View {
-        let id = match.players[seat]
-        let p = session.participants[id]
+    private func character(_ seat: Int) -> String {
+        let p = session.participants[match.players[seat]]
         let bot = p?.bot?.characterId ?? "", own = p?.identity.characterId ?? ""
         // Android cd336d3 TournamentTableCard: a player without a character is pictured as Flare (ProfileAvatar.DEFAULT).
-        let character = !bot.isEmpty ? bot : (!own.isEmpty ? own : MPProfileAvatar.defaultCharacter)
-        return VStack(spacing: 2) {
-            MPXPortrait(character: character).frame(height: 64)
-            Text((through.contains(id) ? "✓ " : "") + (p?.name(hebrew: hebrew) ?? "?")).font(.system(size: 15, weight: .bold))
-                .foregroundStyle(MPXTournamentTable.ink).multilineTextAlignment(.center).lineLimit(3)
-            if id == localId {
-                Text(MPText.t("You", "אתם", hebrew)).font(.system(size: 13)).foregroundStyle(MPXTournamentTable.ink)
-                    // Android: 3 pt above (2 pt of it is this stack's spacing).
-                    .multilineTextAlignment(.center).padding(.top, 3 - 2)
-            }
-            if match.phase == .finished {
-                Text(String(match.scoreOf(id))).font(.system(size: 21, weight: .bold)).foregroundStyle(FamilyKit.color(MPXSeatColor.argb(seat)))
+        return !bot.isEmpty ? bot : (!own.isEmpty ? own : MPProfileAvatar.defaultCharacter)
+    }
+    private func name(_ seat: Int) -> String {
+        let id = match.players[seat]
+        return (through.contains(id) ? "✓ " : "") + (session.participants[id]?.name(hebrew: hebrew) ?? "?")
+    }
+    private func you(_ seat: Int) -> String? { match.players[seat] == localId ? MPText.t("You", "אתם", hebrew) : nil }
+    private func score(_ seat: Int) -> String? { match.phase == .finished ? String(match.scoreOf(match.players[seat])) : nil }
+    private func seatInk(_ seat: Int) -> MPXTableSeatInk {
+        MPXTableSeatInk(figure: MPXPortrait.image(character(seat))?.size, name: name(seat), you: you(seat), score: score(seat))
+    }
+    @ViewBuilder private func seatParts(_ seat: Int, _ direction: LayoutDirection) -> some View {
+        MPXPortrait(character: character(seat)).layoutValue(key: MPXTablePartKey.self, value: .figure(seat))
+        Text(name(seat)).font(.system(size: 15, weight: .bold))
+            .foregroundStyle(MPXTournamentTable.ink).multilineTextAlignment(.center).lineLimit(3)
+            .environment(\.layoutDirection, direction)
+            .accessibilityLabel([name(seat), you(seat), score(seat)].compactMap { $0 }.joined(separator: ", "))
+            .layoutValue(key: MPXTablePartKey.self, value: .name(seat))
+        if you(seat) != nil {
+            // Android: 3 pt above.
+            Text(MPText.t("You", "אתם", hebrew)).font(.system(size: 13)).foregroundStyle(MPXTournamentTable.ink)
+                .multilineTextAlignment(.center).environment(\.layoutDirection, direction).accessibilityHidden(true)
+                .layoutValue(key: MPXTablePartKey.self, value: .you(seat))
+        }
+        if let score = score(seat) {
+            Text(score).font(.system(size: 21, weight: .bold)).foregroundStyle(FamilyKit.color(MPXSeatColor.argb(seat))).accessibilityHidden(true)
+                .layoutValue(key: MPXTablePartKey.self, value: .score(seat))
+        }
+    }
+}
+
+/// The parts of `MPXTournamentTable`'s drawing, for `MPXTableCardLayout`.
+enum MPXTablePart: Equatable { case title, status, table, figure(Int), name(Int), you(Int), score(Int) }
+struct MPXTablePartKey: LayoutValueKey { static let defaultValue = MPXTablePart.table }
+/// What a seat draws, for its measurement: its figure image's size (nil: none) and its texts.
+struct MPXTableSeatInk {
+    var figure: CGSize?
+    var name: String
+    var you: String?
+    var score: String?
+}
+
+/// Android 0e834a7 TournamentTableCard's spacing: the numbers and the placement, as pure rules (IssueReportV8Tests checks
+/// them).
+enum MPXTableCard {
+    /// The distance from the table to every player's drawing.
+    static let gap: CGFloat = 22
+    /// From the title's lettering to the top player's drawing, and from the bottom player's to the status's lettering.
+    static let textGap: CGFloat = 34
+    /// Room above the top player and below the bottom one when the card has no title or status.
+    static let padTop: CGFloat = 26
+    static let padBottom: CGFloat = 26
+    /// The table's drawn edge around its centre (0, 0), y down: its arms' corners and the outline's stroke (1 pt).
+    static func tableInk(_ g: CrossGeometry, scale: CGFloat) -> CGRect {
+        let corners = g.seats.flatMap { g.armCorners($0) }
+        let xs = corners.map { CGFloat($0.x) * scale }, ys = corners.map { CGFloat($0.y) * scale }
+        guard let minX = xs.min(), let maxX = xs.max(), let minY = ys.min(), let maxY = ys.max() else { return .zero }
+        return CGRect(x: minX - 1, y: minY - 1, width: maxX - minX + 2, height: maxY - minY + 2)
+    }
+    /// Android `onMeasure` `place` and `crowded`: each seat's drawing (`inks`, its size) around the table's centre: the bottom
+    /// player under the table, the side players beside it, the others above it, each `gap` from the table's drawn edge and at
+    /// its arm's reach sideways, inside the card's `width`. When two drawings would come closer than 6 pt the gap grows 4 pt at
+    /// a time (at most 12 times).
+    static func place(_ inks: [CGSize], geometry g: CrossGeometry, scale: CGFloat, width: CGFloat) -> (boxes: [CGRect], gap: CGFloat) {
+        let table = tableInk(g, scale: scale)
+        func at(_ gap: CGFloat) -> [CGRect] {
+            inks.indices.map { i in
+                let d = g.dir(i), size = inks[i]
+                let reachX = CGFloat(d.x * CrossGeometry.reach) * scale
+                var r: CGRect
+                if d.y > 0.5 { r = CGRect(origin: CGPoint(x: reachX - size.width / 2, y: table.maxY + gap), size: size) }        // bottom
+                else if d.x > 0.99 { r = CGRect(origin: CGPoint(x: table.maxX + gap, y: -size.height / 2), size: size) }       // right
+                else if d.x < -0.99 { r = CGRect(origin: CGPoint(x: table.minX - gap - size.width, y: -size.height / 2), size: size) } // left
+                else { r = CGRect(origin: CGPoint(x: reachX - size.width / 2, y: table.minY - gap - size.height), size: size) } // top
+                // A long name stays inside the card.
+                let half = width / 2
+                if r.minX < -half { r.origin.x += -half - r.minX }
+                if r.maxX > half { r.origin.x -= r.maxX - half }
+                return r
             }
         }
-        .padding(.vertical, 3)
-        .frame(maxWidth: .infinity, minHeight: 116)
-        .environment(\.layoutDirection, MPText.rtl ? .rightToLeft : .leftToRight)
-        .accessibilityElement(children: .combine)
+        func crowded(_ list: [CGRect]) -> Bool {
+            for a in list.indices {
+                let grown = list[a].insetBy(dx: -6, dy: -6)
+                for b in list.indices where b > a {
+                    let o = list[b]
+                    if grown.minX < o.maxX && o.minX < grown.maxX && grown.minY < o.maxY && o.minY < grown.maxY { return true }
+                }
+            }
+            return false
+        }
+        var gap = self.gap, boxes = at(gap), tries = 0
+        while crowded(boxes) && tries < 12 { tries += 1; gap += 4; boxes = at(gap) }
+        return (boxes, gap)
+    }
+    /// Android `BotPortrait.inkRect`, for `MPXPortrait`: the figure image fitted inside 2 pt of a `width` × 64 pt strip (an
+    /// unknown picture counts as a 60 pt square).
+    static func figureInk(_ image: CGSize?, width: CGFloat) -> CGRect {
+        let room = CGSize(width: max(0, width - 4), height: 60)
+        guard let image, image.width > 0, image.height > 0 else {
+            let side = min(room.width, room.height)
+            return CGRect(x: (width - side) / 2, y: 2 + (room.height - side) / 2, width: side, height: side)
+        }
+        let k = min(room.width / image.width, room.height / image.height)
+        let w = image.width * k, h = image.height * k
+        return CGRect(x: (width - w) / 2, y: 2 + (room.height - h) / 2, width: w, height: h)
+    }
+    /// Android `textInk`, vertically: the ink of `text`'s first line above its baseline and of its last line below it, broken
+    /// at `width` as the label breaks it (Core Text glyph path bounds).
+    static func lettering(_ text: String, font: UIFont, width: CGFloat) -> (above: CGFloat, below: CGFloat) {
+        guard !text.isEmpty else { return (0, 0) }
+        let setter = CTFramesetterCreateWithAttributedString(NSAttributedString(string: text, attributes: [.font: font]) as CFAttributedString)
+        let path = CGPath(rect: CGRect(x: 0, y: 0, width: max(1, width), height: 100_000), transform: nil)
+        let frame = CTFramesetterCreateFrame(setter, CFRange(location: 0, length: 0), path, nil)
+        guard let lines = CTFrameGetLines(frame) as? [CTLine], let first = lines.first, let last = lines.last else { return (0, 0) }
+        let a = CTLineGetBoundsWithOptions(first, .useGlyphPathBounds), b = CTLineGetBoundsWithOptions(last, .useGlyphPathBounds)
+        return (a.isNull ? 0 : a.maxY, b.isNull ? 0 : -b.minY)
+    }
+}
+
+/// Android 0e834a7 TournamentTableCard `onMeasure` / `onLayout`: the seats' parts stacked (the figure 64 pt high, the name 2 pt
+/// below it, "You" 3 pt below the name, the score 2 pt below), each seat's drawing placed by `MPXTableCard.place`, the table at
+/// the centre (its old size: a third of the width, or the 116 pt row on a wide card), the title over the drawing and the status
+/// under it, `MPXTableCard.textGap` from it on their lettering.
+struct MPXTableCardLayout: Layout {
+    let geometry: CrossGeometry
+    let seats: [MPXTableSeatInk]
+    let title: String?
+    let status: String?
+    static let titleFont = UIFont.systemFont(ofSize: 18, weight: .bold), statusFont = UIFont.systemFont(ofSize: 16, weight: .bold)
+    static let nameFont = UIFont.systemFont(ofSize: 15, weight: .bold), youFont = UIFont.systemFont(ofSize: 13)
+    static let scoreFont = UIFont.systemFont(ofSize: 21, weight: .bold)
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 340
+        return CGSize(width: width, height: arrange(width, subviews).height)
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let frames = arrange(bounds.width, subviews).frames
+        for (index, subview) in subviews.enumerated() {
+            let f = frames[index]
+            subview.place(at: CGPoint(x: bounds.minX + f.minX, y: bounds.minY + f.minY), anchor: .topLeading, proposal: ProposedViewSize(f.size))
+        }
+    }
+    private func arrange(_ width: CGFloat, _ subviews: Subviews) -> (frames: [CGRect], height: CGFloat) {
+        var frames = [CGRect](repeating: .zero, count: subviews.count)
+        let parts = subviews.map { $0[MPXTablePartKey.self] }
+        func index(_ part: MPXTablePart) -> Int? { parts.firstIndex(of: part) }
+        let seatWidth = width / 3
+        // Each seat on its own (x from its box's left edge, y down from its top): its parts and its drawing.
+        var placed: [[(Int, CGRect)]] = [], inks: [CGRect] = [], heights: [CGFloat] = []
+        for seat in seats.indices {
+            var y: CGFloat = 0, own: [(Int, CGRect)] = [], ink = CGRect.null
+            if let i = index(.figure(seat)) {
+                own.append((i, CGRect(x: 0, y: 0, width: seatWidth, height: 64)))
+                ink = MPXTableCard.figureInk(seats[seat].figure, width: seatWidth)
+                y = 64
+            }
+            var bottom: CGFloat?
+            let texts: [(MPXTablePart, String?, UIFont, CGFloat)] = [(.name(seat), seats[seat].name, Self.nameFont, 2),
+                                                                    (.you(seat), seats[seat].you, Self.youFont, 3),
+                                                                    (.score(seat), seats[seat].score, Self.scoreFont, 2)]
+            for (part, text, font, space) in texts {
+                guard let text, let i = index(part) else { continue }
+                let proposal = ProposedViewSize(width: seatWidth, height: nil)
+                let size = subviews[i].sizeThatFits(proposal)
+                y += space
+                let frame = CGRect(x: (seatWidth - size.width) / 2, y: y, width: size.width, height: size.height)
+                own.append((i, frame))
+                y += size.height
+                let lettering = MPXTableCard.lettering(text, font: font, width: seatWidth)
+                let first = frame.minY + subviews[i].dimensions(in: proposal)[.firstTextBaseline] - lettering.above
+                let last = frame.minY + subviews[i].dimensions(in: proposal)[.lastTextBaseline] + lettering.below
+                ink = ink.union(CGRect(x: frame.minX, y: first, width: frame.width, height: max(0, last - first)))
+                bottom = last
+            }
+            if let bottom, !ink.isNull { ink.size.height = max(0, bottom - ink.minY) }
+            placed.append(own)
+            inks.append(ink.isNull ? CGRect(x: 0, y: 0, width: seatWidth, height: y) : ink)
+            heights.append(y)
+        }
+        // The table keeps its earlier size: a third of the card's width, or the old row's height on a wide card.
+        let row = max(116, (heights.max() ?? 0) + 6)
+        let scale = min(seatWidth, row) / 2.4
+        let table = MPXTableCard.tableInk(geometry, scale: scale)
+        let boxes = MPXTableCard.place(inks.map(\.size), geometry: geometry, scale: scale, width: width).boxes
+        let top = min(boxes.map(\.minY).min() ?? table.minY, table.minY)
+        let bottom = max(boxes.map(\.maxY).max() ?? table.maxY, table.maxY)
+        // The title's lettering `textGap` above the highest drawing (Android padTop).
+        var drawingTop = MPXTableCard.padTop
+        if let title, let i = index(.title) {
+            let proposal = ProposedViewSize(width: width, height: nil)
+            let size = subviews[i].sizeThatFits(proposal)
+            frames[i] = CGRect(x: (width - size.width) / 2, y: 0, width: size.width, height: size.height)
+            let inkBottom = subviews[i].dimensions(in: proposal)[.lastTextBaseline] + MPXTableCard.lettering(title, font: Self.titleFont, width: width).below
+            drawingTop = max(size.height, inkBottom + MPXTableCard.textGap)
+        }
+        let centre = CGPoint(x: width / 2, y: drawingTop - top)
+        for seat in seats.indices where seat < boxes.count {
+            let dx = centre.x + boxes[seat].minX - inks[seat].minX, dy = centre.y + boxes[seat].minY - inks[seat].minY
+            for (i, f) in placed[seat] { frames[i] = f.offsetBy(dx: dx, dy: dy) }
+        }
+        if let i = index(.table) {
+            let side = 2.4 * scale
+            frames[i] = CGRect(x: centre.x - side / 2, y: centre.y - side / 2, width: side, height: side)
+        }
+        // The status's lettering `textGap` below the lowest drawing (Android padBottom).
+        let drawingBottom = centre.y + bottom
+        var height = drawingBottom + MPXTableCard.padBottom
+        if let status, let i = index(.status) {
+            let proposal = ProposedViewSize(width: width, height: nil)
+            let size = subviews[i].sizeThatFits(proposal)
+            let inkTop = subviews[i].dimensions(in: proposal)[.firstTextBaseline] - MPXTableCard.lettering(status, font: Self.statusFont, width: width).above
+            let y = drawingBottom + max(0, MPXTableCard.textGap - inkTop)
+            frames[i] = CGRect(x: (width - size.width) / 2, y: y, width: size.width, height: size.height)
+            height = y + size.height
+        }
+        return (frames, height)
     }
 }
 

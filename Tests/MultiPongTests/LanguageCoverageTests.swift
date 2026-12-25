@@ -22,7 +22,7 @@ final class LanguageCoverageTests: XCTestCase {
     func testTheCoverageCheckFollowsTheLookup() {
         for lang in ["es", "ar", "hi", "nl"] {
             MPText.configure(lang)
-            for english in ["Tap another court to serve", "Room code: ", "Table 3", "4 players · Skills out of 10", " and "] {
+            for english in ["Tap another court to serve.", "Room code: ", "Table 3", "4 players · Skills out of 10", " and "] {
                 XCTAssertTrue(MPText.covers(english), english)
                 XCTAssertNotEqual(english, MPText.t(english, "-", false), "\(lang) \(english)")
             }
@@ -48,7 +48,7 @@ final class LanguageCoverageTests: XCTestCase {
     /// 21237ac, 4792d6a) show in every language. "Menu" is also "Menu" in Dutch.
     func testTheRoundsNewScreenTextsAreTranslated() {
         let texts = ["Close the game", "Close this game for everyone?", "Stay", "The host closed the game.",
-                     "The other players will see that you closed the game.", "Change", "Opponents", "Tap an opponent’s side to serve", "Menu",
+                     "The other players will see that you closed the game.", "Change", "Opponents", "Tap an opponent’s side to serve.", "Menu",
                      "Play again", "Ball assistance could not be shared. The match uses normal speed until it connects.",
                      "Connection interrupted. Reopen this match to resume.", "This match needs the same app version on both phones.",
                      "This match needs the same app version on every phone.",

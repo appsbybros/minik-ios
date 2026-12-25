@@ -330,7 +330,7 @@ enum CrossLinkIssue: Equatable {
             let kind: CrossSeatKind = p?.bot != nil ? .house : (id == uid ? .local : .remote)
             let ownCharacter = p?.identity.characterId ?? ""
             let character = ownCharacter.trimmingCharacters(in: .whitespaces).isEmpty ? (p?.bot?.characterId ?? "") : ownCharacter
-            return CrossSeat(index: i, kind: kind, id: id, name: p?.identity.name ?? id, bot: p?.bot, characterId: character, avatar: p?.identity.avatar ?? 0)
+            return CrossSeat(index: i, kind: kind, id: id, name: p.map { MPNames.shown($0.identity.name) } ?? id, bot: p?.bot, characterId: character, avatar: p?.identity.avatar ?? 0)
         }
     }
     /// Online fixtures open with seat `seed mod n` (CROSS_DESIGN §3).

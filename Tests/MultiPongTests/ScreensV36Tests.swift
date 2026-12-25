@@ -9,7 +9,7 @@ import UIKit
 // `MatchState` -> `CrossMatchState`, `StageStart` -> `CrossStageStart`, `MatchRecord` -> `MPFixture`, `BotRoster` -> `MPRoster`,
 // `CrossLink.PROTOCOL` -> `CrossLink.protocolVersion`.
 // The portrait test reads the bundled pose art (Resources/ModernPongArt/pong-poses, the same PNGs and first frames as Android);
-// iOS MPRoster has no Coach67, which Android BotRoster also checks.
+// Coach67 (המאמן in Hebrew since Android 0e834a7) is in MPRoster as in Android BotRoster.
 
 /// Pure rules behind the Multi Ping Pong v36 screen fixes (owner's report items 2-21), shared with Android.
 final class ScreensV36Tests: XCTestCase {
