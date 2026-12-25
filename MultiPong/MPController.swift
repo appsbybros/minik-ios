@@ -1224,7 +1224,6 @@ struct MPRoomExitPrompt: Equatable {
     /// knockout's first round, ModernPongRooms scrolls to its first table), `multi.tournament.done` (played to the end, Mia winning
     /// every table she plays: "המנצחת") and `multi.loading` (the match loading page, held).
     func applyStoreScreenshotScene() {
-        MPStoreScreenshot.turnIfLandscape()
         switch StoreScreenshotScene.name ?? "" {
         case "multi.tournament": storeTournament(finished: false)
         case "multi.tournament.done": storeTournament(finished: true)

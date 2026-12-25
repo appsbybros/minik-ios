@@ -28,13 +28,8 @@ import Foundation
             defaults.removeObject(forKey: key)
         }
         // `-MinikScreenshotOrientation landscape` (Run Check scenes "name@landscape"): on iPhone the game screens turn as after
-        // a tap on the rotate button; `turnIfLandscape` turns an iPad, whose screens follow the window.
+        // a tap on the rotate button. An iPad cannot be turned this way: Multi supports iPad multitasking, so its screens
+        // follow the window and iPadOS ignores the app's orientation requests (a 25 December Run Check stayed portrait).
         if StoreScreenshotScene.wantsLandscape { MPPreferences().gameOrientation = MPOrientationChoice.landscape }
-    }
-
-    /// iPad (MPOrientationChoice not honoured): a landscape capture turns the window itself.
-    static func turnIfLandscape() {
-        guard StoreScreenshotScene.name != nil, StoreScreenshotScene.wantsLandscape, !MPOrientationChoice.honoured else { return }
-        StoreScreenshotScene.applyOrientation()
     }
 }
