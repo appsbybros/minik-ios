@@ -68,7 +68,7 @@ final class LanguageFirstLetterPictureContentProviderTests: XCTestCase {
         }
     }
 
-    func testChoicesUseLevelAFruitImagesFromOneCategoryWithDistinctInitials() throws {
+    func testChoicesUseLevelAImagesFromOneCategoryWithDistinctInitials() throws {
         for language in [LanguageIdentifier.english, .hebrew] {
             let challenge = try makeChallenge(language: language)
             let correctItem = try correctItem(for: challenge, language: language)
@@ -88,8 +88,9 @@ final class LanguageFirstLetterPictureContentProviderTests: XCTestCase {
             })
             XCTAssertEqual(Set(choiceItems.map(\.image)).count, choiceItems.count)
             XCTAssertEqual(Set(choiceIDs).count, choiceIDs.count)
+            // Android WriteScreen (letters mode): any level-A word with a picture, the other pictures from its category.
             XCTAssertTrue(choiceItems.allSatisfy { $0.category == correctItem.category })
-            XCTAssertEqual(correctItem.category, "fruits")
+            XCTAssertTrue(choiceItems.allSatisfy { $0.androidLevel == "A" })
             XCTAssertEqual(Set(choiceInitials).count, choiceInitials.count)
             XCTAssertEqual(choiceInitials.filter { $0 == promptInitial }.count, 1)
             XCTAssertEqual(choiceInitials.filter { $0 != promptInitial }.count, challenge.choices.count - 1)
@@ -305,9 +306,11 @@ final class LanguageFirstLetterPictureContentProviderTests: XCTestCase {
     }
 
     private func imageChoiceItems(for challenge: Challenge) throws -> [LanguageWordCatalogItem] {
-        try challenge.choices.map { choice in
+        // Every level-A word that has a picture on iOS: the pool the level-A games draw from.
+        let levelAPictureItems = LanguageWordLevelContent.wordsLevelA.items.filter(\.isImageReady)
+        return try challenge.choices.map { choice in
             guard case .imageAsset(let image) = choice.representation,
-                  let item = LanguageWordContentProvider.levelAFruits.first(where: {
+                  let item = levelAPictureItems.first(where: {
                       $0.image == image
                   }) else {
                 throw TestError.invalidChoiceRepresentation

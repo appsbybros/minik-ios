@@ -278,10 +278,31 @@ final class ModernPongParityTests: XCTestCase {
         let engine = MPEngine(level: .easy, networked: true)
         engine.touch(.init(0.8, 0.2)); for _ in 0..<25 { engine.advance(1.0 / 120) }
         let original = engine.snapshot(), reflected = original.reflected
-        XCTAssertEqual(reflected.reflected.flight, original.flight)
+        // Reflection is `1 - v`: twice is the same point, though not always the same bits (the serve's second bounce
+        // y 0.2 comes back as 0.19999999999999996), so the round trip is compared to 1e-12, not bit for bit.
+        try assertSameFlight(reflected.reflected.flight, original.flight)
         XCTAssertEqual(reflected.score.child, original.score.minik)
         let wire = try MPCodec.encode(original), decoded = try MPCodec.decode(MPState.self, wire)
         XCTAssertEqual(decoded.flight, original.flight); XCTAssertEqual(decoded.score, original.score)
+    }
+    private func assertSameFlight(_ a: MPFlight?, _ b: MPFlight?, file: StaticString = #filePath, line: UInt = #line) throws {
+        let a = try XCTUnwrap(a, file: file, line: line), b = try XCTUnwrap(b, file: file, line: line)
+        func number(_ x: Double, _ y: Double) -> Bool { abs(x - y) <= 1e-12 }
+        func point(_ p: MPPoint, _ q: MPPoint) -> Bool { number(p.x, q.x) && number(p.y, q.y) }
+        func shot(_ s: MPShot?, _ t: MPShot?) -> Bool {
+            guard let s, let t else { return s == nil && t == nil }
+            return point(s.velocity, t.velocity) && number(s.arc, t.arc)
+        }
+        func serve(_ s: MPServe?, _ t: MPServe?) -> Bool {
+            guard let s, let t else { return s == nil && t == nil }
+            return s.server == t.server && point(s.start, t.start) && point(s.first, t.first) && point(s.second, t.second)
+                && number(s.speed, t.speed) && number(s.arc, t.arc) && shot(s.shot, t.shot)
+        }
+        let same = point(a.position, b.position) && number(a.height, b.height) && point(a.velocity, b.velocity)
+            && number(a.lift, b.lift) && a.striker == b.striker && a.receiver == b.receiver && a.resolved == b.resolved
+            && number(a.spin, b.spin) && serve(a.serve, b.serve) && number(a.topSpin, b.topSpin)
+            && number(a.spinAngle, b.spinAngle)
+        XCTAssertTrue(same, "\(a) is not \(b)", file: file, line: line)
     }
     func testRestoringOnlineCheckpointDoesNotJumpLocalPaddle() {
         let engine = MPEngine(level: .easy, networked: true)
@@ -596,11 +617,17 @@ final class ModernPongParityTests: XCTestCase {
         let model = MPController(experience: .simple, preferences: preferences, repository: repo) { results.append($0) }
         await model.start(hebrew: false, removeAds: true)
         XCTAssertFalse(model.connected); XCTAssertNil(model.identity)
-        // Standard: Minik serves every point, so an idle player loses and the match ends.
+        // Standard: Minik serves first and the serve changes every two points (Android `Match.award`, 2026-10; iOS
+        // 7227948a). The player only taps to serve when it is their turn and never returns, so Minik wins and the
+        // match ends. (Before, Minik served every point and an idle player lost without serving.)
         model.level = .easy; model.target = 3; model.startSingle()
         let scene = try XCTUnwrap(model.scene)
-        for _ in 0..<20000 { scene.engine.advance(1.0 / 120); scene.onFrame?(scene.engine.drainEvents()); if !results.isEmpty { break } }
-        XCTAssertEqual(results.count, 1); XCTAssertNotNil(results.first!)
+        for _ in 0..<20000 {
+            if scene.engine.awaitingServe { scene.engine.touch(.init(0.5, 0.25)); scene.engine.endTouch() }
+            scene.engine.advance(1.0 / 120); scene.onFrame?(scene.engine.drainEvents()); if !results.isEmpty { break }
+        }
+        // No force unwrap: an unfinished match is a failure here, not a crash that restarts the test host.
+        XCTAssertEqual(results.count, 1); XCTAssertNotNil(try XCTUnwrap(results.first))
         scene.onFrame?([]); XCTAssertEqual(results.count, 1)
         let rooms = try await repo.openRooms(); XCTAssertTrue(rooms.isEmpty)
     }
