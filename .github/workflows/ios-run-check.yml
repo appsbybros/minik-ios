@@ -23,6 +23,10 @@ on:
         description: "Optional screens to capture, separated by spaces: scene[@landscape][@seconds], e.g. spudqa.unlock spudqa.game.park@landscape@6 (the app's -MinikScreenshotScene)"
         required: false
         default: ""
+      iphone_type:
+        description: "Optional iPhone model to create and use instead of the newest Pro (the first that works), separated by commas, e.g. iPhone SE (3rd generation),iPhone 13 mini"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -37,6 +41,7 @@ jobs:
       LANGUAGES: ${{ inputs.languages }}
       WAIT: ${{ inputs.wait }}
       SCENES: ${{ inputs.scenes }}
+      IPHONE_TYPE: ${{ inputs.iphone_type }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -49,6 +54,7 @@ jobs:
           [[ "$LANGUAGES" =~ ^[A-Za-z\ -]+$ ]] || { echo "::error::languages must be codes like en he pt-BR"; exit 1; }
           [[ "$WAIT" =~ ^[0-9]{1,3}$ ]] || { echo "::error::wait must be a number of seconds"; exit 1; }
           [[ "$SCENES" =~ ^[A-Za-z0-9.+@\ _-]*$ ]] || { echo "::error::scenes must be names like spudqa.unlock@landscape@8"; exit 1; }
+          [[ "$IPHONE_TYPE" =~ ^[A-Za-z0-9\ \(\),-]*$ ]] || { echo "::error::iphone_type must be model names like iPhone SE (3rd generation)"; exit 1; }
 
       - name: Generate project
         shell: bash
@@ -113,6 +119,27 @@ jobs:
           print(f"iphone\t{phone[2]}\t{phone[1]}")
           print(f"ipad\t{tablet[3]}\t{tablet[2]}")
           PY
+          if [ -n "$IPHONE_TYPE" ]; then
+            # Check branch only: a smaller iPhone, created on the newest iOS runtime.
+            xcrun simctl list runtimes -j > build/runtimes.json
+            IFS=',' read -r -a TYPES <<< "$IPHONE_TYPE"
+            for TYPE in "${TYPES[@]}"; do
+              # The newest iOS runtime that supports this model (not a runtime made for one device only).
+              RUNTIME="$(TYPE="$TYPE" python3 -c 'import json,os; t=os.environ["TYPE"]; r=[x for x in json.load(open("build/runtimes.json"))["runtimes"] if x.get("isAvailable") and x.get("platform")=="iOS" and any(d.get("name")==t for d in x.get("supportedDeviceTypes",[]))]; print(max(r, key=lambda x: [int(v) for v in x["version"].split(".")])["identifier"] if r else "")')"
+              if [ -z "$RUNTIME" ]; then
+                echo "No iOS runtime supports $TYPE"
+                continue
+              fi
+              if UDID="$(xcrun simctl create "QA $TYPE" "$TYPE" "$RUNTIME" 2>build/create-iphone.log)"; then
+                echo "Created $TYPE on $RUNTIME: $UDID"
+                grep -v '^iphone' build/simulators.tsv > build/simulators-ipad.tsv
+                printf 'iphone\t%s\t%s\n' "$UDID" "$TYPE" > build/simulators.tsv
+                cat build/simulators-ipad.tsv >> build/simulators.tsv
+                break
+              fi
+              echo "Could not create $TYPE on $RUNTIME: $(cat build/create-iphone.log)"
+            done
+          fi
           cat build/simulators.tsv
 
       - name: Install, launch and capture
