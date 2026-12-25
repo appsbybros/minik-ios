@@ -24,7 +24,7 @@ on:
         required: false
         default: ""
       smallest_phone:
-        description: "yes: also the smallest iPhone the newest iOS Simulator offers (an SE, mini or e model)"
+        description: "yes: also the smallest iPhone the newest iOS Simulator offers; only: that iPhone alone"
         required: false
         default: "no"
 
@@ -54,7 +54,7 @@ jobs:
           [[ "$LANGUAGES" =~ ^[A-Za-z\ -]+$ ]] || { echo "::error::languages must be codes like en he pt-BR"; exit 1; }
           [[ "$WAIT" =~ ^[0-9]{1,3}$ ]] || { echo "::error::wait must be a number of seconds"; exit 1; }
           [[ "$SCENES" =~ ^[A-Za-z0-9.+@\ _-]*$ ]] || { echo "::error::scenes must be names like spudqa.unlock@landscape@8"; exit 1; }
-          [[ "$SMALLEST_PHONE" =~ ^(yes|no)$ ]] || { echo "::error::smallest_phone must be yes or no"; exit 1; }
+          [[ "$SMALLEST_PHONE" =~ ^(yes|no|only)$ ]] || { echo "::error::smallest_phone must be yes, no or only"; exit 1; }
 
       - name: Generate project
         shell: bash
@@ -119,13 +119,26 @@ jobs:
           print(f"iphone\t{phone[2]}\t{phone[1]}")
           print(f"ipad\t{tablet[3]}\t{tablet[2]}")
           PY
-          if [ "$SMALLEST_PHONE" = "yes" ]; then
-            # The smallest iPhone screen the newest iOS runtime supports (SE, then mini, then an "e" model, then the
-            # plain iPhone); a Simulator of it is created when none exists yet.
+          if [ "$SMALLEST_PHONE" != "no" ]; then
+            # The smallest iPhone screen (in points, from the device type's profile) the newest iOS runtime supports;
+            # by name (SE, mini, an "e" model, the plain iPhone) when a profile can't be read. Two-screen models are
+            # left out: `simctl io screenshot` captured nothing on "iPhone Duo" (run 51705889276). A Simulator of it
+            # is created when none exists yet.
             xcrun simctl list runtimes -j > build/runtimes.json
             python3 - <<'PY' > build/small.tsv
           import json
+          import os
+          import plistlib
           import re
+
+          def points(t):
+              try:
+                  with open(os.path.join(t["bundlePath"], "Contents", "Resources", "profile.plist"), "rb") as f:
+                      p = plistlib.load(f)
+                  scale = float(p.get("mainScreenScale") or 1)
+                  return (float(p["mainScreenHeight"]) / scale, float(p["mainScreenWidth"]) / scale)
+              except Exception:
+                  return (99999.0, 99999.0)
 
           def rank(name):
               if "SE" in name:
@@ -139,15 +152,17 @@ jobs:
           runtimes = [r for r in json.load(open("build/runtimes.json", encoding="utf-8"))["runtimes"]
                       if ".iOS-" in r.get("identifier", "") and r.get("isAvailable")]
           runtime = max(runtimes, key=lambda r: tuple(int(v) for v in re.findall(r"\d+", r.get("version", "0"))))
-          types = [t for t in runtime.get("supportedDeviceTypes", []) if t.get("name", "").startswith("iPhone")]
+          types = [t for t in runtime.get("supportedDeviceTypes", [])
+                   if t.get("name", "").startswith("iPhone") and not re.search(r"Duo|Fold|Flip", t.get("name", ""))]
           if not types:
               raise SystemExit("The newest iOS runtime lists no iPhone")
-          best = min(types, key=lambda t: (rank(t["name"]), t["name"]))
+          best = min(types, key=lambda t: (points(t), rank(t["name"]), t["name"]))
           devices = json.load(open("build/available-devices.json", encoding="utf-8"))["devices"].get(runtime["identifier"], [])
           found = [d for d in devices if d.get("isAvailable") and d.get("deviceTypeIdentifier") == best["identifier"]]
           print("\t".join([found[0]["udid"] if found else "-", best["name"], best["identifier"], runtime["identifier"]]))
           PY
             IFS=$'\t' read -r SMALL_UDID SMALL_NAME SMALL_TYPE SMALL_RUNTIME < build/small.tsv
+            [ "$SMALLEST_PHONE" = "only" ] && : > build/simulators.tsv
             if [ "$SMALL_UDID" = "-" ]; then
               SMALL_UDID="$(xcrun simctl create "$SMALL_NAME (run check)" "$SMALL_TYPE" "$SMALL_RUNTIME")"
             fi
