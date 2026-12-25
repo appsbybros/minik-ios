@@ -99,6 +99,8 @@ import StoreKit
             if model.experience == .full { model.applyStoreScreenshotScene() }
             // The purchase's App Review screenshot only (`pong.removeAds.<US price>`): the Remove ads screen itself.
             if model.experience == .full, StoreScreenshotScene.value(after: "pong.removeAds") != nil { commerceUnlocked = true; showCommerce = true }
+            // A check screen: a match's settings sheet with its control difficulty row.
+            if model.experience == .full, StoreScreenshotScene.name == "pong.settings" { openGameSettings() }
         }
         .onChange(of: he) { _, value in model.hebrew = value }
         .onChange(of: phase) { _, value in model.lifecycle(active: value == .active) }
@@ -842,9 +844,12 @@ import StoreKit
     private var guide: some View {
         GeometryReader { geometry in
             let landscape = geometry.size.width > geometry.size.height
+            // `guideControls` scrolls the lesson itself and keeps the two primary actions below it. It used to sit in one
+            // more ScrollView, where a long lesson pushed "Show me" and "Try it yourself" past the screen's bottom edge
+            // (store screenshot, 2026-12-25).
             Group {
-                if landscape { HStack(spacing: 8) { guideCourt; ScrollView { guideControls }.frame(width: min(350, geometry.size.width * 0.46)) } }
-                else { VStack(spacing: 8) { if model.scene != nil { guideCourt.frame(maxHeight: geometry.size.height * 0.48) }; ScrollView { guideControls } } }
+                if landscape { HStack(spacing: 8) { guideCourt; guideControls.frame(width: min(350, geometry.size.width * 0.46)) } }
+                else { VStack(spacing: 8) { if model.scene != nil { guideCourt.frame(maxHeight: geometry.size.height * 0.48) }; guideControls } }
             }.padding(.horizontal, 12).padding(.bottom, 12)
         }
     }
@@ -857,7 +862,8 @@ import StoreKit
     /// Android GuideDialog (2026-10): the lesson text and secondary actions scroll; the two primary actions stay below.
     private var guideControls: some View {
         VStack(spacing: 12) {
-            ScrollView { guideContent }
+            // A lesson that fits keeps its own height, so the primary actions follow it; a longer one scrolls above them.
+            ViewThatFits(in: .vertical) { guideContent; ScrollView { guideContent } }
             HStack(spacing: 12) {
                 action(t("Show me", "הראו לי"), color: MPStyle.lilac) { model.tutorialStart(demo: true) }
                 action(model.tutorialPhase == .feedback ? t("Try again", "נסו שוב") : t("Try it yourself", "נסו בעצמכם"), color: MPStyle.mint) { model.tutorialStart(demo: false) }
@@ -885,8 +891,11 @@ import StoreKit
             if model.tutorialPhase == .feedback {
                 Label(guideFeedback, systemImage: model.tutorialSuccess ? "checkmark.circle.fill" : "arrow.counterclockwise.circle.fill").font(.headline).foregroundStyle(model.tutorialSuccess ? Color.green : MPStyle.pink)
             }
-            if model.tutorialPhase == .explanation || model.tutorialPhase == .feedback { action(t("Next", "הבא")) { model.tutorialNext() } }
-            action(t("To the game", "למשחק")) { model.guideToGame() }
+            // Side by side, so a lesson with its court fits a 6.9-inch iPhone without scrolling.
+            HStack(spacing: 12) {
+                if model.tutorialPhase == .explanation || model.tutorialPhase == .feedback { action(t("Next", "הבא")) { model.tutorialNext() } }
+                action(t("To the game", "למשחק")) { model.guideToGame() }
+            }
             if model.experience == .full && model.tutorialStep == .serveMiddle && model.tutorialPhase == .explanation {
                 action(t("Learn team play", "לומדים משחק קבוצתי"), color: MPStyle.blue) { model.openJourney(.teams) }
             }
@@ -953,35 +962,58 @@ import StoreKit
 
 /// A row of large choice buttons whose chosen option is unmistakable: filled pink, bold white text and a check
 /// mark. It replaces the system segmented picker, whose selection could not be seen on iPad (owner report 2026-10).
+/// All the options share one row while their labels fit there (`MPChoiceGrid`), otherwise they take more rows.
 struct MPChoiceBar<Value: Hashable>: View {
     let title: String
     let options: [(value: Value, label: String)]
     @Binding var selection: Value
+    var body: some View { MPChoiceGrid(title: title, options: options, selection: $selection, columns: options.count) }
+}
+
+/// One choice button of `MPChoiceGrid` and `MPChoiceBar`. Its label stays on one line and never breaks inside a word
+/// (owner rule, 2026-12-25: "Beginner" wrapped as "Be-ginner" on an iPhone); it shrinks to `minimumScale` at most, and
+/// the grid gives it a whole row's width before it would need more.
+struct MPChoiceChip: View {
+    let label: String
+    let chosen: Bool
+    static let minimumScale: CGFloat = 0.75
+    private static let padding: CGFloat = 8
+    private static let gap: CGFloat = 6
     var body: some View {
-        HStack(spacing: 8) {
-            ForEach(options.indices, id: \.self) { index in
-                let option = options[index]
-                let chosen = option.value == selection
-                Button { selection = option.value } label: {
-                    HStack(spacing: 6) {
-                        if chosen { Image(systemName: "checkmark.circle.fill") }
-                        Text(option.label).lineLimit(1).minimumScaleFactor(0.6)
-                    }
-                    .font(.system(.callout, design: .rounded, weight: .bold))
-                    .foregroundStyle(chosen ? Color.white : MPStyle.ink)
-                    .padding(.horizontal, 8)
-                    .frame(maxWidth: .infinity, minHeight: 50)
-                    .background(chosen ? MPStyle.pink : Color.white, in: Capsule())
-                    .overlay { Capsule().strokeBorder(chosen ? MPStyle.pink : MPStyle.ink.opacity(0.25), lineWidth: 2) }
-                    .contentShape(Capsule())
-                }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(chosen ? .isSelected : [])
-            }
+        HStack(spacing: Self.gap) {
+            if chosen { Image(systemName: "checkmark.circle.fill") }
+            Text(label).lineLimit(1).minimumScaleFactor(Self.minimumScale)
         }
-        .animation(.easeInOut(duration: 0.15), value: selection)
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel(title)
+        .font(.system(.callout, design: .rounded, weight: .bold))
+        .foregroundStyle(chosen ? Color.white : MPStyle.ink)
+        .padding(.horizontal, Self.padding)
+        .frame(maxWidth: .infinity, minHeight: 50)
+        .background(chosen ? MPStyle.pink : Color.white, in: Capsule())
+        .overlay { Capsule().strokeBorder(chosen ? MPStyle.pink : MPStyle.ink.opacity(0.25), lineWidth: 2) }
+        .contentShape(Capsule())
+    }
+    /// The narrowest chip that still shows `label` whole on one line: the text at `minimumScale`, with room for the check
+    /// mark, since any option can be the chosen one (so choosing never changes the columns). UIKit's metrics of the
+    /// chip's font: SF Pro Rounded Bold at the Callout size of the current text size setting.
+    static func narrowestWidth(_ label: String) -> CGFloat {
+        let size = UIFont.preferredFont(forTextStyle: .callout).pointSize
+        let system = UIFont.systemFont(ofSize: size, weight: .bold)
+        let font = system.fontDescriptor.withDesign(.rounded).map { UIFont(descriptor: $0, size: size) } ?? system
+        let text = ceil((label as NSString).size(withAttributes: [.font: font]).width)
+        let check = ceil(UIImage(systemName: "checkmark.circle.fill", withConfiguration: UIImage.SymbolConfiguration(font: font))?.size.width ?? size * 1.25)
+        // 4 points to spare for rounding.
+        return padding * 2 + check + gap + ceil(text * minimumScale) + 4
+    }
+    /// `most` columns while every label fits its cell in `width`, otherwise the next fewer that share the options out
+    /// evenly (four chips: 4, then 2), and one per row at last.
+    static func columns(for labels: [String], most: Int, width: CGFloat, spacing: CGFloat) -> Int {
+        let most = max(1, min(most, labels.count))
+        guard width > 0, most > 1 else { return most }
+        let needed = labels.map(narrowestWidth).max() ?? 0
+        for count in stride(from: most, through: 2, by: -1) where count == most || labels.count % count == 0 {
+            if needed <= (width - spacing * CGFloat(count - 1)) / CGFloat(count) { return count }
+        }
+        return 1
     }
 }
 
@@ -1088,31 +1120,28 @@ struct MPArenaPageBackdrop: View {
     }
 }
 
-/// Large choice buttons in a grid (two or four columns) for the longer Android selector lists (arenas, controls); the
-/// chosen one is filled pink with a check mark, like `MPChoiceBar`.
+/// Large choice buttons in equal columns, at most `columns` in a row, for the longer Android selector lists (arenas,
+/// controls); the chosen one is filled pink with a check mark (`MPChoiceChip`). The row takes fewer columns when a
+/// label would not fit its chip on one line (the four controls are two by two on an iPhone, four in a row on an iPad).
 struct MPChoiceGrid<Value: Hashable>: View {
     let title: String
     let options: [(value: Value, label: String)]
     @Binding var selection: Value
     var columns = 2
+    @State private var width: CGFloat = 0
+    private static var spacing: CGFloat { 8 }
     var body: some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: max(1, min(columns, options.count))), spacing: 8) {
+        let count = MPChoiceChip.columns(for: options.map(\.label), most: columns, width: width, spacing: Self.spacing)
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Self.spacing), count: count), spacing: Self.spacing) {
             ForEach(options.indices, id: \.self) { index in
                 let option = options[index], chosen = option.value == selection
-                Button { selection = option.value } label: {
-                    HStack(spacing: 6) {
-                        if chosen { Image(systemName: "checkmark.circle.fill") }
-                        Text(option.label).lineLimit(2).minimumScaleFactor(0.6).multilineTextAlignment(.center)
-                    }
-                    .font(.system(.callout, design: .rounded, weight: .bold))
-                    .foregroundStyle(chosen ? Color.white : MPStyle.ink)
-                    .padding(.horizontal, 6).frame(maxWidth: .infinity, minHeight: 50)
-                    .background(chosen ? MPStyle.pink : Color.white, in: Capsule())
-                    .overlay { Capsule().strokeBorder(chosen ? MPStyle.pink : MPStyle.ink.opacity(0.25), lineWidth: 2) }
-                    .contentShape(Capsule())
-                }.buttonStyle(.plain).accessibilityAddTraits(chosen ? .isSelected : [])
+                Button { selection = option.value } label: { MPChoiceChip(label: option.label, chosen: chosen) }
+                    .buttonStyle(.plain).accessibilityAddTraits(chosen ? .isSelected : [])
             }
         }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+        // Hidden until its width is known, so the chips never show a frame in too many columns.
+        .opacity(width > 0 ? 1 : 0)
         .animation(.easeInOut(duration: 0.15), value: selection)
         .accessibilityElement(children: .contain).accessibilityLabel(title)
     }

@@ -23,6 +23,10 @@ on:
         description: "Optional screens to capture, separated by spaces: scene[@landscape][@seconds], e.g. spudqa.unlock spudqa.game.park@landscape@6 (the app's -MinikScreenshotScene)"
         required: false
         default: ""
+      smallest_phone:
+        description: "yes: also the smallest iPhone the newest iOS Simulator offers (an SE, mini or e model)"
+        required: false
+        default: "no"
 
 permissions:
   contents: read
@@ -37,6 +41,7 @@ jobs:
       LANGUAGES: ${{ inputs.languages }}
       WAIT: ${{ inputs.wait }}
       SCENES: ${{ inputs.scenes }}
+      SMALLEST_PHONE: ${{ inputs.smallest_phone }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -49,6 +54,7 @@ jobs:
           [[ "$LANGUAGES" =~ ^[A-Za-z\ -]+$ ]] || { echo "::error::languages must be codes like en he pt-BR"; exit 1; }
           [[ "$WAIT" =~ ^[0-9]{1,3}$ ]] || { echo "::error::wait must be a number of seconds"; exit 1; }
           [[ "$SCENES" =~ ^[A-Za-z0-9.+@\ _-]*$ ]] || { echo "::error::scenes must be names like spudqa.unlock@landscape@8"; exit 1; }
+          [[ "$SMALLEST_PHONE" =~ ^(yes|no)$ ]] || { echo "::error::smallest_phone must be yes or no"; exit 1; }
 
       - name: Generate project
         shell: bash
@@ -113,6 +119,40 @@ jobs:
           print(f"iphone\t{phone[2]}\t{phone[1]}")
           print(f"ipad\t{tablet[3]}\t{tablet[2]}")
           PY
+          if [ "$SMALLEST_PHONE" = "yes" ]; then
+            # The smallest iPhone screen the newest iOS runtime supports (SE, then mini, then an "e" model, then the
+            # plain iPhone); a Simulator of it is created when none exists yet.
+            xcrun simctl list runtimes -j > build/runtimes.json
+            python3 - <<'PY' > build/small.tsv
+          import json
+          import re
+
+          def rank(name):
+              if "SE" in name:
+                  return 1
+              if "mini" in name:
+                  return 2
+              if re.search(r"\d+e\b", name):
+                  return 3
+              return 9 if re.search(r"Pro|Plus|Max|Air", name) else 4
+
+          runtimes = [r for r in json.load(open("build/runtimes.json", encoding="utf-8"))["runtimes"]
+                      if ".iOS-" in r.get("identifier", "") and r.get("isAvailable")]
+          runtime = max(runtimes, key=lambda r: tuple(int(v) for v in re.findall(r"\d+", r.get("version", "0"))))
+          types = [t for t in runtime.get("supportedDeviceTypes", []) if t.get("name", "").startswith("iPhone")]
+          if not types:
+              raise SystemExit("The newest iOS runtime lists no iPhone")
+          best = min(types, key=lambda t: (rank(t["name"]), t["name"]))
+          devices = json.load(open("build/available-devices.json", encoding="utf-8"))["devices"].get(runtime["identifier"], [])
+          found = [d for d in devices if d.get("isAvailable") and d.get("deviceTypeIdentifier") == best["identifier"]]
+          print("\t".join([found[0]["udid"] if found else "-", best["name"], best["identifier"], runtime["identifier"]]))
+          PY
+            IFS=$'\t' read -r SMALL_UDID SMALL_NAME SMALL_TYPE SMALL_RUNTIME < build/small.tsv
+            if [ "$SMALL_UDID" = "-" ]; then
+              SMALL_UDID="$(xcrun simctl create "$SMALL_NAME (run check)" "$SMALL_TYPE" "$SMALL_RUNTIME")"
+            fi
+            printf 'iphone-small\t%s\t%s\n' "$SMALL_UDID" "$SMALL_NAME" >> build/simulators.tsv
+          fi
           cat build/simulators.tsv
 
       - name: Install, launch and capture
