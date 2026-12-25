@@ -32,12 +32,20 @@ class FakeApi:
             return 200, {"data": [{"id": "USA"}, {"id": "ISR"}]}
         if "inAppPurchaseLocalizations" in path:
             return 200, {"data": []}
+        if path.endswith("/baseTerritory"):
+            return 200, {"data": {"type": "territories", "id": "ISR", "attributes": {"currency": "ILS"}}}
+        if "/manualPrices?" in path:
+            return 200, {"data": [{"type": "inAppPurchasePrices", "id": "p1", "relationships": {
+                             "territory": {"data": {"type": "territories", "id": "ISR"}},
+                             "inAppPurchasePricePoint": {"data": {"type": "inAppPurchasePricePoints", "id": "pt"}}}}],
+                         "included": [{"type": "inAppPurchasePricePoints", "id": "pt", "attributes": {"customerPrice": "15.9"}},
+                                      {"type": "territories", "id": "ISR", "attributes": {"currency": "ILS"}}]}
         if "iapPriceSchedule" in path:  # Apple's empty schedule before a price is chosen
             manual = [{"type": "inAppPurchasePrices", "id": "p1"}] if self.priced else []
             return 200, {"data": {"id": "s", "relationships": {"manualPrices": {"data": manual}}}, "included": []}
         if "/pricePoints" in path:
             return 200, {"data": [{"id": f"pp{c}", "attributes": {"customerPrice": c}}
-                                  for c in ("2.99", "3.99", "4.99", "39.99")]}
+                                  for c in getattr(self, "points", ("2.99", "3.99", "4.99", "39.99"))]}
         return 404, {"errors": [{"detail": "not found"}]}
 
 
@@ -145,6 +153,17 @@ class Price(unittest.TestCase):
         self.assertFalse(any(p == iap.PRICE_WRITE for m, p, b in api.calls))
         self.assertFalse(any("/pricePoints" in p for m, p, b in api.calls))
 
+    def test_existing_price_is_reported(self):
+        for price in (None, "3.99"):
+            api = FakeApi(self.EXISTING, priced=True)
+            asc = iap.Asc(dry_run=True, transport=api, price=price)
+            iap.fill(asc, CONFIG)
+            self.assertIn("a price is set: 15.9 in ISR (base ISR, ILS) (not changed by this script)", asc.skipped)
+            self.assertTrue(all(m == "GET" for m, _, _ in api.calls))
+        iap.check_request("GET", "/v1/inAppPurchasePriceSchedules/1/manualPrices?include=territory")
+        with self.assertRaises(iap.Refused):
+            iap.check_request("POST", "/v1/inAppPurchasePriceSchedules/1/manualPrices", {"data": {}})
+
     def test_unknown_amount_is_an_error_not_a_guess(self):
         api = FakeApi(self.EXISTING)
         asc = iap.Asc(dry_run=False, transport=api, price="3.49")
@@ -158,6 +177,26 @@ class Price(unittest.TestCase):
         iap.fill(asc, CONFIG)
         self.assertTrue(all(m == "GET" for m, _, _ in api.calls))
         self.assertTrue(any(line.startswith("would set the price to US$3.99") for line in asc.done))
+
+    def test_sets_a_price_in_another_territory(self):
+        # Minik Ping Pong follows the Android price in Israel (ISR:15.90): Israel becomes the base territory.
+        api = FakeApi(self.EXISTING)
+        api.points = ("14.90", "15.90", "16.90")
+        asc = iap.Asc(dry_run=False, transport=api, price="15.90", territory="ISR")
+        iap.fill(asc, CONFIG)
+        self.assertTrue(any("filter[territory]=ISR" in p for m, p, b in api.calls if "/pricePoints" in p))
+        body = next(b for m, p, b in api.calls if m == "POST" and p == iap.PRICE_WRITE)
+        self.assertEqual(body["data"]["relationships"]["baseTerritory"]["data"]["id"], "ISR")
+        self.assertEqual(body["included"][0]["relationships"]["inAppPurchasePricePoint"]["data"]["id"], "pp15.90")
+        self.assertTrue(any(line.startswith("set the price to 15.90 in ISR") for line in asc.done))
+
+    def test_price_argument_with_a_territory(self):
+        import io
+        from contextlib import redirect_stdout
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(iap.main(["--app", "MinikAmudu", "--check-only", "--price", "ISR:15.90"]), 0)
+            self.assertEqual(iap.main(["--app", "MinikAmudu", "--check-only", "--price", "Israel 15.90"]), 1)
 
 
 if __name__ == "__main__":

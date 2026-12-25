@@ -2,6 +2,11 @@ name: App Store submit
 # Reports whether an app's App Store version is ready for App Review (check), or sends it (submit): attaches the
 # newest processed build, submits ready in-app purchases with it, and submits the version. It never releases a
 # version. Only started by hand, and "submit" only when the owner asked for it.
+# "forms" (and "forms-dry-run" first) fills in the forms a first submission needs, from appstore/review/<Scheme>.json
+# (Scripts/appstore-review-setup.py): content rights, categories, age rating, free price, App Review information. It
+# submits nothing. With open_version it also renames an open version to the project's version and attaches its build.
+# "screenshots-download" only reads: the screenshots an app has in App Store Connect now, as the current-screenshots
+# artifact (Scripts/appstore-screenshots-download.py).
 run-name: ${{ format('App Store submit {0} ({1})', inputs.apps, inputs.mode) }}
 
 on:
@@ -19,12 +24,19 @@ on:
         options:
           - check
           - submit
+          - forms-dry-run
+          - forms
+          - screenshots-download
       iaps:
         description: In-app purchase product IDs to submit with the version (commas); purchases already waiting are kept
         required: false
         default: ""
       replace_build:
         description: Withdraw a version waiting for review with an older build and send the newest build (loses the queue place)
+        type: boolean
+        default: false
+      open_version:
+        description: forms only. Rename the open (draft) version to the project's version and attach its newest build
         type: boolean
         default: false
 
@@ -49,13 +61,34 @@ jobs:
           MODE: ${{ inputs.mode }}
           IAPS: ${{ inputs.iaps }}
           REPLACE_BUILD: ${{ inputs.replace_build }}
+          OPEN_VERSION: ${{ inputs.open_version }}
         run: |
           set -euo pipefail
           [[ "$APPS" =~ ^[A-Za-z,]+$ ]] || { echo "::error::apps must be scheme names separated by commas"; exit 1; }
           export ASC_KEY_ID="$(printf '%s' "$ASC_KEY_ID" | tr -d '[:space:]')"
           export ASC_ISSUER_ID="$(printf '%s' "$ASC_ISSUER_ID" | tr -d '[:space:]')"
           python3 -m pip install --quiet "pyjwt[crypto]"
+          if [ "$MODE" = "forms" ] || [ "$MODE" = "forms-dry-run" ]; then
+            python3 Scripts/test_appstore_review_setup.py
+            args=(--apps "$APPS")
+            if [ "$MODE" = "forms-dry-run" ]; then args+=(--dry-run); fi
+            if [ "$OPEN_VERSION" = "true" ]; then args+=(--open-version); fi
+            python3 Scripts/appstore-review-setup.py "${args[@]}"
+            exit $?
+          fi
+          if [ "$MODE" = "screenshots-download" ]; then
+            python3 Scripts/appstore-screenshots-download.py --apps "$APPS" --out build/current-screenshots
+            exit $?
+          fi
           [[ "$IAPS" =~ ^[A-Za-z0-9._,]*$ ]] || { echo "::error::iaps must be product IDs separated by commas"; exit 1; }
           args=(--apps "$APPS" "--$MODE" --iaps "$IAPS")
           if [ "$REPLACE_BUILD" = "true" ]; then args+=(--replace-build); fi
           python3 Scripts/appstore-submit.py "${args[@]}"
+
+      - name: Keep the downloaded screenshots
+        if: ${{ always() && inputs.mode == 'screenshots-download' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: current-screenshots
+          path: build/current-screenshots
+          if-no-files-found: warn

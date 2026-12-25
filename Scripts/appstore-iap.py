@@ -7,10 +7,12 @@ its availability (every territory, and new ones) and, when the file exists, its 
     python3 Scripts/appstore-iap.py --app MinikAmudu
     python3 Scripts/appstore-iap.py --check-only --app MinikAmudu     (offline: checks the file, needs no key)
     python3 Scripts/appstore-iap.py --app MinikAmudu --price 3.99     (also sets the owner's chosen US price)
+    python3 Scripts/appstore-iap.py --app MinikPingPong --price ISR:15.90   (the base price in another territory)
 
-The price is never in the settings file. Only with --price (the owner's choice, in US dollars) does it set one:
-the US price point of that amount as the base price, Apple deriving every other country's price; and only when
-the purchase has no price yet (an existing price is reported, never changed). Without --price every price endpoint
+The price is never in the settings file. Only with --price (the owner's choice, in US dollars, or TERRITORY:amount
+such as ISR:15.90 for a price in that territory's currency) does it set one: the price point of exactly that amount
+in that territory (the US unless named) as the base price, Apple deriving every other country's price; and only
+when the purchase has no price yet (an existing price is reported, never changed). Without --price every price endpoint
 is refused. It never deletes a purchase and never submits anything: the guard refuses every submission, review and
 release endpoint. The owner attaches the purchase to the app version and presses "Add for Review".
 
@@ -98,7 +100,9 @@ class Refused(Exception):
 # Never: prices, submissions, reviews, releases, deletions (also not for reading, except reading the price schedule).
 FORBIDDEN_PATH = re.compile(r"submi|releaseRequest|phasedRelease|reviewDetail|customerReview|pricePoint|priceSchedule"
                             r"|inAppPurchasePrice", re.I)
-READABLE_PRICE = re.compile(r"/v2/inAppPurchases/[\w-]+/iapPriceSchedule")
+# Reading the existing price (to report it; it is never changed): the schedule, its base territory and its prices.
+READABLE_PRICE = re.compile(r"/v2/inAppPurchases/[\w-]+/iapPriceSchedule"
+                            r"|/v1/inAppPurchasePriceSchedules/[\w-]+/(baseTerritory|manualPrices)")
 # Only with --price: reading the purchase's price points and creating its first price schedule.
 PRICE_READ = re.compile(r"/v2/inAppPurchases/[\w-]+/pricePoints")
 PRICE_WRITE = "/v1/inAppPurchasePriceSchedules"
@@ -179,9 +183,10 @@ def errors_text(payload):
 
 
 class Asc:
-    def __init__(self, dry_run, transport=None, price=None):
+    def __init__(self, dry_run, transport=None, price=None, territory="USA"):
         self.dry_run = dry_run
-        self.price = price  # the owner's US price ("3.99"), or None: then no price request is allowed at all
+        self.price = price  # the owner's price ("3.99"), or None: then no price request is allowed at all
+        self.territory = territory  # where that price is: the base territory (the US unless named)
         self.transport = transport or http_call
         self.done, self.skipped, self.errors, self.owner = [], [], [], []
 
@@ -280,7 +285,7 @@ def fill(asc, config, screenshot=None):
                 if screenshot:
                     asc.done.append(f"would upload the App Review screenshot {screenshot.name}")
                 if asc.price:
-                    asc.done.append(f"would set the price to US${asc.price} (Apple sets the other countries)")
+                    asc.done.append(f"would set the price to {price_label(asc.territory, asc.price)} (Apple sets the other countries)")
                 else:
                     asc.owner.append("set the price (the purchase does not exist yet)")
             return
@@ -361,7 +366,7 @@ def fill(asc, config, screenshot=None):
     prices = ((schedule.get("data") or {}).get("relationships", {}).get("manualPrices", {}).get("data")
               if status == 200 else None) or [i for i in (schedule.get("included") or []) if status == 200]
     if prices:
-        asc.skipped.append("a price is set (not changed by this script)")
+        asc.skipped.append(f"a price is set{describe_price(asc, schedule)} (not changed by this script)")
     elif asc.price:
         set_price(asc, iap_id, asc.price)
     else:
@@ -369,12 +374,44 @@ def fill(asc, config, screenshot=None):
     asc.owner.append("on version 1.0's page, under In-App Purchases, select this purchase so it is reviewed with the app")
 
 
+def describe_price(asc, schedule):
+    """The set price, e.g. ": 15.90 in ISR (base ISR, ILS)", read only; empty when Apple does not say."""
+    schedule_id = (schedule.get("data") or {}).get("id")
+    if not schedule_id:
+        return ""
+    status, base = asc.get(f"/v1/inAppPurchasePriceSchedules/{schedule_id}/baseTerritory")
+    base = (base.get("data") or {}) if status == 200 else {}
+    status, manual = asc.get(f"/v1/inAppPurchasePriceSchedules/{schedule_id}/manualPrices"
+                             f"?include=inAppPurchasePricePoint,territory&limit=50")
+    if status != 200:
+        return ""
+    points = {item["id"]: (item.get("attributes") or {}).get("customerPrice")
+              for item in manual.get("included") or [] if item.get("type") == "inAppPurchasePricePoints"}
+    parts = []
+    for price in manual.get("data") or []:
+        relationships = price.get("relationships") or {}
+        territory = ((relationships.get("territory") or {}).get("data") or {}).get("id", "?")
+        point = ((relationships.get("inAppPurchasePricePoint") or {}).get("data") or {}).get("id")
+        parts.append(f"{points.get(point, '?')} in {territory}")
+    if not parts:
+        return ""
+    currency = (base.get("attributes") or {}).get("currency")
+    return f": {', '.join(parts)}" + (f" (base {base['id']}{', ' + currency if currency else ''})" if base.get("id") else "")
+
+
+def price_label(territory, price):
+    """US$3.99 for the US, 15.90 in ISR elsewhere (the territory's own currency)."""
+    return f"US${price}" if territory == "USA" else f"{price} in {territory}"
+
+
 def set_price(asc, iap_id, price):
-    """The purchase's first price: the US price point of exactly `price` dollars, the US as the base territory."""
-    status, points = asc.get_all(f"/v2/inAppPurchases/{iap_id}/pricePoints?filter[territory]=USA"
+    """The purchase's first price: the price point of exactly `price` in asc.territory (the US unless named), that
+    territory as the base."""
+    territory = asc.territory
+    status, points = asc.get_all(f"/v2/inAppPurchases/{iap_id}/pricePoints?filter[territory]={territory}"
                                  f"&fields[inAppPurchasePricePoints]=customerPrice&limit=200")
     if status != 200:
-        asc.errors.append(f"could not read the US price points: HTTP {status}: {errors_text(points)}")
+        asc.errors.append(f"could not read the {territory} price points: HTTP {status}: {errors_text(points)}")
         return
 
     def amount(point):
@@ -387,13 +424,17 @@ def set_price(asc, iap_id, price):
     if len(matching) != 1:
         near = sorted({p["attributes"]["customerPrice"] for p in points
                        if amount(p) is not None and abs(amount(p) - float(price)) < 1.01})
-        asc.errors.append(f"no single US price point of ${price} (close ones: {', '.join(near) or 'none'})")
+        place = "US" if territory == "USA" else territory
+        asc.errors.append(f"no single {place} price point of {'$' if territory == 'USA' else ''}{price} "
+                          f"(close ones: {', '.join(near) or 'none'})")
         return
-    local = "${price-usa}"  # Apple's way of naming the price created in the same request
-    asc.write(f"set the price to US${price} (US base price; Apple sets the other countries)", "POST", PRICE_WRITE,
+    local = "${price-" + territory.lower() + "}"  # Apple's way of naming the price created in the same request
+    base = "US" if territory == "USA" else territory
+    asc.write(f"set the price to {price_label(territory, price)} ({base} base price; Apple sets the other countries)",
+              "POST", PRICE_WRITE,
               {"data": {"type": "inAppPurchasePriceSchedules",
                         "relationships": {"inAppPurchase": {"data": {"type": "inAppPurchases", "id": iap_id}},
-                                          "baseTerritory": {"data": {"type": "territories", "id": "USA"}},
+                                          "baseTerritory": {"data": {"type": "territories", "id": territory}},
                                           "manualPrices": {"data": [{"type": "inAppPurchasePrices", "id": local}]}}},
                "included": [{"type": "inAppPurchasePrices", "id": local, "attributes": {"startDate": None},
                              "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": iap_id}},
@@ -427,13 +468,18 @@ def main(argv=None):
     parser.add_argument("--app", required=True, help="Xcode scheme, e.g. MinikAmudu")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--check-only", action="store_true")
-    parser.add_argument("--price", help="the owner's chosen US price, e.g. 3.99; set only when no price exists yet")
+    parser.add_argument("--price", help="the owner's chosen US price, e.g. 3.99, or TERRITORY:amount, e.g. ISR:15.90; "
+                                        "set only when no price exists yet")
     args = parser.parse_args(argv)
+    territory = "USA"
     if args.price is not None:
         args.price = args.price.strip().lstrip("$") or None
-    if args.price is not None and not re.fullmatch(r"\d{1,4}\.\d{2}", args.price):
-        print(f"--price {args.price}: write it like 3.99")
-        return 1
+    if args.price is not None:
+        match = re.fullmatch(r"(?:([A-Z]{3}):)?(\d{1,4}\.\d{2})", args.price)
+        if not match:
+            print(f"--price {args.price}: write it like 3.99 or ISR:15.90")
+            return 1
+        territory, args.price = match.group(1) or "USA", match.group(2)
     config = load_config(args.app)
     problems = check_config(config)
     in_project = project_product_id(args.app)
@@ -447,7 +493,7 @@ def main(argv=None):
     if args.check_only:
         return 0
     screenshot = IAP_ROOT / f"{args.app}-review.png"
-    asc = Asc(args.dry_run, price=args.price)
+    asc = Asc(args.dry_run, price=args.price, territory=territory)
     if args.dry_run:
         print("DRY RUN: App Store Connect is only read; every change below is printed, not made.")
     try:

@@ -97,6 +97,10 @@ import StoreKit
         .task {
             await commerce.start(); await model.start(hebrew: he, removeAds: commerce.isRemoveAdsActive)
             if model.experience == .full { model.applyStoreScreenshotScene() }
+            // The purchase's App Review screenshot only (`pong.removeAds.<US price>`): the Remove ads screen itself.
+            if model.experience == .full, StoreScreenshotScene.value(after: "pong.removeAds") != nil { commerceUnlocked = true; showCommerce = true }
+            // A check screen: a match's settings sheet with its control difficulty row.
+            if model.experience == .full, StoreScreenshotScene.name == "pong.settings" { openGameSettings() }
         }
         .onChange(of: he) { _, value in model.hebrew = value }
         .onChange(of: phase) { _, value in model.lifecycle(active: value == .active) }
@@ -371,14 +375,15 @@ import StoreKit
         }
         .onAppear { if roomTargets && !targets.contains(model.target) { model.target = 7 } }
     }
+    /// Tighter since the four control chips may take two rows: Start stays on a 6.9-inch iPhone's first screen.
     private var carousel: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: 10) {
             Text(t("Opponent", "יריב")).font(.headline)
             HStack {
                 Button { cycle(-1) } label: { Image(systemName: "chevron.left.circle.fill").font(.system(size: 34)).frame(width: 48, height: 60) }.accessibilityLabel(t("Previous player", "השחקן הקודם"))
-                VStack(spacing: 14) {
-                    MPAvatar(character: model.selectedPlayer.id, icon: 0).frame(height: 150)
-                    Text(model.selectedPlayer.name(hebrew: he)).font(.title2.bold()).padding(.vertical, 6)
+                VStack(spacing: 8) {
+                    MPAvatar(character: model.selectedPlayer.id, icon: 0).frame(height: 124)
+                    Text(model.selectedPlayer.name(hebrew: he)).font(.title2.bold()).padding(.vertical, 2)
                 }.frame(maxWidth: .infinity).id(model.selectedPlayer.id)
                     .transition(.asymmetric(insertion: .move(edge: carouselDirection > 0 ? .trailing : .leading).combined(with: .opacity), removal: .move(edge: carouselDirection > 0 ? .leading : .trailing).combined(with: .opacity)))
                     .gesture(DragGesture(minimumDistance: 30).onEnded { if abs($0.translation.width) > abs($0.translation.height) { cycle($0.translation.width < 0 ? 1 : -1) } })
@@ -840,9 +845,18 @@ import StoreKit
     private var guide: some View {
         GeometryReader { geometry in
             let landscape = geometry.size.width > geometry.size.height
+            // `guideControls` scrolls the lesson itself and keeps the two primary actions below it. It used to sit in one
+            // more ScrollView, where a long lesson pushed "Show me" and "Try it yourself" past the screen's bottom edge
+            // (store screenshot, 2026-12-25). The lesson goes first (`layoutPriority`): the court gives up height, down to
+            // 28% of the page, before the lesson has to scroll (6.1-inch and smaller iPhones, run 51695309209).
             Group {
-                if landscape { HStack(spacing: 8) { guideCourt; ScrollView { guideControls }.frame(width: min(350, geometry.size.width * 0.46)) } }
-                else { VStack(spacing: 8) { if model.scene != nil { guideCourt.frame(maxHeight: geometry.size.height * 0.48) }; ScrollView { guideControls } } }
+                if landscape { HStack(spacing: 8) { guideCourt; guideControls.frame(width: min(420, geometry.size.width * 0.5)) } }
+                else {
+                    VStack(spacing: 8) {
+                        if model.scene != nil { guideCourt.frame(minHeight: geometry.size.height * 0.28, maxHeight: geometry.size.height * 0.48) }
+                        guideControls.layoutPriority(1)
+                    }
+                }
             }.padding(.horizontal, 12).padding(.bottom, 12)
         }
     }
@@ -852,10 +866,24 @@ import StoreKit
         if let scene = model.scene { SpriteView(scene: scene).id(ObjectIdentifier(scene)).clipShape(RoundedRectangle(cornerRadius: 16)).allowsHitTesting(model.tutorialPhase == .attempt) }
         else { Image("mp_minik_motion_ready").resizable().scaledToFit().frame(maxHeight: 220).accessibilityHidden(true) }
     }
-    /// Android GuideDialog (2026-10): the lesson text and secondary actions scroll; the two primary actions stay below.
+    /// Android GuideDialog (2026-10): the lesson text scrolls and the actions stay below it (here Next and To the game
+    /// as well as the two primary actions).
     private var guideControls: some View {
         VStack(spacing: 12) {
-            ScrollView { guideContent }
+            // A lesson that fits keeps its own height, so the buttons follow it; a longer one scrolls above them. When it
+            // scrolls, its bottom edge fades out, so a line cut there reads as "more below", and the last line can scroll
+            // clear of the fade. All four buttons stay outside it: in landscape a scrolled lesson used to show only the
+            // empty tops of Next and To the game (run 51705889276).
+            ViewThatFits(in: .vertical) {
+                guideContent
+                ScrollView { guideContent.padding(.bottom, 20) }.scrollIndicatorsFlash(onAppear: true)
+                    .mask { VStack(spacing: 0) { Color.black; LinearGradient(colors: [.black, .black.opacity(0)], startPoint: .top, endPoint: .bottom).frame(height: 28) } }
+            }
+            // Side by side, so a lesson with its court fits a 6.9-inch iPhone without scrolling.
+            HStack(spacing: 12) {
+                if model.tutorialPhase == .explanation || model.tutorialPhase == .feedback { action(t("Next", "הבא")) { model.tutorialNext() } }
+                action(t("To the game", "למשחק")) { model.guideToGame() }
+            }
             HStack(spacing: 12) {
                 action(t("Show me", "הראו לי"), color: MPStyle.lilac) { model.tutorialStart(demo: true) }
                 action(model.tutorialPhase == .feedback ? t("Try again", "נסו שוב") : t("Try it yourself", "נסו בעצמכם"), color: MPStyle.mint) { model.tutorialStart(demo: false) }
@@ -883,8 +911,6 @@ import StoreKit
             if model.tutorialPhase == .feedback {
                 Label(guideFeedback, systemImage: model.tutorialSuccess ? "checkmark.circle.fill" : "arrow.counterclockwise.circle.fill").font(.headline).foregroundStyle(model.tutorialSuccess ? Color.green : MPStyle.pink)
             }
-            if model.tutorialPhase == .explanation || model.tutorialPhase == .feedback { action(t("Next", "הבא")) { model.tutorialNext() } }
-            action(t("To the game", "למשחק")) { model.guideToGame() }
             if model.experience == .full && model.tutorialStep == .serveMiddle && model.tutorialPhase == .explanation {
                 action(t("Learn team play", "לומדים משחק קבוצתי"), color: MPStyle.blue) { model.openJourney(.teams) }
             }
@@ -923,17 +949,26 @@ import StoreKit
             }
         }.padding(24) }.navigationTitle(t("How to play", "איך משחקים")).navigationBarTitleDisplayMode(.inline).toolbar { ToolbarItem(placement: .topBarLeading) { backButton { showHelp = false } } } }
     }
+    /// App Store review screenshot of the purchase only (`-MinikScreenshotScene pong.removeAds.4.99`): the Simulator has
+    /// no App Store product, so the screen shows the given US price as it would with the product loaded. Never set for users.
+    private var storePreviewPrice: String? {
+        guard commerce.removeAdsProduct == nil, let amount = StoreScreenshotScene.value(after: "pong.removeAds"),
+              let value = Decimal(string: amount, locale: Locale(identifier: "en_US_POSIX")) else { return nil }
+        let format = NumberFormatter(); format.numberStyle = .currency; format.currencyCode = "USD"; format.locale = Locale(identifier: "en_US")
+        return format.string(from: value as NSDecimalNumber)
+    }
     private var commerceSheet: some View {
-        NavigationStack { ScrollView { VStack(spacing: 18) {
+        let price = commerce.removeAdsProduct?.displayPrice ?? storePreviewPrice
+        return NavigationStack { ScrollView { VStack(spacing: 18) {
             Text(commerce.isRemoveAdsActive ? t("Ads are removed on this Apple account.", "הפרסומות הוסרו בחשבון Apple הזה.") : t("Remove ads with a one-time App Store purchase.", "הסירו פרסומות ברכישה חד־פעמית ב־App Store.")).multilineTextAlignment(.center)
             if !commerce.isRemoveAdsActive {
-                action(t("Remove ads", "הסרת פרסומות") + (commerce.removeAdsProduct.map { " · " + $0.displayPrice } ?? ""), color: MPStyle.mint) { Task { await commerce.purchaseRemoveAds() } }.disabled(commerce.removeAdsProduct == nil || commerce.isBusy)
-                if commerce.removeAdsProduct == nil { Text(t("The App Store product is currently unavailable. Please try again later.", "המוצר אינו זמין כרגע ב־App Store. נסו שוב מאוחר יותר.")).font(.callout) }
+                action(t("Remove ads", "הסרת פרסומות") + (price.map { " · " + $0 } ?? ""), color: MPStyle.mint) { Task { await commerce.purchaseRemoveAds() } }.disabled(price == nil || commerce.isBusy)
+                if price == nil { Text(t("The App Store product is currently unavailable. Please try again later.", "המוצר אינו זמין כרגע ב־App Store. נסו שוב מאוחר יותר.")).font(.callout) }
             }
             action(t("Restore purchases", "שחזור רכישות")) { Task { await commerce.restorePurchases() } }.disabled(commerce.isBusy)
             action(t("Redeem App Store code", "מימוש קוד App Store"), color: MPStyle.lilac) { showCommerce = false; DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { redeem = true } }
             if commerce.status == .pending { Text(t("Waiting for purchase approval.", "ממתינים לאישור הרכישה.")) }
-            if commerce.status == .failed { Text(t("The purchase could not be completed. Your entitlement has not been changed.", "לא ניתן היה להשלים את הרכישה. הזכאות שלכם לא שונתה.")) }
+            if commerce.status == .failed, storePreviewPrice == nil { Text(t("The purchase could not be completed. Your entitlement has not been changed.", "לא ניתן היה להשלים את הרכישה. הזכאות שלכם לא שונתה.")) }
         }.padding(24) }.navigationTitle(t("Remove ads", "הסרת פרסומות")).navigationBarTitleDisplayMode(.inline).toolbar { ToolbarItem(placement: .topBarLeading) { backButton { showCommerce = false } } } }
         // The grown-up gate uses a medium sheet; the unlocked options use the full height.
         .presentationDetents([.large])
@@ -942,35 +977,73 @@ import StoreKit
 
 /// A row of large choice buttons whose chosen option is unmistakable: filled pink, bold white text and a check
 /// mark. It replaces the system segmented picker, whose selection could not be seen on iPad (owner report 2026-10).
+/// All the options share one row while their labels fit there (`MPChoiceGrid`), otherwise they take more rows.
 struct MPChoiceBar<Value: Hashable>: View {
     let title: String
     let options: [(value: Value, label: String)]
     @Binding var selection: Value
+    var body: some View { MPChoiceGrid(title: title, options: options, selection: $selection, columns: options.count) }
+}
+
+/// One choice button of `MPChoiceGrid` and `MPChoiceBar`. Its label stays on one line and never breaks inside a word
+/// (owner rule, 2026-12-25: "Beginner" wrapped as "Be-ginner" on an iPhone); it shrinks to `minimumScale` at most, and
+/// the grid gives it a whole row's width before it would need more.
+struct MPChoiceChip: View {
+    let label: String
+    let chosen: Bool
+    static let minimumScale: CGFloat = 0.75
+    private static let padding: CGFloat = 8
+    private static let gap: CGFloat = 6
     var body: some View {
-        HStack(spacing: 8) {
-            ForEach(options.indices, id: \.self) { index in
-                let option = options[index]
-                let chosen = option.value == selection
-                Button { selection = option.value } label: {
-                    HStack(spacing: 6) {
-                        if chosen { Image(systemName: "checkmark.circle.fill") }
-                        Text(option.label).lineLimit(1).minimumScaleFactor(0.6)
-                    }
-                    .font(.system(.callout, design: .rounded, weight: .bold))
-                    .foregroundStyle(chosen ? Color.white : MPStyle.ink)
-                    .padding(.horizontal, 8)
-                    .frame(maxWidth: .infinity, minHeight: 50)
-                    .background(chosen ? MPStyle.pink : Color.white, in: Capsule())
-                    .overlay { Capsule().strokeBorder(chosen ? MPStyle.pink : MPStyle.ink.opacity(0.25), lineWidth: 2) }
-                    .contentShape(Capsule())
-                }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(chosen ? .isSelected : [])
-            }
+        HStack(spacing: Self.gap) {
+            if chosen { Image(systemName: "checkmark.circle.fill") }
+            Text(label).lineLimit(1).minimumScaleFactor(Self.minimumScale).offset(y: Self.inkOffset(label))
         }
-        .animation(.easeInOut(duration: 0.15), value: selection)
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel(title)
+        .font(.system(.callout, design: .rounded, weight: .bold))
+        .foregroundStyle(chosen ? Color.white : MPStyle.ink)
+        .padding(.horizontal, Self.padding)
+        .frame(maxWidth: .infinity, minHeight: 50)
+        .background(chosen ? MPStyle.pink : Color.white, in: Capsule())
+        .overlay { Capsule().strokeBorder(chosen ? MPStyle.pink : MPStyle.ink.opacity(0.25), lineWidth: 2) }
+        .contentShape(Capsule())
+    }
+    /// The narrowest chip that still shows `label` whole on one line: the text at `minimumScale`, with room for the check
+    /// mark, since any option can be the chosen one (so choosing never changes the columns). UIKit's metrics of the
+    /// chip's font: SF Pro Rounded Bold at the Callout size of the current text size setting.
+    static func narrowestWidth(_ label: String) -> CGFloat {
+        let font = labelFont()
+        let text = ceil((label as NSString).size(withAttributes: [.font: font]).width)
+        let check = ceil(UIImage(systemName: "checkmark.circle.fill", withConfiguration: UIImage.SymbolConfiguration(font: font))?.size.width ?? font.pointSize * 1.25)
+        // 4 points to spare for rounding.
+        return padding * 2 + check + gap + ceil(text * minimumScale) + 4
+    }
+    /// The label's font in UIKit (`.system(.callout, design: .rounded, weight: .bold)`).
+    static func labelFont() -> UIFont {
+        let size = UIFont.preferredFont(forTextStyle: .callout).pointSize
+        let system = UIFont.systemFont(ofSize: size, weight: .bold)
+        return system.fontDescriptor.withDesign(.rounded).map { UIFont(descriptor: $0, size: size) } ?? system
+    }
+    /// UI rule 1: the body of the label's letters, not its line box, in the middle of the capsule (`TextInk`). Hebrew,
+    /// drawn in the system's Hebrew font, sat 1 to 2 points low (run 51695309209). Measured once per label and size.
+    private static var inkOffsets: [String: CGFloat] = [:]
+    static func inkOffset(_ label: String) -> CGFloat {
+        let font = labelFont()
+        let key = "\(font.pointSize)|" + label
+        if let known = inkOffsets[key] { return known }
+        let value = TextInk.bodyOffset(label, font: font)
+        inkOffsets[key] = value
+        return value
+    }
+    /// `most` columns while every label fits its cell in `width`, otherwise the next fewer that share the options out
+    /// evenly (four chips: 4, then 2), and one per row at last.
+    static func columns(for labels: [String], most: Int, width: CGFloat, spacing: CGFloat) -> Int {
+        let most = max(1, min(most, labels.count))
+        guard width > 0, most > 1 else { return most }
+        let needed = labels.map(narrowestWidth).max() ?? 0
+        for count in stride(from: most, through: 2, by: -1) where count == most || labels.count % count == 0 {
+            if needed <= (width - spacing * CGFloat(count - 1)) / CGFloat(count) { return count }
+        }
+        return 1
     }
 }
 
@@ -1077,31 +1150,28 @@ struct MPArenaPageBackdrop: View {
     }
 }
 
-/// Large choice buttons in a grid (two or four columns) for the longer Android selector lists (arenas, controls); the
-/// chosen one is filled pink with a check mark, like `MPChoiceBar`.
+/// Large choice buttons in equal columns, at most `columns` in a row, for the longer Android selector lists (arenas,
+/// controls); the chosen one is filled pink with a check mark (`MPChoiceChip`). The row takes fewer columns when a
+/// label would not fit its chip on one line (the four controls are two by two on an iPhone, four in a row on an iPad).
 struct MPChoiceGrid<Value: Hashable>: View {
     let title: String
     let options: [(value: Value, label: String)]
     @Binding var selection: Value
     var columns = 2
+    @State private var width: CGFloat = 0
+    private static var spacing: CGFloat { 8 }
     var body: some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: max(1, min(columns, options.count))), spacing: 8) {
+        let count = MPChoiceChip.columns(for: options.map { $0.label }, most: columns, width: width, spacing: Self.spacing)
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Self.spacing), count: count), spacing: Self.spacing) {
             ForEach(options.indices, id: \.self) { index in
                 let option = options[index], chosen = option.value == selection
-                Button { selection = option.value } label: {
-                    HStack(spacing: 6) {
-                        if chosen { Image(systemName: "checkmark.circle.fill") }
-                        Text(option.label).lineLimit(2).minimumScaleFactor(0.6).multilineTextAlignment(.center)
-                    }
-                    .font(.system(.callout, design: .rounded, weight: .bold))
-                    .foregroundStyle(chosen ? Color.white : MPStyle.ink)
-                    .padding(.horizontal, 6).frame(maxWidth: .infinity, minHeight: 50)
-                    .background(chosen ? MPStyle.pink : Color.white, in: Capsule())
-                    .overlay { Capsule().strokeBorder(chosen ? MPStyle.pink : MPStyle.ink.opacity(0.25), lineWidth: 2) }
-                    .contentShape(Capsule())
-                }.buttonStyle(.plain).accessibilityAddTraits(chosen ? .isSelected : [])
+                Button { selection = option.value } label: { MPChoiceChip(label: option.label, chosen: chosen) }
+                    .buttonStyle(.plain).accessibilityAddTraits(chosen ? .isSelected : [])
             }
         }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+        // Hidden until its width is known, so the chips never show a frame in too many columns.
+        .opacity(width > 0 ? 1 : 0)
         .animation(.easeInOut(duration: 0.15), value: selection)
         .accessibilityElement(children: .contain).accessibilityLabel(title)
     }

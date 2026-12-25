@@ -1,0 +1,27 @@
+Minik Ping Pong is a table tennis game for children and families (children playing with parents, siblings and friends), rated 4+. It is not in the Kids category. No login or account is needed, and everything except online rooms works offline.
+
+HOW TO PLAY
+- Home > "Start & learn" > "Learn how to play with Mega Minik": a short guided lesson (serve, return, aim).
+- Home > "Play" > "New friendly game" > choose an arena and a house player > "Start". Drag on the screen to move your player. With the default Beginner controls the game times the hit; Standard and Pro add swipes for aimed shots and spin.
+- Also on Home: "Daily skill journey" (short daily challenges), "Play as a team", "New tournament" and "Color ranking" (points from games unlock a challenge for the next colour).
+
+ONLINE PLAY (PRIVATE ROOMS ONLY)
+A friendly game, team game or tournament can be played online only with people who already know each other: the host creates a room and shares its six-character code outside the app; the others type the code. There is no public matchmaking, no lobby list, no friend search, no chat and no free text. Each device gets a random anonymous ID (Firebase Anonymous Authentication) and a nickname chosen from fixed word lists (for example "Happy Panda"). Rooms nobody has used for 14 days are removed.
+
+ADS AND THE ONE PURCHASE
+The app shows Google AdMob interstitial ads only between matches: never during play, never before the third finished match, and at least two minutes apart. Every ad request is child-directed (tagged for child-directed treatment, maximum content rating G) and non-personalised. The app does not ask for tracking permission and does not use the advertising identifier. About one ad break in thirty (at most once a day) shows a card for one of our own Minik apps instead of an ad.
+One non-consumable in-app purchase, "Remove Ads" (remove_ads_pingpong), removes the ads for good. Nothing else is for sale: no subscriptions, no coins, no locked content.
+To reach it: Home > open "Advanced" (tap the section title) > "Parents / adults · Remove ads" > answer the grown-up question (a sum of two numbers) > "Remove ads · <price>". "Restore purchases" and "Redeem App Store code" are on the same screen. After 14 days a reminder may offer the same purchase, behind a grown-up question too.
+A grown-up question also protects "Settings · Feedback & sharing" (rate, share, send feedback by e-mail) and "More Minik apps & games", which opens our apps' pages in Safari or the App Store.
+
+EXTERNAL SERVICES
+- Firebase Authentication (anonymous) and Firebase Realtime Database (Google): online rooms, the chosen nickname and avatar, the ranking colour that room players see, and the list of our other apps.
+- Google AdMob: the child-directed, non-personalised ads described above.
+- Apple StoreKit: the Remove Ads purchase, restore and offer codes.
+No analytics or crash-reporting SDK. The app asks for no permissions (no camera, microphone, contacts, photos or location).
+
+REGIONAL DIFFERENCES
+None. The game, the ads and the purchase are the same in every country. The interface is in English, or in Hebrew on a device set to Hebrew.
+
+CONTENT
+All characters, art, animations, music and texts are our own.

@@ -1,0 +1,19 @@
+{
+  "about": "Minik Ping Pong's remove-ads purchase, filled in by Scripts/appstore-iap.py (workflow 'App Store in-app purchase'). The price is NOT here: it follows the Android app's Remove Ads (Google Play, Israel ₪15.90, C:/Projects/MinikPingPong/delivery/direct-play-20261103/verification.json) and is given as the workflow's price input (ISR:15.90). The product ID must match MINIK_REMOVE_ADS_PRODUCT_IDENTIFIER of MinikPingPong in project.yml.",
+  "bundleId": "com.appsbybros.minik.pingpong",
+  "productId": "remove_ads_pingpong",
+  "referenceName": "Minik Ping Pong remove ads",
+  "type": "NON_CONSUMABLE",
+  "familySharable": false,
+  "reviewNote": "One-time, non-consumable purchase that removes the ads for good. Without it, the app shows a child-directed, non-personalised interstitial ad between some finished matches (never during play, never before the third finished match, at least two minutes apart); with it, no ads are shown. To reach it: Home > open \"Advanced\" > \"Parents / adults · Remove ads\" > answer the grown-up question > \"Remove ads · <price>\". \"Restore purchases\" and \"Redeem App Store code\" are on the same screen.",
+  "localizations": {
+    "en-US": {
+      "name": "Remove Ads",
+      "description": "Removes all ads from Minik Ping Pong for good"
+    },
+    "he": {
+      "name": "הסרת פרסומות",
+      "description": "מסירה לתמיד את כל הפרסומות מ־Minik Ping Pong"
+    }
+  }
+}

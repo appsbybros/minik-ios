@@ -144,7 +144,10 @@
                      "he": ["מתחילים לשחק בנחת", "מזיזים והמחבט חובט", "ברמת מתחילים המשחק עוזר בתזמון."]}},
         {"id": "03-rivals", "scene": "pong.rival", "wait": 6,
          "caption": {"en": ["MEET YOUR NEXT RIVAL", "Choose your challenge", "Every house player has their own strengths."],
-                     "he": ["מכירים את שחקני הבית", "בוחרים את האתגר", "לכל שחקן חוזקות וסגנון משלו."]}}
+                     "he": ["מכירים את שחקני הבית", "בוחרים את האתגר", "לכל שחקן חוזקות וסגנון משלו."]}},
+        {"id": "04-home", "scene": "home", "wait": 6,
+         "caption": {"en": ["PLAY, LEARN AND RANK UP", "All your Ping Pong in one place", "Lessons, daily challenges, friends and tournaments."],
+                     "he": ["משחקים, לומדים ומתקדמים", "כל הפינג פונג במקום אחד", "שיעורים, אתגרים יומיים, חברים וטורנירים."]}}
       ]
     },
     "MinikRetroPingPong": {

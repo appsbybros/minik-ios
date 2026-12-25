@@ -1,0 +1,24 @@
+Multi Ping Pong is a table tennis game for two, three or four players around one table (the classic table for two, a Y-shaped table for three, a cross-shaped table for four), for children and families playing together, rated 4+. It is not in the Kids category. No login or account is needed. Lessons, the daily journey and team games with house players work offline; friendly games and tournaments are rooms and need an internet connection.
+
+HOW TO PLAY
+- Home > "Start & learn" > "Learn how to play with Minik": a guided lesson on the cross-shaped table.
+- Home > "Play" > "New friendly game" > choose the table and the game type > "Create game". In the room, tap "Add house player" for each free seat (or share the room code with friends); the game starts when every seat is taken. Drag on the screen to move your player. With the default Beginner controls you move into place for an automatic hit; Standard and Pro add taps, swipes and timing.
+- For 2-on-2: "New friendly game" > a table of 3 or 4 > game type "Team play" > "Play with house players".
+- Also on Home: "Daily skill journey" (short daily challenges), "New tournament" and "Nickname & avatar".
+
+ONLINE PLAY (PRIVATE ROOMS ONLY)
+Friendly games, team games and tournaments can be played online only with people who already know each other: the host creates a room and shares its six-character code outside the app; the others type the code. There is no public matchmaking, no lobby list, no friend search, no chat and no free text. Each device gets a random anonymous ID (Firebase Anonymous Authentication) and a nickname chosen from fixed word lists (for example "Happy Panda"). Rooms nobody has used for 14 days are removed.
+
+NO ADS, NOTHING FOR SALE
+The app shows no ads and contains no ad SDK. It sells nothing: no in-app purchases, no subscriptions, nothing locked. Every feature is free.
+A grown-up question protects "Settings · Feedback & sharing" (rate, share, send feedback by e-mail) and "More Minik apps & games", which opens our apps' pages in Safari or the App Store.
+
+EXTERNAL SERVICES
+- Firebase Authentication (anonymous) and Firebase Realtime Database (Google): online rooms, the chosen nickname and avatar, and the list of our other apps.
+No analytics, crash-reporting or advertising SDK. The app asks for no permissions (no camera, microphone, contacts, photos or location).
+
+REGIONAL DIFFERENCES
+None. The game is the same in every country. The interface follows the device language: English, Hebrew, Arabic, Spanish, Hindi or Dutch (English otherwise).
+
+CONTENT
+All characters, art, animations, music and texts are our own.
