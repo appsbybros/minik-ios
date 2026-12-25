@@ -79,7 +79,7 @@ enum MPRoute { case menu, lobby, game, guide, result, journey, createTournament,
     private var repo: any MPRepository, subscriptions: [MPSubscription] = [], link: MPMatchLink?
     private var localStore: MPLocalRepository?
     private var rankWatch: MPSubscription?, watchedRank = ""
-    private var presenceSubscription: MPSubscription?
+    private var presenceSubscription: MPSubscription?, acquiringPresence = false
     private var foreground = true, started = false, handlingReady = false, handlingStart = false, observedRoster = Set<String>(), observedReady = Set<String>()
     private var liveID = "", pausedMatchID = "", handledResults = Set<String>(), renderAt: Int64 = 0, activityAt: Int64 = 0, demoGesture = false, closing = false
     /// Android ModernActivity opens the guide before its local match unless hidden. `resumeAfterGuide`
@@ -597,7 +597,7 @@ enum MPRoute { case menu, lobby, game, guide, result, journey, createTournament,
         if route == .lobby, let s = session, s.complete { dismissCompleted(); return }
         // Android: Back from a qualification match returns to Color Challenge, where it can be resumed or forfeited.
         if route == .game, let s = session, challenge(s) { closeObservers(); session = nil; scene = nil; fixture = nil; rankRevision += 1; route = .colorChallenge; return }
-        if route == .game && session != nil { pausedMatchID = fixture?.id ?? ""; link?.close(); link = nil; route = .lobby; presenceSubscription?.close(); presenceSubscription = nil; return }
+        if route == .game && session != nil { pausedMatchID = fixture?.id ?? ""; link?.close(); link = nil; route = .lobby; releasePresence(); return }
         if route == .guide {
             preferences.skipGuide = skipGuide; scene = nil
             // Android navigateBack from a guide opened before a match ends the guide and continues that match.
@@ -658,16 +658,31 @@ enum MPRoute { case menu, lobby, game, guide, result, journey, createTournament,
         audio.guideMusic(active && route == .guide && tutorialPhase != .attempt)
         activityAt = MPClock.now
     }
-    private func acquirePresence(_ s: MPSession) { if presenceSubscription == nil { presenceSubscription = repo.presence(s.kind, s.code) } }
+    /// As Multi Ping Pong's MPController (4ed07044): the local repository (no Firebase, or a Color Challenge) reports the
+    /// presence write to the room's observer at once, which calls `receive` and this again before `presenceSubscription`
+    /// is set. Without the guard that recursed until the stack ran out (a crash on entering a local room).
+    private func acquirePresence(_ s: MPSession) {
+        guard presenceSubscription == nil, !acquiringPresence else { return }
+        acquiringPresence = true
+        let subscription = repo.presence(s.kind, s.code)
+        acquiringPresence = false
+        if presenceSubscription == nil { presenceSubscription = subscription } else { subscription.close() }
+    }
+    /// Cleared before closing: closing a local presence saves the room, whose observer may come back here.
+    private func releasePresence() {
+        let previous = presenceSubscription
+        presenceSubscription = nil
+        previous?.close()
+    }
     /// Android PlayActivity.syncLobbyPresence (7f5dd0a): outside the court, presence is held only while this player
     /// has no PLAYING match, so a lobby visit never keeps the other court running. iOS uses one presence for lobby and
     /// court, so a court that is about to launch keeps it rather than dropping and reopening it.
     private func syncLobbyPresence(_ s: MPSession) {
         guard route != .game else { return }
-        if s.needsLobbyPresence(repo.uid) { acquirePresence(s) } else { presenceSubscription?.close(); presenceSubscription = nil }
+        if s.needsLobbyPresence(repo.uid) { acquirePresence(s) } else { releasePresence() }
     }
     private func closeObservers() {
-        link?.close(); link = nil; subscriptions.forEach { $0.close() }; subscriptions = []; presenceSubscription?.close(); presenceSubscription = nil
+        link?.close(); link = nil; subscriptions.forEach { $0.close() }; subscriptions = []; releasePresence()
         rankWatch?.close(); rankWatch = nil; watchedRank = ""
     }
     func togglePause() {

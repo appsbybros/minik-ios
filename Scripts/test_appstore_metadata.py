@@ -156,8 +156,8 @@ class Metadata(unittest.TestCase):
         versions = m.app_versions()
         # Each app's visible version is its Android app's versionName (the owner, 2026-12-23). Minik Maze's comes
         # from its Godot game files (Maze/game/export_presets.cfg).
-        self.assertEqual(versions["MinikPlus"], "1.25.12")
-        self.assertEqual(versions["MinikPlusEnglish"], "1.25.12")
+        self.assertEqual(versions["MinikPlus"], "1.25.13")
+        self.assertEqual(versions["MinikPlusEnglish"], "1.25.13")
         self.assertEqual(versions["MinikMathPlus"], "1.0.2")
         self.assertEqual(versions["MinikMath"], "1.0.9")
         self.assertEqual(versions["MinikPingPong"], "1.0.19")
@@ -395,7 +395,7 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(code, 0, text)
         self.assertEqual([call for call in connect.calls if call[0] != "GET"], [])
         self.assertIn("DRY RUN", text)
-        self.assertIn("would rename the editable version 1.0 to 1.25.12", text)
+        self.assertIn("would rename the editable version 1.0 to 1.25.13", text)
         self.assertIn("Nothing was submitted for review.", text)
 
     def test_unknown_app(self):

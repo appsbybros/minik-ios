@@ -36,7 +36,8 @@ enum MPCodec {
 final class MPSubscription {
     private var cancel: (() -> Void)?
     init(_ cancel: @escaping () -> Void = {}) { self.cancel = cancel }
-    func close() { cancel?(); cancel = nil }
+    /// Cleared before it runs: a local cancel saves the room, whose observer may close this again from inside it.
+    func close() { let pending = cancel; cancel = nil; pending?() }
     deinit { cancel?() }
 }
 @MainActor protocol MPRepository: AnyObject {

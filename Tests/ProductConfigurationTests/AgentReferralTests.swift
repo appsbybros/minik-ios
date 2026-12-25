@@ -373,7 +373,9 @@ final class AgentReferralTests: XCTestCase {
         XCTAssertEqual(reader.calls, 0, "nothing bought")
 
         recorder.entitlementsVerified(EntitlementState(activeEntitlementIDs: [.minikPlusFullAccess]))
-        for _ in 0..<50 where engine.writtenPurchase == nil { try await Task.sleep(for: .milliseconds(20)) }
+        // The read runs in a detached .utility task, which a busy test runner can start after more than a second
+        // (CI run 51798449596): wait up to 10 s for it.
+        for _ in 0..<500 where engine.writtenPurchase == nil { try await Task.sleep(for: .milliseconds(20)) }
         XCTAssertEqual(reader.calls, 1)
         XCTAssertEqual(reader.oneTimeIDs, ["plus.full", "plus.remove-ads"])
         XCTAssertEqual(reader.monthlyID, "plus.monthly")
@@ -433,7 +435,7 @@ final class AgentReferralTests: XCTestCase {
 
     @MainActor
     private func waitFor(_ condition: @MainActor () -> Bool, file: StaticString = #filePath, line: UInt = #line) async throws {
-        for _ in 0..<100 where !condition() {
+        for _ in 0..<500 where !condition() { // up to 10 s: CI runners can be slow (run 51798449596)
             try await Task.sleep(for: .milliseconds(20))
         }
         XCTAssertTrue(condition(), file: file, line: line)

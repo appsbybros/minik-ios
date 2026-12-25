@@ -173,35 +173,28 @@ struct LanguageLetterPairsContentProvider: Sendable {
         )
     }
 
+    /// Android `LetterPairsFragment.buildRoundTiles`: every word of the level that has a picture, grouped by its
+    /// first letter, and four random letters that each have two different pictures. The letters used to come from
+    /// one random category first, each in alphabetical order, so the same few letters (English L and P, Hebrew
+    /// ל and ת) were on almost every board once every category had its pictures.
     private func selectedGroups(
         from levelContent: LanguageWordLevelContent,
         requiredCount: Int,
         learnedLanguage: LanguageIdentifier
     ) -> [LanguageWordLevelContent.InitialGroupSelection]? {
-        guard let sources = levelContent.initialGroupSources(
-            constrainedTo: categoryID,
+        guard let groups = LanguageWordLevelContent.initialGroups(
+            from: levelContent.letterPairItems(constrainedTo: categoryID),
             learnedLanguage: learnedLanguage,
             initialProvider: Self.initialLetter(for:language:)
-        ) else {
+        ), groups.count >= requiredCount else {
             return nil
         }
 
-        let preferredSourceID: String?
-        if let categoryID {
-            preferredSourceID = "category.\(categoryID.rawValue)"
-        } else if let source = sources.randomElement() {
-            preferredSourceID = source.sourceID
-        } else {
-            preferredSourceID = nil
+        return groups.keys.shuffled().prefix(requiredCount).compactMap { initial in
+            groups[initial].map {
+                LanguageWordLevelContent.InitialGroupSelection(initial: initial, items: $0)
+            }
         }
-
-        return levelContent.selectInitialGroups(
-            requiredCount: requiredCount,
-            constrainedTo: categoryID,
-            preferredSourceID: preferredSourceID,
-            learnedLanguage: learnedLanguage,
-            initialProvider: Self.initialLetter(for:language:)
-        )
     }
 
     private func makeRoundGroups(

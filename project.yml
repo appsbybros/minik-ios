@@ -167,7 +167,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: $(MINIK_PLUS_BUNDLE_IDENTIFIER)
         # Minik Plus and Minik Plus English only: the Android app's versionName (the owner, 2026-12-23: each iOS
         # app's visible version is its Android versionName); the other apps keep the shared version.
-        MINIK_MARKETING_VERSION: "1.25.12"
+        MINIK_MARKETING_VERSION: "1.25.13"
         # App Store product IDs are unique per developer account. The free week is the free
         # Non-Consumable "7-day Trial" (App Review 3.1.1). Whoever bought the earlier Remove Ads
         # (remove_ads_minik) has full access forever; it is no longer sold.
@@ -290,7 +290,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: $(MINIK_PLUS_ENGLISH_BUNDLE_IDENTIFIER)
         # Minik Plus and Minik Plus English only: the Android app's versionName (the owner, 2026-12-23: each iOS
         # app's visible version is its Android versionName); the other apps keep the shared version.
-        MINIK_MARKETING_VERSION: "1.25.12"
+        MINIK_MARKETING_VERSION: "1.25.13"
         # App Store product IDs are unique per developer account. The free week is the free
         # Non-Consumable "7-day Trial" (App Review 3.1.1). Whoever bought the earlier Remove Ads
         # (remove_ads_minik_english) has full access forever; it is no longer sold.

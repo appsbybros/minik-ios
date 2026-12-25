@@ -243,11 +243,18 @@ final class LanguageTowerContentProviderTests: XCTestCase {
         ).prefix(3))
         var practice = try XCTUnwrap(LanguageTowerPracticeSession(rounds: rounds))
         var contentIDs = [practice.currentContentItemID]
+        // The pool boundary belongs to the one advance that used up the pool (TowerView reads it right after that
+        // advance); the next advance clears it, so it is collected here as the Soccer test does.
+        var observedBoundary: LanguageAutoPoolBoundary?
 
         for _ in 0 ..< practice.poolSize + 1 {
             try completeCurrentRound(in: &practice)
             XCTAssertTrue(practice.currentSession.isComplete)
             XCTAssertTrue(practice.advanceToNextRound())
+            if let boundary = practice.lastAdvanceBoundary {
+                XCTAssertNil(observedBoundary, "Only the advance that used up the pool reports it.")
+                observedBoundary = boundary
+            }
             XCTAssertEqual(practice.currentSession.orderedProgressCount, 1)
             XCTAssertNil(practice.currentSession.answerResult)
             XCTAssertFalse(practice.currentSpeechCue.text.isEmpty)
@@ -262,8 +269,8 @@ final class LanguageTowerContentProviderTests: XCTestCase {
         for (previous, next) in zip(contentIDs, contentIDs.dropFirst()) {
             XCTAssertNotEqual(previous, next)
         }
-        XCTAssertEqual(practice.lastAdvanceBoundary?.activity, .tower)
-        XCTAssertEqual(practice.lastAdvanceBoundary?.items.count, practice.poolSize)
+        XCTAssertEqual(observedBoundary?.activity, .tower)
+        XCTAssertEqual(observedBoundary?.items.count, practice.poolSize)
     }
 
     func testCompletionEmitsExactlyOnceAndNextWordGetsFreshIdentity() throws {

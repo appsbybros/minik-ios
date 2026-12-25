@@ -144,11 +144,30 @@ final class LanguageWordContentProviderTests: XCTestCase {
                   case .semanticValue(.contentItem(let expectedID)) = challenge.expectedAnswer else {
                 return XCTFail("Expected an image prompt and content-item answer.")
             }
-            let item = try XCTUnwrap(LanguageWordContentProvider.levelAFruits.first {
+            let item = try XCTUnwrap(levelAPictureItems.first {
                 $0.image == image
             })
             XCTAssertEqual(expectedID, item.id)
         }
+    }
+
+    /// Android WriteScreen loads every category of the child's level (`loadWordItemsForScreenAndUser` with all
+    /// categories), so level A is every level-A word with a picture, not only the fruits it started with.
+    func testLevelAWordsComeFromEveryPictureCategoryOfTheLevel() throws {
+        var categories = Set<String>()
+        for skill in [LanguageSkillIDs.wordRecognition, LanguageSkillIDs.wordImageAssociation] {
+            for _ in 0 ..< 150 {
+                let challenge = try makeChallenge(language: .english, skill: skill)
+                guard case .semanticValue(.contentItem(let expectedID)) = challenge.expectedAnswer else {
+                    return XCTFail("Expected a content-item answer.")
+                }
+                let item = try XCTUnwrap(levelAPictureItems.first { $0.id == expectedID })
+                XCTAssertEqual(item.androidLevel, "A")
+                categories.insert(item.category)
+            }
+        }
+
+        XCTAssertGreaterThan(categories.count, 1)
     }
 
     func testPictureToWordSpeechAndProgressUseThePromptWord() throws {
@@ -158,7 +177,7 @@ final class LanguageWordContentProviderTests: XCTestCase {
                   case .semanticValue(.contentItem(let expectedID)) = challenge.expectedAnswer else {
                 return XCTFail("Expected an image prompt and content-item answer.")
             }
-            let item = try XCTUnwrap(LanguageWordContentProvider.levelAFruits.first {
+            let item = try XCTUnwrap(levelAPictureItems.first {
                 $0.image == image
             })
             let learnedText = try XCTUnwrap(
@@ -249,13 +268,16 @@ final class LanguageWordContentProviderTests: XCTestCase {
             language: .english,
             skill: LanguageSkillIDs.wordImageAssociation
         )
-        guard case .semanticValue(let expected) = challenge.expectedAnswer else {
-            return XCTFail("Expected a semantic answer.")
+        guard case .semanticValue(let expected) = challenge.expectedAnswer,
+              case .contentItem(let expectedID) = expected else {
+            return XCTFail("Expected a content-item answer.")
         }
         let choiceValues = challenge.choices.map(\.semanticValue)
-        let catalogByID = Dictionary(uniqueKeysWithValues:
-            LanguageWordContentProvider.levelAFruits.map { ($0.id, $0) }
+        let catalogByID = Dictionary(
+            levelAPictureItems.map { ($0.id, $0) },
+            uniquingKeysWith: { first, _ in first }
         )
+        let expectedCategory = try XCTUnwrap(catalogByID[expectedID]?.category)
 
         XCTAssertEqual(challenge.validationRule, .exactIdentity)
         XCTAssertEqual(choiceValues.filter { $0 == expected }.count, 1)
@@ -264,7 +286,8 @@ final class LanguageWordContentProviderTests: XCTestCase {
             guard case .contentItem(let id) = value else {
                 return XCTFail("Expected a content-item choice identity.")
             }
-            XCTAssertEqual(catalogByID[id]?.category, "fruits")
+            // Android WriteScreen: the wrong pictures come from the answer's own category.
+            XCTAssertEqual(catalogByID[id]?.category, expectedCategory)
         }
     }
 
@@ -278,7 +301,7 @@ final class LanguageWordContentProviderTests: XCTestCase {
                   case .semanticValue(.contentItem(let expectedID)) = challenge.expectedAnswer else {
                 return XCTFail("Expected a learned-word prompt and content-item answer.")
             }
-            let expectedItem = try XCTUnwrap(LanguageWordContentProvider.levelAFruits.first {
+            let expectedItem = try XCTUnwrap(levelAPictureItems.first {
                 $0.id == expectedID
             })
 
@@ -374,6 +397,11 @@ final class LanguageWordContentProviderTests: XCTestCase {
 
     private var provider: LanguageWordContentProvider {
         LanguageWordContentProvider(configuration: .configuration(for: .minikPlus))
+    }
+
+    /// Every level-A word that has a picture on iOS: the pool the level-A games draw from.
+    private var levelAPictureItems: [LanguageWordCatalogItem] {
+        LanguageWordLevelContent.wordsLevelA.items.filter(\.isImageReady)
     }
 
     private func makeChallenge(
