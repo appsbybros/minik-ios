@@ -104,7 +104,7 @@ protocol MinikAgentSalesReading: Sendable {
 struct MinikStoreKitAgentSalesReader: MinikAgentSalesReading {
     func sales(oneTimeProductIDs: Set<String>, monthlyProductID: String?) async -> [MinikAgentSale] {
         var found: [String: MinikAgentSale] = [:]
-        for await result in Transaction.all {
+        for await result in StoreKit.Transaction.all {
             guard case .verified(let transaction) = result, transaction.revocationDate == nil else { continue }
             let type: MinikAgentPurchaseType
             if oneTimeProductIDs.contains(transaction.productID) {
@@ -140,7 +140,7 @@ struct MinikStoreKitAgentSalesReader: MinikAgentSalesReading {
         )
     }
 
-    private static func offer(of transaction: Transaction) -> (id: String?, type: String?) {
+    private static func offer(of transaction: StoreKit.Transaction) -> (id: String?, type: String?) {
         if #available(iOS 17.2, *) {
             guard let offer = transaction.offer else { return (nil, nil) }
             return (offer.id, name(offer.type))
@@ -148,7 +148,7 @@ struct MinikStoreKitAgentSalesReader: MinikAgentSalesReading {
         return (transaction.offerID, transaction.offerType.map(name))
     }
 
-    private static func name(_ type: Transaction.OfferType) -> String {
+    private static func name(_ type: StoreKit.Transaction.OfferType) -> String {
         if type == .code { return "code" }
         if type == .introductory { return "introductory" }
         if type == .promotional { return "promotional" }

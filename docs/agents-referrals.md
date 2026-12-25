@@ -42,15 +42,16 @@ Replace `dana` with the agent's id. When the family installs from this link, Goo
 the app reads it once at its first launch (Google's Install Referrer, nothing for the parent to do).
 
 **Both apps: the agent's code in the Parent Area.** The parent opens the Parent Area (behind the grown-up check):
-- Android: the last line of the Parent Area window, "Have a referral code?".
+- Android: the "For Parents" window (behind the grown-up check), the line "Have a referral code?" under the
+  settings, just above Levels and Learning Progress.
 - iOS: Parent Area > Purchases, the small "Have a referral code?" link at the end of the page.
 
 The parent types the agent's id (for example `dana`). The app checks it against `referrers` and saves it only when the
 agent exists. It cannot be changed after that. This is the only way on iOS (Apple gives the app nothing like Play's
 install referrer), and on Android it helps when the family did not install from the link.
 
-Why there: it is where purchases and codes already are, behind the grown-up check, so a child never sees it and a
-parent who was given a code finds it next to "Redeem code". It is a small line, so it does not bother everyone else.
+Why there: it is behind the grown-up check, so a child never sees it, and it is where a parent looks for the app's
+settings (on iOS next to "Redeem code"). It is a small line, so it does not bother everyone else.
 
 ## What is written
 
