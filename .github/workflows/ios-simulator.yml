@@ -221,6 +221,11 @@ jobs:
                   name = device.get("name", "")
                   if not device.get("isAvailable"):
                       continue
+                  if name.startswith("iPhone") and re.search(r"Duo|Fold|Flip", name):
+                      # Two-screen models are left out, as in ios-run-check.yml: `simctl io screenshot` refuses them
+                      # ("Cannot choose between 2 displays", run 51838600015). Their own runtime (iOS-27-2-iPhone19-4)
+                      # also sorted above every one-screen iPhone's.
+                      continue
                   if name.startswith("iPhone"):
                       model_match = re.search(r"iPhone\s+(\d+)", name)
                       model_number = int(model_match.group(1)) if model_match else 0
