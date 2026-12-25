@@ -306,7 +306,13 @@ import SpriteKit
                                 }
                                 section = section == "profile" ? nil : "profile"
                             }.accessibilityLabel(t("Choose your nickname and avatar", "בחירת כינוי ודמות"))
-                            if section == "profile" { profileEditor }
+                            if section == "profile" {
+                                VStack(spacing: 0) {
+                                    storeMark(MPStoreScreenshot.avatarAnchor, above: true)
+                                    profileEditor
+                                    storeMark(MPStoreScreenshot.avatarEnd, above: false)
+                                }
+                            }
                         }
                         MPXSection(title: t("Play", "משחקים"), color: MPXMenu.play, preferences: model.preferences, defaultOpen: true) {
                             // Android 7254ab2: each opens its own setup page (the open-game limit is checked first).
@@ -334,18 +340,26 @@ import SpriteKit
             }
             .scrollDismissesKeyboard(.interactively)
             .onAppear { loadForms() }
-            // App Store captures only (multi.avatar): the avatar choice of the opened profile editor in view.
+            // App Store captures only (multi.avatar): the opened profile editor whole in view. A phone's editor fills the menu, so
+            // its top goes just below the menu's top edge; an iPad has room for the whole open Start & learn section, so the
+            // editor's end goes just above the bottom edge and the section's top stays in view (no faded button under the title).
             .onChange(of: section) { _, open in
                 guard open == "profile", StoreScreenshotScene.name == "multi.avatar" else { return }
+                let pad = UIDevice.current.userInterfaceIdiom == .pad
                 // Again after the opened editor and a slow first launch have settled (one Hebrew capture stayed at the top).
                 Task { @MainActor in
                     for delay in [400, 800, 1_300] as [UInt64] {
                         try? await Task.sleep(nanoseconds: delay * 1_000_000)
-                        reader.scrollTo(MPStoreScreenshot.avatarAnchor, anchor: .top)
+                        if pad { reader.scrollTo(MPStoreScreenshot.avatarEnd, anchor: .bottom) }
+                        else { reader.scrollTo(MPStoreScreenshot.avatarAnchor, anchor: .top) }
                     }
                 }
             }
         }
+    }
+    /// An invisible 32 pt mark just above (or below) the next view, taking no room: what App Store captures scroll to.
+    private func storeMark(_ id: String, above: Bool) -> some View {
+        Color.clear.frame(height: 32).id(id).padding(above ? .top : .bottom, -32).allowsHitTesting(false).accessibilityHidden(true)
     }
     private func loadForms() {
         guard !formsLoaded else { return }
@@ -525,9 +539,7 @@ import SpriteKit
     private var profileEditor: some View {
         card {
             Text(t("Choose a nickname", "בחרו כינוי")).font(.title3.bold())
-            // App Store captures only (multi.avatar) scroll this row to the top: it sits under the menu's fading top edge and the
-            // editor shows whole below it, to Save (the card is taller than a 6.9" iPhone's menu with both of its edges faded).
-            nicknameRow.id(MPStoreScreenshot.avatarAnchor)
+            nicknameRow
             Text(t("Choose a playful name. Character names match your avatar. A number is added only if the name is already taken.", "בחרו כינוי חמוד. שם הדמות הוא חלק מהכינוי. מספר יתווסף רק אם הכינוי כבר תפוס.")).font(.footnote)
                 .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
             Text(t("Choose your avatar", "בחרו את הדמות שלכם")).font(.title3.bold())
@@ -540,12 +552,14 @@ import SpriteKit
                 }
             }
             Text(t("Or choose an icon", "או בחרו סמל")).font(.headline)
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 3), spacing: 8) {
-                ForEach(0..<MPNames.icons.count, id: \.self) { index in
-                    Button { avatarCharacter = ""; avatarIndex = index; profileSaved = false } label: {
-                        Text(MPNames.icons[index]).font(.system(size: 32)).frame(maxWidth: .infinity, minHeight: 64)
-                            .background(avatarCharacter.isEmpty && avatarIndex == index ? MPStyle.mint : .white, in: RoundedRectangle(cornerRadius: 14))
-                    }.buttonStyle(.plain).accessibilityLabel(avatarName(index))
+            // iOS (store screenshot review): where each icon keeps 48 pt (a 6.9" iPhone, an iPad) the six share one row, 56 pt
+            // high, so the open editor fits whole on a large phone's home; narrower phones keep Android's two rows of three (64 pt).
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) {
+                    ForEach(0..<MPNames.icons.count, id: \.self) { index in iconChoice(index, height: 56).frame(minWidth: 48) }
+                }
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 3), spacing: 8) {
+                    ForEach(0..<MPNames.icons.count, id: \.self) { index in iconChoice(index, height: 64) }
                 }
             }
             // Android 63466d8: the shared 16 pt above Save (was 24) and 16 pt below it.
@@ -557,6 +571,12 @@ import SpriteKit
             }.disabled(!model.connected).padding(.top, MPSpacing.actionTop - gap).padding(.bottom, 16 - gap)
             if profileSaved { Text(t("Nickname and avatar saved", "הכינוי והדמות נשמרו")).font(.callout.bold()) }
         }
+    }
+    private func iconChoice(_ index: Int, height: CGFloat) -> some View {
+        Button { avatarCharacter = ""; avatarIndex = index; profileSaved = false } label: {
+            Text(MPNames.icons[index]).font(.system(size: 32)).frame(maxWidth: .infinity, minHeight: height)
+                .background(avatarCharacter.isEmpty && avatarIndex == index ? MPStyle.mint : .white, in: RoundedRectangle(cornerRadius: 14))
+        }.buttonStyle(.plain).accessibilityLabel(avatarName(index))
     }
     /// Android PlayActivity.avatarNames: the spoken names of the six icons (`MPNames.icons` order).
     func avatarName(_ index: Int) -> String {

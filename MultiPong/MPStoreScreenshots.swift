@@ -8,8 +8,10 @@ import Foundation
     /// The fixed seed of every captured match: the same house players and the same first rallies.
     static let seed: Int64 = 20_261_024
 
-    /// The profile editor's nickname row (`multi.avatar` scrolls it to the top: the editor shows whole below it, to Save).
+    /// Marks 32 pt above and below the open profile editor (`multi.avatar` scrolls one of them to the menu's edge). The menu's
+    /// edges fade over 28 pt, so the editor's card then shows whole, never under the title or in a fade.
     static let avatarAnchor = "store-avatar-choice"
+    static let avatarEnd = "store-avatar-end"
 
     private static var prepared = false
 
