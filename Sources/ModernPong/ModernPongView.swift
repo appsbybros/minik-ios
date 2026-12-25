@@ -866,7 +866,8 @@ import StoreKit
         if let scene = model.scene { SpriteView(scene: scene).id(ObjectIdentifier(scene)).clipShape(RoundedRectangle(cornerRadius: 16)).allowsHitTesting(model.tutorialPhase == .attempt) }
         else { Image("mp_minik_motion_ready").resizable().scaledToFit().frame(maxHeight: 220).accessibilityHidden(true) }
     }
-    /// Android GuideDialog (2026-10): the lesson text and secondary actions scroll; the two primary actions stay below.
+    /// Android GuideDialog (2026-10): the lesson text scrolls and the actions stay below it (here Next and To the game
+    /// as well as the two primary actions).
     private var guideControls: some View {
         VStack(spacing: 12) {
             // A lesson that fits keeps its own height, so the buttons follow it; a longer one scrolls above them. When it
