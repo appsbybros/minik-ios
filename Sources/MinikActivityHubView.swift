@@ -477,8 +477,8 @@ struct MinikActivityHubView: View {
             } else {
                 publicAliasPromptIsPresented = true
             }
-        } else if scene == "parents" {
-            // App Store screenshot captures only.
+        } else if scene == "parents" || MinikPlusQAScene.current?.opensParentPurchases == true {
+            // App Store screenshot captures and the Purchases page's QA captures (minikqa.plus.parent.*) only.
             parentAreaVisit.grownUpCheckPassed()
             route = .parentArea
         } else if scene == "menu" || scene == "menu.games" || LanguageMenuQAScene.opensMenu(scene) {

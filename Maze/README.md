@@ -9,7 +9,7 @@ template. The game itself is copied, not rewritten.
 | `game/` | The Godot project. Everything outside `game/ios/` and `game/export_presets.cfg` is copied from Android by `Scripts/sync-maze-from-android.py`. |
 | `game/ios/maze_services_ios.gd` | The iOS stand-in for Android's `MazeServices` plugin, registered as the same `MazeServices` engine singleton. |
 | `game/ios/privacy/` | The privacy page in the game's 7 languages, with the iOS facts (App Store, no online records). |
-| `game/export_presets.cfg` | The iOS export preset: `com.appsbybros.minik.maze`, version 1.4.2 (Android's versionName), iPhone and iPad, icon `game/ios/icon-1024.png` (Android's icon master). |
+| `game/export_presets.cfg` | The iOS export preset: `com.appsbybros.minik.maze`, the visible version is Android's versionName, iPhone and iPad, icon `game/ios/icon-1024.png` (Android's icon master). |
 | `native/` | `MazeStoreKit`, the App Store purchase (StoreKit), as a godot-cpp library. |
 | `build-ios-project.sh` | macOS only. Downloads Godot 4.7.2 (SHA-512 checked), builds `native/`, and exports `build/maze/MinikMaze.xcodeproj`. |
 | `android-source.json` | The Android Maze and family-services commits the copy was taken from, and every copied file's hash. |

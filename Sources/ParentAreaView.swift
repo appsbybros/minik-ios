@@ -1,4 +1,6 @@
 import AVFoundation
+import AppStoreCommerceKit
+import StoreKit
 import SwiftUI
 
 struct ParentAreaView: View {
@@ -37,6 +39,9 @@ struct ParentAreaView: View {
     @State private var shareRequest: MinikShareText?
     /// Android's "No suitable app is installed" toast, shown under the buttons instead.
     @State private var keepInTouchProblem: String?
+    /// Minik Plus: Apple's Manage subscription sheet and offer code sheet (Redeem code).
+    @State private var showsManageSubscriptions = false
+    @State private var showsOfferCodeRedemption = false
     private let encouragementRepository: EncouragementPreferenceRepository
     private let releaseInformation: MinikReleaseInformation
 
@@ -153,6 +158,8 @@ struct ParentAreaView: View {
         .environment(\.layoutDirection, interfaceLocaleController.selectedLocale.layoutDirection)
         .accessibilityAction(.escape) { onExit() }
         .task { await publicLeaderboardController.refresh() }
+        // QA captures of the Purchases page (minikqa.plus.parent.*, Sources/MinikPlusQAScene.swift) only.
+        .onAppear { if MinikPlusQAScene.current?.opensParentPurchases == true { languageExtra = .purchases } }
     }
 
     /// The card centred in the space above the footer, with the footer at the
@@ -1092,12 +1099,28 @@ struct ParentAreaView: View {
                     .foregroundStyle(.secondary)
             }
 
-            if commerceController.configuration.removeAdsProductID != nil || commerceController.isPaywallConfigured {
+            if commerceController.isPaywallConfigured {
+                // Minik Plus: as wide as the choices, Manage subscription and Redeem code around it, in the
+                // interface language like them.
+                Button {
+                    perform(.restore)
+                } label: {
+                    MinikInkCenteredText(interfaceLocaleController.selectedLocale.text("Restore Purchases"), fontSize: 17)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(ParentAreaActionButtonStyle(look: MinikPretty.PillLook.white))
+                .disabled(commerceController.isBusy)
+            } else if commerceController.configuration.removeAdsProductID != nil {
                 Button("Restore Purchases") {
                     perform(.restore)
                 }
                 .buttonStyle(ParentAreaActionButtonStyle(look: MinikPretty.PillLook.white))
                 .disabled(commerceController.isBusy)
+            }
+
+            // Only while a code can help: owned forever or already on the monthly plan, it would give nothing.
+            if commerceController.isPaywallConfigured, MinikPlusChoices(commerceController).showsRedeemCode {
+                plusRedeemCodeButton
             }
 
             if commerceController.isBusy {
@@ -1108,9 +1131,17 @@ struct ParentAreaView: View {
                     .foregroundStyle(commerceController.status == .failed ? .red : .secondary)
             }
         }
+        .manageSubscriptionsSheet(isPresented: $showsManageSubscriptions)
+        .offerCodeRedemption(isPresented: $showsOfferCodeRedemption) { _ in
+            Task { await commerceController.offerCodeRedemptionFinished() }
+        }
+        // Back from Manage subscription (a cancelled or changed plan), the App Store is asked again.
+        .onChange(of: showsManageSubscriptions) { _, isShown in
+            if !isShown { Task { await commerceController.refreshEntitlements() } }
+        }
     }
 
-    /// Minik Plus and Minik Plus English: the free week or full access, and Buy, in the interface
+    /// Minik Plus and Minik Plus English: the free week or the plan, and the two choices, in the interface
     /// language. The grown-up check before the Parent Area covers the purchase.
     @ViewBuilder
     private var plusAccessContent: some View {
@@ -1124,40 +1155,129 @@ struct ParentAreaView: View {
             }
             .font(.headline)
             .foregroundStyle(Color(red: 0.10, green: 0.52, blue: 0.32))
-            Text(verbatim: interfaceLocale.text("Everything in the app is unlocked."))
+            // Android PlusPlan: the monthly plan, the one-time purchase, or both (then the plan can be cancelled).
+            Text(verbatim: MinikPlusPaywallText.planStatus(
+                commerceController.plan,
+                brandName: MinikPlusPaywallText.brandName(configuration.variant, locale: interfaceLocale),
+                locale: interfaceLocale
+            ) ?? interfaceLocale.text("Everything in the app is unlocked."))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            if commerceController.plan.showsManageSubscription {
+                Button {
+                    perform(.manageSubscription)
+                } label: {
+                    MinikInkCenteredText(interfaceLocale.text("Manage subscription"), fontSize: 17)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(ParentAreaActionButtonStyle())
+                .disabled(commerceController.isBusy)
+            }
         case .trial(let daysLeft):
             Text(verbatim: MinikPlusPaywallText.daysLeft(daysLeft, locale: interfaceLocale))
                 .font(.headline)
-            plusUnlockButton
+            plusChoices
         case .trialNotStarted:
             Text(verbatim: String(
                 format: interfaceLocale.text("Try %@ free for 7 days"),
                 MinikPlusPaywallText.brandName(configuration.variant, locale: interfaceLocale)
             ))
             .font(.headline)
-            plusUnlockButton
+            plusChoices
         case .trialEnded:
             Text(verbatim: interfaceLocale.text("Your free week is over"))
                 .font(.headline)
-            plusUnlockButton
+            plusChoices
         }
     }
 
-    private var plusUnlockButton: some View {
+    /// The window's two choices (MinikPlusChoices): the monthly plan with its renewal line, and the one-time
+    /// purchase; then the Privacy Policy and Terms of Use links (App Review 3.1.2).
+    @ViewBuilder
+    private var plusChoices: some View {
+        let interfaceLocale = interfaceLocaleController.selectedLocale
+        let choices = MinikPlusChoices(commerceController)
+        if choices.showsMonthly {
+            plusChoiceButton(
+                MinikPlusPaywallText.monthlyButton(price: commerceController.monthlyProduct?.displayPrice, locale: interfaceLocale),
+                product: commerceController.monthlyProduct,
+                look: MinikPlusButtonLooks.monthly,
+                action: .subscribeMonthly
+            )
+            Text(verbatim: MinikPlusPaywallText.monthlyTerms(locale: interfaceLocale))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        if choices.showsOnce {
+            plusChoiceButton(
+                commerceController.sellsMonthlyPlan
+                    ? MinikPlusPaywallText.onceButton(price: commerceController.fullAccessProduct?.displayPrice, locale: interfaceLocale)
+                    : MinikPlusPaywallText.unlockButton(price: commerceController.fullAccessProduct?.displayPrice, locale: interfaceLocale),
+                product: commerceController.fullAccessProduct,
+                look: MinikPlusButtonLooks.once,
+                action: .unlockEverything
+            )
+        }
+        if commerceController.sellsMonthlyPlan {
+            plusLegalLinks
+        }
+    }
+
+    private func plusChoiceButton(
+        _ title: String,
+        product: CommerceProduct?,
+        look: MinikPretty.PillLook,
+        action: ParentAreaAction
+    ) -> some View {
         Button {
-            perform(.unlockEverything)
+            perform(action)
         } label: {
-            Text(verbatim: MinikPlusPaywallText.unlockButton(
-                price: commerceController.fullAccessProduct?.displayPrice,
-                locale: interfaceLocaleController.selectedLocale
-            ))
+            MinikInkCenteredText(title, fontSize: 17)
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(ParentAreaActionButtonStyle(look: look))
+        // Without the App Store's product (offline, or not available yet) there is nothing to buy.
+        .disabled(commerceController.isBusy || product == nil)
+    }
+
+    /// Privacy Policy and Terms of Use next to the monthly plan, small (the Privacy page has them too).
+    @ViewBuilder
+    private var plusLegalLinks: some View {
+        let interfaceLocale = interfaceLocaleController.selectedLocale
+        let destinations = [MinikExternalDestination.privacyPolicy, .termsOfUse].filter { releaseInformation.url(for: $0) != nil }
+        if !destinations.isEmpty {
+            HStack(spacing: 18) {
+                ForEach(destinations) { destination in
+                    Button {
+                        perform(.external(destination))
+                    } label: {
+                        Text(verbatim: destination == .privacyPolicy
+                            ? interfaceLocale.text("Privacy Policy")
+                            : interfaceLocale.text("Terms of Use"))
+                            .font(.footnote)
+                            .underline()
+                            .foregroundStyle(.secondary)
+                            .frame(minHeight: 44)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
             .frame(maxWidth: .infinity)
         }
-        .buttonStyle(ParentAreaActionButtonStyle())
-        // Without the App Store's product (offline, or not available yet) there is nothing to buy.
-        .disabled(commerceController.isBusy || commerceController.fullAccessProduct == nil)
+    }
+
+    /// An App Store offer code (a free week or month of the monthly plan): Apple's redemption sheet.
+    private var plusRedeemCodeButton: some View {
+        Button {
+            perform(.redeemCode)
+        } label: {
+            MinikInkCenteredText(interfaceLocaleController.selectedLocale.text("Redeem code"), fontSize: 17)
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(ParentAreaActionButtonStyle(look: MinikPretty.PillLook.white))
+        .disabled(commerceController.isBusy)
     }
 
     private var commerceStatusMessage: String? {
@@ -1175,6 +1295,14 @@ struct ParentAreaView: View {
         case .restoring:
             return String(localized: "Restoring purchases…")
         case .failed:
+            if commerceController.isPaywallConfigured {
+                // Minik Plus: the real cause, as in the window (app-qa 18).
+                return MinikPlusPaywallText.storeProblem(
+                    commerceController.storeProblem,
+                    sellsMonthlyPlan: commerceController.sellsMonthlyPlan,
+                    locale: interfaceLocaleController.selectedLocale
+                )
+            }
             return String(localized: "The App Store request could not be completed.")
         }
     }
@@ -1242,6 +1370,14 @@ struct ParentAreaView: View {
             Task {
                 await commerceController.purchaseFullAccess()
             }
+        case .subscribeMonthly:
+            Task {
+                await commerceController.purchaseMonthlyPlan()
+            }
+        case .manageSubscription:
+            showsManageSubscriptions = true
+        case .redeemCode:
+            showsOfferCodeRedemption = true
         case .restore:
             Task {
                 await commerceController.restorePurchases()
@@ -1418,6 +1554,10 @@ private enum ParentAreaAction: Identifiable {
     case purchase
     /// Minik Plus: the one-time full-access purchase.
     case unlockEverything
+    /// Minik Plus: the monthly plan, Apple's Manage subscription sheet and its offer code sheet.
+    case subscribeMonthly
+    case manageSubscription
+    case redeemCode
     case restore
     case external(MinikExternalDestination)
     case leaderboardParticipation(Bool)
@@ -1429,6 +1569,9 @@ private enum ParentAreaAction: Identifiable {
         switch self {
         case .purchase: return "purchase"
         case .unlockEverything: return "unlockEverything"
+        case .subscribeMonthly: return "subscribeMonthly"
+        case .manageSubscription: return "manageSubscription"
+        case .redeemCode: return "redeemCode"
         case .restore: return "restore"
         case .external(let destination): return "external.\(destination.rawValue)"
         case .leaderboardParticipation(let enabled): return "leaderboard.\(enabled)"
