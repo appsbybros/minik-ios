@@ -306,14 +306,8 @@ import SpriteKit
                                 }
                                 section = section == "profile" ? nil : "profile"
                             }.accessibilityLabel(t("Choose your nickname and avatar", "בחירת כינוי ודמות"))
-                            if section == "profile" {
-                                VStack(spacing: 0) {
-                                    storeMark(MPStoreScreenshot.avatarAnchor, above: true)
-                                    profileEditor
-                                    storeMark(MPStoreScreenshot.avatarEnd, above: false)
-                                }
-                            }
-                        }
+                            if section == "profile" { profileEditor.id(MPStoreScreenshot.avatarAnchor) }
+                        }.id(MPStoreScreenshot.avatarSection)
                         MPXSection(title: t("Play", "משחקים"), color: MPXMenu.play, preferences: model.preferences, defaultOpen: true) {
                             // Android 7254ab2: each opens its own setup page (the open-game limit is checked first).
                             action(t("New friendly game", "משחק ידידות חדש"), color: MPXMenu.play) { openSetup(.friendly) }
@@ -340,26 +334,22 @@ import SpriteKit
             }
             .scrollDismissesKeyboard(.interactively)
             .onAppear { loadForms() }
-            // App Store captures only (multi.avatar): the opened profile editor whole in view. A phone's editor fills the menu, so
-            // its top goes just below the menu's top edge; an iPad has room for the whole open Start & learn section, so the
-            // editor's end goes just above the bottom edge and the section's top stays in view (no faded button under the title).
+            // App Store captures only (multi.avatar): the opened profile editor whole in view, in the middle of the menu, so
+            // neither of its edges sits in a fading edge or under the title. A phone's editor fills the menu, so the card is
+            // centred; an iPad has room for the whole open Start & learn section, so the section is (no faded button under
+            // the title, Save well above the bottom edge).
             .onChange(of: section) { _, open in
                 guard open == "profile", StoreScreenshotScene.name == "multi.avatar" else { return }
-                let pad = UIDevice.current.userInterfaceIdiom == .pad
+                let target = UIDevice.current.userInterfaceIdiom == .pad ? MPStoreScreenshot.avatarSection : MPStoreScreenshot.avatarAnchor
                 // Again after the opened editor and a slow first launch have settled (one Hebrew capture stayed at the top).
                 Task { @MainActor in
                     for delay in [400, 800, 1_300] as [UInt64] {
                         try? await Task.sleep(nanoseconds: delay * 1_000_000)
-                        if pad { reader.scrollTo(MPStoreScreenshot.avatarEnd, anchor: .bottom) }
-                        else { reader.scrollTo(MPStoreScreenshot.avatarAnchor, anchor: .top) }
+                        reader.scrollTo(target, anchor: .center)
                     }
                 }
             }
         }
-    }
-    /// An invisible 32 pt mark just above (or below) the next view, taking no room: what App Store captures scroll to.
-    private func storeMark(_ id: String, above: Bool) -> some View {
-        Color.clear.frame(height: 32).id(id).padding(above ? .top : .bottom, -32).allowsHitTesting(false).accessibilityHidden(true)
     }
     private func loadForms() {
         guard !formsLoaded else { return }

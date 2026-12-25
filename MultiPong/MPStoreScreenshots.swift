@@ -8,10 +8,10 @@ import Foundation
     /// The fixed seed of every captured match: the same house players and the same first rallies.
     static let seed: Int64 = 20_261_024
 
-    /// Marks 32 pt above and below the open profile editor (`multi.avatar` scrolls one of them to the menu's edge). The menu's
-    /// edges fade over 28 pt, so the editor's card then shows whole, never under the title or in a fade.
+    /// The open profile editor's card, and the Start & learn section around it: `multi.avatar` centres the card in a phone's
+    /// menu (it fits between the menu's 28 pt fading edges on a 6.9" iPhone) and the whole section on an iPad.
     static let avatarAnchor = "store-avatar-choice"
-    static let avatarEnd = "store-avatar-end"
+    static let avatarSection = "store-avatar-section"
 
     private static var prepared = false
 
