@@ -375,14 +375,15 @@ import StoreKit
         }
         .onAppear { if roomTargets && !targets.contains(model.target) { model.target = 7 } }
     }
+    /// Tighter since the four control chips may take two rows: Start stays on a 6.9-inch iPhone's first screen.
     private var carousel: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: 10) {
             Text(t("Opponent", "יריב")).font(.headline)
             HStack {
                 Button { cycle(-1) } label: { Image(systemName: "chevron.left.circle.fill").font(.system(size: 34)).frame(width: 48, height: 60) }.accessibilityLabel(t("Previous player", "השחקן הקודם"))
-                VStack(spacing: 14) {
-                    MPAvatar(character: model.selectedPlayer.id, icon: 0).frame(height: 150)
-                    Text(model.selectedPlayer.name(hebrew: he)).font(.title2.bold()).padding(.vertical, 6)
+                VStack(spacing: 8) {
+                    MPAvatar(character: model.selectedPlayer.id, icon: 0).frame(height: 124)
+                    Text(model.selectedPlayer.name(hebrew: he)).font(.title2.bold()).padding(.vertical, 2)
                 }.frame(maxWidth: .infinity).id(model.selectedPlayer.id)
                     .transition(.asymmetric(insertion: .move(edge: carouselDirection > 0 ? .trailing : .leading).combined(with: .opacity), removal: .move(edge: carouselDirection > 0 ? .leading : .trailing).combined(with: .opacity)))
                     .gesture(DragGesture(minimumDistance: 30).onEnded { if abs($0.translation.width) > abs($0.translation.height) { cycle($0.translation.width < 0 ? 1 : -1) } })
@@ -846,10 +847,16 @@ import StoreKit
             let landscape = geometry.size.width > geometry.size.height
             // `guideControls` scrolls the lesson itself and keeps the two primary actions below it. It used to sit in one
             // more ScrollView, where a long lesson pushed "Show me" and "Try it yourself" past the screen's bottom edge
-            // (store screenshot, 2026-12-25).
+            // (store screenshot, 2026-12-25). The lesson goes first (`layoutPriority`): the court gives up height, down to
+            // 28% of the page, before the lesson has to scroll (6.1-inch and smaller iPhones, run 51695309209).
             Group {
-                if landscape { HStack(spacing: 8) { guideCourt; guideControls.frame(width: min(350, geometry.size.width * 0.46)) } }
-                else { VStack(spacing: 8) { if model.scene != nil { guideCourt.frame(maxHeight: geometry.size.height * 0.48) }; guideControls } }
+                if landscape { HStack(spacing: 8) { guideCourt; guideControls.frame(width: min(420, geometry.size.width * 0.5)) } }
+                else {
+                    VStack(spacing: 8) {
+                        if model.scene != nil { guideCourt.frame(minHeight: geometry.size.height * 0.28, maxHeight: geometry.size.height * 0.48) }
+                        guideControls.layoutPriority(1)
+                    }
+                }
             }.padding(.horizontal, 12).padding(.bottom, 12)
         }
     }
@@ -863,7 +870,13 @@ import StoreKit
     private var guideControls: some View {
         VStack(spacing: 12) {
             // A lesson that fits keeps its own height, so the primary actions follow it; a longer one scrolls above them.
-            ViewThatFits(in: .vertical) { guideContent; ScrollView { guideContent } }
+            // When it scrolls, its bottom edge fades out, so a row cut there reads as "more below", and the last row can
+            // scroll clear of the fade.
+            ViewThatFits(in: .vertical) {
+                guideContent
+                ScrollView { guideContent.padding(.bottom, 20) }.scrollIndicatorsFlash(onAppear: true)
+                    .mask { VStack(spacing: 0) { Color.black; LinearGradient(colors: [.black, .black.opacity(0)], startPoint: .top, endPoint: .bottom).frame(height: 28) } }
+            }
             HStack(spacing: 12) {
                 action(t("Show me", "הראו לי"), color: MPStyle.lilac) { model.tutorialStart(demo: true) }
                 action(model.tutorialPhase == .feedback ? t("Try again", "נסו שוב") : t("Try it yourself", "נסו בעצמכם"), color: MPStyle.mint) { model.tutorialStart(demo: false) }
@@ -982,7 +995,7 @@ struct MPChoiceChip: View {
     var body: some View {
         HStack(spacing: Self.gap) {
             if chosen { Image(systemName: "checkmark.circle.fill") }
-            Text(label).lineLimit(1).minimumScaleFactor(Self.minimumScale)
+            Text(label).lineLimit(1).minimumScaleFactor(Self.minimumScale).offset(y: Self.inkOffset(label))
         }
         .font(.system(.callout, design: .rounded, weight: .bold))
         .foregroundStyle(chosen ? Color.white : MPStyle.ink)
@@ -996,13 +1009,28 @@ struct MPChoiceChip: View {
     /// mark, since any option can be the chosen one (so choosing never changes the columns). UIKit's metrics of the
     /// chip's font: SF Pro Rounded Bold at the Callout size of the current text size setting.
     static func narrowestWidth(_ label: String) -> CGFloat {
-        let size = UIFont.preferredFont(forTextStyle: .callout).pointSize
-        let system = UIFont.systemFont(ofSize: size, weight: .bold)
-        let font = system.fontDescriptor.withDesign(.rounded).map { UIFont(descriptor: $0, size: size) } ?? system
+        let font = labelFont()
         let text = ceil((label as NSString).size(withAttributes: [.font: font]).width)
-        let check = ceil(UIImage(systemName: "checkmark.circle.fill", withConfiguration: UIImage.SymbolConfiguration(font: font))?.size.width ?? size * 1.25)
+        let check = ceil(UIImage(systemName: "checkmark.circle.fill", withConfiguration: UIImage.SymbolConfiguration(font: font))?.size.width ?? font.pointSize * 1.25)
         // 4 points to spare for rounding.
         return padding * 2 + check + gap + ceil(text * minimumScale) + 4
+    }
+    /// The label's font in UIKit (`.system(.callout, design: .rounded, weight: .bold)`).
+    static func labelFont() -> UIFont {
+        let size = UIFont.preferredFont(forTextStyle: .callout).pointSize
+        let system = UIFont.systemFont(ofSize: size, weight: .bold)
+        return system.fontDescriptor.withDesign(.rounded).map { UIFont(descriptor: $0, size: size) } ?? system
+    }
+    /// UI rule 1: the body of the label's letters, not its line box, in the middle of the capsule (`TextInk`). Hebrew,
+    /// drawn in the system's Hebrew font, sat 1 to 2 points low (run 51695309209). Measured once per label and size.
+    private static var inkOffsets: [String: CGFloat] = [:]
+    static func inkOffset(_ label: String) -> CGFloat {
+        let font = labelFont()
+        let key = "\(font.pointSize)|" + label
+        if let known = inkOffsets[key] { return known }
+        let value = TextInk.bodyOffset(label, font: font)
+        inkOffsets[key] = value
+        return value
     }
     /// `most` columns while every label fits its cell in `width`, otherwise the next fewer that share the options out
     /// evenly (four chips: 4, then 2), and one per row at last.

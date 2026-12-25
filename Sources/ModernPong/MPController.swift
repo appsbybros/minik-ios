@@ -683,7 +683,11 @@ enum MPRoute { case menu, lobby, game, guide, result, journey, createTournament,
         case "pong.rival": playerIndex = MPRoster.all.firstIndex { $0.id == "kyra" } ?? 0; route = .createFriendly
         // Check screens for every row of choice buttons and the longest lesson card (iOS Run Check, 2026-12-25).
         case "pong.tournament": route = .createTournament
-        case "pong.colors": route = .colorChallenge
+        case "pong.colors":
+            // A player who may take the fourth colour's challenge, so its qualification-control chips show.
+            ranking.defaults.set(2, forKey: MPRanking.prefix + "level")
+            ranking.defaults.set(MPRanks.all[3].threshold, forKey: MPRanking.prefix + "points")
+            route = .colorChallenge
         case "pong.teams.online": openJourney(.teams); journey.openOnline()
         case "pong.settings": startSingle(practice: false)
         case "pong.guide.feedback":
