@@ -40,6 +40,9 @@ template. The game itself is copied, not rewritten.
   landscape phones. A desktop test run takes the iPhone's width with `-- --ios-services --ios-points=375`.
 - **Same as Android 1.5.2 (dce34b5):** button text centred on the button face (it sat 3-4 px low), long switch labels
   wrap, and the Levels ‹ › arrows take their row. These are fixed in the Android source and copied by the sync script.
+- **Same as Android 1.5.4 (385a307):** levels not reached yet are grey with a lock on the Home and Levels maps, the
+  "›" arrow stops at the page of the furthest level reached, and the arrow row stays left to right in Hebrew and
+  Arabic, like the map.
 
 ## Updating from Android
 

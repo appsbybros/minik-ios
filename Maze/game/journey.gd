@@ -34,18 +34,31 @@ func _draw()->void:
 			draw_polyline(line,pair[0],maxf(2,art_size.x*float(pair[1])),true)
 	var font:=MazeSkyUI.font(true);var radius:=art_size.x*.030
 	for node in nodes:
-		var point:Vector2=node.point;var id:int=node.level;var done:=bests.has(str(id))
+		var point:Vector2=node.point;var id:int=node.level
+		# A level not reached yet is grey with a lock (owner, 26 Dec 2026): it opens when the one before it is
+		# finished, and it never looks like the open yellow level.
+		var closed:=id>current;var done:=not closed and bests.has(str(id))
 		draw_circle(point+Vector2(0,3),radius+3,Color("785c98"))
 		draw_circle(point,radius+3,Color.WHITE)
-		draw_circle(point,radius,Color("53b7f3") if done else Color("ffce61"))
-		draw_arc(point,radius-2,PI,TAU,32,Color("bfeeff") if done else Color("ffe9a8"),2,true)
+		draw_circle(point,radius,Color("53b7f3") if done else Color("b4b8c5") if closed else Color("ffce61"))
+		draw_arc(point,radius-2,PI,TAU,32,Color("bfeeff") if done else Color("dcdee6") if closed else Color("ffe9a8"),2,true)
 		var value:=str(id);var fs:=maxi(15,int(radius*1.1));var measured:=font.get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,fs)
 		var baseline:=point+Vector2(-measured.x/2,(font.get_ascent(fs)-font.get_descent(fs))/2-1)
-		draw_string_outline(font,baseline,value,HORIZONTAL_ALIGNMENT_LEFT,-1,fs,2,Color("ba863a") if not done else Color("2589bf"))
+		draw_string_outline(font,baseline,value,HORIZONTAL_ALIGNMENT_LEFT,-1,fs,2,Color("2589bf") if done else Color("868a99") if closed else Color("ba863a"))
 		draw_string(font,baseline,value,HORIZONTAL_ALIGNMENT_LEFT,-1,fs,Color.WHITE)
+		# Under the number, on the circle's lower edge: beside it, the lock covered the second digit of 10-99.
+		if closed:draw_lock(point+Vector2(0,radius*1.02),maxf(8,radius*.5))
 		if id==current:
 			var cat_size:=Vector2(art_size.x*.13,art_size.x*.145)
 			draw_texture_rect(mascot,Rect2(point-Vector2(cat_size.x/2,radius+cat_size.y+4),cat_size),false)
+## A small padlock badge centred at [param at]: a dark round badge with a white ring, a white body and shackle.
+func draw_lock(at:Vector2,badge:float)->void:
+	draw_circle(at,badge+2,Color.WHITE)
+	draw_circle(at,badge,Color("5f6372"))
+	var body:=Vector2(badge*1.02,badge*.78);var top:=at+Vector2(0,badge*.5-body.y)
+	draw_arc(top,body.x*.32,PI,TAU,16,Color.WHITE,maxf(1.5,badge*.2),true)
+	draw_rect(Rect2(top-Vector2(body.x/2,0),body),Color.WHITE)
+	draw_circle(top+Vector2(0,body.y*.45),maxf(1,badge*.12),Color("5f6372"))
 func _gui_input(event:InputEvent)->void:
 	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
 		for node in nodes:

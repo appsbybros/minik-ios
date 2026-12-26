@@ -524,9 +524,14 @@ func journey_screen(first:int=0)->void:
 	var view:=MazeJourney.new();view.current=int(profile.data.unlocked);view.bests=profile.data.bests;view.first=first;view.custom_minimum_size.y=310;box.add_child(view)
 	view.selected.connect(func(id):clear_menu();load_level(id))
 	var row:=HBoxContainer.new();row.add_theme_constant_override("separation",18);box.add_child(row)
+	# The map runs left to right in every language (journey.gd), so its arrows do too: in Hebrew and Arabic the row
+	# was mirrored, and "›" (later levels) sat on the left.
+	row.layout_direction=Control.LAYOUT_DIRECTION_LTR
 	var start:=maxi(1,view.current-1) if first==0 else first
 	var previous:=button("‹",func():journey_screen(maxi(1,start-7)));previous.disabled=start<=1;row.add_child(previous)
-	var next:=button("›",func():journey_screen(mini(99,start+7)));next.disabled=start+8>100;row.add_child(next)
+	var next:=button("›",func():journey_screen(mini(99,start+7)));next.disabled=start+8>100 or start+7>view.current;row.add_child(next)
+	# Owner, 26 Dec 2026: no paging to a page of closed levels only. The next page starts at start+7, so it opens only
+	# when that level is reached; the closed levels after it show grey with a lock on this page.
 	# The arrows share the row: a button with wrapped text has no width of its own, so they had shrunk to slivers.
 	for arrow in [previous,next]:arrow.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	box.add_child(button(text.t("Back"),home,MazeSkyUI.PINK))

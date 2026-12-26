@@ -1,12 +1,12 @@
 {
  "android": {
   "repository": "MinikMaze",
-  "commit": "c7f7b0efda9ba3f76a4161123842548fc4408d2f",
+  "commit": "385a307c356463024350b51419c155979c5680bd",
   "path": "app/src/main/assets/"
  },
  "family": {
   "repository": "MinikFamilyServices",
-  "commit": "a557f03416d9a871535f563e603fea5945ddcd15",
+  "commit": "05852eb0ad15ccc4559f35003edc5db860f25345",
   "path": "android/src/main/assets/minik-family/"
  },
  "ios_changes": [
@@ -116,7 +116,7 @@
   "fixtures.gd": "6d6b78f1514e5d988dac72eb95ff3f492a60bb53dbbe2ad9f8bf72fd8a58a9e7",
   "fixtures.gd.uid": "2e79f2d8efaa999bab287a39a788bc3824f78d115a02ae17bf02a773f3f39562",
   "intro-copy.json": "ba8306145d755841b927ed2e5f5b314a4d782083030e5aec33abc94ea03373cf",
-  "journey.gd": "887827a54669f939298e03fc055650fa87009720ba923435c1fed02165439a12",
+  "journey.gd": "5a0bea47b4ec93b3718eb8077ccc61d8ff9786830b9c7b8c0e1a0df476b7400d",
   "journey.gd.uid": "56e65e8e632369af426b8e4729dfdc88d8e10bf8f1954a682c826da3bd0400e5",
   "joystick.gd": "b9c8dabf89589ffc697805f654e2c59a77049269a37afb0525b4df6b73e9431d",
   "joystick.gd.uid": "20439c04c95138e7dfbde12aaba8b5a11d905b11e27ad67a2b8e1fd78361aafa",
@@ -231,7 +231,7 @@
   "validate_variants.gd.uid": "72a9b8bbccf30e7da537cae6ca6d42a409b1312aefe090375844e451e2b12f9c",
   "words.gd": "313a64af785bdcf95180ffaccf9d2bc531a0629171dd58c42ed3a6426905bf10",
   "words.gd.uid": "19505223c3885a2f0178a0fec172a480754d9575848988bfd9026745c3bb1085",
-  "world.gd": "d070c69d89f9d07134eeed9aa855f304f6f543f62909617cbf10874f200e99a2",
+  "world.gd": "7189b56a8d724eed06b04fe506ccda83513510e663fc67bb08dbbe471c101413",
   "world.gd.uid": "85f0b149e1fa2dafc82312c8a20a9f074b6a73476991d8645bf92f8ba7107fc0"
  }
 }

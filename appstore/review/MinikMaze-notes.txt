@@ -7,7 +7,7 @@ SETUP AND ACCESS
 No account, login or sign-in. Nothing to set up: open the app and tap "Explore" (it offers a short intro, then level 1 starts). Drag the circle to move; when it becomes a balloon, tap its centre to throw a water balloon. Progress is saved on the device.
 The first 12 levels are free. One non-consumable in-app purchase, full_game_unlock ("Unlock the full adventure"), unlocks levels 13 to 100. There are no ads, no subscriptions and nothing else for sale.
 To reach the purchase: Home > "For a grown-up" > answer the grown-up question (a multiplication, e.g. 6 × 7) > "Unlock the full adventure" > "Unlock the full adventure · <price>" > the App Store purchase sheet (a Sandbox Apple Account works). "Restore purchases" is on the same screen and in "For a grown-up". The same unlock screen opens by itself when level 12 is finished and level 13 is started without the purchase.
-After the purchase, levels open one after another as before: level 13 starts right after level 12 is completed (Home > "Continue adventure"), and every following level opens when the one before it is completed. Free levels stay playable whether or not the purchase is made.
+After the purchase, levels open one after another as before: level 13 starts right after level 12 is completed (Home > "Continue adventure"), and every following level opens when the one before it is completed. On the Levels map (tap the map on Home), levels not reached yet are grey with a lock. Free levels stay playable whether or not the purchase is made.
 The grown-up question also protects the learning settings (subjects, question difficulty), the privacy policy, "Send feedback" (opens the Mail app) and every link that leaves the app.
 
 EXTERNAL SERVICES
