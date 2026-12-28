@@ -550,6 +550,53 @@ extension MinikPretty {
         return bounds.midY
     }
 
+    /// The UIFont `bodyFont(size)` draws with, for measuring.
+    static func bodyUIFont(_ size: CGFloat) -> UIFont {
+        if let fredoka = UIFont(name: "Fredoka-Medium", size: size) {
+            return fredoka
+        }
+        let system = UIFont.systemFont(ofSize: size, weight: .semibold)
+        guard let rounded = system.fontDescriptor.withDesign(.rounded) else { return system }
+        return UIFont(descriptor: rounded, size: size)
+    }
+
+    /// Android LetterBody.firstLineCenter (2026-12-28): how far above a text's first base line the middle of its
+    /// letters is, for a check box or an icon beside the first line of a sentence that may wrap. A sentence is mostly
+    /// small letters: Latin, Cyrillic and Greek from their x-height (x, х, ο) to the base line; Hebrew from the top
+    /// of an ordinary letter (ה) to the base line; other scripts (Arabic, Amharic) the middle of the text's whole
+    /// ink, the marks above and the tails below included. The script is the first letter's, as on Android.
+    static func firstLineBodyMiddle(_ text: String, font: UIFont) -> CGFloat {
+        func ink(_ string: String) -> CGRect? {
+            let line = CTLineCreateWithAttributedString(NSAttributedString(string: string, attributes: [.font: font]))
+            let bounds = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
+            guard !bounds.isNull, !bounds.isEmpty, bounds.maxY.isFinite, bounds.minY.isFinite else { return nil }
+            return bounds
+        }
+        if let reference = letterBodyReference(text), let top = ink(reference)?.maxY, top > 0 {
+            return top / 2
+        }
+        return ink(text)?.midY ?? font.xHeight / 2
+    }
+
+    /// Android LetterBody.referenceFor with SMALL_LETTER: an ordinary (small) letter of the text's first script, or
+    /// nil (Arabic, Amharic…).
+    private static func letterBodyReference(_ text: String) -> String? {
+        for scalar in text.unicodeScalars {
+            let value = scalar.value
+            if scalar.properties.isAlphabetic {
+                switch value {
+                case 0x0590...0x05FF: return "\u{05D4}"
+                case 0x0041...0x005A, 0x0061...0x007A, 0x00C0...0x024F, 0x1E00...0x1EFF: return "x"
+                case 0x0400...0x04FF: return "\u{0445}"
+                case 0x0370...0x03FF: return "\u{03BF}"
+                default: return nil
+                }
+            }
+            if (0x30...0x39).contains(value) { return "0" }
+        }
+        return nil
+    }
+
     /// How far to move a Fredoka Bold title up so its Hebrew letters sit in the middle of its pill or card.
     /// These titles are centred on the font's line box, where Latin capitals happen to sit in the middle
     /// but the shorter Hebrew letters sat 2 points low in the menu's section pills and 1.5 points low in

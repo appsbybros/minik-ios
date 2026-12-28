@@ -73,8 +73,8 @@ final class ParentEmailRulesTests: XCTestCase {
         let signUp = Rules.requestJSON(action: .signup, place: .afterTrial, app: "plus", language: "he", learning: "he",
                                        email: "parent@example.com", club: true)
         XCTAssertEqual(#"{"form":"minik-parent-signup","action":"signup","place":"after_trial","app":"plus","lang":"he","#
-            + #""learning":"he","email":"parent@example.com","club":true,"consentVersion":"2026-12-16"}"#, signUp)
-        XCTAssertEqual("2026-12-16", Rules.clubConsentVersion)
+            + #""learning":"he","email":"parent@example.com","club":true,"consentVersion":"2026-12-28"}"#, signUp)
+        XCTAssertEqual("2026-12-28", Rules.clubConsentVersion)
         let noClub = Rules.requestJSON(action: .signup, place: .parentsArea, app: "plus", language: "en", learning: "en",
                                        email: "p@example.com")
         XCTAssertTrue(noClub.hasSuffix(#""club":false}"#), noClub)
@@ -179,7 +179,7 @@ final class ParentEmailRulesTests: XCTestCase {
         XCTAssertFalse(Rules.entryInParentsArea(enabled: true, state: offer.state))
         let sent = await answers.received
         XCTAssertEqual(2, sent.count)
-        XCTAssertTrue(sent[1].contains(#""email":"parent@example.com","club":true,"consentVersion":"2026-12-16""#), sent[1])
+        XCTAssertTrue(sent[1].contains(#""email":"parent@example.com","club":true,"consentVersion":"2026-12-28""#), sent[1])
         // The address is never kept.
         let kept = defaults.persistentDomain(forName: suite)?.values.map { "\($0)" } ?? []
         XCTAssertFalse(kept.contains { $0.contains("example.com") })
