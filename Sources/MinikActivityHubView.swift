@@ -71,6 +71,11 @@ struct MinikActivityHubView: View {
     /// Android LevelUpDialogFragment while it is open.
     @State private var languageLevelUp: LanguageLevelUpAnnouncement?
     @State private var publicAliasPromptIsPresented = false
+    /// The child's points and best streak when the open game started (Android's sessionStartPoints and
+    /// sessionStartBestStreak): closing it announces only the records it earned.
+    @State private var activityStartRewards: RewardState?
+    /// What the game whose records were sent last raised; the "New record!" dialog's retry announces by it.
+    @State private var recordGains = RecordsActivityGains.unknown
     @State private var publicAliasIsSaving = false
     @State private var pendingPublicationNoticeIsPresented = false
     @State private var lastPendingNoticeKey: String?
@@ -837,6 +842,7 @@ struct MinikActivityHubView: View {
         guard ActivityCatalog.isLanguageActivity(activity, availableIn: configuration) else { return }
         // Android's gameIsShown guard: a second tap while a new game opens does not open it again.
         guard !newPlusGameIsOpen else { return }
+        activityStartRewards = ledgerRewardState()
         languageActivitySessionID = ActivitySessionID()
         try? wordRewardService.beginSession(languageActivitySessionID, product: configuration.variant)
         languageWordBonusRun = wordRewardService.cleanWordRun
@@ -2022,10 +2028,18 @@ struct MinikActivityHubView: View {
         commerceController.evaluateAccess()
     }
 
-    private func submitLanguageRewardRecordCandidate() {
-        let state = ((try? rewardRepository.loadLedger()) ?? RewardLedger()).state(
+    /// The points and streaks the records are sent from (the reward ledger's).
+    private func ledgerRewardState() -> RewardState {
+        ((try? rewardRepository.loadLedger()) ?? RewardLedger()).state(
             for: RewardScope(ownerID: .localDefault, product: configuration.variant)
         )
+    }
+
+    private func submitLanguageRewardRecordCandidate() {
+        let state = ledgerRewardState()
+        // Android's earnedHere: only what this game raised may open the Top 20.
+        let gains = activityStartRewards.map { RecordsActivityGains(start: $0, end: state) }
+            ?? RecordsActivityGains.unknown
         // The record belongs to the playing child's own public identity; the
         // submission keeps it even if another child is chosen meanwhile.
         let profiles = childProfiles
@@ -2042,7 +2056,7 @@ struct MinikActivityHubView: View {
             await MainActor.run {
                 // An alias prompt or Top 20 for a child no longer playing is not shown.
                 guard profiles.activeLearner == learner else { return }
-                handleRecordSubmission(result, noticeKey: noticeKey)
+                handleRecordSubmission(result, noticeKey: noticeKey, gains: gains)
             }
         }
     }
@@ -2091,7 +2105,15 @@ struct MinikActivityHubView: View {
 
     /// `noticeKey` identifies the local best; "Saved on this device" is shown at
     /// most once per best, and never for a parent opt-out or an unconfigured build.
-    private func handleRecordSubmission(_ result: RewardRecordSyncResult, noticeKey: String? = nil) {
+    /// `gains` is what the closed game raised; the "New record!" dialog's retry has
+    /// none and announces by the game that asked for the name.
+    private func handleRecordSubmission(
+        _ result: RewardRecordSyncResult,
+        noticeKey: String? = nil,
+        gains: RecordsActivityGains? = nil
+    ) {
+        let gameGains = gains ?? recordGains
+        recordGains = gameGains
         switch result {
         case .publicAliasRequired:
             publicAliasPromptIsPresented = true
@@ -2105,8 +2127,11 @@ struct MinikActivityHubView: View {
             }
         case .saved(let placements):
             publicAliasPromptIsPresented = false
-            if !placements.isEmpty {
-                route = .recordsLeaderboard(placements)
+            // Android's recordsToAnnounce: a new or better place this game earned opens the Top 20 with it
+            // highlighted; a higher total at the same place, after almost every game, opens nothing.
+            let announced = RecordsAutoShowPolicy.placementsToAnnounce(placements, gains: gameGains)
+            if !announced.isEmpty {
+                route = .recordsLeaderboard(announced)
             }
         case .noEligibleValue, .noNewRecord:
             break

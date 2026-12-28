@@ -50,6 +50,27 @@ WORDS = {
     'שולחן': '{ʃul.ˈχan|שולחן}', 'השולחן': 'הַ{ʃul.ˈχan|שֻּׁלְחָן} (ha-shul-CHAN; Hila said ha-shu-la-chan)',
     'לשולחן': 'לַ{ʃul.ˈχan|שֻּׁלְחָן}', 'חיריק': '{χi.ˈʁik|חיריק}', 'שורוק': '{ʃu.ˈʁuk|שורוק}',
     'קובוץ': '{ku.ˈbuts|קובוץ}', 'וקובוץ': '{ve.ku.ˈbuts|וקובוץ}', 'בלונים': '{ba.lo.ˈnim|בלונים}',
+    # 2026-12-24, the picture words (recorded plain, never on a check page; measured with the phoneme recognizer).
+    # The fixes are on the page minik-hebrew-words-20261224.html, waiting for the owner.
+    'ברווז': '{baaʁ.ˈvaaz|ברווז}. alone, {baaʁ.vaz|ברווז} in a sentence, the long "baa" shortened to ~50 ms by whole '
+             'pitch periods (plain and בַּרְוָז: "be-re-vez", owner 2026-12-24; rules.md 6d)',
+    'ברווזים': '{baaʁ.va.ˈzim|ברווזים}, "baa" shortened (plain: be-ve-ZIM; "צריך שני ברווזים" also said SHE-ni: {ʃnej|שני})',
+    'מנורה': '{me.no.ʁaa|מנורה} alone (plain: the last syllable short and low, "me-NO-la"; owner 2026-12-24)',
+    'דוד': '{ˈdod|דוד} for uncle (plain alone: "David"; דּוֹד gave de-vod)',
+    'לפני': '{lif.ˈnej|לפני} (plain alone: le-fa-NAI, "before me")',
+    'חבוש': 'חַבּוּשׁ, the quince (plain: cha-VUSH, "bandaged")',
+    'מלפפון': '{me.la.fee.ˈfoon|מלפפון} (plain and {me.la.fe.ˈfon}: me-la-FON, the fe lost)',
+    'אופניים': 'אוֹפַנַּיִם, the approved Magic Lab take (plain: o-fa-NEI-yim)',
+    'משאית': 'ma-sa-IT (מלרע; owner 2026-12-24 marked ma-SA-it wrong): alone every spelling stressed SA; the first word '
+             'of "✂…✂{ma.sa.ˈʔit|משאית}, {ma.sa.ˈʔit|משאית}." stresses IT (rules.md 6d)',
+    'דוח': '{ˈdoχ|דוח}: "doch", one syllable (owner 2026-12-24: "DOH not Do-ah"; plain was DU-ach, {ˈdo.aχ} DO-ach)',
+    'סיני': '"Chinese" is SI-ni, {ˈsi.ni|סיני} (סִינִי); plain Hila said si-NAI, Mount Sinai (owner 2026-12-24)',
+    'שושנת': 'sho-sha-NAT, the construct of שושנה (owner 2026-12-24 marked sho-SHA-nat wrong); with a full a Hila '
+             'stresses SHA: shorten and lower it (rules.md 6d)',
+    'תרגום': '{taʁ.ˈgum|תרגום} (plain: tir-GUM; תַּרְגּוּם gave te-ar-gum)', 'פולין': '{po.ˈlin|פולין}! po-LIN (owner 2026-12-24 marked PO-lin wrong)',
+    'תצפית': 'tats-PIT (owner 2026-12-24: the doubled {taats.ˈpit} sounded TATS-pit): {taats.ˈpiit} with the a shortened '
+             'and lowered (rules.md 6d)',
+    'דובדבן': '{duv.de.ˈvan|דֻּבְדְּבָן} (plain: duv-DVAN)',
 }
 # Vowel-marked spellings Hila still read wrong (2026-12-20, the catch and Magic Lab pages): the IPA that worked.
 POINTED_FAILS = {
@@ -61,6 +82,11 @@ POINTED_FAILS = {
     'הַכַּדּוּר': 'plain הכדור (the dagesh made ha-ka-de-ur, 2026-12-20)', 'למד': '{ˈlam.ed|למד}', 'לָמֶד': '{ˈlam.ed|למד} (לָמֶד put the pitch peak on MED, 2026-12-20)',
     'מִסְפָּרַיִם': '{mis.pa.ˈʁa.jim|מספריים}', 'תַּרְנְגֹלֶת': '{taʁ.ne.ˈgo.let|תרנגולת}',
     'עוּגִיָּה': '{ʔu.gi.ˈja|עוגייה}', 'דֻּבְדְּבָן': '{duv.de.ˈvan|דובדבן}', 'מֶגִ׳יק': "{ˈme.dʒik|מג'יק} (she said megik)",
+    # 2026-12-24: a dagesh at the start of a word gave an extra e (rules.md 6b, now on Hila too).
+    'דּוֹד': '{ˈdod|דוד} (she said de-vod)', 'תַּרְגּוּם': '{taʁ.ˈgum|תרגום} (she said te-ar-gum)',
+    'תַּצְפִּית': 'tats-PIT (she said te-ats-pit; see תצפית)', 'מַשָּׂאִית': 'ma-sa-IT (she said ma-SE-it; see משאית)',
+    'דוֹחַ': '{ˈdoχ|דוח} (do-ach; the owner wants doch)', 'שׁוֹשַׁנַּת': 'sho-sha-NAT (she stressed SHA; see שושנת)',
+    'בַּרְוָז': '{baaʁ.ˈvaaz|ברווז}. (the same "be-re-vez" as plain; owner 2026-12-24)',
 }
 POINTED_FAILS = {unicodedata.normalize('NFC', k): v for k, v in POINTED_FAILS.items()}
 # Feminine teens: one tag, one stress, X-esRE (rules.md 4); plain, Hila reads the masculine a-sa-RA or splits them.
@@ -126,7 +152,9 @@ def check(record):
         ipa, word, before, after = m.group(1), m.group(2), record[:m.start()], record[m.end():]
         if re.search(r'([aeiou])\1', ipa) and not re.search(r'([aeiou])\1\.?[aeiou]', ipa):
             flags.append(('vowel', ipa, 'a doubled vowel became an extra syllable (בחדר "בה-החדר", לתיק "להעתיק", '
-                                        '2026-12-19); only before another vowel (shvaa.es) it kept one: check it'))
+                                        '2026-12-19; לחצר "La-a-ha-tzer" 2026-12-20); only before another vowel '
+                                        '(shvaa.es) it kept one: check it, and shorten a long one by whole pitch periods '
+                                        '(rules.md 6d, _work/voice-words-20261224/shorten.py)'))
         if SENTENCE_START.search(before) and ((word.startswith('מיניק ') and word != 'מיניק פלוס') or
                                               (word == 'מיניק' and re.match(r'\s*(\{|' + HEB + ')', after))):
             flags.append(('name', word, 'the name before its verb: add ⏸50→40 after {ˈmi.nɪk|מיניק} (8 film sentences '

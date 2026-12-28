@@ -48,7 +48,13 @@ final class SequenceBridgeGame: ObservableObject {
     @Published private(set) var isAnimating = false
 
     let videoPlayer: AVPlayer?
-    var interfaceLocale: InterfaceLocaleID = .english
+    /// The interface language. The video speaks it: Hebrew only for a Hebrew interface (LetterBridgeVideo).
+    var interfaceLocale: InterfaceLocaleID = .english {
+        didSet {
+            guard interfaceLocale != oldValue else { return }
+            LetterBridgeVideo.load(videoPlayer, interfaceLocale: interfaceLocale)
+        }
+    }
     /// The parents' "encouragement messages" (Android selectedUserShouldPlayGesture): off, a finished bridge
     /// says nothing (the video still plays for a new level).
     var encouragementEnabled = true
@@ -99,10 +105,9 @@ final class SequenceBridgeGame: ObservableObject {
         recent = store.loadRecent()
         speech = playsMedia ? LetterBridgeSpeech() : nil
         sounds = playsMedia ? LetterBridgeSounds() : nil
-        // The Letter Bridge's video of Minik crossing the bridge, loaded now so it starts at once.
-        videoPlayer = (loadsVideo ?? playsMedia)
-            ? Bundle.main.url(forResource: "letter_bridge_success", withExtension: "mp4").map { AVPlayer(url: $0) }
-            : nil
+        // The Letter Bridge's video of Minik crossing the bridge, loaded now so it starts at once; the screen sets the
+        // interface language before the first bridge, and with it the video's language.
+        videoPlayer = (loadsVideo ?? playsMedia) ? LetterBridgeVideo.player(interfaceLocale: .english) : nil
         pillStars = progress.stars
     }
 

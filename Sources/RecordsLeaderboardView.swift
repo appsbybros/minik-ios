@@ -705,7 +705,9 @@ private struct RecordRankBadgeColors {
 /// at most once per launch, after the opening, and only while "show automatically"
 /// is on (the default) and the child has at least 100 points. Right after the
 /// opening song, before the child had played, it put too much weight on the high
-/// scores. A new record a practice earned still opens it, as before.
+/// scores. After a game it opens only for a record that game earned and that gave
+/// the child a new or better place (placementsToAnnounce). The trophy in the
+/// activity menu opens it at any time and does not count.
 enum RecordsAutoShowPolicy {
     static let minimumPoints: Int64 = 100
     private static let showsAutomaticallyKey = "minik.records.showAutomatically.v1"
@@ -730,4 +732,42 @@ enum RecordsAutoShowPolicy {
         hasShownThisLaunch = true
         return true
     }
+
+    /// The saved records a closed game announces with the Top 20 (Android
+    /// RecordCheckResult.recordsToAnnounce, filtered by the games' earnedHere): only a
+    /// record this game raised that gives the child a new place in the Top 20 or a better
+    /// one. The score is the child's total points, so it rises after almost every game;
+    /// a higher total at the same place is saved but opens nothing (the owner, 2026-12-28:
+    /// the Top 20 opened after every single game).
+    static func placementsToAnnounce(
+        _ placements: [RemoteRecordPlacement],
+        gains: RecordsActivityGains
+    ) -> [RemoteRecordPlacement] {
+        placements.filter { placement in
+            guard placement.positionImproved else { return false }
+            switch placement.type {
+            case .score: return gains.score
+            case .correctAnswersStreak: return gains.streak
+            }
+        }
+    }
+}
+
+/// What the game being closed raised: its points (Android's scoreImproved, against
+/// sessionStartPoints) and its best streak (streakImproved, against sessionStartBestStreak).
+struct RecordsActivityGains: Equatable, Sendable {
+    let score: Bool
+    let streak: Bool
+
+    init(score: Bool, streak: Bool) {
+        self.score = score
+        self.streak = streak
+    }
+
+    init(start: RewardState, end: RewardState) {
+        self.init(score: end.points > start.points, streak: end.bestStreak > start.bestStreak)
+    }
+
+    /// When the game's start is not known, the place alone decides.
+    static let unknown = RecordsActivityGains(score: true, streak: true)
 }

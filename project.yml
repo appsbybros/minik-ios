@@ -234,14 +234,13 @@ targets:
         buildPhase: resources
       - path: Resources/LanguageImages.xcassets
         buildPhase: resources
-      # No Hebrew in this app (the owner, 2026-12-23): the bridge's success video without its Hebrew voice, from
-      # Resources/EnglishOnly; the films lose their Hebrew texts in the last build phase.
+      # No Hebrew in this app (the owner, 2026-12-23): the bridge's success video only in English (the owner,
+      # 2026-12-28; Sources/LetterBridge/LetterBridgeVideo.swift), without the Hebrew one; the films lose their
+      # Hebrew texts in the last build phase.
       - path: Resources/LanguageMedia
         buildPhase: resources
         excludes:
-          - letter_bridge_success.mp4
-      - path: Resources/EnglishOnly
-        buildPhase: resources
+          - letter_bridge_success_hebrew.mp4
       - path: Resources/LanguageLetters.xcassets
         buildPhase: resources
       - path: Resources/LanguageActivityArt.xcassets

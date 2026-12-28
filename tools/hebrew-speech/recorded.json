@@ -240,7 +240,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-0746d98fb087.mp3": {
-  "text": "אופניים",
+  "text": "אוֹפַנַּיִם",
   "voice": "he-IL-HilaNeural"
  },
  "he-07502bf65519.mp3": {
@@ -272,7 +272,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-083792c4f32e.mp3": {
-  "text": "חֵית",
+  "text": "{ˈχet|חית}",
   "voice": "he-IL-HilaNeural"
  },
  "he-083a4846906c.mp3": {
@@ -312,7 +312,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-08fe1fb87116.mp3": {
-  "text": "תרגום",
+  "text": "{taʁ.ˈgum|תרגום}",
   "voice": "he-IL-HilaNeural"
  },
  "he-091c71db7bd3.mp3": {
@@ -1488,7 +1488,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-265e2a76c429.mp3": {
-  "text": "אנדיב",
+  "text": "{aan.ˈdiv|אנדיב}",
   "voice": "he-IL-HilaNeural"
  },
  "he-26703a1dcf97.mp3": {
@@ -1540,7 +1540,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-27bb0ee86f63.mp3": {
-  "text": "קומקוואט (תפוז סיני)",
+  "text": "{kum.ˈkvat|קומקוואט}, תפוז {ˈsi.ni|סיני}",
   "voice": "he-IL-HilaNeural"
  },
  "he-27d1184130de.mp3": {
@@ -1676,11 +1676,11 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-2bc5aced3c76.mp3": {
-  "text": "צריך ברווז אחד.",
+  "text": "צריך {baaʁ.vaz|ברווז} אחד.",
   "voice": "he-IL-HilaNeural"
  },
  "he-2bd1e2f87ff1.wav": {
-  "text": "✂1432-2225/0,0/wav✂שלושה דובים, ברווז אחד ושלושה כדורים.",
+  "text": "✂1422-2290/0,0/wav✂שלושה דובים, {baaʁ.vaz|ברווז} אחד ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-2beffe6d19a8.mp3": {
@@ -2396,7 +2396,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-4188f01778b5.wav": {
-  "text": "✂0-1432/0,0/wav✂ברווז אחד, ארבע מכוניות ושלושה כדורים.",
+  "text": "✂0-1492/0,0/wav✂{baaʁ.vaz|ברווז} אחד, ארבע מכוניות ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-41910945ec3f.mp3": {
@@ -2604,7 +2604,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-473bb6a51562.mp3": {
-  "text": "משאית",
+  "text": "⧉mashait.py: {maa.saa.ˈʔiit|משאית} said alone (Azure PCM), the a of \"maa\" 110 -> 60 ms and the a of \"saa\" 80 -> 50 ms (their F1 >= 640 runs) by whole pitch periods (matches 0.97-0.99); IT and its falling end as said⧉",
   "voice": "he-IL-HilaNeural"
  },
  "he-4744b914971e.mp3": {
@@ -2784,7 +2784,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-4c963ff745b5.mp3": {
-  "text": "שתייה מספקת",
+  "text": "שתייה {maas.ˈpe.ket|מספקת}",
   "voice": "he-IL-HilaNeural"
  },
  "he-4c98e73e5f95.mp3": {
@@ -3312,7 +3312,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-5b906e8f4996.mp3": {
-  "text": "צריך שלושה ברווזים.",
+  "text": "⧉splice_duck.py: צריך שלושה to the closure of the b of ברווזים (Azure PCM of \"צריך שלושה {baaʁ.va.ˈzim|ברווזים}.\"), then the approved \"חמישה ברווזים\" (he-e8457d4ee90e, its source WAV) from the closure of its b, 5 ms crossfade⧉",
   "voice": "he-IL-HilaNeural"
  },
  "he-5b91e178f37e.mp3": {
@@ -3628,7 +3628,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-66cc16d484dd.mp3": {
-  "text": "אפרסק",
+  "text": "{a.faaʁ.ˈseek|אפרסק}",
   "voice": "he-IL-HilaNeural"
  },
  "he-670320be031a.mp3": {
@@ -3756,7 +3756,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-6a0c93f2d4f7.mp3": {
-  "text": "מלפפון",
+  "text": "{me.la.fee.ˈfoon|מלפפון}",
   "voice": "he-IL-HilaNeural"
  },
  "he-6a113a5587da.mp3": {
@@ -4336,7 +4336,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-7aeb4ce30877.mp3": {
-  "text": "דוח",
+  "text": "{ˈdoχ|דוח}",
   "voice": "he-IL-HilaNeural"
  },
  "he-7af79329685e.mp3": {
@@ -4428,7 +4428,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-7d77f7cad593.mp3": {
-  "text": "מסלול טיול",
+  "text": "{maas.ˈlul|מסלול} טיול",
   "voice": "he-IL-HilaNeural"
  },
  "he-7d954ca4319b.wav": {
@@ -4556,7 +4556,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-812b4ecb417c.mp3": {
-  "text": "פולין",
+  "text": "{po.ˈlin|פולין}!",
   "voice": "he-IL-HilaNeural"
  },
  "he-812ed4562d32.mp3": {
@@ -4784,7 +4784,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-86a1618be0dd.wav": {
-  "text": "✂0-1045/0,0/wav✂ברווז אחד ושלושה כדורים.",
+  "text": "✂0-1090/0,0/wav✂{baaʁ.vaz|ברווז} אחד ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-86f83d66aba0.mp3": {
@@ -5148,7 +5148,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-900c75d50e57.mp3": {
-  "text": "ברווז אחד",
+  "text": "{baaʁ.vaz|ברווז} אחד",
   "voice": "he-IL-HilaNeural"
  },
  "he-902123c96466.mp3": {
@@ -5340,7 +5340,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-94908a427a7b.mp3": {
-  "text": "חבוש",
+  "text": "חַבּוּשׁ",
   "voice": "he-IL-HilaNeural"
  },
  "he-949f82a4af35.wav": {
@@ -5620,7 +5620,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-9c0728f7c68e.mp3": {
-  "text": "מזגן",
+  "text": "{maaz.ˈgan|מזגן}",
   "voice": "he-IL-HilaNeural"
  },
  "he-9c3757e07f3d.mp3": {
@@ -5700,7 +5700,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-9e93cd75c30e.mp3": {
-  "text": "דוד",
+  "text": "{ˈdod|דוד}",
   "voice": "he-IL-HilaNeural"
  },
  "he-9ed6efefb5aa.mp3": {
@@ -5720,7 +5720,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-9f0bcc991e96.mp3": {
-  "text": "מנורה",
+  "text": "{me.no.ʁaa|מנורה}",
   "voice": "he-IL-HilaNeural"
  },
  "he-9f3f296b317b.mp3": {
@@ -5860,7 +5860,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-a2e13a2f6936.mp3": {
-  "text": "לפני",
+  "text": "{lif.ˈnej|לפני}",
   "voice": "he-IL-HilaNeural"
  },
  "he-a2e1f888753f.mp3": {
@@ -6072,7 +6072,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-a88d0294f176.mp3": {
-  "text": "צריך ארבעה ברווזים.",
+  "text": "⧉splice_duck.py: צריך ארבעה to the closure of the b of ברווזים (Azure PCM of \"צריך ארבעה {baaʁ.va.ˈzim|ברווזים}.\"), then the approved \"חמישה ברווזים\" (he-e8457d4ee90e, its source WAV) from the closure of its b, 5 ms crossfade⧉",
   "voice": "he-IL-HilaNeural"
  },
  "he-a893b45d4003.mp3": {
@@ -6344,7 +6344,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-af74fd59b54c.mp3": {
-  "text": "מצנח",
+  "text": "{maats.ˈne.aχ|מצנח}",
   "voice": "he-IL-HilaNeural"
  },
  "he-af9ac5892c31.mp3": {
@@ -6376,7 +6376,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-b030575972c7.mp3": {
-  "text": "הפכו שתי משבצות",
+  "text": "הִפְכוּ שתי משבצות",
   "voice": "he-IL-HilaNeural"
  },
  "he-b0677c4af37f.mp3": {
@@ -7944,7 +7944,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-d81dc6c451bf.mp3": {
-  "text": "שולחן",
+  "text": "{ʃul.ˈχan|שֻׁלְחָן}",
   "voice": "he-IL-HilaNeural"
  },
  "he-d828f2bf135f.mp3": {
@@ -8032,7 +8032,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-db270142ec03.mp3": {
-  "text": "שושנת רוחות",
+  "text": "⧉join.py: {ʃo.ʃa.ˈnat ʁu.χot|שושנת רוחות} (Azure PCM) to 30 ms into the closure of the t of שושנת, then the app's {ʃo.ˈʃa.nat ʁu.ˈχot|שושנת רוחות} (he-db270142ec03 as it was, kept by the owner's page-2 note) from 10 ms before the release of its t: its רוחות sample for sample⧉",
   "voice": "he-IL-HilaNeural"
  },
  "he-db3540f9a399.wav": {
@@ -8132,7 +8132,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-dda4e42b6320.mp3": {
-  "text": "צריך חמישה ברווזים.",
+  "text": "⧉splice_duck.py: צריך חמישה to the closure of the b of ברווזים (Azure PCM of \"צריך חמישה {baaʁ.va.ˈzim|ברווזים}.\"), then the approved \"חמישה ברווזים\" (he-e8457d4ee90e, its source WAV) with the r after its BA 60 -> 30 ms by whole pitch periods (short/he-e8457d4ee90e-r30.wav, matches 0.99), from the closure of its b, 5 ms crossfade⧉",
   "voice": "he-IL-HilaNeural"
  },
  "he-dda9882b2517.mp3": {
@@ -8520,7 +8520,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-e8457d4ee90e.mp3": {
-  "text": "חמישה ברווזים",
+  "text": "חמישה {baaʁ.va.ˈzim|ברווזים}",
   "voice": "he-IL-HilaNeural"
  },
  "he-e852c41cad30.wav": {
@@ -8776,7 +8776,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-ee5106acb3e4.mp3": {
-  "text": "דובדבן",
+  "text": "{duv.de.ˈvan|דֻּבְדְּבָן}",
   "voice": "he-IL-HilaNeural"
  },
  "he-ee52540f1db7.mp3": {
@@ -9244,7 +9244,7 @@
   "voice": "he-IL-HilaNeural"
  },
  "he-fb6d9806fc10.mp3": {
-  "text": "ארבעה ברווזים",
+  "text": "⧉splice_duck.py: ארבעה to the closure of the b of ברווזים (Azure PCM of \"ארבעה {baaʁ.va.ˈzim|ברווזים}\"), then the approved \"חמישה ברווזים\" (he-e8457d4ee90e, its source WAV) from the closure of its b, 5 ms crossfade⧉",
   "voice": "he-IL-HilaNeural"
  },
  "he-fb7aa84bd9dc.mp3": {

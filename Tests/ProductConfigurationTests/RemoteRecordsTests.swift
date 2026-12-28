@@ -256,6 +256,53 @@ final class RemoteRecordsTests: XCTestCase {
         XCTAssertTrue(writeBatches.isEmpty)
     }
 
+    /// The owner, 2026-12-28: the Top 20 opened after every single game. The score is the child's
+    /// total, so each game that earns points saves a higher one; it keeps the same place until the
+    /// child passes someone, and only then does the Top 20 open (RecordsAutoShowPolicy).
+    func testAHigherTotalAtTheSamePlaceIsSavedButOnlyPassingSomeoneIsAnnounced() async throws {
+        let leaderID = "v2_00000000-0000-4000-8000-000000000002"
+        func board(childScore: Int64) -> FakeRemoteRecordsDataSource {
+            FakeRemoteRecordsDataSource(results: [
+                "score_records": RemoteRecordsQueryResult(
+                    documents: [
+                        scoreDocument(id: leaderID, playerID: leaderID, score: 500, streak: 30, publicAlias: "Rona"),
+                        scoreDocument(
+                            id: testSecurePlayerID,
+                            playerID: testSecurePlayerID,
+                            score: childScore,
+                            streak: 8,
+                            publicAlias: alias
+                        )
+                    ],
+                    isFromCache: false
+                ),
+                "correct_answers_in_row": RemoteRecordsQueryResult(
+                    documents: [
+                        streakDocument(id: leaderID, playerID: leaderID, streak: 30, publicAlias: "Rona"),
+                        streakDocument(id: testSecurePlayerID, playerID: testSecurePlayerID, streak: 8, publicAlias: alias)
+                    ],
+                    isFromCache: false
+                )
+            ])
+        }
+
+        let samePlaceRepository = makeRepository(dataSource: board(childScore: 400))
+        let samePlaceResult = try await samePlaceRepository.submit(candidate(points: 450, streak: 8))
+        guard case .saved(let samePlace) = samePlaceResult else {
+            return XCTFail("Expected the higher total to be saved.")
+        }
+        XCTAssertEqual(samePlace, [RemoteRecordPlacement(type: .score, position: 2, previousPosition: 2, value: 450)])
+        XCTAssertTrue(RecordsAutoShowPolicy.placementsToAnnounce(samePlace, gains: .unknown).isEmpty)
+
+        let passingRepository = makeRepository(dataSource: board(childScore: 450))
+        let passingResult = try await passingRepository.submit(candidate(points: 520, streak: 8))
+        guard case .saved(let firstPlace) = passingResult else {
+            return XCTFail("Expected the new first place to be saved.")
+        }
+        XCTAssertEqual(firstPlace, [RemoteRecordPlacement(type: .score, position: 1, previousPosition: 2, value: 520)])
+        XCTAssertEqual(RecordsAutoShowPolicy.placementsToAnnounce(firstPlace, gains: .unknown), firstPlace)
+    }
+
     func testNoRemoteWriteBeforeAliasSelectionAndAliasSelectionPublishesPendingScore() async throws {
         let dataSource = FakeRemoteRecordsDataSource(results: emptyResults())
         let stateStore = InMemoryPublicLeaderboardStateStore()
