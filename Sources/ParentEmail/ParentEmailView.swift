@@ -246,7 +246,7 @@ struct ParentEmailCard: View {
 
     private func clubTexts(_ metrics: ParentEmailMetrics) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(verbatim: interfaceLocaleID.text("parentEmail.club"))
+            Text(verbatim: MinikPretty.keepingLastTwoWordsTogether(interfaceLocaleID.text("parentEmail.club")))
                 .font(MinikPretty.bodyFont(metrics.small))
                 .foregroundStyle(MinikPretty.navy)
             Text(verbatim: interfaceLocaleID.text("parentEmail.unsubscribe_note"))

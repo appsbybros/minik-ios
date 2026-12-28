@@ -6,6 +6,13 @@ import XCTest
 final class ParentEmailRulesTests: XCTestCase {
     private typealias Rules = ParentEmailRules
 
+    func testTheClubSentenceNeverEndsWithOneWordAlone() {
+        XCTAssertEqual("und auch über unsere anderen\u{00A0}Produkte.",
+                       MinikPretty.keepingLastTwoWordsTogether("und auch über unsere anderen Produkte."))
+        XCTAssertEqual("מוצרים נוספים\u{00A0}שלנו.", MinikPretty.keepingLastTwoWordsTogether("מוצרים נוספים שלנו."))
+        XCTAssertEqual("Produkte.", MinikPretty.keepingLastTwoWordsTogether("Produkte."))
+    }
+
     func testTheOfferShowsOnceAfterTheFreeWeekAndStaysInTheParentsAreaUntilSignUp() {
         let fresh = Rules.State(offerShown: false, signedUp: false)
         XCTAssertTrue(Rules.offerAfterFreeWeek(enabled: true, state: fresh))

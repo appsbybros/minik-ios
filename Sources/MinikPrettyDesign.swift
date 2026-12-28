@@ -560,6 +560,16 @@ extension MinikPretty {
         return UIFont(descriptor: rounded, size: size)
     }
 
+    /// The text with its last space made a no-break space, so a sentence that wraps never ends with one word alone
+    /// on its last line. Android sets the club sentence with balanced lines (dialog_parent_email.xml, 2026-12-28);
+    /// SwiftUI has no such setting, and German ended with "Produkte." alone on an iPhone. For display only.
+    static func keepingLastTwoWordsTogether(_ text: String) -> String {
+        guard let space = text.lastIndex(of: " ") else { return text }
+        var result = text
+        result.replaceSubrange(space...space, with: "\u{00A0}")
+        return result
+    }
+
     /// Android LetterBody.firstLineCenter (2026-12-28): how far above a text's first base line the middle of its
     /// letters is, for a check box or an icon beside the first line of a sentence that may wrap. A sentence is mostly
     /// small letters: Latin, Cyrillic and Greek from their x-height (x, х, ο) to the base line; Hebrew from the top
