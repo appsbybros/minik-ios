@@ -2100,6 +2100,29 @@ extension AppModel {
             e.readyHold = false
             e.finish()
         }
+        // Spud 0.40 (Android OwnerDec29DeviceTest, the owner's remarks of 2026-12-29): the player's own throw up with the
+        // rings (Kyra just behind another player: her ring is hidden by him) and the dim ↑ pad; after SPUD! the light on
+        // the nearest player with Aim and Throw, in Easy, Standard (the moving dot round the light) and Pro (Throw's arrow).
+        case "aim.choose": qaMatch(players: 5) { [weak self] e, _ in
+            self?.qaAimField(e)
+            e.phase = .circle
+            e.phaseAt = e.time
+            e.thrower = "p0"
+            e.called = ""
+            e.selected = ""
+            e.frozen = false
+        }
+        case "aim.light", "aim.target", "aim.pro":
+            qaMatch(players: 5, mode: scene == "aim.pro" ? .standard : scene == "aim.target" ? .target : .easy) { [weak self] e, _ in
+                self?.qaAimField(e)
+                e.phase = .aim
+                e.phaseAt = e.time
+                e.thrower = "p0"
+                e.called = "p0"
+                e.selected = ""
+                e.frozen = true
+                e.stepRemaining = 0
+            }
         default:
             if scene.hasPrefix("setup.scroll"), let percent = Int(scene.dropFirst("setup.scroll".count)) {
                 openSetup()
@@ -2109,13 +2132,31 @@ extension AppModel {
     }
 
     /// QA only: a SPUD match held still (`readyHold`) in the state `configure` sets up 1.2 s after it opens.
-    private func qaMatch(rules: RuleSet = .spud, players: Int = 6, _ configure: @escaping @MainActor (AmuduEngine, ArenaView) -> Void) {
-        playStoreMatch(.park, .beach, .noon, mode: .easy, toss: false, rules: rules, players: players)
+    private func qaMatch(rules: RuleSet = .spud, players: Int = 6, mode: ThrowMode = .easy,
+                         _ configure: @escaping @MainActor (AmuduEngine, ArenaView) -> Void) {
+        playStoreMatch(.park, .beach, .noon, mode: mode, toss: false, rules: rules, players: players)
         _ = afterDelay(1.2) { [weak self] in
             guard let self, let view = self.gameView else { return }
             view.engine.readyHold = true
             configure(view.engine, view)
         }
+    }
+
+    /// QA only (Spud 0.40): where everyone stands in Android's OwnerDec29DeviceTest: this player at (14, 11.5), Kyra just
+    /// behind another player, as in the owner's picture of 2026-12-29 (her ring at his hand and hair); the ball in hand.
+    private func qaAimField(_ e: AmuduEngine) {
+        e.circleFormation = false
+        let spots = [V(12.0, 7.4), V(12.25, 8.3), V(18.5, 6.5), V(8.5, 10.5)]
+        let others = Kotlin.stableSorted(e.actors.filter { $0.member.id != "p0" }) { l, r in
+            l.member.character == "kyra" && r.member.character != "kyra"
+        }
+        e.actor("p0")?.position = V(14.0, 11.5)
+        for (i, a) in others.enumerated() where i < spots.count { a.position = spots[i] }
+        for a in e.actors {
+            a.move = V.zero
+            a.nextThink = 1e9
+        }
+        e.ball = Ball(V(14.0, 11.5), 1.2, V.zero, 0, "p0")
     }
 
     private func qaScores(_ e: AmuduEngine) {

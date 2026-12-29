@@ -96,6 +96,16 @@ final class ArenaView: UIView {
     /// waits after Catch before it runs again (ms).
     static let STICK_DEAD = 0.14
     static let CATCH_HOLD_MS: Int64 = 550
+    /// Android 0.40: the light (AimLight): warm white on the ground, an orange ring on the player it is on, orange Aim
+    /// and Throw.
+    static let LIGHT_BEAM_NEAR: UInt32 = 0x1cfff3b0
+    static let LIGHT_BEAM_FAR: UInt32 = 0x8cfff8d6
+    static let LIGHT_POOL: UInt32 = 0xd9fffbe6
+    static let LIGHT_EDGE: UInt32 = 0xffffffff
+    static let LIGHT_TARGET: UInt32 = 0xffffffff
+    static let LIGHT_TARGET_EDGE: UInt32 = 0xffff7a00
+    static let LIGHT_KNOB: UInt32 = 0xffff9f1c
+    static let LIGHT_THROW: UInt32 = 0xffffb347
     /// Android `speechAvailable`: the "…" phrase button shows only while the speech engine works.
     var speechAvailable = false
 
@@ -188,6 +198,26 @@ final class ArenaView: UIView {
     /// catch, SPUD!) never turns the view away under it (Android's Pixel 3, 2026-12-23: Catch with the thumb on the
     /// joystick slid the view off the ball).
     private var stickForRun = false
+    // Android 0.40: the ball's controls on the right, the same place as the joystick on the left (the owner, 2026-12-29):
+    // the left stick always moves the player or the view, the right side is always the ball. Your throw up: the ↑ pad
+    // (swipe up on it, as from the ball). Your throw at the others: the Aim stick moves a light on the field, Throw throws
+    // there. Each with its own finger, as the joystick.
+    private var pad = CGPoint.zero
+    private var padR: CGFloat = 0
+    private var padTouch: UITouch?
+    private var padKnob = CGPoint.zero
+    private var padStart = CGPoint.zero
+    private var padStartAt: Int64 = 0
+    private var padAiming = false
+    private var throwRect = CGRect.zero
+    private var throwTouch: UITouch?
+    private var throwStart = CGPoint.zero
+    private var throwStartAt: Int64 = 0
+    /// Android 0.40 `aimSpot` / `aimLocked`: the light (AimLight), on the thrower's own screen only: where the throw
+    /// goes, and the player it is on.
+    private var aimSpot: V?
+    private var aimLocked: String?
+    private var aimPhaseAt = -1.0
     private var lastStick = V.zero
     private var lastStickAt: Int64 = 0
     private var catchPressedAt: Int64 = 0
@@ -314,9 +344,14 @@ final class ArenaView: UIView {
     /// Android 0.37 `controlBounds()`: every control of the last frame (tests and the name tags read it).
     func controlBounds() -> [String: CGRect] {
         let joystick = stickR > 0 ? CGRect(x: stick.x - stickR, y: stick.y - stickR, width: stickR * 2, height: stickR * 2) : .zero
+        let padBounds = padR > 0 ? CGRect(x: pad.x - padR, y: pad.y - padR, width: padR * 2, height: padR * 2) : .zero
         return ["jump": jumpRect, "duck": duckRect, "catch": catchRect, "back": backRect, "rotate": rotateRect, "shout": shoutRect,
-                "roster": rosterRect, "camera": cameraRect, "chat": chatRect, "joystick": joystick]
+                "roster": rosterRect, "camera": cameraRect, "chat": chatRect, "joystick": joystick, "pad": padBounds, "throw": throwRect]
     }
+
+    /// Android 0.40 `aimLight()` / `aimLightTarget()`.
+    func aimLight() -> V? { return aimSpot }
+    func aimLightTarget() -> String? { return aimLocked }
 
     /// Android 0.37 `lookingAround()`.
     func lookingAround() -> Bool { return manualActive }
@@ -427,6 +462,7 @@ final class ArenaView: UIView {
             lastPhase = engine.phase
         }
         if engine.result != nil { resetLook() }
+        updateLight(dt)
         let base = practiceCamera() ?? action ?? aimedCamera() ?? everyoneCamera() ?? framedCamera(targetCamera())
         normalCamera = base
         // Ground-only framing can lose a tall name-call toss above the screen. Anticipate
@@ -620,7 +656,9 @@ final class ArenaView: UIView {
     /// Android 0.37 `everyoneCamera`: while choosing, everyone in play is in view (the owner, 2026-12-23: the players must
     /// see everyone; the children did not know they could tap a player to see them).
     private func everyoneCamera() -> ArenaCamera? {
-        if playerCamera || !choosingPlayer() || (engine.phase == .circle && engine.circleFormation) { return nil }
+        // Android 0.40: while the Aim stick is held, everyone and the light are in view, also from "Your view" (it comes
+        // back after).
+        if (playerCamera && !(padTouch != nil && padAiming)) || !choosingPlayer() || (engine.phase == .circle && engine.circleFormation) { return nil }
         let players = engine.activeActors.map { $0.position }
         if players.count < 2 { return nil }
         let w = Double(bounds.width)
@@ -638,6 +676,8 @@ final class ArenaView: UIView {
             points.append((p.x, p.y, 0.0))
             points.append((p.x, p.y, 4.0))
         }
+        // The light stays in view too (it never goes far past the players: AimLight.MARGIN).
+        if let spot = aimSpot { points.append((spot.x, spot.y, 0.0)) }
         return TightFraming.fit(base, points, w, h, left, right, top, bottom)
     }
 
@@ -657,6 +697,70 @@ final class ArenaView: UIView {
         manualY = 0.0
         manualZoom = 1.0
         endPinch()
+    }
+
+    /// Android 0.40 `updateLight`: the light comes on the nearest other player when this player's throw begins (after
+    /// SPUD!), the Aim stick moves it, a tapped name puts it on that player; it goes away with the throw.
+    private func updateLight(_ dt: Double) {
+        if !aimControls() {
+            aimSpot = nil
+            aimLocked = nil
+            aimPhaseAt = -1.0
+            if padTouch != nil && padAiming {
+                padTouch = nil
+                padKnob = .zero
+            }
+            padAiming = false
+            if throwTouch != nil { throwTouch = nil }
+            return
+        }
+        if aimSpot == nil || aimPhaseAt != engine.phaseAt {
+            aimSpot = AimLight.start(engine, ownId)
+            aimPhaseAt = engine.phaseAt
+        }
+        if padTouch == nil, let id = aimedAt, let a = engine.actor(id), a.active { aimSpot = a.position }
+        guard var spot = aimSpot else { return }
+        if padTouch != nil && padAiming && padR > 0 && bounds.width > 0 && bounds.height > 0 {
+            let kx = Double(padKnob.x / padR)
+            let ky = Double(padKnob.y / padR)
+            let tilt = hypot(kx, ky)
+            if tilt > ArenaView.STICK_DEAD {
+                // Up on the stick is away on the screen: the same directions as the joystick's.
+                let w = Double(bounds.width)
+                let h = Double(bounds.height)
+                let p = arenaCamera.project(spot.x, spot.y, 0.0, w, h)
+                let end = arenaCamera.ground(p.x + kx * 40, p.y + ky * 40, w, h)
+                spot = AimLight.move(spot, V(end.x - spot.x, end.y - spot.y), (tilt - ArenaView.STICK_DEAD) / (1 - ArenaView.STICK_DEAD), dt, engine, ownId)
+            }
+        }
+        aimSpot = spot
+        aimLocked = AimLight.locked(engine, ownId, spot)
+    }
+
+    /// Android 0.40 `throwAtLight`: Throw: Easy at the player the light is on (or the light), Standard at the moving dot
+    /// over the light.
+    private func throwAtLight() {
+        if !aimControls() { return }
+        guard let spot = aimSpot else { return }
+        switch engine.config.throwMode {
+        case .target:
+            guard let aim = displayedAim else { return }
+            command(.pointThrow(point: aim.position, height: aim.height))
+            displayedAim = nil
+        case .easy:
+            command(.pointThrow(point: AimLight.throwPoint(engine, ownId, spot), height: AimLight.HEIGHT))
+        case .standard:
+            break
+        }
+    }
+
+    /// Android 0.40 `flickAtLight`: Pro: a flick up on Throw throws toward the light, as hard as the flick.
+    private func flickAtLight(_ power: Double) {
+        if !aimControls() { return }
+        guard let spot = aimSpot, let me = engine.actor(ownId) else { return }
+        let at = aimLocked.flatMap { engine.actor($0)?.position } ?? spot
+        if (at - me.position).length() > 0.05 { command(.aim(at - me.position)) }
+        command(.throwBall(power: power))
     }
 
     private func targetCamera() -> ArenaCamera {
@@ -839,6 +943,10 @@ final class ArenaView: UIView {
         string.draw(at: CGPoint(x: originX, y: y - f.ascender), withAttributes: attributes)
     }
 
+    /// Android 0.40 `instructionFit`: the instruction text's size for its text and the screen (it shrinks a little to fit
+    /// its box), kept between frames.
+    private var instructionFit: (key: String, size: CGFloat)?
+
     /// Android `paragraphHeight`: the height of `s` laid out in a box `w` wide (minus the 12-point side insets).
     private func paragraphHeight(_ s: String, _ w: CGFloat, _ size: CGFloat) -> CGFloat {
         let attributed = NSAttributedString(string: s, attributes: [.font: font(size)])
@@ -961,7 +1069,10 @@ final class ArenaView: UIView {
                 drawBallShadow(ctx, shot.ball)
             }
         }
+        drawLight(ctx)
         var ballDrawn = false
+        let choices = choiceRingsShown()
+        let pulse = 0.5 + 0.5 * sin(Double(uptimeMs()) / 700.0 * 2 * Double.pi)
         // Eliminated players stay visible while they walk off; practice hides house players a lesson does not use.
         let shown = engine.actors.filter { a in
             if !EliminationExit.visible(a, engine.time) { return false }
@@ -974,6 +1085,10 @@ final class ArenaView: UIView {
                 drawFlyingBall(ctx)
                 ballDrawn = true
             }
+            // Android 0.40: a ring on the ground goes with its player in depth order: a nearer player hides part of it
+            // (the owner, 2026-12-29: the yellow ring was drawn over the player in front, over his hand and hair).
+            if choices && a.active && a.member.id != ownId { drawChoiceRing(ctx, a, pulse) }
+            if a.member.id == aimLocked && aimSpot != nil { drawLightTarget(ctx, a) }
             drawActor(ctx, a, width, height)
         }
         if loose && !ballDrawn { drawFlyingBall(ctx) }
@@ -1017,7 +1132,6 @@ final class ArenaView: UIView {
             ctx.restoreGState()
         }
         drawAim(ctx, rect)
-        drawChoices(ctx)
         drawTags(ctx, width, height)
         drawTarget(ctx)
         drawHud(ctx, width, height)
@@ -1126,7 +1240,8 @@ final class ArenaView: UIView {
 
     /// The aim line, kept off every character (Android `clipOutRect` of each actor).
     private func drawAim(_ ctx: CGContext, _ area: CGRect) {
-        guard engine.canAim(ownId), let mine = engine.actor(ownId), engine.practice == nil, engine.config.throwMode == .standard else { return }
+        // Android 0.40: not while the light shows where the throw goes.
+        guard engine.canAim(ownId), let mine = engine.actor(ownId), engine.practice == nil, engine.config.throwMode == .standard, aimSpot == nil else { return }
         ctx.saveGState()
         for body in actorRects.values {
             ctx.addRect(area)
@@ -1221,20 +1336,38 @@ final class ArenaView: UIView {
         }
         // Bug report 2026-11-22: landscape boxes are as tall as their text plus a little (5.2: "You are watching" had
         // 13 points above and below its one line); the portrait box may grow to the top of the field for a long text.
+        // Android 0.40 (45d4976): a long text is a little smaller, in 0.5 steps down to 12, until it fits its box: in
+        // landscape under the box's lowest bottom, in portrait in the usual box (the Aim and Throw texts and the Hebrew
+        // "choose a player" text were cut at the top and the bottom on a phone in landscape). Kept per text and screen.
+        let boxBottom = height - (engine.practice == nil ? 196 * ui : 166)
+        let fitKey = "\(instructionText)/\(width)/\(height)/\(wide)/\(boxBottom)"
+        let instructionSize: CGFloat
+        if let fit = instructionFit, fit.key == fitKey {
+            instructionSize = fit.size
+        } else {
+            var size: CGFloat = 16
+            if wide {
+                while size > 12 && 64 + paragraphHeight(instructionText, sideWidth - 12, size) + 14 > boxBottom { size -= 0.5 }
+            } else {
+                while size > 12 && paragraphHeight(instructionText, width - 28, size) + 10 > height * 0.215 - 72 { size -= 0.5 }
+            }
+            instructionFit = (fitKey, size)
+            instructionSize = size
+        }
         let instructionBox: CGRect
         if wide {
             // Android 0.37: in a match it ends above the return button and the joystick's caption.
-            let bottom = min(height - (engine.practice == nil ? 196 * ui : 166), 64 + paragraphHeight(instructionText, sideWidth - 12, 16) + 12)
+            let bottom = min(boxBottom, 64 + paragraphHeight(instructionText, sideWidth - 12, instructionSize) + 12)
             instructionBox = CGRect(x: 12, y: 64, width: sideWidth - 12, height: max(bottom - 64, 1))
         } else {
-            let need = paragraphHeight(instructionText, width - 28, 16) + 8
+            let need = paragraphHeight(instructionText, width - 28, instructionSize) + 8
             let most = max(fieldTop() - 6 - 72, 1)
             instructionBox = CGRect(x: 14, y: 72, width: width - 28, height: min(max(height * 0.215 - 72, need), most))
         }
         // Android 0.38: under "Game over!" no instructions: in landscape their box showed beside it.
         if engine.result == nil || engine.practice != nil {
             panel(ctx, instructionBox, 0xf066b9ef)
-            paragraph(instructionText, instructionBox, 16, 0xff102940, center: false)
+            paragraph(instructionText, instructionBox, instructionSize, 0xff102940, center: false)
         }
         hudRects.removeAll()
         hud(instructionBox)
@@ -1461,7 +1594,8 @@ final class ArenaView: UIView {
         // under the box).
         if engine.result != nil {
             shoutRect = .zero; returnRect = .zero; chatRect = .zero; cameraRect = .zero
-            catchRect = .zero; jumpRect = .zero; duckRect = .zero
+            catchRect = .zero; jumpRect = .zero; duckRect = .zero; throwRect = .zero
+            padR = 0
             return
         }
         let cfg = engine.config
@@ -1476,6 +1610,17 @@ final class ArenaView: UIView {
         let cx = width - margin - big
         let cy = height - margin - big
         let clusterLeft = cx - reach - small
+        // Android 0.40: the ball's pad on the right, as big and as high as the joystick on the left; Throw up and to its left.
+        let tossing = tossControls()
+        let aiming = aimControls()
+        padR = tossing || aiming ? stickR : 0
+        pad = CGPoint(x: width - margin - stickR, y: stick.y)
+        throwRect = .zero
+        if aiming {
+            let r = 28 * s
+            let d = (stickR + r + 24 * s) * 0.7071
+            throwRect = CGRect(x: pad.x - d - r, y: pad.y - d - r, width: r * 2, height: r * 2)
+        }
         // SPUD! for the called player, where Catch is.
         shoutRect = .zero
         if engine.phase == .shout && engine.called == ownId && mine?.active == true {
@@ -1517,7 +1662,8 @@ final class ArenaView: UIView {
                     hud(r)
                 }
             } else {
-                let bottom = height - bandHeight() - 6
+                // Android 0.40: above Throw when it is there.
+                let bottom = min(height - bandHeight() - 6, throwRect.isEmpty ? .greatestFiniteMagnitude : throwRect.minY - 6)
                 let need = paragraphHeight(feedback, width - 24, 14) + 20
                 let r = CGRect(x: 12, y: bottom - need, width: width - 24, height: need)
                 panel(ctx, r, 0xe6173049)
@@ -1586,7 +1732,139 @@ final class ArenaView: UIView {
         } else {
             rosterRect = .zero
         }
+        if tossing { drawTossPad(ctx) }
+        if aiming { drawAimPad(ctx) }
+        if padR > 0 { hud(CGRect(x: pad.x - padR, y: pad.y - padR - 22 * ui, width: padR * 2, height: padR * 2 + 22 * ui)) }
+        hud(throwRect)
         drawStick(ctx)
+    }
+
+    /// Android 0.40 `tossControls`: your throw up: in the circle, with the ball. Before a player is chosen the ↑ pad is
+    /// dim, as a swipe does nothing yet.
+    private func tossControls() -> Bool {
+        return engine.practice == nil && engine.result == nil && engine.phase == .circle && engine.thrower == ownId &&
+            engine.actor(ownId)?.active == true && !networkWaiting && !readyWaiting
+    }
+
+    /// Android 0.40 `aimControls`: Aim and Throw: your throw at the others, after SPUD! (in the game; the challenges keep
+    /// their own controls).
+    private func aimControls() -> Bool {
+        return engine.practice == nil && engine.result == nil && engine.phase == .aim && engine.canAim(ownId) && !networkWaiting && !readyWaiting
+    }
+
+    /// Android 0.40 `padBase`: the base of a stick or pad: the same look as the joystick's.
+    private func padBase(_ ctx: CGContext, _ alpha: CGFloat) {
+        let r = padR
+        ctx.setFillColor(argbColor(0x00102840 | (UInt32(0x66 * alpha) << 24)).cgColor)
+        ctx.fillEllipse(in: CGRect(x: pad.x - r, y: pad.y - r, width: r * 2, height: r * 2))
+        ctx.setStrokeColor(argbColor(0x00ffffff | (UInt32(0xb8 * alpha) << 24)).cgColor)
+        ctx.setLineWidth(2.5)
+        ctx.strokeEllipse(in: CGRect(x: pad.x - r + 1.25, y: pad.y - r + 1.25, width: r * 2 - 2.5, height: r * 2 - 2.5))
+    }
+
+    /// Android 0.40 `padCaption`: where the joystick's caption is, on the other side.
+    private func padCaption(_ ctx: CGContext, _ text: String, _ alpha: CGFloat) {
+        let box = CGRect(x: pad.x - padR * 1.4, y: pad.y - padR - 22 * ui, width: padR * 2.8, height: 18 * ui)
+        centred(ctx, text, box, 12 * ui, 0x00ffffff | (UInt32(255 * alpha) << 24), outline: 0x00102840 | (UInt32(0xcc * alpha) << 24))
+    }
+
+    /// Android 0.40 `upArrow`: an arrow up, its tip at `tipY`, `size` tall.
+    private func upArrow(_ ctx: CGContext, _ x: CGFloat, _ tipY: CGFloat, _ size: CGFloat, _ fill: UInt32, _ edge: UInt32) {
+        let w = size * 0.62
+        let shaft = size * 0.26
+        let head = size * 0.52
+        let path = CGMutablePath()
+        path.move(to: CGPoint(x: x, y: tipY))
+        path.addLine(to: CGPoint(x: x + w / 2, y: tipY + head))
+        path.addLine(to: CGPoint(x: x + shaft / 2, y: tipY + head))
+        path.addLine(to: CGPoint(x: x + shaft / 2, y: tipY + size))
+        path.addLine(to: CGPoint(x: x - shaft / 2, y: tipY + size))
+        path.addLine(to: CGPoint(x: x - shaft / 2, y: tipY + head))
+        path.addLine(to: CGPoint(x: x - w / 2, y: tipY + head))
+        path.closeSubpath()
+        ctx.setFillColor(argbColor(fill).cgColor)
+        ctx.addPath(path)
+        ctx.fillPath()
+        ctx.setStrokeColor(argbColor(edge).cgColor)
+        ctx.setLineWidth(2)
+        ctx.setLineJoin(.round)
+        ctx.addPath(path)
+        ctx.strokePath()
+        ctx.setLineJoin(.miter)
+    }
+
+    /// Android 0.40 `drawTossPad`: the ↑ pad: swipe up on it to throw the ball up, as from the ball; the arrow follows
+    /// the finger up.
+    private func drawTossPad(_ ctx: CGContext) {
+        let ready = !Kotlin.isBlank(engine.selected)
+        let alpha: CGFloat = ready ? 1 : 0.45
+        padBase(ctx, alpha)
+        let lift = padTouch != nil && !padAiming ? min(max(-padKnob.y, 0), padR * 0.5) : 0
+        let size = padR * 1.05
+        let a = UInt32(255 * alpha) << 24
+        upArrow(ctx, pad.x, pad.y - size / 2 - lift, size, 0x00ffdf70 | a, 0x00173047 | a)
+        padCaption(ctx, tr("Throw up", "זריקה למעלה"), alpha)
+    }
+
+    /// Android 0.40 `drawAimPad`: the Aim stick, the same as the joystick (a target on its knob), and Throw beside it.
+    private func drawAimPad(_ ctx: CGContext) {
+        padBase(ctx, 1)
+        let r0 = padR
+        ctx.setFillColor(argbColor(0x99ffffff).cgColor)
+        let dxs: [CGFloat] = [1, 0, -1, 0]
+        let dys: [CGFloat] = [0, 1, 0, -1]
+        for k in 0..<4 {
+            let dx = dxs[k]
+            let dy = dys[k]
+            let tx = pad.x + dx * r0 * 0.86
+            let ty = pad.y + dy * r0 * 0.86
+            let bx = pad.x + dx * r0 * 0.70
+            let by = pad.y + dy * r0 * 0.70
+            let h = r0 * 0.10
+            ctx.move(to: CGPoint(x: tx, y: ty))
+            ctx.addLine(to: CGPoint(x: bx - dy * h, y: by + dx * h))
+            ctx.addLine(to: CGPoint(x: bx + dy * h, y: by - dx * h))
+            ctx.closePath()
+            ctx.fillPath()
+        }
+        let r = r0 * 0.46
+        let k = padTouch != nil && padAiming ? CGPoint(x: padKnob.x * (1 - 0.46), y: padKnob.y * (1 - 0.46)) : .zero
+        let kx = pad.x + k.x
+        let ky = pad.y + k.y
+        ctx.setFillColor(argbColor(0x55000000).cgColor)
+        ctx.fillEllipse(in: CGRect(x: kx - r, y: ky + 2 - r, width: r * 2, height: r * 2))
+        ctx.setFillColor(argbColor(ArenaView.LIGHT_KNOB).cgColor)
+        ctx.fillEllipse(in: CGRect(x: kx - r, y: ky - r, width: r * 2, height: r * 2))
+        ctx.setStrokeColor(UIColor.white.cgColor)
+        ctx.setLineWidth(2.5)
+        ctx.strokeEllipse(in: CGRect(x: kx - r + 1.25, y: ky - r + 1.25, width: r * 2 - 2.5, height: r * 2 - 2.5))
+        ctx.setStrokeColor(argbColor(0xff173047).cgColor)
+        ctx.setLineWidth(2)
+        ctx.strokeEllipse(in: CGRect(x: kx - r * 0.42, y: ky - r * 0.42, width: r * 0.84, height: r * 0.84))
+        ctx.setLineCap(.butt)
+        let inner = r * 0.2
+        let outer = r * 0.72
+        let ticks: [(CGPoint, CGPoint)] = [
+            (CGPoint(x: kx - outer, y: ky), CGPoint(x: kx - inner, y: ky)), (CGPoint(x: kx + inner, y: ky), CGPoint(x: kx + outer, y: ky)),
+            (CGPoint(x: kx, y: ky - outer), CGPoint(x: kx, y: ky - inner)), (CGPoint(x: kx, y: ky + inner), CGPoint(x: kx, y: ky + outer)),
+        ]
+        for (a, b) in ticks {
+            ctx.move(to: a)
+            ctx.addLine(to: b)
+        }
+        ctx.strokePath()
+        padCaption(ctx, tr("Aim", "כיוון"), 1)
+        // Pro throws with a flick up on Throw (as from the ball), so its button has the arrow.
+        if throwRect.isEmpty { return }
+        roundButton(ctx, throwRect, ArenaView.LIGHT_THROW)
+        let label = tr("Throw", "זריקה")
+        if engine.config.throwMode == .standard {
+            let h = throwRect.height
+            upArrow(ctx, throwRect.midX, throwRect.minY + h * 0.13, h * 0.27, 0xff173047, 0xff173047)
+            centred(ctx, label, CGRect(x: throwRect.minX, y: throwRect.minY + h * 0.40, width: throwRect.width, height: h * (1 - 0.40 - 0.14)), 13 * ui, 0xff173047)
+        } else {
+            centred(ctx, label, throwRect, 14 * ui, 0xff173047)
+        }
     }
 
     /// Android 0.37 `drawStick`.
@@ -1632,20 +1910,80 @@ final class ArenaView: UIView {
         centred(ctx, caption, box, 12 * ui, 0xffffffff, outline: 0xcc102840)
     }
 
-    /// Android 0.37 `drawChoices`: rings under the players who can be chosen, so children see they can tap them (the
-    /// owner, 2026-12-23).
-    private func drawChoices(_ ctx: CGContext) {
-        if !choosingPlayer() || (engine.phase == .shout && engine.config.requireCall) { return }
-        let pulse = 0.5 + 0.5 * sin(Double(uptimeMs()) / 700.0 * 2 * Double.pi)
-        ctx.setStrokeColor(UIColor(red: 1, green: 236 / 255, blue: 120 / 255, alpha: CGFloat(120 + 110 * pulse) / 255).cgColor)
+    /// Android 0.40 `choiceRingsShown`: rings under the players who can be chosen, so children see they can tap them
+    /// (the owner, 2026-12-23). Not while the light is out: then the light's own ring shows the player it is on.
+    private func choiceRingsShown() -> Bool {
+        return choosingPlayer() && !(engine.phase == .shout && engine.config.requireCall) && aimSpot == nil
+    }
+
+    /// Android 0.40 `drawChoiceRing`: drawn just before its player (the frame sorts by depth), so a player nearer the
+    /// camera covers it.
+    private func drawChoiceRing(_ ctx: CGContext, _ a: GameActor, _ pulse: Double) {
+        let p = project(a.position)
+        let q = project(V(a.position.x + 0.75, a.position.y))
+        let rx = min(max(abs(q.x - p.x), 10), 34)
+        let ry = rx * 0.42
+        ctx.setStrokeColor(UIColor(red: 1, green: 236 / 255, blue: 120 / 255, alpha: CGFloat(Int(120 + 110 * pulse)) / 255).cgColor)
         ctx.setLineWidth(3)
-        for a in engine.activeActors where a.member.id != ownId {
-            let p = project(a.position)
-            let q = project(V(a.position.x + 0.75, a.position.y))
-            let rx = min(max(abs(q.x - p.x), 10), 34)
-            let ry = rx * 0.42
-            ctx.strokeEllipse(in: CGRect(x: p.x - rx, y: p.y - ry, width: rx * 2, height: ry * 2))
+        ctx.strokeEllipse(in: CGRect(x: p.x - rx, y: p.y - ry, width: rx * 2, height: ry * 2))
+    }
+
+    /// Android 0.40 `drawLight`: the light on the field (AimLight): a soft beam along the ground from the thrower to the
+    /// spot and a pool of light there. Drawn on the ground before the players, so whoever stands in it stands on it.
+    private func drawLight(_ ctx: CGContext) {
+        guard let spot = aimSpot, let me = engine.actor(ownId) else { return }
+        let from = me.position
+        let along = spot - from
+        let length = along.length()
+        if length > 0.6 {
+            let d = along.unit()
+            let side = V(-d.y, d.x)
+            let a = from + d * 0.45
+            let near = 0.12
+            let far = 0.55
+            let pts = [a + side * near, a - side * near, spot - side * far, spot + side * far].map { project($0) }
+            let s = project(a)
+            let e = project(spot)
+            if let gradient = radialGradient([ArenaView.LIGHT_BEAM_NEAR, ArenaView.LIGHT_BEAM_FAR], [0, 1]) {
+                ctx.saveGState()
+                ctx.move(to: pts[0])
+                ctx.addLine(to: pts[1])
+                ctx.addLine(to: pts[2])
+                ctx.addLine(to: pts[3])
+                ctx.closePath()
+                ctx.clip()
+                ctx.drawLinearGradient(gradient, start: s, end: e, options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
+                ctx.restoreGState()
+            }
         }
+        let p = project(spot)
+        let q = project(V(spot.x + 0.9, spot.y))
+        let rx = min(max(abs(q.x - p.x), 14), 46)
+        let ry = rx * 0.42
+        let pool = ArenaView.LIGHT_POOL
+        ctx.saveGState()
+        ctx.translateBy(x: p.x, y: p.y)
+        ctx.scaleBy(x: 1, y: ry / rx)
+        fillRadial(ctx, .zero, rx, [pool, (pool & 0x00ffffff) | 0x66000000, pool & 0x00ffffff], [0, 0.6, 1])
+        ctx.restoreGState()
+        ctx.setStrokeColor(argbColor(ArenaView.LIGHT_EDGE).cgColor)
+        ctx.setLineWidth(2.5)
+        ctx.strokeEllipse(in: CGRect(x: p.x - rx * 0.62, y: p.y - ry * 0.62, width: rx * 1.24, height: ry * 1.24))
+    }
+
+    /// Android 0.40 `drawLightTarget`: the player the light is on: a bright ring at their feet, under them like every ring.
+    private func drawLightTarget(_ ctx: CGContext, _ a: GameActor) {
+        let p = project(a.position)
+        let q = project(V(a.position.x + 0.8, a.position.y))
+        let rx = min(max(abs(q.x - p.x), 12), 36)
+        let ry = rx * 0.42
+        let oval = CGRect(x: p.x - rx, y: p.y - ry, width: rx * 2, height: ry * 2)
+        ctx.setStrokeColor(argbColor(ArenaView.LIGHT_TARGET_EDGE).cgColor)
+        ctx.setLineWidth(5)
+        ctx.strokeEllipse(in: oval)
+        ctx.setStrokeColor(argbColor(ArenaView.LIGHT_TARGET).cgColor)
+        ctx.setLineWidth(3)
+        ctx.strokeEllipse(in: oval)
     }
 
     /// Android 0.37 `say`: a phrase said with Phrases shows over its player's head on every screen.
@@ -1813,6 +2151,49 @@ final class ArenaView: UIView {
         command(.move(v))
     }
 
+    /// Android 0.40 `movePad`: the pad's knob: from the centre for the Aim stick (as the joystick), from where the finger
+    /// went down for the ↑ pad.
+    private func movePad(_ x: CGFloat, _ y: CGFloat) {
+        var dx = x - (padAiming ? pad.x : padStart.x)
+        var dy = y - (padAiming ? pad.y : padStart.y)
+        let len = distance2D(dx, dy)
+        if len > padR && len > 0 {
+            dx *= padR / len
+            dy *= padR / len
+        }
+        padKnob = CGPoint(x: dx, y: dy)
+    }
+
+    /// Android 0.40 `releasePad`: lifting the finger: the ↑ pad throws up as a swipe from the ball does; the Aim stick
+    /// leaves the light there (in Easy right on the player it is on).
+    private func releasePad(_ point: CGPoint, _ time: TimeInterval) {
+        let aiming = padAiming
+        padTouch = nil
+        padKnob = .zero
+        padAiming = false
+        if aiming {
+            if engine.config.throwMode == .easy, let id = aimLocked, let a = engine.actor(id) { aimSpot = a.position }
+            return
+        }
+        let dx = point.x - padStart.x
+        let dy = point.y - padStart.y
+        if tossControls() && dy < -18 {
+            let power = TossGesture.power(Double(-dy), Int64(time * 1000) - padStartAt)
+            command(.toss(power: power, drift: Kotlin.clamp(Double(dx / max(abs(dy), 30)), -1, 1)))
+        }
+    }
+
+    /// Android 0.40 `releaseThrow`: Pro: a flick up on Throw, as fast as a flick from the ball, throws toward the light.
+    private func releaseThrow(_ point: CGPoint, _ time: TimeInterval) {
+        throwTouch = nil
+        let dx = point.x - throwStart.x
+        let dy = point.y - throwStart.y
+        if dy < -18 {
+            let speed = Double(distance2D(dx, dy)) / Double(max(Int64(45), Int64(time * 1000) - throwStartAt)) * 1000
+            flickAtLight(AimLight.flickPower(speed))
+        }
+    }
+
     private func releaseStick() {
         stickTouch = nil
         knob = .zero
@@ -1958,7 +2339,7 @@ final class ArenaView: UIView {
                 if Kotlin.isBlank(engine.selected) {
                     return tr("Tap a player to choose them.\nThen swipe your ball upward!", "בחרו שחקן על ידי לחיצה עליו.\nואז החליקו את הכדור שלכם כלפי מעלה!")
                 }
-                return tr("Swipe up from your ball.\nFaster swipe → higher throw!", "החליקו מעלה מהכדור שלכם.\nהחלקה מהירה → זריקה גבוהה!")
+                return tr("Swipe up from your ball or on ↑.\nFaster swipe → higher throw!", "החליקו מעלה מהכדור שלכם או על ↑.\nהחלקה מהירה → זריקה גבוהה!")
             }
             let name = visibleName(owner)
             return tr("\(name) is choosing who to call.", "הגיע התור של \(name) לבחור למי לקרוא.")
@@ -2401,6 +2782,10 @@ final class ArenaView: UIView {
             let p = s.location(in: self)
             moveStick(p.x, p.y)
         }
+        if let t = padTouch, touches.contains(t) {
+            let p = t.location(in: self)
+            movePad(p.x, p.y)
+        }
         if pinchA != nil {
             updatePinch()
             return
@@ -2414,6 +2799,14 @@ final class ArenaView: UIView {
             activeTouches.remove(touch)
             if touch === stickTouch {
                 releaseStick()
+                continue
+            }
+            if touch === padTouch {
+                releasePad(touch.location(in: self), touch.timestamp)
+                continue
+            }
+            if touch === throwTouch {
+                releaseThrow(touch.location(in: self), touch.timestamp)
                 continue
             }
             if touch === pinchA || touch === pinchB {
@@ -2442,6 +2835,10 @@ final class ArenaView: UIView {
             knob = .zero
             endPinch()
             pointer = nil
+            padTouch = nil
+            padKnob = .zero
+            padAiming = false
+            throwTouch = nil
         }
         if hit(jumpRect, point) {
             command(.jump)
@@ -2453,6 +2850,31 @@ final class ArenaView: UIView {
         }
         if hit(duckRect, point) {
             command(.duck)
+            return
+        }
+        // Android 0.40: Throw: a tap in Easy and Standard; in Pro a flick up on it (followed on lifting the finger).
+        if throwTouch == nil && hit(throwRect, point) {
+            if engine.config.throwMode == .standard {
+                throwTouch = touch
+                throwStart = point
+                throwStartAt = Int64(touch.timestamp * 1000)
+            } else {
+                throwAtLight()
+            }
+            return
+        }
+        // The ball's pad on the right: the ↑ pad (a swipe up) or the Aim stick, with its own finger like the joystick.
+        if padR > 0 && padTouch == nil && distance2D(x - pad.x, y - pad.y) <= padR * 1.3 {
+            padTouch = touch
+            padAiming = aimControls()
+            padStart = point
+            padStartAt = Int64(touch.timestamp * 1000)
+            padKnob = .zero
+            if padAiming {
+                aimedAt = nil
+                if manualActive { resetLook() }
+                movePad(x, y)
+            }
             return
         }
         if rotateRect.contains(point) {
@@ -2588,7 +3010,7 @@ final class ArenaView: UIView {
             }
             if gesture == "throw" {
                 let speed = Double(distance2D(dx, dy)) / Double(max(Int64(45), now - startAt)) * 1000
-                command(.throwBall(power: Kotlin.clamp((speed - 100) / 1700, 0, 1)))
+                command(.throwBall(power: AimLight.flickPower(speed)))
             }
             command(.move(V.zero))
             return
@@ -2680,8 +3102,14 @@ final class ArenaView: UIView {
 
     private func aimCentre() -> V? {
         if let p = engine.practice, p.stage.throwing && p.stage.skill != .call { return p.target }
-        guard let id = aimedAt, let a = engine.actor(id), a.active else { return nil }
-        return a.position
+        if let id = aimedAt, let a = engine.actor(id), a.active { return a.position }
+        // Android 0.40: Standard: the moving dot goes round the light (on the player the light is on), as it went round a
+        // chosen player.
+        if engine.practice == nil && engine.config.throwMode == .target {
+            if let id = aimLocked, let a = engine.actor(id), a.active { return a.position }
+            return aimSpot
+        }
+        return nil
     }
 
     private func aimSide(_ target: V) -> V {
@@ -2806,6 +3234,7 @@ final class ArenaView: UIView {
     }
 
     private func attackInstruction() -> String {
+        if aimControls() { return lightInstruction() }
         switch engine.config.throwMode {
         case .easy:
             // Everyone is in view while choosing (everyoneCamera): tapping a player throws at them.
@@ -2824,7 +3253,26 @@ final class ArenaView: UIView {
         }
     }
 
+    /// Android 0.40 `lightInstruction`: after SPUD!, with Aim and Throw on the screen: the same words as the buttons.
+    private func lightInstruction() -> String {
+        switch engine.config.throwMode {
+        case .easy:
+            return tr("Tap a player to throw at them,\nor move the light with Aim and tap Throw.",
+                      "געו בשחקן כדי לזרוק עליו,\nאו הזיזו את האור עם \"כיוון\" ולחצו \"זריקה\".")
+        case .target:
+            return tr("Move the light with Aim.\nTap Throw when the dot is where you want to hit.",
+                      "הזיזו את האור עם \"כיוון\".\nלחצו \"זריקה\" כשהנקודה במקום שבו רוצים לפגוע.")
+        case .standard:
+            return tr("Move the light with Aim, or tap a player.\nFlick up on Throw: faster is stronger.",
+                      "הזיזו את האור עם \"כיוון\", או געו בשחקן.\nהחליקו מעלה על \"זריקה\": מהר יותר = חזק יותר.")
+        }
+    }
+
     private func cancelInput() {
+        padTouch = nil
+        padKnob = .zero
+        padAiming = false
+        throwTouch = nil
         heldCatch?.cancel()
         heldCatch = nil
         catchCommitted = false
