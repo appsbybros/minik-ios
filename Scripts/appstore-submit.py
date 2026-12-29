@@ -226,10 +226,11 @@ def run(scheme, version, submit, iap_ids=(), replace_build=False):
     rename_from = None
     if not target:
         waiting = next((v for v in versions if v["attributes"].get("appStoreState") == "WAITING_FOR_REVIEW"), None)
-        if waiting and submit and replace_build:
+        if waiting and (replace_build or not submit):
             target = waiting
             rename_from = waiting["attributes"]["versionString"]
-            print(f"   version {rename_from} waits for review; it is withdrawn and renamed to {version}")
+            print(f"   version {rename_from} waits for review; " + (f"it is withdrawn and renamed to {version}" if submit
+                  else f"submit with replace_build sends {version} in its place (once its build is processed)"))
         elif waiting:
             print(f"   no App Store version {version}; version {waiting['attributes']['versionString']} waits for "
                   "review: submit with replace_build to send the new version in its place")
@@ -291,6 +292,9 @@ def run(scheme, version, submit, iap_ids=(), replace_build=False):
                   "(without replace_build) once they show Ready to Submit.")
             return False
         submissions = get(f"/reviewSubmissions?filter[app]={app_id}&filter[platform]=IOS&limit=20").get("data", [])
+    if rename_from and not submit:
+        print(f"   newest processed build of {version}: {newest['attributes'].get('version') if newest else 'none yet'}")
+        return True
     if rename_from and state == "WAITING_FOR_REVIEW":
         # Not withdrawn (no processed build of the new version yet): the waiting version is left alone.
         print(f"   no processed build of {version} yet: version {rename_from} stays in review; try again later")

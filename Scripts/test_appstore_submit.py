@@ -297,6 +297,7 @@ class NewVersionNumber(unittest.TestCase):
         ok, out = self.run_submit(fake, False, False)
         self.assertTrue(ok, out)
         self.assertIn("waits for review", out)
+        self.assertIn("newest processed build of 1.8.1: 2241", out)
         self.assertFalse(any(method != "GET" for method, _ in fake.log))
 
     def test_without_a_processed_build_the_waiting_version_stays_in_review(self):
