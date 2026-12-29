@@ -190,7 +190,9 @@ final class OwnerDec23Tests: XCTestCase {
         let members = [Member("me", "mia", "Me"), Member("b", "minik", "B")]
         let e = try AmuduEngine(members: members, config: GameConfig(participants: 2), seed: 5)
         let view = ArenaView(engine: e, ownId: "me", art: ArtStore(), hebrew: false)
-        XCTAssertEqual(Set(["jump", "duck", "catch", "back", "rotate", "shout", "roster", "camera", "chat", "joystick"]), Set(view.controlBounds().keys))
+        // Spud 0.40: the ball's pad on the right ("pad": the ↑ pad or the Aim stick) and Throw.
+        XCTAssertEqual(Set(["jump", "duck", "catch", "back", "rotate", "shout", "roster", "camera", "chat", "joystick", "pad", "throw"]),
+                       Set(view.controlBounds().keys))
         XCTAssertFalse(view.lookingAround())
         XCTAssertNil(view.bubbleText("me"))
     }
