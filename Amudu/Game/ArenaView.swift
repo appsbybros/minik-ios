@@ -943,6 +943,10 @@ final class ArenaView: UIView {
         string.draw(at: CGPoint(x: originX, y: y - f.ascender), withAttributes: attributes)
     }
 
+    /// Android 0.40 `instructionFit`: the instruction text's size for its text and the screen (it shrinks a little to fit
+    /// its box), kept between frames.
+    private var instructionFit: (key: String, size: CGFloat)?
+
     /// Android `paragraphHeight`: the height of `s` laid out in a box `w` wide (minus the 12-point side insets).
     private func paragraphHeight(_ s: String, _ w: CGFloat, _ size: CGFloat) -> CGFloat {
         let attributed = NSAttributedString(string: s, attributes: [.font: font(size)])
@@ -1332,20 +1336,38 @@ final class ArenaView: UIView {
         }
         // Bug report 2026-11-22: landscape boxes are as tall as their text plus a little (5.2: "You are watching" had
         // 13 points above and below its one line); the portrait box may grow to the top of the field for a long text.
+        // Android 0.40 (45d4976): a long text is a little smaller, in 0.5 steps down to 12, until it fits its box: in
+        // landscape under the box's lowest bottom, in portrait in the usual box (the Aim and Throw texts and the Hebrew
+        // "choose a player" text were cut at the top and the bottom on a phone in landscape). Kept per text and screen.
+        let boxBottom = height - (engine.practice == nil ? 196 * ui : 166)
+        let fitKey = "\(instructionText)/\(width)/\(height)/\(wide)/\(boxBottom)"
+        let instructionSize: CGFloat
+        if let fit = instructionFit, fit.key == fitKey {
+            instructionSize = fit.size
+        } else {
+            var size: CGFloat = 16
+            if wide {
+                while size > 12 && 64 + paragraphHeight(instructionText, sideWidth - 12, size) + 14 > boxBottom { size -= 0.5 }
+            } else {
+                while size > 12 && paragraphHeight(instructionText, width - 28, size) + 10 > height * 0.215 - 72 { size -= 0.5 }
+            }
+            instructionFit = (fitKey, size)
+            instructionSize = size
+        }
         let instructionBox: CGRect
         if wide {
             // Android 0.37: in a match it ends above the return button and the joystick's caption.
-            let bottom = min(height - (engine.practice == nil ? 196 * ui : 166), 64 + paragraphHeight(instructionText, sideWidth - 12, 16) + 12)
+            let bottom = min(boxBottom, 64 + paragraphHeight(instructionText, sideWidth - 12, instructionSize) + 12)
             instructionBox = CGRect(x: 12, y: 64, width: sideWidth - 12, height: max(bottom - 64, 1))
         } else {
-            let need = paragraphHeight(instructionText, width - 28, 16) + 8
+            let need = paragraphHeight(instructionText, width - 28, instructionSize) + 8
             let most = max(fieldTop() - 6 - 72, 1)
             instructionBox = CGRect(x: 14, y: 72, width: width - 28, height: min(max(height * 0.215 - 72, need), most))
         }
         // Android 0.38: under "Game over!" no instructions: in landscape their box showed beside it.
         if engine.result == nil || engine.practice != nil {
             panel(ctx, instructionBox, 0xf066b9ef)
-            paragraph(instructionText, instructionBox, 16, 0xff102940, center: false)
+            paragraph(instructionText, instructionBox, instructionSize, 0xff102940, center: false)
         }
         hudRects.removeAll()
         hud(instructionBox)
@@ -1820,8 +1842,13 @@ final class ArenaView: UIView {
         ctx.setLineWidth(2)
         ctx.strokeEllipse(in: CGRect(x: kx - r * 0.42, y: ky - r * 0.42, width: r * 0.84, height: r * 0.84))
         ctx.setLineCap(.butt)
-        for (a, b) in [(CGPoint(x: kx - r * 0.72, y: ky), CGPoint(x: kx - r * 0.2, y: ky)), (CGPoint(x: kx + r * 0.2, y: ky), CGPoint(x: kx + r * 0.72, y: ky)),
-                       (CGPoint(x: kx, y: ky - r * 0.72), CGPoint(x: kx, y: ky - r * 0.2)), (CGPoint(x: kx, y: ky + r * 0.2), CGPoint(x: kx, y: ky + r * 0.72))] {
+        let inner = r * 0.2
+        let outer = r * 0.72
+        let ticks: [(CGPoint, CGPoint)] = [
+            (CGPoint(x: kx - outer, y: ky), CGPoint(x: kx - inner, y: ky)), (CGPoint(x: kx + inner, y: ky), CGPoint(x: kx + outer, y: ky)),
+            (CGPoint(x: kx, y: ky - outer), CGPoint(x: kx, y: ky - inner)), (CGPoint(x: kx, y: ky + inner), CGPoint(x: kx, y: ky + outer)),
+        ]
+        for (a, b) in ticks {
             ctx.move(to: a)
             ctx.addLine(to: b)
         }
