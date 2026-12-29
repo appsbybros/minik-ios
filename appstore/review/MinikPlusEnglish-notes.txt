@@ -1,4 +1,4 @@
-Minik Plus English 1.25.13: English learning games for children, rated 4+, not in the Kids category. No sign-in is needed and there are no ads.
+Minik Plus English 1.25.13: English learning games for children, rated 4+, in the Kids category (ages 6-8). No sign-in is needed and there are no ads.
 
 PURCHASES (every one behind a grown-up check: an addition problem)
 - On first launch the welcome screen offers "Start free week". It takes the free non-consumable "7-day Trial" (minik_english_free_week). After the 7 days the whole app is locked until the parent chooses one of the two:
