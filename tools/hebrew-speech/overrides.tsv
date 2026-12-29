@@ -372,3 +372,32 @@ magiclab sound ק ו holam	קוֹ
 מעולה! עליתם לרמה	{me.u.ˈle|מעולה}! עליתם {le.ʁa.ˈma|לרמה}
 עליתם לרמה	עליתם {le.ʁa.ˈma|לרמה}
 לכל אות יש שם ויש צליל. הקשיבו: קודם השם, ואחר כך הצליל.	⧉"לכל אות יש שֵׁם ויש צליל. הַקְשִׁיבוּ: קודם השם, ואחר כך" of the approved take (he-a82ffd5b333e, to the middle of the ch of כך) + "{ha.ˈtslil|הצליל}." of "לכל אות יש שֵׁם ויש צליל. הַקְשִׁיבוּ: קודם השם, ואחר כך {ha.ˈtslil|הצליל}."⧉
+מנורה	{me.no.ʁaa|מנורה}
+דוד	{ˈdod|דוד}
+לפני	{lif.ˈnej|לפני}
+חבוש	חַבּוּשׁ
+מלפפון	{me.la.fee.ˈfoon|מלפפון}
+שולחן	{ʃul.ˈχan|שֻׁלְחָן}
+דובדבן	{duv.de.ˈvan|דֻּבְדְּבָן}
+אופניים	אוֹפַנַּיִם
+ח	{ˈχet|חית}
+הפכו שתי משבצות	הִפְכוּ שתי משבצות
+תרגום	{taʁ.ˈgum|תרגום}
+מזגן	{maaz.ˈgan|מזגן}
+אנדיב	{aan.ˈdiv|אנדיב}
+מצנח	{maats.ˈne.aχ|מצנח}
+מסלול טיול	{maas.ˈlul|מסלול} טיול
+שתייה מספקת	שתייה {maas.ˈpe.ket|מספקת}
+אפרסק	{a.faaʁ.ˈseek|אפרסק}
+ברווז אחד	{baaʁ.vaz|ברווז} אחד
+צריך ברווז אחד.	צריך {baaʁ.vaz|ברווז} אחד.
+חמישה ברווזים	חמישה {baaʁ.va.ˈzim|ברווזים}
+דוח	{ˈdoχ|דוח}
+קומקוואט (תפוז סיני)	{kum.ˈkvat|קומקוואט}, תפוז {ˈsi.ni|סיני}
+פולין	{po.ˈlin|פולין}!
+צריך שלושה ברווזים.	⧉splice_duck.py: צריך שלושה to the closure of the b of ברווזים (Azure PCM of "צריך שלושה {baaʁ.va.ˈzim|ברווזים}."), then the approved "חמישה ברווזים" (he-e8457d4ee90e, its source WAV) from the closure of its b, 5 ms crossfade⧉
+ארבעה ברווזים	⧉splice_duck.py: ארבעה to the closure of the b of ברווזים (Azure PCM of "ארבעה {baaʁ.va.ˈzim|ברווזים}"), then the approved "חמישה ברווזים" (he-e8457d4ee90e, its source WAV) from the closure of its b, 5 ms crossfade⧉
+צריך ארבעה ברווזים.	⧉splice_duck.py: צריך ארבעה to the closure of the b of ברווזים (Azure PCM of "צריך ארבעה {baaʁ.va.ˈzim|ברווזים}."), then the approved "חמישה ברווזים" (he-e8457d4ee90e, its source WAV) from the closure of its b, 5 ms crossfade⧉
+שושנת רוחות	⧉join.py: {ʃo.ʃa.ˈnat ʁu.χot|שושנת רוחות} (Azure PCM) to 30 ms into the closure of the t of שושנת, then the app's {ʃo.ˈʃa.nat ʁu.ˈχot|שושנת רוחות} (he-db270142ec03 as it was, kept by the owner's page-2 note) from 10 ms before the release of its t: its רוחות sample for sample⧉
+צריך חמישה ברווזים.	⧉splice_duck.py: צריך חמישה to the closure of the b of ברווזים (Azure PCM of "צריך חמישה {baaʁ.va.ˈzim|ברווזים}."), then the approved "חמישה ברווזים" (he-e8457d4ee90e, its source WAV) with the r after its BA 60 -> 30 ms by whole pitch periods (short/he-e8457d4ee90e-r30.wav, matches 0.99), from the closure of its b, 5 ms crossfade⧉
+משאית	⧉mashait.py: {maa.saa.ˈʔiit|משאית} said alone (Azure PCM), the a of "maa" 110 -> 60 ms and the a of "saa" 80 -> 50 ms (their F1 >= 640 runs) by whole pitch periods (matches 0.97-0.99); IT and its falling end as said⧉

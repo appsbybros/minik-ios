@@ -1,0 +1,6 @@
+Date	App Name	App Apple Identifier	Download Type	App Version	Device	Platform Version	Source Type	Source Info	Campaign	Page Type	Page Title	Pre-Order	Territory	Counts
+2027-01-04	Minik Plus	6700000001	First-time Download	1.25.13	iPhone	iOS 18.2	Web referrer	minik-agents.example	dana	Product page	Default	No	IL	7
+2027-01-04	Minik Plus	6700000001	First-time Download	1.25.13	iPad	iOS 18.2	Web referrer	minik-agents.example	dana	Product page	Default	No	IL	2
+2027-01-04	Minik Plus	6700000001	Redownload	1.25.13	iPhone	iOS 18.2	Web referrer	minik-agents.example	dana	Product page	Default	No	IL	1
+2027-01-04	Minik Plus	6700000001	First-time Download	1.25.13	iPhone	iOS 18.1	App Store search			Product page	Default	No	IL	40
+2027-01-04	Minik Plus	6700000001	Auto-update	1.25.13	iPhone	iOS 18.1	Unavailable			No Page		No	IL	12

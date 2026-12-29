@@ -187,7 +187,10 @@ struct ParentEmailCard: View {
             Toggle(isOn: $session.club) {
                 clubTexts(metrics)
             }
-            .toggleStyle(ParentEmailCheckboxStyle())
+            .toggleStyle(ParentEmailCheckboxStyle(bodyMiddle: MinikPretty.firstLineBodyMiddle(
+                interfaceLocaleID.text("parentEmail.club"),
+                font: MinikPretty.bodyUIFont(metrics.small)
+            )))
             .disabled(session.phase == .sending)
             .padding(.top, 10)
 
@@ -243,7 +246,7 @@ struct ParentEmailCard: View {
 
     private func clubTexts(_ metrics: ParentEmailMetrics) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(verbatim: interfaceLocaleID.text("parentEmail.club"))
+            Text(verbatim: MinikPretty.keepingLastTwoWordsTogether(interfaceLocaleID.text("parentEmail.club")))
                 .font(MinikPretty.bodyFont(metrics.small))
                 .foregroundStyle(MinikPretty.navy)
             Text(verbatim: interfaceLocaleID.text("parentEmail.unsubscribe_note"))
@@ -480,13 +483,17 @@ enum ParentEmailPalette {
 }
 
 /// The Material check box of the club line (tinted #7A4FD6, 40 points to tap), read with its text as
-/// one control.
+/// one control. Android 2026-12-28 (ParentEmailDialog.alignClubBox): the box's middle sits on the middle of the
+/// letters of the text's first line (`bodyMiddle` above its base line). Top-aligned, as before, Android's box sat
+/// 4-5 dp below that line, between the first two lines of the longer sentence; this card was laid out the same way.
 private struct ParentEmailCheckboxStyle: ToggleStyle {
+    let bodyMiddle: CGFloat
+
     func makeBody(configuration: Configuration) -> some View {
         Button {
             configuration.isOn.toggle()
         } label: {
-            HStack(alignment: .top, spacing: 4) {
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
                 ZStack {
                     RoundedRectangle(cornerRadius: 2.5, style: .continuous)
                         .fill(configuration.isOn ? ParentEmailPalette.checkbox : Color.white)
@@ -500,6 +507,9 @@ private struct ParentEmailCheckboxStyle: ToggleStyle {
                 }
                 .frame(width: 18, height: 18)
                 .frame(width: 40, height: 40)
+                .alignmentGuide(.firstTextBaseline) { dimensions in
+                    dimensions[VerticalAlignment.center] + bodyMiddle
+                }
                 configuration.label
             }
             .contentShape(Rectangle())

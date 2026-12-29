@@ -451,14 +451,34 @@ test("a malformed public document profile ID is denied", async () => {
   );
 });
 
-test("a non-curated public alias is denied", async () => {
+// As Android's live rules and tests (Minik firebase/tests/leaderboard.rules.test.mjs): the typed
+// public name of 1..5 characters and an earlier iOS generated alias are both accepted, with or
+// without an avatar; an empty name, a space at either end, more than 32 characters or a non-string
+// are denied.
+test("a typed public name and an earlier generated alias are both accepted", async () => {
   const database = await claimPlayer("uid-a", playerA1);
-  await assertFails(
-    setDoc(
-      publicReference(database, "score_records", playerA1),
-      scoreDocument(playerA1, { alias: "A real or free-text name" }),
-    ),
+  const reference = publicReference(database, "score_records", playerA1);
+  await assertSucceeds(
+    setDoc(reference, scoreDocument(playerA1, { alias: "D", avatarId: undefined })),
   );
+  await assertSucceeds(
+    setDoc(reference, scoreDocument(playerA1, { alias: "דני", avatarId: undefined, score: 121 })),
+  );
+  await assertSucceeds(
+    setDoc(reference, scoreDocument(playerA1, { alias: "Bright Otter 27", score: 122 })),
+  );
+});
+
+test("an empty, padded, too long or non-string public name is denied", async () => {
+  const database = await claimPlayer("uid-a", playerA1);
+  for (const alias of ["", " Dan", "Dan ", "x".repeat(33), 5]) {
+    await assertFails(
+      setDoc(
+        publicReference(database, "score_records", playerA1),
+        scoreDocument(playerA1, { alias, avatarId: undefined }),
+      ),
+    );
+  }
 });
 
 test("an invalid avatar identifier is denied", async () => {

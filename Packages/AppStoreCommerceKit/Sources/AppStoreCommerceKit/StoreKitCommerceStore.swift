@@ -53,7 +53,11 @@ public final class StoreKitCommerceStore: CommerceStore, @unchecked Sendable {
                 continue
             }
             let transaction = try Self.verifiedTransaction(verification)
-            guard catalog.supports(Self.productKind(for: transaction.productType)) else {
+            guard catalog.supports(Self.productKind(for: transaction.productType)),
+                  CommerceEntitlementRule.grantsEntitlement(
+                      revocationDate: transaction.revocationDate,
+                      isUpgraded: transaction.isUpgraded
+                  ) else {
                 continue
             }
             active.insert(entitlement)

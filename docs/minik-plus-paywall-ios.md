@@ -1,4 +1,81 @@
-# Minik Plus and Minik Plus English: no ads, a free week, then a one-time purchase (iOS 1.8.0)
+# Minik Plus and Minik Plus English: no ads, a free week, then the monthly plan or a one-time purchase
+
+Since iOS 1.8.0 (12 November 2026) the two apps have no ads, a free week, then a wall. Since 24 December 2026 the
+parent chooses at the wall between **the monthly plan** (an auto-renewable subscription) and **the one-time
+purchase**; see "The monthly plan" right below. The rest of this page describes 1.8.0 and later fixes; where it says
+"Unlock everything", the window now shows the two choices.
+
+## The monthly plan (24 December 2026)
+
+Owner decision, the same on Android: monthly only (no yearly). Israel price ₪29.90 a month (the Apple price point
+closest to ₪30), the one-time purchase ₪199. Whoever already owns full access or the earlier Remove Ads keeps
+everything, as before. The free week stays: a grown-up starts it, and after it the app is locked until the parent
+pays monthly or once.
+
+| Target | `MinikMonthlyProductIdentifier` | Subscription group | Terms of Use (`MinikTermsOfUseURL`) |
+|---|---|---|---|
+| MinikPlus | `minik_plus_monthly` | "Minik Plus" | Apple's standard EULA |
+| MinikPlusEnglish | `minik_english_monthly` | "Minik Plus English" | Apple's standard EULA |
+
+- **Entitlement.** `minik_plus_monthly` maps to its own entitlement, `EntitlementID.minikPlusMonthly`, so the app can
+  tell subscribed from owned. The StoreKit catalog accepts `.autoRenewableSubscription` only where a monthly product is
+  configured (`MinikCommerceConfiguration.supportedProductKinds`); the other apps still accept only non-consumables.
+- **Access = owns full access OR the monthly plan is active** (`MinikPlusAccessPolicy.access(ownsFullAccess:isSubscribed:…)`).
+  The plan comes from `Transaction.currentEntitlements`: StoreKit leaves an expired plan out and keeps one in its
+  billing grace period. `AppStoreCommerceKit` now also leaves out a refunded or revoked transaction and one replaced by
+  an upgrade (`CommerceEntitlementRule.grantsEntitlement`); it never checks the expiration date itself, so the grace
+  period keeps access.
+- **Offline.** The device keeps the App Store's last answer in `MinikPlusAccessRecord.isSubscribed` (records from
+  earlier builds load it as false). Only a successful answer changes it. While the device is known to be offline, an
+  answer without the plan does not remove it either: StoreKit then answers from the device's copy, which has not seen
+  a renewal made since (`MinikCommerceController.isSubscribed(answer:remembered:isOffline:)`). Back online, the answer
+  decides.
+- **The window** (`MinikPlusPaywallView`), as Android's `activity_paywall`:
+  - "Unlock all of {app} with a monthly plan, or with a one-time purchase that unlocks everything forever. No ads."
+  - Before the free week: Start free week (blue), then "{price} / month" (warm) and "{price} once, yours forever"
+    (purple), and "After the free week, the whole app is locked until you choose the monthly plan or the one-time
+    purchase."
+  - During and after the week: "{price} / month" (warm) and "{price} once, yours forever" (purple); Continue (blue)
+    during the week. The same colours in every state and in the Parent Area, as on Android (`MinikPlusButtonLooks`).
+  - Under the monthly button, App Review 3.1.2's terms: "Monthly plan: renews automatically every month until you
+    cancel. Payment is charged to your Apple Account. Cancel any time in Settings, at least 24 hours before it renews."
+  - Restore Purchases, **Redeem code** (Apple's offer code sheet, `offerCodeRedemption`), and small Privacy Policy,
+    **Terms of Use** (Apple's standard EULA) and Support links. Every one of them waits for the grown-up check.
+    Redeem code shows only where a code can help (`MinikPlusChoices.showsRedeemCode`): the App Store sells the monthly
+    plan, and nothing is owned or subscribed.
+  - Without a price a button reads "Monthly plan" or "Pay once, yours forever". A choice the App Store answered without
+    is hidden while the other one can be bought (`MinikPlusChoices`); with neither, both stay without a price,
+    unavailable, with "Purchases aren't available in the App Store right now. Please try again later." and Try again.
+- **The Parent Area's Purchases page** (`ParentAreaView.plusAccessContent`), as Android's `PlusPlan`:
+
+  | Plan | Text | Buttons |
+  |---|---|---|
+  | Monthly plan active | "Your monthly plan is active." | Manage subscription (Apple's sheet, `manageSubscriptionsSheet`) |
+  | Bought once (or the earlier Remove Ads) | "All of {app} is yours forever." | — |
+  | Both | "All of {app} is yours forever. You can cancel the monthly plan in Settings." | Manage subscription |
+  | Free week, or after it | the days left / "Your free week is over" | the two choices with the terms line, Privacy Policy and Terms of Use |
+
+  Restore Purchases is on the page in every state, as wide as the buttons around it; Redeem code only while a code
+  can help (not when owned forever or already on the plan). The Parent Area's own grown-up check covers them. A
+  failed request names its real cause there too, as in the window.
+- **Free codes (7 or 30 days).** App Review 3.1.1 does not allow codes of the app's own for a purchase, so iOS uses
+  App Store **offer codes** of the monthly plan: a free week and a free month (`Scripts/appstore-subscription.py`,
+  `appstore/subscriptions/`). A parent redeems one with Redeem code (or in the App Store). After the free period the
+  plan renews at the monthly price unless it is cancelled; the window's terms line says so. Apple makes the codes
+  themselves (custom codes like MINIK7 / MINIK30, one-time codes in batches of 500 to 25,000) only once it has approved
+  the subscription with an app version: until then the script creates the two offers and skips their codes; run it
+  again with codes on after the approval. The script never reads one-time code values (public logs): download them
+  in App Store Connect.
+- **Texts.** Every new text is in both String Catalogs, in every language of the two apps (Minik Plus English without
+  Hebrew), with the same meaning as Android's, and App Store / Settings instead of Google Play. No text promises "no
+  subscription" any more where the monthly plan is sold. The privacy pages (`appstore/privacy/Minik*/`) and the store
+  descriptions say it too.
+- **QA captures.** `-MinikScreenshotScene minikqa.plus.<scene>` (`Sources/MinikPlusQAScene.swift`) shows the window or
+  the Purchases page with a store in memory and sample prices (₪29.90, ₪199.00), never the App Store:
+  `paywall.start`, `paywall.prices`, `paywall.loading`, `paywall.unavailable`, `paywall.pending`, `parent.trial`,
+  `parent.subscribed`, `parent.owned`, `parent.both`.
+- **Tests.** `Tests/ProductConfigurationTests/MinikPlusSubscriptionTests.swift` and the commerce package's
+  `CommerceTypesTests`.
 
 Owner decision of 12 November 2026, shared with Android. Only the `MinikPlus` (com.appsbybros.minik.plus) and
 `MinikPlusEnglish` (com.appsbybros.minik.plus.english) targets change. Every other app (Math, Math Plus, the Ping
@@ -56,8 +133,8 @@ Nothing here has been compiled yet: the first compile is the CI Compile Check.
   earlier. If the date cannot be read right after the free product is taken, the week counts from that moment.
 - **When the App Store cannot give the free product, Start free week still lets the child in** (16 November 2026,
   see "When the App Store does not answer" below): the week then starts on the device from now.
-- Access codes ("I have a code") are not offered: the iOS apps never supported them, so they are neither on the wall
-  nor part of the grandfathering.
+- Access codes of the app's own ("I have a code") are not offered on iOS (App Review 3.1.1). Since 24 December 2026
+  the free 7- and 30-day codes are App Store offer codes of the monthly plan (Redeem code, see above).
 - **Screens** (`Sources/MinikPlusPaywallView.swift`):
   - **The welcome and the wall are one view.** RootView shows it full-screen over everything; an opaque layer takes
     every touch and the hub is hidden from VoiceOver.
@@ -124,10 +201,12 @@ the app no longer depends on them to let the child in:
 App Store answered without them in every TestFlight build. A product ID can never be changed, so `project.yml` now
 uses the App Store Connect spelling. (Android's Play product keeps `minik_plus_full_access`; it is another store.)
 
-**The App Store's own answer under the message.** Under the friendly message the window now shows, small, what the
-App Store itself said (`MinikCommerceController.storeProblemDetail`): its error with domain and code, a timeout, or
-"no product "<id>" (received: ...)" with the products it did send. Minik Maze shows the same under "Purchase
-unavailable" (`get_last_problem()` in `Maze/native/src/maze_storekit.mm`).
+**The App Store's own answer goes to the log, not the screen.** What the App Store itself said
+(`MinikCommerceController.storeProblemDetail`: its error with domain and code, a timeout, or "no product "<id>"
+(received: ...)") is written to the device log (Console, subsystem com.appsbybros.minik, category "store"). Since
+25 December 2026 it is no longer shown under the message: no product IDs or error codes in the player's UI (app-qa
+21); the message itself names the cause in words (offline, the App Store not answering, nothing to sell yet,
+purchases turned off; app-qa 18).
 
 ## Bug report of 22 November 2026: button text and the store message
 

@@ -8,20 +8,21 @@ import UserNotifications
 // scores, never on a day of practice (the weekly progress message may come then: it is for the parent). The rules
 // are in PracticeReminderRules.swift.
 //
-// iOS cannot run code at the chosen time, so each time the app opens or goes to the background, a game screen
-// closes, the time zone or the clock changes, or the parent changes the switch or the time, the pending reminders
+// iOS cannot run code at the reminder's time, so each time the app opens or goes to the background, a game screen
+// closes, or the time zone or the clock changes, the pending reminders
 // are removed and the coming days scheduled again: one-shot calendar notifications with floating date components
 // (no time zone), so each comes at the chosen local time wherever the phone is. iOS keeps them after a restart.
 //
 // Permission: asked once, at the first launch (or the first after this update), with the system's own prompt only
-// and only over the home screen (MinikActivityHubView); the Parent Area switch (PracticeRemindersEntry.swift) is the
-// parent's own way to turn them on or off later.
+// and only over the home screen (MinikActivityHubView). No switch or time in the app (the owner, 2026-12-24: "no need
+// for this setting option, just send a notification"): on whenever iOS lets notifications through, so Settings is the
+// parent's way to turn them on or off; the time is 16:00, or the one a parent chose in 1.25.12's Parent Area.
 //
 // In these two apps they replace the "Minik misses you" reminders of 2026-12-11 (every 3 days, asked after the free
 // week; this file was PlayReminders.swift) and the weekly learning reminder of the Parent Area
 // (LearningReminderNotifications.swift, which Minik Math Plus keeps). Both are removed once.
 
-/// The practice reminders' names and switch, for every part of the app (no actor).
+/// The practice reminders' names, for every part of the app (no actor).
 enum PracticeReminders {
     static let identifierPrefix = "minik.practice-reminder."
     static let threadIdentifier = "minik.practice-reminder"
@@ -29,11 +30,6 @@ enum PracticeReminders {
     static let kindKey = "minikPracticeReminder"
 
     /// Android PracticeReminders.enabled (IS_PLUS && PLAY_REMINDERS): Minik Plus and Minik Plus English.
-    /// QA captures of the Parent Area with the reminders on: `-MinikScreenshotScene parents.reminders`, and with the
-    /// time picker open: `parents.reminders.time`.
-    static var capturesSwitchOn: Bool { StoreScreenshotScene.name?.hasPrefix("parents.reminders") == true }
-    static var capturesTimePicker: Bool { StoreScreenshotScene.name == "parents.reminders.time" }
-
     static func isEnabled(in configuration: ProductConfiguration) -> Bool {
         configuration.isOn(.playReminders)
             && (configuration.variant == .minikPlus || configuration.variant == .minikPlusEnglish)
@@ -286,10 +282,6 @@ final class PracticeReminderController: ObservableObject {
     /// Minik Plus and Minik Plus English (PracticeReminders.isEnabled).
     let isEnabled: Bool
 
-    /// The Parent Area's switch: on while the reminders are on and iOS lets them through (Android
-    /// PracticeRemindersEntry.show).
-    @Published private(set) var switchIsOn = false
-    @Published private(set) var chosenMinutes: Int
     /// The home screen still has the system's first-launch prompt to show (Android askPending).
     @Published private(set) var firstPromptPending = false
 
@@ -303,14 +295,12 @@ final class PracticeReminderController: ObservableObject {
     private let timeZone: () -> TimeZone
     private let calendar: () -> Calendar
     private let learningDays: () async -> [[String: LearningDay]]
-    private let openSettings: @MainActor () -> Void
     /// Until when the child can play: nil while the app is locked (MinikCommerceController.playableUntil).
     private let playableUntil: @MainActor () -> Date?
     /// The app's language at the last opening: the coming notifications are written in it. Nil until the app was
     /// opened: nothing is planned before.
     private var locale: InterfaceLocaleID?
     private var foregroundSince: Date?
-    private var waitingForSettings = false
     /// One new plan at a time.
     private var running: Task<Void, Never>?
     private var observers: [NSObjectProtocol] = []
@@ -323,7 +313,6 @@ final class PracticeReminderController: ObservableObject {
         timeZone: @escaping () -> TimeZone = { TimeZone.current },
         calendar: @escaping () -> Calendar = { Calendar.current },
         learningDays: (() async -> [[String: LearningDay]])? = nil,
-        openSettings: (@MainActor () -> Void)? = nil,
         playableUntil: (@MainActor () -> Date?)? = nil,
         capturing: Bool = StoreScreenshotScene.name != nil
     ) {
@@ -339,13 +328,7 @@ final class PracticeReminderController: ObservableObject {
         self.calendar = calendar
         // Where LearningRecorder writes the answers and the practice seconds.
         self.learningDays = learningDays ?? { await LearningRecorder.store.allDays() }
-        self.openSettings = openSettings ?? {
-            if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
-                UIApplication.shared.open(url)
-            }
-        }
         self.playableUntil = playableUntil ?? { .distantFuture }
-        chosenMinutes = resolvedStore.minutes
         if isEnabled && live {
             // Android ReminderTimeChangeReceiver: a new time zone (a trip) or a clock set by hand.
             for name in [UIApplication.significantTimeChangeNotification, Notification.Name.NSSystemTimeZoneDidChange] {
@@ -359,7 +342,7 @@ final class PracticeReminderController: ObservableObject {
     // MARK: - The app's side
 
     /// The app was opened or came back (Android onAppOpened): the old reminders go once, the first-launch rule
-    /// (allowed already: on, with no screen; not decided: the home screen asks), and the coming days again.
+    /// (allowed: on, with no screen; not decided: the home screen asks), and the coming days again.
     func appOpened(locale: InterfaceLocaleID) async {
         guard isEnabled, live else { return }
         self.locale = locale
@@ -376,11 +359,6 @@ final class PracticeReminderController: ObservableObject {
             store.asked = true
         }
         firstPromptPending = PracticeReminderRules.firstLaunch(asked: store.asked, authorization: authorization) == .ask
-        // Back from the app's notification settings, opened by the switch: on if iOS allows them now.
-        if waitingForSettings {
-            waitingForSettings = false
-            if authorization == .allowed && !store.on { turnOnState(now) }
-        }
         await reschedule()
     }
 
@@ -440,58 +418,6 @@ final class PracticeReminderController: ObservableObject {
         await reschedule()
     }
 
-    // MARK: - The Parent Area's side
-
-    /// The parent turned the switch on (their own action, so the app may ask here; Android switchedOn): on at once
-    /// when allowed, the system's prompt while iOS still shows it, else the app's notification settings (on when the
-    /// app comes back with notifications allowed).
-    func switchedOn() async {
-        guard isEnabled, live else { return }
-        store.asked = true
-        firstPromptPending = false
-        switch PracticeReminderRules.switchOn(authorization: await service.authorization()) {
-        case .turnOn:
-            turnOnState(clock())
-        case .request:
-            if await service.requestAuthorization() { turnOnState(clock()) }
-        case .openSettings:
-            waitingForSettings = true
-            openSettings()
-        }
-        await reschedule()
-    }
-
-    /// Off: every pending reminder is removed (Android turnOff).
-    func switchedOff() async {
-        guard isEnabled, live else { return }
-        store.on = false
-        store.asked = true
-        firstPromptPending = false
-        waitingForSettings = false
-        await reschedule()
-    }
-
-    /// The parent's time, 08:00 to 19:30.
-    func setChosenMinutes(_ minutes: Int) async {
-        guard isEnabled else { return }
-        store.minutes = minutes
-        chosenMinutes = store.minutes
-        if live && store.on { await reschedule() }
-    }
-
-    /// The Parent Area shows: the switch as iOS allows it now.
-    func refresh() async {
-        guard isEnabled else { return }
-        chosenMinutes = store.minutes
-        guard live else {
-            // QA captures "parents.reminders" and "parents.reminders.time": the switch on, at the chosen time; nothing
-            // is asked or scheduled.
-            switchIsOn = store.on || PracticeReminders.capturesSwitchOn
-            return
-        }
-        updateSwitch(await service.authorization())
-    }
-
     // MARK: - Scheduling
 
     /// Removes the pending practice reminders and schedules the coming days again (one plan at a time).
@@ -516,9 +442,7 @@ final class PracticeReminderController: ObservableObject {
         let pending = (await service.pendingIdentifiers()).filter { $0.hasPrefix(PracticeReminders.identifierPrefix) }
         await service.removePending(Array(Set(pending + store.plan.map { PracticeReminders.identifier(day: $0.day) })))
         store.plan = []
-        let authorization = await service.authorization()
-        updateSwitch(authorization)
-        guard store.on, authorization == .allowed else { return }
+        guard store.on, await service.authorization() == .allowed else { return }
         // Android e0ed9ec: before the free week, or after it with nothing bought, the whole app is locked and a
         // reminder would only open the purchase window (the owner's spec allows no purchase offers): nothing then.
         // During the week, only the days up to its end; the next app open or a purchase plans again.
@@ -595,11 +519,6 @@ final class PracticeReminderController: ObservableObject {
         store.on = true
         store.asked = true
         firstPromptPending = false
-    }
-
-    private func updateSwitch(_ authorization: PracticeReminderAuthorization) {
-        switchIsOn = store.on && authorization == .allowed
-        chosenMinutes = store.minutes
     }
 
     /// Once: the reminders these replace go, pending and delivered, with their saved values.

@@ -12,7 +12,7 @@ enum ParentEmailRules {
     static let formID = "minik-parent-signup"
     /// The version of the club box's wording (parentEmail.club). Change it with the wording, here and
     /// in Android's tools/parent_email_strings.py.
-    static let clubConsentVersion = "2026-12-16"
+    static let clubConsentVersion = "2026-12-28"
     /// The app languages the server knows (server/parent-signup/functions/handler.mjs APP_LANGUAGES).
     static let appLanguageCodes: Set<String> = ["he", "en", "ar", "de", "es", "fr", "nl", "pt-BR", "pt-PT", "ru", "am"]
     static let maxEmail = 254

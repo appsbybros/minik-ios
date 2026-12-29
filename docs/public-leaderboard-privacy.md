@@ -6,13 +6,13 @@ Status: source-implemented; owner/legal policy approval and deployed-backend val
 
 The local child/profile name is local-only. It is not an input to the records repository, Firebase authentication, the public participant identifier, or a Firestore payload.
 
-Public identity is a typed `PublicLeaderboardAlias` assembled only from app-owned adjective and noun enums, a number from 1 through 99, and an optional app-owned avatar ID. The child chooses from four generated options and can reroll those options. There is no free-text, real-name, initials, photo, email, phone, address, or date-of-birth field. The selected alias, participation preference, and best pending candidate are stored locally per product and local profile scope.
+Public identity is the public name the child types in the "New record!" dialog, as on Android (the owner, 2026-12-24; Android `LeaderboardPrivacyUi.choosePublicName`, `PublicAliases`): required, trimmed, at most five characters (UTF-16 units, as Android counts them), with control characters and direction overrides refused (`PublicLeaderboardName`). It is never taken from the local child/profile name. Until 2026-12-24 iOS offered generated "Adjective Noun Number" aliases with an optional avatar instead; a generated alias saved by an earlier version is not read, so that child types a public name with the next record that reaches the Top 20 (the parent's opt-out and the pending best are kept). The public name, participation preference, and best pending candidate are stored locally per product and local profile scope. Android has no profanity filter and no report/block for names; iOS has none either.
 
 ## Participation lifecycle
 
-1. A qualifying local score is celebrated and retained locally. If no public alias exists, the child can choose a curated alias immediately.
-2. Before an alias is selected, no candidate query or write is made and the best candidate remains pending locally. There is no alias request during onboarding.
-3. Selecting an alias activates participation for the normal first-score flow and immediately attempts to publish the pending candidate when Firebase is configured. Later qualifying candidates reuse the same alias and publish automatically. Parent Area shows the current alias and can replace it only with another generated curated choice; the replacement is persisted for future qualifying publications.
+1. A qualifying local score is retained locally. If no public name exists and the best would enter the Top 20, the "New record!" dialog asks for one ("Save record" / "Not now"; "Not now" waits for a better best).
+2. Before a name is saved, only the public Top 20 is read and nothing is written; the best candidate remains pending locally. There is no name request during onboarding.
+3. Saving a name immediately attempts to publish the pending candidate when Firebase is configured. Later qualifying candidates reuse the same name and publish automatically. Parent Area shows "Public name: …" (or "No public name yet") and, as on Android, does not change it.
 4. Parent Area provides a persistent **Online leaderboard** On/Off control. A Parent opt-out remains authoritative: disabling participation persists immediately, blocks later uploads, and cannot be overridden by child alias selection. It does not remove local progress, local rewards, the chosen alias, or the pending best candidate.
 5. While participation is disabled, Parent Area offers deletion of both public score and streak documents belonging to the existing opaque participant ID. This action does not require an additional approval challenge, never creates a new participant identity, and never changes local progress.
 
@@ -27,14 +27,13 @@ The Android-compatible collections and field names remain in use. The only app-o
 | Firestore field | Meaning |
 | --- | --- |
 | `player_id` | Opaque, product/profile-scoped participant identifier |
-| `user_name` | Curated generated public alias; never the local child name |
-| `avatar_id` | Optional identifier from the app-owned avatar enum |
+| `user_name` | The public name the child typed (at most five characters); never the local child name |
 | `score` | Qualifying score, on score records |
 | `correct_answers_in_row` | Best streak/correct-answer value required by the existing schema |
 | `app_id` | Existing Android-compatible product/app identifier (`3`) |
 | `date_achived` | Existing legacy field spelling, populated with a Firebase server timestamp |
 
-The score collections remain `score_records` and `score_records_english_only`; the shared streak collection remains `correct_answers_in_row`. No local child name or other arbitrary profile content is copied into legacy `user_name`. Incoming values that do not match the curated alias grammar are not displayed as a public name by the iOS client.
+The score collections remain `score_records` and `score_records_english_only`; the shared streak collection remains `correct_answers_in_row`. No local child name or other profile content is copied into legacy `user_name`. Records are written whole (Firestore `setData` without merge, as Android's `transaction.set`), so the `avatar_id` an earlier iOS version wrote with a generated alias does not survive the next record. Incoming names are shown as published by either platform (1...32 characters); a name with control characters or direction overrides shows as "Player".
 
 ## Release approvals still required
 

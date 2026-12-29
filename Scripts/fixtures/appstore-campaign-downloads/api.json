@@ -1,0 +1,37 @@
+{
+  "bundleId": "com.appsbybros.minik.plus",
+  "/v1/apps": {
+    "data": [{"type": "apps", "id": "6700000001", "attributes": {"bundleId": "com.appsbybros.minik.plus", "name": "Minik Plus"}}]
+  },
+  "/v1/apps/6700000001/analyticsReportRequests": {
+    "data": [{"type": "analyticsReportRequests", "id": "request-1", "attributes": {"accessType": "ONGOING", "stoppedDueToInactivity": false}}]
+  },
+  "/v1/analyticsReportRequests/request-1/reports": {
+    "data": [
+      {"type": "analyticsReports", "id": "report-standard", "attributes": {"name": "App Downloads Standard", "category": "COMMERCE"}},
+      {"type": "analyticsReports", "id": "report-sessions", "attributes": {"name": "App Sessions Detailed", "category": "APP_USAGE"}}
+    ],
+    "links": {"next": "https://api.appstoreconnect.apple.com/v1/analyticsReportRequests/request-1/reports?cursor=2"}
+  },
+  "/v1/analyticsReportRequests/request-1/reports?cursor=2": {
+    "data": [
+      {"type": "analyticsReports", "id": "report-detailed", "attributes": {"name": "App Downloads Detailed", "category": "COMMERCE"}}
+    ]
+  },
+  "/v1/analyticsReports/report-detailed/instances": {
+    "data": [
+      {"type": "analyticsReportInstances", "id": "instance-1", "attributes": {"granularity": "DAILY", "processingDate": "2027-01-05"}},
+      {"type": "analyticsReportInstances", "id": "instance-2", "attributes": {"granularity": "DAILY", "processingDate": "2027-01-06"}},
+      {"type": "analyticsReportInstances", "id": "instance-old", "attributes": {"granularity": "DAILY", "processingDate": "2026-10-01"}}
+    ]
+  },
+  "/v1/analyticsReportInstances/instance-1/segments": {
+    "data": [{"type": "analyticsReportSegments", "id": "segment-1", "attributes": {"checksum": "x", "sizeInBytes": 1, "url": "https://fixture.invalid/segments/day-1.tsv"}}]
+  },
+  "/v1/analyticsReportInstances/instance-2/segments": {
+    "data": [{"type": "analyticsReportSegments", "id": "segment-2", "attributes": {"checksum": "x", "sizeInBytes": 1, "url": "https://fixture.invalid/segments/day-2.tsv.gz"}}]
+  },
+  "/v1/analyticsReportInstances/instance-old/segments": {
+    "data": [{"type": "analyticsReportSegments", "id": "segment-old", "attributes": {"checksum": "x", "sizeInBytes": 1, "url": "https://fixture.invalid/segments/old.tsv"}}]
+  }
+}

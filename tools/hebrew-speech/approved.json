@@ -81,6 +81,11 @@
    "record": "{pit.ˈχu|פתחו} את כל",
    "text": "פתחו את כל"
   },
+  "he-900c75d50e57.mp3": {
+   "page": "page2 (the Minik Plus clip)",
+   "record": "{baaʁ.vaz|ברווז} אחד",
+   "text": "ברווז אחד"
+  },
   "he-93a054719387.mp3": {
    "page": "2026-12-19 Math Plus",
    "record": "{biχ.ˈʁu|בחרו} את האות שבה מתחילה המילה:",
@@ -120,6 +125,11 @@
    "page": "2026-12-19 Math Plus",
    "record": "תמונה",
    "text": "תמונה"
+  },
+  "he-b030575972c7.mp3": {
+   "page": "page (the Minik Plus clip)",
+   "record": "הִפְכוּ שתי משבצות",
+   "text": "הפכו שתי משבצות"
   },
   "he-b55510ad5681.mp3": {
    "page": "2026-12-19 Math Plus",
@@ -313,6 +323,11 @@
    "record": "שישים וארבע",
    "text": "שישים וארבע"
   },
+  "he-0746d98fb087.mp3": {
+   "page": "page",
+   "record": "אוֹפַנַּיִם",
+   "text": "אופניים"
+  },
   "he-07502bf65519.mp3": {
    "page": "out-magiclab",
    "record": "פּוֹ",
@@ -322,6 +337,11 @@
    "page": "out-cm2",
    "record": "{mits.ˈu|מצאו} את המספר {ʃiv.ˈim|שבעים} וארבע",
    "text": "מצאו את המספר שבעים וארבע"
+  },
+  "he-083792c4f32e.mp3": {
+   "page": "page",
+   "record": "{ˈχet|חית}",
+   "text": "ח"
   },
   "he-084079d6751c.mp3": {
    "page": "2026-12-19 films, syllables, pictures, Toy Store",
@@ -342,6 +362,11 @@
    "page": "out-catch",
    "record": "93",
    "text": "93"
+  },
+  "he-08fe1fb87116.mp3": {
+   "page": "page",
+   "record": "{taʁ.ˈgum|תרגום}",
+   "text": "תרגום"
   },
   "he-0992f2f65daa.mp3": {
    "page": "out-magiclab",
@@ -863,6 +888,11 @@
    "record": "שלושים {u.ʃmo.ˈne|ושמונה}",
    "text": "שלושים ושמונה"
   },
+  "he-265e2a76c429.mp3": {
+   "page": "page",
+   "record": "{aan.ˈdiv|אנדיב}",
+   "text": "אנדיב"
+  },
   "he-26703a1dcf97.mp3": {
    "page": "out-he7",
    "record": "⧉splice.py row 4 again: name of he-fec395cdf56f + \"{ˈmi.nɪk|מיניק} יצא {laa.χa.ˈtseʁ|לחצר} {ba.haf.sa.ˈka|בהפסקה}.\" from its k, the a of \"la\" 37 ms shorter⧉",
@@ -892,6 +922,11 @@
    "page": "out-catch",
    "record": "{mits.ˈu|מצאו} את המספר שישים ושלוש",
    "text": "מצאו את המספר שישים ושלוש"
+  },
+  "he-27bb0ee86f63.mp3": {
+   "page": "page2",
+   "record": "{kum.ˈkvat|קומקוואט}, תפוז {ˈsi.ni|סיני}",
+   "text": "קומקוואט (תפוז סיני)"
   },
   "he-27e926e1581d.mp3": {
    "page": "out-catch",
@@ -977,6 +1012,16 @@
    "page": "out-magiclab",
    "record": "לְמַדְתֶּם קסם חדש: צירופי אותיות!",
    "text": "למדתם קסם חדש: צירופי אותיות!"
+  },
+  "he-2bc5aced3c76.mp3": {
+   "page": "page2",
+   "record": "צריך {baaʁ.vaz|ברווז} אחד.",
+   "text": "צריך ברווז אחד."
+  },
+  "he-2bd1e2f87ff1.wav": {
+   "page": "page3 toy rows (\"THIS IS GOOD\"); made by hand: toyparts/parts_r3.py (the cut from WebSocket PCM, BA 70->40 ms and the r after it 80->70 ms by whole periods)",
+   "record": "✂1422-2290/0,0/wav✂שלושה דובים, {baaʁ.vaz|ברווז} אחד ושלושה כדורים.",
+   "text": "toystore list middle ברווז אחד"
   },
   "he-2beffe6d19a8.mp3": {
    "page": "out-magiclab",
@@ -1313,6 +1358,11 @@
    "record": "שָׁא",
    "text": "magiclab sound ש shindot kamatz א"
   },
+  "he-4188f01778b5.wav": {
+   "page": "page3 toy rows; made by hand: toyparts/parts_r3.py (the cut from WebSocket PCM, BA 100->60 ms and the r after it 80->70 ms by whole periods)",
+   "record": "✂0-1492/0,0/wav✂{baaʁ.vaz|ברווז} אחד, ארבע מכוניות ושלושה כדורים.",
+   "text": "toystore list before comma ברווז אחד"
+  },
   "he-41cae3e33371.mp3": {
    "page": "out-cm2",
    "record": "⧉he-3c3094759127.mp3 (approved) with \"סִיַּמְתֶּם יחידה!\" cut out⧉",
@@ -1413,6 +1463,11 @@
    "record": "21",
    "text": "21"
   },
+  "he-473bb6a51562.mp3": {
+   "page": "page4 (owner 2026-12-25c: correct)",
+   "record": "⧉mashait.py: {maa.saa.ˈʔiit|משאית} said alone (Azure PCM), the a of \"maa\" 110 -> 60 ms and the a of \"saa\" 80 -> 50 ms (their F1 >= 640 runs) by whole pitch periods (matches 0.97-0.99); IT and its falling end as said⧉",
+   "text": "משאית"
+  },
   "he-47be8f0df5af.mp3": {
    "page": "2026-12-19 films, syllables, pictures, Toy Store",
    "record": "לְאַט",
@@ -1472,6 +1527,11 @@
    "page": "2026-12-19 films, syllables, pictures, Toy Store",
    "record": "{bak|בַּקְ}",
    "text": "syllables part bak"
+  },
+  "he-4c963ff745b5.mp3": {
+   "page": "page",
+   "record": "שתייה {maas.ˈpe.ket|מספקת}",
+   "text": "שתייה מספקת"
   },
   "he-4c98e73e5f95.mp3": {
    "page": "out-fixes4",
@@ -1723,6 +1783,11 @@
    "record": "{mits.ˈu|מצאו} את המספר אחת",
    "text": "מצאו את המספר אחת"
   },
+  "he-5b906e8f4996.mp3": {
+   "page": "page3 (95%, owner 2026-12-25: \"not 100% but like 95% ok so maybe it will have to do\"; a fallback, a new try on the next page)",
+   "record": "⧉splice_duck.py: צריך שלושה to the closure of the b of ברווזים (Azure PCM of \"צריך שלושה {baaʁ.va.ˈzim|ברווזים}.\"), then the approved \"חמישה ברווזים\" (he-e8457d4ee90e, its source WAV) from the closure of its b, 5 ms crossfade⧉",
+   "text": "צריך שלושה ברווזים."
+  },
   "he-5b91e178f37e.mp3": {
    "page": "out-cm2",
    "record": "כשהאות אַר מגיעה אחרי תנועה, הצליל של התנועה {miʃ.ta.ˈne|משתנה}.",
@@ -1868,6 +1933,11 @@
    "record": "{mits.ˈu|מצאו} את המספר עשרים ושש",
    "text": "מצאו את המספר עשרים ושש"
   },
+  "he-66cc16d484dd.mp3": {
+   "page": "page",
+   "record": "{a.faaʁ.ˈseek|אפרסק}",
+   "text": "אפרסק"
+  },
   "he-673f7aeb7576.mp3": {
    "page": "out-catch",
    "record": "שלושים ושלוש",
@@ -1912,6 +1982,11 @@
    "page": "out-catch",
    "record": "{mits.ˈu|מצאו} את המספר שלושים וארבע",
    "text": "מצאו את המספר שלושים וארבע"
+  },
+  "he-6a0c93f2d4f7.mp3": {
+   "page": "page",
+   "record": "{me.la.fee.ˈfoon|מלפפון}",
+   "text": "מלפפון"
   },
   "he-6a113a5587da.mp3": {
    "page": "out-magiclab",
@@ -2158,6 +2233,11 @@
    "record": "{mits.ˈu|מצאו} את האות מֵם סוֹפִית",
    "text": "מצאו את האות מ' סופית"
   },
+  "he-7941cc7f8a3b.mp3": {
+   "page": "page (2026-12-24: App now preferred to the fix)",
+   "record": "התנצלות",
+   "text": "התנצלות"
+  },
   "he-797f2c8de141.mp3": {
    "page": "out-catch",
    "record": "{mits.ˈu|מצאו} את המספר תשעים ותשע",
@@ -2182,6 +2262,11 @@
    "page": "out-magiclab",
    "record": "מוּ",
    "text": "magiclab sound מ ו dagesh"
+  },
+  "he-7aeb4ce30877.mp3": {
+   "page": "page2",
+   "record": "{ˈdoχ|דוח}",
+   "text": "דוח"
   },
   "he-7af79329685e.mp3": {
    "page": "out-catch",
@@ -2232,6 +2317,11 @@
    "page": "out-catch",
    "record": "83",
    "text": "83"
+  },
+  "he-7d77f7cad593.mp3": {
+   "page": "page",
+   "record": "{maas.ˈlul|מסלול} טיול",
+   "text": "מסלול טיול"
   },
   "he-7ddb86aeaba1.mp3": {
    "page": "out-fixes4",
@@ -2297,6 +2387,11 @@
    "page": "out-magiclab",
    "record": "רוֹ",
    "text": "magiclab sound ר ו holam"
+  },
+  "he-812b4ecb417c.mp3": {
+   "page": "page2",
+   "record": "{po.ˈlin|פולין}!",
+   "text": "פולין"
   },
   "he-812ed4562d32.mp3": {
    "page": "out-catch",
@@ -2387,6 +2482,11 @@
    "page": "out-fixes4",
    "record": "⧉splice.py row 0: name of he-fec395cdf56f + \"{ˈmi.nɪk|מיניק} היה שמח מאוד!\" from its k⧉",
    "text": "מיניק היה שמח מאוד!"
+  },
+  "he-86a1618be0dd.wav": {
+   "page": "page3 toy rows; made by hand: toyparts/parts_r3.py (the cut from WebSocket PCM, BA 100->60 ms and the r after it 80->70 ms by whole periods)",
+   "record": "✂0-1090/0,0/wav✂{baaʁ.vaz|ברווז} אחד ושלושה כדורים.",
+   "text": "toystore list before and ברווז אחד"
   },
   "he-879018572894.mp3": {
    "page": "out-catch",
@@ -2538,6 +2638,11 @@
    "record": "{biχ.ˈʁu|בחרו} סרט",
    "text": "בחרו סרט"
   },
+  "he-900c75d50e57.mp3": {
+   "page": "page2",
+   "record": "{baaʁ.vaz|ברווז} אחד",
+   "text": "ברווז אחד"
+  },
   "he-902ba3cda188.mp3": {
    "page": "out-catch",
    "record": "7",
@@ -2632,6 +2737,11 @@
    "page": "out-magiclab",
    "record": "לִי",
    "text": "magiclab sound ל hirik י"
+  },
+  "he-94908a427a7b.mp3": {
+   "page": "page",
+   "record": "חַבּוּשׁ",
+   "text": "חבוש"
   },
   "he-95d09bdb4332.mp3": {
    "page": "out-catch",
@@ -2743,6 +2853,11 @@
    "record": "{mits.ˈu|מצאו} את המספר ארבעים ושלוש",
    "text": "מצאו את המספר ארבעים ושלוש"
   },
+  "he-9c0728f7c68e.mp3": {
+   "page": "page",
+   "record": "{maaz.ˈgan|מזגן}",
+   "text": "מזגן"
+  },
   "he-9c5ecec2bd54.mp3": {
    "page": "2026-12-19 films, syllables, pictures, Toy Store",
    "record": "{gi|גִ}",
@@ -2773,6 +2888,11 @@
    "record": "הַקְשִׁיבוּ, {kiʁ.ˈʔu|קראו} את המילה {u.viχ.ˈʁu|ובחרו} את התמונה שלה:",
    "text": "הקשיבו, קראו את המילה ובחרו את התמונה שלה:"
   },
+  "he-9e93cd75c30e.mp3": {
+   "page": "page",
+   "record": "{ˈdod|דוד}",
+   "text": "דוד"
+  },
   "he-9ee386e6726c.mp3": {
    "page": "out-cm2",
    "record": "⧉he-a77e04fc220e.mp3 (approved) with \"סִיַּמְתֶּם יחידה!\" cut out⧉",
@@ -2782,6 +2902,11 @@
    "page": "out-magiclab",
    "record": "אֹזֶן",
    "text": "אֹזֶן"
+  },
+  "he-9f0bcc991e96.mp3": {
+   "page": "page",
+   "record": "{me.no.ʁaa|מנורה}",
+   "text": "מנורה"
   },
   "he-9f3f296b317b.mp3": {
    "page": "out-fixes4",
@@ -2827,6 +2952,11 @@
    "page": "out-catch",
    "record": "{mits.ˈu|מצאו} {biχ.ˈtav|בכתב} את האות גימל",
    "text": "מצאו בכתב את האות ג"
+  },
+  "he-a2e13a2f6936.mp3": {
+   "page": "page",
+   "record": "{lif.ˈnej|לפני}",
+   "text": "לפני"
   },
   "he-a2eb89caf204.mp3": {
    "page": "out-magiclab",
@@ -2932,6 +3062,11 @@
    "page": "out-he7",
    "record": "{mits.ˈu|מצאו} את האות {ˈlam.ed|למד}",
    "text": "מצאו את האות ל"
+  },
+  "he-a88d0294f176.mp3": {
+   "page": "page3 (95%, owner 2026-12-25: \"not 100% but like 95% ok so maybe it will have to do\"; a fallback, a new try on the next page)",
+   "record": "⧉splice_duck.py: צריך ארבעה to the closure of the b of ברווזים (Azure PCM of \"צריך ארבעה {baaʁ.va.ˈzim|ברווזים}.\"), then the approved \"חמישה ברווזים\" (he-e8457d4ee90e, its source WAV) from the closure of its b, 5 ms crossfade⧉",
+   "text": "צריך ארבעה ברווזים."
   },
   "he-a893b45d4003.mp3": {
    "page": "out-cm2",
@@ -3043,6 +3178,11 @@
    "record": "⧉he-3688fc0c3ebc.mp3 (approved) with \"סִיַּמְתֶּם יחידה!\" cut out⧉",
    "text": "כל הכבוד! למדתם קסם חדש: חיבור צלילים!"
   },
+  "he-af74fd59b54c.mp3": {
+   "page": "page",
+   "record": "{maats.ˈne.aχ|מצנח}",
+   "text": "מצנח"
+  },
   "he-afc0e05428ff.mp3": {
    "page": "out-magiclab",
    "record": "ברוכים הבאים {le.ma.ʔa.ba.ˈdat|למעבדת} הקסמים! כאן לומדים לקרוא באנגלית: האותיות והצלילים שלהן.",
@@ -3057,6 +3197,11 @@
    "page": "out-magiclab",
    "record": "{le.ˈmi.nɪk|למיניק} ⏸50→40 יֵשׁ כַּדּוּר יָרֹק.",
    "text": "לְמִינִיק יֵשׁ כַּדּוּר יָרֹק."
+  },
+  "he-b030575972c7.mp3": {
+   "page": "page",
+   "record": "הִפְכוּ שתי משבצות",
+   "text": "הפכו שתי משבצות"
   },
   "he-b0677c4af37f.mp3": {
    "page": "out-catch",
@@ -3763,6 +3908,11 @@
    "record": "⧉name of he-fec395cdf56f + \"{ˈmi.nɪk|מיניק} לוֹבֵשׁ {χul.ˈtsa|חולצה} כְּחֻלָּה.\" from its k⧉",
    "text": "מִינִיק לוֹבֵשׁ חֻלְצָה כְּחֻלָּה."
   },
+  "he-d81dc6c451bf.mp3": {
+   "page": "page",
+   "record": "{ʃul.ˈχan|שֻׁלְחָן}",
+   "text": "שולחן"
+  },
   "he-d83dfaf8027c.mp3": {
    "page": "out-catch",
    "record": "חמישים וארבע",
@@ -3787,6 +3937,11 @@
    "page": "2026-12-19 films, syllables, pictures, Toy Store",
    "record": "{va|בָ}",
    "text": "syllables part va"
+  },
+  "he-db270142ec03.mp3": {
+   "page": "page3",
+   "record": "⧉join.py: {ʃo.ʃa.ˈnat ʁu.χot|שושנת רוחות} (Azure PCM) to 30 ms into the closure of the t of שושנת, then the app's {ʃo.ˈʃa.nat ʁu.ˈχot|שושנת רוחות} (he-db270142ec03 as it was, kept by the owner's page-2 note) from 10 ms before the release of its t: its רוחות sample for sample⧉",
+   "text": "שושנת רוחות"
   },
   "he-db9757c84bd0.mp3": {
    "page": "out-magiclab",
@@ -3827,6 +3982,11 @@
    "page": "out-fixes2",
    "record": "עשרים פחות {ʃeʃ.es.ˈʁe|שש עשרה} {ʃa.ˈve|שווה} ארבע. כל הכבוד!",
    "text": "עשרים פחות שש עשרה שווה ארבע. כל הכבוד!"
+  },
+  "he-dda4e42b6320.mp3": {
+   "page": "page4 (owner 2026-12-25c: correct, \"ברווזים here sounds good to me. Not sure why\": the r of the approved ברווזים 60 -> 30 ms; replaces the page-3 95% fallback)",
+   "record": "⧉splice_duck.py: צריך חמישה to the closure of the b of ברווזים (Azure PCM of \"צריך חמישה {baaʁ.va.ˈzim|ברווזים}.\"), then the approved \"חמישה ברווזים\" (he-e8457d4ee90e, its source WAV) with the r after its BA 60 -> 30 ms by whole pitch periods (short/he-e8457d4ee90e-r30.wav, matches 0.99), from the closure of its b, 5 ms crossfade⧉",
+   "text": "צריך חמישה ברווזים."
   },
   "he-def62d004f5f.mp3": {
    "page": "2026-12-19 films, syllables, pictures, Toy Store",
@@ -4018,6 +4178,11 @@
    "record": "סוֹ",
    "text": "magiclab sound ס ו holam"
   },
+  "he-e8457d4ee90e.mp3": {
+   "page": "page2",
+   "record": "חמישה {baaʁ.va.ˈzim|ברווזים}",
+   "text": "חמישה ברווזים"
+  },
   "he-e8b1ef9d9cbc.mp3": {
    "page": "out-catch",
    "record": "שלושים ואחת",
@@ -4137,6 +4302,11 @@
    "page": "2026-12-19 films, syllables, pictures, Toy Store",
    "record": "{de|דֶּ}",
    "text": "syllables part de"
+  },
+  "he-ee5106acb3e4.mp3": {
+   "page": "page",
+   "record": "{duv.de.ˈvan|דֻּבְדְּבָן}",
+   "text": "דובדבן"
   },
   "he-ee52540f1db7.mp3": {
    "page": "out-cm2",
@@ -4367,6 +4537,11 @@
    "page": "out-catch",
    "record": "45",
    "text": "45"
+  },
+  "he-fb6d9806fc10.mp3": {
+   "page": "page3 (95%, owner 2026-12-25: \"not 100% but like 95% ok so maybe it will have to do\"; a fallback, a new try on the next page)",
+   "record": "⧉splice_duck.py: ארבעה to the closure of the b of ברווזים (Azure PCM of \"ארבעה {baaʁ.va.ˈzim|ברווזים}\"), then the approved \"חמישה ברווזים\" (he-e8457d4ee90e, its source WAV) from the closure of its b, 5 ms crossfade⧉",
+   "text": "ארבעה ברווזים"
   },
   "he-fb8466070718.mp3": {
    "page": "2026-12-19 films, syllables, pictures, Toy Store",

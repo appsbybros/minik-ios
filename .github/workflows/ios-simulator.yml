@@ -228,7 +228,11 @@ jobs:
                       continue
                   if name.startswith("iPhone"):
                       model_match = re.search(r"iPhone\s+(\d+)", name)
-                      model_number = int(model_match.group(1)) if model_match else 0
+                      # Only numbered models: Xcode 27.1's "iPhone Duo" (its own iOS-27-2-iPhone19-4 runtime, which
+                      # sorts first) has two displays, and `simctl io screenshot` then refuses to pick one.
+                      if not model_match:
+                          continue
+                      model_number = int(model_match.group(1))
                       variant_rank = 4 if "Pro Max" in name else 3 if "Pro" in name else 2 if "Plus" in name else 1
                       phones.append((runtime_numbers, model_number, variant_rank, name, device["udid"], runtime))
                   elif name.startswith("iPad"):

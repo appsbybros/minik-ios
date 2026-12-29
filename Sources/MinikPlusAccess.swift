@@ -1,11 +1,12 @@
 import Foundation
 
 /// Minik Plus and Minik Plus English (owner, 12 November 2026): no ads; a free week, then the whole
-/// app is locked until the one-time full-access purchase. App Review Guideline 3.1.1 wants a free
-/// time-based trial to be a free Non-Consumable "7-day Trial" product, so the week starts when a
-/// grown-up takes that product. See docs/minik-plus-paywall-ios.md.
+/// app is locked until the parent pays. Since 24 December 2026 (the owner, the same on Android) the parent
+/// chooses the monthly plan (an auto-renewable subscription) or the one-time full-access purchase.
+/// App Review Guideline 3.1.1 wants a free time-based trial to be a free Non-Consumable "7-day Trial"
+/// product, so the week starts when a grown-up takes that product. See docs/minik-plus-paywall-ios.md.
 enum MinikPlusAccess: Equatable, Sendable {
-    /// Full access was bought, or the earlier Remove Ads purchase: everything, forever.
+    /// Full access was bought, the earlier Remove Ads purchase, or an active monthly plan: everything.
     case fullAccess
     /// The free week has not been started: the welcome screen covers the app.
     case trialNotStarted
@@ -33,17 +34,19 @@ enum MinikPlusAccessPolicy {
 
     /// - Parameters:
     ///   - ownsFullAccess: the full-access product or the earlier Remove Ads product is owned.
+    ///   - isSubscribed: the monthly plan is active (the App Store's latest answer; expired or revoked is false).
     ///   - freeWeekStartedAt: when the free 7-day Trial product was taken, if it was.
     ///   - now: the device clock.
     ///   - latestSeenAt: the latest time this device has seen. A clock set back never adds time:
     ///     the week counts from the later of the two.
     static func access(
         ownsFullAccess: Bool,
+        isSubscribed: Bool = false,
         freeWeekStartedAt: Date?,
         now: Date,
         latestSeenAt: Date? = nil
     ) -> MinikPlusAccess {
-        if ownsFullAccess { return .fullAccess }
+        if ownsFullAccess || isSubscribed { return .fullAccess }
         guard let start = freeWeekStartedAt else { return .trialNotStarted }
         let end = start.addingTimeInterval(trialLength)
         let counted = max(now, latestSeenAt ?? now)
@@ -83,10 +86,40 @@ enum MinikPlusDailyWindowPolicy {
     }
 }
 
+/// What the Parent Area says about the plan (Android PlusPlan, 2026-12-24): the monthly plan, the one-time
+/// purchase, or both (then the monthly plan can be cancelled).
+enum MinikPlusPlan: Equatable, Sendable {
+    /// Nothing bought: the free week, its end, or full access without a purchase (screenshot captures).
+    case none
+    /// The monthly plan is active: "Your monthly plan is active." and Manage subscription.
+    case subscribed
+    /// Full access or the earlier Remove Ads is owned: "All of … is yours forever."
+    case owned
+    /// Owned and also subscribed: the monthly plan is no longer needed and can be cancelled.
+    case ownedAndSubscribed
+
+    static func of(ownsFullAccess: Bool, isSubscribed: Bool) -> MinikPlusPlan {
+        switch (ownsFullAccess, isSubscribed) {
+        case (true, true): return .ownedAndSubscribed
+        case (true, false): return .owned
+        case (false, true): return .subscribed
+        case (false, false): return .none
+        }
+    }
+
+    /// The parent can manage (cancel) the monthly plan.
+    var showsManageSubscription: Bool {
+        self == .subscribed || self == .ownedAndSubscribed
+    }
+}
+
 /// What the device remembers between launches, so a purchase the App Store verified earlier and
 /// the free week's start hold offline.
 struct MinikPlusAccessRecord: Codable, Equatable, Sendable {
     var ownsFullAccess = false
+    /// The monthly plan, as the App Store last answered (only a successful answer changes it). Records saved
+    /// before the monthly plan existed have no such field and decode it as false.
+    var isSubscribed = false
     var freeWeekStartedAt: Date?
     var latestSeenAt: Date?
     /// `MinikPlusDailyWindowPolicy.dayKey` of the last day the window was up. Records saved by
@@ -106,10 +139,29 @@ struct MinikPlusAccessRecord: Codable, Equatable, Sendable {
     func access(now: Date) -> MinikPlusAccess {
         MinikPlusAccessPolicy.access(
             ownsFullAccess: ownsFullAccess,
+            isSubscribed: isSubscribed,
             freeWeekStartedAt: freeWeekStartedAt,
             now: now,
             latestSeenAt: latestSeenAt
         )
+    }
+
+    var plan: MinikPlusPlan {
+        MinikPlusPlan.of(ownsFullAccess: ownsFullAccess, isSubscribed: isSubscribed)
+    }
+}
+
+extension MinikPlusAccessRecord {
+    /// Every field may be missing: a record saved by an earlier build (no `isSubscribed`, no
+    /// `windowShownDay`) loads with the defaults instead of being thrown away, which would forget the free
+    /// week's start and a verified purchase on an offline launch.
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        ownsFullAccess = try container.decodeIfPresent(Bool.self, forKey: .ownsFullAccess) ?? false
+        isSubscribed = try container.decodeIfPresent(Bool.self, forKey: .isSubscribed) ?? false
+        freeWeekStartedAt = try container.decodeIfPresent(Date.self, forKey: .freeWeekStartedAt)
+        latestSeenAt = try container.decodeIfPresent(Date.self, forKey: .latestSeenAt)
+        windowShownDay = try container.decodeIfPresent(String.self, forKey: .windowShownDay)
     }
 }
 

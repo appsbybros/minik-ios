@@ -1,36 +1,9 @@
 import Combine
 import Foundation
 
-enum PublicLeaderboardAliasAdjective: String, CaseIterable, Codable, Sendable {
-    case bright = "Bright"
-    case brave = "Brave"
-    case clever = "Clever"
-    case cosmic = "Cosmic"
-    case friendly = "Friendly"
-    case happy = "Happy"
-    case mighty = "Mighty"
-    case playful = "Playful"
-    case quick = "Quick"
-    case sunny = "Sunny"
-    case `super` = "Super"
-    case wise = "Wise"
-}
-
-enum PublicLeaderboardAliasNoun: String, CaseIterable, Codable, Sendable {
-    case dolphin = "Dolphin"
-    case fox = "Fox"
-    case koala = "Koala"
-    case lion = "Lion"
-    case otter = "Otter"
-    case owl = "Owl"
-    case panda = "Panda"
-    case penguin = "Penguin"
-    case rabbit = "Rabbit"
-    case tiger = "Tiger"
-    case turtle = "Turtle"
-    case whale = "Whale"
-}
-
+/// The avatar symbols that earlier iOS versions published with their generated aliases (`avatar_id`).
+/// A record published then may still carry one, and the Top 20 shows it. Public names typed since the
+/// owner's decision of 2026-12-24 are published without an avatar, as on Android.
 enum PublicLeaderboardAvatar: String, CaseIterable, Codable, Sendable {
     case bolt
     case leaf
@@ -51,77 +24,62 @@ enum PublicLeaderboardAvatar: String, CaseIterable, Codable, Sendable {
     }
 }
 
-struct PublicLeaderboardAlias: Hashable, Identifiable, Sendable, Codable {
-    static let numberRange = 1...99
-
-    let adjective: PublicLeaderboardAliasAdjective
-    let noun: PublicLeaderboardAliasNoun
-    let number: Int
-    let avatar: PublicLeaderboardAvatar?
-
-    var id: String {
-        "\(adjective.rawValue).\(noun.rawValue).\(number).\(avatar?.rawValue ?? "none")"
-    }
-
-    var publicAlias: String {
-        "\(adjective.rawValue) \(noun.rawValue) \(number)"
-    }
-
-    var avatarID: String? { avatar?.rawValue }
-
-    init?(
-        adjective: PublicLeaderboardAliasAdjective,
-        noun: PublicLeaderboardAliasNoun,
-        number: Int,
-        avatar: PublicLeaderboardAvatar?
-    ) {
-        guard Self.numberRange.contains(number) else { return nil }
-        self.adjective = adjective
-        self.noun = noun
-        self.number = number
-        self.avatar = avatar
-    }
-
-    init(from decoder: any Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        let adjective = try container.decode(PublicLeaderboardAliasAdjective.self, forKey: .adjective)
-        let noun = try container.decode(PublicLeaderboardAliasNoun.self, forKey: .noun)
-        let number = try container.decode(Int.self, forKey: .number)
-        let avatar = try container.decodeIfPresent(PublicLeaderboardAvatar.self, forKey: .avatar)
-        guard let alias = Self(
-            adjective: adjective,
-            noun: noun,
-            number: number,
-            avatar: avatar
-        ) else {
-            throw DecodingError.dataCorruptedError(
-                forKey: .number,
-                in: container,
-                debugDescription: "Public leaderboard alias number is outside the curated range."
-            )
-        }
-        self = alias
-    }
+/// The public leaderboard name, typed by the child in the "New record!" dialog, as on Android
+/// (LeaderboardContract.kt PublicAliases, LeaderboardPrivacyUi.choosePublicName, dialog_record_name.xml).
+/// It is required (not blank after trimming) and has at most five characters, counted as Android counts
+/// them (UTF-16 code units, so an emoji counts as two). It is published as the shared `user_name` field,
+/// so Android and iOS names stand in the same Top 20, and it is never taken from the local child profile
+/// name. It replaced iOS's generated "Adjective Noun Number" aliases (the owner, 2026-12-24).
+enum PublicLeaderboardName {
+    /// Android PublicAliases.MAX_LENGTH and the field's android:maxLength.
+    static let maximumLength = 5
 
     /// firestore.rules accepts a `user_name` of 1...32 characters with no leading or trailing whitespace.
-    static let maximumRemoteAliasLength = 32
+    static let maximumRemoteLength = 32
 
-    /// A remote record's public name, shown as published under the shared Firestore contract. iOS publishes
-    /// its curated "Adjective Noun Number" aliases; Android publishes the public name the child types (at most
-    /// five characters) and approves it. Both are shown as written. Control characters, line separators and
-    /// bidirectional embeddings, overrides and isolates are refused so a name cannot reorder or hide the rest
-    /// of the row; such a record shows as "Player".
-    static func validatedRemoteAlias(_ value: String) -> String? {
-        let normalized = value.trimmingCharacters(in: .whitespacesAndNewlines)
+    /// Android PublicAliases.normalize: the typed text without the spaces before and after it.
+    static func normalize(_ input: String) -> String {
+        input.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// Android PublicAliases.isValid: not empty, already trimmed, at most five characters. Like the Top 20
+    /// (validatedRemoteName), it also refuses control characters and direction overrides, which no
+    /// keyboard types but a paste could bring, so iOS never publishes a name it would not show.
+    static func isValid(_ value: String) -> Bool {
+        !value.isEmpty
+            && value == normalize(value)
+            && value.utf16.count <= maximumLength
+            && validatedRemoteName(value) == value
+    }
+
+    /// The field's android:maxLength="5": what is typed or pasted beyond five characters is dropped.
+    /// Whole characters are kept, so a letter with its marks or an emoji is never cut in half.
+    static func limitedInput(_ input: String) -> String {
+        guard input.utf16.count > maximumLength else { return input }
+        var kept = ""
+        for character in input {
+            let longer = kept + String(character)
+            guard longer.utf16.count <= maximumLength else { break }
+            kept = longer
+        }
+        return kept
+    }
+
+    /// A remote record's public name, shown as published by either platform: Android's and iOS's typed
+    /// names, and the generated aliases of earlier iOS versions. Control characters, line separators and
+    /// bidirectional embeddings, overrides and isolates are refused so a name cannot reorder or hide the
+    /// rest of the row; such a record shows as "Player".
+    static func validatedRemoteName(_ value: String) -> String? {
+        let normalized = normalize(value)
         guard !normalized.isEmpty,
-              normalized.count <= maximumRemoteAliasLength,
-              !normalized.unicodeScalars.contains(where: isDisallowedRemoteAliasScalar) else {
+              normalized.count <= maximumRemoteLength,
+              !normalized.unicodeScalars.contains(where: isDisallowedRemoteScalar) else {
             return nil
         }
         return normalized
     }
 
-    private static func isDisallowedRemoteAliasScalar(_ scalar: Unicode.Scalar) -> Bool {
+    private static func isDisallowedRemoteScalar(_ scalar: Unicode.Scalar) -> Bool {
         switch scalar.properties.generalCategory {
         case .control, .lineSeparator, .paragraphSeparator:
             return true
@@ -131,52 +89,11 @@ struct PublicLeaderboardAlias: Hashable, Identifiable, Sendable, Codable {
     }
 }
 
-struct PublicLeaderboardAliasGenerator: Sendable {
-    static let defaultChoiceCount = 4
-
-    func choices(count: Int = Self.defaultChoiceCount) -> [PublicLeaderboardAlias] {
-        var generator = SystemRandomNumberGenerator()
-        return choices(count: count, using: &generator)
-    }
-
-    func choices<Generator: RandomNumberGenerator>(
-        count: Int = Self.defaultChoiceCount,
-        using generator: inout Generator
-    ) -> [PublicLeaderboardAlias] {
-        guard count > 0 else { return [] }
-        let avatarOptions: [PublicLeaderboardAvatar?] = [nil]
-            + PublicLeaderboardAvatar.allCases.map(Optional.some)
-        let maximumCount = PublicLeaderboardAliasAdjective.allCases.count
-            * PublicLeaderboardAliasNoun.allCases.count
-            * PublicLeaderboardAlias.numberRange.count
-            * avatarOptions.count
-        let targetCount = min(count, maximumCount)
-        var choices: [PublicLeaderboardAlias] = []
-        var seen = Set<PublicLeaderboardAlias>()
-
-        while choices.count < targetCount {
-            let adjective = PublicLeaderboardAliasAdjective.allCases.randomElement(using: &generator)!
-            let noun = PublicLeaderboardAliasNoun.allCases.randomElement(using: &generator)!
-            let number = Int.random(in: PublicLeaderboardAlias.numberRange, using: &generator)
-            let avatar = avatarOptions.randomElement(using: &generator) ?? nil
-            let alias = PublicLeaderboardAlias(
-                adjective: adjective,
-                noun: noun,
-                number: number,
-                avatar: avatar
-            )!
-            if seen.insert(alias).inserted {
-                choices.append(alias)
-            }
-        }
-
-        return choices
-    }
-}
-
 struct PublicLeaderboardLocalState: Equatable, Sendable, Codable {
     var participationEnabled = true
-    var selectedAlias: PublicLeaderboardAlias?
+    /// The public name the child typed (PublicLeaderboardName). As on Android it is kept for this
+    /// child's later records.
+    var selectedAlias: String?
     var pendingCandidate: RewardRecordCandidate?
     /// The best values shown when the child last chose "Not now". The alias
     /// prompt returns only after a better score, as on Android.
@@ -184,14 +101,15 @@ struct PublicLeaderboardLocalState: Equatable, Sendable, Codable {
 
     private enum CodingKeys: String, CodingKey {
         case participationEnabled
-        case selectedAlias
+        // A new key: earlier versions saved a generated alias, an object, under "selectedAlias".
+        case selectedAlias = "publicName"
         case pendingCandidate
         case dismissedAliasPromptCandidate
     }
 
     init(
         participationEnabled: Bool = true,
-        selectedAlias: PublicLeaderboardAlias? = nil,
+        selectedAlias: String? = nil,
         pendingCandidate: RewardRecordCandidate? = nil,
         dismissedAliasPromptCandidate: RewardRecordCandidate? = nil
     ) {
@@ -203,7 +121,11 @@ struct PublicLeaderboardLocalState: Equatable, Sendable, Codable {
 
     init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        selectedAlias = try container.decodeIfPresent(PublicLeaderboardAlias.self, forKey: .selectedAlias)
+        // As Android's LeaderboardState.read, a saved name that breaks the rules counts as none. The
+        // generated alias an earlier version saved is not read either: that child types a public name
+        // with the next record that reaches the Top 20, while the parent's choice and the waiting best stay.
+        let savedName = try? container.decodeIfPresent(String.self, forKey: .selectedAlias)
+        selectedAlias = savedName.flatMap { PublicLeaderboardName.isValid($0) ? $0 : nil }
         pendingCandidate = try container.decodeIfPresent(RewardRecordCandidate.self, forKey: .pendingCandidate)
         dismissedAliasPromptCandidate = try container.decodeIfPresent(
             RewardRecordCandidate.self,
@@ -239,7 +161,8 @@ enum PublicLeaderboardLocalStoreError: Error, Equatable, Sendable {
 }
 
 protocol PublicLeaderboardAliasProviding: Sendable {
-    func selectedPublicAlias() async -> PublicLeaderboardAlias?
+    /// The child's typed public name (PublicLeaderboardName), if there is one.
+    func selectedPublicAlias() async -> String?
 }
 
 protocol PublicLeaderboardParticipationProviding: Sendable {
@@ -298,7 +221,7 @@ actor UserDefaultsPublicLeaderboardStateStore: PublicLeaderboardStateStoring {
         userDefaults.set(data, forKey: storageKey)
     }
 
-    func selectedPublicAlias() async -> PublicLeaderboardAlias? {
+    func selectedPublicAlias() async -> String? {
         (await loadState()).selectedAlias
     }
 
@@ -334,7 +257,8 @@ final class PublicLeaderboardController: ObservableObject {
     }
 
     var participationEnabled: Bool { localState.participationEnabled }
-    var selectedAlias: PublicLeaderboardAlias? { localState.selectedAlias }
+    /// The child's public name. As on Android, the Parent Area shows it and does not change it.
+    var selectedAlias: String? { localState.selectedAlias }
     var hasPendingPublication: Bool { localState.pendingCandidate != nil }
     var isWorking: Bool { status == .working }
 
@@ -358,22 +282,6 @@ final class PublicLeaderboardController: ObservableObject {
             status = .enabledWaitingForAlias
         case .notConfigured, .participationDisabled:
             status = .enabledPendingRetry
-        case .failed:
-            status = localState.participationEnabled ? .enabledPendingRetry : .failed
-        }
-    }
-
-    func selectPublicAlias(_ alias: PublicLeaderboardAlias) async {
-        status = .working
-        let result = await service.selectPublicAliasAndRetry(alias)
-        localState = await service.localState()
-        switch result {
-        case .saved, .noEligibleValue, .noNewRecord:
-            status = localState.participationEnabled ? .enabled : .disabled
-        case .publicAliasRequired:
-            status = .enabledWaitingForAlias
-        case .notConfigured, .participationDisabled:
-            status = localState.participationEnabled ? .enabledPendingRetry : .disabled
         case .failed:
             status = localState.participationEnabled ? .enabledPendingRetry : .failed
         }

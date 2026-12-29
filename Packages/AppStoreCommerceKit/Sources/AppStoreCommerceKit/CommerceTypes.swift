@@ -92,6 +92,17 @@ public struct EntitlementState: Hashable, Sendable {
     }
 }
 
+/// Which current-entitlement transactions give their entitlement (StoreKit-free, so it can be tested).
+public enum CommerceEntitlementRule {
+    /// A transaction gives its entitlement unless Apple refunded or revoked it, or a newer transaction in the same
+    /// subscription group replaced it (an upgrade). StoreKit already leaves expired subscriptions out of
+    /// `Transaction.currentEntitlements` and keeps those in the billing grace period in it, so the expiration date
+    /// is deliberately not checked here: a subscription in its grace period keeps its access.
+    public static func grantsEntitlement(revocationDate: Date?, isUpgraded: Bool) -> Bool {
+        revocationDate == nil && !isUpgraded
+    }
+}
+
 public enum PurchaseOutcome: Hashable, Sendable {
     case purchased(EntitlementState)
     case pending

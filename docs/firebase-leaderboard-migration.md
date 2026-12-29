@@ -8,20 +8,20 @@ Keep the established active public collection names—`score_records`, `score_re
 
 Do not let a client claim a legacy UUID. Updated clients generate and persist a new opaque `v2_<UUID>` for each product/profile. The private document `leaderboard_owners/{player_id}` contains only `owner_uid`, binds that profile ID to the current Firebase anonymous UID, and is never part of public display. One UID may own many profile IDs. Public documents keep the Android-compatible fields and never contain `owner_uid` or platform-specific fields.
 
-Local learning progress, rewards, current bests, selected curated aliases, and pending candidates are not deleted or reset. After cutover, an updated client can publish the retained local best under its new secure participant ID through the normal qualifying-score retry path.
+Local learning progress, rewards, current bests, typed public names, and pending candidates are not deleted or reset. After cutover, an updated client can publish the retained local best under its new secure participant ID through the normal qualifying-score retry path.
 
 ## Pre-deployment facts
 
 - Legacy records use unversioned per-profile UUIDs with no historical Auth mapping.
 - Legacy Android may publish locally entered free text as `user_name`.
 - A public legacy `player_id` is not proof that the current anonymous user owns it.
-- The checked-in Rules reject unversioned IDs and free-text aliases.
+- The checked-in Rules reject unversioned IDs. Since 2026-12-24 they accept the typed public name under Android's live rule (1-32 characters, no space at either end), as the owner decided that both apps let the child type the name.
 - Deploying the strict Rules before the cutover will stop legacy writes; leaving legacy documents in active collections would mix unauthenticated history with the secure ranking.
 
 ## Owner/admin cutover sequence
 
 1. Enable Firebase Anonymous Auth for the project, but keep App Check enforcement off.
-2. Prepare release candidates for both platforms. Updated clients must use the same three public collections, `app_id == "3"`, `v2_<UUID>` per profile, `leaderboard_owners/{player_id}`, curated aliases/avatars, and the existing public allowlist.
+2. Prepare release candidates for both platforms. Updated clients must use the same three public collections, `app_id == "3"`, `v2_<UUID>` per profile, `leaderboard_owners/{player_id}`, the typed public name (at most five characters, no avatar), and the existing public allowlist.
 3. Verify the Rules and the 19 ownership/migration cases with the Firebase Emulator Suite using both platform fixtures. Do not point test clients at production.
 4. Announce a maintenance window. Prevent administrative/editor writes and record the exact production project/database selected.
 5. Create a Firebase/Google Cloud managed export or equivalent administrator-controlled immutable backup of the three legacy public collections. Record collection counts, export location, timestamp, and operator. Restrict the archive from client access.
@@ -40,8 +40,8 @@ The Android reference repositories are read-only under `AGENTS.md`, so this iOS 
 - `android/app/src/main/java/com/minik/minik/fragments/IntroScreen.kt`: stop reusing an unversioned active-leaderboard ID; persist a new `v2_<UUID>` per `selectedUserIndex` without deleting the old local key until rollback is no longer needed.
 - `android/app/src/main/java/com/minik/minik/helpers/SharedPreferencesCache.kt`: add a versioned secure-player-ID key scoped to the selected local profile; never derive it from the child's name or Auth UID.
 - `subscriptionlib/src/main/java/com/minik/subscription/RecordsDetails.kt`: anonymously authenticate before protected operations; create/reassert `leaderboard_owners/{player_id}` with only `owner_uid`; retain the three public collection names, `app_id`, query/order/limit, public fields, server timestamp, qualification, and batch behavior.
-- `android/app/src/main/java/com/minik/minik/fragments/WriteScreen.kt` and `LetterPairsFragment.kt`: remove the legacy records-name free-text path and supply only the shared curated adjective + noun + number alias and optional curated avatar.
-- `android/app/src/main/java/com/minik/minik/fragments/RecordsLeaderboardDialogFragment.kt`: display only curated active aliases and never expose `owner_uid`.
+- `android/app/src/main/java/com/minik/minik/fragments/WriteScreen.kt` and `LetterPairsFragment.kt`: keep the records-name path out of onboarding and the profile name; the public name is typed only in the record dialog (owner, 2026-12-24: typed names on both platforms, replacing the earlier plan for curated aliases).
+- `android/app/src/main/java/com/minik/minik/fragments/RecordsLeaderboardDialogFragment.kt`: display published public names and never expose `owner_uid`.
 
 Android must use Firebase anonymous Auth as transport identity but must not replace the per-profile `player_id` with `auth.uid`. It must preserve local progress/rewards and republish the locally retained best under the new ID after cutover.
 

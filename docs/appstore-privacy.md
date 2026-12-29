@@ -28,6 +28,11 @@ ads: "Ads and children" became "No ads", "Purchases" became "Free week and purch
 one-time purchase; earlier Remove Ads buyers keep full access), and AdMob left the providers and the links. The
 facts below about ads and Remove Ads no longer apply to these two apps (`docs/minik-plus-paywall-ios.md`).
 
+**24 December 2026 (the monthly plan):** "Free week and purchase" became "Free week, monthly plan and purchase" in the
+four `Minik/` and `MinikEnglish/` pages: after the free week a grown-up chooses the monthly plan (an auto-renewable
+subscription, cancelled in the device's Settings) or the one-time purchase; Apple processes both, and the app
+remembers on the device whether the plan is active. They no longer say "no subscription".
+
 ## How the pages were made
 
 ### Multi Ping Pong, Spud, Minik Splash (six languages)

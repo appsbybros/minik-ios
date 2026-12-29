@@ -1,4 +1,6 @@
 import AVFoundation
+import AppStoreCommerceKit
+import StoreKit
 import SwiftUI
 
 struct ParentAreaView: View {
@@ -8,8 +10,8 @@ struct ParentAreaView: View {
     let languageLevelSettings: LanguageParentLevelSettings
     let mathLevelState: MathLevelState?
     @ObservedObject var learningReminderController: LearningReminderController
-    /// Minik Plus and Minik Plus English: the practice reminders' switch and time (the owner, 2026-12-23), in
-    /// place of the menu's weekly "Learning reminders" page. Nil in the other apps.
+    /// Minik Plus and Minik Plus English: the practice reminders (the owner, 2026-12-23) replace the menu's weekly
+    /// "Learning reminders" page; they have no switch or time here (2026-12-24). Nil in the other apps.
     let practiceReminderController: PracticeReminderController?
     @ObservedObject var commerceController: MinikCommerceController
     @ObservedObject var publicLeaderboardController: PublicLeaderboardController
@@ -31,12 +33,18 @@ struct ParentAreaView: View {
     @State private var encouragementEnabled: Bool
     @State private var mathReadAloudEnabled = MathReadAloudPreferenceRepository().load()
     @State private var showsLanguageLevels = false
-    @State private var languageExtra: LanguageParentExtra?
-    @State private var showsPublicAliasChoices = false
-    @State private var publicAliasChoices: [PublicLeaderboardAlias] = []
+    // QA captures (minikqa.recordname.parents*) open the Online leaderboard page at once.
+    @State private var languageExtra: LanguageParentExtra? =
+        PublicLeaderboardNameQAScene.current?.opensParentArea == true ? .leaderboard : nil
     @State private var shareRequest: MinikShareText?
     /// Android's "No suitable app is installed" toast, shown under the buttons instead.
     @State private var keepInTouchProblem: String?
+    /// Minik Plus: Apple's Manage subscription sheet and offer code sheet (Redeem code).
+    @State private var showsManageSubscriptions = false
+    @State private var showsOfferCodeRedemption = false
+    /// Minik Plus: the referral code of a sales agent (Sources/Agents, docs/agents-referrals.md). Kept here, not in
+    /// the Purchases page, so an open field survives the page being built again (ViewThatFits, a scroll view).
+    @StateObject private var agentCode = MinikAgentCodeModel(engine: MinikAgentReferrals.shared)
     private let encouragementRepository: EncouragementPreferenceRepository
     private let releaseInformation: MinikReleaseInformation
 
@@ -153,6 +161,8 @@ struct ParentAreaView: View {
         .environment(\.layoutDirection, interfaceLocaleController.selectedLocale.layoutDirection)
         .accessibilityAction(.escape) { onExit() }
         .task { await publicLeaderboardController.refresh() }
+        // QA captures of the Purchases page (minikqa.plus.parent.*, Sources/MinikPlusQAScene.swift) only.
+        .onAppear { if MinikPlusQAScene.current?.opensParentPurchases == true { languageExtra = .purchases } }
     }
 
     /// The card centred in the space above the footer, with the footer at the
@@ -261,13 +271,6 @@ struct ParentAreaView: View {
 
             encouragementSwitch(metrics: metrics)
                 .padding(.top, metrics.fieldToSwitch)
-
-            // Android item_practice_reminders (1d6f312): "Practice reminders" under the switches, with the time
-            // while they are on (Minik Plus and Minik Plus English).
-            if let practiceReminderController {
-                PracticeRemindersEntry(controller: practiceReminderController, metrics: metrics)
-                    .padding(.top, metrics.fieldToSwitch)
-            }
 
             languageActionButtons(metrics: metrics)
                 .padding(.top, metrics.switchToButtons)
@@ -987,10 +990,11 @@ struct ParentAreaView: View {
                     perform(.leaderboardParticipation(enabled))
                 }
             )) {
+                // Android's Leaderboard privacy dialog (LeaderboardPrivacyUi.showSettings).
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Share records using a generated alias.")
+                    Text("Share best records")
                         .font(.headline)
-                    Text("Your child’s local name stays on this device.")
+                    Text("Only the public name and best records are shared. The child’s profile name stays in this app.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
@@ -1000,7 +1004,7 @@ struct ParentAreaView: View {
             .accessibilityHint("Turns public leaderboard participation on or off")
 
             VStack(alignment: .leading, spacing: 5) {
-                Text("Only an opaque participant identifier, generated alias or avatar, score or streak, product identifier, and timestamp are sent.")
+                Text("Only an opaque participant identifier, public name, score or streak, product identifier, and timestamp are sent.")
                 Text("Firebase stores the public leaderboard.")
                 Text("You can turn participation off later.")
                 Text("You can delete this participant’s public leaderboard records.")
@@ -1008,55 +1012,17 @@ struct ParentAreaView: View {
             .font(.caption)
             .foregroundStyle(.secondary)
 
-            if let alias = publicLeaderboardController.selectedAlias {
-                LabeledContent("Public alias") {
-                    HStack(spacing: 6) {
-                        if let avatar = alias.avatar {
-                            Image(systemName: avatar.symbolName)
-                                .accessibilityHidden(true)
-                        }
-                        Text(verbatim: alias.publicAlias)
-                    }
+            // The name the child typed in the "New record!" dialog. As on Android, it is shown
+            // here and not changed; a parent can turn sharing off and delete the public records.
+            Group {
+                if let name = publicLeaderboardController.selectedAlias {
+                    Text("Public name: \(name)")
+                } else {
+                    Text("No public name yet")
                 }
-                .font(.subheadline.weight(.semibold))
-
-                Button("Show different aliases") {
-                    rerollPublicAliasChoices()
-                    showsPublicAliasChoices = true
-                }
-                .buttonStyle(ParentAreaActionButtonStyle(look: MinikPretty.PillLook.white))
-                .disabled(publicLeaderboardController.isWorking)
-
-                if showsPublicAliasChoices {
-                    VStack(spacing: 8) {
-                        ForEach(publicAliasChoices) { choice in
-                            Button {
-                                showsPublicAliasChoices = false
-                                Task { await publicLeaderboardController.selectPublicAlias(choice) }
-                            } label: {
-                                HStack(spacing: 8) {
-                                    if let avatar = choice.avatar {
-                                        Image(systemName: avatar.symbolName)
-                                            .accessibilityHidden(true)
-                                    }
-                                    Text(verbatim: choice.publicAlias)
-                                    Spacer(minLength: 0)
-                                }
-                                .frame(maxWidth: .infinity, minHeight: 44)
-                            }
-                            .buttonStyle(ParentAreaActionButtonStyle(look: MinikPretty.PillLook.white))
-                            .accessibilityLabel(Text(choice.publicAlias))
-                        }
-
-                        Button("Show different aliases", action: rerollPublicAliasChoices)
-                            .buttonStyle(.plain)
-                    }
-                }
-            } else {
-                Text("The child chooses from generated aliases after a qualifying score.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
             }
+            .font(.subheadline.weight(.semibold))
+            .fixedSize(horizontal: false, vertical: true)
 
             if publicLeaderboardController.hasPendingPublication {
                 Label("A best score is waiting to publish.", systemImage: "clock.badge.exclamationmark")
@@ -1090,7 +1056,8 @@ struct ParentAreaView: View {
         case .enabled:
             return String(localized: "Online leaderboard enabled.")
         case .enabledWaitingForAlias:
-            return String(localized: "Online leaderboard is waiting for an alias.")
+            // "No public name yet" above says what it waits for.
+            return String(localized: "Online leaderboard enabled.")
         case .enabledPendingRetry:
             return String(localized: "Online leaderboard will retry the pending record when Firebase is available.")
         case .disabled:
@@ -1100,10 +1067,6 @@ struct ParentAreaView: View {
         case .failed:
             return String(localized: "The leaderboard setting could not be updated.")
         }
-    }
-
-    private func rerollPublicAliasChoices() {
-        publicAliasChoices = PublicLeaderboardAliasGenerator().choices(count: 4)
     }
 
     private func commerceSection(compact: Bool, inDialog: Bool = false) -> some View {
@@ -1139,12 +1102,28 @@ struct ParentAreaView: View {
                     .foregroundStyle(.secondary)
             }
 
-            if commerceController.configuration.removeAdsProductID != nil || commerceController.isPaywallConfigured {
+            if commerceController.isPaywallConfigured {
+                // Minik Plus: as wide as the choices, Manage subscription and Redeem code around it, in the
+                // interface language like them.
+                Button {
+                    perform(.restore)
+                } label: {
+                    MinikInkCenteredText(interfaceLocaleController.selectedLocale.text("Restore Purchases"), fontSize: 17)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(ParentAreaActionButtonStyle(look: MinikPretty.PillLook.white))
+                .disabled(commerceController.isBusy)
+            } else if commerceController.configuration.removeAdsProductID != nil {
                 Button("Restore Purchases") {
                     perform(.restore)
                 }
                 .buttonStyle(ParentAreaActionButtonStyle(look: MinikPretty.PillLook.white))
                 .disabled(commerceController.isBusy)
+            }
+
+            // Only while a code can help: owned forever or already on the monthly plan, it would give nothing.
+            if commerceController.isPaywallConfigured, MinikPlusChoices(commerceController).showsRedeemCode {
+                plusRedeemCodeButton
             }
 
             if commerceController.isBusy {
@@ -1154,10 +1133,28 @@ struct ParentAreaView: View {
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(commerceController.status == .failed ? .red : .secondary)
             }
+
+            // Last and small: most parents have no referral code.
+            if commerceController.isPaywallConfigured, agentCode.isAvailable {
+                ParentAreaAgentCodeSection(model: agentCode, locale: interfaceLocaleController.selectedLocale)
+            }
+        }
+        .manageSubscriptionsSheet(isPresented: $showsManageSubscriptions)
+        // An agent just recorded: the App Store is asked again, so a purchase made a moment before counts as the
+        // agent's sale (MinikAgentSalesRecorder; nothing older than a day before the code).
+        .onChange(of: agentCode.recordedID) { _, recorded in
+            if recorded != nil { Task { await commerceController.refreshEntitlements() } }
+        }
+        .offerCodeRedemption(isPresented: $showsOfferCodeRedemption) { _ in
+            Task { await commerceController.offerCodeRedemptionFinished() }
+        }
+        // Back from Manage subscription (a cancelled or changed plan), the App Store is asked again.
+        .onChange(of: showsManageSubscriptions) { _, isShown in
+            if !isShown { Task { await commerceController.refreshEntitlements() } }
         }
     }
 
-    /// Minik Plus and Minik Plus English: the free week or full access, and Buy, in the interface
+    /// Minik Plus and Minik Plus English: the free week or the plan, and the two choices, in the interface
     /// language. The grown-up check before the Parent Area covers the purchase.
     @ViewBuilder
     private var plusAccessContent: some View {
@@ -1171,40 +1168,129 @@ struct ParentAreaView: View {
             }
             .font(.headline)
             .foregroundStyle(Color(red: 0.10, green: 0.52, blue: 0.32))
-            Text(verbatim: interfaceLocale.text("Everything in the app is unlocked."))
+            // Android PlusPlan: the monthly plan, the one-time purchase, or both (then the plan can be cancelled).
+            Text(verbatim: MinikPlusPaywallText.planStatus(
+                commerceController.plan,
+                brandName: MinikPlusPaywallText.brandName(configuration.variant, locale: interfaceLocale),
+                locale: interfaceLocale
+            ) ?? interfaceLocale.text("Everything in the app is unlocked."))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            if commerceController.plan.showsManageSubscription {
+                Button {
+                    perform(.manageSubscription)
+                } label: {
+                    MinikInkCenteredText(interfaceLocale.text("Manage subscription"), fontSize: 17)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(ParentAreaActionButtonStyle())
+                .disabled(commerceController.isBusy)
+            }
         case .trial(let daysLeft):
             Text(verbatim: MinikPlusPaywallText.daysLeft(daysLeft, locale: interfaceLocale))
                 .font(.headline)
-            plusUnlockButton
+            plusChoices
         case .trialNotStarted:
             Text(verbatim: String(
                 format: interfaceLocale.text("Try %@ free for 7 days"),
                 MinikPlusPaywallText.brandName(configuration.variant, locale: interfaceLocale)
             ))
             .font(.headline)
-            plusUnlockButton
+            plusChoices
         case .trialEnded:
             Text(verbatim: interfaceLocale.text("Your free week is over"))
                 .font(.headline)
-            plusUnlockButton
+            plusChoices
         }
     }
 
-    private var plusUnlockButton: some View {
+    /// The window's two choices (MinikPlusChoices): the monthly plan with its renewal line, and the one-time
+    /// purchase; then the Privacy Policy and Terms of Use links (App Review 3.1.2).
+    @ViewBuilder
+    private var plusChoices: some View {
+        let interfaceLocale = interfaceLocaleController.selectedLocale
+        let choices = MinikPlusChoices(commerceController)
+        if choices.showsMonthly {
+            plusChoiceButton(
+                MinikPlusPaywallText.monthlyButton(price: commerceController.monthlyProduct?.displayPrice, locale: interfaceLocale),
+                product: commerceController.monthlyProduct,
+                look: MinikPlusButtonLooks.monthly,
+                action: .subscribeMonthly
+            )
+            Text(verbatim: MinikPlusPaywallText.monthlyTerms(locale: interfaceLocale))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        if choices.showsOnce {
+            plusChoiceButton(
+                commerceController.sellsMonthlyPlan
+                    ? MinikPlusPaywallText.onceButton(price: commerceController.fullAccessProduct?.displayPrice, locale: interfaceLocale)
+                    : MinikPlusPaywallText.unlockButton(price: commerceController.fullAccessProduct?.displayPrice, locale: interfaceLocale),
+                product: commerceController.fullAccessProduct,
+                look: MinikPlusButtonLooks.once,
+                action: .unlockEverything
+            )
+        }
+        if commerceController.sellsMonthlyPlan {
+            plusLegalLinks
+        }
+    }
+
+    private func plusChoiceButton(
+        _ title: String,
+        product: CommerceProduct?,
+        look: MinikPretty.PillLook,
+        action: ParentAreaAction
+    ) -> some View {
         Button {
-            perform(.unlockEverything)
+            perform(action)
         } label: {
-            Text(verbatim: MinikPlusPaywallText.unlockButton(
-                price: commerceController.fullAccessProduct?.displayPrice,
-                locale: interfaceLocaleController.selectedLocale
-            ))
+            MinikInkCenteredText(title, fontSize: 17)
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(ParentAreaActionButtonStyle(look: look))
+        // Without the App Store's product (offline, or not available yet) there is nothing to buy.
+        .disabled(commerceController.isBusy || product == nil)
+    }
+
+    /// Privacy Policy and Terms of Use next to the monthly plan, small (the Privacy page has them too).
+    @ViewBuilder
+    private var plusLegalLinks: some View {
+        let interfaceLocale = interfaceLocaleController.selectedLocale
+        let destinations = [MinikExternalDestination.privacyPolicy, .termsOfUse].filter { releaseInformation.url(for: $0) != nil }
+        if !destinations.isEmpty {
+            HStack(spacing: 18) {
+                ForEach(destinations) { destination in
+                    Button {
+                        perform(.external(destination))
+                    } label: {
+                        Text(verbatim: destination == .privacyPolicy
+                            ? interfaceLocale.text("Privacy Policy")
+                            : interfaceLocale.text("Terms of Use"))
+                            .font(.footnote)
+                            .underline()
+                            .foregroundStyle(.secondary)
+                            .frame(minHeight: 44)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
             .frame(maxWidth: .infinity)
         }
-        .buttonStyle(ParentAreaActionButtonStyle())
-        // Without the App Store's product (offline, or not available yet) there is nothing to buy.
-        .disabled(commerceController.isBusy || commerceController.fullAccessProduct == nil)
+    }
+
+    /// An App Store offer code (a free week or month of the monthly plan): Apple's redemption sheet.
+    private var plusRedeemCodeButton: some View {
+        Button {
+            perform(.redeemCode)
+        } label: {
+            MinikInkCenteredText(interfaceLocaleController.selectedLocale.text("Redeem code"), fontSize: 17)
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(ParentAreaActionButtonStyle(look: MinikPretty.PillLook.white))
+        .disabled(commerceController.isBusy)
     }
 
     private var commerceStatusMessage: String? {
@@ -1222,6 +1308,14 @@ struct ParentAreaView: View {
         case .restoring:
             return String(localized: "Restoring purchases…")
         case .failed:
+            if commerceController.isPaywallConfigured {
+                // Minik Plus: the real cause, as in the window (app-qa 18).
+                return MinikPlusPaywallText.storeProblem(
+                    commerceController.storeProblem,
+                    sellsMonthlyPlan: commerceController.sellsMonthlyPlan,
+                    locale: interfaceLocaleController.selectedLocale
+                )
+            }
             return String(localized: "The App Store request could not be completed.")
         }
     }
@@ -1289,6 +1383,14 @@ struct ParentAreaView: View {
             Task {
                 await commerceController.purchaseFullAccess()
             }
+        case .subscribeMonthly:
+            Task {
+                await commerceController.purchaseMonthlyPlan()
+            }
+        case .manageSubscription:
+            showsManageSubscriptions = true
+        case .redeemCode:
+            showsOfferCodeRedemption = true
         case .restore:
             Task {
                 await commerceController.restorePurchases()
@@ -1465,6 +1567,10 @@ private enum ParentAreaAction: Identifiable {
     case purchase
     /// Minik Plus: the one-time full-access purchase.
     case unlockEverything
+    /// Minik Plus: the monthly plan, Apple's Manage subscription sheet and its offer code sheet.
+    case subscribeMonthly
+    case manageSubscription
+    case redeemCode
     case restore
     case external(MinikExternalDestination)
     case leaderboardParticipation(Bool)
@@ -1476,6 +1582,9 @@ private enum ParentAreaAction: Identifiable {
         switch self {
         case .purchase: return "purchase"
         case .unlockEverything: return "unlockEverything"
+        case .subscribeMonthly: return "subscribeMonthly"
+        case .manageSubscription: return "manageSubscription"
+        case .redeemCode: return "redeemCode"
         case .restore: return "restore"
         case .external(let destination): return "external.\(destination.rawValue)"
         case .leaderboardParticipation(let enabled): return "leaderboard.\(enabled)"
@@ -1498,6 +1607,141 @@ private enum LanguageParentExtra: String, CaseIterable, Hashable, Identifiable {
 
     /// The pages in the footer menu; Privacy has its own footer link.
     static let footerMenuPages: [LanguageParentExtra] = [.records, .reminders, .purchases, .leaderboard]
+}
+
+/// The referral code on the Purchases page (MinikAgentCodeModel): the link, or the open field with its answer, or the
+/// recorded code. In the interface language, as the rest of the page.
+private struct ParentAreaAgentCodeSection: View {
+    @ObservedObject var model: MinikAgentCodeModel
+    let locale: InterfaceLocaleID
+    @FocusState private var fieldFocused: Bool
+
+    /// Android's error red (#C62828, dialog_agent_code.xml).
+    private static let errorRed = Color(red: 198 / 255, green: 40 / 255, blue: 40 / 255)
+
+    var body: some View {
+        Group {
+            if model.isOpen {
+                form
+            } else if let recordedID = model.recordedID {
+                Text(verbatim: locale.text("Referral code: \(recordedID)"))
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            } else {
+                Button {
+                    model.open()
+                    fieldFocused = true
+                } label: {
+                    Text(verbatim: locale.text("Have a referral code?"))
+                        .font(.footnote)
+                        .underline()
+                        .foregroundStyle(.secondary)
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .frame(maxWidth: .infinity)
+            }
+        }
+        .onAppear {
+            if let scene = MinikPlusQAScene.current { model.startQAScene(scene) }
+        }
+    }
+
+    private var form: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(verbatim: locale.text("Referral code"))
+                .font(.headline)
+                .foregroundStyle(MinikPretty.navy)
+            Text(verbatim: locale.text("Did someone recommend this app to you? Enter their code so we know who to thank."))
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            field
+            answer
+            HStack(spacing: 12) {
+                Button {
+                    model.close()
+                } label: {
+                    MinikInkCenteredText(model.phase == .saved ? locale.text("Close") : locale.text("Cancel"), fontSize: 17)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(ParentAreaActionButtonStyle(look: MinikPretty.PillLook.white))
+                if model.phase != .saved {
+                    Button {
+                        model.submit()
+                    } label: {
+                        MinikInkCenteredText(locale.text("Save"), fontSize: 17)
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(ParentAreaActionButtonStyle(look: MinikPretty.PillLook.yellow))
+                    .disabled(!model.canSave)
+                }
+            }
+        }
+        .padding(14)
+        .background(Color.white, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .strokeBorder(MinikPretty.lavenderRim, lineWidth: 1.5)
+        }
+    }
+
+    private var field: some View {
+        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+        let hint = locale.text("Enter code here")
+        return TextField(text: $model.code, prompt: Text(verbatim: hint)) {
+            Text(verbatim: hint)
+        }
+        .font(.system(size: 17))
+        .foregroundStyle(MinikPretty.navy)
+        .textInputAutocapitalization(.never)
+        .autocorrectionDisabled()
+        .keyboardType(.asciiCapable)
+        .submitLabel(.done)
+        .onSubmit { model.submit() }
+        .focused($fieldFocused)
+        .disabled(!model.acceptsInput)
+        .onChange(of: model.code) { _, _ in model.codeChanged() }
+        .padding(.horizontal, 14)
+        .frame(maxWidth: .infinity, minHeight: 48)
+        .background(Color.white, in: shape)
+        .overlay { shape.strokeBorder(MinikPretty.lavenderRim, lineWidth: 2) }
+        .contentShape(shape)
+        .onTapGesture { fieldFocused = true }
+    }
+
+    @ViewBuilder
+    private var answer: some View {
+        switch model.phase {
+        case .checking:
+            HStack(spacing: 8) {
+                ProgressView()
+                Text(verbatim: locale.text("Checking…"))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+        case .saved:
+            message(locale.text("Thank you! The code was saved."), color: MinikPretty.navy)
+        case .notFound:
+            message(locale.text("We couldn't find this code. Check it and try again."), color: Self.errorRed)
+        case .noConnection:
+            message(locale.text("No internet connection. Try again when you're online."), color: Self.errorRed)
+        case .failed:
+            message(locale.text("The code couldn't be checked right now. Please try again later."), color: Self.errorRed)
+        case .closed, .editing:
+            EmptyView()
+        }
+    }
+
+    private func message(_ text: String, color: Color) -> some View {
+        Text(verbatim: text)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(color)
+            .fixedSize(horizontal: false, vertical: true)
+    }
 }
 
 /// The design's glossy pill (MinikPretty.PillBackground) with Fredoka text that

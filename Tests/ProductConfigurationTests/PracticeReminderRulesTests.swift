@@ -488,9 +488,11 @@ final class PracticeReminderRulesTests: XCTestCase {
         XCTAssertEqual(Rules.firstLaunch(asked: false, authorization: .allowed), .turnOn)
         XCTAssertEqual(Rules.firstLaunch(asked: false, authorization: .notDetermined), .ask)
         XCTAssertEqual(Rules.firstLaunch(asked: false, authorization: .denied), .stayOff)
-        for authorization in [PracticeReminderAuthorization.allowed, .notDetermined, .denied] {
+        for authorization in [PracticeReminderAuthorization.notDetermined, .denied] {
             XCTAssertEqual(Rules.firstLaunch(asked: true, authorization: authorization), .nothing)
         }
+        // No switch in the Parent Area any more (the owner, 2026-12-24): allowed is always on.
+        XCTAssertEqual(Rules.firstLaunch(asked: true, authorization: .allowed), .turnOn)
     }
 
     func testAlreadyAllowedTurnsThemOnWithNoScreen() {
@@ -545,11 +547,14 @@ final class PracticeReminderRulesTests: XCTestCase {
         XCTAssertTrue(flow.on)
     }
 
-    func testTheParentsSwitch() {
-        XCTAssertEqual(Rules.switchOn(authorization: .allowed), .turnOn)
-        XCTAssertEqual(Rules.switchOn(authorization: .notDetermined), .request)
-        // iOS shows its prompt only once: then the app's notification settings.
-        XCTAssertEqual(Rules.switchOn(authorization: .denied), .openSettings)
+    func testAllowedLaterInSettingsTurnsThemOn() {
+        // Denied at the prompt, then allowed in iOS Settings: iOS Settings are the parent's on/off.
+        var flow = PracticeReminderFirstLaunchFlow()
+        XCTAssertTrue(flow.step(authorization: .notDetermined, homeShowing: true))
+        flow.answered(granted: false)
+        XCTAssertFalse(flow.on)
+        XCTAssertFalse(flow.step(authorization: .allowed, homeShowing: true), "no prompt")
+        XCTAssertTrue(flow.on)
     }
 }
 
