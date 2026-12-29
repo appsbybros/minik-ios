@@ -220,9 +220,23 @@ def run(scheme, version, submit, iap_ids=(), replace_build=False):
     for v in versions:
         print(f"   version {v['attributes']['versionString']}: {v['attributes'].get('appStoreState')}")
     target = next((v for v in versions if v["attributes"]["versionString"] == version), None)
+    # 29 December 2026 (Spud 0.39 waited for review when 0.40 was ready): the project's version number is not in App
+    # Store Connect, but an older one waits for review. With --replace-build that version is withdrawn, renamed to the
+    # project's number, and sent again with the newest build (only once that build is processed, see below).
+    rename_from = None
     if not target:
-        print(f"   no App Store version {version}: run the App Store metadata workflow first (it creates it)")
-        return False
+        waiting = next((v for v in versions if v["attributes"].get("appStoreState") == "WAITING_FOR_REVIEW"), None)
+        if waiting and submit and replace_build:
+            target = waiting
+            rename_from = waiting["attributes"]["versionString"]
+            print(f"   version {rename_from} waits for review; it is withdrawn and renamed to {version}")
+        elif waiting:
+            print(f"   no App Store version {version}; version {waiting['attributes']['versionString']} waits for "
+                  "review: submit with replace_build to send the new version in its place")
+            return not submit
+        else:
+            print(f"   no App Store version {version}: run the App Store metadata workflow first (it creates it)")
+            return False
     state = target["attributes"].get("appStoreState")
     version_id = target["id"]
 
@@ -277,6 +291,17 @@ def run(scheme, version, submit, iap_ids=(), replace_build=False):
                   "(without replace_build) once they show Ready to Submit.")
             return False
         submissions = get(f"/reviewSubmissions?filter[app]={app_id}&filter[platform]=IOS&limit=20").get("data", [])
+    if rename_from and state == "WAITING_FOR_REVIEW":
+        # Not withdrawn (no processed build of the new version yet): the waiting version is left alone.
+        print(f"   no processed build of {version} yet: version {rename_from} stays in review; try again later")
+        return False
+    if rename_from:
+        ok, _ = write("PATCH", f"/appStoreVersions/{version_id}",
+                      {"data": {"type": "appStoreVersions", "id": version_id, "attributes": {"versionString": version}}})
+        if not ok:
+            print(f"::error::could not rename version {rename_from} to {version}; it was withdrawn and is not sent")
+            return False
+        print(f"   version {rename_from} is now {version}")
     if state in IN_REVIEW:
         print(f"   version {version} is already {state}: nothing to submit")
         return True

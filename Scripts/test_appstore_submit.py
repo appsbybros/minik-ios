@@ -35,6 +35,7 @@ class FakeConnect:
         self.held = held                  # times the cancelled submission still holds the version
         self.iap_items = {}               # submission id -> purchase ids added as purchase versions
         self.hide_items = False           # Apple's item list does not show which version an item holds
+        self.version_string = "1.8.0"
         self.log = []
 
     def iap_list(self):
@@ -52,7 +53,7 @@ class FakeConnect:
             if path.startswith("/apps?"):
                 return 200, {"data": [{"id": "app1", "attributes": {"bundleId": "com.appsbybros.minik.plus"}}]}
             if "/appStoreVersions?" in path:
-                return 200, {"data": [{"id": "v1", "attributes": {"versionString": "1.8.0", "appStoreState": self.version_state}}]}
+                return 200, {"data": [{"id": "v1", "attributes": {"versionString": self.version_string, "appStoreState": self.version_state}}]}
             if path.startswith("/builds?"):
                 return 200, {"data": [
                     {"id": "b2", "attributes": {"version": "2241", "processingState": "VALID", "expired": False,
@@ -89,6 +90,11 @@ class FakeConnect:
                 for pid in self.iap_items.get(sid, []):
                     self.iaps[pid] = "WAITING_FOR_REVIEW"
                 return 200, {"data": {"attributes": {"state": "WAITING_FOR_REVIEW"}}}
+        if method == "PATCH" and path == "/appStoreVersions/v1":
+            if self.version_state not in submit.EDITABLE:
+                return 409, {"errors": [{"code": "STATE_ERROR", "detail": "the version is in review"}]}
+            self.version_string = body["data"]["attributes"]["versionString"]
+            return 200, {"data": {"id": "v1", "attributes": {"versionString": self.version_string}}}
         if method == "PATCH" and path == "/appStoreVersions/v1/relationships/build":
             self.attached = body["data"]["id"]
             return 204, {}
@@ -244,6 +250,72 @@ class ResubmitWithPurchases(unittest.TestCase):
             ok = submit.run("MinikPlus", "1.8.0", True, {"minik_plus_full_acces"}, False)
         self.assertFalse(ok)
         self.assertNotEqual(fake.version_state, "WAITING_FOR_REVIEW", out.getvalue())
+
+
+class NewVersionNumber(unittest.TestCase):
+    """29 December 2026: Spud 0.39 waited for review with its purchase when 0.40 (new build, new number) was ready."""
+
+    def setUp(self):
+        self._sleep = time.sleep
+        time.sleep = lambda _seconds: None
+        self._scheme_bundles = submit.meta.scheme_bundles
+        submit.meta.scheme_bundles = lambda: {"MinikPlus": "com.appsbybros.minik.plus"}
+
+    def tearDown(self):
+        time.sleep = self._sleep
+        submit.meta.scheme_bundles = self._scheme_bundles
+
+    def run_submit(self, fake, submitting, replace_build):
+        submit.call = fake
+        out = io.StringIO()
+        with redirect_stdout(out):
+            ok = submit.run("MinikPlus", "1.8.1", submitting, set(), replace_build)
+        return ok, out.getvalue()
+
+    def test_the_waiting_version_is_withdrawn_renamed_and_sent_with_the_new_build(self):
+        fake = FakeConnect("WAITING_FOR_REVIEW", "b1", {"spud_full": "WAITING_FOR_REVIEW"}, {"old": "WAITING_FOR_REVIEW"})
+        ok, out = self.run_submit(fake, True, True)
+        self.assertTrue(ok, out)
+        self.assertEqual(fake.version_string, "1.8.1")
+        self.assertEqual(fake.attached, "b2")
+        self.assertEqual(fake.version_state, "WAITING_FOR_REVIEW")
+        self.assertEqual(fake.iaps["spud_full"], "WAITING_FOR_REVIEW", "its purchase goes back with it")
+        self.assertLess(fake.log.index(("PATCH", "/appStoreVersions/v1")),
+                        fake.log.index(("PATCH", "/appStoreVersions/v1/relationships/build")),
+                        "renamed before the new build (Apple matches the build's version number)")
+
+    def test_without_replace_build_nothing_is_withdrawn(self):
+        fake = FakeConnect("WAITING_FOR_REVIEW", "b1", {}, {"old": "WAITING_FOR_REVIEW"})
+        ok, out = self.run_submit(fake, True, False)
+        self.assertFalse(ok)
+        self.assertIn("submit with replace_build", out)
+        self.assertEqual(fake.submissions["old"], "WAITING_FOR_REVIEW")
+        self.assertEqual(fake.version_string, "1.8.0")
+
+    def test_check_only_reports_it(self):
+        fake = FakeConnect("WAITING_FOR_REVIEW", "b1", {}, {"old": "WAITING_FOR_REVIEW"})
+        ok, out = self.run_submit(fake, False, False)
+        self.assertTrue(ok, out)
+        self.assertIn("waits for review", out)
+        self.assertFalse(any(method != "GET" for method, _ in fake.log))
+
+    def test_without_a_processed_build_the_waiting_version_stays_in_review(self):
+        fake = FakeConnect("WAITING_FOR_REVIEW", "b1", {}, {"old": "WAITING_FOR_REVIEW"})
+        original = fake.__call__
+
+        def no_builds(method, path, body=None):
+            if method == "GET" and path.startswith("/builds?"):
+                fake.log.append((method, path))
+                return 200, {"data": []}
+            return original(method, path, body)
+
+        submit.call = no_builds
+        out = io.StringIO()
+        with redirect_stdout(out):
+            ok = submit.run("MinikPlus", "1.8.1", True, set(), True)
+        self.assertFalse(ok)
+        self.assertEqual(fake.submissions["old"], "WAITING_FOR_REVIEW", out.getvalue())
+        self.assertEqual(fake.version_string, "1.8.0")
 
 
 class StorePageReport(unittest.TestCase):

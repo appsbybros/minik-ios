@@ -32,7 +32,7 @@ on:
         required: false
         default: ""
       replace_build:
-        description: Withdraw a version waiting for review with an older build and send the newest build (loses the queue place)
+        description: Withdraw a version waiting for review with an older build (or an older version number, then renamed to the project's) and send the newest build (loses the queue place)
         type: boolean
         default: false
       open_version:
