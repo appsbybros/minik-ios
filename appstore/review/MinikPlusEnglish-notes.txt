@@ -1,0 +1,16 @@
+Minik Plus English 1.25.13: English learning games for children, rated 4+, not in the Kids category. No sign-in is needed and there are no ads.
+
+PURCHASES (every one behind a grown-up check: an addition problem)
+- On first launch the welcome screen offers "Start free week". It takes the free non-consumable "7-day Trial" (minik_english_free_week). After the 7 days the whole app is locked until the parent chooses one of the two:
+  - the monthly plan, an auto-renewable subscription (minik_english_monthly, group "Minik Plus English"); the window shows its price, "renews automatically every month until you cancel", and links to the Terms of Use (Apple's standard EULA) and the Privacy Policy;
+  - the one-time purchase (minik_english_full_acces) that unlocks everything forever.
+- Restore Purchases is in the window and in the Parent Area's Purchases page. Redeem code opens Apple's own offer code sheet. The app has no codes of its own.
+- The old "Remove Ads" purchase (remove_ads_minik_english) is no longer sold; earlier buyers keep full access through it.
+
+HOW TO REVIEW
+1. Open the app, tap Start free week and solve the addition problem. The whole app opens for 7 days.
+2. To see the purchase window at once: the "Parent Area" button at the top of the home screen (behind the same grown-up check) > Purchases.
+3. A sandbox purchase of either choice unlocks everything; Restore Purchases brings it back after a reinstall.
+
+PARENT EMAIL (optional)
+Right after the free week starts, one card offers parents printable worksheets by email, with an optional box for updates and more content from the Minik Club and about our other products (unticked). Closing the card skips it. The Privacy Policy describes it.

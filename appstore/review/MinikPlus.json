@@ -1,0 +1,12 @@
+{
+  "about": "MinikPlus's App Store Connect forms, filled in by Scripts/appstore-review-setup.py (workflow 'App Store submit', mode forms) for 1.25.13 (2026-12-29). The App Review notes are MinikPlus-notes.txt. Content rights and categories are not in this file, so App Store Connect's answers are kept. Only the age rating questions still unanswered are sent (ageRatingOnlyUnanswered): the app was rated before Apple added Dating and Relationships and Shared Location. It has neither (no chat, no location).",
+  "ageRatingReference": "MinikAmudu",
+  "ageRatingOnlyUnanswered": true,
+  "ageRating": {
+    "datingAndRelationships": false,
+    "sharedLocation": false
+  },
+  "price": "free",
+  "reviewContactFrom": ["MinikAmudu"],
+  "demoAccountRequired": false
+}
