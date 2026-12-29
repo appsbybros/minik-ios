@@ -85,6 +85,19 @@ final class MinikPlusSubscriptionTests: XCTestCase {
         XCTAssertEqual(MinikPlusPaywallText.monthlyButton(price: nil, locale: locale), "Monthly plan")
         XCTAssertEqual(MinikPlusPaywallText.onceButton(price: "₪199.00", locale: locale), "₪199.00 once, yours forever")
         XCTAssertEqual(MinikPlusPaywallText.onceButton(price: nil, locale: locale), "Pay once, yours forever")
+        // A phone in Hebrew formats the price with right-to-left marks (the owner's backwards.jpeg, 29 Dec 2026):
+        // an English screen drops them, so the button reads "199.00 ₪ once, yours forever" from the left.
+        let hebrewPhonePrice = "\u{200F}199.00\u{00A0}\u{200F}₪"
+        let english = MinikPlusPaywallText.onceButton(price: hebrewPhonePrice, locale: locale)
+        XCTAssertEqual(english, "199.00\u{00A0}₪ once, yours forever")
+        XCTAssertFalse(english.unicodeScalars.contains { $0.properties.isBidiControl || $0 == "\u{200E}" || $0 == "\u{200F}" })
+        XCTAssertEqual(MinikPlusPaywallText.monthlyButton(price: "\u{200F}29.90 \u{200F}₪", locale: locale), "29.90\u{00A0}₪ / month")
+        let german = MinikPlusPaywallText.unlockButton(price: "\u{2067}12,00 €\u{2069}", locale: .german)
+        XCTAssertTrue(german.contains("12,00\u{00A0}€"), german)
+        XCTAssertFalse(german.unicodeScalars.contains { $0.properties.isBidiControl }, german)
+        // A right-to-left screen keeps the App Store's marks: there the sentence reads from the right, price first.
+        XCTAssertEqual(MinikPlusPaywallText.priceInSentence(hebrewPhonePrice, locale: .hebrew), hebrewPhonePrice)
+        XCTAssertEqual(MinikPlusPaywallText.priceInSentence(" $19.99 ", locale: locale), "$19.99")
         // No text says "no subscription" any more where the monthly plan is sold.
         let body = MinikPlusPaywallText.body(brandName: "Minik", sellsMonthlyPlan: true, locale: locale)
         XCTAssertFalse(body.localizedCaseInsensitiveContains("no subscription"), body)

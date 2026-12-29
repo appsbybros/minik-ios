@@ -17,23 +17,44 @@ enum MinikPlusPaywallText {
         locale.text("\(days) days left in your free week")
     }
 
+    /// The App Store's price inside one of the window's sentences (Android PriceText, 29 December 2026). The price
+    /// is formatted in the phone's language, its currency is the App Store account's country (an Israeli account
+    /// sees shekels on an English screen too). A phone in Hebrew gives "‏199.00 ‏₪", with two right-to-left marks;
+    /// inside an English sentence they made Android's button read "once, yours ₪ 64.00 forever" (the owner's
+    /// backwards.jpeg). A left-to-right screen therefore drops every direction mark from the price; a
+    /// right-to-left screen (Hebrew, Arabic) keeps it as the App Store gave it. The price and its sign never split
+    /// over two lines.
+    static func priceInSentence(_ price: String, locale: InterfaceLocaleID) -> String {
+        let directionMarks: Set<Unicode.Scalar> = [
+            "\u{200E}", "\u{200F}", "\u{061C}", "\u{202A}", "\u{202B}", "\u{202C}", "\u{202D}", "\u{202E}",
+            "\u{2066}", "\u{2067}", "\u{2068}", "\u{2069}",
+        ]
+        var scalars = String.UnicodeScalarView()
+        for scalar in price.unicodeScalars where locale.layoutDirection == .rightToLeft || !directionMarks.contains(scalar) {
+            scalars.append(scalar)
+        }
+        return String(scalars)
+            .trimmingCharacters(in: .whitespaces)
+            .replacingOccurrences(of: " ", with: "\u{00A0}")
+    }
+
     /// The primary button: the App Store's price, or no price while it is not loaded.
     static func unlockButton(price: String?, locale: InterfaceLocaleID) -> String {
         guard let price else { return locale.text("Unlock everything") }
-        return String(format: locale.text("Unlock everything – %@"), price)
+        return String(format: locale.text("Unlock everything – %@"), priceInSentence(price, locale: locale))
     }
 
     /// The monthly plan's button (Android paywall_monthly / paywall_monthly_with_price): "₪29.90 / month" with the
     /// App Store's price, "Monthly plan" while it is not loaded.
     static func monthlyButton(price: String?, locale: InterfaceLocaleID) -> String {
         guard let price else { return locale.text("Monthly plan") }
-        return String(format: locale.text("%@ / month"), price)
+        return String(format: locale.text("%@ / month"), priceInSentence(price, locale: locale))
     }
 
     /// The one-time purchase's button (Android paywall_once / paywall_once_with_price).
     static func onceButton(price: String?, locale: InterfaceLocaleID) -> String {
         guard let price else { return locale.text("Pay once, yours forever") }
-        return String(format: locale.text("%@ once, yours forever"), price)
+        return String(format: locale.text("%@ once, yours forever"), priceInSentence(price, locale: locale))
     }
 
     /// The window's main text: the two choices (Android paywall_body).
@@ -516,7 +537,7 @@ struct MinikPlusPaywallView: View {
         }
         return String(
             format: interfaceLocale.text("Your free week lasts 7 days. After that, the whole app is locked until you unlock it with a one-time purchase of %@."),
-            price
+            MinikPlusPaywallText.priceInSentence(price, locale: interfaceLocale)
         )
     }
 
