@@ -1,0 +1,22 @@
+{
+  "about": "Basketball Shoot & Learn's monthly plan (owner, 29 December 2026: US$2.99 a month, no free trial), filled in by Scripts/appstore-subscription.py (workflow 'App Store in-app purchase' with subscription on). The price is NOT here: it is passed with --price, in US dollars because priceBaseTerritory is USA (Apple equalizes the other countries). productId must match TripleShotStoreConfig.SUBSCRIPTION_PRODUCT_ID; oneTimeProductId is the one-time purchase (TripleShotStoreConfig.FULL_ACCESS_PRODUCT_ID). Either one only removes the ads; the whole game is free to play. No offer codes yet: the owner makes them in App Store Connect when needed, and \"I have a code\" opens Apple's offer-code sheet for them.",
+  "bundleId": "com.appsbybros.minik.swish",
+  "priceBaseTerritory": "USA",
+  "group": {
+    "referenceName": "Basketball Shoot & Learn",
+    "localizations": {
+      "en-US": {"name": "Basketball Shoot & Learn"},
+      "he": {"name": "כדורסל: קולעים ולומדים"}
+    }
+  },
+  "productId": "basketball_monthly",
+  "referenceName": "Basketball no ads monthly",
+  "period": "ONE_MONTH",
+  "familySharable": false,
+  "oneTimeProductId": "basketball_full_access",
+  "reviewNote": "Auto-renewable monthly subscription, the only level of the group \"Basketball Shoot & Learn\". It removes the ads for as long as it runs, like the one-time purchase basketball_full_access (the player chooses one of the two). The whole game is free to play with or without it: nothing is locked, it only stops the interstitial ad between finished games. No free trial. To reach it: Home > \"No ads\" (the last button on Home; also Home > Settings > \"No ads\") > \"$2.99 / month\" > answer the grown-up question (a multiplication, for example 6 x 7 = 42). Under the button the window states that the plan renews automatically every month until cancelled, that payment is charged to the Apple Account and how to cancel in Settings at least 24 hours before renewal, with working Terms of Use (Apple's standard EULA) and Privacy Policy links. Restore purchase, \"I have a code\" (Apple's offer-code sheet) and, while the plan runs, Manage subscription are on the same window, each behind the same grown-up question.",
+  "localizations": {
+    "en-US": {"name": "No Ads Monthly", "description": "No ads between games, renews each month"},
+    "he": {"name": "בלי פרסומות, מנוי חודשי", "description": "בלי פרסומות בין המשחקים, מתחדש כל חודש"}
+  }
+}

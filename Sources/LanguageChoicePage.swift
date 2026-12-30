@@ -339,6 +339,9 @@ private struct ChoiceNextPillKey: PreferenceKey {
 /// whole iPad composition is enlarged with the panel (boardScale, at most 25%), so the
 /// board keeps the iPad mini's proportions instead of leaving the larger panel empty.
 private struct LanguageChoiceMetrics {
+    /// The largest answer picture on iPad (Android TabletPictureGrid.MAX_PICTURE_DP).
+    static let largestTabletPicture: CGFloat = 260
+
     let accessible: Bool
     /// 1 on phones and on the iPad mini; on larger iPads the factor by which the panel
     /// exceeds the iPad mini's 642 x 1001-point content area, at most 1.25.
@@ -444,7 +447,16 @@ private struct LanguageChoiceMetrics {
         let smallestAnswer: CGFloat
         if pictures {
             let widthLimit = (width - gap * CGFloat(columns - 1)) / CGFloat(columns)
-            let designPicture: CGFloat = (wide ? 177 : 127) * boardScale
+            // On iPad the 2 x 2 grid of 177-point pictures took about half of the panel, with empty space
+            // under it (Android 1.25.15, 2026-12-30: TabletPictureGrid). The pictures may grow until the grid
+            // is the phone's share of the panel (269 of 353 points); the rows below still fit them to the
+            // height, a picture game's top picture growing with them. iPhones keep 127 points.
+            let phonePanelShare: CGFloat = 269.0 / 353.0
+            let panelWidth = width + 2 * sideInset
+            let phoneShareSide = (phonePanelShare * panelWidth - gap * CGFloat(columns - 1)) / CGFloat(columns)
+            let designPicture: CGFloat = wide
+                ? max(177 * boardScale, min(Self.largestTabletPicture, phoneShareSide))
+                : 127 * boardScale
             let comfortablePicture: CGFloat = (wide ? 150 : 112) * boardScale
             let smallestPicture: CGFloat = (wide ? 110 : 84) * boardScale
             preferredAnswer = max(44, min(designPicture, widthLimit))

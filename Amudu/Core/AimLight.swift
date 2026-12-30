@@ -18,13 +18,18 @@ enum AimLight {
     /// How close the light must be to a player to be "on" them: Easy helps more, and the throw goes at that player.
     static func lockRadius(_ mode: ThrowMode) -> Double { return mode == .easy ? 1.8 : 1.0 }
 
+    /// The other players the light can be on. In a challenge none: there the light is on the challenge's target (the
+    /// tree, the ring, the island, the marked partner: `onTarget`), as the house players stand only to throw back.
     private static func others(_ e: AmuduEngine, _ uid: String) -> [GameActor] {
+        if e.practice != nil { return [] }
         return e.activeActors.filter { $0.member.id != uid }
     }
 
-    /// Where the light starts: on the nearest other player still in, or a few steps in front of the thrower.
+    /// Where the light starts: on the nearest other player still in (in a challenge, on its target), or a few steps in
+    /// front of the thrower.
     static func start(_ e: AmuduEngine, _ uid: String) -> V? {
         guard let me = e.actor(uid) else { return nil }
+        if let d = e.practice { return clamp(d.target, e, uid) }
         let near = others(e, uid).min { ($0.position - me.position).length() < ($1.position - me.position).length() }?.position
         return clamp(near ?? (me.position + me.facing.unit() * 4.0), e, uid)
     }
@@ -35,9 +40,24 @@ enum AimLight {
         return others(e, uid).map { ($0, ($0.position - spot).length()) }.filter { $0.1 <= r }.min { $0.1 < $1.1 }?.0.member.id
     }
 
-    /// Keeps the light on the field and near the players in play, where a throw can matter.
+    /// In a challenge: the light is on its target (as near as `lockRadius` is to a player).
+    static func onTarget(_ e: AmuduEngine, _ spot: V) -> Bool {
+        guard let d = e.practice else { return false }
+        return (d.target - spot).length() <= lockRadius(e.config.throwMode)
+    }
+
+    /// The ball's height where it reaches the light: a body's (`HEIGHT`); on a challenge's target, the target's own
+    /// height (the ring in the air, the island on the ground).
+    static func throwHeight(_ e: AmuduEngine, _ uid: String, _ spot: V) -> Double {
+        if let d = e.practice, onTarget(e, spot) { return d.targetHeight }
+        return HEIGHT
+    }
+
+    /// Keeps the light on the field and near the players in play, where a throw can matter (in a challenge near the
+    /// thrower and its target).
     static func clamp(_ spot: V, _ e: AmuduEngine, _ uid: String) -> V {
-        let players = e.activeActors.map { $0.position }
+        let players: [V]
+        if let d = e.practice { players = [e.actor(uid)?.position, d.target].compactMap { $0 } } else { players = e.activeActors.map { $0.position } }
         let minX = max(0.3, (players.map { $0.x }.min() ?? spot.x) - MARGIN)
         let maxX = min(e.config.width - 0.3, (players.map { $0.x }.max() ?? spot.x) + MARGIN)
         let minY = max(0.3, (players.map { $0.y }.min() ?? spot.y) - MARGIN)
@@ -48,7 +68,7 @@ enum AimLight {
     /// Metres a second for a push of `tilt` (0...1).
     static func speed(_ tilt: Double, _ e: AmuduEngine, _ uid: String, _ spot: V) -> Double {
         let base = SPEED * pow(Kotlin.clamp(tilt, 0.0, 1.0), RESPONSE)
-        return e.config.throwMode == .easy && locked(e, uid, spot) != nil ? base * EASY_ON_PLAYER : base
+        return e.config.throwMode == .easy && (locked(e, uid, spot) != nil || onTarget(e, spot)) ? base * EASY_ON_PLAYER : base
     }
 
     /// The light after `dt` seconds with the stick pushed `tilt` (0...1) toward world `direction`.
@@ -57,9 +77,10 @@ enum AimLight {
         return clamp(spot + direction.unit() * (speed(tilt, e, uid, spot) * Kotlin.clamp(dt, 0.0, 0.05)), e, uid)
     }
 
-    /// Easy: the throw goes at the player the light is on; otherwise at the light itself.
+    /// Easy: the throw goes at the player the light is on (in a challenge at its target); otherwise at the light itself.
     static func throwPoint(_ e: AmuduEngine, _ uid: String, _ spot: V) -> V {
         if e.config.throwMode != .easy { return spot }
+        if let d = e.practice { return onTarget(e, spot) ? d.target : spot }
         if let id = locked(e, uid, spot), let a = e.actor(id) { return a.position }
         return spot
     }

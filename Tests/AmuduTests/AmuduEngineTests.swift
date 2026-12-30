@@ -171,7 +171,7 @@ final class AmuduEngineTests: XCTestCase {
     func testFiniteMatchHasStableOutcomeAndNoElimination() throws {
         let e = try game(10)
         e.finish()
-        XCTAssertEqual(10, e.result!.winners.count)
+        XCTAssertEqual(0, e.result!.winners.count, "nobody scored: no winners (owner, 2026-12-29)")
         XCTAssertFalse(e.command("p0", "m", .move(V(1, 0))))
         XCTAssertEqual(10, e.actors.count)
     }

@@ -163,6 +163,8 @@ foreach ($privacy in @(
 
 Require-Pattern $languagePrivacy 'NSPrivacyCollectedDataTypeUserID[\s\S]*NSPrivacyCollectedDataTypeGameplayContent' 'Language privacy manifest does not describe the current remote-record data categories.'
 Require-Pattern $languagePrivacy 'NSPrivacyCollectedDataTypePurposeAppFunctionality' 'Language record collection lacks its app-functionality purpose.'
+Require-Pattern $languagePrivacy 'NSPrivacyCollectedDataTypeEmailAddress' 'Language privacy manifest lacks the parent email sign-up (Email Address).'
+Require-Pattern $languagePrivacy 'NSPrivacyCollectedDataTypePurchaseHistory' 'Language privacy manifest lacks the sales-partner records (Purchase History).'
 if ($localPrivacy -match 'NSPrivacyCollectedDataType(?:UserID|GameplayContent)') {
     $errors.Add('Math/Ping Pong local-only manifest must not claim Language Firebase collection.')
 }

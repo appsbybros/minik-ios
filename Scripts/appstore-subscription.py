@@ -48,6 +48,9 @@ DURATIONS = {"THREE_DAYS", "ONE_WEEK", "TWO_WEEKS", "ONE_MONTH", "TWO_MONTHS", "
 # App Store Connect's limits for a subscription and its group.
 LIMITS = {"referenceName": 64, "name": 30, "description": 45, "reviewNote": 4000, "groupName": 75}
 BASE_TERRITORY = "ISR"
+# A file may name another base country for --price ("priceBaseTerritory": "USA" for an owner price in US dollars,
+# Basketball 2026-12-29); its currency sign, for the messages.
+BASE_TERRITORIES = {"ISR": ("Israel", "₪"), "USA": ("the US", "US$")}
 # Offer codes: who may redeem them (new and lapsed subscribers), and for how long the codes work.
 CUSTOMER_ELIGIBILITIES = ["NEW", "EXPIRED"]
 CODE_LIFETIME_DAYS = 179
@@ -72,6 +75,8 @@ def check_config(config):
     for key in ("bundleId", "productId", "referenceName", "period", "reviewNote", "localizations", "group"):
         if not config.get(key):
             problems.append(f"{key} is missing")
+    if config.get("priceBaseTerritory", BASE_TERRITORY) not in BASE_TERRITORIES:
+        problems.append(f"priceBaseTerritory must be one of {', '.join(sorted(BASE_TERRITORIES))}")
     if config.get("period") and config["period"] not in PERIODS:
         problems.append(f"period {config['period']} is not one of {', '.join(sorted(PERIODS))}")
     if re.search(r'"price"|"prices"|"customerPrice"', json.dumps(config), re.I):
@@ -198,6 +203,7 @@ class Asc(iap.Asc):
         self.codes = codes
         self.once_price = once_price    # "199.00" shekels, or None
         self.report = []                # ids, prices and codes, for the end of the output
+        self.base_territory = BASE_TERRITORY    # the file's priceBaseTerritory (fill)
 
     def _check(self, method, path, body=None):
         check_request(method, path, body, prices=self.monthly_price is not None, codes=self.codes,
@@ -283,6 +289,7 @@ def fill(asc, config, screenshot=None):
     if not app_id:
         return
     print(f"App {app_id} ({config['bundleId']}), subscription {config['productId']}")
+    asc.base_territory = config.get("priceBaseTerritory") or BASE_TERRITORY
     # First, as it needs nothing new (a dry run reads it too): the one-time purchase's price.
     if asc.once_price is not None and config.get("oneTimeProductId"):
         check_once_price(asc, app_id, config["oneTimeProductId"])
@@ -378,7 +385,8 @@ def dry_run_rest(asc, config, screenshot, group_too):
     if screenshot:
         asc.done.append(f"would upload the App Review screenshot {screenshot.name}")
     if asc.monthly_price:
-        asc.done.append(f"would set the price: ₪{asc.monthly_price} in Israel (base), Apple's equalized price elsewhere")
+        place, sign = BASE_TERRITORIES[asc.base_territory]
+        asc.done.append(f"would set the price: {sign}{asc.monthly_price} in {place} (base), Apple's equalized price elsewhere")
     if asc.codes:
         for offer in config.get("offerCodes") or []:
             asc.done.append(f"would create the offer code \"{offer['name']}\" ({offer['duration']} free); its custom "
@@ -473,27 +481,29 @@ def sync_price(asc, sub_id, territories):
         asc.owner.append("set the price (run again with --price)")
         return
     wanted = float(asc.monthly_price)
-    status, points = asc.get_all(f"/v1/subscriptions/{sub_id}/pricePoints?filter[territory]={BASE_TERRITORY}"
+    base_territory = asc.base_territory
+    place, sign = BASE_TERRITORIES[base_territory]
+    status, points = asc.get_all(f"/v1/subscriptions/{sub_id}/pricePoints?filter[territory]={base_territory}"
                                  f"&fields[subscriptionPricePoints]=customerPrice,proceeds&limit=200")
     if status != 200:
-        asc.errors.append(f"could not read the Israeli price points: HTTP {status}: {errors_text(points)}")
+        asc.errors.append(f"could not read the price points of {place}: HTTP {status}: {errors_text(points)}")
         return
     base, exact = closest_point(points, wanted)
     if base is None:
-        asc.errors.append("Apple listed no Israeli price point")
+        asc.errors.append(f"Apple listed no price point in {place}")
         return
     if not exact:
-        asc.skipped.append(f"Apple has no Israeli price point of ₪{asc.monthly_price}; the closest is "
-                           f"₪{base['attributes']['customerPrice']}")
+        asc.skipped.append(f"Apple has no price point of {sign}{asc.monthly_price} in {place}; the closest is "
+                           f"{sign}{base['attributes']['customerPrice']}")
     status, equal = asc.get_all(f"/v1/subscriptionPricePoints/{base['id']}/equalizations?include=territory"
                                 f"&fields[subscriptionPricePoints]=customerPrice,territory&limit=200")
     if status != 200:
         asc.errors.append(f"could not read Apple's equalized prices: HTTP {status}: {errors_text(equal)}")
         return
-    by_territory = {BASE_TERRITORY: base}
+    by_territory = {base_territory: base}
     for point in equal:
         territory = (((point.get("relationships") or {}).get("territory") or {}).get("data") or {}).get("id")
-        if territory and territory != BASE_TERRITORY:
+        if territory and territory != base_territory:
             by_territory[territory] = point
     wanted_territories = [t for t in territories if t in by_territory] or list(by_territory)
     missing = sorted(set(territories) - set(by_territory))
@@ -501,7 +511,8 @@ def sync_price(asc, sub_id, territories):
         asc.errors.append(f"Apple gave no equalized price for {', '.join(missing)}")
     us = by_territory.get("USA")
     us_price = us["attributes"].get("customerPrice") if us else "?"
-    order = ([BASE_TERRITORY] if BASE_TERRITORY in wanted_territories else []) +         sorted(t for t in wanted_territories if t != BASE_TERRITORY)
+    order = ([base_territory] if base_territory in wanted_territories else []) + \
+        sorted(t for t in wanted_territories if t != base_territory)
     sent, failures = 0, []
     for territory in order:
         result = asc.send("POST", "/v1/subscriptionPrices",
@@ -515,14 +526,17 @@ def sync_price(asc, sub_id, territories):
             sent += 1
             continue
         failures.append(f"price in {territory}: HTTP {result[0]}: {errors_text(result[1])}")
-        if territory == BASE_TERRITORY or len(failures) >= 5:
+        if territory == base_territory or len(failures) >= 5:
             failures.append("stopped setting prices after these failures")
             break
     asc.errors.extend(failures)
-    summary = (f"the price: ₪{base['attributes']['customerPrice']} in Israel (the base), Apple's equalized price in the "
-               f"other territories (US ${us_price}); {sent} of {len(order)} territories")
+    israel = by_territory.get("ISR")
+    israel_price = israel["attributes"].get("customerPrice") if israel else "?"
+    summary = (f"the price: {sign}{base['attributes']['customerPrice']} in {place} (the base), Apple's equalized price in "
+               f"the other territories (Israel ₪{israel_price}, US ${us_price}); {sent} of {len(order)} territories")
     asc.done.append(("would set " if asc.dry_run else "set ") + summary)
-    asc.report.append(f"prices: Israel ₪{base['attributes']['customerPrice']} (base), US ${us_price} ({sent} territories)")
+    asc.report.append(f"prices: {place} {sign}{base['attributes']['customerPrice']} (base), Israel ₪{israel_price}, "
+                      f"US ${us_price} ({sent} territories)")
 
 
 def sync_offer_codes(asc, sub_id, config, territories, state):
@@ -697,7 +711,8 @@ def main(argv=None):
     parser.add_argument("--app", required=True, help="Xcode scheme with a file in appstore/subscriptions, e.g. MinikPlus")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--check-only", action="store_true")
-    parser.add_argument("--price", help="the owner's monthly price in Israel, e.g. 29.90; set only when none is set")
+    parser.add_argument("--price", help="the owner's monthly price in the file's priceBaseTerritory (Israel unless it "
+                                        "names another), e.g. 29.90; set only when none is set")
     parser.add_argument("--codes", action="store_true", help="also create the file's offer codes")
     parser.add_argument("--once-price", help="the one-time purchase's Israeli price to check, e.g. 199.00")
     args = parser.parse_args(argv)

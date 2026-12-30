@@ -1,0 +1,13 @@
+{
+  "about": "Basketball Shoot & Learn's one-time purchase (owner, 29 December 2026: US$9.99, passed to workflow 'App Store in-app purchase' as its price input; never stored here). Filled in by Scripts/appstore-iap.py. The product ID must match TripleShotStoreConfig.FULL_ACCESS_PRODUCT_ID (TripleShot/Billing/TripleShotStoreConfig.swift) and Android's FULL_ACCESS_PRODUCT_ID. It removes the ads only: the whole game is free to play. Family Sharing stays off (Apple cannot turn it off again once it is on; the owner may turn it on later).",
+  "bundleId": "com.appsbybros.minik.swish",
+  "productId": "basketball_full_access",
+  "referenceName": "Basketball no ads forever",
+  "type": "NON_CONSUMABLE",
+  "familySharable": false,
+  "reviewNote": "One-time, non-consumable purchase that removes the ads for good. The whole game is free to play; the only thing this purchase changes is that no interstitial ad appears between finished games. Nothing is locked without it. To reach it: Home > \"No ads\" (the last button on Home; also Home > Settings > \"No ads\") > \"$9.99 once, yours forever\" > answer the grown-up question (a multiplication, for example 6 x 7 = 42). The same window has the monthly plan basketball_monthly (the other way to remove the ads), Restore purchase, \"I have a code\" (Apple's offer-code sheet), Terms of Use and Privacy Policy, each behind the same grown-up question.",
+  "localizations": {
+    "en-US": {"name": "No Ads Forever", "description": "Removes the ads between games, for good"},
+    "he": {"name": "בלי פרסומות לתמיד", "description": "מסיר את הפרסומות בין המשחקים, לתמיד"}
+  }
+}

@@ -185,6 +185,35 @@ class Fill(unittest.TestCase):
         self.assertFalse(writes(api, "/v1/subscriptionOfferCodes"))  # only with --codes
         self.assertFalse(writes(api, "/v1/inAppPurchasePriceSchedules"))  # only with --once-price
 
+    def test_a_file_may_name_the_us_as_the_price_base(self):
+        class UsBase(FakeApi):
+            def __call__(self, method, path, body):
+                if method == "GET" and "/subscriptions/" in path and "/pricePoints?" in path:
+                    self.calls.append((method, path, body))
+                    assert "filter[territory]=USA" in path, path
+                    return 200, {"data": [{"id": f"usa-{c}", "attributes": {"customerPrice": c}} for c in ("1.99", "2.99", "3.99")]}
+                if method == "GET" and "/equalizations" in path:
+                    self.calls.append((method, path, body))
+                    return 200, {"data": [{"id": "isr-10.90", "attributes": {"customerPrice": "10.90"},
+                                           "relationships": {"territory": {"data": {"type": "territories", "id": "ISR"}}}},
+                                          {"id": "gbr-2.99", "attributes": {"customerPrice": "2.99"},
+                                           "relationships": {"territory": {"data": {"type": "territories", "id": "GBR"}}}}]}
+                return super().__call__(method, path, body)
+        config = copy.deepcopy(CONFIG)
+        config["priceBaseTerritory"] = "USA"
+        self.assertEqual(sub.check_config(config), [])
+        api = UsBase()
+        asc = sub.Asc(dry_run=False, transport=api, price="2.99")
+        sub.fill(asc, config)
+        self.assertEqual(asc.errors, [])
+        prices = [b["data"]["relationships"] for _, _, b in writes(api, "/v1/subscriptionPrices")]
+        self.assertEqual([p["territory"]["data"]["id"] for p in prices], ["USA", "GBR", "ISR"])  # the US, the base, first
+        self.assertEqual(prices[0]["subscriptionPricePoint"]["data"]["id"], "usa-2.99")
+        self.assertEqual(prices[2]["subscriptionPricePoint"]["data"]["id"], "isr-10.90")
+        self.assertTrue(any("US$2.99 in the US (the base)" in line for line in asc.done))
+        config["priceBaseTerritory"] = "FRA"
+        self.assertTrue(any("priceBaseTerritory" in p for p in sub.check_config(config)))
+
     def test_an_existing_price_is_never_changed(self):
         existing = {"id": "s1", "attributes": {"productId": "minik_plus_monthly", "subscriptionPeriod": "ONE_MONTH",
                                                "name": CONFIG["referenceName"], "reviewNote": CONFIG["reviewNote"],

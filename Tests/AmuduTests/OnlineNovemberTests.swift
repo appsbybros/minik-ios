@@ -64,7 +64,7 @@ final class MotionStateTests: XCTestCase {
                     // As the host moves a name-call ball (Andromeda's high arc runs faster above CallLob.WARP_FROM, Android
                     // 3ef1ec6).
                     e.time += 1.0 / 120
-                    BallFlight.advance(&e.ball, 1.0 / 120 * CallLob.timeWarp(e.config.scene, e.ball.height), e.config.scene.gravity, e.windVector)
+                    BallFlight.advance(&e.ball, 1.0 / 120 * CallLob.timeWarp(e.config.scene, e.ball.height, e.ball.vz, e.slowCatch()), e.config.scene.gravity, e.windVector)
                     let wire = pub.encode(e, AmuduCodec.shared(e), true)
                     XCTAssertTrue(NodeEquality.same(b0, wire["ball"]), "Uninterrupted flight must not publish ball coordinates again")
                     p.render(guest, frameAt(1000, i))

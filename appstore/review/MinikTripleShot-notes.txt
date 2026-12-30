@@ -1,0 +1,33 @@
+Basketball Shoot & Learn is a basketball game where every play starts with a multiple-choice question (programming, science, exam practice and more). It is for teens and adults studying these subjects, rated 4+, and it is not in the Kids category. No login or account is needed. The questions are in English, or in Hebrew on a device set to Hebrew.
+
+HOW TO PLAY
+- Home > "Play a bot" > choose a mode ("Game" for 1v1, 2v2 or 3v3, "1 on 1", "HORSE" or "Shooting Challenge") and a character > start. Answer the question; the first correct answer wins the ball. Swipe to move, tap a teammate to pass, hold and release to shoot.
+- Also on Home: "Daily court journey", "Free practice", "Court Stars League", "My progress", "Leaderboard" and "Settings".
+
+FREE WITH ADS; "NO ADS" REMOVES THEM
+The whole game is free to play; nothing is locked. The app shows Google AdMob interstitial ads only after a finished game: never during play, never in the first 2 minutes after launch, and at most one every 4 minutes. Every ad request is child-directed (under the age of consent, maximum rating G) and non-personalised. The app does not ask for tracking permission (no App Tracking Transparency prompt) and does not use the advertising identifier.
+Two in-app purchases remove the ads, and nothing else is for sale:
+- basketball_monthly: auto-renewable monthly subscription, group "Basketball Shoot & Learn", no free trial.
+- basketball_full_access: non-consumable one-time purchase, removes the ads for good.
+To reach them: Home > "No ads" (the last button on Home; also Home > Settings > "No ads"). The window shows "$2.99 / month" with the renewal terms under it and working Terms of Use (Apple's standard EULA) and Privacy Policy links, "$9.99 once, yours forever", "Restore purchase" and "I have a code".
+Every button there first asks a grown-up question: a multiplication such as 6 x 7; type the product (42) and tap Continue. The numbers change each time.
+"I have a code" opens Apple's offer-code redemption sheet (App Store offer codes for the two products). The app has no codes of its own on iOS.
+
+"HAVE A REFERRAL CODE?"
+The last line of the No ads window lets a player type the code of the person who recommended the game (our sales partners), behind the same grown-up question. It unlocks nothing and gives no discount: it only records, in our Firebase database, which partner to thank, and later the type of purchase (monthly or one-time, with the App Store's original transaction ID) if the player buys one. No personal data is asked for.
+
+ONLINE PLAY
+- Live rooms (Home > "Create Live room" / "Join room"): the host creates a room and shares its code outside the app; the others type the code to play the Shooting Challenge or HORSE together in real time. There is no public matchmaking, no friend search, no chat and no free text between players.
+- Leaderboards: the best Shooting Challenge score and longest shooting streak.
+- My progress: the player's own answer history.
+Online, a player appears only by a nickname of 1 to 5 letters (letters only, no digits, spaces or links), stored with a random anonymous ID (Firebase Anonymous Authentication). Everything except live rooms, leaderboards and My progress works offline.
+
+EXTERNAL SERVICES
+- Firebase Authentication (anonymous) and Firebase Realtime Database (Google): live rooms, leaderboards, My progress and the nickname.
+- Cloud Firestore (Google, a separate Firebase project): the sales-partner records described above.
+- Google AdMob: the child-directed, non-personalised ads described above.
+- Apple StoreKit: the two purchases, restore and offer codes.
+No analytics or crash-reporting SDK. The app asks for no permissions (no camera, microphone, contacts, photos or location).
+
+CONTENT
+The characters, art, texts and questions are our own; the court sound effects are CC0 recordings from Freesound. The questions were written with AI assistance and reviewed; they are practice questions, not official exam material.

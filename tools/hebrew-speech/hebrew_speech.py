@@ -163,6 +163,57 @@ PICTURE_GAME_WORDS = {
     'הרבה': ('{haʁ.ˈbe|הרבה}', 'many'),
     'מעט': ('מְעַט', 'few'),
     'כבוי': ('כָּבוּי', '(the light is) off'),
+    # Opposites, 25 more pairs (2026-12-30): every word with its stress (rules 6d: a word alone is never safe plain).
+    'רטוב': (None, 'wet'),  # plain: ra-TOV; IPA and points stressed RA (speech-to-text: "רע, טוב")
+    'יבש': ('{ja.ˈveʃ|יבש}', 'dry'),
+    'ער': ('{ˈeʁ|ער}', 'awake'),
+    'ישן': ('{ja.ˈʃen|ישן}', 'asleep (not ya-SHAN, old)'),
+    'קיץ': (None, 'summer'),  # the clip the app already has (another screen says it too)
+    'חורף': (None, 'winter'),  # the clip the app already has (another screen says it too)
+    'רועש': ('{ʁo.ˈeʃ|רועש}', 'loud'),
+    'שקט': ('{ʃa.ˈket|שקט}', 'quiet (not SHE-ket, silence)'),
+    'שמשי': ('{ʃim.ˈʃi|שמשי}', 'sunny'),
+    'גשום': ('{ga.ˈʃum|גשום}', 'rainy'),
+    'כבד': ('{ka.ˈved|כבד}', 'heavy'),
+    'קל': ('{kal|קל}', 'light (not heavy)'),
+    'בפנים': (None, 'inside'),  # the clip the app already has (another screen says it too)
+    'בחוץ': (None, 'outside'),  # the clip the app already has (another screen says it too)
+    'קשה': ('{ka.ˈʃe|קשה}', 'hard'),
+    'רך': ('{ʁaχ|רך}', 'soft'),
+    'עבה': ('{a.ˈve|עבה}', 'thick'),
+    'דק': ('{dak|דק}', 'thin'),
+    'גבוה': ('{ga.ˈvo.a|גבוה}', 'high'),
+    'נמוך': ('{na.ˈmuχ|נמוך}', 'low'),
+    'מעל': ('{me.ˈal|מעל}', 'over (not MA-al, betrayal)'),
+    'מתחת': (None, 'under'),  # the clip the app already has (another screen says it too)
+    'יושב': ('{jo.ˈʃev|יושב}', 'sitting'),
+    'עומד': ('{o.ˈmed|עומד}', 'standing'),
+    'שלם': ('{ʃa.ˈlem|שלם}', 'whole (not shi-LEM, paid)'),
+    'שבור': ('{ʃa.ˈvuʁ|שבור}', 'broken'),
+    'מתוק': ('{ma.ˈtok|מתוק}', 'sweet'),
+    'חמוץ': ('{χa.ˈmuts|חמוץ}', 'sour'),
+    'צוחק': ('{tso.ˈχek|צוחק}', 'laughing'),
+    'בוכה': ('{bo.ˈχe|בוכה}', 'crying'),
+    'רחב': ('{ʁa.ˈχav|רחב}', 'wide (not RO-chav, width)'),
+    'צר': ('{tsaʁ|צר}', 'narrow'),
+    'קרוב': (None, 'near (not krov, a relative)'),  # the clip the app already has (another screen says it too)
+    'רחוק': (None, 'far'),  # the clip the app already has (another screen says it too)
+    'לבד': ('{le.ˈvad|לבד}', 'alone'),
+    'ביחד': (None, 'together'),  # the clip the app already has (another screen says it too)
+    'דוחף': ('{do.ˈχef|דוחף}', 'pushing'),
+    'מושך': ('{mo.ˈʃeχ|מושך}', 'pulling'),
+    'צף': ('{tsaf|צף}', 'floating'),
+    'שוקע': ('{ʃo.ˈke.a|שוקע}', 'sinking'),
+    'מסודר': ('{me.su.ˈdaʁ|מסודר}', 'tidy'),
+    'מבולגן': ('{me.vul.ˈgan|מבולגן}', 'messy'),
+    'ישר': ('{ja.ˈʃaʁ|ישר}', 'straight (not YO-sher, honesty)'),
+    'עקום': ('{a.ˈkum|עקום}', 'bent'),
+    'טרי': ('{ta.ˈʁi|טרי}', 'fresh'),
+    'רקוב': ('{ʁa.ˈkuv|רקוב}', 'rotten'),
+    'בריא': ('{ba.ˈʁi|בריא}', 'healthy'),
+    'חולה': ('{χo.ˈle|חולה}', 'sick'),
+    'צעיר': ('{tsa.ˈiʁ|צעיר}', 'young'),
+    'זקן': ('{za.ˈken|זקן}', 'old (not za-KAN, a beard)'),
 }
 
 # LearningSpeechPlayer.enqueuePracticeEncouragement: "<run> correct answers in a row" from 3 on.

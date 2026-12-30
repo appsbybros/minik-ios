@@ -115,13 +115,18 @@ final class IntegrationTests: XCTestCase {
         XCTAssertEqual(reasons, ["NSPrivacyAccessedAPICategoryUserDefaults": ["CA92.1"],
                                  "NSPrivacyAccessedAPICategorySystemBootTime": ["35F9.1"]])
         // Online play: the anonymous uid and the nickname (user ID); rooms, scores, streaks, answers (gameplay).
+        // Sales agents: the purchase type, time and original transaction id of an agent's family, with a random
+        // install id (Purchase History, not linked, analytics). The ads' data is in Google's SDK manifest.
         let collected = (manifest["NSPrivacyCollectedDataTypes"] as? [[String: Any]] ?? [])
         XCTAssertEqual(collected.compactMap { $0["NSPrivacyCollectedDataType"] as? String },
-                       ["NSPrivacyCollectedDataTypeUserID", "NSPrivacyCollectedDataTypeGameplayContent"])
+                       ["NSPrivacyCollectedDataTypeUserID", "NSPrivacyCollectedDataTypeGameplayContent",
+                        "NSPrivacyCollectedDataTypePurchaseHistory"])
         for entry in collected {
+            let agents = entry["NSPrivacyCollectedDataType"] as? String == "NSPrivacyCollectedDataTypePurchaseHistory"
             XCTAssertEqual(entry["NSPrivacyCollectedDataTypeTracking"] as? Bool, false)
+            XCTAssertEqual(entry["NSPrivacyCollectedDataTypeLinked"] as? Bool, !agents)
             XCTAssertEqual(entry["NSPrivacyCollectedDataTypePurposes"] as? [String],
-                           ["NSPrivacyCollectedDataTypePurposeAppFunctionality"])
+                           [agents ? "NSPrivacyCollectedDataTypePurposeAnalytics" : "NSPrivacyCollectedDataTypePurposeAppFunctionality"])
         }
     }
 

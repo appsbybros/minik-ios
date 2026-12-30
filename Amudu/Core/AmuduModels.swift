@@ -414,7 +414,7 @@ struct GameConfig: Equatable {
     init(scene: ArenaScene = .park, ball: BallKind = .foam, freezeRule: FreezeRule = .freeze, participants: Int = 6, turns: Int = 0,
          width: Double = 16.0, depth: Double = 16.0, moveSpeed: Double = 5.2, catchWindow: Double = 0.7, duckSeconds: Double = 0.8,
          duckHeight: Double = 1.4, standingHeight: Double = 1.75, doubleTapMs: Int = 190, resolveSeconds: Double = 2.2,
-         huddleSeconds: Double = 120.0, snapshotHz: Int = 12, daylight: Daylight = .noon, throwMode: ThrowMode = .easy,
+         huddleSeconds: Double = 80.0, snapshotHz: Int = 12, daylight: Daylight = .noon, throwMode: ThrowMode = .easy,
          wind: Wind = .none, rules: RuleSet = .nicknames, requireCall: Bool = false, stepsAfterCall: Int = 0, actionSeconds: Int = 30,
          stepLengthFraction: Double = 0.03125, returnVoteSeconds: Double = 15.0, idleLimit: Int = 3, returnAttemptLimit: Int = 3,
          challengeStep: Int = -1, nicknameAnswer: NicknameAnswer = .choices, allowGroundHit: Bool = false, practiceLesson: String = "",
@@ -479,12 +479,13 @@ struct GameConfig: Equatable {
     }
 
     /// The Kotlin defaults (6 players, park, foam, noon, Easy controls, no wind, no turn limit, nickname rules, 16x16 court).
-    /// huddleSeconds: two minutes to choose a nickname (the owner, 2026-12-23; 39 s in 0.35-0.36, which the room rules
-    /// refused). Online the rules allow 30 s until they are updated (AmuduCodec.config, OnlineRoom.manageHuddle).
+    /// huddleSeconds: 80 s to choose a nickname (the owner, 2026-12-29; two minutes since 2026-12-23, 39 s in 0.35-0.36,
+    /// which the room rules refused). It ends sooner when every person has voted or left the window (AmuduEngine.leaveHuddle).
+    /// Online the rules allow 30 s until they are updated (AmuduCodec.config, OnlineRoom.manageHuddle).
     /// moveSpeed: 5.2 (4.4 before; the owner, 2026-12-23: "they move too slowly"); a long run speeds up (Sprint).
     static let defaults = GameConfig(raw: .park, ball: .foam, freezeRule: .freeze, participants: 6, turns: 0, width: 16.0, depth: 16.0,
                                      moveSpeed: 5.2, catchWindow: 0.7, duckSeconds: 0.8, duckHeight: 1.4, standingHeight: 1.75,
-                                     doubleTapMs: 190, resolveSeconds: 2.2, huddleSeconds: 120.0, snapshotHz: 12, daylight: .noon,
+                                     doubleTapMs: 190, resolveSeconds: 2.2, huddleSeconds: 80.0, snapshotHz: 12, daylight: .noon,
                                      throwMode: .easy, wind: .none, rules: .nicknames, requireCall: false, stepsAfterCall: 0,
                                      actionSeconds: 30, stepLengthFraction: 0.03125, returnVoteSeconds: 15.0, idleLimit: 3,
                                      returnAttemptLimit: 3, challengeStep: -1, nicknameAnswer: .choices, allowGroundHit: false,

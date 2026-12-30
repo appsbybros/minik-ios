@@ -1934,6 +1934,8 @@ extension TripleShotGameFragment {
         if ended { return }
 
         ended = true
+        // The result is on screen: leaving it may show the free game's ad (GameEndAds, through the host; cc31da2).
+        GameEndAds.gameFinished()
         retireBottomBar()
 
         botOpponent?.stop()

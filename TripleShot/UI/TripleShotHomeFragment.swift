@@ -381,6 +381,21 @@ final class TripleShotHomeFragment: AFragment {
         // strange that the 'Home' is not a button but a link").
         move(v: info, to: advanced, color: FamilyMenu.ADVANCED)
         info.paint.isFakeBoldText = false // the old footer link's bold (strengthenHomeFooter); Settings is not bold
+        // No ads (owner, 2026-12-29; Android cc31da2): the monthly plan, the one-time purchase, Restore purchase and
+        // "I have a code". Its own button under the sections, in Home's button style, so it is never folded away.
+        let noAds = TripleShotButton()
+        noAds.text = getString(R.string.no_ads_button)
+        noAds.isAllCaps = false
+        noAds.setTag("home-no-ads")
+        noAds.setOnClickListener { [weak self] _ in
+            guard let self else { return }
+            self.startScreenOnce(intent: AIntent(self.requireContext(), NoAdsActivity.self))
+        }
+        // The room below it lets the last button scroll clear of the small mascot standing in the lower corner.
+        let noAdsParams = ALinearLayout.LayoutParams(-1, -2)
+        noAdsParams.bottomMargin = dp(value: 64)
+        home.addView(noAds, noAdsParams)
+        tintActions(v: noAds, color: FamilyMenu.ADVANCED)
         oldActionCard.parentGroup?.removeView(oldActionCard)
         // FamilyMenu wraps the menu's scroll view in its "More below" strip on a post; this runs after it.
         home.post { [weak view] in
@@ -1345,8 +1360,9 @@ final class TripleShotHomeFragment: AFragment {
                 .setTitle(
                     res: R.string.minik_swish_info_privacy_title
                 )
+                // iOS: the sentence about paying names the App Store and Apple, not Google Play (NoAdsText).
                 .setMessage(
-                    res: R.string.minik_swish_info_privacy_body
+                    NoAdsText.privacyBody()
                 )
                 .setNegativeButton(
                     res: R.string.minik_swish_close,

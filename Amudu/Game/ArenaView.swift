@@ -84,6 +84,9 @@ final class ArenaView: UIView {
     /// Android `readyWaiting` (5925fa6): the Ready screen is up, so the waiting time is not play time. Android uses it to
     /// leave the wait out of the ads' active time; iOS has no ads (its own payment model), so nothing reads it yet.
     var readyWaiting = false
+    /// Android 0.41 `LOW_CONTROLS`: the controls along the bottom (controlBounds' names) that a landscape catch keeps the
+    /// catcher clear of.
+    static let LOW_CONTROLS: Set<String> = ["jump", "duck", "catch", "shout", "chat", "joystick", "pad", "throw"]
     /// Android `STATUS_AFTER` (3ef1ec6): seconds into a scoring pause before Players & Points opens (owner, 2026-12-18:
     /// it closed too soon to read).
     static let STATUS_AFTER = 1.0
@@ -213,11 +216,15 @@ final class ArenaView: UIView {
     private var throwTouch: UITouch?
     private var throwStart = CGPoint.zero
     private var throwStartAt: Int64 = 0
+    /// The finger's way for Pro's flick (FlickSpeed: how fast it was going when it let go), on Throw and from the ball.
+    private var throwWay: [FlickSpeed.Sample] = []
+    private var ballWay: [FlickSpeed.Sample] = []
     /// Android 0.40 `aimSpot` / `aimLocked`: the light (AimLight), on the thrower's own screen only: where the throw
     /// goes, and the player it is on.
     private var aimSpot: V?
     private var aimLocked: String?
     private var aimPhaseAt = -1.0
+    private var aimPhase: Phase?
     private var lastStick = V.zero
     private var lastStickAt: Int64 = 0
     private var catchPressedAt: Int64 = 0
@@ -522,26 +529,47 @@ final class ArenaView: UIView {
         }
         let w = Double(bounds.width)
         let h = Double(bounds.height)
-        let left = Double(fieldLeft()) + 18
-        let right = w - 20
+        var left = Double(fieldLeft()) + 18
+        var right = w - 20
         let top = Double(fieldTop()) + 10
-        let bottom = Double(fieldBottom()) - 25
+        // Android 0.41, landscape (the owner, 2026-12-29, andromeda_landscape2.png: "the ball is not at the top of the
+        // screen, so there's no reason why it would be so small"): the catcher stands low, down to the bottom controls'
+        // band, and the view looks down more steeply, so the players are bigger while the ball, drawn at twice its height,
+        // stays just under the top bar. The catcher and the landing ring stay clear of Phrases, the joystick and the
+        // action buttons.
+        let bottom = wide ? h - 56 : Double(fieldBottom()) - 25
+        if wide {
+            for (name, r) in controlBounds() where ArenaView.LOW_CONTROLS.contains(name) && !r.isEmpty
+                && Double(r.minY) < bottom && Double(r.maxY) > (top + bottom) / 2 {
+                if Double(r.midX) < w / 2 { left = max(left, Double(r.maxX) + 8) } else { right = min(right, Double(r.minX) - 8) }
+            }
+        }
         if w < 1 || h < 1 || right <= left || bottom <= top { return base }
         let receiver = engine.actor(focus.receiver)?.position ?? focus.position
         let ball = receptionZoom.live(focus, engine)
         let nearBall = ball.position
         let middle = receiver * 0.8 + nearBall * 0.2
         var close = base.copy(x: middle.x, y: middle.y, distance: min(base.distance, 16.0), focusHeight: 1.1, centerX: (left + right) / 2.0 / w,
-                              centerY: (top + (bottom - top) * 0.58) / h, tilt: 0.68)
-        // Fit the receiver's whole body and the actual airborne ball, including tall catches.
-        for _ in 0..<110 {
-            var points = [close.project(receiver.x, receiver.y, 0.0, w, h), close.project(receiver.x, receiver.y, 4.0, w, h),
-                          close.project(nearBall.x, nearBall.y, ball.height * 2, w, h)]
-            if let landing = focus.landing { points.append(close.project(landing.x, landing.y, 0.0, w, h)) }
-            if points.contains(where: { $0.x < left || $0.x > right || $0.y < top || $0.y > bottom }) {
-                close = close.copy(distance: close.distance + 0.35)
+                              centerY: (top + (bottom - top) * (wide ? 0.7 : 0.58)) / h, tilt: wide ? 1.0 : 0.68)
+        // Fit the receiver's whole body, the actual airborne ball (drawn at twice its height) and where it comes down (in
+        // landscape with its ring): as close as they allow. With the ball high up the view looks higher, so the player
+        // stands lower on the screen and is bigger (the owner, 2026-12-29: in Andromeda the players stayed tiny while the
+        // ball came down).
+        var points: [(Double, Double, Double)] = [(receiver.x, receiver.y, 0.0), (receiver.x, receiver.y, 4.0), (nearBall.x, nearBall.y, ball.height * 2)]
+        if let landing = focus.landing {
+            if wide {
+                points += [(landing.x - 0.8, landing.y, 0.0), (landing.x + 0.8, landing.y, 0.0), (landing.x, landing.y - 0.8, 0.0), (landing.x, landing.y + 0.8, 0.0)]
+            } else {
+                points.append((landing.x, landing.y, 0.0))
             }
         }
+        let drawn = ball.height * 2
+        let start = close
+        // Landscape: never closer than about a third of the screen's height for the catcher, as the ball arrives.
+        let nearest = wide ? 10.5 : 4.0
+        close = (wide ? [0.0, 0.1, 0.2, 0.3, 0.4, 0.5] : [0.0, 0.12, 0.24, 0.36]).map { k in
+            AirborneFraming.fit(start.copy(distance: nearest, focusHeight: 1.1 + drawn * k), points, w, h, left, right, top, bottom)
+        }.min { $0.distance < $1.distance } ?? close
         close = close.copy(distance: min(base.distance, close.distance))
         let a = receptionZoom.amount
         return base.copy(x: base.x + (close.x - base.x) * a, y: base.y + (close.y - base.y) * a,
@@ -555,22 +583,29 @@ final class ArenaView: UIView {
     private func practiceCamera() -> ArenaCamera? {
         guard let d = engine.practice else { return nil }
         let shown = engine.actors.filter { !$0.member.bot || d.stage.cooperative || d.stage.defence || d.stage.skill == .tag }
-        let positions = shown.map { $0.position } + [d.target]
+        // Android 0.41: each shown player's drawn body: feet, head and the sides of the picture with the ball in its hand
+        // (about 1.1 m left and 1.8 m right of the feet as drawn), so Throw or the up pad beside it never covers the ball
+        // in the hand.
+        let points: [(Double, Double, Double)] = shown.flatMap { a -> [(Double, Double, Double)] in
+            let p = a.position
+            return [(p.x, p.y, 0.0), (p.x, p.y, 4.0), (p.x - 1.1, p.y, 2.0), (p.x + 1.8, p.y, 2.4)]
+        } + [(d.target.x, d.target.y, 0.0), (d.target.x, d.target.y, 4.0)]
         let w = Double(bounds.width)
         let h = Double(bounds.height)
         let left = Double(fieldLeft()) + 15
-        let right = w - 18
+        // Android 0.41: left of the ball's controls where a challenge shows them.
+        layoutPracticeBall()
+        let controls = !throwRect.isEmpty ? Double(throwRect.minX) - 10 : (padR > 0 ? Double(pad.x - padR) - 10 : Double.greatestFiniteMagnitude)
+        let right = min(w - 18, controls)
         let top = Double(fieldTop()) + 8
         let bottom = Double(fieldBottom()) - 20
         if w < 1 || h < 1 || right <= left || bottom <= top { return autoCamera }
         var cam = autoCamera.copy(x: 8.0, y: 8.0, distance: 12.0, focusHeight: 1.3, centerX: (left + right) / 2.0 / w,
                                    centerY: (top + (bottom - top) * 0.58) / h, tilt: 0.78)
         for _ in 0..<140 {
-            let inside = positions.allSatisfy { v in
-                [0.0, 4.0].allSatisfy { z in
-                    let pt = cam.project(v.x, v.y, z, w, h)
-                    return pt.x >= left && pt.x <= right && pt.y >= top && pt.y <= bottom
-                }
+            let inside = points.allSatisfy { q in
+                let pt = cam.project(q.0, q.1, q.2, w, h)
+                return pt.x >= left && pt.x <= right && pt.y >= top && pt.y <= bottom
             }
             if inside { return cam }
             cam = cam.copy(distance: cam.distance + 0.4)
@@ -706,6 +741,7 @@ final class ArenaView: UIView {
             aimSpot = nil
             aimLocked = nil
             aimPhaseAt = -1.0
+            aimPhase = nil
             if padTouch != nil && padAiming {
                 padTouch = nil
                 padKnob = .zero
@@ -714,11 +750,16 @@ final class ArenaView: UIView {
             if throwTouch != nil { throwTouch = nil }
             return
         }
-        if aimSpot == nil || aimPhaseAt != engine.phaseAt {
-            aimSpot = AimLight.start(engine, ownId)
-            aimPhaseAt = engine.phaseAt
-        }
+        // SPUD! called with the light already out (it was allowed before the call): the light stays where it was.
+        let carried = engine.phase == .aim && aimPhase == .shout
+        if aimSpot == nil || (aimPhaseAt != engine.phaseAt && !carried) { aimSpot = AimLight.start(engine, ownId) }
+        aimPhaseAt = engine.phaseAt
+        aimPhase = engine.phase
         if padTouch == nil, let id = aimedAt, let a = engine.actor(id), a.active { aimSpot = a.position }
+        // Before SPUD! the others still run: the light goes with the player it is on until the stick moves it off them.
+        if padTouch == nil && aimedAt == nil && engine.phase == .shout, let id = aimLocked, let a = engine.actor(id), a.active {
+            aimSpot = AimLight.clamp(a.position, engine, ownId)
+        }
         guard var spot = aimSpot else { return }
         if padTouch != nil && padAiming && padR > 0 && bounds.width > 0 && bounds.height > 0 {
             let kx = Double(padKnob.x / padR)
@@ -748,7 +789,7 @@ final class ArenaView: UIView {
             command(.pointThrow(point: aim.position, height: aim.height))
             displayedAim = nil
         case .easy:
-            command(.pointThrow(point: AimLight.throwPoint(engine, ownId, spot), height: AimLight.HEIGHT))
+            command(.pointThrow(point: AimLight.throwPoint(engine, ownId, spot), height: AimLight.throwHeight(engine, ownId, spot)))
         case .standard:
             break
         }
@@ -758,7 +799,8 @@ final class ArenaView: UIView {
     private func flickAtLight(_ power: Double) {
         if !aimControls() { return }
         guard let spot = aimSpot, let me = engine.actor(ownId) else { return }
-        let at = aimLocked.flatMap { engine.actor($0)?.position } ?? spot
+        let onTarget = engine.practice.flatMap { AimLight.onTarget(engine, spot) ? $0.target : nil }
+        let at = aimLocked.flatMap { engine.actor($0)?.position } ?? onTarget ?? spot
         if (at - me.position).length() > 0.05 { command(.aim(at - me.position)) }
         command(.throwBall(power: power))
     }
@@ -1217,7 +1259,7 @@ final class ArenaView: UIView {
         } else if d.stage.skill == .freeze {
             action = d.freezeReady ? tr("SPUD · stay still", "עמודו · עצרו במקום") : tr("RUN · drag to move", "רוצו · גררו לתנועה")
         } else if d.stage.skill == .call && engine.ball.holder == ownId {
-            action = tr("Tap the starred partner, then swipe up from your ball", "געו בשותף המסומן ואז החליקו מעלה מהכדור")
+            action = tr("Tap the starred partner, then swipe up from your ball or on ↑", "געו בשותף המסומן ואז החליקו מעלה מהכדור או על ↑")
         } else if d.stage.defence {
             switch d.stage.skill {
             case .duck: action = tr("Double-tap to duck", "נגיעה כפולה לכיפוף")
@@ -1384,6 +1426,25 @@ final class ArenaView: UIView {
         if !r.isEmpty { hudRects.append(r) }
     }
 
+    /// Android 0.41 `layoutPracticeBall`: where a challenge's ball controls go (the ↑ pad, or Aim with Throw beside it),
+    /// bottom right, in portrait above the line at the bottom. Set before the view is framed, also on the first frame, so
+    /// the player never starts under them and slides out.
+    private func layoutPracticeBall() {
+        let width = bounds.width
+        let height = bounds.height
+        let s = ui
+        let tossing = tossControls()
+        let aiming = aimControls()
+        padR = tossing || aiming ? 48 * s : 0
+        pad = CGPoint(x: width - 14 * s - padR, y: (wide ? height - 14 * s : height * 0.865 - 10) - padR)
+        throwRect = .zero
+        if aiming {
+            let r = 28 * s
+            let d = (padR + r + 24 * s) * 0.7071
+            throwRect = CGRect(x: pad.x - d - r, y: pad.y - d - r, width: r * 2, height: r * 2)
+        }
+    }
+
     /// Android 0.37 `drawPracticeControls`: challenges keep their own controls: drag to run, tap to catch, a Jump button
     /// where the view switch is.
     private func drawPracticeControls(_ ctx: CGContext, _ width: CGFloat, _ height: CGFloat, _ instructionBox: CGRect, _ resultAbove: Bool,
@@ -1391,6 +1452,11 @@ final class ArenaView: UIView {
         let cfg = engine.config
         let rules = cfg.rules
         stickR = 0
+        // Android 0.41: the game's own ball controls where a challenge teaches them (the owner, 2026-12-29): the ↑ pad for
+        // the call, Aim and Throw for a throw at the target.
+        layoutPracticeBall()
+        let tossing = tossControls()
+        let aiming = aimControls()
         if engine.phase == .shout && engine.called == ownId {
             shoutRect = wide ? CGRect(x: 12, y: height - 122, width: sideWidth - 12, height: 52)
                 : CGRect(x: width * 0.2, y: height * 0.86, width: width * 0.6, height: height * 0.08)
@@ -1532,6 +1598,10 @@ final class ArenaView: UIView {
         } else {
             chatRect = .zero
         }
+        if tossing { drawTossPad(ctx) }
+        if aiming { drawAimPad(ctx) }
+        if padR > 0 { hud(CGRect(x: pad.x - padR, y: pad.y - padR - 22 * ui, width: padR * 2, height: padR * 2 + 22 * ui)) }
+        hud(throwRect)
     }
 
     /// Android 0.37 `centred`: one line of text centred on its glyphs (not on the font's line box) in `r`, smaller if it
@@ -1621,12 +1691,41 @@ final class ArenaView: UIView {
             let d = (stickR + r + 24 * s) * 0.7071
             throwRect = CGRect(x: pad.x - d - r, y: pad.y - d - r, width: r * 2, height: r * 2)
         }
-        // SPUD! for the called player, where Catch is.
+        // Phrases, between the joystick and the buttons on the right (portrait), beside the side column (landscape).
+        let phraseLabel = tr("Phrases", "משפטים")
+        let phraseW = measure(phraseLabel, 14 * s) + 26 * s
+        let phraseH = 40 * s
+        chatRect = .zero
+        if mine?.active == true {
+            if wide {
+                chatRect = CGRect(x: sideWidth + 12, y: height - 12 - phraseH, width: phraseW, height: phraseH)
+            } else {
+                let left = stick.x + stickR + 8
+                let right = clusterLeft - 8
+                let mid = (left + right) / 2
+                let half = min(phraseW, right - left) / 2
+                chatRect = CGRect(x: mid - half, y: cy - phraseH / 2, width: half * 2, height: phraseH)
+            }
+        }
+        // SPUD! for the called player (Android 0.41, the owner, 2026-12-29): as wide as its word, never over Phrases. When
+        // the throw may come before it (Aim and Throw are out), it stands above them, in the empty space there; otherwise
+        // where Catch is.
         shoutRect = .zero
         if engine.phase == .shout && engine.called == ownId && mine?.active == true {
-            shoutRect = CGRect(x: width - margin - 176 * s, y: height - margin - 66 * s, width: 176 * s, height: 66 * s)
+            let word = RuleText.call(rules)
+            let size = 22 * s
+            let room = width - margin - (chatRect.isEmpty ? margin : chatRect.maxX + 10 * s)
+            let w = min(measure(word, size) + 32 * s, aiming ? width * 0.5 : room)
+            let h = 50 * s
+            if aiming {
+                let bottom = min(throwRect.minY, pad.y - padR - 22 * s) - 12 * s
+                shoutRect = CGRect(x: width - margin - w, y: bottom - h, width: w, height: h)
+            } else {
+                shoutRect = CGRect(x: width - margin - w, y: height - margin - h, width: w, height: h)
+            }
             panel(ctx, shoutRect, 0xffffe05e)
-            centred(ctx, RuleText.call(rules), shoutRect, 26 * s, 0xff173047)
+            centred(ctx, word, shoutRect, size, 0xff173047)
+            hud(shoutRect)
         }
         returnRect = .zero
         if let mine, !mine.active {
@@ -1663,7 +1762,8 @@ final class ArenaView: UIView {
                 }
             } else {
                 // Android 0.40: above Throw when it is there.
-                let bottom = min(height - bandHeight() - 6, throwRect.isEmpty ? .greatestFiniteMagnitude : throwRect.minY - 6)
+                let bottom = min(height - bandHeight() - 6, throwRect.isEmpty ? .greatestFiniteMagnitude : throwRect.minY - 6,
+                                 shoutRect.isEmpty ? .greatestFiniteMagnitude : shoutRect.minY - 6)
                 let need = paragraphHeight(feedback, width - 24, 14) + 20
                 let r = CGRect(x: 12, y: bottom - need, width: width - 24, height: need)
                 panel(ctx, r, 0xe6173049)
@@ -1680,27 +1780,14 @@ final class ArenaView: UIView {
             : CGRect(x: 12, y: fieldTop() + 6, width: cameraWidth, height: pill)
         panel(ctx, cameraRect, manualActive ? 0xf2ffd166 : 0xe01b5668)
         centred(ctx, cameraLabel, cameraRect, 13 * s, manualActive ? 0xff173047 : 0xffffffff)
-        // Phrases: always there for a player in the game (the owner, 2026-12-23: "we didn't see the sentences").
-        chatRect = .zero
-        if mine?.active == true {
-            let label = tr("Phrases", "משפטים")
-            let w = measure(label, 14 * s) + 26 * s
-            let h = 40 * s
-            if wide {
-                chatRect = CGRect(x: sideWidth + 12, y: height - 12 - h, width: w, height: h)
-            } else {
-                let left = stick.x + stickR + 8
-                let right = clusterLeft - 8
-                let mid = (left + right) / 2
-                let half = min(w, right - left) / 2
-                chatRect = CGRect(x: mid - half, y: cy - h / 2, width: half * 2, height: h)
-            }
+        // Phrases: always there for a player in the game (the owner, 2026-12-23: "we didn't see the sentences"); placed above.
+        if !chatRect.isEmpty {
             panel(ctx, chatRect, 0xe6173049)
             ctx.setStrokeColor(argbColor(0x99ffffff).cgColor)
             ctx.setLineWidth(1.5)
             ctx.addPath(UIBezierPath(roundedRect: chatRect, cornerRadius: 18).cgPath)
             ctx.strokePath()
-            centred(ctx, label, chatRect, 14 * s)
+            centred(ctx, phraseLabel, chatRect, 14 * s)
         }
         // Catch, and Jump and Duck when a ball may come at this player; only Catch (or Pick up) for the called player.
         jumpRect = .zero
@@ -1741,15 +1828,20 @@ final class ArenaView: UIView {
 
     /// Android 0.40 `tossControls`: your throw up: in the circle, with the ball. Before a player is chosen the ↑ pad is
     /// dim, as a swipe does nothing yet.
+    /// Also in the challenges that teach it (the call), so they teach the game's own controls (Android 0.41, the owner,
+    /// 2026-12-29).
     private func tossControls() -> Bool {
-        return engine.practice == nil && engine.result == nil && engine.phase == .circle && engine.thrower == ownId &&
-            engine.actor(ownId)?.active == true && !networkWaiting && !readyWaiting
+        let taught = engine.practice == nil || (engine.practice?.stage.skill == .call && engine.ball.holder == ownId)
+        return engine.result == nil && engine.phase == .circle && engine.thrower == ownId &&
+            engine.actor(ownId)?.active == true && !networkWaiting && !readyWaiting && taught
     }
 
-    /// Android 0.40 `aimControls`: Aim and Throw: your throw at the others, after SPUD! (in the game; the challenges keep
-    /// their own controls).
+    /// Android 0.41 `aimControls`: Aim and Throw: your throw at the others, after SPUD!, and before it when SPUD! is not
+    /// required (you may throw at once: the owner, 2026-12-29). Also in the challenges that teach throwing, at their target.
     private func aimControls() -> Bool {
-        return engine.practice == nil && engine.result == nil && engine.phase == .aim && engine.canAim(ownId) && !networkWaiting && !readyWaiting
+        let phaseOK = engine.phase == .aim || (engine.phase == .shout && engine.practice == nil && !engine.config.requireCall)
+        let taught = engine.practice.map { $0.stage.throwing && $0.stage.skill != .call } ?? true
+        return engine.result == nil && engine.canAim(ownId) && !networkWaiting && !readyWaiting && phaseOK && taught
     }
 
     /// Android 0.40 `padBase`: the base of a stick or pad: the same look as the joystick's.
@@ -2184,14 +2276,26 @@ final class ArenaView: UIView {
     }
 
     /// Android 0.40 `releaseThrow`: Pro: a flick up on Throw, as fast as a flick from the ball, throws toward the light.
+    /// Its speed is the finger's as it let go (FlickSpeed), not since it touched the button: a resting finger made every
+    /// throw weak (the owner, 2026-12-29).
     private func releaseThrow(_ point: CGPoint, _ time: TimeInterval) {
         throwTouch = nil
-        let dx = point.x - throwStart.x
         let dy = point.y - throwStart.y
-        if dy < -18 {
-            let speed = Double(distance2D(dx, dy)) / Double(max(Int64(45), Int64(time * 1000) - throwStartAt)) * 1000
-            flickAtLight(AimLight.flickPower(speed))
+        if dy < -18 { flickAtLight(AimLight.flickPower(FlickSpeed.speed(throwWay))) }
+    }
+
+    /// The finger's places since the last frame (the coalesced touches), for FlickSpeed.
+    private func follow(_ way: inout [FlickSpeed.Sample], _ touch: UITouch, _ event: UIEvent?) {
+        let points = event?.coalescedTouches(for: touch) ?? [touch]
+        for t in (points.isEmpty ? [touch] : points) {
+            let p = t.location(in: self)
+            way.append(FlickSpeed.Sample(at: Int64(t.timestamp * 1000), x: Double(p.x), y: Double(p.y)))
         }
+        if way.count > 96 { way.removeFirst(way.count - 96) }
+    }
+
+    private func startWay(_ way: inout [FlickSpeed.Sample], _ point: CGPoint, _ time: TimeInterval) {
+        way = [FlickSpeed.Sample(at: Int64(time * 1000), x: Double(point.x), y: Double(point.y))]
     }
 
     private func releaseStick() {
@@ -2514,9 +2618,16 @@ final class ArenaView: UIView {
         let bodies = obstacles.map { LabelBox(x: Float($0.minX - 3), y: Float($0.minY - 3), w: Float($0.width + 6), h: Float($0.height + 6)) } + huds
         let left = fieldLeft()
         // Bug report 2026-11-22 (4.3): in portrait a tag never goes under the Catch / Jump / Duck bar drawn over the field.
-        let lowest = wide ? height - 70 : min(fieldBottom(), catchRect == .zero ? fieldBottom() : catchRect.minY - 4)
+        // While the view is zoomed in on a catch, a player out of the view has no label pinned to the screen's edge (the
+        // owner, 2026-12-29, Andromeda: a far player's label hung at the top). In landscape the catcher then stands low, so
+        // the labels may go down to the bottom controls' band (they keep clear of the controls themselves; Android 0.41).
+        let zoomed = receptionZoom.amount > 0.3
+        let lowest = wide ? height - (zoomed ? 30 : 70) : min(fieldBottom(), catchRect == .zero ? fieldBottom() : catchRect.minY - 4)
         let bounds = LabelBox(x: Float(left), y: Float(fieldTop()), w: Float(width - left - 5), h: Float(lowest - fieldTop()))
-        let ordered = tags.sorted { l, r in
+        let shown = tags.filter { t in
+            !zoomed || t.actor.member.id == ownId || (t.base.x >= 0 && t.base.x <= width && t.base.y >= fieldTop() && t.base.y <= height)
+        }
+        let ordered = shown.sorted { l, r in
             let lo = l.actor.member.id == ownId ? 0 : 1
             let ro = r.actor.member.id == ownId ? 0 : 1
             if lo != ro { return lo < ro }
@@ -2786,6 +2897,8 @@ final class ArenaView: UIView {
             let p = t.location(in: self)
             movePad(p.x, p.y)
         }
+        if let t = throwTouch, touches.contains(t) { follow(&throwWay, t, event) }
+        if let t = pointer, touches.contains(t), gesture == "throw" { follow(&ballWay, t, event) }
         if pinchA != nil {
             updatePinch()
             return
@@ -2806,6 +2919,7 @@ final class ArenaView: UIView {
                 continue
             }
             if touch === throwTouch {
+                follow(&throwWay, touch, event)
                 releaseThrow(touch.location(in: self), touch.timestamp)
                 continue
             }
@@ -2818,6 +2932,7 @@ final class ArenaView: UIView {
                 pointer = nil
                 continue
             }
+            if gesture == "throw" { follow(&ballWay, touch, event) }
             actionUp(touch.location(in: self), touch.timestamp)
         }
     }
@@ -2858,6 +2973,7 @@ final class ArenaView: UIView {
                 throwTouch = touch
                 throwStart = point
                 throwStartAt = Int64(touch.timestamp * 1000)
+                startWay(&throwWay, point, touch.timestamp)
             } else {
                 throwAtLight()
             }
@@ -2934,6 +3050,7 @@ final class ArenaView: UIView {
         startX = x
         startY = y
         startAt = Int64(touch.timestamp * 1000)
+        startWay(&ballWay, point, touch.timestamp)
         dragged = false
         catchCommitted = false
         secondTap = pendingTap != nil && startAt - tapAt <= Int64(engine.config.doubleTapMs) && distance2D(x - tapX, y - tapY) < 42
@@ -3009,8 +3126,7 @@ final class ArenaView: UIView {
                 command(.toss(power: power, drift: Kotlin.clamp(drift, -1, 1)))
             }
             if gesture == "throw" {
-                let speed = Double(distance2D(dx, dy)) / Double(max(Int64(45), now - startAt)) * 1000
-                command(.throwBall(power: AimLight.flickPower(speed)))
+                command(.throwBall(power: AimLight.flickPower(FlickSpeed.speed(ballWay))))
             }
             command(.move(V.zero))
             return
@@ -3101,7 +3217,7 @@ final class ArenaView: UIView {
     // MARK: Tap and timed-target throws (Android `aimCentre`, `drawTarget`, `pointAt`, `tapThrow`)
 
     private func aimCentre() -> V? {
-        if let p = engine.practice, p.stage.throwing && p.stage.skill != .call { return p.target }
+        if let p = engine.practice, p.stage.throwing && p.stage.skill != .call { return aimSpot ?? p.target }
         if let id = aimedAt, let a = engine.actor(id), a.active { return a.position }
         // Android 0.40: Standard: the moving dot goes round the light (on the player the light is on), as it went round a
         // chosen player.
@@ -3254,7 +3370,15 @@ final class ArenaView: UIView {
     }
 
     /// Android 0.40 `lightInstruction`: after SPUD!, with Aim and Throw on the screen: the same words as the buttons.
+    /// Before the stop call, when it is not required, the call is there too, above Aim and Throw (Android 0.41, the owner,
+    /// 2026-12-29).
     private func lightInstruction() -> String {
+        let how = lightHow()
+        if engine.phase != .shout { return how }
+        return how + "\n" + tr("Or first tap Stop! to stop the runners.", "או קודם לחצו עמודו! כדי לעצור את הרצים.")
+    }
+
+    private func lightHow() -> String {
         switch engine.config.throwMode {
         case .easy:
             return tr("Tap a player to throw at them,\nor move the light with Aim and tap Throw.",

@@ -139,8 +139,12 @@ final class ResourcesTests: XCTestCase {
         // minik_swish_leaderboard_info_title / _intro / _points_badge / _points / _baskets / _answers / _tabs / _dont_show.
         // Android 01d5c69 (2026-12-10): + 2. The leaderboard's (i) button minik_swish_leaderboard_info_button and the
         // marker app_text_language ("he" / "en": the language of the folder the texts came from).
-        XCTAssertEqual(AResources.hebrew.strings.count, 655)
-        XCTAssertEqual(AResources.english.strings.count, 655)
+        // Android cc31da2 (2026-12-29): + 44. The No ads window, its code window and Home's button (strings_no_ads.xml,
+        // no_ads_*); minik_swish_info_privacy_body also names the ads and the purchases now.
+        // Android 626c3de (2026-12-29): + 9. The sales agents' referral line and window (strings_agents.xml, agent_code_*);
+        // minik_swish_info_privacy_body also names the sales partners' records now.
+        XCTAssertEqual(AResources.hebrew.strings.count, 708)
+        XCTAssertEqual(AResources.english.strings.count, 708)
         XCTAssertEqual(Set(AResources.hebrew.strings.keys), Set(AResources.english.strings.keys))
         XCTAssertEqual(AResources.hebrew.language, "he")
         XCTAssertEqual(AResources.english.language, "en")
@@ -564,7 +568,7 @@ final class ResourcesTests: XCTestCase {
         let data = try Data(contentsOf: AResources.resURL.appendingPathComponent("android-source.json"))
         let manifest = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
         let android = try XCTUnwrap(manifest["android"] as? [String: Any])
-        XCTAssertEqual(android["commit"] as? String, "01d5c69")
+        XCTAssertEqual(android["commit"] as? String, "626c3de")   // Res from Android main 626c3de (the agents' texts)
         let files = try XCTUnwrap(manifest["files"] as? [String: String])
         // Android 69f01a4: basket_swish.wav became the net swish, rim and backboard sounds (.ogg -> .caf), and 12 new
         // topic banks (Bagrut, Psychometric, SAT) in each language. Android 2ba5512: four new court pictures. Android

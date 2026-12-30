@@ -350,7 +350,7 @@ toystore list before and ארבעה כדורים	✂0-1195/0,0/wav✂ארבעה 
 toystore list before and ארבעה רובוטים	✂0-1240/0,0/wav✂ארבעה רובוטים ושלושה כדורים.	toy store part
 toystore list before and ארבעה תופים	✂0-1055/0,0/wav✂ארבעה {tu.ˈpim|תופים} ושלושה כדורים.	toy store part
 toystore list before and בובה אחת	✂0-950/0,0/wav✂בובה אחת ושלושה כדורים.	toy store part
-toystore list before and ברווז אחד	✂0-1045/0,0/wav✂ברווז אחד ושלושה כדורים.	toy store part
+toystore list before and ברווז אחד	✂0-1090/0,0/wav✂{baaʁ.vaz|ברווז} אחד ושלושה כדורים.	toy store part
 toystore list before and דובי אחד	✂0-870/0,0/wav✂{ˈdu.bi|דובי} אחד ושלושה כדורים.	toy store part
 toystore list before and חמישה ברווזים	✂0-1315/0,0/wav✂חמישה ברווזים ושלושה כדורים.	toy store part
 toystore list before and חמישה דובים	✂0-1130/0,0/wav✂חמישה דובים ושלושה כדורים.	toy store part
@@ -400,7 +400,7 @@ toystore list before comma ארבעה כדורים	✂0-1552/0,0/wav✂ארבע�
 toystore list before comma ארבעה רובוטים	✂0-1628/0,0/wav✂ארבעה רובוטים, שתי מכוניות ושלושה כדורים.	toy store part
 toystore list before comma ארבעה תופים	✂0-1462/0,0/wav✂ארבעה {tu.ˈpim|תופים}, שני כדורים ושלושה דובים.	toy store part
 toystore list before comma בובה אחת	✂0-1382/0,0/wav✂בובה אחת, ארבע רכבות ושלושה כדורים.	toy store part
-toystore list before comma ברווז אחד	✂0-1432/0,0/wav✂ברווז אחד, ארבע מכוניות ושלושה כדורים.	toy store part
+toystore list before comma ברווז אחד	✂0-1492/0,0/wav✂{baaʁ.vaz|ברווז} אחד, ארבע מכוניות ושלושה כדורים.	toy store part
 toystore list before comma דובי אחד	✂0-1348/0,0/wav✂{ˈdu.bi|דובי} אחד, ארבעה רובוטים ושלושה כדורים.	toy store part
 toystore list before comma חמישה ברווזים	✂0-1672/0,0/wav✂חמישה ברווזים, שלושה דובים ושלושה כדורים.	toy store part
 toystore list before comma חמישה דובים	✂0-1482/0,0/wav✂חמישה דובים, שלושה ברווזים ושלושה כדורים.	toy store part
@@ -500,7 +500,7 @@ toystore list middle ארבעה כדורים	✂1418-2340/0,0/wav✂סירה א�
 toystore list middle ארבעה רובוטים	✂1348-2255/0,0/wav✂{ˈdu.bi|דובי} אחד, ארבעה רובוטים ושלושה כדורים.	toy store part
 toystore list middle ארבעה תופים	✂1418-2255/0,0/wav✂רכבת אחת, ארבעה {tu.ˈpim|תופים} ושלושה כדורים.	toy store part
 toystore list middle בובה אחת	✂1468-2200/0,0/wav✂שלוש קוביות, בובה אחת ושלושה כדורים.	toy store part
-toystore list middle ברווז אחד	✂1432-2225/0,0/wav✂שלושה דובים, ברווז אחד ושלושה כדורים.	toy store part
+toystore list middle ברווז אחד	✂1422-2290/0,0/wav✂שלושה דובים, {baaʁ.vaz|ברווז} אחד ושלושה כדורים.	toy store part
 toystore list middle דובי אחד	✂1638-2380/0,0/wav✂שלושה ברווזים, {ˈdu.bi|דובי} אחד ושלושה כדורים.	toy store part
 toystore list middle חמישה ברווזים	✂1418-2495/0,0/wav✂שני כדורים, חמישה ברווזים ושלושה דובים.	toy store part
 toystore list middle חמישה דובים	✂1378-2260/0,0/wav✂שני {tu.ˈpim|תופים}, חמישה דובים ושלושה כדורים.	toy store part
@@ -610,7 +610,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 אוסטרליה	אוסטרליה	word
 אופה	אוֹפֶה	word
 אופנוע	אופנוע	word
-אופניים	אופניים	word
+אופניים	אוֹפַנַּיִם	word
 אופנים	אוֹפַנַּיִם	magic lab word
 אוצר	אוצר	word
 אוקטובר	אוקטובר	word
@@ -667,7 +667,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 אמון	אמון	word
 אמן	אמן	word
 אנגלית	אנגלית	word
-אנדיב	אנדיב	word
+אנדיב	{aan.ˈdiv|אנדיב}	word
 אננס	אֲנָנָס	word
 אנרגיה	אנרגיה	word
 אנרגיה מתחדשת	אנרגיה מתחדשת	word
@@ -681,7 +681,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 אפריל	אפריל	word
 אפריקה	אפריקה	word
 אפרסמון	{afaʁseˈmon|אפרסמון}	word
-אפרסק	אפרסק	word
+אפרסק	{a.faaʁ.ˈseek|אפרסק}	word
 אפשרות	אפשרות	word
 אצבעות דג	אצבעות דג	word
 אקורדיון	אקורדיון	word
@@ -694,7 +694,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 ארבע עשרה	{ʔaʁ.ba.es.ˈʁe|ארבע עשרה}	catch numbers
 ארבע קוביות	ארבע קוביות	toy store
 ארבע רכבות	ארבע רכבות	toy store
-ארבעה ברווזים	ארבעה ברווזים	toy store
+ארבעה ברווזים	⧉splice_duck.py: ארבעה to the closure of the b of ברווזים (Azure PCM of "ארבעה {baaʁ.va.ˈzim|ברווזים}"), then the approved "חמישה ברווזים" (he-e8457d4ee90e, its source WAV) from the closure of its b, 5 ms crossfade⧉	toy store
 ארבעה דובים	ארבעה דובים	toy store
 ארבעה כדורים	ארבעה כדורים	toy store
 ארבעה עשר	{aʁbaˈʔa ʔaˈsaʁ|ארבעה עשר}	word
@@ -741,12 +741,13 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 בואו נכיר את חמש התנועות לכל אחת יש צליל קצר	בואו נכיר את חמש התנועות! לכל אחת יש צליל קצר.	magic lab (English course)
 בואו נמחא כפיים לפי חלקי המילה כמה מחיאות שמעתם	בואו נִמְחָא כפיים לְפִי חלקי המילה. כמה מְחִיאוֹת שמעתם?	syllables
 בובה אחת	בובה אחת	toy store
+בוכה	{bo.ˈχe|בוכה}	picture games
 בולגריה	בולגריה	word
 בוקר	{ˈbokeʁ|בוקר}	word
 בורדו	בורדו	word
 בוריטו	בוריטו	word
 בז'	בז'	word
-בחוץ	בחוץ	word
+בחוץ	בחוץ	word, picture games
 בחירות	בחירות	word
 בחלק מהמילים האלה יש אותיות שלא עושות את הצליל הרגיל שלהן הסתכלו היטב	בחלק מהמילים האלה יש אותיות שלא עושות את הצליל הרגיל שלהן. הסתכלו היטב!	magic lab (English course)
 בחרו איקס או עיגול או לחצו על משבצת כדי להתחיל	{biχ.ˈʁu|בחרו} איקס או עיגול או {liχ.ˈtsu|לחצו} על משבצת כדי להתחיל	tic-tac-toe
@@ -762,7 +763,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 בחרו תרגול כדי להתחיל	{biχ.ˈʁu|בחרו} תרגול כדי להתחיל	menu
 בטטה	בטטה	word
 ביולוג	ביולוג	word
-ביחד	ביחד	word
+ביחד	ביחד	word, picture games
 בייגל	בייגל	word
 בייגלה	בייגלה	word
 בינה מלאכותית	בִּינָה מְלָאכוּתִית	word
@@ -785,13 +786,13 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 בנאי	בנאי	word
 בננה	בננה	word, alphabet word, magic lab word
 בעל	בעל	word
-בפנים	בפנים	word
+בפנים	בפנים	word, picture games
 בצורת	בצורת	word
 בצל ירוק	בצל ירוק	word
 בקבוק	בקבוק	word, magic lab word
 בקבוק רב פעמי	בקבוק רב פעמי	word
 ברווז	ברווז	word
-ברווז אחד	ברווז אחד	toy store
+ברווז אחד	{baaʁ.vaz|ברווז} אחד	toy store
 ברוז	בַּרְוָז	magic lab word
 ברוכים הבאים למעבדת הקסמים כאן לומדים לקרוא באנגלית האותיות והצלילים שלהן	ברוכים הבאים {le.ma.ʔa.ba.ˈdat|למעבדת} הקסמים! כאן לומדים לקרוא באנגלית: האותיות והצלילים שלהן.	magic lab (English course)
 ברוכים הבאים למעבדת הקסמים כאן לומדים לקרוא עם ניקוד	ברוכים הבאים {le.ma.ʔa.ba.ˈdat|למעבדת} הקסמים! כאן לומדים לקרוא עם ניקוד.	magic lab
@@ -800,6 +801,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 ברוקולי	{ˈbʁo.ko.li|ברוקולי}	picture games
 ברוקוליני	ברוקוליני	word
 ברזיל	ברזיל	word
+בריא	{ba.ˈʁi|בריא}	picture games
 בריטניה	בריטניה	word
 בת	בת	word
 בת חורגת	בת חורגת	word
@@ -808,6 +810,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 ג'ויסטיק	ג'ויסטיק	word
 ג'קפרוט	{ˈdʒekfʁut|ג'קפרוט}	word
 גאה	{geˈʔe|גאה}	word
+גבוה	{ga.ˈvo.a|גבוה}	picture games
 גבול אישי	גבול אישי	word
 גבינה	גבינה	word, magic lab word
 גביע	גביע	word
@@ -836,6 +839,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 גרפיקה	גרפיקה	word
 גררו את האות הסוגרת למקום הנכון בגשר	{ɡʁʁe.ˈʁu|גררו} את האות הסוגרת לַמָּקוֹם הנכון בַּגשר	letter bridge
 גררו את האותיות לפי הסדר הנכון כדי להרכיב את המילה שמופיעה נסו להבקיע גול נגד מיניק עם כל אות אות נכונה + גול = נקודה אחת לכם אות לא נכונה + בלי גול = נקודה אחת למיניק לחצו על להתחיל על מנת להתחיל את המשחק בהצלחה	{gʁe.ˈʁu|גררו} את האותיות לפי הסדר הנכון כדי להרכיב את המילה שמופיעה. / {na.ˈsu|נסו} להבקיע גול {ne.ˈged ˈmi.nɪk|נגד מיניק} עם {kol|כל} {ʔot|אות}. / גול עם אות נכונה יעניק לכם נקודה. / החמצה עם אות לא נכונה תעניק נקודה {le.ˈmi.nɪk|למיניק}. / {liχ.ˈtsu|לחצו} על הכפתור להתחיל על מנת להתחיל את המשחק. בהצלחה!	soccer introduction
+גשום	{ga.ˈʃum|גשום}	picture games
 גשר	גשר	word
 ד	{ˈda.let|דלת}	letter
 דבדבן	{duv.de.ˈvan|דֻּבְדְּבָן}	magic lab word
@@ -844,11 +848,12 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 דגל	דגל	word, magic lab word
 דגני בוקר	{digˈnej ˈbokeʁ|דגני בוקר}	word
 דוב	דוב	word, magic lab word
-דובדבן	דובדבן	word
+דובדבן	{duv.de.ˈvan|דֻּבְדְּבָן}	word
 דובדבנים	{duv.de.va.ˈnim|דובדבנים}	picture games
 דובי אחד	{ˈdu.bi|דובי} אחד	toy store
-דוד	דוד	word
-דוח	דוח	word
+דוד	{ˈdod|דוד}	word
+דוח	{ˈdoχ|דוח}	word
+דוחף	{do.ˈχef|דוחף}	picture games
 דולפין	דולפין	word, magic lab word
 דולק	דולק	picture games
 דומדמניות	דֻּמְדְּמָנִיּוֹת	word
@@ -864,6 +869,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 דפדפן	דפדפן	word
 דפוס	דפוס	word
 דצמבר	דצמבר	word
+דק	{dak|דק}	picture games
 דקה	דקה	word
 דרום	דרום	word
 דרום מזרח	דרום-מזרח	word
@@ -915,12 +921,12 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 היום	היום	word
 היום הוא היום הראשון שלו בבית הספר	היום הוא היום {ha.ʁi.ˈʃon.ʃe.lo|הראשון שלו} בבית הספר!	cinema
 היום נכיר קסם חדש כשמוסיפים לאות סימן קטן הצליל שלה משתנה	היום נכיר קסם חדש! כשמוסיפים לאות סימן קטן, הצליל שלה {miʃ.ta.ˈne|משתנה}.	magic lab
-הכדור האדם מתחת לשלחן	הַכַּדּוּר הָאָדֹם מִתַּחַת לַשֻּׁלְחָן.	magic lab sentence
-הכדור האדם על השלחן	הַכַּדּוּר הָאָדֹם עַל הַשֻּׁלְחָן.	magic lab sentence
-הכדור הכחל על השלחן	הַכַּדּוּר הַכָּחֹל עַל הַשֻּׁלְחָן.	magic lab sentence
-הכדור ליד השלחן	הַכַּדּוּר לְיַד הַשֻּׁלְחָן.	magic lab sentence
-הכדור מתחת לשלחן	הַכַּדּוּר מִתַּחַת לַשֻּׁלְחָן.	magic lab sentence
-הכדור על השלחן	הַכַּדּוּר עַל הַשֻּׁלְחָן.	magic lab sentence
+הכדור האדם מתחת לשלחן	⧉"הכדור הָאָדֹם {mi.ˈta.χat|מִתַּחַת} לַ{ʃul.ˈχan|שֻּׁלְחָן}." up to the t of מתחת + "לשולחן" of the last take, joined in the t's silent closure⧉	magic lab sentence
+הכדור האדם על השלחן	הכדור הָאָדֹם עַל הַ{ʃul.ˈχan|שֻּׁלְחָן}.	magic lab sentence
+הכדור הכחל על השלחן	הכדור הַכָּחֹל עַל הַ{ʃul.ˈχan|שֻּׁלְחָן}.	magic lab sentence
+הכדור ליד השלחן	הכדור לְיַד הַ{ʃul.ˈχan|שֻּׁלְחָן}.	magic lab sentence
+הכדור מתחת לשלחן	הכדור {mi.ˈta.χat|מִתַּחַת} {la.ʃul.ˈχan|לַשֻּׁלְחָן}.	magic lab sentence
+הכדור על השלחן	הכדור עַל הַ{ʃul.ˈχan|שֻּׁלְחָן}.	magic lab sentence
 הכניסו לסל את הכמות המתאימה	הַכְנִיסוּ {laa.ˈsal|לסל} את הכמות המתאימה.	toy store
 המבורגר	הַם בּוּרְגֶּר	word
 המגדל הושלם	המגדל הושלם!	tower
@@ -931,7 +937,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 הסוואה	הסוואה	word
 הסוף	הסוף	word
 העלאה	העלאה	word
-הפכו שתי משבצות	הפכו שתי משבצות	memory
+הפכו שתי משבצות	הִפְכוּ שתי משבצות	memory
 הפעם הפסדנו מקווים שהיה כיף	הפעם הפסדנו. מקווים שהיה כיף!	tic-tac-toe
 הצלחה	הצלחה!	encouragement
 הקשיבו איזו תמונה מתחילה בצליל הזה	הַקְשִׁיבוּ. איזו תמונה מתחילה {ba.ˈtslil|בצליל} הזה?	magic lab (English course)
@@ -974,10 +980,11 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 זמן	זמן	word
 זמן מסך	זמן מסך	word
 זמרת	זמרת	word
+זקן	{za.ˈken|זקן}	picture games
 זר	זר	word
-ח	חֵית	letter
+ח	{ˈχet|חית}	letter
 חאקי	חאקי	word
-חבוש	חבוש	word
+חבוש	חַבּוּשׁ	word
 חבית	חבית	picture games
 חביתה	חביתה	word
 חבר	חבר	word
@@ -986,12 +993,13 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 חגורת בטיחות	חגורת בטיחות	word
 חד קרן	{χad ˈkeʁen|חד־קרן}	word
 חודש	חודש	word
+חולה	{χo.ˈle|חולה}	picture games
 חומוס	חומוס	word
 חומר	חומר	word
 חופשה	חופשה	word
 חוק	חוק	word
 חוקר	חוקר	word
-חורף	חורף	word
+חורף	חורף	word, picture games
 חזיר	חזיר	word
 חיבור לאינטרנט	חיבור לאינטרנט	word
 חיוך	חיוך	word
@@ -1005,8 +1013,9 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 חלופה	חלופה	word
 חם	{χam|חם}	picture games
 חמאת בוטנים	חמאת בוטנים	word
+חמוץ	{χa.ˈmuts|חמוץ}	picture games
 חמוצית	חמוצית	word
-חמישה ברווזים	חמישה ברווזים	toy store
+חמישה ברווזים	חמישה {baaʁ.va.ˈzim|ברווזים}	toy store
 חמישה דובים	חמישה דובים	toy store
 חמישה כדורים	חמישה כדורים	toy store
 חמישה עשר	חמישה עשר	word
@@ -1081,8 +1090,10 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 טלסקופ	טלסקופ	word
 טלפון	טלפון	word, magic lab word
 טמפרטורה	טמפרטורה	word
+טרי	{ta.ˈʁi|טרי}	picture games
 טרפז	{tʁa.ˈpez|טרפז}	word, catch shapes
 י	יוֹד	letter
+יבש	{ja.ˈveʃ|יבש}	picture games
 יד	יד	word, magic lab word
 יהלום	יהלום	word
 יוגורט	יוגורט	word
@@ -1098,6 +1109,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 יופי	יופי!	encouragement
 יופי של משחק	יופי של משחק!	encouragement
 יופי של תרגול נתרגל עוד קצת לפני שנמשיך הלאה	יופי של תרגול! {ne.taʁ.ˈgel|נתרגל} עוד קצת לפני שנמשיך הלאה.	magic lab, end of a unit, magic lab (English course), end of a unit
+יושב	{jo.ˈʃev|יושב}	picture games
 ילד	ילד	word, magic lab word
 ילדה	ילדה	word, magic lab word
 ימינה	ימינה	word
@@ -1114,11 +1126,14 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 ירוק כהה	ירוק כהה	word
 ירח	ירח	word, magic lab word
 יש מילים שרואים כל הזמן בואו נלמד לזהות אותן במבט אחד	יש מילים שרואים כל הזמן. בואו נלמד לזהות אותן במבט אחד.	magic lab (English course)
+ישן	{ja.ˈʃen|ישן}	picture games
+ישר	{ja.ˈʃaʁ|ישר}	picture games
 ישראל	ישראל	word
 ך	כָּף סוֹפִית	letter
 כ	כָּף	letter
 כ' סופית	כָּף סוֹפִית	letter
 כבאית	{ka.ba.ˈit|כבאית}	word
+כבד	{ka.ˈved|כבד}	picture games
 כבוד	כבוד	word
 כבוי	כָּבוּי	picture games
 כבידה	כבידה	word
@@ -1169,7 +1184,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 כל הכבוד למדתם קסם חדש צלילי האותיות	⧉he-3e9c6f7c4696.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab (English course), end of a unit
 כל הכבוד למדתם קסם חדש קוראים מילים	⧉he-a1d55c057c07.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit, magic lab (English course), end of a unit
 כל הכבוד למדתם קסם חדש קוראים משפטים	⧉he-c94f7ce04e52.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit, magic lab (English course), end of a unit
-כל הכבוד למדתם קסם חדש קמץ ופתח	⧉he-ee06c123675f.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit
+כל הכבוד למדתם קסם חדש קמץ ופתח	⧉deping.py: "⧉he-ee06c123675f.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉" with the ring of the k in כל turned down⧉	magic lab, end of a unit
 כל הכבוד למדתם קסם חדש קסם הדגש	⧉he-adefa9316419.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit
 כל הכבוד למדתם קסם חדש קסם השווא	⧉he-a5ed454c2953.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit
 כל הכבוד למדתם קסם חדש ש ימנית וש שמאלית	כל הכבוד! לְמַדְתֶּם קסם חדש: {ˈʃin|שין} יְמָנִית וְסִין שְׂמָאלִית!	magic lab, end of a unit
@@ -1182,12 +1197,12 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 כל הכבוד סיימתם את רמה ארבע	כל הכבוד! סיימתם את רמה ארבע!	catch games
 כל הכבוד סיימתם את רמה שלוש	כל הכבוד! סיימתם את רמה שלוש!	catch games
 כל הכבוד סיימתם את רמה שתיים	כל הכבוד! סיימתם את רמה שתיים!	catch games
-כל הכבוד עזרתם למיניק להשלים את הגשר	⧉splice.py lemi3: "…עזרתם לְ" of the no-break take + "מיניק" of he-925a7a2eca70 + "להשלים את הגשר!" from its k⧉	letter bridge
+כל הכבוד עזרתם למיניק להשלים את הגשר	⧉deping.py: "⧉splice.py lemi3: "…עזרתם לְ" of the no-break take + "מיניק" of he-925a7a2eca70 + "להשלים את הגשר!" from its k⧉" with the ring of the k in כל turned down⧉	letter bridge
 כל הכבוד עזרתם למיניק לשלם על החבילה	⧉splice.py lemi3: "…עזרתם לְ" of the no-break take + "מיניק" of he-925a7a2eca70 + "לשלם על החבילה!" from its k⧉	toy store
 כל הכבוד עכשיו נסו לבד	⧉he-a77e04fc220e.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab (English course), end of a unit
 כל הכבוד עכשיו קוראים לבד בלי צליל	⧉he-c962635a2de3.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit
-כל הכבוד עליתם לרמה 2	⧉he-7425789a037e.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit, magic lab (English course), end of a unit
-כל הכבוד עליתם לרמה 3	⧉he-5ef87ffff8aa.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit, magic lab (English course), end of a unit
+כל הכבוד עליתם לרמה 2	⧉"כל הכבוד!" of he-7425789a037e.mp3 (approved, "סִיַּמְתֶּם יחידה!" cut out, the k ring turned down) + "עֲלִיתֶם {le.ʁa.ˈma|לרמה} 2!"⧉	magic lab, end of a unit, magic lab (English course), end of a unit
+כל הכבוד עליתם לרמה 3	⧉"כל הכבוד!" of he-5ef87ffff8aa.mp3 (approved, "סִיַּמְתֶּם יחידה!" cut out, the k ring turned down) + "עֲלִיתֶם {le.ʁa.ˈma|לרמה} 3!"⧉	magic lab, end of a unit, magic lab (English course), end of a unit
 כל הכבוד עליתם לרמה 4	⧉he-dd01678459c2.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit, magic lab (English course), end of a unit
 כל הכבוד עליתם לרמה 5	⧉he-2ec9843467ff.mp3 (approved) with "סִיַּמְתֶּם יחידה!" cut out⧉	magic lab, end of a unit, magic lab (English course), end of a unit
 כל מילה מתחילה בצליל הקשיבו לצליל הראשון	כל מילה מתחילה {be.ˈtslil|בצליל}. הַקְשִׁיבוּ לצליל הראשון.	magic lab (English course)
@@ -1226,6 +1241,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 לאט	לְאַט	picture games
 לאכול	לאכול	word
 לב	לב	word, catch shapes, magic lab word
+לבד	{le.ˈvad|לבד}	picture games
 לבחור	לבחור	word
 לבן	לבן	word
 לבנות	לבנות	word
@@ -1273,7 +1289,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 ליצן	ליצן	alphabet word
 לישון	לישון	word
 לכל אות באנגלית יש שתי צורות גדולה וקטנה	לכל אות באנגלית יש שתי צורות: גדולה וקטנה.	magic lab (English course)
-לכל אות יש שם ויש צליל הקשיבו קודם השם ואחר כך הצליל	לכל אות יש שֵׁם ויש צליל. הַקְשִׁיבוּ: קודם השם, ואחר כך הצליל.	magic lab (English course)
+לכל אות יש שם ויש צליל הקשיבו קודם השם ואחר כך הצליל	⧉"לכל אות יש שֵׁם ויש צליל. הַקְשִׁיבוּ: קודם השם, ואחר כך" of the approved take (he-a82ffd5b333e, to the middle of the ch of כך) + "{ha.ˈtslil|הצליל}." of "לכל אות יש שֵׁם ויש צליל. הַקְשִׁיבוּ: קודם השם, ואחר כך {ha.ˈtslil|הצליל}."⧉	magic lab (English course)
 לכתוב	לכתוב	word
 ללכת	ללכת	word
 למדוד	למדוד	word
@@ -1323,7 +1339,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 לעמוד	לעמוד	word
 לענות	לענות	word
 לעצור	לעצור	word
-לפני	לפני	word
+לפני	{lif.ˈnej|לפני}	word
 לפעמים אנחנו צריכים עזרה וזה בסדר גם אם קצת מתביישים אפשר להרים את היד ולבקש עזרה מהמורה לא חייבים להסתדר עם הכול לבד	לפעמים אנחנו צריכים עזרה, וזה בסדר! גם אם קצת מתביישים, אפשר להרים את היד ולבקש עזרה {me.ha.mo.ˈʁa|מהמורה}. לא חייבים להסתדר עם הכול לבד.	cinema
 לפעמים הסימן נמצא על האות ו או בתוכה ואז קוראים אותה יחד עם האות שלפניה	לפעמים הסימן נמצא על האות {ˈvav|וו} או בתוכה, ואז קוראים אותה יחד עם האות שלפניה.	magic lab
 לפעמים שתי אותיות מתחברות ועושות צליל אחד חדש	לפעמים שתי אותיות מתחברות ועושות צליל אחד חדש.	magic lab (English course)
@@ -1361,6 +1377,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 מאחורי	מאחורי	word
 מאתיים	מאתיים	word
 מבוך	מָבוֹךְ	word
+מבולגן	{me.vul.ˈgan|מבולגן}	picture games
 מבוסס ראיות	מבוסס ראיות	word
 מבחנה	מַבְחֵנָה	word
 מברשת שיניים	מברשת שיניים	word
@@ -1390,9 +1407,10 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 מונקו	{ˈmonako|מונקו}	word
 מועד אחרון	מועד אחרון	word
 מורה	מורה	word
+מושך	{mo.ˈʃeχ|מושך}	picture games
 מושלם	מושלם	word
 מזג אוויר	מזג אוויר	word
-מזגן	מזגן	word
+מזגן	{maaz.ˈgan|מזגן}	word
 מזוודות	מזוודות	word
 מזלג כוונון	{mazˈleg kivˈnun|מזלג כוונון}	word
 מזנון	מזנון	word
@@ -1443,9 +1461,9 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 מיניק יושב על הכסא	{ˈmi.nɪk|מיניק} ⏸50→40 יוֹשֵׁב עַל הַכִּסֵּא.	magic lab sentence
 מיניק יושב על כסא אדם	{ˈmi.nɪk|מיניק} ⏸50→40 יוֹשֵׁב עַל כִּסֵּא אָדֹם.	magic lab sentence
 מיניק יושב על כסא כחל	{ˈmi.nɪk|מיניק} ⏸50→40 יוֹשֵׁב עַל כִּסֵּא כָּחֹל.	magic lab sentence
-מיניק יצא לחצר בהפסקה	{ˈmi.nɪk|מיניק} ⏸50→40 יצא לחצר {ba.haf.sa.ˈka|בהפסקה}.	cinema
+מיניק יצא לחצר בהפסקה	⧉splice.py row 4 again: name of he-fec395cdf56f + "{ˈmi.nɪk|מיניק} יצא {laa.χa.ˈtseʁ|לחצר} {ba.haf.sa.ˈka|בהפסקה}." from its k, the a of "la" 37 ms shorter⧉	cinema
 מיניק לובש חלצה ירקה	{ˈmi.nɪk|מיניק} ⏸50→40 לוֹבֵשׁ חֻלְצָה יְרֻקָּה.	magic lab sentence
-מיניק לובש חלצה כחלה	{ˈmi.nɪk|מיניק} ⏸50→40 לוֹבֵשׁ חֻלְצָה כְּחֻלָּה.	magic lab sentence
+מיניק לובש חלצה כחלה	⧉name of he-fec395cdf56f + "{ˈmi.nɪk|מיניק} לוֹבֵשׁ {χul.ˈtsa|חולצה} כְּחֻלָּה." from its k⧉	magic lab sentence
 מיניק לובש חלצה צהבה	{ˈmi.nɪk|מיניק} ⏸50→40 לוֹבֵשׁ חֻלְצָה צְהֻבָּה.	magic lab sentence
 מיניק מחבר את הצלילים ויוצר מילה הקשיבו	{ˈmi.nɪk|מיניק} ⏸50→40 מחבר את הצלילים ויוצר מילה. הַקְשִׁיבוּ!	magic lab (English course)
 מיניק ניצח	{ˈmi.nɪk|מיניק} ניצח!	soccer
@@ -1488,21 +1506,22 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 מלח	מַלָּח	word
 מלך	מֶלֶךְ	word, alphabet word, magic lab word
 מלכה	מלכה	word, alphabet word, magic lab word
-מלפפון	מלפפון	word, magic lab word
+מלפפון	{me.la.fee.ˈfoon|מלפפון}	word, magic lab word
 מנגו	מנגו	word
 מנגולד	מנגולד	word
 מנדרינה	מַנְדָּרִינָה	word
 מנה	מנה	word
 מנהל	מנהל	word
-מנורה	מנורה	word
+מנורה	{me.no.ʁaa|מנורה}	word
 מנטה	מנטה	word
 מנסרה	{min.sa.ˈʁa|מנסרה}	word
 מנעול	מנעול	word
 מסביב	מסביב	word
 מסגרת	מסגרת	word
+מסודר	{me.su.ˈdaʁ|מסודר}	picture games
 מסך	מסך	word
 מסלול הקפה	מסלול {ha.ka.ˈfa|הקפה}	word
-מסלול טיול	מסלול טיול	word
+מסלול טיול	{maas.ˈlul|מסלול} טיול	word
 מסעדה	מסעדה	word
 מספריים	מספריים	word
 מספרים	{mis.pa.ˈʁa.jim|מִסְפָּרַיִם}	magic lab word
@@ -1515,6 +1534,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 מעולה	מעולה	encouragement
 מעט	מְעַט	picture games
 מעיל	מעיל	picture games
+מעל	{me.ˈal|מעל}	picture games
 מעצב	מעצב	word
 מערב	מערב	word
 מפוחית	מפוחית	word
@@ -1539,7 +1559,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 מצאו את האות י	{mits.ˈu|מצאו} את האות יוֹד	catch letters
 מצאו את האות כ	{mits.ˈu|מצאו} את האות כָּף	catch letters
 מצאו את האות כ' סופית	{mits.ˈu|מצאו} את האות כָּף סוֹפִית	catch letters
-מצאו את האות ל	{mits.ˈu|מצאו} את האות {ˈlamed|לָמֵד}	catch letters
+מצאו את האות ל	{mits.ˈu|מצאו} את האות {ˈlam.ed|למד}	catch letters
 מצאו את האות מ	{mits.ˈu|מצאו} את האות מֵם	catch letters
 מצאו את האות מ' סופית	{mits.ˈu|מצאו} את האות מֵם סוֹפִית	catch letters
 מצאו את האות נ	{mits.ˈu|מצאו} את האות נוּן	catch letters
@@ -1678,7 +1698,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 מצאו בכתב את האות י	{mits.ˈu|מצאו} {biχ.ˈtav|בכתב} את האות יוֹד	catch letters
 מצאו בכתב את האות כ	{mits.ˈu|מצאו} {biχ.ˈtav|בכתב} את האות כָּף	catch letters
 מצאו בכתב את האות כ' סופית	{mits.ˈu|מצאו} {biχ.ˈtav|בכתב} את האות כָּף סוֹפִית	catch letters
-מצאו בכתב את האות ל	{mits.ˈu|מצאו} {biχ.ˈtav|בכתב} את האות {ˈlamed|לָמֵד}	catch letters
+מצאו בכתב את האות ל	{mits.ˈu|מצאו} {biχ.ˈtav|בכתב} את האות {ˈlam.ed|למד}	catch letters
 מצאו בכתב את האות מ	{mits.ˈu|מצאו} {biχ.ˈtav|בכתב} את האות מֵם	catch letters
 מצאו בכתב את האות מ' סופית	{mits.ˈu|מצאו} {biχ.ˈtav|בכתב} את האות מֵם סוֹפִית	catch letters
 מצאו בכתב את האות נ	{mits.ˈu|מצאו} {biχ.ˈtav|בכתב} את האות נוּן	catch letters
@@ -1697,7 +1717,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 מצוין	מצוין	encouragement
 מצטער	מצטער	word
 מצלמה	מצלמה	word, magic lab word
-מצנח	מצנח	word
+מצנח	{maats.ˈne.aχ|מצנח}	word
 מצפן	{matsˈpen|מצפן}	word
 מצרים	מצרים	word
 מקביל	מקביל	word
@@ -1719,7 +1739,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 מרק	מרק	word, magic lab word
 מרק עוף	מרק עוף	word
 משאב	משאב	word
-משאית	משאית	word, magic lab word
+משאית	⧉mashait.py: {maa.saa.ˈʔiit|משאית} said alone (Azure PCM), the a of "maa" 110 -> 60 ms and the a of "saa" 80 -> 50 ms (their F1 >= 640 runs) by whole pitch periods (matches 0.97-0.99); IT and its falling end as said⧉	word, magic lab word
 משוב	משוב	word
 משולש	משולש	word, catch shapes
 משושה	{me.ʃu.ˈʃe|משושה}	word, catch shapes
@@ -1732,7 +1752,8 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 משפט נושא	משפט נושא	word
 משקפת	משקפת	word
 מתומן	מתומן	word
-מתחת	מתחת	word
+מתוק	{ma.ˈtok|מתוק}	picture games
+מתחת	מתחת	word, picture games
 מתכון	מתכון	word
 מתכנת	מתכנת	word
 מתנדב	מתנדב	word
@@ -1762,6 +1783,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 נכון מיניק היה מודאג כשלא מצא את המחק שלו	⧉splice.py row 5: "נכון!" of this take + name of he-fec395cdf56f + "{ˈmi.nɪk|מיניק} היה מודאג…" from its k⧉	cinema
 נכון מיניק התרגש לקראת היום הראשון שלו בבית הספר טבעי להתרגש כשמתחילים משהו חדש	⧉splice.py row 6: "נכון!" of this take + name of he-93091a54fe95 + "{ˈmi.nɪk|מיניק} התרגש…" from its k⧉	cinema
 נכון מיניק נרגע אחרי שהמורה עזרה לו	⧉splice.py row 7: "נכון!" of this take + name of he-fec395cdf56f + "{ˈmi.nɪk|מיניק} נרגע…" from its k⧉	cinema
+נמוך	{na.ˈmuχ|נמוך}	picture games
 נמר	נמר	word, alphabet word, magic lab word
 נסו שוב	{na.ˈsu|נסו} שוב!	catch games
 נסיך	נסיך	word, magic lab word
@@ -1819,6 +1841,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 סרגל	סרגל	word, magic lab word
 סתיו	סתיו	word
 ע	עַיִן	letter
+עבה	{a.ˈve|עבה}	picture games
 עבר	עבר	word
 עברית	עברית	word
 עגבנייה	עגבנייה	word
@@ -1828,6 +1851,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 עוגיה	{ʔu.gi.ˈja|עוּגִיָּה}	magic lab word
 עוגייה	עוגייה	word
 עולם	עולם	alphabet word
+עומד	{o.ˈmed|עומד}	picture games
 עורך דין	עורך דין	word
 עז	{ʔez|עז}	word, magic lab word
 עזרו למיניק להכין הזמנה	{ʔiz.ˈʁu|עזרו} {le.ˈmi.nɪk|למיניק} ⏸50→40 להכין הזמנה!	toy store
@@ -1853,8 +1877,8 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 עכשיו תורכם	⧉"עכשיו תורכם!" of the approved "עכשיו תורכם! כמה מחיאות כפיים יש במילה?"⧉	magic lab, magic lab (English course)
 עכשיו תורכם כמה מחיאות כפיים יש במילה	עכשיו {toʁ.ˈχem|תורכם}! כמה מְחִיאוֹת כפיים יש בַּמִּילָה?	syllables
 על	על	word
-עליתם לרמה 2	עֲלִיתֶם לרמה 2!	magic lab, end of a unit, magic lab (English course), end of a unit
-עליתם לרמה 3	עֲלִיתֶם לרמה 3!	magic lab, end of a unit, magic lab (English course), end of a unit
+עליתם לרמה 2	עֲלִיתֶם {le.ʁa.ˈma|לרמה} 2!	magic lab, end of a unit, magic lab (English course), end of a unit
+עליתם לרמה 3	עֲלִיתֶם {le.ʁa.ˈma|לרמה} 3!	magic lab, end of a unit, magic lab (English course), end of a unit
 עליתם לרמה 4	עֲלִיתֶם לרמה 4!	magic lab, end of a unit, magic lab (English course), end of a unit
 עליתם לרמה 5	עֲלִיתֶם לרמה 5!	magic lab, end of a unit, magic lab (English course), end of a unit
 עם כיוון השעון	עם {ki.ˈvun|כיוון} השעון	word
@@ -1865,6 +1889,8 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 עץ	עץ	word, alphabet word, magic lab word
 עצוב	עצוב	word
 עצמאות	עצמאות	word
+עקום	{a.ˈkum|עקום}	picture games
+ער	{ˈeʁ|ער}	picture games
 ערב	ערב	word
 ערבית	ערבית	word
 עשירית	עשירית	word
@@ -1917,7 +1943,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 פברואר	פברואר	word
 פודינג	פודינג	word
 פודקאסט	{ˈpodkast|פודקאסט}	word
-פולין	פולין	word
+פולין	{po.ˈlin|פולין}!	word
 פורטוגזית	פורטוגזית	word
 פורטוגל	פורטוגל	word
 פח מחזור	פַּח מִחְזוּר	word
@@ -1969,6 +1995,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 צבעים	צבעים	picture games
 צהוב	צהוב	word
 צהריים	צהריים	word
+צוחק	{tso.ˈχek|צוחק}	picture games
 צומת	צומת	word
 ציאן	צִיאָן	word
 ציטוט	ציטוט	word
@@ -1976,26 +2003,29 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 צלחת	צלחת	word, magic lab word
 צלם	צלם	word
 צנון	{tsnon|צנון}	word
+צעיר	{tsa.ˈiʁ|צעיר}	picture games
 צעצוע	צעצוע	word
+צף	{tsaf|צף}	picture games
 צפון	צפון	word
 צפון מזרח	צפון-מזרח	word
 צפון מערב	צפון-מערב	word
 צפור	צִפּוֹר	magic lab word
 צפרדע	צפרדע	word, magic lab word
+צר	{tsaʁ|צר}	picture games
 צריך ארבע בובות	צריך ארבע בובות.	toy store
 צריך ארבע מכוניות	צריך ארבע מכוניות.	toy store
 צריך ארבע סירות	צריך ארבע סירות.	toy store
 צריך ארבע קוביות	צריך ארבע קוביות.	toy store
 צריך ארבע רכבות	צריך ארבע רכבות.	toy store
-צריך ארבעה ברווזים	צריך ארבעה ברווזים.	toy store
+צריך ארבעה ברווזים	⧉splice_duck.py: צריך ארבעה to the closure of the b of ברווזים (Azure PCM of "צריך ארבעה {baaʁ.va.ˈzim|ברווזים}."), then the approved "חמישה ברווזים" (he-e8457d4ee90e, its source WAV) from the closure of its b, 5 ms crossfade⧉	toy store
 צריך ארבעה דובים	צריך ארבעה דובים.	toy store
 צריך ארבעה כדורים	צריך ארבעה כדורים.	toy store
 צריך ארבעה רובוטים	צריך ארבעה רובוטים.	toy store
 צריך ארבעה תופים	צריך ארבעה {tu.ˈpim|תופים}.	toy store
 צריך בובה אחת	צריך בובה אחת.	toy store
-צריך ברווז אחד	צריך ברווז אחד.	toy store
+צריך ברווז אחד	צריך {baaʁ.vaz|ברווז} אחד.	toy store
 צריך דובי אחד	צריך {ˈdu.bi|דובי} אחד.	toy store
-צריך חמישה ברווזים	צריך חמישה ברווזים.	toy store
+צריך חמישה ברווזים	⧉splice_duck.py: צריך חמישה to the closure of the b of ברווזים (Azure PCM of "צריך חמישה {baaʁ.va.ˈzim|ברווזים}."), then the approved "חמישה ברווזים" (he-e8457d4ee90e, its source WAV) with the r after its BA 60 -> 30 ms by whole pitch periods (short/he-e8457d4ee90e-r30.wav, matches 0.99), from the closure of its b, 5 ms crossfade⧉	toy store
 צריך חמישה דובים	צריך חמישה דובים.	toy store
 צריך חמישה כדורים	צריך חמישה כדורים.	toy store
 צריך חמישה רובוטים	צריך חמישה רובוטים.	toy store
@@ -2016,7 +2046,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 צריך שלוש סירות	צריך שלוש סירות.	toy store
 צריך שלוש קוביות	צריך שלוש קוביות.	toy store
 צריך שלוש רכבות	צריך שלוש רכבות.	toy store
-צריך שלושה ברווזים	צריך שלושה ברווזים.	toy store
+צריך שלושה ברווזים	⧉splice_duck.py: צריך שלושה to the closure of the b of ברווזים (Azure PCM of "צריך שלושה {baaʁ.va.ˈzim|ברווזים}."), then the approved "חמישה ברווזים" (he-e8457d4ee90e, its source WAV) from the closure of its b, 5 ms crossfade⧉	toy store
 צריך שלושה דובים	צריך שלושה דובים.	toy store
 צריך שלושה כדורים	צריך שלושה כדורים.	toy store
 צריך שלושה רובוטים	צריך שלושה רובוטים.	toy store
@@ -2042,7 +2072,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 קובייה אחת	קובייה אחת	toy store
 קולרבי	קולרבי	word
 קומפוסט	קומפוסט	word
-קומקוואט תפוז סיני	קומקוואט (תפוז סיני)	word
+קומקוואט תפוז סיני	{kum.ˈkvat|קומקוואט}, תפוז {ˈsi.ni|סיני}	word
 קונסולת משחקים	קונסולת משחקים	word
 קוסם	קוסם	word, magic lab word
 קוף	קוף	word, magic lab word
@@ -2056,10 +2086,11 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 קיווי	קיווי	word
 קיוי	{ˈki.wi|קיוי}	magic lab word
 קייל	קֵייל	word
-קיץ	קיץ	word
+קיץ	קיץ	word, picture games
 קיש	קיש	word
 קישוא	קישוא	word
 קישור	קישור	word
+קל	{kal|קל}	picture games
 קליבר	קליבר	word
 קליידוסקופ	{klej.dos.ˈkop|קליידוסקופ}	word
 קלמנטינה	קלמנטינה	word
@@ -2075,10 +2106,11 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 קראו את החלקים אחד אחרי השני ובחרו את התמונה	{kiʁ.ˈʔu|קראו} את החלקים אחד אחרי השני {u.viχ.ˈʁu|ובחרו} את התמונה:	magic lab
 קראו את הצלילים יחד איזו תמונה זו	{kiʁ.ˈʔu|קראו} את הצלילים יחד. איזו תמונה זו?	magic lab (English course)
 קראו בעצמכם איזו מילה מתחילה בצליל הזה	{kiʁ.ˈʔu|קראו} בעצמכם: איזו מילה מתחילה {ba.ˈtslil|בצליל} הזה?	magic lab
-קרוב	קרוב	word
+קרוב	קרוב	word, picture games
 קרוב משפחה	{kʁov|קרוב} מִשְׁפָּחָה	word
 קרם הגנה	קרם הגנה	word
 קרפ	קרפ	word
+קשה	{ka.ˈʃe|קשה}	picture games
 קשר	קשר	word
 ר	רֵישׁ	letter
 ראוטר	{ˈʁaʊ.təʁ|ראוטר}	word
@@ -2098,15 +2130,19 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 רומניה	רומניה	word
 רוסיה	רוסיה	word
 רוסית	רוסית	word
+רועש	{ʁo.ˈeʃ|רועש}	picture games
 רופא	רופא	word, magic lab word
 רופא שיניים	רופא שיניים	word
 רוקח	רוקח	word
-רחוק	רחוק	word
+רחב	{ʁa.ˈχav|רחב}	picture games
+רחוק	רחוק	word, picture games
 רחפן	רַחְפָן	word
+רטוב	רטוב	picture games
 ריבה	ריבה	word
 ריבוע	ריבוע	word, catch shapes
 רימון	רימון	word
 ריק	{ʁek|ריק}	picture games
+רך	{ʁaχ|רך}	picture games
 רכבת	רכבת	word, alphabet word, magic lab word
 רכבת אחת	רכבת אחת	toy store
 רמון	רִמּוֹן	magic lab word
@@ -2115,6 +2151,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 רציף	רציף	word
 רק הצעצועים שבהזמנה נכנסים לסל	רק הצעצועים שבהזמנה נכנסים {laa.ˈsaal|לסל}.	toy store
 רקדנית	רקדנית	word
+רקוב	{ʁa.ˈkuv|רקוב}	picture games
 רשות	רֶשׁוּת	word
 רשימת בדיקה	רשימת בדיקה	word
 רשימת מרכיבים	רשימת מרכיבים	word
@@ -2122,6 +2159,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 ש	{ʃin|שין}	letter
 שאלוט	{ʃaˈlot|שאלוט}	word
 שבוע	שָׁבוּעַ	word
+שבור	{ʃa.ˈvuʁ|שבור}	picture games
 שבלול	שבלול	alphabet word, magic lab word
 שבע	שבע	word, catch numbers
 שבע ועוד אחת זה שמונה לא עשר	שבע ועוד אחת זה {ʃmo.ˈne|שמונה}, לא {ˈʔe.seʁ|עשר}.	toy store
@@ -2154,15 +2192,16 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 שוויון	שוויון	tic-tac-toe
 שוויץ	שוויץ	word
 שוטר	שוטר	word, magic lab word
-שולחן	שולחן	word
+שולחן	{ʃul.ˈχan|שֻׁלְחָן}	word
 שולחן כתיבה	שולחן כתיבה	word
 שום	שום	word, magic lab word
 שומר	שומר	word
 שועל	שועל	word, magic lab word
 שופט	שופט	word, magic lab word
 שוקולד	שוקולד	word, magic lab word
+שוקע	{ʃo.ˈke.a|שוקע}	picture games
 שורש פטרוזיליה	שורש פטרוזיליה	word
-שושנת רוחות	שושנת רוחות	word
+שושנת רוחות	⧉join.py: {ʃo.ʃa.ˈnat ʁu.χot|שושנת רוחות} (Azure PCM) to 30 ms into the closure of the t of שושנת, then the app's {ʃo.ˈʃa.nat ʁu.ˈχot|שושנת רוחות} (he-db270142ec03 as it was, kept by the owner's page-2 note) from 10 ms before the release of its t: its רוחות sample for sample⧉	word
 שזיף	שזיף	word
 שחור	שחור	word
 שחקן	שחקן	word, magic lab word
@@ -2216,6 +2255,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 שלט	שֶׁלֶט	word
 שלט רחוק	שַׁלָּט רָחוֹק	word
 שליש	שליש	word
+שלם	{ʃa.ˈlem|שלם}	picture games
 שמאלה	שמאלה	word
 שמונה	שמונה	word, catch numbers
 שמונה ועוד אחת זה תשע לא עשר	{ʃmo.ˈne|שמונה} ועוד אחת זה תשע, לא {ˈʔe.seʁ|עשר}.	toy store
@@ -2244,6 +2284,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 שמיכה	שמיכה	word, magic lab word
 שמיר	שמיר	word
 שמש	שמש	word, magic lab word
+שמשי	{ʃim.ˈʃi|שמשי}	picture games
 שנה	שנה	word
 שנהב	שנהב	word
 שני ברווזים	שני ברווזים	toy store
@@ -2259,6 +2300,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 שעון חכם	שעון חכם	word
 שעועית	שעועית	word
 שעת השינה	שעת השינה	word
+שקט	{ʃa.ˈket|שקט}	picture games
 שקע חשמל	שקע חשמל	word
 שרברב	{ʃʁavˈʁav|שרברב}	word
 שריון	שריון	word
@@ -2280,8 +2322,8 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 שתי סירות	שתי סירות	toy store
 שתי קוביות	שתי קוביות	toy store
 שתי רכבות	שתי רכבות	toy store
-שתי תנועות יכולות לעבוד יחד כצוות ולעשות צליל אחד	שתי תנועות יכולות לעבוד יחד כצוות ולעשות צליל אחד.	magic lab (English course)
-שתייה מספקת	שתייה מספקת	word
+שתי תנועות יכולות לעבוד יחד כצוות ולעשות צליל אחד	שתי תנועות יכולות לעבוד יחד {ke.ˈtse.vet|כצוות} ולעשות צליל אחד.	magic lab (English course)
+שתייה מספקת	שתייה {maas.ˈpe.ket|מספקת}	word
 שתיים	שתיים	word, catch numbers
 שתים עשרה	{ʃtejm.es.ˈʁe|שתים עשרה}	catch numbers
 ת	{tav|תָּיו}	letter
@@ -2326,7 +2368,7 @@ toystore wrong pay costs החבילה עולה תשע עשרה	✂134-1715/0,0�
 תפוח אדמה	תפוח אדמה	word
 תצפית	תצפית	word
 תקציב	תקציב	word
-תרגום	תרגום	word
+תרגום	{taʁ.ˈgum|תרגום}	word
 תרופה	תרופה	word
 תרמוסטט	{teʁmosˈtat|תרמוסטט}	word
 תרנגולת	{taʁ.ne.ˈgoː.let|תרנגולת}	word

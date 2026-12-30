@@ -1384,7 +1384,9 @@ struct ShareText: Identifiable {
         resultHeading = tr("Game over!", "המשחק נגמר!")
         resultPraise = r.elapsed >= 600 ? tr("What a game!", "איזה משחק!") : ""
         let winnerNames = r.winners.compactMap { id in e.actor(id).map { RuleText.name($0, localId) } }.joined(separator: ", ")
-        resultTitle = (r.winners.count == 1 ? tr("Winner: ", "המנצח/ת: ") : tr("Winners: ", "המנצחים: ")) + winnerNames
+        // No winners line when nobody won: nobody scored (the game ended before it started, or everyone at 0: the owner,
+        // 2026-12-29).
+        resultTitle = r.winners.isEmpty ? "" : (r.winners.count == 1 ? tr("Winner: ", "המנצח/ת: ") : tr("Winners: ", "המנצחים: ")) + winnerNames
         resultLeague = activeLeagueRound
         let ordered = Kotlin.stableSorted(e.actors) { $0.penalties < $1.penalties }
         results = ordered.map { a in
@@ -1675,9 +1677,16 @@ struct ShareText: Identifiable {
         nicknameWordsID = nil
     }
 
-    /// The huddle's × (Android `setOnDismissListener { dismissedHuddle = serial }`).
+    /// The huddle's × (Android `setOnDismissListener { dismissedHuddle = serial }`). The vote no longer waits for this
+    /// player (the owner, 2026-12-29: after the × everyone waited the whole time for the house players): offline the
+    /// engine counts them as gone, online they cast a vote that changes nothing (`OnlineRoom.leaveHuddle`).
     func closeHuddle() {
-        if let serial = huddle?.serial { dismissedHuddle = serial }
+        if let serial = huddle?.serial {
+            dismissedHuddle = serial
+            if let e = gameView?.engine, e.phase == .huddle, e.huddleSerial == serial {
+                if let online { online.leaveHuddle() } else { e.leaveHuddle(localId) }
+            }
+        }
         hideHuddle()
     }
 

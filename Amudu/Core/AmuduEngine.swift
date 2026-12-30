@@ -34,6 +34,10 @@ final class AmuduEngine {
     var huddleTarget = ""
     var huddleSerial = 0
     var huddleDeadline = 0.0
+    /// The people who closed the nickname window without voting (the owner, 2026-12-29: after the X the game waited the
+    /// whole time for the house players). With everyone voted or gone, the vote ends at once. Offline only; online the
+    /// window that closes casts a vote that changes nothing (`OnlineRoom.leaveHuddle`).
+    var huddleLeft = Set<String>()
     var sharedPause = false
     /// Kotlin `recallAt`: when a house player who caught a name call makes the next call (0 when not scheduled).
     var recallAt = 0.0
@@ -648,7 +652,12 @@ final class AmuduEngine {
         if ball.burst { return }
         let call = phase == .air || phase == .retrieve
         let wind = call ? GroundBounce.edgeWind(ball, config, windVector) : windVector
-        BallFlight.advance(&ball, call ? dt * CallLob.timeWarp(config.scene, ball.height) : dt, config.scene.gravity, wind)
+        BallFlight.advance(&ball, call ? dt * CallLob.timeWarp(config.scene, ball.height, ball.vz, slowCatch()) : dt, config.scene.gravity, wind)
+    }
+
+    /// The name-call ball comes down slower to a person (`CallLob.timeWarp`); guests see the same (`MotionState.slowCatch`).
+    func slowCatch() -> Bool {
+        return phase == .air && ball.bounces == 0 && ball.holder == nil && actor(called)?.member.bot == false
     }
 
     private func ground() {
@@ -690,8 +699,7 @@ final class AmuduEngine {
         if phase == .huddle {
             if !onlineHuddles {
                 botsHuddle()
-                let voted = activeActors.filter { $0.member.id != huddleTarget }.allSatisfy { votes[$0.member.id] != nil }
-                if time >= huddleDeadline || (time - phaseAt >= 2.0 && voted) { finishHuddleLocal() }
+                if time >= huddleDeadline || huddleDecided() { finishHuddleLocal() }
             }
             return
         }
@@ -1091,6 +1099,7 @@ final class AmuduEngine {
         huddleDeadline = time + config.huddleSeconds
         suggestions.removeAll()
         votes.removeAll()
+        huddleLeft.removeAll()
         transition(.huddle)
         for a in actors { a.nextThink = time + random.nextDouble(0.8, 2.0) }
         // No global spoken announcement: the target gets an ordinary between-round pause.
@@ -1109,6 +1118,20 @@ final class AmuduEngine {
         suggestions[key] = word
         votes[uid] = key
         return true
+    }
+
+    /// Everyone who may vote has voted or left the window; the house players vote within a few seconds. Never in the
+    /// first 2 s, so the window is seen. When every person has left, the house players' votes no longer wait for anyone.
+    func huddleDecided() -> Bool {
+        if time - phaseAt < 2.0 { return false }
+        return activeActors.filter { $0.member.id != huddleTarget }.allSatisfy { votes[$0.member.id] != nil || huddleLeft.contains($0.member.id) }
+    }
+
+    /// `uid` closed the nickname window without voting: the vote does not wait for them.
+    @discardableResult
+    func leaveHuddle(_ uid: String) -> Bool {
+        if phase != .huddle || uid == huddleTarget || actor(uid)?.active != true || actor(uid)?.member.bot == true || votes[uid] != nil { return false }
+        return huddleLeft.insert(uid).inserted
     }
 
     @discardableResult
@@ -1195,7 +1218,9 @@ final class AmuduEngine {
         let low = eligible.map { $0.penalties }.min()
         var penalties: [String: Int] = [:]
         for a in actors { penalties[a.member.id] = a.penalties }
-        let winners = eligible.filter { $0.penalties == low }.map { $0.member.id }
+        // Nobody has a point (the game ended before it started, or with everyone at 0): nobody won (the owner, 2026-12-29).
+        let nobodyScored = actors.allSatisfy { $0.penalties == 0 }
+        let winners = nobodyScored ? [] : eligible.filter { $0.penalties == low }.map { $0.member.id }
         result = Outcome(id: id, penalties: penalties, winners: winners, elapsed: time)
         transition(.finished)
         emit("finish", "")

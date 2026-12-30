@@ -27,7 +27,7 @@ on:
         type: boolean
         default: false
       subscription_price:
-        description: Subscription only. The owner's monthly price in Israel, shekels (e.g. 29.90); Apple equalizes the rest
+        description: Subscription only. The owner's monthly price in the file's base country (Israel in shekels, e.g. 29.90, unless priceBaseTerritory names USA); Apple equalizes the rest
         required: false
         default: ""
       codes:
