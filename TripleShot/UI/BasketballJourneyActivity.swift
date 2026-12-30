@@ -94,7 +94,7 @@ final class BasketballJourneyActivity: AActivity {
         if intent.getStringExtra("page") == "settings" { settings() } else { brief() }
         onBackPressedDispatcher.addCallback(self, AOnBackPressedCallback(true) { [weak self] _ in
             guard let self = self else { return }
-            if self.page == "game" { self.save(); self.brief() } else if self.page == "list" { self.brief() } else { self.finish() }
+            if self.page == "game" { self.save(); self.brief() } else if self.page == "list" { self.brief() } else { self.leave() }
         })
     }
 
@@ -153,7 +153,7 @@ final class BasketballJourneyActivity: AActivity {
         closeRow.setPadding(0, dp(v: 1), 0, dp(v: 8))
         let close = button(s: tr(en: "Back", hebrew: "חזרה")) { [weak self] in
             guard let self = self else { return }
-            if self.page == "list" { self.brief() } else { self.finish() }
+            if self.page == "list" { self.brief() } else { self.leave() }
         }
         TripleShotControls.icon(button: close, kind: "close", label: tr(en: "Back", hebrew: "חזרה")); close.setTag("fixed-close"); TripleShotControls.keepInCorner(button: close)
         closeRow.addView(close, ALinearLayout.LayoutParams(dp(v: 52), dp(v: 52)))
@@ -407,8 +407,22 @@ final class BasketballJourneyActivity: AActivity {
         }
         let body = card(title: tr(en: "Well played!", hebrew: "כל הכבוד!")); body.addView(label(s: "\u{2605} \u{2605} \u{2605}", size: 44)); body.addView(label(s: name(s: p.stage), size: 25))
         body.addView(label(s: tr(en: "You practised a real basketball skill. Your next challenge is ready.", hebrew: "התאמנתם במיומנות כדורסל אמיתית. האתגר הבא מחכה לכם.")))
-        action(body: body, s: tr(en: "Next challenge", hebrew: "האתגר הבא")) { [weak self] in self?.brief() }
-        action(body: body, s: tr(en: "Practise again", hebrew: "מתאמנים שוב")) { [weak self] in self?.start(step: p.step) }
+        // A finished stage: leaving its result may show the free game's ad (GameEndAds), then goes on (Android cc31da2).
+        GameEndAds.gameFinished()
+        action(body: body, s: tr(en: "Next challenge", hebrew: "האתגר הבא")) { [weak self] in
+            guard let self = self else { return }
+            GameEndAds.afterGame(self) { [weak self] in
+                guard let self = self else { return }
+                if !self.isFinishing && self.page == "result" { self.brief() }
+            }
+        }
+        action(body: body, s: tr(en: "Practise again", hebrew: "מתאמנים שוב")) { [weak self] in
+            guard let self = self else { return }
+            GameEndAds.afterGame(self) { [weak self] in
+                guard let self = self else { return }
+                if !self.isFinishing && self.page == "result" { self.start(step: p.step) }
+            }
+        }
     }
 
     private func settings() {
@@ -439,6 +453,11 @@ final class BasketballJourneyActivity: AActivity {
             ShootingControlsWindow.showChooser(context: self, onChosen: { _ in showControls() })
         }
         showControls(); body.addView(controlsNow)
+        // No ads (owner, 2026-12-29): the same window as Home's No ads button (Android cc31da2).
+        action(body: body, s: getString(R.string.no_ads_button)) { [weak self] in
+            guard let self = self else { return }
+            NoAdsActivity.open(self)
+        }
         action(body: body, s: tr(en: "Rate this app", hebrew: "דירוג האפליקציה")) { [weak self] in
             self?.adult(action: { [weak self] in
                 guard let self = self else { return }
@@ -463,6 +482,18 @@ final class BasketballJourneyActivity: AActivity {
         // `(0 until childCount).map { getChildAt(it) }.filterIsInstance<Button>().takeLast(3)`: Rate, Share, Feedback.
         let buttons = kuntil(0, body.childCount).compactMap { body.getChildAt($0) as? AButton }
         for (i, b) in buttons.suffix(3).enumerated() { FamilyMenu.style(v: b, color: colors[i]) }
+    }
+
+    /** Closes the screen; from a finished stage's result the free game's ad may come first (GameEndAds, cc31da2). */
+    private func leave() {
+        if page == "result" {
+            GameEndAds.afterGame(self) { [weak self] in
+                guard let self = self else { return }
+                if !self.isFinishing { self.finish() }
+            }
+        } else {
+            finish()
+        }
     }
 
     private func adult(action: @escaping () -> Void) { FamilyBridge.adultGate(self, action) }

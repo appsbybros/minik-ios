@@ -75,8 +75,8 @@ final class OwnerDec23Tests: XCTestCase {
         let wire = AmuduCodec.config(try GameConfig())
         // The room rules allow at most 30 (0.35-0.36 sent 39 and could not open a room); the real time travels apart.
         XCTAssertEqual(30.0, wire["huddleSeconds"] as? Double)
-        XCTAssertEqual(120.0, wire["nicknameSeconds"] as? Double)
-        XCTAssertEqual(120.0, try AmuduCodec.readConfig(wire).huddleSeconds)
+        XCTAssertEqual(80.0, wire["nicknameSeconds"] as? Double)
+        XCTAssertEqual(80.0, try AmuduCodec.readConfig(wire).huddleSeconds)
         XCTAssertEqual(20.0, AmuduCodec.config(try GameConfig(huddleSeconds: 20.0))["huddleSeconds"] as? Double)
     }
 

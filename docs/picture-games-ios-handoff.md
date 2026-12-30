@@ -21,7 +21,7 @@ child and per learned language.
 | File | What |
 |---|---|
 | Sources/PictureGames/PictureGames.swift | PictureGame (raw values = LanguageActivityKind), PictureGameLanguage, PictureWord, PictureRound (wordsAfterRightAnswer), PictureGameProgress ("r=12;o=3;x=0") |
-| Sources/PictureGames/PictureGameBanks.swift | RhymeBank (22 English, 22 Hebrew families), OppositeBank (12 pairs), OddOneOutBank (18 sets, names), PictureGameAssets (Android drawable -> iOS image set) |
+| Sources/PictureGames/PictureGameBanks.swift | RhymeBank (22 English, 22 Hebrew families), OppositeBank (37 pairs: 25 added 2026-12-30), OddOneOutBank (18 sets, names), PictureGameAssets (Android drawable -> iOS image set) |
 | Sources/PictureGames/PictureRoundGenerator.swift | Android PictureRoundGenerator (pick, tiers, distractors, memory of 3 rounds) and PictureGameRandom (SplitMix64, seeded for tests and QA) |
 | Sources/PictureGames/PictureGameStorage.swift | PictureGameStoredKeys (`minik.picture-games.progress.v1.he` / `.en`), UserDefaults and memory stores |
 | Sources/PictureGames/PictureGameSession.swift | One visit: rounds, progress, the challenge for MultipleChoiceView, what is said |
@@ -29,7 +29,7 @@ child and per learned language.
 | Sources/PictureGames/PictureGameView.swift | PictureGameView (the hub's view) and PictureGameCardArt (menu picture) |
 | Sources/PictureGames/PictureGameQAScene.swift | QA scenes and PictureGameQAScreen |
 | Tests/ProductConfigurationTests/PictureGamesTests.swift | Android PictureGamesTest ported, plus page, speech, storage, reward, pause and recording checks |
-| Resources/LanguageActivityArt.xcassets/picture_game_*.imageset | 35 pictures (Android pic_*, broccoli, up, down) |
+| Resources/LanguageActivityArt.xcassets/picture_game_*.imageset | 85 pictures (Android pic_*, broccoli, up, down; 50 for the opposites added 2026-12-30) |
 | Resources/MinikVisuals.xcassets/minik_pretty_menu_{rhymes_en,rhymes_he,opposites,odd_one_out}.imageset | menu card pictures |
 
 Shared files changed (allowed for this port):
@@ -100,3 +100,26 @@ as a card).
 - The Hebrew clips must be recorded (the tool's `record`) and reviewed by the owner.
 - Android's generic "Great job! A new record was saved." toast (removed from WriteScreen in 30570a4) never
   existed on iOS: nothing to remove.
+
+## 25 more opposites (2026-12-30, Android 1.25.15)
+
+The owner: the opposites "repeat themselves too fast". Android feature/more-opposites, ported the same day:
+- OppositeBank: 25 more pairs (wet/dry, awake/asleep, summer/winter, heavy/light, in/out, loud/quiet, sunny/rainy,
+  hard/soft, thick/thin, high/low, over/under, sitting/standing, whole/broken, sweet/sour, laughing/crying,
+  wide/narrow, near/far, alone/together, pushing/pulling, floating/sinking, tidy/messy, straight/bent, fresh/rotten,
+  healthy/sick, young/old), with groups that keep near-opposites apart (testTwentyFiveMoreOpposites).
+- PictureRoundGenerator.memory(unlocked:): Opposites does not ask again about any of the last half of the unlocked
+  pairs (at least 3, at most keptKeys = 24); Rhymes and Odd One Out keep 3.
+- 50 image sets from the Android pictures (PNG of the same 512 px drawings).
+- Hila: 42 new clips, each word with its stress in IPA (hebrew_speech.py PICTURE_GAME_WORDS); 8 words keep the clip
+  the app already had (חורף, קרוב, בפנים, בחוץ, ביחד, רחוק, קיץ, מתחת). The owner has not heard them yet.
+- Minik Plus and Minik Plus English 1.25.15.
+
+## Bigger answer pictures on iPad (2026-12-30, Android 1.25.15)
+
+On a tablet the 2 x 2 answer grid took about half of the panel, with empty space under it. Android
+TabletPictureGrid grows the pictures until the grid is the phone's share of the width, or until the rows reach
+the statistics. On iOS, LanguageChoiceMetrics on iPad lets a picture grow from 177 points (x boardScale) up to
+the phone's share of the panel (269 of 353 points), at most 260 points. The height budget still applies, and a
+picture game's top picture grows with the answers. The rule covers the picture games and First Letter Pictures.
+iPhones keep 127 points. Not compiled yet; the compile check waits for the owner's OK.

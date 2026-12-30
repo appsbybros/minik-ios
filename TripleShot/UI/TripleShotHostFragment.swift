@@ -73,7 +73,22 @@ final class TripleShotHostFragment: AFragment {
         }
     }
 
-    func startGame(config: TripleShotGameConfig) {
+    /**
+     * The free game's ad (GameEndAds) may come first when this leaves a finished game's result: every way out of a
+     * result (to the menu, the league, the leaderboard or the next game) goes through here, and nothing else asks
+     * (Android cc31da2).
+     */
+    private func afterResult(_ action: @escaping () -> Void) {
+        guard let activity = activity else { return }
+        GameEndAds.afterGame(activity) { [weak self] in
+            guard let self = self else { return }
+            if self.isAdded { action() }
+        }
+    }
+
+    func startGame(config: TripleShotGameConfig) { afterResult { [weak self] in self?.startGameNow(config: config) } }
+
+    private func startGameNow(config: TripleShotGameConfig) {
         // Owner (2026-11-30): tapping Start must show something at once, not a frozen screen. Building the game
         // screen blocks the main thread for a moment, so the loading cover is drawn first and the game screen
         // is built right after that frame (the setup window closes meanwhile).
@@ -160,7 +175,9 @@ final class TripleShotHostFragment: AFragment {
         }
     }
 
-    func showLeague() {
+    func showLeague() { afterResult { [weak self] in self?.showLeagueNow() } }
+
+    private func showLeagueNow() {
         hideMatchLoading()
         BasketballSoundscape.scene(activity: requireActivity(), value: .MENU)
         childFragmentManager.popBackStack(nil, AFragmentManager.POP_BACK_STACK_INCLUSIVE)
@@ -181,7 +198,9 @@ final class TripleShotHostFragment: AFragment {
         }
     }
 
-    func showLeaderboard() {
+    func showLeaderboard() { afterResult { [weak self] in self?.showLeaderboardNow() } }
+
+    private func showLeaderboardNow() {
         BasketballSoundscape.scene(activity: requireActivity(), value: .MENU)
         runWhenPortraitReady {
             self.childFragmentManager.beginTransaction()
@@ -287,7 +306,9 @@ final class TripleShotHostFragment: AFragment {
         }
     }
 
-    func backToHome() {
+    func backToHome() { afterResult { [weak self] in self?.backToHomeNow() } }
+
+    private func backToHomeNow() {
         childFragmentManager.popBackStack(
             nil,
             AFragmentManager.POP_BACK_STACK_INCLUSIVE

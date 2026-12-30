@@ -8,13 +8,15 @@ Checks (one line each, then RESULT: PASS or FAIL):
              TripleShotTests target and the MinikTripleShot scheme; the Android label, application id and versions; the
              scene delegate the Info.plist names; the release script's naming rule; loose resources that the groups
              copy into the bundle root; the Firebase registration (committed, listed, allowed by .gitignore and
-             registered for this app) or its absence.
+             registered for this app) or its absence; the ads and No ads parts of Android cc31da2 (the shared Google
+             Mobile Ads adapter, the AdMob ids in one place, the access-code plist copied only from its one setting).
   ci         The Compile Check builds the app, compiles and runs TripleShotTests; the workflows start only by hand; the
              App Store Connect script and the release-configuration audit know the app.
   icon       The target's one app icon set: a 1024 x 1024 opaque RGB PNG, Android's art/store-ready/launcher-source.png
              scaled with Lanczos (the same framing as the Play icon).
   privacy    Resources/Privacy/TripleShot/PrivacyInfo.xcprivacy: no tracking; UserDefaults (CA92.1) and SystemBootTime
-             (35F9.1) exactly as the app code needs them; the online-play data types; no other required-reason API
+             (35F9.1) exactly as the app code needs them; the online-play data types and the agents' Purchase History
+             (not linked); no other required-reason API
              named in the app code (the same scan as Scripts/audit-release-configuration.ps1).
   family     The family catalogue entry "tripleshot" belongs to this bundle id and its art is bundled.
   resources  TripleShot/Res is what Scripts/tripleshot-sync-resources.py makes from Android (its --check).
@@ -58,7 +60,18 @@ IPAD_ORIENTATIONS = ["UIInterfaceOrientationPortrait", "UIInterfaceOrientationPo
                      "UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"]
 # Android res/values (the default resources) is Hebrew, res/values-en English.
 LOCALIZATIONS = ["he", "en"]
-FIREBASE_PRODUCTS = ["FirebaseCore", "FirebaseAuth", "FirebaseDatabase"]
+# Android cc31da2: online play (Core, Auth, Database), the access codes (Firestore of easycallandanswer) and the
+# interstitial between games (Google Mobile Ads, through the Minik apps' adapter).
+FIREBASE_PRODUCTS = ["FirebaseCore", "FirebaseAuth", "FirebaseDatabase", "FirebaseFirestore"]
+DEPENDENCIES = [("FirebaseApple", p) for p in FIREBASE_PRODUCTS] + [("GoogleMobileAds", "GoogleMobileAds")]
+AD_ADAPTER = "Sources/GoogleMobileAdsInterstitialService.swift"
+# Google's published iOS test ids (developers.google.com/admob/ios/test-ads), until the owner's AdMob ids.
+TEST_AD_APP = "ca-app-pub-3940256099942544~1458002511"
+TEST_AD_UNITS = {"ca-app-pub-3940256099942544/4411468910", "ca-app-pub-3940256099942544/1033173712"}
+CODES_PLIST_SETTING = "TRIPLE_SHOT_CODES_FIREBASE_PLIST_PATH"
+CODES_PLIST = "Config/Firebase/MinikTripleShotCodes/GoogleService-Info.plist"
+CODES_PLIST_RESOURCE = "CodesGoogleService-Info.plist"
+CODES_PROJECT = "easycallandanswer"
 # Scripts/audit-release-configuration.ps1: required-reason APIs outside the UserDefaults / SystemBootTime inventory.
 OTHER_REASON_APIS = re.compile(
     r"\b(mach_absolute_time|creationDate|modificationDate|fileModificationDate|contentModificationDateKey|"
@@ -262,6 +275,7 @@ def check_project(android):
         "TripleShot/Res/R.swift": {},
         "Family": {},
         PRIVACY: {"buildPhase": "resources"},
+        AD_ADAPTER: {},
     }
     for rel, keys in expected.items():
         entry = by_path.get(rel)
@@ -298,6 +312,9 @@ def check_project(android):
         "UIRequiresFullScreen": True,
         "UISupportedInterfaceOrientations": IPHONE_ORIENTATIONS,
         "UISupportedInterfaceOrientations~ipad": IPAD_ORIENTATIONS,
+        # The ads SDK and GameEndAds read the AdMob ids from the settings below.
+        "GADApplicationIdentifier": "$(MINIK_ADS_APPLICATION_IDENTIFIER)",
+        "MinikInterstitialAdUnitIdentifier": "$(MINIK_INTERSTITIAL_AD_UNIT_IDENTIFIER)",
     }
     for key, value in want.items():
         c.require(properties.get(key) == value, "Info.plist %s is %r, expected %r" % (key, properties.get(key), value))
@@ -324,8 +341,10 @@ def check_project(android):
     c.require("-ObjC" in str(settings.get("OTHER_LDFLAGS", "")).split(), "OTHER_LDFLAGS lacks -ObjC (Firebase)")
     c.require(os.path.isdir(path(ICON_SET)), ICON_SET + " is missing")
     products = [(d.get("package"), d.get("product")) for d in target.get("dependencies") or []]
-    c.require(products == [("FirebaseApple", p) for p in FIREBASE_PRODUCTS],
-              "dependencies are %r, expected FirebaseApple %s (Android has no ads or purchases)" % (products, FIREBASE_PRODUCTS))
+    c.require(products == DEPENDENCIES,
+              "dependencies are %r, expected %r (Android cc31da2: online play, access codes, the interstitial)" % (products, DEPENDENCIES))
+    ads = check_ads(c, settings)
+    codes = check_codes(c, target, settings)
 
     tests = targets.get(TESTS)
     if c.require(isinstance(tests, dict), "project.yml has no target " + TESTS):
@@ -371,7 +390,51 @@ def check_project(android):
             for name in files:
                 c.require(not name.startswith("GoogleService-Info"),
                           "%s/%s would be bundled; the registration lives at %s" % (base, name, FIREBASE_PLIST))
-    return c.done("%s, %s, scheme %s; Firebase %s" % (APP, TESTS, APP, firebase))
+    return c.done("%s, %s, scheme %s; Firebase %s; %s; %s" % (APP, TESTS, APP, firebase, ads, codes))
+
+
+def check_ads(c, settings):
+    """The AdMob ids live in one place (the target's settings): Google's test ids, or the owner's real pair."""
+    application = str(settings.get("MINIK_ADS_APPLICATION_IDENTIFIER", ""))
+    unit = str(settings.get("MINIK_INTERSTITIAL_AD_UNIT_IDENTIFIER", ""))
+    c.require(re.fullmatch(r"ca-app-pub-\d{16}~\d{10}", application),
+              "MINIK_ADS_APPLICATION_IDENTIFIER %r is not an AdMob app id" % application)
+    c.require(re.fullmatch(r"ca-app-pub-\d{16}/\d{10}", unit),
+              "MINIK_INTERSTITIAL_AD_UNIT_IDENTIFIER %r is not an AdMob ad unit id" % unit)
+    testing = application == TEST_AD_APP or unit in TEST_AD_UNITS
+    if testing:
+        c.require(application == TEST_AD_APP and unit in TEST_AD_UNITS,
+                  "the AdMob ids mix Google's test ids with real ones (%s, %s)" % (application, unit))
+        c.note("Google's TEST AdMob ids (owner: the game's iOS app id and interstitial unit, project.yml %s)" % APP)
+        return "test ads"
+    c.require(application.split("~")[0] == unit.split("/")[0], "the AdMob app and ad unit belong to different accounts")
+    return "AdMob ids set"
+
+
+def check_codes(c, target, settings):
+    """easycallandanswer's registration of this app: copied only from its one setting, as CodesGoogleService-Info."""
+    c.require(CODES_PLIST_SETTING in settings, "setting %s is missing (the access-code plist's one place)" % CODES_PLIST_SETTING)
+    scripts = [s for s in target.get("preBuildScripts") or [] if s.get("name") == "Copy the access-code Firebase plist"]
+    if c.require(len(scripts) == 1, APP + " lacks the build script that copies the access-code plist"):
+        script = scripts[0].get("script", "")
+        for needed in ("$" + CODES_PLIST_SETTING, "Print :PROJECT_ID", '"%s"' % CODES_PROJECT, "Print :BUNDLE_ID",
+                       "$PRODUCT_BUNDLE_IDENTIFIER", "$UNLOCALIZED_RESOURCES_FOLDER_PATH/" + CODES_PLIST_RESOURCE):
+            c.require(needed in script, "the access-code plist script lacks %s" % needed)
+    ignore = read_text(".gitignore")
+    c.require(re.search(r"(?m)^!" + re.escape(CODES_PLIST) + r"\s*$", ignore), ".gitignore does not allow " + CODES_PLIST)
+    configured = str(settings.get(CODES_PLIST_SETTING, "")).strip()
+    if not configured:
+        c.require(not os.path.isfile(path(CODES_PLIST)),
+                  "%s exists but %s is empty (codes stay off)" % (CODES_PLIST, CODES_PLIST_SETTING))
+        c.note("access codes off: %s is empty (owner: easycallandanswer's plist for %s)" % (CODES_PLIST_SETTING, BUNDLE_ID))
+        return "access codes not configured yet"
+    rel = configured.replace("$(SRCROOT)/", "")
+    c.require(rel == CODES_PLIST, "%s is %r, expected $(SRCROOT)/%s" % (CODES_PLIST_SETTING, configured, CODES_PLIST))
+    if c.require(os.path.isfile(path(CODES_PLIST)), CODES_PLIST + " is missing"):
+        plist = plistlib.loads(read_bytes(CODES_PLIST))
+        c.require(plist.get("PROJECT_ID") == CODES_PROJECT, "the access-code plist belongs to %r" % plist.get("PROJECT_ID"))
+        c.require(plist.get("BUNDLE_ID") == BUNDLE_ID, "the access-code plist is registered for %r" % plist.get("BUNDLE_ID"))
+    return "access codes configured"
 
 
 # ---------------------------------------------------------------- CI and release scripts
@@ -476,14 +539,25 @@ def check_privacy():
     collected = manifest.get("NSPrivacyCollectedDataTypes", [])
     # Online play: the anonymous Firebase uid and the 1-5 letter online nickname (a screen name: Apple's "User ID");
     # rooms, shots, scores, streaks and answers (gameplay content). The full player name stays on the device.
+    # Sales agents (TripleShot/Agents, 2026-12-29): when a family typed an agent's code, easycallandanswer's
+    # install_referrals record holds a random install id, the purchase type and time and the App Store's original
+    # transaction id: Purchase History, not linked (no uid, name or Apple account), for analytics, as Minik Plus's label
+    # (docs/agents-referrals.md). The ads' data is in the Google Mobile Ads SDK's own manifest (Xcode adds it).
     c.require([e.get("NSPrivacyCollectedDataType") for e in collected] ==
-              ["NSPrivacyCollectedDataTypeUserID", "NSPrivacyCollectedDataTypeGameplayContent"],
-              "collected data types are not UserID and GameplayContent")
+              ["NSPrivacyCollectedDataTypeUserID", "NSPrivacyCollectedDataTypeGameplayContent",
+               "NSPrivacyCollectedDataTypePurchaseHistory"],
+              "collected data types are not UserID, GameplayContent and PurchaseHistory")
     for entry in collected:
+        kind = entry.get("NSPrivacyCollectedDataType")
+        if kind == "NSPrivacyCollectedDataTypePurchaseHistory":
+            c.require(entry.get("NSPrivacyCollectedDataTypeLinked") is False and entry.get("NSPrivacyCollectedDataTypeTracking") is False and
+                      entry.get("NSPrivacyCollectedDataTypePurposes") == ["NSPrivacyCollectedDataTypePurposeAnalytics"],
+                      "%s must be not linked, not tracking, for analytics" % kind)
+            continue
         c.require(entry.get("NSPrivacyCollectedDataTypeLinked") is True and entry.get("NSPrivacyCollectedDataTypeTracking") is False and
                   entry.get("NSPrivacyCollectedDataTypePurposes") == ["NSPrivacyCollectedDataTypePurposeAppFunctionality"],
-                  "%s must be linked, not tracking, for app functionality" % entry.get("NSPrivacyCollectedDataType"))
-    return c.done("no tracking; %s; UserID and GameplayContent for online play" %
+                  "%s must be linked, not tracking, for app functionality" % kind)
+    return c.done("no tracking; %s; UserID and GameplayContent for online play; PurchaseHistory (not linked) for the agents" %
                   ", ".join("%s %s" % (k.replace("NSPrivacyAccessedAPICategory", ""), "/".join(v)) for k, v in sorted(want.items())))
 
 

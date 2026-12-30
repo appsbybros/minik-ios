@@ -419,7 +419,7 @@
       ]
     },
     "MinikTripleShot": {
-      "name": "Triple Shot",
+      "name": "Basketball Shoot & Learn",
       "palette": "court",
       "languages": ["en", "he"],
       "scenes": [
@@ -432,7 +432,7 @@
         {"id": "03-horse", "scene": "tripleshot.horse", "wait": 12,
          "caption": {"en": ["THINK. AIM. SHOOT.", "HORSE with an aiming arc", "Answer a question, then set a shot to match."],
                      "he": ["חשוב. כוון. זרוק.", "חיובים עם קשת כיוון", "עונים על שאלה וקובעים זריקה שהיריב צריך לשחזר."]}},
-        {"id": "04-roster", "scene": "tripleshot.roster", "wait": 7,
+        {"id": "04-roster", "scene": "tripleshot.roster", "wait": 14,
          "caption": {"en": ["12 CHARACTERS WITH PERSONALITY", "Build your team", "Compare shooting, speed, handling and defense."],
                      "he": ["12 דמויות עם אופי", "בונים את הקבוצה", "משווים קליעה, מהירות, שליטה בכדור והגנה."]}},
         {"id": "05-league", "scene": "tripleshot.league", "wait": 7,
@@ -442,8 +442,8 @@
          "caption": {"en": ["LEARN ONE SKILL AT A TIME", "The daily court journey", "23 stages of moving, passing, shooting and defense."],
                      "he": ["לומדים מיומנות בכל פעם", "האתגר היומי במגרש", "23 שלבים של תנועה, מסירות, קליעה והגנה."]}},
         {"id": "07-home", "scene": "home", "wait": 8,
-         "caption": {"en": ["BASKETBALL AND QUIZ", "Practice, play and compete", "Daily challenges, matches against bots and a local league."],
-                     "he": ["כדורסל וחשיבה", "מתאמנים, משחקים ומתחרים", "אתגר יומי, משחקים מול בוטים וליגה מקומית."]}}
+         "caption": {"en": ["SHOOT & LEARN", "Coding, science and exam prep", "Python, Java, SQL, physics, Bagrut, psychometric and SAT questions."],
+                     "he": ["קולעים ולומדים", "תכנות, מדעים ומבחנים", "שאלות ב־Python, Java, SQL, פיזיקה, בגרות, פסיכומטרי ו־SAT."]}}
       ]
     }
   }

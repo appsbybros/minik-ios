@@ -31,6 +31,13 @@ enum TripleShotScreenshot {
 
     static var isActive: Bool { name != nil }
 
+    /// The No ads window's prices in the "tripleshot.noAds" capture, the in-app purchases' App Review screenshot: the
+    /// Simulator has no App Store products, so the window shows the owner's chosen US prices (2026-12-29) instead of
+    /// asking the store. nil in every other launch, so players always see the App Store's own prices.
+    static var sampleStorePrices: (monthly: String, once: String)? {
+        return scene == "noAds" ? (monthly: "$2.99", once: "$9.99") : nil
+    }
+
     static var wantsLandscape: Bool {
         UserDefaults.standard.string(forKey: "MinikScreenshotOrientation") == "landscape"
     }
@@ -149,6 +156,9 @@ enum TripleShotScreenshot {
         case "league":
             host.showLeague()
             showLeagueTable(activity: activity, host: host)
+        case "noAds":
+            // The No ads window, as Home's "No ads" button opens it (prices: sampleStorePrices).
+            NoAdsActivity.open(activity)
         case "journey":
             pressWhenShown(activity: activity, root: { activity.window.decorView },
                            text: activity.getString(R.string.daily_court_journey), settle: 300)

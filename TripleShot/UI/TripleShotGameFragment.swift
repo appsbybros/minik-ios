@@ -1620,6 +1620,7 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
         if liveHorseFinishedShown { return }
         liveHorseFinishedShown = true
         ended = true
+        GameEndAds.gameFinished()
         shotInProgress = false
         feedbackShowing = false
         sensor.cancelShot()

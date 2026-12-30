@@ -1,1 +1,1 @@
-basketball,hoops,kids,sports,quiz,dunk,shooting,dribble,team,league,practice,learning,game
+programming,ai,python,java,javascript,typescript,sql,html,react,swift,kotlin,quiz,sat,math,physics

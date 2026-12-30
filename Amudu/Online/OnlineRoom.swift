@@ -1279,6 +1279,7 @@ private final class SharedFlag: @unchecked Sendable {
                 }
             }
         }
+        castLeavingVote(e)
         if huddleMeta.isEmpty || huddleMeta.str("leader") != uid || huddleWriting { return }
         let target = huddleMeta.str("target")
         // No word anyone in the match already has, in the named player's gender (owner, 2026-12-18; Android 3ef1ec6).
@@ -1394,6 +1395,32 @@ private final class SharedFlag: @unchecked Sendable {
                 if let error { self?.fail(error) }
             }
         }
+    }
+
+    /// This player closed the nickname window without voting (the owner, 2026-12-29: the X made everyone wait until the
+    /// time ran out). The room ends the vote early only when everyone has voted, so this player votes for the word that is
+    /// winning now: one more vote for the leader keeps it the leader (`AmuduEngine.huddleWinner`), so it changes nothing.
+    /// With no word yet, the vote is cast as soon as one comes (`manageHuddle`).
+    func leaveHuddle() {
+        guard let e = world else { return }
+        if e.phase != .huddle || e.actor(uid)?.active != true || huddleMeta.isEmpty || huddleMeta.str("target") == uid || huddleVotes[uid] != nil { return }
+        leftHuddle = huddleId
+        castLeavingVote(e)
+    }
+
+    private var leftHuddle = ""
+
+    private func castLeavingVote(_ e: AmuduEngine) {
+        if leftHuddle != huddleId || huddleVotes[uid] != nil || !huddleResult.isEmpty { return }
+        guard let r = room else { return }
+        let target = huddleMeta.str("target")
+        let proposals = Set(huddleSuggestions.keys.filter { $0.hasPrefix("word_") || (e.actor($0)?.active == true && $0 != target) })
+        let votes = huddleVotes.filter { e.actor($0.key)?.active == true && $0.key != target }
+        let humans = Set(members.filter { !node($0.value).flag("bot") }.map { $0.key })
+        guard let leader = AmuduEngine.huddleWinner(proposals: proposals, votes: votes, humans: humans) else { return }
+        leftHuddle = ""
+        // Best effort: if the vote has just ended, the room refuses it, and that needs no message.
+        r.child("huddles/\(huddleId)/votes/\(uid)").setValue(leader)
     }
 
     /// Android `setPaused`: only the last active human pauses the shared match (Command.Pause).
@@ -1616,6 +1643,7 @@ private final class SharedFlag: @unchecked Sendable {
     func huddleRemainingSeconds() -> Int { return 0 }
     func propose(_ text: String) {}
     func vote(_ id: String) {}
+    func leaveHuddle() {}
     func background() {}
     func foreground() {}
     func close(leave: Bool = true) {}

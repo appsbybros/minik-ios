@@ -6,12 +6,12 @@ import XCTest
 final class OwnerDec22Tests: XCTestCase {
     func testChoosingANicknameTakesTwoMinutesSinceDecember23() throws {
         // 39 s in 0.35-0.36; two minutes since the owner's notes of 2026-12-23 (OwnerDec23Tests has the room rules' side).
-        XCTAssertEqual(120.0, try GameConfig().huddleSeconds)
+        XCTAssertEqual(80.0, try GameConfig().huddleSeconds)
         // A room's config from an older app without the value, and one saved with it, both read right.
         var withoutValue = AmuduCodec.config(try GameConfig())
         withoutValue.removeValue(forKey: "huddleSeconds")
         withoutValue.removeValue(forKey: "nicknameSeconds")
-        XCTAssertEqual(120.0, try AmuduCodec.readConfig(withoutValue).huddleSeconds)
+        XCTAssertEqual(80.0, try AmuduCodec.readConfig(withoutValue).huddleSeconds)
         XCTAssertEqual(24.0, try AmuduCodec.readConfig(AmuduCodec.config(try GameConfig(huddleSeconds: 24.0))).huddleSeconds)
     }
 

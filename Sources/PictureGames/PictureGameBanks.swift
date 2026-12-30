@@ -156,16 +156,22 @@ struct OppositePair: Hashable, Sendable {
 }
 
 /// The opposites, easiest first (the owner's list: big/small, hot/cold, day/night, happy/sad,
-/// full/empty...), Android OppositeBank.
+/// full/empty...), and 25 more since 2026-12-30 (the owner: "they repeat themselves too fast"),
+/// Android OppositeBank. Groups keep near-opposites apart: rain, sleep, seasons and noise are light
+/// (rainy against "day"); weight, hardness, thickness, distance and in/out are size (a feather or
+/// balloons against "heavy"); high/low, over/under, sitting, pushing and sinking are motion ("up" or
+/// "down"); broken, messy, bent, rotten, a bad tooth and sweets are clean.
 enum OppositeBank {
     static let size = "size"
     static let light = "light"
     static let motion = "motion"
+    static let clean = "clean"
+    static let mood = "mood"
 
     static let pairs: [OppositePair] = [
         OppositePair(id: "big_small", group: size, tier: 0, first: "pic_big", second: "pic_small",
                      english: ("big", "small"), hebrew: ("גדול", "קטן")),
-        OppositePair(id: "happy_sad", group: "mood", tier: 0, first: "pic_happy", second: "pic_sad",
+        OppositePair(id: "happy_sad", group: mood, tier: 0, first: "pic_happy", second: "pic_sad",
                      english: ("happy", "sad"), hebrew: ("שמח", "עצוב")),
         OppositePair(id: "day_night", group: light, tier: 0, first: "pic_day", second: "pic_night",
                      english: ("day", "night"), hebrew: ("יום", "לילה")),
@@ -181,12 +187,63 @@ enum OppositeBank {
                      english: ("long", "short"), hebrew: ("ארוך", "קצר")),
         OppositePair(id: "fast_slow", group: motion, tier: 1, first: "pic_fast", second: "pic_snail",
                      english: ("fast", "slow"), hebrew: ("מהר", "לאט")),
-        OppositePair(id: "clean_dirty", group: "clean", tier: 1, first: "pic_clean", second: "pic_dirty",
+        OppositePair(id: "clean_dirty", group: clean, tier: 1, first: "pic_clean", second: "pic_dirty",
                      english: ("clean", "dirty"), hebrew: ("נקי", "מלוכלך")),
         OppositePair(id: "many_few", group: size, tier: 2, first: "pic_many", second: "pic_few",
                      english: ("many", "few"), hebrew: ("הרבה", "מעט")),
         OppositePair(id: "on_off", group: light, tier: 2, first: "pic_on", second: "pic_off",
                      english: ("on", "off"), hebrew: ("דולק", "כבוי")),
+        // 2026-12-30 (Android OppositeBank).
+        OppositePair(id: "wet_dry", group: light, tier: 0, first: "pic_wet", second: "pic_dry",
+                     english: ("wet", "dry"), hebrew: ("רטוב", "יבש")),
+        OppositePair(id: "awake_asleep", group: light, tier: 0, first: "pic_awake", second: "pic_asleep",
+                     english: ("awake", "asleep"), hebrew: ("ער", "ישן")),
+        OppositePair(id: "summer_winter", group: light, tier: 0, first: "pic_summer", second: "pic_winter",
+                     english: ("summer", "winter"), hebrew: ("קיץ", "חורף")),
+        OppositePair(id: "heavy_light", group: size, tier: 0, first: "pic_heavy", second: "pic_light",
+                     english: ("heavy", "light"), hebrew: ("כבד", "קל")),
+        OppositePair(id: "in_out", group: size, tier: 0, first: "pic_in", second: "pic_out",
+                     english: ("in", "out"), hebrew: ("בפנים", "בחוץ")),
+        OppositePair(id: "loud_quiet", group: light, tier: 1, first: "pic_loud", second: "pic_quiet",
+                     english: ("loud", "quiet"), hebrew: ("רועש", "שקט")),
+        OppositePair(id: "sunny_rainy", group: light, tier: 1, first: "pic_sunny", second: "pic_rainy",
+                     english: ("sunny", "rainy"), hebrew: ("שמשי", "גשום")),
+        OppositePair(id: "hard_soft", group: size, tier: 1, first: "pic_hard", second: "pic_soft",
+                     english: ("hard", "soft"), hebrew: ("קשה", "רך")),
+        OppositePair(id: "thick_thin", group: size, tier: 1, first: "pic_thick", second: "pic_thin",
+                     english: ("thick", "thin"), hebrew: ("עבה", "דק")),
+        OppositePair(id: "high_low", group: motion, tier: 1, first: "pic_high", second: "pic_low",
+                     english: ("high", "low"), hebrew: ("גבוה", "נמוך")),
+        OppositePair(id: "over_under", group: motion, tier: 1, first: "pic_over", second: "pic_under",
+                     english: ("over", "under"), hebrew: ("מעל", "מתחת")),
+        OppositePair(id: "sitting_standing", group: motion, tier: 1, first: "pic_sitting", second: "pic_standing",
+                     english: ("sitting", "standing"), hebrew: ("יושב", "עומד")),
+        OppositePair(id: "whole_broken", group: clean, tier: 1, first: "pic_whole", second: "pic_broken",
+                     english: ("whole", "broken"), hebrew: ("שלם", "שבור")),
+        OppositePair(id: "sweet_sour", group: clean, tier: 1, first: "pic_sweet", second: "pic_sour",
+                     english: ("sweet", "sour"), hebrew: ("מתוק", "חמוץ")),
+        OppositePair(id: "laughing_crying", group: mood, tier: 1, first: "pic_laughing", second: "pic_crying",
+                     english: ("laughing", "crying"), hebrew: ("צוחק", "בוכה")),
+        OppositePair(id: "wide_narrow", group: size, tier: 2, first: "pic_wide", second: "pic_narrow",
+                     english: ("wide", "narrow"), hebrew: ("רחב", "צר")),
+        OppositePair(id: "near_far", group: size, tier: 2, first: "pic_near", second: "pic_far",
+                     english: ("near", "far"), hebrew: ("קרוב", "רחוק")),
+        OppositePair(id: "alone_together", group: size, tier: 2, first: "pic_alone", second: "pic_together",
+                     english: ("alone", "together"), hebrew: ("לבד", "ביחד")),
+        OppositePair(id: "pushing_pulling", group: motion, tier: 2, first: "pic_pushing", second: "pic_pulling",
+                     english: ("pushing", "pulling"), hebrew: ("דוחף", "מושך")),
+        OppositePair(id: "floating_sinking", group: motion, tier: 2, first: "pic_floating", second: "pic_sinking",
+                     english: ("floating", "sinking"), hebrew: ("צף", "שוקע")),
+        OppositePair(id: "tidy_messy", group: clean, tier: 2, first: "pic_tidy", second: "pic_messy",
+                     english: ("tidy", "messy"), hebrew: ("מסודר", "מבולגן")),
+        OppositePair(id: "straight_bent", group: clean, tier: 2, first: "pic_straight", second: "pic_bent",
+                     english: ("straight", "bent"), hebrew: ("ישר", "עקום")),
+        OppositePair(id: "fresh_rotten", group: clean, tier: 2, first: "pic_fresh", second: "pic_rotten",
+                     english: ("fresh", "rotten"), hebrew: ("טרי", "רקוב")),
+        OppositePair(id: "healthy_sick", group: clean, tier: 2, first: "pic_healthy", second: "pic_sick",
+                     english: ("healthy", "sick"), hebrew: ("בריא", "חולה")),
+        OppositePair(id: "young_old", group: "age", tier: 2, first: "pic_young", second: "pic_old",
+                     english: ("young", "old"), hebrew: ("צעיר", "זקן")),
     ]
 
     static func pair(of picture: String) -> OppositePair? {

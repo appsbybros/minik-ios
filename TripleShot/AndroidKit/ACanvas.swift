@@ -635,6 +635,21 @@ final class ACanvas {
         kgDrawText(KitGraphics.utf16Substring(text, start, end), x, y, paint, isRtl)
     }
 
+    /// The leftmost glyph position of a Core Text line in points (negative only where Core Text hangs a
+    /// right-to-left line's trailing spaces left of the origin).
+    private func kgLineLeft(_ line: CTLine) -> CGFloat {
+        var left: CGFloat = 0
+        for item in (CTLineGetGlyphRuns(line) as NSArray) {
+            let run = item as! CTRun
+            let count = CTRunGetGlyphCount(run)
+            if count == 0 { continue }
+            var positions = [CGPoint](repeating: .zero, count: count)
+            CTRunGetPositions(run, CFRange(location: 0, length: 0), &positions)
+            for p in positions where p.x < left { left = p.x }
+        }
+        return left
+    }
+
     /// hwui Canvas::drawText: Minikin lays the text out at `paint.kgLayoutSize` (positions, advance, alignment
     /// offset), the glyphs are drawn at the full text size at those positions.
     private func kgDrawText(_ text: String, _ x: Float, _ y: Float, _ paint: APaint, _ forcedRtl: Bool?) {
@@ -653,8 +668,11 @@ final class ACanvas {
         }
         let baseline = CGFloat(y)
         let halfLeft = paint.kgLetterSpacing().halfLeft
+        // Core Text hangs a right-to-left line's trailing spaces left of its origin (". " drawn by drawTextRun: the
+        // space at -width, the dot at 0); Android draws the whole advance from x, so the glyphs move right by that.
+        let hang = -min(0, kgLineLeft(line)) * d
         // line space (points, y up, origin at the baseline start) -> canvas px
-        let lineToCanvas = CGAffineTransform(a: d, b: 0, c: 0, d: -d, tx: originX + halfLeft, ty: baseline)
+        let lineToCanvas = CGAffineTransform(a: d, b: 0, c: 0, d: -d, tx: originX + halfLeft + hang, ty: baseline)
         // Generous bounds for transparency layers (ink can exceed the typographic box).
         let pad = CGFloat(paint.textSize) + CGFloat(paint.strokeWidth) + CGFloat(abs(paint.shadowLayerDx) + abs(paint.shadowLayerDy))
             + 3 * CGFloat(paint.shadowLayerRadius)

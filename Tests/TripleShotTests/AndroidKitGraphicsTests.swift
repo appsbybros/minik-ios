@@ -1,3 +1,4 @@
+import CoreText
 import XCTest
 @testable import MinikTripleShot
 
@@ -504,6 +505,42 @@ final class AndroidKitGraphicsTests: XCTestCase {
         let plain = q.kgAdvance("abc")
         q.letterSpacing = 0.1
         XCTAssertEqual(q.kgAdvance("abc") - plain, 9, accuracy: 0.01)
+    }
+
+    func testAForcedRightToLeftRunKeepsItsTrailingSpaceOnItsLeft() {
+        // A Hebrew line's ". " (or ", ", ": ") is a glyph run of its own (not the Hebrew letters' font) that
+        // drawTextRun draws as a right-to-left run: the dot stays right of the space, on the word before it.
+        // Before 2026-12-30 the run's paragraph was left-to-right and the space moved right ("לשלם .בין").
+        let p = APaint(APaint.ANTI_ALIAS_FLAG)
+        p.textSize = 40
+        for text in [". ", ", ", ": "] {
+            let rtl = p.kgLine(text, nil, true)
+            let ltr = p.kgLine(text, nil, false)
+            guard let rtlMark = glyphX(rtl, 0), let rtlSpace = glyphX(rtl, 1),
+                  let ltrMark = glyphX(ltr, 0), let ltrSpace = glyphX(ltr, 1) else {
+                XCTFail("no glyphs for \(text)")
+                continue
+            }
+            XCTAssertGreaterThan(rtlMark, rtlSpace, "right to left: \(text)")
+            XCTAssertLessThan(ltrMark, ltrSpace, "left to right: \(text)")
+            XCTAssertEqual(p.kgAdvance(text), Float(CGFloat(CTLineGetTypographicBounds(rtl, nil, nil, nil)) * KitGraphics.density),
+                           accuracy: 0.01, "the same width either way")
+        }
+    }
+
+    /// The x of the glyph of UTF-16 index `index` in a Core Text line (points, from the line's left).
+    private func glyphX(_ line: CTLine, _ index: Int) -> CGFloat? {
+        for item in (CTLineGetGlyphRuns(line) as NSArray) {
+            let run = item as! CTRun
+            let count = CTRunGetGlyphCount(run)
+            if count == 0 { continue }
+            var indices = [CFIndex](repeating: 0, count: count)
+            var positions = [CGPoint](repeating: .zero, count: count)
+            CTRunGetStringIndices(run, CFRange(location: 0, length: 0), &indices)
+            CTRunGetPositions(run, CFRange(location: 0, length: 0), &positions)
+            if let i = indices.firstIndex(of: index) { return positions[i].x }
+        }
+        return nil
     }
 
     func testMinikinLaysTextOutAtTheIntegralSize() {

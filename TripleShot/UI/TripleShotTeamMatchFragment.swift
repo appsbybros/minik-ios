@@ -898,7 +898,14 @@ final class TripleShotTeamMatchFragment: AFragment {
         againButton.cornerRadius = dp(v: 16)
         againButton.minWidth = dp(v: 168)
         againButton.setPadding(dp(v: 24), 0, dp(v: 24), 0)
-        againButton.setOnClickListener { [weak self] _ in self?.restart() }
+        // A new match (or the league) from the result: the free game's ad may come first (GameEndAds, cc31da2).
+        againButton.setOnClickListener { [weak self] _ in
+            guard let self = self, let activity = self.activity else { return }
+            GameEndAds.afterGame(activity) { [weak self] in
+                guard let self = self else { return }
+                if self.isAdded && self.ended { self.restart() }
+            }
+        }
         let againLp = ALinearLayout.LayoutParams(AViewGroup.LayoutParams.WRAP_CONTENT, dp(v: 48))
         againLp.gravity = AGravity.CENTER_HORIZONTAL
         againLp.topMargin = dp(v: 18)
@@ -2055,6 +2062,8 @@ final class TripleShotTeamMatchFragment: AFragment {
     private func showResult() {
         BasketballSoundscape.result(activity: requireActivity(), won: humanScore > opponentScore, gap: abs(humanScore - opponentScore))
         ended = true
+        // The result is on screen: leaving it may show the free game's ad (GameEndAds, Android cc31da2).
+        GameEndAds.gameFinished()
         persistLeagueResult()
         court.clearForQuestion()
         handler.removeCallbacksAndMessages(nil)

@@ -167,7 +167,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: $(MINIK_PLUS_BUNDLE_IDENTIFIER)
         # Minik Plus and Minik Plus English only: the Android app's versionName (the owner, 2026-12-23: each iOS
         # app's visible version is its Android versionName); the other apps keep the shared version.
-        MINIK_MARKETING_VERSION: "1.25.14"
+        MINIK_MARKETING_VERSION: "1.25.15"
         # App Store product IDs are unique per developer account. The free week is the free
         # Non-Consumable "7-day Trial" (App Review 3.1.1). Whoever bought the earlier Remove Ads
         # (remove_ads_minik) has full access forever; it is no longer sold.
@@ -289,7 +289,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: $(MINIK_PLUS_ENGLISH_BUNDLE_IDENTIFIER)
         # Minik Plus and Minik Plus English only: the Android app's versionName (the owner, 2026-12-23: each iOS
         # app's visible version is its Android versionName); the other apps keep the shared version.
-        MINIK_MARKETING_VERSION: "1.25.14"
+        MINIK_MARKETING_VERSION: "1.25.15"
         # App Store product IDs are unique per developer account. The free week is the free
         # Non-Consumable "7-day Trial" (App Review 3.1.1). Whoever bought the earlier Remove Ads
         # (remove_ads_minik_english) has full access forever; it is no longer sold.
@@ -718,7 +718,7 @@ targets:
         SPUD_FULL_GAME_PRODUCT_IDENTIFIER: com.appsbybros.minik.spud.full_game
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         # The visible version is Android Spud's versionName (the owner, 2026-12-23).
-        MINIK_MARKETING_VERSION: "0.40"
+        MINIK_MARKETING_VERSION: "0.41"
         MINIK_BUILD_NUMBER: "1"
         OTHER_LDFLAGS: "$(inherited) -ObjC"
     preBuildScripts:
@@ -951,8 +951,10 @@ targets:
 
   MinikTripleShot:
     # Standalone port of the Android Triple Shot game (TripleShotGame, com.appsbybros.minik.swish, with
-    # MinikFamilyServices and questionenginelib); it shares no code with the Minik apps. The Android app has no
-    # ads or purchases. TripleShot/AndroidKit gives the translated Kotlin the Android framework it was written for.
+    # MinikFamilyServices and questionenginelib); it shares no code with the Minik apps. TripleShot/AndroidKit gives
+    # the translated Kotlin the Android framework it was written for. Since Android cc31da2 (owner, 2026-12-29) the
+    # game is free with an interstitial between games; a monthly plan, a one-time purchase (StoreKit 2, TripleShot/
+    # Billing) or an access code removes the ads. The one shared file is the Google Mobile Ads adapter below.
     type: application
     platform: iOS
     sources:
@@ -974,6 +976,11 @@ targets:
       # project minikswish, the Android app's project (owner, 2026-11-29).
       - path: Config/Firebase/MinikTripleShot/GoogleService-Info.plist
         buildPhase: resources
+      # The interstitial between games (TripleShot/Ads/GameEndAds.swift): the Minik apps' Google Mobile Ads adapter,
+      # family settings only (child-directed, under the age of consent, rated G, never personalized). Its protocol
+      # and value types are mirrored in TripleShot/Ads/TripleShotAdService.swift (Sources/MinikAds.swift is not
+      # compiled here).
+      - path: Sources/GoogleMobileAdsInterstitialService.swift
     info:
       path: GeneratedInfoPlists/MinikTripleShot-Info.plist
       properties:
@@ -1009,6 +1016,63 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
+        # The AdMob ids (settings below). The Google Mobile Ads SDK reads GADApplicationIdentifier at launch.
+        GADApplicationIdentifier: $(MINIK_ADS_APPLICATION_IDENTIFIER)
+        MinikInterstitialAdUnitIdentifier: $(MINIK_INTERSTITIAL_AD_UNIT_IDENTIFIER)
+        # Google's SKAdNetwork ids (AdMob iOS Quick Start, "Update your Info.plist", page updated 2026-12-22): Google's
+        # own (cstr6suwn9) and its third-party buyers'. They only let ad networks count installs without the advertising
+        # id; the app asks for no tracking (no ATT prompt, no NSUserTrackingUsageDescription).
+        SKAdNetworkItems:
+          - SKAdNetworkIdentifier: cstr6suwn9.skadnetwork
+          - SKAdNetworkIdentifier: 4fzdc2evr5.skadnetwork
+          - SKAdNetworkIdentifier: 2fnua5tdw4.skadnetwork
+          - SKAdNetworkIdentifier: ydx93a7ass.skadnetwork
+          - SKAdNetworkIdentifier: p78axxw29g.skadnetwork
+          - SKAdNetworkIdentifier: v72qych5uu.skadnetwork
+          - SKAdNetworkIdentifier: ludvb6z3bs.skadnetwork
+          - SKAdNetworkIdentifier: cp8zw746q7.skadnetwork
+          - SKAdNetworkIdentifier: 3sh42y64q3.skadnetwork
+          - SKAdNetworkIdentifier: c6k4g5qg8m.skadnetwork
+          - SKAdNetworkIdentifier: s39g8k73mm.skadnetwork
+          - SKAdNetworkIdentifier: wg4vff78zm.skadnetwork
+          - SKAdNetworkIdentifier: 3qy4746246.skadnetwork
+          - SKAdNetworkIdentifier: f38h382jlk.skadnetwork
+          - SKAdNetworkIdentifier: hs6bdukanm.skadnetwork
+          - SKAdNetworkIdentifier: mlmmfzh3r3.skadnetwork
+          - SKAdNetworkIdentifier: v4nxqhlyqp.skadnetwork
+          - SKAdNetworkIdentifier: wzmmz9fp6w.skadnetwork
+          - SKAdNetworkIdentifier: su67r6k2v3.skadnetwork
+          - SKAdNetworkIdentifier: yclnxrl5pm.skadnetwork
+          - SKAdNetworkIdentifier: t38b2kh725.skadnetwork
+          - SKAdNetworkIdentifier: 7ug5zh24hu.skadnetwork
+          - SKAdNetworkIdentifier: gta9lk7p23.skadnetwork
+          - SKAdNetworkIdentifier: vutu7akeur.skadnetwork
+          - SKAdNetworkIdentifier: y5ghdn5j9k.skadnetwork
+          - SKAdNetworkIdentifier: v9wttpbfk9.skadnetwork
+          - SKAdNetworkIdentifier: n38lu8286q.skadnetwork
+          - SKAdNetworkIdentifier: 47vhws6wlr.skadnetwork
+          - SKAdNetworkIdentifier: kbd757ywx3.skadnetwork
+          - SKAdNetworkIdentifier: 9t245vhmpl.skadnetwork
+          - SKAdNetworkIdentifier: a2p9lx4jpn.skadnetwork
+          - SKAdNetworkIdentifier: 22mmun2rn5.skadnetwork
+          - SKAdNetworkIdentifier: 44jx6755aq.skadnetwork
+          - SKAdNetworkIdentifier: k674qkevps.skadnetwork
+          - SKAdNetworkIdentifier: 4468km3ulz.skadnetwork
+          - SKAdNetworkIdentifier: 2u9pt9hc89.skadnetwork
+          - SKAdNetworkIdentifier: 8s468mfl3y.skadnetwork
+          - SKAdNetworkIdentifier: klf5c3l5u5.skadnetwork
+          - SKAdNetworkIdentifier: ppxm28t8ap.skadnetwork
+          - SKAdNetworkIdentifier: kbmxgpxpgc.skadnetwork
+          - SKAdNetworkIdentifier: uw77j35x4d.skadnetwork
+          - SKAdNetworkIdentifier: 578prtvx9j.skadnetwork
+          - SKAdNetworkIdentifier: 4dzt52r2t5.skadnetwork
+          - SKAdNetworkIdentifier: tl55sbb4fm.skadnetwork
+          - SKAdNetworkIdentifier: c3frkrj4fj.skadnetwork
+          - SKAdNetworkIdentifier: e5fvkxwrpn.skadnetwork
+          - SKAdNetworkIdentifier: 8c4e2ghe7u.skadnetwork
+          - SKAdNetworkIdentifier: 3rd42ekr43.skadnetwork
+          - SKAdNetworkIdentifier: 97r2b46745.skadnetwork
+          - SKAdNetworkIdentifier: 3qcr597p9d.skadnetwork
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.appsbybros.minik.swish
@@ -1018,6 +1082,41 @@ targets:
         MINIK_MARKETING_VERSION: "1.0"
         MINIK_BUILD_NUMBER: "1"
         OTHER_LDFLAGS: "$(inherited) -ObjC"
+        # ===== OWNER: the AdMob ids (Android app/build.gradle.kts ADMOB_APP_ID / ADMOB_INTERSTITIAL_ID) =====
+        # Google's published TEST ids until the owner sends the game's own iOS app and interstitial ids
+        # (AdMob > Apps > Add app > iOS, then Ad units > Interstitial). Test ads only: never release with these.
+        MINIK_ADS_APPLICATION_IDENTIFIER: "ca-app-pub-3940256099942544~1458002511"
+        MINIK_INTERSTITIAL_AD_UNIT_IDENTIFIER: "ca-app-pub-3940256099942544/4411468910"
+        # ===== The easycallandanswer server (Android CODES_FIREBASE_*: easycallandanswer, app_id 12) =====
+        # The owner's registration of this bundle id in the Firebase project easycallandanswer (2026-12-29). On iOS it
+        # serves only the sales agents' records (TripleShot/Agents): the game's own access codes stay off (App Review
+        # 3.1.1, TripleShotStoreConfig.OFFERS_ACCESS_CODES). Empty: no agent records.
+        TRIPLE_SHOT_CODES_FIREBASE_PLIST_PATH: "$(SRCROOT)/Config/Firebase/MinikTripleShotCodes/GoogleService-Info.plist"
+    preBuildScripts:
+      # The second Firebase app ("codes", TripleShot/Billing/CodesFirebase.swift) reads this copy; the game's own
+      # minikswish registration above stays GoogleService-Info.plist.
+      - name: Copy the access-code Firebase plist
+        script: |
+          if [ -z "$TRIPLE_SHOT_CODES_FIREBASE_PLIST_PATH" ]; then
+            exit 0
+          fi
+          if [ ! -f "$TRIPLE_SHOT_CODES_FIREBASE_PLIST_PATH" ]; then
+            echo "error: TRIPLE_SHOT_CODES_FIREBASE_PLIST_PATH does not exist: $TRIPLE_SHOT_CODES_FIREBASE_PLIST_PATH"
+            exit 1
+          fi
+          /usr/bin/plutil -lint "$TRIPLE_SHOT_CODES_FIREBASE_PLIST_PATH"
+          codes_project="$(/usr/libexec/PlistBuddy -c 'Print :PROJECT_ID' "$TRIPLE_SHOT_CODES_FIREBASE_PLIST_PATH" 2>/dev/null || true)"
+          if [ "$codes_project" != "easycallandanswer" ]; then
+            echo "error: the access-code plist belongs to '$codes_project', expected easycallandanswer"
+            exit 1
+          fi
+          codes_bundle_id="$(/usr/libexec/PlistBuddy -c 'Print :BUNDLE_ID' "$TRIPLE_SHOT_CODES_FIREBASE_PLIST_PATH" 2>/dev/null || true)"
+          if [ "$codes_bundle_id" != "$PRODUCT_BUNDLE_IDENTIFIER" ]; then
+            echo "error: the access-code plist BUNDLE_ID '$codes_bundle_id' does not match target '$PRODUCT_BUNDLE_IDENTIFIER'"
+            exit 1
+          fi
+          /bin/mkdir -p "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH"
+          /bin/cp "$TRIPLE_SHOT_CODES_FIREBASE_PLIST_PATH" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/CodesGoogleService-Info.plist"
     dependencies:
       - package: FirebaseApple
         product: FirebaseCore
@@ -1025,6 +1124,11 @@ targets:
         product: FirebaseAuth
       - package: FirebaseApple
         product: FirebaseDatabase
+      # The access codes (easycallandanswer's access_tokens).
+      - package: FirebaseApple
+        product: FirebaseFirestore
+      - package: GoogleMobileAds
+        product: GoogleMobileAds
 
   TripleShotTests:
     # Android parity tests for Triple Shot (the JVM unit tests and golden vectors from the Kotlin classes), hosted

@@ -822,6 +822,10 @@ final class APaint {
         }
     }
 
+    /// The paragraph directions of drawTextRun's forced runs (kgLine).
+    static let kgRtlParagraph = AWShaping.paragraphStyle(true)
+    static let kgLtrParagraph = AWShaping.paragraphStyle(false)
+
     /// A Core Text line for `text` with this paint's font and letter spacing (applied after the last UTF-16 unit
     /// of every grapheme cluster; optional ligatures off when |letterSpacing| > 0.03 like Minikin). `color` sets
     /// the glyph colour (nil = none, for measuring or path drawing); `forcedRtl` forces one direction
@@ -834,6 +838,11 @@ final class APaint {
         if let rtl = forcedRtl {
             // kCTWritingDirectionOverride (2) | RightToLeft (1) / LeftToRight (0)
             attrs[NSAttributedString.Key(kCTWritingDirectionAttributeName as String)] = [NSNumber(value: rtl ? 3 : 2)]
+            // The paragraph runs the same way: Unicode's rule L1 puts a line's trailing spaces back at the paragraph
+            // level, so in a left-to-right paragraph a right-to-left run ". " (a glyph run of its own: not the
+            // Hebrew letters' font) put its space after the dot. In a right-to-left paragraph Core Text hangs that
+            // space left of the origin, which ACanvas.kgDrawText makes up for ("לשלם. בין", not "לשלם .בין").
+            attrs[AWShaping.paragraphKey] = rtl ? APaint.kgRtlParagraph : APaint.kgLtrParagraph
         }
         let spacing = kgLetterSpacing().perCluster
         if spacing == 0 {

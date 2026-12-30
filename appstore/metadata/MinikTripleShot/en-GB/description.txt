@@ -1,0 +1,64 @@
+Basketball Shoot & Learn turns every question into a play: answer right to win the ball, then dribble, pass, shoot and dunk.
+
+CHOOSE WHAT TO LEARN
+Mix whole subjects and single topics freely.
+
+Programming, by area:
+• Web: HTML, CSS, JavaScript, TypeScript, React, Angular, Vue, Svelte
+• Mobile: Kotlin, Swift, Java, Flutter, React Native
+• Server: Java, C#, C++, Node.js, Python, SQL
+• Scripts: Python, Bash
+• Games: Unity, Three.js, Blender
+• General: programming basics and job interviews, AI coding tools
+• New AI fields, which may be programmers' next jobs: AI orchestration, AI control and evals, token economics, physical AI, agent loops, GTM and forward deployed engineering
+
+Science: physics, chemistry, biology, astronomy, and paradoxes in physics, maths and thought.
+
+Exams:
+• Bagrut (Israeli matriculation): maths, English, Hebrew language, literature, Bible, history, civics, geography
+• Psychometric exam: verbal reasoning, quantitative reasoning, English
+• SAT: math, reading and writing
+
+More: general knowledge, artificial intelligence, history, mathematics, kids' arithmetic and Learn English.
+
+QUESTIONS THAT GROW WITH YOU
+Thousands of multiple-choice questions, in English or Hebrew to match your device language. Each topic has its own level that starts in the middle and follows your answers. Wrong answers show the right one, and the shooting modes add a short explanation.
+
+HOW ANSWERS TURN INTO BASKETS
+• Shooting Challenge: every answer is a spot on the court. Pick one, dribble there, then aim and shoot against the clock. Correct answers in a row multiply your points.
+• 1-on-1, 2-on-2 and 3-on-3: the first correct answer wins the ball. In team games a later correct answer earns a speed and jump boost.
+• HORSE: pick a topic and a spot, answer right and score to set a challenge. Opponents must match it; wrong answers cost letters.
+
+REAL BASKETBALL MOVES
+Dribble, change hands, go behind the back, spin and pump fake. Hold to jump and release at the peak. Drive for layups and dunks, fade away, steal, block, rebound, pass, set screens and finish alley-oops. Team games add a shot clock, defensive switches and zone defence. Pick an Easy, Normal or Tough defender.
+
+CHARACTERS AND RATINGS
+Choose your player, teammates and opponents. Each character has ratings for shooting, speed, strength, jumping, blocking, stealing, ball handling, dunking and defence, and plays that way. BOB, the training bot, adapts its shooting to yours.
+
+COURT STARS LEAGUE
+Name your team, pick its colour and build your squad. Play a full season against the house teams and chase the title.
+
+DAILY COURT JOURNEY
+Short guided stages teach one skill at a time, from passing and steals to alley-oops and spins. Earn practice stars and a daily bonus; a missed day never erases progress.
+
+PLAY ONLINE WITH FRIENDS
+Create a live room, share the code and play the Shooting Challenge or HORSE in real time.
+
+LEADERBOARDS AND MY PROGRESS
+Compare your highest Shooting Challenge score and longest shooting streak online. My progress shows your accuracy over time and by subject, with your answers next to the correct ones.
+
+ALSO
+• Practice mode with no clock
+• Aim by tilting your device or dragging on the court
+• Portrait or landscape court games
+
+FREE TO PLAY
+Free to play, with an occasional ad between games. To remove the ads, choose a monthly plan that renews until you cancel it in Settings, or a one-time purchase.
+Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy Policy: https://miniklearn.com/apps/basketball-shoot-and-learn/privacy-ios.html
+
+Live rooms, leaderboards and My progress need internet access.
+
+Questions were written with AI assistance and reviewed carefully, but mistakes are possible. They are practice questions, not official exam material. SAT is a trademark of the College Board, which is not affiliated with this app. Other language and product names belong to their owners.
+
+Contact: appsbybros.dev@gmail.com

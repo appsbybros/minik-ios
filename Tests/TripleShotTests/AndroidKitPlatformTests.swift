@@ -200,6 +200,8 @@ final class AndroidKitPlatformTests: XCTestCase {
         XCTAssertEqual(demo?.configChanges, TripleShotApp.handledConfigChanges)
         XCTAssertEqual(AActivity.manifest["BasketballJourneyActivity"]?.screenOrientation,
                        AActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED)
+        // Android cc31da2: the No ads window is portrait.
+        XCTAssertEqual(AActivity.manifest["NoAdsActivity"]?.screenOrientation, AActivityInfo.SCREEN_ORIENTATION_PORTRAIT)
         XCTAssertEqual(TripleShotApp.handledConfigChanges & AActivityHost.sizeConfigChanges, AActivityHost.sizeConfigChanges)
     }
 

@@ -532,7 +532,14 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
         let homeButton: AButton = view.findViewById(R.id.oneOnOneHomeButton)!
         homeButton.setOnClickListener { [weak self] _ in self?.leaveToHome() }
         let againButton: AButton = view.findViewById(R.id.oneOnOneAgainButton)!
-        againButton.setOnClickListener { [weak self] _ in self?.restartMatch() }
+        // A new match from the result: the free game's ad may come first (GameEndAds, Android cc31da2).
+        againButton.setOnClickListener { [weak self] _ in
+            guard let self = self, let activity = self.activity else { return }
+            GameEndAds.afterGame(activity) { [weak self] in
+                guard let self = self else { return }
+                if self.isAdded && self.ended { self.restartMatch() }
+            }
+        }
 
         courtView.whenWorldReady { [weak self] in
             guard let self = self else { return }

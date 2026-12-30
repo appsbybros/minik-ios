@@ -58,7 +58,8 @@ final class SpudReceptionZoom {
                 }
             }
         }
-        if early && own, let f = earlyFocus(e, ownId) { choices.append(f) }
+        // Landscape, and in both orientations when the ball comes down slowly to this player (Andromeda's high call).
+        if own && (early || e.slowCatch()), let f = earlyFocus(e, ownId) { choices.append(f) }
         return choices.min { l, r in
             let lo = l.receiver == ownId ? 0 : 1
             let ro = r.receiver == ownId ? 0 : 1
@@ -77,7 +78,9 @@ final class SpudReceptionZoom {
         let b = e.ball
         if a.member.bot || !a.active || b.holder != nil || b.vz >= 0 || b.height <= SpudReceptionZoom.CATCH_HEIGHT { return nil }
         let g = e.config.scene.gravity
-        let t = (b.vz + (b.vz * b.vz + 2 * g * (b.height - SpudReceptionZoom.CATCH_HEIGHT)).squareRoot()) / g
+        // Real seconds: Andromeda's call ball moves faster high up and, to a person, slower coming down (CallLob.timeWarp).
+        guard let t = CallLob.secondsDown(e.config.scene, b.height, b.vz, e.slowCatch(), SpudReceptionZoom.CATCH_HEIGHT,
+                                          SpudReceptionZoom.EARLY_LEAD + 0.5) else { return nil }
         if t > SpudReceptionZoom.EARLY_LEAD { return nil }
         let down = (b.vz + (b.vz * b.vz + 2 * g * b.height).squareRoot()) / g
         let landing = b.position + b.velocity * down + e.windVector * (0.5 * down * down)

@@ -3,12 +3,15 @@ import Foundation
 /// Makes the rounds of one picture game in one language, Android PictureRoundGenerator: four cards,
 /// exactly one right. The child's tier comes from the right answers so far (PictureGameProgress): tier 0
 /// asks only about the easiest content, each tier unlocks harder content (and, in Rhymes, wrong cards
-/// that sound closer). A round never asks about the same thing as one of the last few rounds.
+/// that sound closer). A round never asks about the same thing as one of the last few rounds
+/// (`memory(unlocked:)`: in Opposites half of the unlocked pairs, since 2026-12-30).
 struct PictureRoundGenerator {
     static let options = 4
     static let maxTier = 2
-    /// How many recent rounds' subjects are not asked about again.
+    /// How many recent rounds' subjects are not asked about again (Opposites: `memory(unlocked:)`).
     static let memory = 3
+    /// The most recent rounds' subjects kept for `memory(unlocked:)`.
+    static let keptKeys = 24
     /// The share of rounds whose wrong cards are as hard as the child's tier allows (the rest are easier).
     static let ownTierShare = 0.7
     /// The share of rounds about the child's newest tier (the rest about anything unlocked).
@@ -35,7 +38,7 @@ struct PictureRoundGenerator {
         case .oddOneOut: round = oddRound(tier: t)
         }
         recentKeys.append(round.key)
-        while recentKeys.count > Self.memory {
+        while recentKeys.count > Self.keptKeys {
             recentKeys.removeFirst()
         }
         lastPrompt = round.prompt?.picture ?? round.answerWord.picture
@@ -85,8 +88,16 @@ struct PictureRoundGenerator {
         return nextInt(tier)
     }
 
+    /// How many of the last rounds' subjects a round does not ask about again, when `unlocked` subjects can
+    /// be asked. Opposites: half of them (37 pairs since 2026-12-30; with only the last 3 remembered, a
+    /// tier-0 child met the same pair again after four rounds). Rhymes and Odd One Out keep `memory`.
+    func memory(unlocked: Int) -> Int {
+        game == .opposites ? min(max(unlocked / 2, Self.memory), Self.keptKeys) : Self.memory
+    }
+
     /// What the round asks about: anything unlocked at the child's `tier` (its own tier and the easier
-    /// ones), the newest tier half of the time, and never what one of the last `memory` rounds asked about.
+    /// ones), the newest tier half of the time, and never what one of the last `memory(unlocked:)`
+    /// rounds asked about.
     private mutating func pick<T>(_ all: [T], tier: Int, tierOf: (T) -> Int, keyOf: (T) -> String) -> T {
         let unlocked = all.filter { tierOf($0) <= tier }
         let newest = unlocked.filter { tierOf($0) == tier }
@@ -96,7 +107,7 @@ struct PictureRoundGenerator {
                 pool = newest
             }
         }
-        let recent = recentKeys
+        let recent = Array(recentKeys.suffix(memory(unlocked: unlocked.count)))
         let lastKey = recentKeys.last
         var candidates = pool.filter { !recent.contains(keyOf($0)) }
         if candidates.isEmpty {

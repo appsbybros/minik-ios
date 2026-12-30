@@ -842,11 +842,14 @@ struct ResultScreen: View {
             let column = ReadingPanel.width(available: geo.size.width, window: geo.size) - 40
             let count = landscape ? min(max(Int(column / 220), 1), 3) : 1
             let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: count)
-            AmuduPage(model.resultHeading, background: model.art.scene(model.scene), back: { model.leaveResult() }) {
+            // No back arrow (the owner, 2026-12-29): the game is over and nothing is "back"; the button below continues.
+            AmuduPage(model.resultHeading, background: model.art.scene(model.scene), back: nil) {
                 if !model.resultPraise.isEmpty {
                     AmuduLabel(model.resultPraise, size: 20, color: 0xffffe49a)
                 }
-                AmuduLabel(model.resultTitle, size: 18, color: 0xffacffe7)
+                if !model.resultTitle.isEmpty {
+                    AmuduLabel(model.resultTitle, size: 18, color: 0xffacffe7)
+                }
                 LazyVGrid(columns: columns, spacing: 10) {
                     ForEach(model.results) { row in
                         HStack(spacing: 0) {
@@ -871,6 +874,8 @@ struct ResultScreen: View {
                 AmuduButton(model.resultLeague ? model.tr("Back to league", "חזרה לליגה") : model.tr("Main menu", "תפריט ראשי"), color: 0xffa6dcff) {
                     model.leaveResult()
                 }
+                // More room above the way out (the owner, 2026-12-29; Android: 30 dp above it).
+                .padding(.top, 22)
             }
         }
     }

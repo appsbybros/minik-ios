@@ -10,6 +10,20 @@ enum PracticeGuidance {
         case .ground: target = he ? "האי הזהוב" : "the golden island"
         default: target = he ? "השותף המסומן או תווית השם" : "the marked partner or their name label"
         }
+        // The game's own ball controls are in the challenges too (the owner, 2026-12-29): Aim moves a light, Throw throws.
+        if s.throwing && s.skill != .call {
+            switch mode {
+            case .easy:
+                return he ? "געו במקום שבו רוצים לפגוע, או הזיזו את האור עם \"כיוון\" ולחצו \"זריקה\"."
+                    : "Tap the spot to hit, or move the light with Aim and tap Throw."
+            case .target:
+                return he ? "לחצו \"זריקה\" כשהנקודה הנעה במקום שבו רוצים לפגוע. \"כיוון\" מזיז את האור שסביבו היא נעה."
+                    : "Tap Throw when the moving dot is where you want to hit. Aim moves the light it goes round."
+            default:
+                return he ? "החליקו מהכדור לכיוון המטרה, או הזיזו את האור עם \"כיוון\" והחליקו מעלה על \"זריקה\". מהר יותר = חזק יותר."
+                    : "Swipe from your ball toward the target, or move the light with Aim and flick up on Throw. Faster is stronger."
+            }
+        }
         if mode == .easy {
             return he ? "געו במקום שבו הכדור צריך לפגוע. גובה הנגיעה קובע את גובה הזריקה."
                 : "Tap the exact spot to throw. Tap height sets the throw height."

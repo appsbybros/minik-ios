@@ -1,0 +1,40 @@
+{
+  "about": "Basketball Shoot & Learn's App Store Connect forms, filled in by Scripts/appstore-review-setup.py (workflow 'App Store submit', mode forms) for version 1.0 (2026-12-30). The App Review notes are MinikTripleShot-notes.txt. Answers are from the code (ios-qa port of Android 626c3de): free with child-directed, non-personalised AdMob interstitials between finished games (TripleShot/Ads, never in the first 2 minutes, at most one per 4 minutes, never during a game); a monthly plan basketball_monthly and a one-time purchase basketball_full_access that only remove the ads, behind the grown-up question; online live rooms joined by a code, Shooting Challenge leaderboards and My progress (Firebase, anonymous sign-in) with a typed nickname of 1 to 5 letters only (TripleShot/Model/OnlineNickname.swift), no chat and no other text between players; matches, a local league and leaderboards with no prizes (contests: infrequent, as Ping Pong). Category Education with Games second, NOT Kids (the ads are third-party; owner 2026-12-30). Content rights: third-party content, because the court sounds are CC0 recordings from Freesound (Android a3f8ec2, ASSET_MANIFEST.md); the art, characters, texts and questions are our own.",
+  "contentRights": "USES_THIRD_PARTY_CONTENT",
+  "categories": {
+    "primary": "EDUCATION",
+    "secondary": "GAMES"
+  },
+  "ageRatingReference": "MinikAmudu",
+  "ageRating": {
+    "advertising": true,
+    "ageAssurance": false,
+    "alcoholTobaccoOrDrugUseOrReferences": "NONE",
+    "contests": "INFREQUENT_OR_MILD",
+    "datingAndRelationships": false,
+    "gambling": false,
+    "gamblingSimulated": "NONE",
+    "gunsOrOtherWeapons": "NONE",
+    "healthOrWellnessTopics": false,
+    "horrorOrFearThemes": "NONE",
+    "lootBox": false,
+    "matureOrSuggestiveThemes": "NONE",
+    "medicalOrTreatmentInformation": "NONE",
+    "messagingAndChat": false,
+    "parentalControls": false,
+    "profanityOrCrudeHumor": "NONE",
+    "sexualContentGraphicAndNudity": "NONE",
+    "sexualContentOrNudity": "NONE",
+    "sharedLocation": false,
+    "socialMedia": false,
+    "socialMediaAgeRestricted": false,
+    "unrestrictedWebAccess": false,
+    "userGeneratedContent": false,
+    "violenceCartoonOrFantasy": "NONE",
+    "violenceRealistic": "NONE",
+    "violenceRealisticProlongedGraphicOrSadistic": "NONE"
+  },
+  "price": "free",
+  "reviewContactFrom": ["MinikAmudu", "MinikMaze"],
+  "demoAccountRequired": false
+}

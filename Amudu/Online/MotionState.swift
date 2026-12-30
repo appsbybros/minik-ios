@@ -3,7 +3,18 @@ import Foundation
 /// Android `MotionState` (MotionState.kt): versioned motion anchors. No client predicts ownership, penalties or a
 /// successful catch. Statement-by-statement port (same float operations); Kotlin nulls inside nodes are `NSNull`.
 enum MotionState {
-    static let VERSION = 4
+    /// 5: Andromeda's name-call ball comes down slower to a person (CallLob.timeWarp, 2026-12-29).
+    static let VERSION = 5
+
+    /// As `AmuduEngine.slowCatch`, from a snapshot: the name call is in the air, to a person, and has not bounced.
+    static func slowCatch(_ n: Node) -> Bool {
+        if n.str("phase") != "AIR" { return false }
+        let ball = AmuduCodec.node(n["ball"])
+        if !Kotlin.isBlank(ball.str("holder")) || Kotlin.toInt(ball.num("bounces")) != 0 { return false }
+        guard let called = AmuduCodec.node(n["actors"])[n.str("called")].map({ AmuduCodec.node($0) }) else { return false }
+        let member = AmuduCodec.node(called["member"])
+        return !member.isEmpty && !member.flag("bot")
+    }
 
     /// Kotlin `n["key"]` that is neither missing nor null.
     static func present(_ value: Any?) -> Any? {
@@ -35,18 +46,23 @@ enum MotionState {
         return roots.min() ?? Double.infinity
     }
 
-    static func ball(_ n: Node, _ c: GameConfig, _ wind: V, _ at: Double, _ active: Bool, contain: Bool = false) -> Ball {
+    static func ball(_ n: Node, _ c: GameConfig, _ wind: V, _ at: Double, _ active: Bool, contain: Bool = false, slow: Bool = false) -> Ball {
         var b = readBall(n)
         var left = Kotlin.clamp(at - n.num("motionAt", at), 0.0, 30.0)
         if !active || b.holder != nil || b.burst { return b }
-        // Andromeda's high name-call ball moves faster above CallLob.WARP_FROM, exactly as on the host: step it there
-        // (Android 3ef1ec6).
+        // Andromeda's high name-call ball moves faster above CallLob.WARP_FROM, and comes down slower to a person,
+        // exactly as on the host: step it there (the last step before the ground is left to the exact flight below;
+        // Android 3ef1ec6 and 0.41).
         if contain && c.scene == .andromeda {
             var guardCount = 0
-            while left > 1e-8 && b.height > CallLob.WARP_FROM && guardCount < 6000 {
+            while left > 1e-8 && guardCount < 6000 {
                 guardCount += 1
+                let slowing = slow && b.bounces == 0 && b.vz < 0
+                if b.height <= CallLob.WARP_FROM && !slowing { break }
                 let step = min(left, 1.0 / 120)
-                BallFlight.advance(&b, step * CallLob.timeWarp(c.scene, b.height), c.scene.gravity, GroundBounce.edgeWind(b, c, wind))
+                let k = CallLob.timeWarp(c.scene, b.height, b.vz, slow && b.bounces == 0)
+                if b.height + b.vz * step * k - 0.5 * c.scene.gravity * step * step * k * k <= 0.23 { break }
+                BallFlight.advance(&b, step * k, c.scene.gravity, GroundBounce.edgeWind(b, c, wind))
                 GroundBounce.contain(&b, c)
                 left -= step
             }
@@ -152,7 +168,7 @@ enum MotionState {
         let factor = (c.challengeStep < 0 && ["AIR", "RETRIEVE"].contains(phase)) ? c.callWindFactor : 1.0
         var b = ball(AmuduCodec.node(n["ball"]), c, wind(c, Kotlin.toLong(n.num("seed"))) * factor, at,
                      !paused && ["AIR", "RETRIEVE", "FLIGHT", "RESOLVE"].contains(phase),
-                     contain: ["AIR", "RETRIEVE"].contains(phase))
+                     contain: ["AIR", "RETRIEVE"].contains(phase), slow: slowCatch(n))
         if let h = b.holder, let a = actors[h] as? Node {
             b.position = AmuduCodec.vector(a["position"])
         }
@@ -170,7 +186,7 @@ enum MotionState {
         let factor = (c.challengeStep < 0 && ["AIR", "RETRIEVE"].contains(phase)) ? c.callWindFactor : 1.0
         return ball(AmuduCodec.node(n["ball"]), c, wind(c, Kotlin.toLong(n.num("seed"))) * factor, at,
                     !n.flag("sharedPause") && ["AIR", "RETRIEVE", "FLIGHT", "RESOLVE"].contains(phase),
-                    contain: ["AIR", "RETRIEVE"].contains(phase))
+                    contain: ["AIR", "RETRIEVE"].contains(phase), slow: slowCatch(n))
     }
 
     static func wind(_ c: GameConfig, _ seed: Int64) -> V {
@@ -245,7 +261,7 @@ final class MotionPublication {
         }
         let oldBall = AmuduCodec.node(previous["ball"])
         let actual = e.ball
-        let predicted = MotionState.ball(oldBall, e.config, e.windVector, e.time, true, contain: e.phase == .air || e.phase == .retrieve)
+        let predicted = MotionState.ball(oldBall, e.config, e.windVector, e.time, true, contain: e.phase == .air || e.phase == .retrieve, slow: e.slowCatch())
         let same = !restart && !oldBall.isEmpty && actual.flightId == predicted.flightId && actual.holder == predicted.holder &&
             actual.bounces == predicted.bounces && actual.burst == predicted.burst && actual.burstOnGround == predicted.burstOnGround &&
             actual.burstOnCatch == predicted.burstOnCatch &&

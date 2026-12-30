@@ -1508,6 +1508,8 @@ extension TripleShotOneOnOneFragment {
         hideShotResult()
         BasketballSoundscape.result(activity: requireActivity(), won: humanScore >= Self.SCORE_TO_WIN, gap: abs(humanScore - botScore))
         ended = true
+        // The result is on screen: leaving it may show the free game's ad (GameEndAds, Android cc31da2).
+        GameEndAds.gameFinished()
         phase = Phase.GAME_OVER
         aiming = false
         shotInProgress = false

@@ -61,6 +61,13 @@ final class TripleShotDemoActivity: AActivity {
         TripleShotScreenshot.start(activity: self)
     }
 
+    override func onResume() {
+        super.onResume()
+        // A monthly plan that ended (cancelled, payment failed, refunded) brings the ads back without a new launch
+        // (Android cc31da2).
+        NoAdsAccess.recheckPlanIfDue()
+    }
+
     /** Debug builds: every finger down and up on the window (TRIPLE_TAP), to compare with what the answers received. */
     override func dispatchTouchEvent(_ ev: AMotionEvent) -> Bool {
         #if DEBUG

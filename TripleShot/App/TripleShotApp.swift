@@ -48,6 +48,24 @@ enum TripleShotApp {
         // release builds; listed for completeness)
         AActivity.manifest["CloudPracticeActivity"] = AActivityManifestEntry(
             screenOrientation: AActivityInfo.SCREEN_ORIENTATION_PORTRAIT, configChanges: 0, label: nil)
+        // <activity android:name=".ui.NoAdsActivity" android:screenOrientation="portrait"
+        //  android:windowSoftInputMode="adjustResize"> (Android cc31da2; adjustResize: see the file comment)
+        AActivity.manifest["NoAdsActivity"] = AActivityManifestEntry(
+            screenOrientation: AActivityInfo.SCREEN_ORIENTATION_PORTRAIT, configChanges: 0, label: nil)
+    }
+
+    /// Android `BasketballApp.onCreate` (cc31da2): the App Store and the access-code server are asked again at every
+    /// launch (a purchase made on another device, a refund, a plan that ended, a code that was turned off), and the
+    /// free game's ads (GameEndAds) start only for a player without no-ads access. iOS also listens to StoreKit's
+    /// transaction updates from launch (Apple asks every app that sells to).
+    static func onCreate() {
+        NoAdsNetwork.start()
+        NoAdsBilling.listenForTransactions()
+        // The sales agent's records (docs/agents-referrals.md in the Android repo): what an earlier launch left waiting.
+        AgentReferrals.start()
+        GameEndAds.onColdStart()
+        NoAdsAccess.addListener { hasNoAds in GameEndAds.onNoAdsAccessChanged(hasNoAds) }
+        NoAdsAccess.refresh()
     }
 
     /// The MAIN / LAUNCHER activity.
@@ -76,6 +94,7 @@ final class TripleShotAppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         TripleShotApp.registerManifest()
+        TripleShotApp.onCreate()
         if !TripleShotApp.usesScenes {
             let window = UIWindow(frame: UIScreen.main.bounds)
             self.window = window

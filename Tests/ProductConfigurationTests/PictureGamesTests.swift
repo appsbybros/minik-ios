@@ -234,6 +234,48 @@ final class PictureGamesTests: XCTestCase {
         }
     }
 
+    /// Android oppositesComeBackOnlyAfterHalfTheUnlockedPairs (the owner, 2026-12-30: "they repeat
+    /// themselves too fast").
+    func testOppositesComeBackOnlyAfterHalfTheUnlockedPairs() {
+        for language in languages {
+            for tier in 0 ... 2 {
+                let unlocked = OppositeBank.pairs.filter { $0.tier <= tier }.count
+                let memory = PictureRoundGenerator(game: .opposites, language: language).memory(unlocked: unlocked)
+                XCTAssertEqual(memory, max(3, unlocked / 2), "tier \(tier): half of the \(unlocked) unlocked pairs")
+                let keys = rounds(.opposites, language, tier: tier, count: 3000, seed: UInt64(11 + tier)).map(\.key)
+                for index in memory ..< keys.count {
+                    let earlier = keys[(index - memory) ..< index]
+                    XCTAssertFalse(earlier.contains(keys[index]), "\(language) tier \(tier): \(keys[index]) again within \(memory)")
+                }
+                var counts: [String: Int] = [:]
+                keys.forEach { counts[$0, default: 0] += 1 }
+                XCTAssertEqual(counts.count, unlocked, "\(language) tier \(tier): every unlocked pair is asked")
+                let fair = Double(keys.count) / Double(unlocked)
+                XCTAssertTrue(counts.values.allSatisfy { Double($0) < fair * 1.8 }, "no pair dominates: \(counts)")
+                XCTAssertTrue(counts.values.allSatisfy { Double($0) > fair * 0.4 }, "none is forgotten: \(counts)")
+            }
+        }
+        // Rhymes and Odd One Out keep their memory of three rounds.
+        XCTAssertEqual(PictureRoundGenerator(game: .rhymes, language: .english).memory(unlocked: 30), PictureRoundGenerator.memory)
+        XCTAssertEqual(PictureRoundGenerator(game: .oddOneOut, language: .english).memory(unlocked: 30), PictureRoundGenerator.memory)
+    }
+
+    func testTwentyFiveMoreOpposites() {
+        XCTAssertEqual(OppositeBank.pairs.count, 37)
+        for tier in 0 ... 2 {
+            XCTAssertGreaterThanOrEqual(OppositeBank.pairs.filter { $0.tier == tier }.count, 10, "tier \(tier)")
+        }
+        let groupOf = { (id: String) in OppositeBank.pairs.first { $0.id == id }?.group }
+        for (a, b) in [("day_night", "sunny_rainy"), ("hot_cold", "summer_winter"), ("day_night", "awake_asleep"),
+                       ("heavy_light", "many_few"), ("heavy_light", "hard_soft"), ("full_empty", "in_out"),
+                       ("up_down", "high_low"), ("up_down", "floating_sinking"), ("up_down", "over_under"),
+                       ("clean_dirty", "tidy_messy"), ("whole_broken", "straight_bent"), ("sweet_sour", "healthy_sick"),
+                       ("happy_sad", "laughing_crying"), ("open_closed", "on_off")] {
+            XCTAssertNotNil(groupOf(a))
+            XCTAssertEqual(groupOf(a), groupOf(b), "\(a) and \(b)")
+        }
+    }
+
     func testDifficultyGrowsWithTheTier() {
         for game in PictureGame.allCases {
             for language in languages {
