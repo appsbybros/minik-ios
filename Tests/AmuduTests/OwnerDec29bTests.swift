@@ -123,7 +123,7 @@ final class OwnerDec29bTests: XCTestCase {
     }
 
     func testTheNicknameVoteLasts80Seconds() throws {
-        XCTAssertEqual(80.0, GameConfig().huddleSeconds)
+        XCTAssertEqual(80.0, try GameConfig().huddleSeconds)
         XCTAssertEqual(80.0, try AmuduCodec.readConfig([:]).huddleSeconds)
         let e = try huddle()
         run(e, 20.0)

@@ -1083,10 +1083,10 @@ targets:
         MINIK_BUILD_NUMBER: "1"
         OTHER_LDFLAGS: "$(inherited) -ObjC"
         # ===== OWNER: the AdMob ids (Android app/build.gradle.kts ADMOB_APP_ID / ADMOB_INTERSTITIAL_ID) =====
-        # Google's published TEST ids until the owner sends the game's own iOS app and interstitial ids
-        # (AdMob > Apps > Add app > iOS, then Ad units > Interstitial). Test ads only: never release with these.
-        MINIK_ADS_APPLICATION_IDENTIFIER: "ca-app-pub-3940256099942544~1458002511"
-        MINIK_INTERSTITIAL_AD_UNIT_IDENTIFIER: "ca-app-pub-3940256099942544/4411468910"
+        # The game's own iOS AdMob app and its "Between games" interstitial unit, sent by the owner 2026-12-30
+        # (they replace Google's test ids; the ads are real: never tap them in a test build).
+        MINIK_ADS_APPLICATION_IDENTIFIER: "ca-app-pub-6728099379581161~7525327560"
+        MINIK_INTERSTITIAL_AD_UNIT_IDENTIFIER: "ca-app-pub-6728099379581161/3565901259"
         # ===== The easycallandanswer server (Android CODES_FIREBASE_*: easycallandanswer, app_id 12) =====
         # The owner's registration of this bundle id in the Firebase project easycallandanswer (2026-12-29). On iOS it
         # serves only the sales agents' records (TripleShot/Agents): the game's own access codes stay off (App Review
